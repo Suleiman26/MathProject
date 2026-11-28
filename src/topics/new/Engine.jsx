@@ -62,7 +62,8 @@ function Steps({ q }) {
   return (
     <div className="nw-sol">
       <div className="nw-sol-t">דרך הפתרון</div>
-      <ol className="nw-steps">{q.steps.map((s, i) => <li key={i}><span><Rich text={s} /></span></li>)}</ol>
+      {/* a step may hold several lines ("\n"): each on its own row, e.g. one product per row (Abed 2026-11-28: reading order) */}
+      <ol className="nw-steps">{q.steps.map((s, i) => <li key={i}><span>{String(s).split('\n').map((ln, j) => <span key={j} className={j ? 'nw-step-ln' : undefined}><Rich text={ln} /></span>)}</span></li>)}</ol>
     </div>
   );
 }

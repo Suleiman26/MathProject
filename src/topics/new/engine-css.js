@@ -164,6 +164,8 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-wk-lines li{direction:ltr;text-align:center;font-size:clamp(1.1rem,4.6vw,1.3rem);padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--a-50) 55%,#fff);overflow-x:auto}
 #root .nw-wk-lines li.is-done{background:var(--ok-50);color:var(--ok-800);border:1px solid var(--ok-200);font-weight:700}
 #root .nw-wk-lines li.is-done :is(.nw-m,.nw-v){color:inherit}
+#root .nw-steps .nw-step-ln{display:block;margin-top:4px}
+#root .nw-steps .nw-step-ln:first-of-type{margin-top:6px}
 #root .nw-wk-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #root .nw-wk-tablewrap{max-width:100%;overflow-x:auto}
 #root .nw-wk-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;table-layout:fixed}
