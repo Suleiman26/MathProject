@@ -164,39 +164,6 @@ const fromGraph = {
   },
 };
 
-/* 5. how many whole numbers solve it? (solutions between the roots) */
-const countWhole = {
-  id: 'count-whole',
-  make(R) {
-    let r1, r2;
-    do { r1 = R.int(-6, 5); r2 = r1 + R.int(2, 7); } while (r1 * r2 === 0 || r1 + r2 === 0);
-    const A = R.pick([1, 1, -1]), strict = R.bool(0.6);
-    const op = A > 0 ? (strict ? '<' : '<=') : (strict ? '>' : '>=');
-    const p = poly([A, -A * (r1 + r2), A * r1 * r2]);
-    const list = []; for (let x = strict ? r1 + 1 : r1; x <= (strict ? r2 - 1 : r2); x++) list.push(x);
-    const good = { shape: 'in', lo: r1, hi: r2, strict };
-    return {
-      tag: 'פתרונות שלמים של אי-שוויון ריבועי',
-      text: `כמה מספרים שלמים מקיימים את אי-השוויון?\n[[${p} ${op} 0]]`,
-      rows: [{ label: 'מספר הפתרונות השלמים:', parts: [{ ans: list.length }] }],
-      hint: `פתרו קודם את אי-השוויון, ואז ספרו את המספרים השלמים שבתחום. בדקו אם השורשים עצמם כלולים: הסימן כאן הוא [[${op}]].`,
-      steps: [
-        `פותרים את המשוואה [[${p} = 0]]. השורשים: [[x_1 = ${num(r1)}]], [[x_2 = ${num(r2)}]]`,
-        smile(A),
-        `הפתרון של אי-השוויון: ${setStr(good)}${strict ? ' (השורשים עצמם אינם כלולים)' : ' (השורשים עצמם כלולים)'}`,
-        `המספרים השלמים בתחום: [[${list.map(num).join(', ')}]]. בסך הכול ${list.length === 1 ? 'מספר אחד' : `${list.length} מספרים`}.`,
-      ],
-      data: { coefs: [A, -A * (r1 + r2), A * r1 * r2], op },
-    };
-  },
-  verify(q) {
-    const { coefs, op } = q.data;
-    let n = 0; for (let x = -80; x <= 80; x++) if (truth(coefs, op, x)) n++;
-    if (truth(coefs, op, -80) || truth(coefs, op, 80)) return 'the solution set is not bounded';
-    return n === q.rows[0].parts[0].ans && n >= 1 ? true : `brute force counts ${n}`;
-  },
-};
-
 export default {
   id: 'quad-inequality',
   name: 'אי-שוויון ריבועי',
@@ -241,5 +208,6 @@ export default {
       { note: 'בסימן [[<]] או [[>]] השורשים אינם כלולים בפתרון. בסימן [[<=]] או [[>=]] הם כלולים.' },
     ] },
   ],
-  gens: [factored, standard, negative, fromGraph, countWhole],
+  // board #114 (Sulaiman): no "how many whole numbers solve it" questions in this chapter
+  gens: [factored, standard, negative, fromGraph],
 };
