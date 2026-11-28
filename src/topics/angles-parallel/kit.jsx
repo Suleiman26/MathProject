@@ -110,17 +110,27 @@ export function AngleSign() {
     </svg>
   );
 }
+/** "AB ∥ CD" (board #104): Rubik has no "∥" glyph either, so the two strokes are drawn. */
+export function ParallelOf({ a = 'AB', b = 'CD' }) {
+  return (
+    <span className="ap-m">{a}
+      <svg className="ap-par" viewBox="0 0 14 16" data-mp-keep="" role="img" aria-label="מקביל ל" focusable="false"><path d="M6 1.5L3 14.5M11 1.5L8 14.5" /></svg>
+      {b}</span>
+  );
+}
 /** "∢n" as one left-to-right island. */
 export function Ang({ n }) {
   return <span className="ap-m"><AngleSign />{n}</span>;
 }
 /** The task in two ordered rows (Abed 2026-11-28: "the given and the question are stuck together"):
-    נתון: <given>   /   מצאו: <find>. given may be a list (each item its own island). */
-export function Task({ given, find }) {
+    נתון: <given>   /   מצאו: <find>. given may be a list (each item its own island).
+    claim (board #104, true/false exercises): a "טענה" row between them. */
+export function Task({ given, find, claim }) {
   const gs = Array.isArray(given) ? given : [given];
   return (
     <div className="ap-task">
       <div className="ap-task-row"><span className="ap-task-lbl">נתון</span><span className="ap-task-vals">{gs.map((g, i) => <span key={i} className="ap-task-val">{g}</span>)}</span></div>
+      {claim && <div className="ap-task-row is-claim"><span className="ap-task-lbl">טענה</span><span className="ap-task-vals"><span className="ap-task-val">{claim}</span></span></div>}
       <div className="ap-task-row is-find"><span className="ap-task-lbl">מצאו</span><span className="ap-task-vals"><span className="ap-task-val">{find}</span></span></div>
     </div>
   );

@@ -1390,6 +1390,30 @@ html[data-page="angles-parallel"] #root .ap-replay { display: inline-flex; align
 html[data-page="angles-parallel"] #root .ap-replay.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 260ms ease-out, transform 260ms ease-out, visibility 0s; }
 html[data-page="angles-parallel"] #root .ap-replay:active { transform: scale(.96); }
 html[data-page="angles-parallel"] #root .ap-replay svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Fixes board #104: turning figures (Fig.jsx sets each one's max-width from its own size) and the new
+   exercise styles: letters at the line ends, "fill all the angles" boxes, the true/false claim row */
+html[data-page="angles-parallel"] #root .ap-fig-v { max-width: 100%; }
+html[data-page="angles-parallel"] #root .ap-fig .ap-pt { font-style: italic; }
+html[data-page="angles-parallel"] #root .ap-par { display: inline-block; width: .8em; height: .9em; vertical-align: -.08em; margin-inline: .22em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+html[data-page="angles-parallel"] #root .ap-task-row.is-claim { background: #f4f7ff; border-color: #c7d4f5; }
+html[data-page="angles-parallel"] #root .is-claim .ap-task-lbl { color: #3b5bb5; border-color: #c7d4f5; }
+html[data-page="angles-parallel"] #root .is-claim .ap-task-val { font-size: 1.08rem; line-height: 1.65; }
+html[data-page="angles-parallel"] #root .ap-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 22px; width: min(100%, 520px); margin: 4px auto 14px; direction: ltr; }
+html[data-page="angles-parallel"] #root .ap-grid .ap-ans-field { font-size: 1.12rem; }
+html[data-page="angles-parallel"] #root .ap-grid input { width: 64px !important; min-width: 0; padding: 6px 4px; border: 2px solid #5eead4; border-radius: 8px; font-size: 1rem; text-align: center; direction: ltr; }
+html[data-page="angles-parallel"] #root .ap-grid input.ok { border-color: #16a34a; background: #f0fdf4; color: #166534; }
+html[data-page="angles-parallel"] #root .ap-grid input.bad { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+html[data-page="angles-parallel"] #root .ap-tf { min-width: 7.5em; }
+html[data-page="angles-parallel"] #root .ap-why { display: block; margin-top: 8px; font-size: .95rem; font-weight: 600; line-height: 1.6; }
+@media (max-width: 640px) {
+  html[data-page="angles-parallel"] #root .ap-grid { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 12px 14px; }
+  html[data-page="angles-parallel"] #root .ap-grid .ap-ans-field { gap: 5px; }
+}
+/* long lines ("∢AOD = (2x + 109)°") stay inside their row on phones */
+@media (max-width: 440px) {
+  html[data-page="angles-parallel"] #root .ap-task-row { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 11px 12px; }
+  html[data-page="angles-parallel"] #root .ap-task-val { font-size: 1.12rem; }
+}
 /* "∢1 = [ ] °  ∢3 = [ ] °" on phones: two tidy rows instead of a label wrapping away from its box */
 @media (max-width: 640px) {
   html[data-page="angles-parallel"] #root .ans-row:has(> input:nth-of-type(2)) { display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; column-gap: 8px; row-gap: 10px; }

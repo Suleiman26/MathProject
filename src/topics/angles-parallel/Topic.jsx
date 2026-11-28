@@ -7,8 +7,13 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // Display only (fixes board #101 + #103): the drawings' marks and labels, the classroom angle sign, the
 // animated vertical-angles figure. No maths in these files.
-import { AngleMark, AngleTag, ParallelTicks, Ang, Mx, Task, HL, SEL, sectorPath } from './kit';
+import { AngleMark, AngleTag, ParallelTicks, Ang, Mx, Task, ParallelOf, HL, SEL, sectorPath } from './kit';
 import VerticalSpin from './VerticalSpin';
+// Fixes board #104: varied figures (any rotation, slanted / vertical parallels, drawn to scale) and new
+// exercise styles (letters, fill all the angles, true/false). Geometry + generators: figs.js; decks: Practice.jsx.
+import Fig from './Fig';
+import { NumericDeck, IdentifyDeck, FindAllDeck } from './Practice';
+import { eqWithFigure, drawable } from './figs';
 // ===== BEGIN ORIGINAL =====
 
 const {useState} = React;
@@ -326,18 +331,13 @@ const RELATIONS=[
   {key:'cointerior',label:'חד-צדדיות',diagram:'parallel',pairs:[[2,5],[3,4]],rule:'sum180',
    def:'זוויות חד-צדדיות (פנימיות מאותו צד) נמצאות באותו צד של החותך, בין שני הישרים המקבילים. סכומן תמיד 180°. יש 2 זוגות כאלה.'},
 ];
-function genRelationNumeric(pairs,rule){
-  const pair=pick(pairs);
-  const a=randInt(20,160);
-  const other=rule==='equal'?a:180-a;
-  const swap=Math.random()<0.5;
-  const givenIdx=swap?pair[1]:pair[0];
-  const askIdx=swap?pair[0]:pair[1];
-  const givenVal=swap?other:a;
-  const askVal=swap?a:other;
-  return {pair,givenIdx,askIdx,givenVal,askVal};
-}
+/* the numeric exercise (one angle given, its partner asked) moved to Practice.jsx (board #104): its value is
+   now picked so that the figure can be drawn to scale, and the figure turns from exercise to exercise. */
 function genRelationEquation(pairs,rule){
+  /* board #104: the figure is drawn to scale, so both angles must be drawable (35°–145°, not ~90°) */
+  for(;;){const d=genRelationEquationRaw(pairs,rule);if(drawable(d.expr1.val)&&drawable(d.expr2.val))return d;}
+}
+function genRelationEquationRaw(pairs,rule){
   const pair=pick(pairs);
   const x0=randInt(5,20);
   const a1=pick([2,3]),b1=randInt(-15,15);
@@ -373,34 +373,7 @@ function RelationExplain({config}){
     </div>
   </div>;
 }
-function RelationNumeric({config}){
-  const [data,setData]=useState(()=>genRelationNumeric(config.pairs,config.rule));
-  const [val,setVal]=useState('');
-  const [fb,setFb]=useState(null);
-  const [done,setDone]=useState(false);
-  function reset(){setData(genRelationNumeric(config.pairs,config.rule));setVal('');setFb(null);setDone(false);}
-  function check(){
-    const n=parseInt(val,10);
-    if(n===data.askVal){setFb('ok');setDone(true);}
-    else setFb('err');
-  }
-  const showValues=Array(config.diagram==='two'?4:8).fill(null);
-  showValues[data.givenIdx]=data.givenVal;
-  const Diagram=config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;
-  return <div className="step-card">
-    <div className="svg-wrap"><Diagram highlight={data.pair} showValues={showValues} onlyIndices={config.diagram==='two'?data.pair:undefined}/></div>
-    <Task given={<Mx><Ang n={data.givenIdx+1}/> = {data.givenVal}°</Mx>} find={<Mx><Ang n={data.askIdx+1}/> = <b className="ap-q">?</b></Mx>}/>
-    {!done&&<div className="ans-row ap-ans">
-      <span className="ap-ans-field" dir="ltr"><span className="ap-m"><Ang n={data.askIdx+1}/> =</span>
-      <input value={val} onChange={e=>{setVal(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:70}} aria-label="גודל הזווית"/>
-      <span>°</span></span>
-      <button className="btn bp" onClick={check}>✓ בדוק</button>
-    </div>}
-    {fb==='err'&&<Fb fb={fb}/>}
-    {done&&<div className="banner">✅ כל הכבוד!<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
-  </div>;
-}
-function FindAnglesStep({pair,expr1,expr2,x0,onDone}){
+function FindAnglesStep({pair,expr1,expr2,x0,onDone,name=i=>i+1}){
   const [v1,setV1]=useState('');
   const [v2,setV2]=useState('');
   const [fb,setFb]=useState(null);
@@ -413,10 +386,10 @@ function FindAnglesStep({pair,expr1,expr2,x0,onDone}){
     <div className="step-done">✓ x = {x0}</div>
     <div className="hint">הציבו את x למציאת הזוויות</div>
     <div className="ans-row">
-      <span><Ang n={pair[0]+1}/> =</span>
+      <span><Ang n={name(pair[0])}/> =</span>
       <input value={v1} onChange={e=>{setV1(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:60}}/>
       <span>°</span>
-      <span style={{marginRight:14}}><Ang n={pair[1]+1}/> =</span>
+      <span style={{marginRight:14}}><Ang n={name(pair[1])}/> =</span>
       <input value={v2} onChange={e=>{setV2(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:60}}/>
       <span>°</span>
     </div>
@@ -424,25 +397,28 @@ function FindAnglesStep({pair,expr1,expr2,x0,onDone}){
     <Fb fb={fb}/>
   </>;
 }
+/* board #104: the equation's figure, drawn to scale at x0 and turned; every second one uses letters */
+function withEqFigure(kind,gen,n,avoid){return eqWithFigure(kind,gen,n%2?'named':'num',Math.random,avoid);}
+function eqGiven(data){
+  const g=[<Mx key="1"><Ang n={data.name(data.pair[0])}/> = ({fmtExpr(data.expr1)})°</Mx>,<Mx key="2"><Ang n={data.name(data.pair[1])}/> = ({fmtExpr(data.expr2)})°</Mx>];
+  return data.style==='named'&&data.fig.kind==='par'?[<ParallelOf key="p"/>,...g]:g;
+}
 function RelationEquation({config}){
-  const [data,setData]=useState(()=>genRelationEquation(config.pairs,config.rule));
+  const kind=config.diagram==='two'?'two':'par';
+  const [n,setN]=useState(0);
+  const [data,setData]=useState(()=>withEqFigure(kind,()=>genRelationEquation(config.pairs,config.rule),0));
   const [phase,setPhase]=useState('write');
   const [eqInput,setEqInput]=useState('');
   const [fb,setFb]=useState(null);
-  function reset(){setData(genRelationEquation(config.pairs,config.rule));setPhase('write');setEqInput('');setFb(null);}
+  function reset(){setN(n+1);setData(withEqFigure(kind,()=>genRelationEquation(config.pairs,config.rule),n+1,data.cls));setPhase('write');setEqInput('');setFb(null);}
   const targets=relationTargets(config.rule,data.expr1,data.expr2);
   function checkWrite(){
     if(checkLinearEquation(eqInput,targets.L,targets.R)){setFb('ok');setTimeout(()=>{setPhase('solve');setFb(null);},500);}
     else setFb('err');
   }
-  const Diagram=config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;
-  const N=config.diagram==='two'?4:8;
-  const diagramLabels=Array(N).fill(0).map((_,i)=>String(i+1));
-  diagramLabels[data.pair[0]]=`(${fmtExpr(data.expr1)})°`;
-  diagramLabels[data.pair[1]]=`(${fmtExpr(data.expr2)})°`;
   return <div className="step-card">
-    <div className="svg-wrap"><Diagram highlight={data.pair} labels={diagramLabels}/></div>
-    <Task given={[<Mx><Ang n={data.pair[0]+1}/> = ({fmtExpr(data.expr1)})°</Mx>,<Mx><Ang n={data.pair[1]+1}/> = ({fmtExpr(data.expr2)})°</Mx>]} find={<>את <Mx>x</Mx> ואת הזוויות</>}/>
+    <div className="svg-wrap"><Fig lay={data.lay}/></div>
+    <Task given={eqGiven(data)} find={<>את <Mx>x</Mx> ואת הזוויות</>}/>
     {phase==='write'&&<>
       <div className="hint">כתבו משוואה מתאימה למציאת x</div>
       <div className="ans-row">
@@ -458,7 +434,7 @@ function RelationEquation({config}){
         initial={buildInitialEq(config.rule,data.expr1,data.expr2)}
         onSolved={()=>setPhase('findAngles')}/>
     </>}
-    {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} onDone={()=>setPhase('done')}/>}
+    {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} name={data.name} onDone={()=>setPhase('done')}/>}
     {phase==='done'&&<div className="banner">✅ כל הכבוד!<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
   </div>;
 }
@@ -473,7 +449,7 @@ function RelationChapterView({config}){
         <button className={`tab ${tab==='c'?'active':''}`} onClick={()=>setTab('c')}>ג. משוואה</button>
       </div>
       {tab==='a'&&<RelationExplain config={config}/>}
-      {tab==='b'&&<RelationNumeric key={config.key+'-num'} config={config}/>}
+      {tab==='b'&&<NumericDeck key={config.key+'-num'} config={config}/>}
       {tab==='c'&&<RelationEquation key={config.key+'-eq'} config={config}/>}
     </div>
   </div>;
@@ -488,35 +464,8 @@ const REL_MAP={
   '4,5':'צמודות','5,6':'צמודות','6,7':'צמודות','7,4':'צמודות',
   '0,2':'קודקודיות','1,3':'קודקודיות','4,6':'קודקודיות','5,7':'קודקודיות'
 };
-function genCh6Identify(){
-  const key=pick(Object.keys(REL_MAP));
-  const pair=key.split(',').map(Number);
-  return {pair,rel:REL_MAP[key]};
-}
-function Ch6Identify(){
-  const [data,setData]=useState(genCh6Identify);
-  const [choice,setChoice]=useState('');
-  const [fb,setFb]=useState(null);
-  const [done,setDone]=useState(false);
-  function reset(){setData(genCh6Identify());setChoice('');setFb(null);setDone(false);}
-  function check(){
-    if(choice===data.rel){setFb('ok');setDone(true);}
-    else setFb('err');
-  }
-  return <div className="step-card">
-    <div className="svg-wrap"><ParallelLinesSVG highlight={data.pair}/></div>
-    <div className="hint">מה הקשר בין <Ang n={data.pair[0]+1}/> ל-<Ang n={data.pair[1]+1}/>?</div>
-    {!done&&<>
-      <div className="choice-row">
-        {['מתאימות','מתחלפות','חד-צדדיות','צמודות','קודקודיות'].map(c=>
-          <button key={c} className={`choice-btn ${choice===c?'active':''}`} onClick={()=>{setChoice(c);setFb(null);}}>{c}</button>)}
-      </div>
-      <div style={{textAlign:'center'}}><button className="btn bg" disabled={!choice} onClick={check}>✓ בדוק</button></div>
-      <Fb fb={fb}/>
-    </>}
-    {done&&<div className="banner">✅ כל הכבוד! זוויות {data.rel}<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
-  </div>;
-}
+/* "identify the marked pair" moved to Practice.jsx (board #104: turning figures, a letters version and a
+   true/false version in turn); it asks about the same pairs (REL_MAP's keys). */
 function genCh6Equation(){
   const relType=pick(['corresponding','alternate','cointerior']);
   let pairs,rule;
@@ -526,21 +475,20 @@ function genCh6Equation(){
   return {relType,rule,...genRelationEquation(pairs,rule)};
 }
 function Ch6Equation(){
-  const [data,setData]=useState(genCh6Equation);
+  const [n,setN]=useState(0);
+  const [data,setData]=useState(()=>withEqFigure('par',genCh6Equation,0));
   const [phase,setPhase]=useState('write');
   const [eqInput,setEqInput]=useState('');
   const [fb,setFb]=useState(null);
-  function reset(){setData(genCh6Equation());setPhase('write');setEqInput('');setFb(null);}
+  function reset(){setN(n+1);setData(withEqFigure('par',genCh6Equation,n+1,data.cls));setPhase('write');setEqInput('');setFb(null);}
   const targets=relationTargets(data.rule,data.expr1,data.expr2);
   function checkWrite(){
     if(checkLinearEquation(eqInput,targets.L,targets.R)){setFb('ok');setTimeout(()=>{setPhase('solve');setFb(null);},500);}
     else setFb('err');
   }
-  const diagramLabels=Array(8).fill(0).map((_,i)=>String(i+1));
-  diagramLabels[data.pair[0]]=`(${fmtExpr(data.expr1)})°`;
-  diagramLabels[data.pair[1]]=`(${fmtExpr(data.expr2)})°`;
   return <div className="step-card">
-    <div className="svg-wrap"><ParallelLinesSVG highlight={data.pair} labels={diagramLabels}/></div>
+    <div className="svg-wrap"><Fig lay={data.lay}/></div>
+    <Task given={eqGiven(data)} find={<>את <Mx>x</Mx> ואת הזוויות</>}/>
     {phase==='write'&&<>
       <div className="hint">כתבו משוואה מתאימה למציאת x</div>
       <div className="ans-row">
@@ -556,7 +504,7 @@ function Ch6Equation(){
         initial={buildInitialEq(data.rule,data.expr1,data.expr2)}
         onSolved={()=>setPhase('findAngles')}/>
     </>}
-    {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} onDone={()=>setPhase('done')}/>}
+    {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} name={data.name} onDone={()=>setPhase('done')}/>}
     {phase==='done'&&<div className="banner">✅ כל הכבוד!<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
   </div>;
 }
@@ -568,9 +516,11 @@ function Chapter6(){
       <div className="sub-tabs">
         <button className={`sub-tab ${sub==='id'?'active':''}`} onClick={()=>setSub('id')}>זיהוי זוויות מסומנות</button>
         <button className={`sub-tab ${sub==='eq'?'active':''}`} onClick={()=>setSub('eq')}>מציאת זווית עם נעלם</button>
+        <button className={`sub-tab ${sub==='all'?'active':''}`} onClick={()=>setSub('all')}>מציאת כל הזוויות</button>
       </div>
-      {sub==='id'&&<Ch6Identify key="id"/>}
+      {sub==='id'&&<IdentifyDeck key="id" keys={Object.keys(REL_MAP)}/>}
       {sub==='eq'&&<Ch6Equation key="eq"/>}
+      {sub==='all'&&<FindAllDeck key="all"/>}
     </div>
   </div>;
 }
