@@ -5,15 +5,13 @@
      { type:'spinner', sectors:[{ color, label? }, …] }             a wheel of equal sectors
      { type:'tree', branches:[{ color? | label, p, kids:[{ color? | label, p }] }] }
         a two-stage probability tree; p = [numerator, denominator] or a short string ('?')
-     { type:'pics', kind:'shirt'|'car'|'balloon'|'shape', items:['red'|'circle',…] }   a picture of a
-        population (board #105): one small drawing per member, in a mixed order. Colour kinds
-        (shirt, car, balloon) take colour names and get a legend; 'shape' takes circle, square,
-        triangle, star (one colour) and needs none
+     { type:'pics', kind, items:[…] }   a picture of a population: 20 kinds (./figs-pics.jsx, ./pic-kinds.js)
    Colour names: red, blue, green, yellow, violet. Every ball / sector also carries the first
    Hebrew letter of its colour, so the drawing does not depend on colour vision. */
 import React from 'react';
 import { INK, col } from './figs-kit';
 import { CoinSim } from './figs-coin';  // { type:'coinSim' } an interactive coin-flip lab (board #96)
+import { Pics } from './figs-pics';    // { type:'pics' } a picture of a population (boards #105, #110)
 
 const NAMES = { red: ['אדום', 'א'], blue: ['כחול', 'כ'], green: ['ירוק', 'י'], yellow: ['צהוב', 'צ'], violet: ['סגול', 'ס'] };
 const onInk = (c) => (c === 'yellow' ? INK : '#fff');
@@ -145,87 +143,6 @@ function Tree({ fig }) {
           ))}
         </g>
       ))}
-    </svg>
-  );
-}
-
-/* ── a picture of a population (board #105): shirts, cars, balloons or stickers ── */
-const EDGE = 'rgb(28 27 25 / .28)';
-function Thing({ kind, item, x, y }) {
-  // every drawing fits a 40 × 40 box whose top-left corner is (x, y)
-  const c = col(kind === 'shape' ? 'a' : item), t = kind === 'shape' ? '' : letter(item);
-  // the colour's first letter on a small white badge (readable at phone size, and without colour vision)
-  const tag = (ty) => t !== '' && (
-    <g>
-      <circle cx={x + 20} cy={y + ty - 4} r="7.5" fill="#fff" stroke={EDGE} strokeWidth=".8" />
-      <text x={x + 20} y={y + ty} textAnchor="middle" fontSize="11" fontWeight="700" fill={INK}>{t}</text>
-    </g>
-  );
-  const g = (d) => <g transform={`translate(${x} ${y})`}>{d}</g>;
-  if (kind === 'shirt') return (
-    <g>
-      {g(<path d="M13 4 Q20 10 27 4 L36 9 L39 18 L32 20 L31 37 L9 37 L8 20 L1 18 L4 9 Z" fill={c} stroke={EDGE} strokeWidth="1" strokeLinejoin="round" />)}
-      {tag(26)}
-    </g>
-  );
-  if (kind === 'car') return (
-    <g>
-      {g(<>
-        <path d="M9 18 L13 9 Q14 7 16 7 L25 7 Q27 7 28 9 L32 18 Z" fill={c} stroke={EDGE} strokeWidth="1" strokeLinejoin="round" />
-        <path d="M14.5 17 L17 10.5 L23 10.5 L23 17 Z M25 17 L25 10.5 Q26.5 10.5 27 11.5 L29.5 17 Z" fill="#fff" fillOpacity=".75" />
-        <rect x="2" y="17" width="36" height="13" rx="5" fill={c} stroke={EDGE} strokeWidth="1" />
-        <circle cx="11" cy="31" r="4.6" fill={INK} /><circle cx="29" cy="31" r="4.6" fill={INK} />
-        <circle cx="11" cy="31" r="1.7" fill="#fff" /><circle cx="29" cy="31" r="1.7" fill="#fff" />
-      </>)}
-      {tag(26)}
-    </g>
-  );
-  if (kind === 'balloon') return (
-    <g>
-      {g(<>
-        <path d="M20 29 Q17 33 21 36 Q24 38.5 20 40" fill="none" stroke={EDGE} strokeWidth="1.3" strokeLinecap="round" />
-        <path d="M18 28.5 L22 28.5 L20 26 Z" fill={c} />
-        <ellipse cx="20" cy="15" rx="12" ry="13.5" fill={c} stroke={EDGE} strokeWidth="1" />
-        <ellipse cx="15" cy="9.5" rx="3" ry="4.2" fill="#fff" fillOpacity=".35" />
-      </>)}
-      {tag(20)}
-    </g>
-  );
-  // stickers: the shape is the category
-  const sh = {
-    circle: <circle cx="20" cy="20" r="15.5" />,
-    square: <rect x="5.5" y="5.5" width="29" height="29" rx="3" />,
-    triangle: <path d="M20 3.5 L37 34.5 L3 34.5 Z" strokeLinejoin="round" />,
-    star: <path d="M20 2.5 L24.6 14.2 L37.2 14.9 L27.4 22.8 L30.7 35 L20 28.1 L9.3 35 L12.6 22.8 L2.8 14.9 L15.4 14.2 Z" strokeLinejoin="round" />,
-  }[item];
-  return g(<g fill={c} stroke={EDGE} strokeWidth="1">{sh}</g>);
-}
-function Pics({ fig }) {
-  const items = fig.items, per = 6, rows = Math.ceil(items.length / per);
-  const W = 340, slot = 52, rowH = 54, top = 8;
-  const colors = fig.kind === 'shape' ? [] : uniq(items);
-  const legendY = top + rows * rowH + 14;
-  const H = colors.length ? legendY + 16 : top + rows * rowH;
-  return (
-    <svg className="nw-fig nw-pics" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={fig.alt || 'תמונה של קבוצה'}>
-      {items.map((it, i) => {
-        // right to left, like Hebrew reading; the last row is centred
-        const r = Math.floor(i / per), k = i % per, cnt = Math.min(per, items.length - r * per);
-        const x = W / 2 + ((cnt - 1) * slot) / 2 - k * slot - 20;
-        return <Thing key={i} kind={fig.kind} item={it} x={x} y={top + r * rowH} />;
-      })}
-      {colors.map((c, i) => {
-        // the legend: the same white letter badge as on the drawings, then the colour's name
-        const slot = Math.min(80, (W - 16) / colors.length), cx = W / 2 + (slot * colors.length) / 2 - slot * (i + 0.5);
-        return (
-          <g key={c}>
-            <circle cx={cx + 24} cy={legendY} r="10" fill={col(c)} stroke={EDGE} strokeWidth=".8" />
-            <circle cx={cx + 24} cy={legendY} r="6.8" fill="#fff" />
-            <text x={cx + 24} y={legendY + 3.5} textAnchor="middle" fontSize="10" fontWeight="700" fill={INK}>{letter(c)}</text>
-            <text x={cx - 8} y={legendY + 4} textAnchor="middle" fontSize="12" fill={INK}>{NAMES[c][0]}</text>
-          </g>
-        );
-      })}
     </svg>
   );
 }
