@@ -1387,3 +1387,52 @@ html[data-page="angles-parallel"] #root .ap-replay svg { width: 16px; height: 16
 @media (prefers-reduced-motion: reduce) {
   html[data-page="angles-parallel"] #root .ap-replay { transition: none; }
 }
+
+/* ── linear-function ch0 (fixes board #107): x/y pairs left-to-right, live ordered pair ── */
+@layer page {
+  html[data-page="linear-function"] #root :is(.lf-pair, .lf-m, .lf-eq) { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+  html[data-page="linear-function"] #root .lf-m { display: inline-block; font-weight: 700; color: var(--ink, #134e4a); }
+  html[data-page="linear-function"] #root :is(.lf-m, .lf-eq) i { font-family: 'Times New Roman', Georgia, serif; font-style: italic; font-weight: 700; }
+  html[data-page="linear-function"] #root .lf-pair { display: inline-flex; align-items: flex-end; gap: 3px; vertical-align: -0.35em; font-weight: 700; color: var(--ink, #134e4a); }
+  html[data-page="linear-function"] #root .lf-pair .lf-c { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; min-width: 0.9em; }
+  html[data-page="linear-function"] #root .lf-pair .lf-c i { font-family: 'Times New Roman', Georgia, serif; font-size: 0.8em; font-style: italic; margin-bottom: 2px; }
+  html[data-page="linear-function"] #root .lf-pair .lf-c b { font-size: 1.3em; line-height: 1; }
+  html[data-page="linear-function"] #root .lf-pair .lf-par { font-size: 1.3em; line-height: 1; }
+  html[data-page="linear-function"] #root .lf-quad-info > div + div { margin-top: 4px; }
+  html[data-page="linear-function"] #root .lf-try { text-align: center; font-weight: 600; color: var(--ink-2, #0f766e); margin-top: 12px; font-size: .95rem; }
+  html[data-page="linear-function"] #root .lf-drag { margin-bottom: 6px; }
+  html[data-page="linear-function"] #root .lf-drag svg { cursor: default; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html[data-page="linear-function"] #root .lf-handle .lf-ring { transform-box: fill-box; transform-origin: center; animation: lf-pulse 1.8s ease-out infinite; }
+  @keyframes lf-pulse { 0% { opacity: .7; transform: scale(.7); } 70%, 100% { opacity: 0; transform: scale(1.6); } }
+  html[data-page="linear-function"] #root .lf-readout { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 4px; }
+  html[data-page="linear-function"] #root .lf-eq { display: inline-flex; align-items: baseline; gap: 2px; font-size: 1.6rem; font-weight: 700; color: var(--ink, #134e4a); font-variant-numeric: tabular-nums lining-nums; }
+  html[data-page="linear-function"] #root .lf-eq b { display: inline-block; min-width: 1.1ch; text-align: center; }
+  html[data-page="linear-function"] #root .lf-eq .lf-par { padding-inline: 2px; }
+  html[data-page="linear-function"] #root .lf-eq .lf-op { margin: 0 10px; color: var(--ink-3, #64748b); font-weight: 500; }
+  html[data-page="linear-function"] #root .lf-where { font-weight: 700; color: #0f766e; background: #ccfbf1; border-radius: 999px; padding: 4px 14px; font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-page="linear-function"] #root .lf-handle .lf-ring { animation: none; opacity: 0; }
+}
+
+/* ── linear-function ch2 (fixes board #109): pinch-zoom drawing + one reset button ── */
+@layer page {
+  html[data-page="linear-function"] #root .lf-zoom-wrap { position: relative; display: inline-block; max-width: 100%; }
+  html[data-page="linear-function"] #root .lf-zoom { position: relative; overflow: hidden; border-radius: 8px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html[data-page="linear-function"] #root .lf-zoom-in { transform-origin: 0 0; }
+  html[data-page="linear-function"] #root .lf-zoom-in > svg { display: block; cursor: pointer; }
+  html[data-page="linear-function"] #root .lf-zoom-reset {
+    position: absolute; top: 8px; left: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: .9rem; font-weight: 700; color: #fff; background: rgba(19, 78, 74, .9);
+    box-shadow: 0 4px 14px rgba(19, 78, 74, .28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    animation: lf-pop .22s ease-out;
+  }
+  html[data-page="linear-function"] #root .lf-zoom-reset:focus-visible { outline: 3px solid #5eead4; outline-offset: 2px; }
+  @keyframes lf-pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  html[data-page="linear-function"] #root .lf-zoom-hint { display: none; text-align: center; font-size: .85rem; color: var(--ink-3, #64748b); margin: -6px 0 8px; }
+  @media (pointer: coarse) { html[data-page="linear-function"] #root .lf-zoom-hint { display: block; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-page="linear-function"] #root .lf-zoom-reset { animation: none; }
+}
