@@ -228,11 +228,26 @@ function RqOpBox({opType,opVal,opIsX,onOpType,onOpVal,onToggleX}){
 
 // ── Quadrant helpers ──────────────────────────────────────────────────────────
 const QUAD_INFO=[
-  {id:1,roman:'I',sign:'(+,+)',desc:'שני הערכים חיוביים'},
-  {id:2,roman:'II',sign:'(−,+)',desc:'הערך הראשון שלילי, השני חיובי'},
-  {id:3,roman:'III',sign:'(−,−)',desc:'שני הערכים שליליים'},
-  {id:4,roman:'IV',sign:'(+,−)',desc:'הערך הראשון חיובי, השני שלילי'},
+  {id:1,roman:'I',sx:'+',sy:'+',desc:'שיעור ה-x חיובי, שיעור ה-y חיובי'},
+  {id:2,roman:'II',sx:'−',sy:'+',desc:'שיעור ה-x שלילי, שיעור ה-y חיובי'},
+  {id:3,roman:'III',sx:'−',sy:'−',desc:'שיעור ה-x שלילי, שיעור ה-y שלילי'},
+  {id:4,roman:'IV',sx:'+',sy:'−',desc:'שיעור ה-x חיובי, שיעור ה-y שלילי'},
 ];
+// x and y keep one colour each across this chapter (fixes board #107)
+const AX_X='#2563eb',AX_Y='#c2410c';
+// a sign/number pair shown left-to-right, with x and y written above each part
+function XYPair({vx,vy,big}){
+  return(
+    <span className={`lf-pair${big?' lf-big':''}`} dir="ltr">
+      <span className="lf-par">(</span>
+      <span className="lf-c"><i style={{color:AX_X}}>x</i><b style={{color:AX_X}}>{vx}</b></span>
+      <span className="lf-par">,</span>
+      <span className="lf-c"><i style={{color:AX_Y}}>y</i><b style={{color:AX_Y}}>{vy}</b></span>
+      <span className="lf-par">)</span>
+    </span>
+  );
+}
+function fmtN(v){return v<0?'−'+(-v):String(v);}
 function quadRect(qid){
   const [ox,oy]=toSvg(0,0);
   const left=PAD, right=SVG_W-PAD, top=PAD, bottom=SVG_H-PAD;
@@ -253,6 +268,15 @@ function QuadrantsOverlay({active,onClick}){
           stroke={isActive?'#0d9488':'none'} strokeWidth={2}/>
         <text x={cx} y={cy} textAnchor="middle" fontSize="22" fontWeight="700"
           fill={isActive?'#0d9488':'#cbd5e1'}>{q.roman}</text>
+        {isActive&&<g fontWeight="700" textAnchor="middle" pointerEvents="none" style={{direction:'ltr',unicodeBidi:'isolate'}}>
+          <text x={cx-12} y={cy+22} fontSize="12" fontStyle="italic" fill={AX_X}>x</text>
+          <text x={cx+12} y={cy+22} fontSize="12" fontStyle="italic" fill={AX_Y}>y</text>
+          <text x={cx-24} y={cy+42} fontSize="20" fill="#134e4a">(</text>
+          <text x={cx-12} y={cy+42} fontSize="20" fill={AX_X}>{q.sx}</text>
+          <text x={cx} y={cy+42} fontSize="20" fill="#134e4a">,</text>
+          <text x={cx+12} y={cy+42} fontSize="20" fill={AX_Y}>{q.sy}</text>
+          <text x={cx+24} y={cy+42} fontSize="20" fill="#134e4a">)</text>
+        </g>}
       </g>
     );
   });
@@ -289,10 +313,130 @@ function RiseRunGuides({x1,y1,x2,y2,color='#0d9488'}){
 }
 
 // ── Sub-chapter 0: What is a coordinate system (pure explanation) ────────────
+// x axis and y axis drawn in their own colours, with their letters (fixes board #107)
+function ColoredAxes(){
+  const [ox,oy]=toSvg(0,0);
+  const [xl]=toSvg(GRID_MIN,0),[xr]=toSvg(GRID_MAX,0);
+  const [,yt]=toSvg(0,GRID_MAX),[,yb]=toSvg(0,GRID_MIN);
+  return(
+    <g pointerEvents="none">
+      <line x1={xl} y1={oy} x2={xr} y2={oy} stroke={AX_X} strokeWidth={2.5}/>
+      <line x1={ox} y1={yb} x2={ox} y2={yt} stroke={AX_Y} strokeWidth={2.5}/>
+      <text x={xr-4} y={oy-7} fontSize="15" fontStyle="italic" fontWeight="700" fill={AX_X} textAnchor="middle">x</text>
+      <text x={ox+12} y={yt+12} fontSize="15" fontStyle="italic" fontWeight="700" fill={AX_Y} textAnchor="middle">y</text>
+    </g>
+  );
+}
+function quadOf(x,y){
+  if(x===0&&y===0)return'הנקודה היא ראשית הצירים';
+  if(y===0)return'הנקודה על ציר x';
+  if(x===0)return'הנקודה על ציר y';
+  return'הנקודה ברביע '+(x>0?(y>0?'I':'IV'):(y>0?'II':'III'));
+}
+// the ordered pair, live: drag the point (mouse/touch), tap the grid, or use the arrow keys
+function DragPointPlay(){
+  const [pt,setPt]=useState({x:4,y:3});
+  const [drag,setDrag]=useState(false);
+  const [focus,setFocus]=useState(false);
+  const handleRef=useRef(null);
+  const tapRef=useRef(null);
+  const clamp=v=>Math.max(GRID_MIN,Math.min(GRID_MAX,v));
+  function unitsAt(e){
+    const svg=e.currentTarget.ownerSVGElement;
+    const m=svg&&svg.getScreenCTM();
+    if(!m)return null;
+    const q=svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;
+    const r=q.matrixTransform(m.inverse());
+    const [ux,uy]=fromSvg(r.x,r.y);
+    return{x:clamp(snap(ux)),y:clamp(snap(uy))};
+  }
+  function moveTo(n){if(n)setPt(o=>(o.x===n.x&&o.y===n.y)?o:n);}
+  // iOS: stop the page from scrolling only when the finger starts on the point
+  useEffect(()=>{
+    const el=handleRef.current;if(!el)return;
+    const stop=e=>e.preventDefault();
+    el.addEventListener('touchstart',stop,{passive:false});
+    return()=>el.removeEventListener('touchstart',stop);
+  },[]);
+  function startDrag(e){
+    e.stopPropagation();
+    if(e.currentTarget.setPointerCapture)e.currentTarget.setPointerCapture(e.pointerId);
+    setDrag(true);moveTo(unitsAt(e));
+  }
+  function onMove(e){if(drag)moveTo(unitsAt(e));}
+  function endDrag(){setDrag(false);}
+  // the grid itself: a mouse drags from anywhere; a finger taps (so the page can still scroll)
+  function gridDown(e){
+    if(e.pointerType==='mouse'){startDrag(e);return;}
+    tapRef.current={x:e.clientX,y:e.clientY};
+  }
+  function gridUp(e){
+    if(drag){endDrag();return;}
+    const t=tapRef.current;tapRef.current=null;
+    if(t&&Math.hypot(e.clientX-t.x,e.clientY-t.y)<10)moveTo(unitsAt(e));
+  }
+  function onKey(e){
+    const d={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+    if(!d)return;setFocus(true);
+    e.preventDefault();
+    setPt(o=>({x:clamp(o.x+d[0]),y:clamp(o.y+d[1])}));
+  }
+  const [sx,sy]=toSvg(pt.x,pt.y);
+  const [ox,oy]=toSvg(0,0);
+  const size=SVG_W-2*PAD;
+  const label=`(${fmtN(pt.x)}, ${fmtN(pt.y)})`;
+  const lblX=pt.x<=3?sx+42:sx-42;          // keep the point's label inside the drawing
+  const lblY=pt.y>=7?sy+28:sy-16;
+  const ltr={direction:'ltr',unicodeBidi:'bidi-override'};
+  return(
+    <>
+      <div className="svg-wrap lf-drag" style={{marginTop:10}}>
+        <Grid axisNames={[null,null]}>
+          <ColoredAxes/>
+          <rect x={PAD} y={PAD} width={size} height={size} fill="transparent" style={{cursor:drag?'grabbing':'pointer'}}
+            onPointerDown={gridDown} onPointerMove={onMove} onPointerUp={gridUp}
+            onPointerCancel={()=>{tapRef.current=null;endDrag();}}/>
+          <g pointerEvents="none">
+            {pt.x!==0&&<line x1={sx} y1={sy} x2={sx} y2={oy} stroke={AX_X} strokeWidth={2} strokeDasharray="5,4"/>}
+            {pt.y!==0&&<line x1={sx} y1={sy} x2={ox} y2={sy} stroke={AX_Y} strokeWidth={2} strokeDasharray="5,4"/>}
+            {pt.x!==0&&<>
+              <rect x={sx-14} y={oy+(pt.y<0?-26:6)} width={28} height={19} rx={6} fill={AX_X}/>
+              <text x={sx} y={oy+(pt.y<0?-12:20)} textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff" stroke="none" style={ltr}>{fmtN(pt.x)}</text>
+            </>}
+            {pt.y!==0&&<>
+              <rect x={ox+(pt.x<0?6:-34)} y={sy-9.5} width={28} height={19} rx={6} fill={AX_Y}/>
+              <text x={ox+(pt.x<0?20:-20)} y={sy+4.5} textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff" stroke="none" style={ltr}>{fmtN(pt.y)}</text>
+            </>}
+            <text x={lblX} y={lblY} textAnchor="middle" fontSize="15" fontWeight="700" fill="#134e4a"
+              stroke="#fff" strokeWidth={4} paintOrder="stroke" style={ltr}>{label}</text>
+          </g>
+          <g ref={handleRef} tabIndex={0} role="application" aria-label={`נקודה שאפשר להזיז: ${label}. מזיזים בחיצים.`}
+            onPointerDown={startDrag} onPointerMove={onMove} onPointerUp={endDrag} onPointerCancel={endDrag}
+            onKeyDown={onKey} onFocus={e=>{let v=true;try{v=e.currentTarget.matches(':focus-visible');}catch(_){}setFocus(v);}} onBlur={()=>setFocus(false)}
+            className="lf-handle" style={{cursor:drag?'grabbing':'grab',touchAction:'none',outline:'none'}}>
+            <circle cx={sx} cy={sy} r={26} fill="#0d9488" fillOpacity={drag?0.16:0.001}/>
+            {!drag&&<circle className="lf-ring" cx={sx} cy={sy} r={14} fill="none" stroke="#0d9488" strokeWidth={2}/>}
+            {focus&&<circle cx={sx} cy={sy} r={18} fill="none" stroke="#134e4a" strokeWidth={2} strokeDasharray="3,3"/>}
+            <circle cx={sx} cy={sy} r={drag?11:9} fill="#0d9488" stroke="#fff" strokeWidth={3}/>
+          </g>
+        </Grid>
+      </div>
+      <div className="lf-readout" aria-live="polite">
+        <div className="lf-eq" dir="ltr">
+          <span className="lf-par">(</span><i style={{color:AX_X}}>x</i><span className="lf-par">,</span><i style={{color:AX_Y}}>y</i><span className="lf-par">)</span>
+          <span className="lf-op">=</span>
+          <span className="lf-par">(</span><b style={{color:AX_X}}>{fmtN(pt.x)}</b><span className="lf-par">,</span><b style={{color:AX_Y}}>{fmtN(pt.y)}</b><span className="lf-par">)</span>
+        </div>
+        <div className="lf-where">{quadOf(pt.x,pt.y)}</div>
+      </div>
+    </>
+  );
+}
+
 function Chapter0(){
   const [activeQuad,setActiveQuad]=useState(null);
   const quadInfo=QUAD_INFO.find(q=>q.id===activeQuad);
-  const examplePt={x:4,y:3};
+  const [ox,oy]=toSvg(0,0);
 
   return(
     <div className="card">
@@ -311,7 +455,25 @@ function Chapter0(){
       </div>
 
       <div style={{marginBottom:26}}>
-        <div className="sec-title">2. הרביעים ומספורם</div>
+        <div className="sec-title">2. הצירים המקובלים — x ו-y</div>
+        <div className="def-box">
+          במתמטיקה נהוג לתת לשני הצירים הכלליים שמות קבועים:
+          הציר האופקי נקרא <strong dir="ltr" style={{color:AX_X}}>ציר x</strong>, והציר האנכי נקרא <strong dir="ltr" style={{color:AX_Y}}>ציר y</strong>.
+          שני הצירים נפגשים ב<strong>ראשית הצירים</strong>.
+          מכאן ואילך נשתמש תמיד בשמות אלה.
+        </div>
+        <div className="svg-wrap" style={{marginTop:10}}>
+          <Grid axisNames={[null,null]}>
+            <ColoredAxes/>
+            <circle cx={ox} cy={oy} r={6} fill="#134e4a" stroke="#fff" strokeWidth={2}/>
+            <text x={ox-52} y={oy+36} textAnchor="middle" fontSize="13" fontWeight="700" fill="#134e4a"
+              stroke="#f0fdfa" strokeWidth={4} paintOrder="stroke">ראשית הצירים</text>
+          </Grid>
+        </div>
+      </div>
+
+      <div style={{marginBottom:26}}>
+        <div className="sec-title">3. הרביעים ומספורם</div>
         <div className="def-box">
           שני הצירים מחלקים את המישור לארבעה אזורים, הנקראים <strong>רביעים</strong>.
           ממספרים אותם בספרות רומיות I–IV, תוך התקדמות נגד כיוון השעון החל מהרביע הימני-העליון.
@@ -319,41 +481,28 @@ function Chapter0(){
         </div>
         <div className="svg-wrap" style={{marginTop:10}}>
           <Grid axisNames={[null,null]} hideNumbers>
+            <ColoredAxes/>
             <QuadrantsOverlay active={activeQuad} onClick={setActiveQuad}/>
           </Grid>
         </div>
-        <div className="def-box" style={{marginTop:8}}>
-          {quadInfo?`רביע ${quadInfo.roman} — סימני הערכים: ${quadInfo.sign} (${quadInfo.desc})`:'לחצו על רביע באיור'}
-        </div>
-      </div>
-
-      <div style={{marginBottom:26}}>
-        <div className="sec-title">3. נקודה — זוג סדור</div>
-        <div className="def-box">
-          כל נקודה במערכת הצירים מתוארת על ידי <strong>זוג סדור</strong> של שני ערכים (a, b):
-          הערך הראשון מציין את המיקום לאורך הציר האופקי, והערך השני את המיקום לאורך הציר האנכי.
-          הסדר חשוב — (a, b) הוא בדרך כלל שונה מ-(b, a).
-        </div>
-        <div className="svg-wrap" style={{marginTop:10}}>
-          <Grid axisNames={[null,null]}>
-            <PointGuides x={examplePt.x} y={examplePt.y}/>
-            <DotPoint x={examplePt.x} y={examplePt.y} r={7} label={`(${examplePt.x}, ${examplePt.y})`}/>
-          </Grid>
+        <div className="def-box lf-quad-info" style={{marginTop:8}}>
+          {quadInfo?<>
+            <div><strong>רביע <span dir="ltr">{quadInfo.roman}</span></strong> — סימני הערכים: <XYPair vx={quadInfo.sx} vy={quadInfo.sy}/></div>
+            <div>{quadInfo.desc}</div>
+          </>:'לחצו על רביע באיור'}
         </div>
       </div>
 
       <div>
-        <div className="sec-title">הצירים המקובלים — x ו-y</div>
+        <div className="sec-title">4. נקודה — זוג סדור</div>
         <div className="def-box">
-          במתמטיקה נהוג לתת לשני הצירים הכלליים שמות קבועים:
-          הציר האופקי נקרא <strong dir="ltr">ציר x</strong>, והציר האנכי נקרא <strong dir="ltr">ציר y</strong>.
-          מכאן ואילך נשתמש תמיד בשמות אלה.
+          כל נקודה במערכת הצירים מתוארת על ידי <strong>זוג סדור</strong> של שני ערכים <span className="lf-m" dir="ltr">(<i style={{color:AX_X}}>x</i>, <i style={{color:AX_Y}}>y</i>)</span>:
+          הערך הראשון הוא <strong style={{color:AX_X}}>שיעור ה-x</strong> — המיקום לאורך ציר x,
+          והערך השני הוא <strong style={{color:AX_Y}}>שיעור ה-y</strong> — המיקום לאורך ציר y.
+          הסדר חשוב — <span className="lf-m" dir="ltr">(a, b)</span> הוא בדרך כלל שונה מ-<span className="lf-m" dir="ltr">(b, a)</span>.
         </div>
-        <div className="svg-wrap" style={{marginTop:10}}>
-          <Grid>
-            <QuadrantsOverlay active={null}/>
-          </Grid>
-        </div>
+        <div className="lf-try">גררו את הנקודה (או לחצו על מקום בשריג) וראו את הזוג הסדור שלה משתנה.</div>
+        <DragPointPlay/>
       </div>
     </div>
   );
