@@ -3781,6 +3781,18 @@
       "old": "    <div className=\"hint\">מה הקשר בין ∠{data.pair[0]+1} ל-∠{data.pair[1]+1}?</div>\n",
       "new": "    <div className=\"hint\">מה הקשר בין <Ang n={data.pair[0]+1}/> ל-<Ang n={data.pair[1]+1}/>?</div>\n",
       "count": 1
+    },
+    {
+      "why": "Abed 2026-11-28 (board #101/#103 follow-up): task shown as נתון / מצאו rows, answer box labelled with its angle, clearer angle sign",
+      "old": "    <div className=\"hint\"><Mx><Ang n={data.givenIdx+1}/> = {data.givenVal}°</Mx>. מצאו את <Ang n={data.askIdx+1}/></div>\n    {!done&&<div className=\"ans-row\">\n      <input value={val} onChange={e=>{setVal(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:70}}/>\n      <span>°</span>\n",
+      "new": "    <Task given={<Mx><Ang n={data.givenIdx+1}/> = {data.givenVal}°</Mx>} find={<Mx><Ang n={data.askIdx+1}/> = <b className=\"ap-q\">?</b></Mx>}/>\n    {!done&&<div className=\"ans-row ap-ans\">\n      <span className=\"ap-ans-field\" dir=\"ltr\"><span className=\"ap-m\"><Ang n={data.askIdx+1}/> =</span>\n      <input value={val} onChange={e=>{setVal(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:70}} aria-label=\"גודל הזווית\"/>\n      <span>°</span></span>\n",
+      "count": 1
+    },
+    {
+      "why": "Abed 2026-11-28 (board #101/#103 follow-up): task shown as נתון / מצאו rows, answer box labelled with its angle, clearer angle sign",
+      "old": "    {phase==='write'&&<>\n      <div className=\"hint\">כתבו משוואה מתאימה למציאת x</div>\n      <div className=\"ans-row\">\n        <input value={eqInput} onChange={e=>{setEqInput(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&checkWrite()} style={{width:180}}/>\n        <button className=\"btn bp\" onClick={checkWrite}>✓ בדוק</button>\n      </div>\n      <Fb fb={fb}/>\n    </>}\n    {phase==='solve'&&<>\n      <div className=\"step-done\">✓ המשוואה נכתבה נכון</div>\n      <div className=\"hint\">פתרו את המשוואה</div>\n      <EqSolverBox key={`${data.expr1.a},${data.expr1.b},${data.expr2.a},${data.expr2.b},${config.rule}`}\n",
+      "new": "    <Task given={[<Mx><Ang n={data.pair[0]+1}/> = ({fmtExpr(data.expr1)})°</Mx>,<Mx><Ang n={data.pair[1]+1}/> = ({fmtExpr(data.expr2)})°</Mx>]} find={<>את <Mx>x</Mx> ואת הזוויות</>}/>\n    {phase==='write'&&<>\n      <div className=\"hint\">כתבו משוואה מתאימה למציאת x</div>\n      <div className=\"ans-row\">\n        <input value={eqInput} onChange={e=>{setEqInput(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&checkWrite()} style={{width:180}}/>\n        <button className=\"btn bp\" onClick={checkWrite}>✓ בדוק</button>\n      </div>\n      <Fb fb={fb}/>\n    </>}\n    {phase==='solve'&&<>\n      <div className=\"step-done\">✓ המשוואה נכתבה נכון</div>\n      <div className=\"hint\">פתרו את המשוואה</div>\n      <EqSolverBox key={`${data.expr1.a},${data.expr1.b},${data.expr2.a},${data.expr2.b},${config.rule}`}\n",
+      "count": 1
     }
   ]
 }

@@ -104,15 +104,26 @@ export function ParallelTicks({ x, y, color }) {
 /** The classroom angle sign. */
 export function AngleSign() {
   return (
-    <svg className="ap-sign" viewBox="0 0 20 14" data-mp-keep="" role="img" aria-label="זווית" focusable="false">
-      <path d="M16.5 2.2L3.5 12.3h14" />
-      <path d="M9.6 12.3a7.4 7.4 0 0 0-1.7-3.4" />
+    <svg className="ap-sign" viewBox="0 0 20 16" data-mp-keep="" role="img" aria-label="זווית" focusable="false">
+      <path d="M17 2L3 14h15" />
+      <path d="M13 14A10 10 0 0 0 10.6 7.5" />
     </svg>
   );
 }
 /** "∢n" as one left-to-right island. */
 export function Ang({ n }) {
   return <span className="ap-m"><AngleSign />{n}</span>;
+}
+/** The task in two ordered rows (Abed 2026-11-28: "the given and the question are stuck together"):
+    נתון: <given>   /   מצאו: <find>. given may be a list (each item its own island). */
+export function Task({ given, find }) {
+  const gs = Array.isArray(given) ? given : [given];
+  return (
+    <div className="ap-task">
+      <div className="ap-task-row"><span className="ap-task-lbl">נתון</span><span className="ap-task-vals">{gs.map((g, i) => <span key={i} className="ap-task-val">{g}</span>)}</span></div>
+      <div className="ap-task-row is-find"><span className="ap-task-lbl">מצאו</span><span className="ap-task-vals"><span className="ap-task-val">{find}</span></span></div>
+    </div>
+  );
 }
 /** A left-to-right maths island ("∢1 = 105°", "∢1 + ∢2 = 180°"). */
 export function Mx({ children }) {

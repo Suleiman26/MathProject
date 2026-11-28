@@ -7,7 +7,7 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // Display only (fixes board #101 + #103): the drawings' marks and labels, the classroom angle sign, the
 // animated vertical-angles figure. No maths in these files.
-import { AngleMark, AngleTag, ParallelTicks, Ang, Mx, HL, SEL, sectorPath } from './kit';
+import { AngleMark, AngleTag, ParallelTicks, Ang, Mx, Task, HL, SEL, sectorPath } from './kit';
 import VerticalSpin from './VerticalSpin';
 // ===== BEGIN ORIGINAL =====
 
@@ -389,10 +389,11 @@ function RelationNumeric({config}){
   const Diagram=config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;
   return <div className="step-card">
     <div className="svg-wrap"><Diagram highlight={data.pair} showValues={showValues} onlyIndices={config.diagram==='two'?data.pair:undefined}/></div>
-    <div className="hint"><Mx><Ang n={data.givenIdx+1}/> = {data.givenVal}°</Mx>. מצאו את <Ang n={data.askIdx+1}/></div>
-    {!done&&<div className="ans-row">
-      <input value={val} onChange={e=>{setVal(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:70}}/>
-      <span>°</span>
+    <Task given={<Mx><Ang n={data.givenIdx+1}/> = {data.givenVal}°</Mx>} find={<Mx><Ang n={data.askIdx+1}/> = <b className="ap-q">?</b></Mx>}/>
+    {!done&&<div className="ans-row ap-ans">
+      <span className="ap-ans-field" dir="ltr"><span className="ap-m"><Ang n={data.askIdx+1}/> =</span>
+      <input value={val} onChange={e=>{setVal(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:70}} aria-label="גודל הזווית"/>
+      <span>°</span></span>
       <button className="btn bp" onClick={check}>✓ בדוק</button>
     </div>}
     {fb==='err'&&<Fb fb={fb}/>}
@@ -441,6 +442,7 @@ function RelationEquation({config}){
   diagramLabels[data.pair[1]]=`(${fmtExpr(data.expr2)})°`;
   return <div className="step-card">
     <div className="svg-wrap"><Diagram highlight={data.pair} labels={diagramLabels}/></div>
+    <Task given={[<Mx><Ang n={data.pair[0]+1}/> = ({fmtExpr(data.expr1)})°</Mx>,<Mx><Ang n={data.pair[1]+1}/> = ({fmtExpr(data.expr2)})°</Mx>]} find={<>את <Mx>x</Mx> ואת הזוויות</>}/>
     {phase==='write'&&<>
       <div className="hint">כתבו משוואה מתאימה למציאת x</div>
       <div className="ans-row">

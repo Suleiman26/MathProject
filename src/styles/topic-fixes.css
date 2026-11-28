@@ -1359,7 +1359,21 @@ html[data-page="angles-parallel"] #root .ap-fig { display: block; width: 100%; h
 html[data-page="angles-parallel"] #root .ap-fig-par { max-width: 400px; }
 html[data-page="angles-parallel"] #root .ap-fig text { font-family: inherit; letter-spacing: 0; word-spacing: 0; }
 html[data-page="angles-parallel"] #root .ap-m { display: inline-block; direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: tabular-nums; }
-html[data-page="angles-parallel"] #root .ap-sign { display: inline-block; width: 1.03em; height: .72em; vertical-align: baseline; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; margin-inline: .02em .1em; }
+/* the angle sign: as tall as a capital, a clearly visible arc (Abed 2026-11-28: "the sign is still not clear") */
+html[data-page="angles-parallel"] #root .ap-sign { display: inline-block; width: 1.05em; height: .84em; vertical-align: -.04em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; margin-inline: 0 .14em; }
+/* the task, read in order: picture → נתון → מצאו → the answer box (Abed 2026-11-28: "the given and the question are stuck together") */
+html[data-page="angles-parallel"] #root .ap-task { display: grid; gap: 10px; width: min(100%, 360px); margin: 18px auto 16px; }
+html[data-page="angles-parallel"] #root .ap-task-row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: #f5f7fa; border: 1px solid #e3e8ef; }
+html[data-page="angles-parallel"] #root .ap-task-row.is-find { background: #fffaf0; border-color: #f6d79b; }
+html[data-page="angles-parallel"] #root .ap-task-lbl { justify-self: start; font-size: .82rem; font-weight: 700; line-height: 1; padding: 6px 10px; border-radius: 999px; background: #fff; color: #475569; border: 1px solid #e3e8ef; }
+html[data-page="angles-parallel"] #root .is-find .ap-task-lbl { color: #b45309; border-color: #f6d79b; }
+html[data-page="angles-parallel"] #root .ap-task-vals { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: flex-start; }
+html[data-page="angles-parallel"] #root .ap-task-val { font-size: 1.22rem; font-weight: 700; color: #1e293b; line-height: 1.5; }
+html[data-page="angles-parallel"] #root .ap-task-val .ap-m { font-size: 1.05em; }
+html[data-page="angles-parallel"] #root .ap-q { color: #b45309; font-weight: 800; }
+html[data-page="angles-parallel"] #root .ap-ans { margin-top: 4px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+html[data-page="angles-parallel"] #root .ap-ans-field { display: inline-flex; direction: ltr; unicode-bidi: isolate; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 700; color: #1e293b; }
+html[data-page="angles-parallel"] #root .ap-task + .hint { margin-top: 0; }
 html[data-page="angles-parallel"] #root .ap-spin { display: grid; justify-items: center; gap: 4px; width: 100%; }
 html[data-page="angles-parallel"] #root .ap-replay { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 14px; border-radius: 999px; border: 1.5px solid #fcd34d; background: #fffbeb; color: #92400e; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 260ms ease-out, transform 260ms ease-out, visibility 0s linear 260ms; }
 html[data-page="angles-parallel"] #root .ap-replay.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 260ms ease-out, transform 260ms ease-out, visibility 0s; }
