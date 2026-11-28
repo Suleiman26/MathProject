@@ -1401,8 +1401,7 @@ html[data-page="angles-parallel"] #root .ap-replay svg { width: 16px; height: 16
 
 /* ── linear-function ch0 (fixes board #107): x/y pairs left-to-right, live ordered pair ── */
 @layer page {
-  html[data-page="linear-function"] #root :is(.lf-pair, .lf-m, .lf-eq) { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
-  html[data-page="linear-function"] #root .lf-m { display: inline-block; font-weight: 700; color: var(--ink, #134e4a); }
+  html[data-page="linear-function"] #root :is(.lf-pair, .lf-eq) { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
   html[data-page="linear-function"] #root :is(.lf-m, .lf-eq) i { font-family: 'Times New Roman', Georgia, serif; font-style: italic; font-weight: 700; }
   html[data-page="linear-function"] #root .lf-pair { display: inline-flex; align-items: flex-end; gap: 3px; vertical-align: -0.35em; font-weight: 700; color: var(--ink, #134e4a); }
   html[data-page="linear-function"] #root .lf-pair .lf-c { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; min-width: 0.9em; }
@@ -1441,9 +1440,76 @@ html[data-page="angles-parallel"] #root .ap-replay svg { width: 16px; height: 16
   }
   html[data-page="linear-function"] #root .lf-zoom-reset:focus-visible { outline: 3px solid #5eead4; outline-offset: 2px; }
   @keyframes lf-pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
-  html[data-page="linear-function"] #root .lf-zoom-hint { display: none; text-align: center; font-size: .85rem; color: var(--ink-3, #64748b); margin: -6px 0 8px; }
-  @media (pointer: coarse) { html[data-page="linear-function"] #root .lf-zoom-hint { display: block; } }
+  /* phones: a small magnifier in the corner says "you can pinch this" (the reset button takes its place) */
+  html[data-page="linear-function"] #root .lf-zoom-ico { display: none; position: absolute; top: 8px; left: 8px; width: 30px; height: 30px; border-radius: 999px; align-items: center; justify-content: center; color: #0f766e; background: rgba(255, 255, 255, .85); border: 1px solid #ccfbf1; pointer-events: none; }
+  @media (pointer: coarse) { html[data-page="linear-function"] #root .lf-zoom-ico { display: inline-flex; } }
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-page="linear-function"] #root .lf-zoom-reset { animation: none; }
+}
+
+/* ── linear-function, whole topic (fixes board #112, #113): math inside Hebrew always
+   left-to-right, the task read in order (picture → נתון → מצאו → labelled boxes) ── */
+@layer page {
+  /* a point / a short formula: its own left-to-right island; the order of its
+     characters can never be turned around by the Hebrew around it */
+  html[data-page="linear-function"] #root :is(.lf-pt, .lf-m) {
+    display: inline-block; direction: ltr; unicode-bidi: bidi-override; unicode-bidi: isolate-override;
+    white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; font-weight: 700; color: inherit;
+  }
+  html[data-page="linear-function"] #root .lf-pt.lf-c-a { color: #0d9488; }
+  html[data-page="linear-function"] #root .lf-pt.lf-c-b { color: #7c3aed; }
+  html[data-page="linear-function"] #root .lf-m sub { font-size: .7em; vertical-align: -.25em; line-height: 0; }
+  html[data-page="linear-function"] #root .lf-eqbig { font-size: 1.25em; }
+  /* real fractions */
+  html[data-page="linear-function"] #root .lf-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.25; margin: 0 3px; }
+  html[data-page="linear-function"] #root .lf-frac > .lf-fn { padding: 0 6px 3px; border-bottom: 2px solid currentColor; }
+  html[data-page="linear-function"] #root .lf-frac > .lf-fd { padding: 3px 6px 0; }
+  html[data-page="linear-function"] #root .lf-formula { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; direction: ltr; unicode-bidi: isolate; margin: 10px auto; font-size: 1.25rem; font-weight: 700; color: var(--ink, #134e4a); font-variant-numeric: lining-nums; }
+  html[data-page="linear-function"] #root :is(.lf-formula, .lf-ansrow, .lf-fields) i { font-family: 'Times New Roman', Georgia, serif; font-style: italic; font-weight: 700; font-size: 1.15em; }
+  html[data-page="linear-function"] #root .lf-op { margin: 0 6px; color: var(--ink-3, #64748b); font-weight: 500; }
+  /* the task rows */
+  html[data-page="linear-function"] #root .task-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  html[data-page="linear-function"] #root .lf-score { font-size: .82rem; font-weight: 700; color: #0f766e; background: #ccfbf1; border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
+  html[data-page="linear-function"] #root .lf-task { display: grid; gap: 10px; width: min(100%, 460px); margin: 14px auto 16px; }
+  html[data-page="linear-function"] #root .lf-task-row { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: #f5f7fa; border: 1px solid #e3e8ef; }
+  html[data-page="linear-function"] #root .lf-task-row.is-find { background: #fffaf0; border-color: #f6d79b; }
+  html[data-page="linear-function"] #root .lf-task-lbl { justify-self: start; font-size: .82rem; font-weight: 700; line-height: 1; padding: 6px 10px; border-radius: 999px; background: #fff; color: #475569; border: 1px solid #e3e8ef; }
+  html[data-page="linear-function"] #root .is-find .lf-task-lbl { color: #b45309; border-color: #f6d79b; }
+  html[data-page="linear-function"] #root .lf-task-vals { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 1.05rem; font-weight: 600; color: #1e293b; line-height: 1.6; }
+  html[data-page="linear-function"] #root .lf-task-vals .lf-pt { font-size: 1.15em; }
+  @media (max-width: 480px) {
+    /* phones: the label sits above its line, so the line gets the full width */
+    html[data-page="linear-function"] #root .lf-task-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 10px 14px 12px; }
+  }
+  html[data-page="linear-function"] #root .lf-task-note { font-size: .9rem; color: #0f766e; background: #f0fdfa; border: 1px dashed #99f6e4; border-radius: 12px; padding: 8px 12px; text-align: center; line-height: 1.5; }
+  html[data-page="linear-function"] #root .lf-part { font-weight: 700; color: #134e4a; margin: 4px 0 8px; }
+  html[data-page="linear-function"] #root .lf-center { justify-content: center; }
+  /* ch1: one row per point, "A ( [x] , [y] )" with x / y under the boxes */
+  html[data-page="linear-function"] #root .lf-answers { display: grid; gap: 10px; justify-items: center; margin-bottom: 10px; }
+  html[data-page="linear-function"] #root .lf-ptrow { display: inline-flex; align-items: flex-start; gap: 6px; direction: ltr; unicode-bidi: isolate; padding: 10px 14px; border-radius: 16px; border: 1.5px solid #e3e8ef; background: #fff; font-size: 1.35rem; font-weight: 700; color: #134e4a; }
+  html[data-page="linear-function"] #root .lf-ptrow.is-ok { border-color: #22c55e; background: #f0fdf4; }
+  html[data-page="linear-function"] #root .lf-ptrow.is-bad { border-color: #ef4444; background: #fef2f2; }
+  html[data-page="linear-function"] #root .lf-ptrow > :is(.lf-par, .lf-ptname, .lf-mark) { line-height: 48px; }
+  html[data-page="linear-function"] #root .lf-ptname { min-width: 1.2em; font-size: 1.1em; }
+  html[data-page="linear-function"] #root .lf-ptrow.is-ok .lf-mark { color: #16a34a; }
+  html[data-page="linear-function"] #root .lf-ptrow.is-bad .lf-mark { color: #dc2626; }
+  html[data-page="linear-function"] #root .lf-cell { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+  html[data-page="linear-function"] #root .lf-cell input { width: 64px; min-width: 0; height: 48px; font-size: 1.2rem; }
+  html[data-page="linear-function"] #root .lf-cell i { font-family: 'Times New Roman', Georgia, serif; font-size: .8rem; font-weight: 700; }
+  /* "m = [ ]  b = [ ]" */
+  html[data-page="linear-function"] #root .lf-fields { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 26px; direction: ltr; unicode-bidi: isolate; margin: 6px 0 12px; }
+  html[data-page="linear-function"] #root .lf-field { display: inline-flex; align-items: center; font-size: 1.3rem; font-weight: 700; color: #134e4a; }
+  html[data-page="linear-function"] #root .lf-field input { width: 84px; height: 48px; font-size: 1.2rem; }
+  /* slope: "m = [Δy] over [Δx] = [m]" */
+  html[data-page="linear-function"] #root .lf-slope .lf-formula { font-size: 1.05rem; color: #475569; margin-top: 4px; }
+  html[data-page="linear-function"] #root .lf-ansrow { display: flex; align-items: center; justify-content: center; gap: 4px; direction: ltr; unicode-bidi: isolate; font-size: 1.35rem; font-weight: 700; color: #134e4a; margin: 6px 0 12px; }
+  html[data-page="linear-function"] #root .lf-frac-in > .lf-fn { padding: 0 2px 6px; border-bottom-width: 2.5px; }
+  html[data-page="linear-function"] #root .lf-frac-in > .lf-fd { padding: 6px 2px 0; }
+  html[data-page="linear-function"] #root .lf-ansrow input { width: 76px; min-width: 0; height: 46px; font-size: 1.2rem; }
+  html[data-page="linear-function"] #root .lf-ansrow input.lf-m-in { width: 84px; }
+  html[data-page="linear-function"] #root .feedback .lf-frac { font-size: .95em; }
+  /* ch9/ch10 "y − [y₁] = [m] · (x − [x₁])": on a narrow phone it breaks only at the "=" */
+  html[data-page="linear-function"] #root .lf-side { display: inline-flex; align-items: flex-start; gap: 6px; white-space: nowrap; }
+  html[data-page="linear-function"] #root .lf-side > span { line-height: 48px; }
 }
