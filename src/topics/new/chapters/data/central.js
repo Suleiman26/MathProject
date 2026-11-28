@@ -1,12 +1,226 @@
-/* ממוצע, חציון, שכיח וטווח (כיתה ח׳) — board #84 */
+/* מדדים סטטיסטיים: שכיח, ממוצע, חציון וטווח (כיתה ח׳) — board #84.
+   Fixes board #105 (Sulaiman 2026-11-28): the chapter is "מדדים סטטיסטיים" with four measures in this
+   order, a practice part for each one (chapter.parts, see ../../core.js), new mode practice (a table, a bar
+   chart, a picture of a population, a list of numbers or of names) and the mean of a frequency table
+   (salaries and other contexts: multiply each value by its frequency instead of adding one by one). */
 import { num, round } from '../../core.js';
-import { split } from './util.js';
+import { split, th, COL, COLS } from './util.js';
+import { VARS, SURVEYS } from './frequency.js';
 
 const W = { 3: 'שלושה', 4: 'ארבעה', 5: 'חמישה', 6: 'שישה' };
 const sumOf = (xs) => xs.reduce((s, v) => s + v, 0);
 const oneDecimal = (v) => Math.abs(v - round(v, 1)) < 1e-9;
 /* independent check of a mean: the deviations from it cancel out */
 const balances = (xs, m) => Math.abs(xs.reduce((s, v) => s + (v - m), 0)) < 1e-6;
+/** a number as math text with a thousands separator: 12000 → "12,000", 7.5 → "7.5" */
+const big = (v) => (Number.isInteger(v) && Math.abs(v) >= 1000 ? th(v) : num(v));
+
+/* ── mode (board #105): the value that appears most often, always exactly one ── */
+const tallyOf = (xs) => { const m = new Map(); for (const v of xs) m.set(v, (m.get(v) || 0) + 1); return m; };
+/** all the modes of a list, by counting one by one (used by verify) */
+function modesOf(xs) {
+  const m = tallyOf(xs); let top = 0;
+  m.forEach((c) => { if (c > top) top = c; });
+  return [...m.keys()].filter((k) => m.get(k) === top);
+}
+/** k frequencies (each ≥ min) that add up to N, with exactly one largest */
+function oneTop(R, N, k, min = 1) {
+  for (let t = 0; t < 500; t++) {
+    const f = split(R, N, k, min), s = [...f].sort((a, b) => b - a);
+    if (s[0] > s[1]) return f;
+  }
+  const base = Math.floor((N - 1) / k), f = Array(k).fill(base);
+  f[0] += N - base * k;
+  return f;
+}
+const cell = (x) => (typeof x === 'number' ? `[[${x}]]` : x);
+const times = (n) => (n === 1 ? 'פעם אחת' : n === 2 ? 'פעמיים' : `[[${n}]] פעמים`);
+const QUANT = VARS.filter((c) => c.vals.every((x) => typeof x === 'number'));
+const NOMINAL = VARS.filter((c) => c.vals.every((x) => typeof x === 'string'));
+/* a story with 4 answers: { ask, who, head, vals }, from the surveys of chapter 1 */
+const fromVar = (c) => ({ ask: c.ask, who: c.who, head: c.v, vals: c.vals });
+const fromSurvey = (c) => ({ ask: c.ask, who: c.who, head: c.head, vals: c.cats });
+const VALUE_NOT_COUNT = 'שימו לב: השכיח הוא הערך עצמו, לא מספר הפעמים שהוא מופיע.';
+
+/** the question about one mode: a number box (and how often it appears) for numbers, options for names */
+function askMode(vals, f, i) {
+  const mode = vals[i], top = f[i];
+  if (typeof mode === 'number') {
+    return { rows: [{ label: 'השכיח:', parts: [{ ans: mode }] }, { label: 'כמה פעמים הוא מופיע?', parts: [{ ans: top }] }] };
+  }
+  return { choices: { options: [...vals], correct: i } };
+}
+/** checks a mode question against the full list of data */
+function checkMode(q, raw) {
+  const ms = modesOf(raw);
+  if (ms.length !== 1) return 'the mode is not unique';
+  const mode = ms[0], count = raw.filter((x) => x === mode).length;
+  if (typeof mode === 'number') {
+    if (!q.rows) return 'a number mode needs an answer box';
+    if (q.rows[0].parts[0].ans !== mode) return `mode should be ${mode}`;
+    if (q.rows[1] && q.rows[1].parts[0].ans !== count) return 'the count of the mode is wrong';
+    if (q.rows[1] && count === mode) return 'the count equals the mode (the wrong method would pass)';
+    return true;
+  }
+  const { options, correct } = q.choices;
+  if (options[correct] !== mode) return `mode should be ${mode}`;
+  if ([...new Set(raw)].sort().join() !== [...options].sort().join()) return 'the options are not the answers of the data';
+  return true;
+}
+
+/* (a) a frequency table → the mode */
+const modeTable = {
+  id: 'mode-table',
+  make(R) {
+    const ctx = fromVar(R.pick(R.bool() ? QUANT : NOMINAL)), N = R.pick([20, 24, 25, 30]);
+    const quant = typeof ctx.vals[0] === 'number';
+    let f, i;
+    do { f = oneTop(R, N, 4); i = f.indexOf(Math.max(...f)); } while (new Set(f).size < 3 || (quant && f[i] === ctx.vals[i]));
+    const mode = ctx.vals[i];
+    return {
+      tag: quant ? 'שכיח מטבלה (משתנה כמותי)' : 'שכיח מטבלה (משתנה שמי)',
+      text: `${ctx.ask}. התשובות של [[${N}]] ${ctx.who} מסוכמות בטבלת השכיחויות. ${quant ? 'מהו השכיח, וכמה פעמים הוא מופיע?' : 'מהו השכיח?'}`,
+      fig: { type: 'table', head: [ctx.head, 'שכיחות'], rows: ctx.vals.map((x, n) => [cell(x), `[[${f[n]}]]`]) },
+      ...askMode(ctx.vals, f, i),
+      hint: `השכיח הוא הערך שהשכיחות שלו הכי גדולה. ${quant ? `הוא נמצא בעמודה "${ctx.head}". ${VALUE_NOT_COUNT}` : 'מחפשים בעמודת השכיחות את המספר הגדול ביותר.'}`,
+      steps: [
+        `השכיחות הגדולה ביותר בטבלה היא [[${f[i]}]].`,
+        `היא שייכת לתשובה ${cell(mode)}, ולכן השכיח הוא ${cell(mode)}.`,
+        quant ? `[[${f[i]}]] הוא מספר הפעמים שהשכיח מופיע. הוא לא השכיח עצמו.` : `כלומר, הכי הרבה ${ctx.who} ענו ${mode}.`,
+      ],
+      data: { vals: ctx.vals, f },
+    };
+  },
+  verify(q) {
+    const { vals, f } = q.data;
+    if (q.fig.rows.some((r, n) => r[0] !== cell(vals[n]) || r[1] !== `[[${f[n]}]]`)) return 'the table does not match the data';
+    return checkMode(q, vals.flatMap((v, n) => Array(f[n]).fill(v)));
+  },
+};
+
+/* (b) a bar chart → the mode */
+const modeBars = {
+  id: 'mode-bars',
+  make(R) {
+    const ctx = R.bool() ? fromVar(R.pick(QUANT)) : fromSurvey(R.pick(SURVEYS)), k = R.pick([1, 2, 5]);
+    const quant = typeof ctx.vals[0] === 'number';
+    let f, i;
+    do {
+      f = ctx.vals.map(() => k * R.int(1, 5)); i = f.indexOf(Math.max(...f));
+    } while (new Set(f).size < 3 || f.filter((v) => v === f[i]).length > 1 || (quant && f[i] === ctx.vals[i]));
+    const mode = ctx.vals[i];
+    return {
+      tag: 'שכיח מדיאגרמת עמודות',
+      text: `${ctx.ask}. התוצאות מוצגות בדיאגרמת העמודות. ${quant ? 'מהו השכיח, וכמה פעמים הוא מופיע?' : 'מהו השכיח?'}`,
+      fig: { type: 'bars', bars: ctx.vals.map((x, n) => ({ label: x, value: f[n] })), max: 5 * k, hideValues: true, xLabel: ctx.head, yLabel: 'שכיחות', alt: 'דיאגרמת עמודות של תוצאות הסקר' },
+      ...askMode(ctx.vals, f, i),
+      hint: `השכיח הוא הערך שמתחת לעמודה הגבוהה ביותר.${quant ? ' כמה פעמים הוא מופיע? קוראים את גובה העמודה לפי המספרים שבצד. ' + VALUE_NOT_COUNT : ''}`,
+      steps: [
+        `העמודה הגבוהה ביותר היא של ${cell(mode)}, והגובה שלה [[${f[i]}]].`,
+        `לכן השכיח הוא ${cell(mode)}: הוא מופיע [[${f[i]}]] פעמים, יותר מכל ערך אחר.`,
+      ],
+      data: { vals: ctx.vals, f },
+    };
+  },
+  verify(q) {
+    const { vals, f } = q.data;
+    if (q.fig.bars.some((b, n) => b.label !== vals[n] || b.value !== f[n])) return 'the chart does not match the data';
+    if (Math.max(...f) > q.fig.max) return 'a bar is above the chart';
+    return checkMode(q, vals.flatMap((v, n) => Array(f[n]).fill(v)));
+  },
+};
+
+/* (c) a picture of a population → the mode (the drawing: figs-data.jsx, type 'pics') */
+const SHAPES = { circle: 'עיגול', square: 'ריבוע', triangle: 'משולש', star: 'כוכב' };
+const PICS = [
+  { kind: 'shirt', t: (n) => `בתמונה החולצות של [[${n}]] ילדים בטיול השנתי.`, ask: 'מהו הצבע השכיח של החולצות?', all: 'החולצות' },
+  { kind: 'car', t: (n) => `בתמונה [[${n}]] מכוניות שחונות בחניון של בית הספר.`, ask: 'מהו הצבע השכיח של המכוניות?', all: 'המכוניות' },
+  { kind: 'balloon', t: (n) => `בתמונה [[${n}]] בלונים שקנו למסיבת סוף השנה.`, ask: 'מהו הצבע השכיח של הבלונים?', all: 'הבלונים' },
+  { kind: 'shape', t: (n) => `בתמונה [[${n}]] מדבקות שחילקה המורה לתלמידים.`, ask: 'איזו צורה היא השכיחה?', all: 'המדבקות' },
+];
+const picName = (kind, it) => (kind === 'shape' ? SHAPES[it] : COL[it].one);
+const modePicture = {
+  id: 'mode-picture',
+  make(R) {
+    const ctx = R.pick(PICS), n = R.pick([12, 14, 15, 16, 18]);
+    const cats = R.shuffle(ctx.kind === 'shape' ? Object.keys(SHAPES) : COLS).slice(0, R.pick([3, 4]));
+    let f, s;
+    // one clear winner, but close enough to the next one that counting is needed
+    do { f = oneTop(R, n, cats.length, 2); s = [...f].sort((a, b) => b - a); } while (s[0] - s[1] > 3);
+    const items = R.shuffle(cats.flatMap((c, k) => Array(f[k]).fill(c)));
+    const i = f.indexOf(Math.max(...f)), names = cats.map((c) => picName(ctx.kind, c));
+    return {
+      tag: 'שכיח מתמונה',
+      text: `${ctx.t(n)} ${ctx.ask}`,
+      fig: { type: 'pics', kind: ctx.kind, items, alt: `תמונה של ${n} ${ctx.all}` },
+      choices: { options: names, correct: i },
+      hint: `סופרים כמה פעמים ${ctx.kind === 'shape' ? 'מופיעה כל צורה' : 'מופיע כל צבע'}. כדאי לסמן לעצמכם כל אחד שספרתם. השכיח הוא מה שמופיע הכי הרבה פעמים.`,
+      steps: [
+        `סופרים: ${cats.map((c, k) => `${names[k]} [[${f[k]}]]`).join(', ')}.`,
+        `בדיקה: [[${f.join(' + ')} = ${n}]], כמספר ${ctx.all}.`,
+        `${names[i]} מופיע הכי הרבה פעמים, ולכן הוא השכיח.`,
+      ],
+      data: { n },
+    };
+  },
+  verify(q) {
+    const { kind, items } = q.fig;
+    if (items.length !== q.data.n || !q.text.includes(`[[${q.data.n}]]`)) return 'the picture does not have n members';
+    if (items.some((it) => (kind === 'shape' ? !SHAPES[it] : !COL[it]))) return 'unknown member';
+    return checkMode(q, items.map((it) => picName(kind, it)));
+  },
+};
+
+/* (d) a list of data → the mode: numbers (a quantitative variable) or names (a nominal one) */
+const LISTS = [
+  { t: (n) => `בטבלה רשום מספר האחים והאחיות של [[${n}]] תלמידים בכיתה.`, pool: [0, 1, 2, 3, 4, 5] },
+  { t: (n) => `בטבלה רשומים הציונים של [[${n}]] תלמידים בבוחן קצר.`, pool: [5, 6, 7, 8, 9, 10] },
+  { t: (n) => `בטבלה רשום מספר הנקודות שקלעה שחקנית כדורסל ב-[[${n}]] משחקים.`, pool: [8, 10, 12, 14, 15, 16, 18, 20] },
+  { t: (n) => `בטבלה רשומות מידות הנעליים של [[${n}]] תלמידים.`, pool: [35, 36, 37, 38, 39, 40] },
+  { t: (n) => `בטבלה רשום כמה דקות חיכו [[${n}]] נוסעים לאוטובוס.`, pool: [2, 4, 5, 7, 8, 10, 12] },
+  { t: (n) => `בטבלה רשומים הגילים של [[${n}]] ילדים בקייטנה.`, pool: [8, 9, 10, 11, 12] },
+];
+const modeList = {
+  id: 'mode-list',
+  make(R) {
+    const quant = R.bool();
+    let n, per, vals, text, who = '';
+    if (quant) {
+      const ctx = R.pick(LISTS); n = R.pick([12, 15, 18]); per = n % 6 === 0 ? 6 : 5;
+      vals = R.shuffle(ctx.pool).slice(0, R.pick([4, 5])).sort((a, b) => a - b);
+      text = `${ctx.t(n)} מהו השכיח?`;
+    } else {
+      const ctx = fromSurvey(R.pick(SURVEYS)); n = R.pick([12, 16, 20]); per = 4; who = ctx.who;
+      vals = ctx.vals;
+      text = `${ctx.ask}. בטבלה כל [[${n}]] התשובות שנאספו. מהו השכיח?`;
+    }
+    let f, i;
+    do { f = oneTop(R, n, vals.length); i = f.indexOf(Math.max(...f)); } while (quant && f[i] === vals[i]);
+    const raw = R.shuffle(vals.flatMap((v, k) => Array(f[k]).fill(v)));
+    const rows = Array.from({ length: n / per }, (_, r) => raw.slice(r * per, r * per + per).map(cell));
+    return {
+      tag: quant ? 'שכיח מרשימה (משתנה כמותי)' : 'שכיח מרשימה (משתנה שמי)',
+      text,
+      fig: { type: 'table', rows },
+      ...(quant ? { rows: [{ label: 'השכיח:', parts: [{ ans: vals[i] }] }] } : { choices: { options: [...vals], correct: i } }),
+      hint: quant
+        ? 'עוברים על הנתונים אחד אחד וסופרים כמה פעמים מופיע כל מספר. השכיח הוא המספר שמופיע הכי הרבה פעמים.'
+        : 'עוברים על התשובות אחת אחת וסופרים כמה פעמים מופיעה כל תשובה. השכיח הוא התשובה שמופיעה הכי הרבה פעמים.',
+      steps: [
+        `סופרים: ${vals.map((v, k) => `${cell(v)} ${times(f[k])}`).join(', ')}.`,
+        `בדיקה: [[${f.join(' + ')} = ${n}]], כמספר הנתונים.`,
+        quant ? `[[${vals[i]}]] מופיע הכי הרבה פעמים, ולכן השכיח הוא [[${vals[i]}]].` : `התשובה ${vals[i]} מופיעה הכי הרבה פעמים, ולכן השכיח הוא ${vals[i]}. כלומר, הכי הרבה ${who} ענו ${vals[i]}.`,
+      ],
+      data: { raw },
+    };
+  },
+  verify(q) {
+    const { raw } = q.data;
+    if (q.fig.rows.flat().join('|') !== raw.map(cell).join('|')) return 'the table does not show the data';
+    if (!raw.every((x) => typeof x === typeof raw[0])) return 'mixed numbers and names';
+    return checkMode(q, raw);
+  },
+};
 
 const MEAN = [
   { t: (n) => `הציונים של נועה ב${W[n]} בחנים`, lo: 12, hi: 20, k: 5 },
@@ -123,32 +337,67 @@ const modeRange = {
   },
 };
 
-const TABLES = [
-  { t: 'בטבלה ציוני התלמידים בבוחן', vh: 'ציון', fh: 'מספר התלמידים', who: 'כמה תלמידים נבחנו?', what: 'הציון הממוצע:', lo: [5, 6, 7] },
-  { t: 'בטבלה מספר השערים שהבקיעה קבוצת כדורגל במשחקי העונה', vh: 'שערים במשחק', fh: 'מספר המשחקים', who: 'כמה משחקים שיחקה הקבוצה?', what: 'ממוצע השערים למשחק:', lo: [0] },
-  { t: 'בטבלה מספר הספרים שקראו תלמידי הכיתה בחופשה', vh: 'מספר הספרים', fh: 'מספר התלמידים', who: 'כמה תלמידים יש בכיתה?', what: 'ממוצע הספרים לתלמיד:', lo: [1, 2] },
+/* the mean of a frequency table (board #105, Sulaiman: "3 workers earn 9,000, 17 earn 12,000 … find the
+   mean: multiply the number of workers by the salary instead of adding one by one"). The mean comes out
+   whole or with one decimal; big numbers get a thousands separator. */
+const pickSorted = (R, pool, k) => R.shuffle(pool).slice(0, k).sort((a, b) => a - b);
+const run = (R, from, to, k) => { const a = R.int(from, to - k + 1); return Array.from({ length: k }, (_, d) => a + d); };
+export const MEAN_TABLES = [
+  { t: 'בטבלה המשכורות החודשיות של העובדים במפעל', vh: 'משכורת (ש״ח)', fh: 'מספר העובדים', unit: 'ש״ח',
+    vals: (R) => pickSorted(R, [7000, 8000, 9000, 10000, 12000, 14000, 15000, 18000], R.pick([3, 4])), N: [20, 25, 40, 50],
+    who: 'כמה עובדים יש במפעל?', sum: 'סכום כל המשכורות:', what: 'המשכורת הממוצעת:' },
+  { t: 'בטבלה ציוני התלמידים בשכבה במבחן במתמטיקה', vh: 'ציון', fh: 'מספר התלמידים',
+    vals: (R) => pickSorted(R, [55, 60, 65, 70, 75, 80, 85, 90, 95, 100], 4), N: [20, 25, 30, 40],
+    who: 'כמה תלמידים נבחנו?', sum: 'סכום כל הציונים:', what: 'הציון הממוצע:' },
+  { t: 'בטבלה ציוני התלמידים בבוחן', vh: 'ציון', fh: 'מספר התלמידים',
+    vals: (R) => run(R, 5, 10, 4), N: [10, 20, 25],
+    who: 'כמה תלמידים נבחנו?', sum: 'סכום כל הציונים:', what: 'הציון הממוצע:' },
+  { t: 'בטבלה מספר השערים שהבקיעה קבוצת כדורגל במשחקי העונה', vh: 'שערים במשחק', fh: 'מספר המשחקים',
+    vals: () => [0, 1, 2, 3], N: [10, 20, 25],
+    who: 'כמה משחקים שיחקה הקבוצה?', sum: 'סכום כל השערים:', what: 'ממוצע השערים למשחק:' },
+  { t: 'בטבלה מספר הספרים שקראו תלמידי הכיתה בחופשה', vh: 'מספר הספרים', fh: 'מספר התלמידים',
+    vals: (R) => run(R, 1, 5, 4), N: [10, 20, 25],
+    who: 'כמה תלמידים יש בכיתה?', sum: 'סכום כל הספרים:', what: 'ממוצע הספרים לתלמיד:' },
+  { t: 'בטבלה מספר האחים והאחיות של תלמידי השכבה', vh: 'מספר האחים והאחיות', fh: 'מספר התלמידים',
+    vals: (R) => (R.bool() ? [0, 1, 2, 3, 4] : [1, 2, 3, 4]), N: [20, 25, 40, 50],
+    who: 'כמה תלמידים יש בשכבה?', sum: 'סכום כל האחים והאחיות:', what: 'ממוצע האחים והאחיות לתלמיד:' },
+  { t: 'בטבלה מידות הנעליים שמכרה חנות ביום אחד', vh: 'מידה', fh: 'מספר הזוגות',
+    vals: (R) => run(R, 35, 42, 4), N: [10, 20, 25],
+    who: 'כמה זוגות נעליים נמכרו?', sum: 'סכום כל המידות:', what: 'המידה הממוצעת:' },
+  { t: 'בטבלה הגילים של הילדים בקייטנה', vh: 'גיל', fh: 'מספר הילדים',
+    vals: (R) => run(R, 8, 13, 4), N: [20, 25, 40],
+    who: 'כמה ילדים יש בקייטנה?', sum: 'סכום כל הגילים:', what: 'הגיל הממוצע:' },
+  { t: 'בטבלה מחירי הכרטיסים שנמכרו להופעה', vh: 'מחיר כרטיס (ש״ח)', fh: 'מספר הכרטיסים', unit: 'ש״ח',
+    vals: (R) => pickSorted(R, [40, 60, 80, 100, 120, 150], 3), N: [20, 25, 40, 50],
+    who: 'כמה כרטיסים נמכרו?', sum: 'סכום כל המכירות:', what: 'מחיר הכרטיס הממוצע:' },
 ];
+const box = (ans) => ({ ans, w: Math.max(4, big(ans).length) });
 const meanTable = {
   id: 'mean-from-table',
   make(R) {
-    const ctx = R.pick(TABLES), lo = R.pick(ctx.lo), N = R.pick([10, 20, 25]);
-    const vals = [0, 1, 2, 3].map((d) => lo + d);
-    let f, total;
-    do { f = split(R, N, 4, 1); total = sumOf(vals.map((v, i) => v * f[i])); } while (!oneDecimal(total / N) || new Set(f).size < 3);
-    const m = round(total / N, 1);
+    const ctx = R.pick(MEAN_TABLES);
+    let vals, N, f, total;
+    do {
+      vals = ctx.vals(R); N = R.pick(ctx.N);
+      f = split(R, N, vals.length, 1); total = sumOf(vals.map((v, i) => v * f[i]));
+    } while (!oneDecimal(total / N) || new Set(f).size < Math.min(3, vals.length));
+    const m = round(total / N, 1), unit = ctx.unit ? [{ t: ctx.unit }] : [];
+    const each = vals.map((v, i) => `[[${f[i]} * ${big(v)} = ${big(f[i] * v)}]]`);
     return {
       tag: 'ממוצע מטבלת שכיחויות',
       text: `${ctx.t}. חשבו את הממוצע.`,
-      fig: { type: 'table', head: [ctx.vh, ctx.fh], rows: vals.map((v, i) => [`[[${v}]]`, `[[${f[i]}]]`]) },
+      fig: { type: 'table', head: [ctx.vh, ctx.fh], rows: vals.map((v, i) => [`[[${big(v)}]]`, `[[${f[i]}]]`]) },
       rows: [
         { label: ctx.who, parts: [{ ans: N }] },
-        { label: ctx.what, parts: [{ ans: m }] },
+        { label: ctx.sum, parts: [box(total), ...unit] },
+        { label: ctx.what, parts: [box(m), ...unit] },
       ],
-      hint: 'כל ערך מופיע כמה פעמים: כופלים כל ערך בשכיחות שלו, מחברים, ומחלקים במספר כל הנתונים (סכום השכיחויות).',
+      hint: 'כופלים כל ערך בשכיחות שלו ומחברים את המכפלות: זה סכום כל הנתונים. אחר כך מחלקים במספר כל הנתונים (סכום השכיחויות), לא במספר השורות בטבלה.',
       steps: [
-        `מספר הנתונים: [[${f.join(' + ')} = ${N}]]`,
-        `סכום הנתונים: [[${vals.map((v, i) => `${v} * ${f[i]}`).join(' + ')} = ${total}]]`,
-        `הממוצע: [[${total} : ${N} = ${num(m)}]]`,
+        `מספר כל הנתונים הוא סכום השכיחויות: [[${f.join(' + ')} = ${N}]]`,
+        `כופלים כל ערך בשכיחות שלו: ${each.slice(0, -1).join(', ')} ו-${each[each.length - 1]}`,
+        `סכום כל הנתונים: [[${vals.map((v, i) => big(f[i] * v)).join(' + ')} = ${big(total)}]]`,
+        `הממוצע: [[${big(total)} : ${N} = ${big(m)}]]${ctx.unit ? ' ' + ctx.unit : ''}`,
       ],
       data: { vals, f },
     };
@@ -156,9 +405,14 @@ const meanTable = {
   verify(q) {
     const { vals, f } = q.data;
     const all = vals.flatMap((v, i) => Array(f[i]).fill(v));   // the full list of data, one by one
-    if (q.fig.rows.some(([v, c], i) => v !== `[[${vals[i]}]]` || c !== `[[${f[i]}]]`)) return 'the table does not match';
+    if (q.fig.rows.some(([v, c], i) => v !== `[[${big(vals[i])}]]` || c !== `[[${f[i]}]]`)) return 'the table does not match the data';
+    if (new Set(vals).size !== vals.length || f.some((x) => x < 1)) return 'a value is repeated or missing';
     if (q.rows[0].parts[0].ans !== all.length) return 'count is wrong';
-    return balances(all, q.rows[1].parts[0].ans) ? true : 'mean is wrong';
+    let s = 0; for (const v of all) s += v;
+    if (q.rows[1].parts[0].ans !== s) return 'sum is wrong';
+    const m = q.rows[2].parts[0].ans;
+    if (Math.abs(m * 10 - Math.round(m * 10)) > 1e-9) return 'mean has more than one decimal';
+    return balances(all, m) ? true : 'mean is wrong';
   },
 };
 
@@ -194,32 +448,69 @@ const missingValue = {
   },
 };
 
+/* the practice parts, in the order of the lesson (board #105) */
+export const PARTS = [
+  { id: 'mode', name: 'שכיח', gens: ['mode-table', 'mode-bars', 'mode-picture', 'mode-list'] },
+  { id: 'mean', name: 'ממוצע', gens: ['mean', 'mean-from-table', 'missing-value'] },
+  { id: 'median', name: 'חציון', gens: ['median'] },
+  { id: 'range', name: 'טווח', gens: ['mode-range'] },
+];
+
 export default {
   id: 'central',
-  name: 'ממוצע, חציון, שכיח וטווח',
+  name: 'מדדים סטטיסטיים',
   grade: 'ח׳',
-  about: 'מתארים קבוצת נתונים במספר אחד: ממוצע, חציון ושכיח, ובודקים כמה הנתונים מפוזרים בעזרת הטווח',
+  about: 'ארבעה מדדים שמתארים קבוצת נתונים: השכיח, הממוצע (גם מטבלת שכיחויות), החציון, והטווח שמראה כמה הנתונים מפוזרים',
   place: 'נושא חדש בתחום "מספרים": "סטטיסטיקה והסתברות" ← פרק שני, אחרי "שכיחות ושכיחות יחסית"',
-  /* lesson order (fixes board #99, Sulaiman 2026-11-25: the intro to statistical measures and the mode moved to
-     chapter 1 "שכיחות ושכיחות יחסית"; this chapter only links back to them). Earlier (fixes board #95, Sulaiman 2026-11-22): what a statistical measure is → mode →
-     mean → median, an example for each, then one example that finds all of them, with the
-     meaning of every final answer */
+  /* lesson order (fixes board #105, Sulaiman 2026-11-28: the chapter holds four measures, שכיח, ממוצע, חציון,
+     טווח, with the mode condensed from chapter 1 and a new card on the mean of a frequency table). Earlier:
+     #99 moved the intro to statistical measures to chapter 1; #95 asked for an example for each measure and
+     one example that finds all of them, with the meaning of every final answer */
   lesson: [
-    { t: 'מהשכיח לממוצע ולחציון', items: [
-      'בפרק הקודם הכרנו מדד סטטיסטי אחד: השכיח. בפרק הזה נלמד עוד שני מדדים, הממוצע והחציון, ובסוף גם את הטווח.',
+    { t: 'ארבעה מדדים סטטיסטיים', items: [
+      'בפרק הקודם הכרנו את השכיח. בפרק הזה נלמד ארבעה מדדים סטטיסטיים, כל אחד בתורו:',
+      { list: ['שכיח: הנתון שמופיע הכי הרבה פעמים.', 'ממוצע: אם נחלק את הסכום שווה בשווה, כמה יקבל כל אחד.', 'חציון: הנתון שנמצא בדיוק באמצע.', 'טווח: כמה הנתונים מפוזרים, מהקטן ביותר עד הגדול ביותר.'] },
+      { note: 'גם התרגול מחולק לארבעה חלקים, לפי הסדר: שכיח, ממוצע, חציון וטווח.' },
+    ] },
+    { t: 'שכיח', part: 'mode', items: [
+      'השכיח הוא הנתון שמופיע הכי הרבה פעמים.',
+      { ex: 'מספר האחים של [[9]] תלמידים: [[1, 2, 0, 2, 3, 2, 1, 4, 2]]. מהו השכיח?', sol: ['סופרים כמה פעמים מופיע כל נתון: [[0]] פעם אחת, [[1]] פעמיים, [[2]] ארבע פעמים, [[3]] ו-[[4]] פעם אחת.', 'הנתון [[2]] מופיע הכי הרבה פעמים, ולכן השכיח הוא [[2]].', 'כלומר, הכי הרבה תלמידים בכיתה הם עם שני אחים.'] },
+      { list: [
+        'בטבלת שכיחויות: השכיח הוא הערך שהשכיחות שלו הכי גדולה.',
+        'בדיאגרמת עמודות: השכיח הוא הערך שמתחת לעמודה הגבוהה ביותר.',
+        'גם לנתונים שהם שמות יש שכיח. אם הכי הרבה תלמידים בחרו "כדורגל", השכיח הוא כדורגל.',
+      ] },
+      { ex: 'בטבלה מידות הנעליים של תלמידי הכיתה. מהו השכיח?', fig2: { type: 'table', head: ['מידה', 'שכיחות'], rows: [['[[37]]', '[[5]]'], ['[[38]]', '[[9]]'], ['[[39]]', '[[6]]']] }, sol: ['השכיחות הגדולה ביותר היא [[9]].', 'היא שייכת למידה [[38]], ולכן השכיח הוא [[38]].'] },
+      { note: 'טעות נפוצה: לענות [[9]]. [[9]] הוא מספר הפעמים, והשכיח הוא הערך עצמו: [[38]]. ואם שני נתונים מופיעים הכי הרבה פעמים, מספר זהה של פעמים, יש שני שכיחים.' },
     ] },
     { t: 'ממוצע', items: [
       'הממוצע הוא סכום כל הנתונים חלקי מספר הנתונים.',
       { ex: 'הציונים של גיל: [[70, 85, 90, 75]]. מהו הממוצע?', sol: ['סכום הנתונים: [[70 + 85 + 90 + 75 = 320]]', 'מספר הנתונים: [[4]]', 'הממוצע: [[320 : 4 = 80]]', 'כלומר, אם כל ארבעת הציונים היו שווים, כל ציון היה [[80]].'] },
-      'כשהנתונים רשומים בטבלת שכיחויות, כופלים כל ערך בשכיחות שלו, מחברים, ומחלקים בסכום השכיחויות.',
     ] },
-    { t: 'חציון', items: [
+    { t: 'ממוצע מטבלת שכיחויות', part: 'mean', items: [
+      'כשהנתונים רשומים בטבלת שכיחויות, כל ערך מופיע כמה פעמים. במקום לחבר את הנתונים אחד אחד, כופלים.',
+      { list: [
+        'כופלים כל ערך בשכיחות שלו.',
+        'מחברים את כל המכפלות. זה סכום כל הנתונים.',
+        'מחלקים במספר כל הנתונים, כלומר בסכום השכיחויות.',
+      ] },
+      { ex: 'בטבלה המשכורות החודשיות של העובדים במפעל. מהי המשכורת הממוצעת?', fig2: { type: 'table', head: ['משכורת (ש״ח)', 'מספר העובדים'], rows: [['[[9,000]]', '[[3]]'], ['[[12,000]]', '[[17]]'], ['[[15,000]]', '[[5]]']] }, sol: [
+        'מספר העובדים: [[3 + 17 + 5 = 25]]',
+        '[[17]] עובדים מקבלים [[12,000]] ש״ח. במקום לחבר [[12,000]] שבע-עשרה פעמים, כופלים: [[17 * 12,000 = 204,000]]',
+        'כך גם בשאר השורות: [[3 * 9,000 = 27,000]] ו-[[5 * 15,000 = 75,000]]',
+        'סכום כל המשכורות: [[27,000 + 204,000 + 75,000 = 306,000]]',
+        'המשכורת הממוצעת: [[306,000 : 25 = 12,240]] ש״ח',
+        'כלומר, אם כל העובדים היו מקבלים משכורת שווה, כל אחד היה מקבל [[12,240]] ש״ח.',
+      ] },
+      { note: 'טעות נפוצה: לחלק במספר השורות בטבלה ([[3]]). מחלקים במספר כל הנתונים: כאן [[25]] עובדים.' },
+    ] },
+    { t: 'חציון', part: 'median', items: [
       'החציון הוא הנתון האמצעי, אחרי שמסדרים את הנתונים מהקטן לגדול.',
       { ex: 'מהו החציון של [[12, 5, 9, 3, 8]]?', sol: ['מסדרים מהקטן לגדול: [[3, 5, 8, 9, 12]]', 'יש [[5]] נתונים, והנתון השלישי נמצא בדיוק באמצע. החציון הוא [[8]].', 'כלומר, שני נתונים קטנים מ-[[8]] ושני נתונים גדולים ממנו.'] },
       { list: ['מספר אי-זוגי של נתונים: יש נתון אחד באמצע, והוא החציון.', 'מספר זוגי של נתונים: [[3, 5, 8, 10]]. החציון הוא הממוצע של שני האמצעיים: [[(5 + 8) : 2 = 6.5]].'] },
       { note: 'טעות נפוצה: לקחת את הנתון האמצעי בלי לסדר קודם. תמיד מסדרים את הנתונים לפני שמחפשים את החציון.' },
     ] },
-    { t: 'טווח', items: [
+    { t: 'טווח', part: 'range', items: [
       'הטווח הוא ההפרש בין הנתון הגדול ביותר לנתון הקטן ביותר. הוא מראה כמה הנתונים מפוזרים.',
       { ex: 'מהו הטווח של [[4, 7, 4, 9, 2, 4, 7]]?', sol: ['הגדול ביותר הוא [[9]] והקטן ביותר הוא [[2]].', 'הטווח: [[9 - 2 = 7]]', 'כלומר, המרחק בין הנתון הקטן לגדול הוא [[7]].'] },
     ] },
@@ -234,5 +525,6 @@ export default {
       { note: 'שלושת המדדים יצאו שונים: [[6]], [[4]] ו-[[4.5]]. כל אחד מהם מתאר את אותם נתונים מזווית אחרת.' },
     ] },
   ],
-  gens: [mean, median, modeRange, meanTable, missingValue],
+  gens: [modeTable, modeBars, modePicture, modeList, mean, meanTable, missingValue, median, modeRange],
+  parts: PARTS,
 };

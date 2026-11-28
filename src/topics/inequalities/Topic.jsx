@@ -350,16 +350,41 @@ function Axis(){
   }
   return <g><line x1={20} y1={50} x2={620} y2={50} stroke="#334155" strokeWidth={2}/>{ticks}</g>;
 }
+// Board #106: in a system the two ranges sit on their own rows (seg.y) so they never hide each other;
+// seg.guide adds a dashed line down to the axis and the end number beside the circle.
+function NlGuide({v,y,r,c}){
+  return <line x1={xOf(v)} y1={y+r} x2={xOf(v)} y2={50} stroke={c} strokeWidth={2} strokeDasharray="4 4" opacity={0.85}/>;
+}
+function NlEndLabel({v,y,r,c,dir}){
+  const x=xOf(v), left=(dir!=='left' && v>-13) || (dir==='left' && v>12);
+  return <text className="nl-ep" x={left?x-r-6:x+r+6} y={y+5} textAnchor={left?'end':'start'} fontSize="15" fontWeight="800" fill={c}>{iqNum(v)}</text>;
+}
 function SegmentShape({seg}){
   const c=seg.color||'#db2777';
+  const y=seg.y==null?38:seg.y, r=seg.guide?8:6, w=seg.guide?7:6;
+  if(seg.type==='band'){
+    const xa=xOf(seg.a), xb=xOf(seg.b);
+    return <g>
+      <rect x={xa-12} y={41} width={xb-xa+24} height={18} rx={9} fill={c} opacity={0.2}/>
+      <line x1={xa} y1={50} x2={xb} y2={50} stroke={c} strokeWidth={5}/>
+      <circle cx={xa} cy={50} r={8} fill={seg.closedA?c:'#fff'} stroke={c} strokeWidth={3}/>
+      <circle cx={xb} cy={50} r={8} fill={seg.closedB?c:'#fff'} stroke={c} strokeWidth={3}/>
+    </g>;
+  }
   if(seg.type==='point'){
-    return <circle cx={xOf(seg.value)} cy={38} r={6} fill={c} stroke={c} strokeWidth={2}/>;
+    if(seg.y==null) return <circle cx={xOf(seg.value)} cy={38} r={6} fill={c} stroke={c} strokeWidth={2}/>;
+    return <g>
+      <circle cx={xOf(seg.value)} cy={y} r={14} fill={c} opacity={0.2}/>
+      <circle cx={xOf(seg.value)} cy={y} r={8} fill={c} stroke={c} strokeWidth={3}/>
+    </g>;
   }
   if(seg.type==='ray'){
     const x1=xOf(seg.value), x2=seg.dir==='right'?xOf(15):xOf(-15);
     return <g>
-      <line x1={x1} y1={38} x2={x2} y2={38} stroke={c} strokeWidth={6} strokeLinecap="round"/>
-      <circle cx={x1} cy={38} r={6} fill={seg.closed?c:'#fff'} stroke={c} strokeWidth={2.5}/>
+      {seg.guide && <NlGuide v={seg.value} y={y} r={r} c={c}/>}
+      {!seg.noDir && <line x1={x1} y1={y} x2={x2} y2={y} stroke={c} strokeWidth={w} strokeLinecap="round"/>}
+      <circle cx={x1} cy={y} r={r} fill={seg.closed?c:'#fff'} stroke={c} strokeWidth={seg.guide?3:2.5}/>
+      {seg.guide && <NlEndLabel v={seg.value} y={y} r={r} c={c} dir={seg.dir}/>}
     </g>;
   }
   if(seg.type==='interval'){
@@ -372,14 +397,15 @@ function SegmentShape({seg}){
   }
   return null;
 }
-function NumberLineStatic({segments}){
-  return <div className="nl-wrap"><svg className="nl-svg" viewBox="0 0 640 90">
+function nlViewBox(top){ return top?`0 ${-top} 640 ${90+top}`:'0 0 640 90'; }
+function NumberLineStatic({segments,top}){
+  return <div className="nl-wrap"><svg className="nl-svg" viewBox={nlViewBox(top)} style={top?{direction:'ltr'}:undefined}>
     <Axis/>
     {segments.map((s,i)=><SegmentShape key={i} seg={s}/>)}
   </svg></div>;
 }
 
-function RayMarker({expected,color,onCorrect,staticSegments}){
+function RayMarker({expected,color,onCorrect,staticSegments,rowY,top}){
   const svgRef=useRef(null);
   const [value,setValue]=useState(null);
   const [closed,setClosed]=useState(false);
@@ -411,15 +437,18 @@ function RayMarker({expected,color,onCorrect,staticSegments}){
     const ok = value===expected.value && closed===expected.closed && dir===expected.dir;
     if(ok){ setFb('ok'); setTimeout(onCorrect,450); } else setFb('err');
   }
-  const preview = value!=null ? {type:'ray',value,closed,dir:dir||'right',color:color||'#db2777'} : null;
+  const preview = value!=null ? {type:'ray',value,closed,dir:dir||'right',color:color||'#db2777',...(rowY!=null?{y:rowY,guide:true}:{})} : null;
+  const hy=rowY==null?38:rowY;
   return <div>
-    <div className="nl-wrap"><svg ref={svgRef} className="nl-svg" viewBox="0 0 640 90">
+    <div className="nl-wrap"><svg ref={svgRef} className="nl-svg" viewBox={nlViewBox(top)} style={top?{direction:'ltr'}:undefined}>
       <Axis/>
       {(staticSegments||[]).map((s,i)=><SegmentShape key={'s'+i} seg={s}/>)}
       {preview && dir && <SegmentShape seg={preview}/>}
-      {value!=null && !dir && <circle cx={xOf(value)} cy={38} r={6} fill={closed?(color||'#db2777'):'#fff'} stroke={color||'#db2777'} strokeWidth={2.5}/>}
-      <rect x="0" y="20" width="640" height="40" fill="transparent" onClick={handleClick} style={{cursor:'pointer'}}/>
-      {value!=null && <circle cx={xOf(value)} cy={38} r={11} fill="transparent" stroke="transparent" onPointerDown={handlePointerDown} style={{cursor:'ew-resize'}}/>}
+      {value!=null && !dir && (rowY!=null
+        ? <SegmentShape seg={{...preview,noDir:true}}/>
+        : <circle cx={xOf(value)} cy={38} r={6} fill={closed?(color||'#db2777'):'#fff'} stroke={color||'#db2777'} strokeWidth={2.5}/>)}
+      <rect x="0" y={top?-top:20} width="640" height={top?62+top:40} fill="transparent" onClick={handleClick} style={{cursor:'pointer'}}/>
+      {value!=null && <circle cx={xOf(value)} cy={hy} r={rowY!=null?15:11} fill="transparent" stroke="transparent" onPointerDown={handlePointerDown} style={{cursor:'ew-resize'}}/>}
     </svg></div>
     <div className="nl-controls">
       <span className="hint" style={{margin:0}}>סוג נקודה:</span>
@@ -433,7 +462,7 @@ function RayMarker({expected,color,onCorrect,staticSegments}){
   </div>;
 }
 
-function BoundaryPointsMarker({expectedPoints,color,onCorrect,staticSegments}){
+function BoundaryPointsMarker({expectedPoints,color,onCorrect,staticSegments,pointY,top}){
   const svgRef=useRef(null);
   const [points,setPoints]=useState([]);
   const [fb,setFb]=useState(null);
@@ -456,11 +485,11 @@ function BoundaryPointsMarker({expectedPoints,color,onCorrect,staticSegments}){
     if(ok){ setFb('ok'); setTimeout(onCorrect,450); } else setFb('err');
   }
   return <div>
-    <div className="nl-wrap"><svg ref={svgRef} className="nl-svg" viewBox="0 0 640 90">
+    <div className="nl-wrap"><svg ref={svgRef} className="nl-svg" viewBox={nlViewBox(top)} style={top?{direction:'ltr'}:undefined}>
       <Axis/>
       {(staticSegments||[]).map((s,i)=><SegmentShape key={'s'+i} seg={s}/>)}
-      {points.map((p,i)=><circle key={i} cx={xOf(p.value)} cy={38} r={7} fill={p.closed?(color||'#16a34a'):'#fff'} stroke={color||'#16a34a'} strokeWidth={2.5}/>)}
-      <rect x="0" y="20" width="640" height="40" fill="transparent" onClick={handleClick} style={{cursor:points.length<n?'pointer':'default'}}/>
+      {points.map((p,i)=><circle key={i} cx={xOf(p.value)} cy={pointY==null?38:pointY} r={pointY==null?7:8} fill={p.closed?(color||'#16a34a'):'#fff'} stroke={color||'#16a34a'} strokeWidth={pointY==null?2.5:3}/>)}
+      <rect x="0" y={top?-top:20} width="640" height={top?62+top:40} fill="transparent" onClick={handleClick} style={{cursor:points.length<n?'pointer':'default'}}/>
     </svg></div>
     {points.length>0 && <div className="nl-controls">
       {points.map((p,i)=><span key={i} style={{display:'flex',gap:4,alignItems:'center'}}>
@@ -820,8 +849,6 @@ function Ch3(){
   const [data,setData]=useState(genCh3);
   const [phase,setPhase]=useState(0);
   const [boundaryOk,setBoundaryOk]=useState(false);
-  const [listTxt,setListTxt]=useState('');
-  const [listFb,setListFb]=useState(null);
   const [done1,setDone1]=useState(false);
   const [done2,setDone2]=useState(false);
   useEffect(()=>{ if(phase===0&&done1&&done2) setPhase(2); },[done1,done2,phase]);
@@ -829,19 +856,13 @@ function Ch3(){
   function reset(){
     setDone1(false); setDone2(false);
     setData(genCh3()); setPhase(0); setBoundaryOk(false);
-    setListTxt(''); setListFb(null);
   }
   const r1={value:data.ineq1.v,closed:closedOfSign(data.ineq1.sign),dir:dirOfSign(data.ineq1.sign)};
   const r2={value:data.ineq2.v,closed:closedOfSign(data.ineq2.sign),dir:dirOfSign(data.ineq2.sign)};
-  const seg1={type:'ray',value:r1.value,closed:r1.closed,dir:r1.dir,color:'#2563eb'};
-  const seg2={type:'ray',value:r2.value,closed:r2.closed,dir:r2.dir,color:'#ea580c'};
-
-  function checkList(){
-    const expected = data.result.type==='point' ? [data.result.value] : integersInRange(data.result.lo,data.result.closedLo,data.result.hi,data.result.closedHi);
-    const got=parseIntList(listTxt);
-    if(sameSet(got,expected)){ setListFb('ok'); setTimeout(()=>setPhase(6),500); }
-    else setListFb('err');
-  }
+  // board #106: each range on its own row above the axis, the common range as a band on the axis
+  const NL_TOP=28, ROW1=20, ROW2=-12;
+  const seg1={type:'ray',value:r1.value,closed:r1.closed,dir:r1.dir,color:'#2563eb',y:ROW1,guide:true};
+  const seg2={type:'ray',value:r2.value,closed:r2.closed,dir:r2.dir,color:'#ea580c',y:ROW2,guide:true};
 
   return <div className="content">
     <div className="card">
@@ -869,12 +890,12 @@ function Ch3(){
 
       {phase===2 && <div className="step-card">
         <div className="hint">שלב 2: סמנו את תחום הפתרון של האי-שוויון הראשון על הציר</div>
-        <RayMarker expected={r1} color="#2563eb" onCorrect={()=>setPhase(3)}/>
+        <RayMarker expected={r1} color="#2563eb" rowY={ROW1} top={NL_TOP} onCorrect={()=>setPhase(3)}/>
       </div>}
 
       {phase===3 && <div className="step-card">
         <div className="hint">שלב 2: סמנו את תחום הפתרון של האי-שוויון השני על הציר</div>
-        <RayMarker expected={r2} color="#ea580c" staticSegments={[seg1]} onCorrect={()=>setPhase(4)}/>
+        <RayMarker expected={r2} color="#ea580c" rowY={ROW2} top={NL_TOP} staticSegments={[seg1]} onCorrect={()=>setPhase(4)}/>
       </div>}
 
       {phase===4 && <div className="step-card">
@@ -883,21 +904,12 @@ function Ch3(){
           expectedPoints={data.result.type==='point'
             ? [{value:data.result.value,closed:true}]
             : [{value:data.result.lo,closed:data.result.closedLo},{value:data.result.hi,closed:data.result.closedHi}]}
-          color="#16a34a" staticSegments={[seg1,seg2]} onCorrect={()=>setBoundaryOk(true)}/>}
+          color="#16a34a" pointY={50} top={NL_TOP} staticSegments={[seg1,seg2]} onCorrect={()=>setBoundaryOk(true)}/>}
         {(data.result.type==='empty' || boundaryOk) && <div>
-          <NumberLineStatic segments={[seg1,seg2,...(data.result.type==='point'?[{type:'point',value:data.result.value,color:'#16a34a'}]:data.result.type==='interval'?[{type:'interval',a:data.result.lo,b:data.result.hi,closedA:data.result.closedLo,closedB:data.result.closedHi,color:'#16a34a'}]:[])]}/>
+          <NumberLineStatic top={NL_TOP} segments={[seg1,seg2,...(data.result.type==='point'?[{type:'point',value:data.result.value,color:'#16a34a',y:50}]:data.result.type==='interval'?[{type:'band',a:data.result.lo,b:data.result.hi,closedA:data.result.closedLo,closedB:data.result.closedHi,color:'#16a34a'}]:[])]}/>
           <div className="hint">{data.result.type==='empty'?'האם יש תחום משותף לשני האי-שוויונות? כתבו את הפתרון של המערכת.':'בירוק: התחום המשותף. כתבו אותו.'}</div>
-          <RangeBuilder result={data.result} onCorrect={()=>setPhase(data.result.type==='empty'?6:5)}/>
+          <RangeBuilder result={data.result} onCorrect={()=>setPhase(6)}/>
         </div>}
-      </div>}
-
-      {phase===5 && <div className="step-card">
-        <div className="hint">שלב 4: רשמו את כל הערכים השלמים המקיימים את שני האי-שוויונות</div>
-        <div className="ans-row">
-          <input value={listTxt} onChange={e=>{setListTxt(e.target.value);setListFb(null);}} placeholder={'לדוגמה: \u20661, 2, 3\u2069'} style={{minWidth:160}}/>
-          <button className="btn bp" onClick={checkList}>✓ בדוק</button>
-        </div>
-        {listFb==='err' && <Fb ok={false}/>}
       </div>}
 
       {phase===6 && <div className="banner">✅ כל הכבוד! פתרתם את המערכת בהצלחה.
