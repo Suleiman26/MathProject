@@ -23,23 +23,23 @@ const DEFAULT_CATALOG = (() => {
   const t = [
     ["משוואות ליניאריות", "equation-solver.html", ["g7", "g8"], "equation", "teal", "c1"],
     ["מערכת משוואות", "systems.html", ["g8"], "system", "indigo", "c1"],
-    ["משוואות מתקדמות", "equations-advanced.html", ["g8", "g9"], "fraction", "indigo", "c1"],
-    ["אי־שוויונות", "inequalities.html", ["g8", "g9"], "inequality", "pink", "c1"],
+    ["משוואות מתקדמות", "equations-advanced.html", ["g9"], "fraction", "indigo", "c1"],
+    ["אי־שוויונות", "inequalities.html", ["g9"], "inequality", "pink", "c1"],
     ["משוואות ריבועיות", "quadratic-solver.html", ["g9"], "square", "blue", "c1"],
-    ["פונקציה לינארית", "linear-function.html", ["g8", "g9"], "line", "teal", "c1"],
+    ["פונקציה לינארית", "linear-function.html", ["g9"], "line", "teal", "c1"],
     ["פרבולה", "parabola-practice.html", ["g9"], "parabola", "indigo", "c1"],
     ["נקודות חיתוך", "intersection.html", ["g9"], "intersection", "blue", "c1"],
     ["יסודות החשבון", "directed-numbers.html", ["g7"], "numberline", "teal", "c3"],
     ["יחס ואחוזים", "ratio-percent.html", ["g7"], "percent", "teal", "c3"],
     ["חזקות ושורשים", "powers-roots.html", ["g8", "g9"], "root", "violet", "c3"],
-    ["סטטיסטיקה והסתברות", "statistics.html", ["g7", "g8", "g9"], "chart", "orange", "c3"],
+    ["סטטיסטיקה והסתברות", "statistics.html", ["g8"], "chart", "orange", "c3"],
     ["זוויות ומקבילים", "angles-parallel.html", ["g7"], "parallel", "teal", "c2"],
     ["משולשים", "triangles.html", ["g7", "g8"], "triangle", "sky", "c2"],
     ["מרובעים", "quadrilaterals.html", ["g8"], "quad", "cyan", "c2"],
     ["פיתגורס", "pythagoras.html", ["g8"], "right", "indigo", "c2"],
     ["דמיון משולשים", "similar-triangles.html", ["g9"], "similar", "orange", "c2"],
     ["מעגל", "circle.html", ["g9"], "circle", "sky", "c2"],
-    ["גופים", "solids3d.html", ["g7", "g8", "g9"], "cube", "teal", "c2"],
+    ["גופים", "solids3d.html", ["g8", "g9"], "cube", "teal", "c2"],
   ];
   const pos = {};
   return {
