@@ -3714,5 +3714,73 @@
       "new": "      {ch===1 ? <ChDirected key=\"c1\"/> : ch===2 ? <Ch7 key=\"c2\"/> : ch===3 ? <ChConv key=\"c3\"/> : <ChMix key=\"c4\"/>}\n",
       "count": 1
     }
+  ],
+  "angles-parallel": [
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "  const arcR=30, labelR=45;\n  const idxList=onlyIndices||[0,1,2,3];\n  return <svg viewBox={`0 0 ${W} ${H}`} style={{width:Math.min(300,W),height:'auto',direction:'ltr'}}>\n    <line x1={pts[0].x1} y1={pts[0].y1} x2={pts[0].x2} y2={pts[0].y2} stroke=\"#0d9488\" strokeWidth={2.5}/>\n    <line x1={pts[1].x1} y1={pts[1].y1} x2={pts[1].x2} y2={pts[1].y2} stroke=\"#dc2626\" strokeWidth={2.5}/>\n",
+      "new": "  const arcR=34, labelR=52;\n  const idxList=onlyIndices||[0,1,2,3];\n  /* what is written beside an angle's number: its value, \"?\" for the asked angle, or its expression */\n  const valueOf=i=>labels?(labels[i]!==String(i+1)?labels[i]:null):showValues?(showValues[i]!=null?showValues[i]+'°':(highlight&&highlight.includes(i)?'?':null)):null;\n  return <svg viewBox={`0 0 ${W} ${H}`} className=\"ap-fig ap-fig-two\" style={{direction:'ltr'}}>\n    {idxList.map(i=>{\n      const ar=angRanges[i];\n      const isHL=highlight&&highlight.includes(i);\n      const isSel=selected&&selected.includes(i);\n      return (isHL||isSel)?<AngleMark key={'m'+i} cx={cx} cy={cy} r={arcR} start={ar.start} end={ar.end} col={isSel?SEL:HL}/>:null;\n    })}\n    <line x1={pts[0].x1} y1={pts[0].y1} x2={pts[0].x2} y2={pts[0].y2} stroke=\"#0d9488\" strokeWidth={2.75} strokeLinecap=\"round\"/>\n    <line x1={pts[1].x1} y1={pts[1].y1} x2={pts[1].x2} y2={pts[1].y2} stroke=\"#dc2626\" strokeWidth={2.75} strokeLinecap=\"round\"/>\n    <circle cx={cx} cy={cy} r={3.2} fill=\"#1e293b\"/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "      const text=labels?labels[i]:showValues?(showValues[i]!=null?showValues[i]+'°':'?'):String(i+1);\n      const lp=labelPos(cx,cy,labelR,mid);\n      const {anchor,baseline}=labelAnchorFor(mid);\n      const isHL=highlight&&highlight.includes(i);\n      const isSel=selected&&selected.includes(i);\n      const col=isSel?'#16a34a':isHL?'#0d9488':'#6b7280';\n      return <g key={i} onClick={()=>onClick&&onClick(i)} style={{cursor:onClick?'pointer':'default'}}>\n        <path d={arcPath(cx,cy,arcR,ar.start,ar.end)} fill=\"none\" stroke={col} strokeWidth={isHL||isSel?3:1.5}/>\n        <text x={lp.x} y={lp.y} textAnchor={anchor} dominantBaseline={baseline} fontSize={labels?13:14} fontWeight=\"700\" fill={col}>{text}</text>\n",
+      "new": "      const isHL=highlight&&highlight.includes(i);\n      const isSel=selected&&selected.includes(i);\n      const marked=isHL||isSel;\n      return <g key={i} onClick={()=>onClick&&onClick(i)} style={{cursor:onClick?'pointer':'default'}}>\n        {onClick&&<path d={sectorPath(cx,cy,labelR+14,ar.start,ar.end)} fill=\"transparent\"/>}\n        <AngleTag cx={cx} cy={cy} mid={mid} r={marked?labelR:44} n={i+1} value={valueOf(i)} marked={marked} col={isSel?SEL:HL}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "  const arcR=22, lblR=showPositions?42:38;\n",
+      "new": "  const arcR=26, lblR=39;\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "  return <svg viewBox={`0 0 ${W} ${H}`} style={{width:Math.min(320,W),height:'auto',direction:'ltr'}}>\n    <line x1={margin} y1={y1} x2={W-margin} y2={y1} stroke=\"#0d9488\" strokeWidth={2.5}/>\n    <line x1={margin} y1={y2} x2={W-margin} y2={y2} stroke=\"#0d9488\" strokeWidth={2.5}/>\n    <text x={W-margin-15} y={y1-8} fontSize=\"12\" fill=\"#0d9488\" fontWeight=\"700\">≫</text>\n    <text x={W-margin-15} y={y2-8} fontSize=\"12\" fill=\"#0d9488\" fontWeight=\"700\">≫</text>\n    <line x1={tx1-30} y1={ty1-15} x2={tx2+30} y2={ty2+15} stroke=\"#dc2626\" strokeWidth={2.5}/>\n",
+      "new": "  const valueOf=i=>labels?(labels[i]!==String(i+1)?labels[i]:null):showValues?(showValues[i]!=null?showValues[i]+'°':(highlight&&highlight.includes(i)?'?':null)):null;\n  return <svg viewBox={`0 0 ${W} ${H}`} className=\"ap-fig ap-fig-par\" style={{direction:'ltr'}}>\n    {angDefs.map((ad,i)=>{\n      const isHL=highlight&&highlight.includes(i);\n      const isSel=selected&&selected.includes(i);\n      return (isHL||isSel)?<AngleMark key={'m'+i} cx={ad.cx} cy={ad.cy} r={arcR} start={ad.start} end={ad.end} col={isSel?SEL:HL}/>:null;\n    })}\n    <line x1={margin} y1={y1} x2={W-margin} y2={y1} stroke=\"#0d9488\" strokeWidth={2.75} strokeLinecap=\"round\"/>\n    <line x1={margin} y1={y2} x2={W-margin} y2={y2} stroke=\"#0d9488\" strokeWidth={2.75} strokeLinecap=\"round\"/>\n    <ParallelTicks x={W-margin-16} y={y1} color=\"#0d9488\"/>\n    <ParallelTicks x={W-margin-16} y={y2} color=\"#0d9488\"/>\n    {/* the transversal, extended along its own slope (the old -30/-15 ends bent it off the crossing points) */}\n    <line x1={tx1-18} y1={ty1-18*slope} x2={tx2+18} y2={ty2+18*slope} stroke=\"#dc2626\" strokeWidth={2.75} strokeLinecap=\"round\"/>\n    <circle cx={ix1} cy={y1} r={3} fill=\"#1e293b\"/>\n    <circle cx={ix2} cy={y2} r={3} fill=\"#1e293b\"/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "      const col=isSel?'#16a34a':isHL?'#0d9488':'#6b7280';\n      const sw=isHL||isSel?3:1.5;\n      const label=labels?labels[i]:(showValues?(showValues[i]!=null?showValues[i]+'°':'?'):(i+1));\n      const lp=labelPos(ad.cx,ad.cy,lblR,mid);\n      const {anchor,baseline}=labelAnchorFor(mid);\n      return <g key={i} onClick={()=>onClick&&onClick(i)} style={{cursor:onClick?'pointer':'default'}}>\n        <path d={arcPath(ad.cx,ad.cy,arcR,ad.start,ad.end)} fill=\"none\" stroke={col} strokeWidth={sw}/>\n        <text x={lp.x} y={lp.y} textAnchor={anchor} dominantBaseline={showPositions?'middle':baseline} fontSize={labels?11:13} fontWeight=\"700\" fill={col}>\n          <tspan x={lp.x} dy={showPositions?'-0.35em':'0'}>{label}</tspan>\n          {showPositions&&<tspan x={lp.x} dy=\"1.15em\" fontSize=\"8.5\" fontWeight=\"400\" fill=\"#94a3b8\">{POS_NAMES[i%4]}</tspan>}\n        </text>\n",
+      "new": "      const marked=isHL||isSel;\n      return <g key={i} onClick={()=>onClick&&onClick(i)} style={{cursor:onClick?'pointer':'default'}}>\n        {onClick&&<path d={sectorPath(ad.cx,ad.cy,lblR+12,ad.start,ad.end)} fill=\"transparent\"/>}\n        <AngleTag cx={ad.cx} cy={ad.cy} mid={mid} r={lblR} n={i+1} value={valueOf(i)} marked={marked} col={isSel?SEL:HL} sub={showPositions&&marked?POS_NAMES[i%4]:null} flat/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "  const Diagram=config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;\n  const examplePair=config.pairs[0];\n",
+      "new": "  const Diagram=config.key==='vertical'?VerticalSpin:config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;\n  const examplePair=config.pairs[0];\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "        ?'כאשר שני ישרים נחתכים, נוצרות סביב נקודת החיתוך 4 זוויות (רבעים).'\n",
+      "new": "        ?'כאשר שני ישרים נחתכים, נוצרות סביב נקודת החיתוך 4 זוויות.'\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "      {config.rule==='equal'?`∠${examplePair[0]+1} = ∠${examplePair[1]+1}`:`∠${examplePair[0]+1} + ∠${examplePair[1]+1} = 180°`}\n",
+      "new": "      {config.rule==='equal'?<Mx><Ang n={examplePair[0]+1}/> = <Ang n={examplePair[1]+1}/></Mx>:<Mx><Ang n={examplePair[0]+1}/> + <Ang n={examplePair[1]+1}/> = 180°</Mx>}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "    <div className=\"hint\">∠{data.givenIdx+1} = {data.givenVal}°. מצאו את ∠{data.askIdx+1}</div>\n",
+      "new": "    <div className=\"hint\"><Mx><Ang n={data.givenIdx+1}/> = {data.givenVal}°</Mx>. מצאו את <Ang n={data.askIdx+1}/></div>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "      <span>∠{pair[0]+1} =</span>\n      <input value={v1} onChange={e=>{setV1(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:60}}/>\n      <span>°</span>\n      <span style={{marginRight:14}}>∠{pair[1]+1} =</span>\n",
+      "new": "      <span><Ang n={pair[0]+1}/> =</span>\n      <input value={v1} onChange={e=>{setV1(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:60}}/>\n      <span>°</span>\n      <span style={{marginRight:14}}><Ang n={pair[1]+1}/> =</span>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #101 + #103: vertical angles clearer (no 'רבעים', highlighted pair + animation), every drawing redone (marked pairs filled, numbers always shown, asked angle '?' beside its number, transversal through the crossing points), classroom angle sign ∢",
+      "old": "    <div className=\"hint\">מה הקשר בין ∠{data.pair[0]+1} ל-∠{data.pair[1]+1}?</div>\n",
+      "new": "    <div className=\"hint\">מה הקשר בין <Ang n={data.pair[0]+1}/> ל-<Ang n={data.pair[1]+1}/>?</div>\n",
+      "count": 1
+    }
   ]
 }

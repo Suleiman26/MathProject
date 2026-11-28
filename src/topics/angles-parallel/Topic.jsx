@@ -5,6 +5,10 @@
 // Removed: the old ReactDOM.createRoot(...).render(<App/>) line.
 import React from 'react';
 import ReactDOM from 'react-dom';
+// Display only (fixes board #101 + #103): the drawings' marks and labels, the classroom angle sign, the
+// animated vertical-angles figure. No maths in these files.
+import { AngleMark, AngleTag, ParallelTicks, Ang, Mx, HL, SEL, sectorPath } from './kit';
+import VerticalSpin from './VerticalSpin';
 // ===== BEGIN ORIGINAL =====
 
 const {useState} = React;
@@ -101,23 +105,29 @@ function TwoLinesSVG({highlight,onClick,selected,labels,showValues,onlyIndices})
     {start:-(180-ang1), end:-ang1},
     {start:180-ang1, end:180+ang1}
   ];
-  const arcR=30, labelR=45;
+  const arcR=34, labelR=52;
   const idxList=onlyIndices||[0,1,2,3];
-  return <svg viewBox={`0 0 ${W} ${H}`} style={{width:Math.min(300,W),height:'auto',direction:'ltr'}}>
-    <line x1={pts[0].x1} y1={pts[0].y1} x2={pts[0].x2} y2={pts[0].y2} stroke="#0d9488" strokeWidth={2.5}/>
-    <line x1={pts[1].x1} y1={pts[1].y1} x2={pts[1].x2} y2={pts[1].y2} stroke="#dc2626" strokeWidth={2.5}/>
+  /* what is written beside an angle's number: its value, "?" for the asked angle, or its expression */
+  const valueOf=i=>labels?(labels[i]!==String(i+1)?labels[i]:null):showValues?(showValues[i]!=null?showValues[i]+'°':(highlight&&highlight.includes(i)?'?':null)):null;
+  return <svg viewBox={`0 0 ${W} ${H}`} className="ap-fig ap-fig-two" style={{direction:'ltr'}}>
+    {idxList.map(i=>{
+      const ar=angRanges[i];
+      const isHL=highlight&&highlight.includes(i);
+      const isSel=selected&&selected.includes(i);
+      return (isHL||isSel)?<AngleMark key={'m'+i} cx={cx} cy={cy} r={arcR} start={ar.start} end={ar.end} col={isSel?SEL:HL}/>:null;
+    })}
+    <line x1={pts[0].x1} y1={pts[0].y1} x2={pts[0].x2} y2={pts[0].y2} stroke="#0d9488" strokeWidth={2.75} strokeLinecap="round"/>
+    <line x1={pts[1].x1} y1={pts[1].y1} x2={pts[1].x2} y2={pts[1].y2} stroke="#dc2626" strokeWidth={2.75} strokeLinecap="round"/>
+    <circle cx={cx} cy={cy} r={3.2} fill="#1e293b"/>
     {idxList.map(i=>{
       const ar=angRanges[i];
       const mid=(ar.start+ar.end)/2;
-      const text=labels?labels[i]:showValues?(showValues[i]!=null?showValues[i]+'°':'?'):String(i+1);
-      const lp=labelPos(cx,cy,labelR,mid);
-      const {anchor,baseline}=labelAnchorFor(mid);
       const isHL=highlight&&highlight.includes(i);
       const isSel=selected&&selected.includes(i);
-      const col=isSel?'#16a34a':isHL?'#0d9488':'#6b7280';
+      const marked=isHL||isSel;
       return <g key={i} onClick={()=>onClick&&onClick(i)} style={{cursor:onClick?'pointer':'default'}}>
-        <path d={arcPath(cx,cy,arcR,ar.start,ar.end)} fill="none" stroke={col} strokeWidth={isHL||isSel?3:1.5}/>
-        <text x={lp.x} y={lp.y} textAnchor={anchor} dominantBaseline={baseline} fontSize={labels?13:14} fontWeight="700" fill={col}>{text}</text>
+        {onClick&&<path d={sectorPath(cx,cy,labelR+14,ar.start,ar.end)} fill="transparent"/>}
+        <AngleTag cx={cx} cy={cy} mid={mid} r={marked?labelR:44} n={i+1} value={valueOf(i)} marked={marked} col={isSel?SEL:HL}/>
       </g>;
     })}
   </svg>;
@@ -131,7 +141,7 @@ function ParallelLinesSVG({highlight,onClick,selected,showValues,labels,showPosi
   const ix1=tx1+(y1-ty1)/slope;
   const ix2=tx1+(y2-ty1)/slope;
   const transAngle=Math.atan2(ty2-ty1,tx2-tx1)*180/Math.PI;
-  const arcR=22, lblR=showPositions?42:38;
+  const arcR=26, lblR=39;
   const angDefs=[
     {cx:ix1,cy:y1,start:0,end:180-transAngle},
     {cx:ix1,cy:y1,start:180-transAngle,end:180},
@@ -142,27 +152,29 @@ function ParallelLinesSVG({highlight,onClick,selected,showValues,labels,showPosi
     {cx:ix2,cy:y2,start:180,end:360-transAngle},
     {cx:ix2,cy:y2,start:360-transAngle,end:360},
   ];
-  return <svg viewBox={`0 0 ${W} ${H}`} style={{width:Math.min(320,W),height:'auto',direction:'ltr'}}>
-    <line x1={margin} y1={y1} x2={W-margin} y2={y1} stroke="#0d9488" strokeWidth={2.5}/>
-    <line x1={margin} y1={y2} x2={W-margin} y2={y2} stroke="#0d9488" strokeWidth={2.5}/>
-    <text x={W-margin-15} y={y1-8} fontSize="12" fill="#0d9488" fontWeight="700">≫</text>
-    <text x={W-margin-15} y={y2-8} fontSize="12" fill="#0d9488" fontWeight="700">≫</text>
-    <line x1={tx1-30} y1={ty1-15} x2={tx2+30} y2={ty2+15} stroke="#dc2626" strokeWidth={2.5}/>
+  const valueOf=i=>labels?(labels[i]!==String(i+1)?labels[i]:null):showValues?(showValues[i]!=null?showValues[i]+'°':(highlight&&highlight.includes(i)?'?':null)):null;
+  return <svg viewBox={`0 0 ${W} ${H}`} className="ap-fig ap-fig-par" style={{direction:'ltr'}}>
+    {angDefs.map((ad,i)=>{
+      const isHL=highlight&&highlight.includes(i);
+      const isSel=selected&&selected.includes(i);
+      return (isHL||isSel)?<AngleMark key={'m'+i} cx={ad.cx} cy={ad.cy} r={arcR} start={ad.start} end={ad.end} col={isSel?SEL:HL}/>:null;
+    })}
+    <line x1={margin} y1={y1} x2={W-margin} y2={y1} stroke="#0d9488" strokeWidth={2.75} strokeLinecap="round"/>
+    <line x1={margin} y1={y2} x2={W-margin} y2={y2} stroke="#0d9488" strokeWidth={2.75} strokeLinecap="round"/>
+    <ParallelTicks x={W-margin-16} y={y1} color="#0d9488"/>
+    <ParallelTicks x={W-margin-16} y={y2} color="#0d9488"/>
+    {/* the transversal, extended along its own slope (the old -30/-15 ends bent it off the crossing points) */}
+    <line x1={tx1-18} y1={ty1-18*slope} x2={tx2+18} y2={ty2+18*slope} stroke="#dc2626" strokeWidth={2.75} strokeLinecap="round"/>
+    <circle cx={ix1} cy={y1} r={3} fill="#1e293b"/>
+    <circle cx={ix2} cy={y2} r={3} fill="#1e293b"/>
     {angDefs.map((ad,i)=>{
       const mid=(ad.start+ad.end)/2;
       const isHL=highlight&&highlight.includes(i);
       const isSel=selected&&selected.includes(i);
-      const col=isSel?'#16a34a':isHL?'#0d9488':'#6b7280';
-      const sw=isHL||isSel?3:1.5;
-      const label=labels?labels[i]:(showValues?(showValues[i]!=null?showValues[i]+'°':'?'):(i+1));
-      const lp=labelPos(ad.cx,ad.cy,lblR,mid);
-      const {anchor,baseline}=labelAnchorFor(mid);
+      const marked=isHL||isSel;
       return <g key={i} onClick={()=>onClick&&onClick(i)} style={{cursor:onClick?'pointer':'default'}}>
-        <path d={arcPath(ad.cx,ad.cy,arcR,ad.start,ad.end)} fill="none" stroke={col} strokeWidth={sw}/>
-        <text x={lp.x} y={lp.y} textAnchor={anchor} dominantBaseline={showPositions?'middle':baseline} fontSize={labels?11:13} fontWeight="700" fill={col}>
-          <tspan x={lp.x} dy={showPositions?'-0.35em':'0'}>{label}</tspan>
-          {showPositions&&<tspan x={lp.x} dy="1.15em" fontSize="8.5" fontWeight="400" fill="#94a3b8">{POS_NAMES[i%4]}</tspan>}
-        </text>
+        {onClick&&<path d={sectorPath(ad.cx,ad.cy,lblR+12,ad.start,ad.end)} fill="transparent"/>}
+        <AngleTag cx={ad.cx} cy={ad.cy} mid={mid} r={lblR} n={i+1} value={valueOf(i)} marked={marked} col={isSel?SEL:HL} sub={showPositions&&marked?POS_NAMES[i%4]:null} flat/>
       </g>;
     })}
   </svg>;
@@ -345,19 +357,19 @@ function relationTargets(rule,expr1,expr2){
 
 /* ═══════════════════ Per-relation chapter: explain / numeric / equation ═══════════════════ */
 function RelationExplain({config}){
-  const Diagram=config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;
+  const Diagram=config.key==='vertical'?VerticalSpin:config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;
   const examplePair=config.pairs[0];
   const showPositions=config.key==='alternate'||config.key==='corresponding';
   return <div className="step-card">
     <div className="svg-wrap"><Diagram highlight={examplePair} showPositions={showPositions}/></div>
     <div className="def-box">
       {config.diagram==='two'
-        ?'כאשר שני ישרים נחתכים, נוצרות סביב נקודת החיתוך 4 זוויות (רבעים).'
+        ?'כאשר שני ישרים נחתכים, נוצרות סביב נקודת החיתוך 4 זוויות.'
         :'כאשר ישר שלישי (חותך) חותך שני ישרים מקבילים, נוצרים שני חיתוכים — ובכל חיתוך 4 זוויות, ובסך הכל 8 זוויות.'}
       <br/><br/>{config.def}
     </div>
     <div className="formula-box">
-      {config.rule==='equal'?`∠${examplePair[0]+1} = ∠${examplePair[1]+1}`:`∠${examplePair[0]+1} + ∠${examplePair[1]+1} = 180°`}
+      {config.rule==='equal'?<Mx><Ang n={examplePair[0]+1}/> = <Ang n={examplePair[1]+1}/></Mx>:<Mx><Ang n={examplePair[0]+1}/> + <Ang n={examplePair[1]+1}/> = 180°</Mx>}
     </div>
   </div>;
 }
@@ -377,7 +389,7 @@ function RelationNumeric({config}){
   const Diagram=config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;
   return <div className="step-card">
     <div className="svg-wrap"><Diagram highlight={data.pair} showValues={showValues} onlyIndices={config.diagram==='two'?data.pair:undefined}/></div>
-    <div className="hint">∠{data.givenIdx+1} = {data.givenVal}°. מצאו את ∠{data.askIdx+1}</div>
+    <div className="hint"><Mx><Ang n={data.givenIdx+1}/> = {data.givenVal}°</Mx>. מצאו את <Ang n={data.askIdx+1}/></div>
     {!done&&<div className="ans-row">
       <input value={val} onChange={e=>{setVal(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:70}}/>
       <span>°</span>
@@ -400,10 +412,10 @@ function FindAnglesStep({pair,expr1,expr2,x0,onDone}){
     <div className="step-done">✓ x = {x0}</div>
     <div className="hint">הציבו את x למציאת הזוויות</div>
     <div className="ans-row">
-      <span>∠{pair[0]+1} =</span>
+      <span><Ang n={pair[0]+1}/> =</span>
       <input value={v1} onChange={e=>{setV1(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:60}}/>
       <span>°</span>
-      <span style={{marginRight:14}}>∠{pair[1]+1} =</span>
+      <span style={{marginRight:14}}><Ang n={pair[1]+1}/> =</span>
       <input value={v2} onChange={e=>{setV2(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:60}}/>
       <span>°</span>
     </div>
@@ -491,7 +503,7 @@ function Ch6Identify(){
   }
   return <div className="step-card">
     <div className="svg-wrap"><ParallelLinesSVG highlight={data.pair}/></div>
-    <div className="hint">מה הקשר בין ∠{data.pair[0]+1} ל-∠{data.pair[1]+1}?</div>
+    <div className="hint">מה הקשר בין <Ang n={data.pair[0]+1}/> ל-<Ang n={data.pair[1]+1}/>?</div>
     {!done&&<>
       <div className="choice-row">
         {['מתאימות','מתחלפות','חד-צדדיות','צמודות','קודקודיות'].map(c=>
