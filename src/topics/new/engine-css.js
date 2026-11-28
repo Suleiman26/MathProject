@@ -89,6 +89,11 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 #root .nw-choice{min-height:56px;padding:8px 10px;border-radius:14px;font-size:1.05rem;line-height:1.5;white-space:normal}
 #root .nw-choice:disabled{opacity:1;cursor:default}
+/* several multiple-choice questions on one card (board #102): each under its own question line */
+#root .nw-pick{margin-top:22px}
+#root .nw-pick-q{margin:0;font-size:1.05rem;font-weight:700;line-height:1.6;color:var(--a-900)}
+#root .nw-pick .nw-choices{margin-top:10px}
+#root .nw-pick.done .nw-pick-q{color:var(--ok-800)}
 #root .nw-card :is(.fb,.nw-warn){margin-top:14px}
 #root .nw-warn{text-align:center;border-radius:14px;font-weight:600;line-height:1.5}
 #root .nw-card .fb :is(.nw-m,.nw-v){color:inherit}

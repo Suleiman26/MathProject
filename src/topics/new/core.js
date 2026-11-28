@@ -23,6 +23,8 @@
      rows: [ { label: 'rich', parts: [ 'math', { ans: 12 }, { t: 'ס״מ' }, … ] }, … ]
        // OR
      choices: { options: ['rich', …], correct: 0 },
+       // OR several multiple-choice questions on one card (board #102), answered in any order:
+     choices: [ { ask: 'rich', options: ['rich', …], correct: 0, hint?: 'rich' }, … ],
      swap: [ [ [0], [1] ] ],     // optional: answer boxes (numbered in reading order) whose
                                  // order does not matter; [[ [0,1], [2,3] ]] swaps pairs
      hint: 'rich',               // optional, shown with a wrong answer
@@ -108,6 +110,9 @@ export function parseNum(s) {
 }
 const isInt = (v) => v !== null && Number.isInteger(v);
 
+/** The multiple-choice groups of a question: one group, or a list of them (board #102). */
+export const choiceGroups = (q) => (!q.choices ? [] : Array.isArray(q.choices) ? q.choices : [q.choices]);
+
 /** All answer boxes of a question, in reading order. */
 export function boxesOf(q) {
   const out = [];
@@ -178,13 +183,17 @@ export function validate(q) {
   if (q.hint != null) richOk(q.hint, 'hint', errs);
   if (!!q.rows === !!q.choices) errs.push('needs exactly one of rows / choices');
   if (q.choices) {
-    const { options, correct } = q.choices;
-    if (!Array.isArray(options) || options.length < 2) errs.push('choices: too few options');
-    else {
-      options.forEach((o, i) => richOk(o, `option[${i}]`, errs));
-      if (new Set(options).size !== options.length) errs.push(`choices: repeated option (${options.join(' | ')})`);
-      if (!(correct >= 0 && correct < options.length)) errs.push('choices: correct out of range');
-    }
+    const groups = choiceGroups(q);
+    if (!groups.length) errs.push('choices: no group');
+    groups.forEach(({ ask, options, correct, hint }, gi) => {
+      const w = groups.length > 1 ? `choices[${gi}]` : 'choices';
+      if (groups.length > 1) richOk(ask, `${w}.ask`, errs);
+      if (hint != null) richOk(hint, `${w}.hint`, errs);
+      if (!Array.isArray(options) || options.length < 2) { errs.push(`${w}: too few options`); return; }
+      options.forEach((o, i) => richOk(o, `${w}.option[${i}]`, errs));
+      if (new Set(options).size !== options.length) errs.push(`${w}: repeated option (${options.join(' | ')})`);
+      if (!(Number.isInteger(correct) && correct >= 0 && correct < options.length)) errs.push(`${w}: correct out of range`);
+    });
   }
   if (q.rows) {
     const boxes = boxesOf(q);

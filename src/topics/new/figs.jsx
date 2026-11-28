@@ -32,7 +32,8 @@ function Bars({ fig }) {
   const bars = fig.bars, n = bars.length;
   const top = fig.max || Math.max(...bars.map((b) => b.value), 1);
   const step = niceStep(top), yMax = Math.ceil(top / step) * step;
-  const W = 340, H = 220, L = 34, B = 34, T = 14, R = 8;
+  /* axis titles (board #102): the frequency above the vertical axis, the variable under the horizontal one */
+  const W = 340, L = 34, R = 8, T = fig.yLabel ? 32 : 14, B = fig.xLabel ? 44 : 34, H = 172 + T + B;
   const pw = W - L - R, ph = H - T - B, slot = pw / n, bw = Math.min(46, slot * 0.62);
   const y = (v) => T + ph - (v / yMax) * ph;
   const ticks = []; for (let v = 0; v <= yMax + 1e-9; v += step) ticks.push(v);
@@ -50,7 +51,9 @@ function Bars({ fig }) {
         );
       })}
       <line x1={L} x2={W - R} y1={T + ph} y2={T + ph} stroke={INK} strokeWidth="1.5" />
-      {fig.xLabel && <text x={L + pw / 2} y={H - 3} textAnchor="middle" fontSize="11" fill={MUTED}>{fig.xLabel}</text>}
+      {(fig.xLabel || fig.yLabel) && <line x1={L} x2={L} y1={T - 6} y2={T + ph} stroke={INK} strokeWidth="1.5" />}
+      {fig.yLabel && <text x={L} y={T - 14} textAnchor="middle" fontSize="12" fontWeight="700" fill={MUTED}>{fig.yLabel}</text>}
+      {fig.xLabel && <text x={L + pw / 2} y={H - 6} textAnchor="middle" fontSize="12" fontWeight="700" fill={MUTED}>{fig.xLabel}</text>}
     </svg>
   );
 }

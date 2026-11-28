@@ -12,7 +12,8 @@ import { PLACED } from './placed.js';
 import STATISTICS from '../statistics/chapters.js';
 import SYSTEMS from '../systems/chapters.js';
 import wordProblems, { wordsLinear, wordsQuadratic } from './chapters/equations/word-problems.js';
-import { seeded, makeR, validate, validateChapter, boxesOf, checkAll, checkBox, parseNum, num, fracStr, poly, sum, deck } from './core.js';
+import frequency, { VARS, KINDS } from './chapters/data/frequency.js';
+import { seeded, makeR, validate, validateChapter, boxesOf, checkAll, checkBox, parseNum, num, fracStr, poly, sum, deck, choiceGroups } from './core.js';
 
 const RUNS = Number(process.env.RUNS || 3000);
 
@@ -110,4 +111,51 @@ test('every chapter is in exactly one place: the "חדש" module or a real topic
       assert.ok(code.includes(label), `${p.topic}: no button "${label}"`);
     }
   }
+});
+
+/* board #102: "what is the variable, and is it quantitative or nominal" */
+test('frequency / variable: a mixed pool, one right answer per question, the kind follows the values', () => {
+  const quant = VARS.filter((c) => c.vals.every((x) => typeof x === 'number'));
+  const nominal = VARS.filter((c) => c.vals.every((x) => typeof x === 'string'));
+  assert.equal(quant.length + nominal.length, VARS.length, 'a context mixes numbers and names');
+  assert.ok(quant.length >= 8 && nominal.length >= 8, `${quant.length} quantitative, ${nominal.length} nominal`);
+  assert.equal(new Set(VARS.map((c) => c.v)).size, VARS.length, 'two contexts have the same variable');
+  for (const c of VARS) {
+    assert.ok(['תלמידים', 'ילדים', 'משפחות'].includes(c.who), c.who);
+    assert.equal(new Set(c.vals).size, 4, c.v);
+  }
+  const g = frequency.gens.find((x) => x.id === 'variable');
+  const R = makeR(seeded(102)); const seenV = new Set(); const kinds = new Set();
+  for (let i = 0; i < 400; i++) {
+    const q = g.make(R);
+    assert.equal(g.verify(q), true);
+    const [a, b] = choiceGroups(q);
+    assert.equal(choiceGroups(q).length, 2);
+    assert.equal(a.options.length, 4);
+    assert.deepEqual(b.options, KINDS);
+    // the right option is the survey's variable, and it is not one of the generic wrong answers
+    assert.equal(a.options[a.correct], q.data.v);
+    assert.ok(a.options.filter((o, k) => k !== a.correct).every((o) => o.includes('נשאלו') || o.startsWith('כמה ')));
+    // its kind comes from the values shown in the table
+    const numeric = q.fig.rows.every((r) => /^\[\[\d+\]\]$/.test(r[0]));
+    assert.equal(b.options[b.correct], numeric ? 'משתנה כמותי' : 'משתנה שמי');
+    seenV.add(q.data.v); kinds.add(b.correct);
+  }
+  assert.equal(seenV.size, VARS.length, 'every context comes up');
+  assert.equal(kinds.size, 2);
+  // a question with the wrong kind marked, or a second right option, is caught by verify()
+  const q = g.make(makeR(seeded(5)));
+  const flipped = { ...q, choices: [q.choices[0], { ...q.choices[1], correct: 1 - q.choices[1].correct }] };
+  assert.notEqual(g.verify(flipped), true);
+  const twoRight = { ...q, choices: [{ ...q.choices[0], options: q.choices[0].options.map((o, k) => (k === (q.choices[0].correct + 1) % 4 ? q.data.v + ' ' : o)) }, q.choices[1]] };
+  assert.notEqual(g.verify(twoRight), true);
+});
+
+test('validate: several multiple-choice groups on one card (board #102)', () => {
+  const base = { tag: 'ת', text: 'ש', steps: ['פ'] };
+  assert.deepEqual(validate({ ...base, choices: [{ ask: 'א', options: ['1', '2'], correct: 1 }, { ask: 'ב', options: ['כן', 'לא'], correct: 0 }] }), []);
+  assert.ok(validate({ ...base, choices: [{ ask: 'א', options: ['1', '1'], correct: 0 }, { ask: 'ב', options: ['כן', 'לא'], correct: 0 }] }).length > 0);
+  assert.ok(validate({ ...base, choices: [{ ask: 'א', options: ['1', '2'], correct: 2 }, { ask: 'ב', options: ['כן', 'לא'], correct: 0 }] }).length > 0);
+  assert.ok(validate({ ...base, choices: [{ options: ['1', '2'], correct: 0 }, { ask: 'ב', options: ['כן', 'לא'], correct: 0 }] }).length > 0, 'a group without its question line');
+  assert.deepEqual(validate({ ...base, choices: { options: ['1', '2'], correct: 0 } }), []);
 });

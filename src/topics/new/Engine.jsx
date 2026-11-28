@@ -3,7 +3,7 @@
    chapter's data (./core.js describes the shapes). All chapters share this screen: in the
    module pages (./Module.jsx) and inside other topics (./Mount.jsx). */
 import React, { useRef, useState } from 'react';
-import { boxesOf, emptyValue, isEmpty, checkAll, deck } from './core';
+import { boxesOf, emptyValue, isEmpty, checkAll, deck, choiceGroups } from './core';
 import { M, Rich } from './rich';
 import { Fig } from './figs';
 import WordWork from './WordWork';
@@ -68,7 +68,8 @@ function Practice({ ch }) {
   const boxes = boxesOf(q);
   const [vals, setVals] = useState(() => boxes.map(emptyValue));
   const [ok, setOk] = useState(() => boxes.map(() => false));
-  const [picked, setPicked] = useState([]);          // multiple choice: the wrong options already tried
+  const [picked, setPicked] = useState([]);          // multiple choice: the wrong options already tried ("group:option")
+  const [gotIt, setGotIt] = useState([]);            // multiple choice: the groups already answered right
   const [won, setWon] = useState(false);
   const [msg, setMsg] = useState(null);              // { kind: 'err' | 'warn', text }
   const [tries, setTries] = useState(0);
@@ -78,7 +79,7 @@ function Practice({ ch }) {
 
   function fresh() {
     const n = next.current(); const bs = boxesOf(n);
-    setQ(n); setVals(bs.map(emptyValue)); setOk(bs.map(() => false)); setPicked([]);
+    setQ(n); setVals(bs.map(emptyValue)); setOk(bs.map(() => false)); setPicked([]); setGotIt([]);
     setWon(false); setMsg(null); setTries(0); setShown(false);
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
   }
@@ -99,12 +100,18 @@ function Practice({ ch }) {
       setMsg({ kind: 'err', text: q.hint || (res.some((r) => r && r.ok) ? 'חלק מהתשובות נכונות. בדקו שוב את התיבות שלא נצבעו בירוק.' : 'לא מדויק. בדקו את החישוב ונסו שוב.') });
     } else setMsg(null);                                          // right so far, some boxes still empty
   }
-  function choose(i) {
-    if (over) return;
-    if (i === q.choices.correct) { setWon(true); setMsg(null); setCount((n) => n + 1); return; }
-    setPicked((p) => (p.includes(i) ? p : [...p, i]));
+  const groups = choiceGroups(q);
+  function choose(g, i) {
+    if (over || gotIt.includes(g)) return;
+    if (i === groups[g].correct) {
+      const got = [...gotIt, g];
+      setGotIt(got); setMsg(null);
+      if (got.length === groups.length) { setWon(true); setCount((n) => n + 1); }
+      return;
+    }
+    setPicked((p) => (p.includes(`${g}:${i}`) ? p : [...p, `${g}:${i}`]));
     setTries((n) => n + 1);
-    setMsg({ kind: 'err', text: q.hint || 'לא נכון. חשבו שוב ובחרו תשובה אחרת.' });
+    setMsg({ kind: 'err', text: groups[g].hint || q.hint || 'לא נכון. חשבו שוב ובחרו תשובה אחרת.' });
   }
 
   let bi = -1;
@@ -166,14 +173,28 @@ function Practice({ ch }) {
           </div>
         )}
 
-        {q.choices && (
-          <div className="choice-row nw-choices">
-            {q.choices.options.map((o, i) => (
-              <button key={i} className={`choice-btn nw-choice${won && i === q.choices.correct ? ' correct' : ''}${picked.includes(i) ? ' wrong' : ''}`}
-                disabled={over || picked.includes(i)} onClick={() => choose(i)}><Rich text={o} /></button>
-            ))}
-          </div>
-        )}
+        {/* one group of options, or several, each under its own question line (board #102) */}
+        {groups.map((grp, g) => {
+          const done = gotIt.includes(g);
+          const row = (
+            <div className="choice-row nw-choices" key={'c' + g}>
+              {grp.options.map((o, i) => {
+                const wrong = picked.includes(`${g}:${i}`);
+                return (
+                  <button key={i} className={`choice-btn nw-choice${done && i === grp.correct ? ' correct' : ''}${wrong ? ' wrong' : ''}`}
+                    disabled={over || done || wrong} onClick={() => choose(g, i)}><Rich text={o} /></button>
+                );
+              })}
+            </div>
+          );
+          if (groups.length === 1) return row;
+          return (
+            <div className={`nw-pick${done ? ' done' : ''}`} key={g}>
+              <p className="nw-pick-q"><Rich text={grp.ask} /></p>
+              {row}
+            </div>
+          );
+        })}
 
         {msg && !over && <div className={msg.kind === 'err' ? 'fb err' : 'feedback-warn nw-warn'}><Rich text={msg.text} /></div>}
 
