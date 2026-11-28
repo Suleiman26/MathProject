@@ -13,7 +13,8 @@ import STATISTICS from '../statistics/chapters.js';
 import SYSTEMS from '../systems/chapters.js';
 import wordProblems, { wordsLinear, wordsQuadratic } from './chapters/equations/word-problems.js';
 import frequency, { VARS, KINDS } from './chapters/data/frequency.js';
-import central, { PARTS, MEAN_TABLES } from './chapters/data/central.js';
+import central, { PARTS, MEAN_TABLES, MODE_QUANT, MODE_NOMINAL, PICS } from './chapters/data/central.js';
+import { PIC_KINDS, PIC_KIND_IDS, picCats, picName } from './pic-kinds.js';
 import { seeded, makeR, validate, validateChapter, boxesOf, checkAll, checkBox, parseNum, num, fracStr, poly, sum, deck, choiceGroups, partGens } from './core.js';
 
 const RUNS = Number(process.env.RUNS || 3000);
@@ -240,4 +241,48 @@ test('mean of a frequency table: every context, the answers checked one by one, 
   }
   assert.equal(new Set([...ctxs].map((t) => t.split('.')[0])).size, MEAN_TABLES.length, 'every context comes up');
   assert.ok(salaries > 300);
+});
+
+/* board #110: 20 kinds of pictures, 15 quantitative and 15 nominal variables in the mode tables and charts */
+test('mode pictures: 20 kinds, each with its own story, every one comes up, names unique inside a kind', () => {
+  assert.equal(PIC_KIND_IDS.length, 20);
+  assert.deepEqual(PICS.map((p) => p.kind).sort(), [...PIC_KIND_IDS].sort(), 'one story per kind');
+  assert.ok(PIC_KIND_IDS.filter((k) => !PIC_KINDS[k].colors).length >= 6, 'not all of them are colours');
+  for (const k of PIC_KIND_IDS) {
+    const names = picCats(k).map((c) => picName(k, c));
+    assert.ok(names.length >= 4 && new Set(names).size === names.length, k);
+  }
+  const g = central.gens.find((x) => x.id === 'mode-picture');
+  const R = makeR(seeded(110)); const kinds = new Map();
+  for (let i = 0; i < 2000; i++) {
+    const q = g.make(R);
+    assert.equal(g.verify(q), true);
+    kinds.set(q.fig.kind, (kinds.get(q.fig.kind) || 0) + 1);
+  }
+  assert.equal(kinds.size, 20);
+  assert.ok(Math.min(...kinds.values()) >= 80, 'the kinds come up evenly (a shuffled bag)');
+});
+
+test('mode tables and bar charts: 15 quantitative and 15 nominal variables, all come up, one mode', () => {
+  assert.ok(MODE_QUANT.length >= 15 && MODE_NOMINAL.length >= 15, `${MODE_QUANT.length} + ${MODE_NOMINAL.length}`);
+  assert.ok(MODE_QUANT.every((c) => c.vals.every((x) => typeof x === 'number')));
+  assert.ok(MODE_NOMINAL.every((c) => c.vals.every((x) => typeof x === 'string')));
+  const heads = [...MODE_QUANT, ...MODE_NOMINAL].map((c) => c.head);
+  assert.equal(new Set(heads).size, heads.length, 'every variable is different');
+  for (const c of [...MODE_QUANT, ...MODE_NOMINAL]) {
+    assert.ok(c.ask && c.who && c.head, JSON.stringify(c));
+    assert.equal(new Set(c.vals).size, 4, c.head);
+  }
+  for (const id of ['mode-table', 'mode-bars']) {
+    const g = central.gens.find((x) => x.id === id);
+    const R = makeR(seeded(1100)); const seen = { q: new Set(), n: new Set() };
+    for (let i = 0; i < 3000; i++) {
+      const q = g.make(R);
+      assert.equal(g.verify(q), true);   // verify() recounts the data: exactly one mode
+      const head = id === 'mode-table' ? q.fig.head[0] : q.fig.xLabel;
+      seen[q.rows ? 'q' : 'n'].add(head);
+    }
+    assert.equal(seen.q.size, MODE_QUANT.length, `${id}: quantitative variables`);
+    assert.equal(seen.n.size, MODE_NOMINAL.length, `${id}: nominal variables`);
+  }
 });

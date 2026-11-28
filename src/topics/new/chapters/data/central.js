@@ -4,8 +4,9 @@
    chart, a picture of a population, a list of numbers or of names) and the mean of a frequency table
    (salaries and other contexts: multiply each value by its frequency instead of adding one by one). */
 import { num, round } from '../../core.js';
-import { split, th, COL, COLS } from './util.js';
+import { split, th } from './util.js';
 import { VARS, SURVEYS } from './frequency.js';
+import { PIC_KINDS, picCats, picName, isPicItem } from '../../pic-kinds.js';
 
 const W = { 3: 'שלושה', 4: 'ארבעה', 5: 'חמישה', 6: 'שישה' };
 const sumOf = (xs) => xs.reduce((s, v) => s + v, 0);
@@ -35,11 +36,31 @@ function oneTop(R, N, k, min = 1) {
 }
 const cell = (x) => (typeof x === 'number' ? `[[${x}]]` : x);
 const times = (n) => (n === 1 ? 'פעם אחת' : n === 2 ? 'פעמיים' : `[[${n}]] פעמים`);
-const QUANT = VARS.filter((c) => c.vals.every((x) => typeof x === 'number'));
-const NOMINAL = VARS.filter((c) => c.vals.every((x) => typeof x === 'string'));
 /* a story with 4 answers: { ask, who, head, vals }, from the surveys of chapter 1 */
 const fromVar = (c) => ({ ask: c.ask, who: c.who, head: c.v, vals: c.vals });
 const fromSurvey = (c) => ({ ask: c.ask, who: c.who, head: c.head, vals: c.cats });
+const survey = (head) => fromSurvey(SURVEYS.find((c) => c.head === head));
+/* the variables of the mode tables and bar charts (board #110, Sulaiman: "15 quantitative and 15 nominal
+   variables"): chapter 1's variables, plus new ones */
+export const MODE_QUANT = [
+  ...VARS.filter((c) => c.vals.every((x) => typeof x === 'number')).map(fromVar),
+  { ask: 'תלמידים נשאלו כמה שעות ביום הם משחקים במחשב', who: 'תלמידים', head: 'שעות משחק במחשב ביום', vals: [0, 1, 2, 3] },
+  { ask: 'תלמידים נשאלו כמה כוסות מים הם שותים ביום', who: 'תלמידים', head: 'מספר כוסות המים ביום', vals: [4, 5, 6, 7] },
+  { ask: 'משפחות נשאלו כמה חדרים יש בדירה שלהן', who: 'משפחות', head: 'מספר החדרים בדירה', vals: [3, 4, 5, 6] },
+  { ask: 'תלמידים נשאלו בכמה חוגים הם משתתפים', who: 'תלמידים', head: 'מספר החוגים', vals: [0, 1, 2, 3] },
+  { ask: 'תלמידים נשאלו כמה קילומטרים הם גרים מבית הספר', who: 'תלמידים', head: 'המרחק מבית הספר (בק״מ)', vals: [1, 2, 3, 4] },
+];
+export const MODE_NOMINAL = [
+  ...VARS.filter((c) => c.vals.every((x) => typeof x === 'string')).map(fromVar),
+  ...['משחק לוח', 'עונה', 'כלי נגינה', 'קינוח', 'תחום'].map(survey),
+];
+/* a shuffled bag per kind of variable: every variable comes up before one comes back */
+const BAGS = { q: [], n: [] };
+function pickVar(R, quant) {
+  const k = quant ? 'q' : 'n';
+  if (!BAGS[k].length) BAGS[k] = R.shuffle(quant ? MODE_QUANT : MODE_NOMINAL);
+  return BAGS[k].pop();
+}
 const VALUE_NOT_COUNT = 'שימו לב: השכיח הוא הערך עצמו, לא מספר הפעמים שהוא מופיע.';
 
 /** the question about one mode: a number box (and how often it appears) for numbers, options for names */
@@ -72,7 +93,7 @@ function checkMode(q, raw) {
 const modeTable = {
   id: 'mode-table',
   make(R) {
-    const ctx = fromVar(R.pick(R.bool() ? QUANT : NOMINAL)), N = R.pick([20, 24, 25, 30]);
+    const ctx = pickVar(R, R.bool()), N = R.pick([20, 24, 25, 30]);
     const quant = typeof ctx.vals[0] === 'number';
     let f, i;
     do { f = oneTop(R, N, 4); i = f.indexOf(Math.max(...f)); } while (new Set(f).size < 3 || (quant && f[i] === ctx.vals[i]));
@@ -102,7 +123,7 @@ const modeTable = {
 const modeBars = {
   id: 'mode-bars',
   make(R) {
-    const ctx = R.bool() ? fromVar(R.pick(QUANT)) : fromSurvey(R.pick(SURVEYS)), k = R.pick([1, 2, 5]);
+    const ctx = pickVar(R, R.bool()), k = R.pick([1, 2, 5]);
     const quant = typeof ctx.vals[0] === 'number';
     let f, i;
     do {
@@ -130,20 +151,47 @@ const modeBars = {
   },
 };
 
-/* (c) a picture of a population → the mode (the drawing: figs-data.jsx, type 'pics') */
-const SHAPES = { circle: 'עיגול', square: 'ריבוע', triangle: 'משולש', star: 'כוכב' };
-const PICS = [
+/* (c) a picture of a population → the mode. 20 kinds of pictures (board #110); the drawings are in
+   ../../figs-pics.jsx, the kinds and their categories in ../../pic-kinds.js */
+const COLOUR = { unit: 'צבע', so: (x) => `הצבע השכיח הוא ${x}` };
+const SAY = {
+  shape: { unit: 'צורה', so: (x) => `הצורה השכיחה היא ${x}` },
+  fruit: { unit: 'פרי', so: (x) => `הפרי השכיח הוא ${x}` },
+  icecream: { unit: 'טעם', so: (x) => `הטעם השכיח הוא ${x}` },
+  weather: { unit: 'סוג של מזג אוויר', so: (x) => `מזג האוויר השכיח הוא ${x}` },
+  ball: { unit: 'סוג של כדור', so: (x) => `הכדור השכיח הוא ${x}` },
+  face: { unit: 'פרצוף', so: (x) => `השכיח הוא הפרצוף ה${x}` },
+  suit: { unit: 'צורה', so: (x) => `הצורה השכיחה היא ${x}` },
+};
+export const PICS = [
   { kind: 'shirt', t: (n) => `בתמונה החולצות של [[${n}]] ילדים בטיול השנתי.`, ask: 'מהו הצבע השכיח של החולצות?', all: 'החולצות' },
+  { kind: 'cap', t: (n) => `בתמונה הכובעים של [[${n}]] ילדים בקייטנה.`, ask: 'מהו הצבע השכיח של הכובעים?', all: 'הכובעים' },
   { kind: 'car', t: (n) => `בתמונה [[${n}]] מכוניות שחונות בחניון של בית הספר.`, ask: 'מהו הצבע השכיח של המכוניות?', all: 'המכוניות' },
   { kind: 'balloon', t: (n) => `בתמונה [[${n}]] בלונים שקנו למסיבת סוף השנה.`, ask: 'מהו הצבע השכיח של הבלונים?', all: 'הבלונים' },
+  { kind: 'umbrella', t: (n) => `בתמונה המטריות של [[${n}]] תלמידים ביום גשום.`, ask: 'מהו הצבע השכיח של המטריות?', all: 'המטריות' },
+  { kind: 'mug', t: (n) => `בתמונה [[${n}]] ספלים על המדף בחדר המורים.`, ask: 'מהו הצבע השכיח של הספלים?', all: 'הספלים' },
+  { kind: 'book', t: (n) => `בתמונה [[${n}]] ספרים מהמדף בספריית בית הספר.`, ask: 'מהו הצבע השכיח של הכריכות?', all: 'הספרים' },
+  { kind: 'pencil', t: (n) => `בתמונה [[${n}]] עפרונות צבעוניים מהקלמר של נועה.`, ask: 'מהו הצבע השכיח של העפרונות?', all: 'העפרונות' },
+  { kind: 'kite', t: (n) => `בתמונה [[${n}]] עפיפונים בפסטיבל עפיפונים על החוף.`, ask: 'מהו הצבע השכיח של העפיפונים?', all: 'העפיפונים' },
+  { kind: 'gift', t: (n) => `בתמונה [[${n}]] מתנות שהביאו האורחים למסיבת יום ההולדת.`, ask: 'מהו הצבע השכיח של העטיפות?', all: 'המתנות' },
+  { kind: 'house', t: (n) => `בתמונה [[${n}]] בתים ברחוב אחד בשכונה.`, ask: 'מהו הצבע השכיח של הבתים?', all: 'הבתים' },
+  { kind: 'fish', t: (n) => `בתמונה [[${n}]] דגים באקווריום של הכיתה.`, ask: 'מהו הצבע השכיח של הדגים?', all: 'הדגים' },
+  { kind: 'flower', t: (n) => `בתמונה [[${n}]] פרחים בגינה של בית הספר.`, ask: 'מהו הצבע השכיח של הפרחים?', all: 'הפרחים' },
   { kind: 'shape', t: (n) => `בתמונה [[${n}]] מדבקות שחילקה המורה לתלמידים.`, ask: 'איזו צורה היא השכיחה?', all: 'המדבקות' },
+  { kind: 'fruit', t: (n) => `בתמונה [[${n}]] פירות שהביאו התלמידים להפסקת עשר.`, ask: 'איזה פרי הוא השכיח?', all: 'הפירות' },
+  { kind: 'icecream', t: (n) => `בתמונה [[${n}]] גלידות שקנו ילדים בקיוסק.`, ask: 'איזה טעם גלידה הוא השכיח?', all: 'הגלידות' },
+  { kind: 'weather', t: (n) => `בתמונה מזג האוויר בעיר במשך [[${n}]] ימים, ציור אחד לכל יום.`, ask: 'איזה מזג אוויר הוא השכיח?', all: 'הימים' },
+  { kind: 'ball', t: (n) => `בתמונה [[${n}]] כדורים במחסן הספורט של בית הספר.`, ask: 'איזה כדור הוא השכיח?', all: 'הכדורים' },
+  { kind: 'face', t: (n) => `בסוף השיעור כל תלמיד בחר פרצוף שמתאר איך הרגיש. בתמונה הבחירות של [[${n}]] תלמידים.`, ask: 'איזה פרצוף הוא השכיח?', all: 'התלמידים' },
+  { kind: 'suit', t: (n) => `בתמונה [[${n}]] קלפים ששלפו מחפיסת קלפים.`, ask: 'איזו צורה היא השכיחה?', all: 'הקלפים' },
 ];
-const picName = (kind, it) => (kind === 'shape' ? SHAPES[it] : COL[it].one);
+let PBAG = [];
 const modePicture = {
   id: 'mode-picture',
   make(R) {
-    const ctx = R.pick(PICS), n = R.pick([12, 14, 15, 16, 18]);
-    const cats = R.shuffle(ctx.kind === 'shape' ? Object.keys(SHAPES) : COLS).slice(0, R.pick([3, 4]));
+    if (!PBAG.length) PBAG = R.shuffle(PICS);
+    const ctx = PBAG.pop(), n = R.pick([12, 14, 15, 16, 18]), say = PIC_KINDS[ctx.kind].colors ? COLOUR : SAY[ctx.kind];
+    const cats = R.shuffle(picCats(ctx.kind)).slice(0, R.pick([3, 4]));
     let f, s;
     // one clear winner, but close enough to the next one that counting is needed
     do { f = oneTop(R, n, cats.length, 2); s = [...f].sort((a, b) => b - a); } while (s[0] - s[1] > 3);
@@ -154,11 +202,11 @@ const modePicture = {
       text: `${ctx.t(n)} ${ctx.ask}`,
       fig: { type: 'pics', kind: ctx.kind, items, alt: `תמונה של ${n} ${ctx.all}` },
       choices: { options: names, correct: i },
-      hint: `סופרים כמה פעמים ${ctx.kind === 'shape' ? 'מופיעה כל צורה' : 'מופיע כל צבע'}. כדאי לסמן לעצמכם כל אחד שספרתם. השכיח הוא מה שמופיע הכי הרבה פעמים.`,
+      hint: `סופרים כמה יש מכל ${say.unit}. כדאי לסמן לעצמכם כל אחד שספרתם. השכיח הוא מה שמופיע הכי הרבה פעמים.`,
       steps: [
         `סופרים: ${cats.map((c, k) => `${names[k]} [[${f[k]}]]`).join(', ')}.`,
         `בדיקה: [[${f.join(' + ')} = ${n}]], כמספר ${ctx.all}.`,
-        `${names[i]} מופיע הכי הרבה פעמים, ולכן הוא השכיח.`,
+        `${names[i]}: [[${f[i]}]] פעמים, יותר מכל האחרים. לכן ${say.so(names[i])}.`,
       ],
       data: { n },
     };
@@ -166,7 +214,7 @@ const modePicture = {
   verify(q) {
     const { kind, items } = q.fig;
     if (items.length !== q.data.n || !q.text.includes(`[[${q.data.n}]]`)) return 'the picture does not have n members';
-    if (items.some((it) => (kind === 'shape' ? !SHAPES[it] : !COL[it]))) return 'unknown member';
+    if (items.some((it) => !isPicItem(kind, it))) return 'unknown member';
     return checkMode(q, items.map((it) => picName(kind, it)));
   },
 };
