@@ -1381,6 +1381,7 @@ html[data-page="angles-parallel"] #root .is-find .ap-task-lbl { color: #b45309; 
 html[data-page="angles-parallel"] #root .ap-task-vals { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: flex-start; }
 html[data-page="angles-parallel"] #root .ap-task-val { font-size: 1.22rem; font-weight: 700; color: #1e293b; line-height: 1.5; }
 html[data-page="angles-parallel"] #root .ap-task-val .ap-m { font-size: 1.05em; }
+html[data-page="angles-parallel"] #root .ap-nw { white-space: nowrap; }
 html[data-page="angles-parallel"] #root .ap-q { color: #b45309; font-weight: 800; }
 html[data-page="angles-parallel"] #root .ap-ans { margin-top: 4px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 html[data-page="angles-parallel"] #root .ap-ans-field { display: inline-flex; direction: ltr; unicode-bidi: isolate; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 700; color: #1e293b; }

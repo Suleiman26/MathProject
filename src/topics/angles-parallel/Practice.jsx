@@ -109,8 +109,8 @@ function IdentifyCard({ it, onNext }) {
     <div className="step-card">
       <div className="svg-wrap"><Fig lay={it.lay} /></div>
       {it.style === 'named'
-        ? <Task given={<ParallelOf />} find={<>הקשר בין <Mx><Ang n={a} /></Mx> ל-<Mx><Ang n={b} /></Mx></>} />
-        : <div className="hint">מה הקשר בין <Ang n={a} /> ל-<Ang n={b} />?</div>}
+        ? <Task given={<ParallelOf />} find={<>הקשר בין <Mx><Ang n={a} /></Mx> <span className="ap-nw">ל-<Mx><Ang n={b} /></Mx></span></>} />
+        : <div className="hint">מה הקשר בין <Ang n={a} /> <span className="ap-nw">ל-<Ang n={b} />?</span></div>}
       {!done && <>
         <div className="choice-row">
           {REL_CHOICES.map((c) => <button key={c} className={`choice-btn ${choice === c ? 'active' : ''}`} onClick={() => { setChoice(c); setFb(null); }}>{c}</button>)}
