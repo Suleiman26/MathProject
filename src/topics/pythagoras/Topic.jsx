@@ -366,128 +366,208 @@ function QuadSVG({ quad, selected, onClickVertex, clickMode, activeTri, showAns 
   );
 }
 
-/* ═══════════════ Shared: drag-solve step ═══════════════ */
+/* ═══════════════ Shared: solve step (fixes board #111, Sulaiman) ═══════════════
+   Solved the way the quadratic-equations topic solves chapter "3. בידוד x²": the squares become
+   numbers, then the same operation is done on both sides and like terms on one side are joined
+   (every line stays on screen), until x² = a number; then the root. x is a length, so only the
+   positive root. Replaces the old tap-to-move + "√ הוצא שורש" step. Used by both chapters. */
+const pyNum = s => { const t = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/,/g, '.').replace(/^\+/, ''); return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; };
+/* the root box also takes "√39" (the phone keypad has √) */
+const pyRootNum = s => { const t = String(s).replace(/\s+/g, '').replace(/−/g, '-').replace(/,/g, '.'); const m = t.match(/^([+-]?)√\(?(\d+(?:\.\d+)?)\)?$/); return m ? (m[1] === '-' ? -1 : 1) * Math.sqrt(Number(m[2])) : pyNum(t); };
+const pyN = v => (v < 0 ? '−' + Math.abs(v) : String(v));
+const pyPar = v => (v < 0 ? '(' + pyN(v) + ')' : pyN(v));
+let pyUid = 0;
+const pyT = (type, n) => ({ id: 'p' + (++pyUid), type, n });                     /* type: 'x2' | 'c' */
+const pyBody = (type, a) => (type === 'x2' ? (a === 1 ? '' : a) + 'x²' : String(a));
+const pyTermStr = (t, first) => first ? (t.n < 0 ? '−' : '') + pyBody(t.type, Math.abs(t.n)) : (t.n < 0 ? '− ' : '+ ') + pyBody(t.type, Math.abs(t.n));
+const pySide = ts => ts.map((t, i) => pyTermStr(t, i === 0)).join(' ');
+const pyEqStr = e => pySide(e.L) + ' = ' + pySide(e.R);
+const pyHasX = ts => ts.some(t => t.type === 'x2');
+const pyLike = ts => ts.filter(t => t.type === 'x2').length > 1 || ts.filter(t => t.type === 'c').length > 1;
+const pyAlone = (a, b) => a.length === 1 && a[0].type === 'x2' && a[0].n === 1 && b.length === 1 && b[0].type === 'c';
+const PY_OPS = ['+', '−', '×', '÷'];
+const PY_OP_NAME = { '+': 'חיבור', '−': 'חיסור', '×': 'כפל', '÷': 'חילוק' };
+const PY_FAM = [['c', 'מספר'], ['x2', 'x²']];
+function PyM({ children }) { return <span dir="ltr" className="qs-ltr">{children}</span>; }
+
 function Step4({ tri, eqOrder, onDone }) {
-  const buildEq = () => {
-    const left = [], right = [];
-    for (let i = 0; i < 2; i++) {
-      const nm = eqOrder[i];
-      if (nm === tri.missingName) left.push({ id: 'u', v: 0, s: 1, unk: true });
-      else { const k = tri.known[nm]; left.push({ id: `n${i}`, v: k * k, s: 1, unk: false }); }
-    }
-    const nm2 = eqOrder[2];
-    if (nm2 === tri.missingName) right.push({ id: 'u', v: 0, s: 1, unk: true });
-    else { const k = tri.known[nm2]; right.push({ id: 'n2', v: k * k, s: 1, unk: false }); }
-    return { left, right };
-  };
+  const sqOf = nm => tri.known[nm] * tri.known[nm];
+  const isX = nm => nm === tri.missingName;
+  const first = `${isX(eqOrder[0]) ? 'x' : tri.known[eqOrder[0]]}² + ${isX(eqOrder[1]) ? 'x' : tri.known[eqOrder[1]]}² = ${isX(eqOrder[2]) ? 'x' : tri.known[eqOrder[2]]}²`;
 
-  const [eq, setEq] = useState(buildEq);
-  const [rootMode, setRootMode] = useState(false);
+  const [stage, setStage] = useState('sq');           /* sq → iso → root → done */
+  const [sq, setSq] = useState(['', '', '']);
+  const [marks, setMarks] = useState({});             /* box → 'ok' | 'bad' (only that box is coloured) */
+  const [cur, setCur] = useState(null);               /* { L, R } */
+  const [hist, setHist] = useState([]);               /* [{ eq: the line before this step, desc: what was done }] */
+  const [sel, setSel] = useState(() => new Set());
+  const [op, setOp] = useState('−');
+  const [val, setVal] = useState('');
+  const [fam, setFam] = useState('c');
   const [ans, setAns] = useState('');
-  const [fb, setFb] = useState('');
+  const [err, setErr] = useState('');
 
-  const sqInfo = eqOrder
-    .filter(nm => nm !== tri.missingName)
-    .map(nm => { const k = tri.known[nm]; return `${k}\u00B2 = ${k * k}`; })
-    .join(' ,  ');
-
-  const solved = useMemo(() => {
-    const { left: L, right: R } = eq;
-    if (L.length === 1 && L[0].unk && R.length === 1 && !R[0].unk && R[0].v * R[0].s > 0)
-      return R[0].v * R[0].s;
-    if (R.length === 1 && R[0].unk && L.length === 1 && !L[0].unk && L[0].v * L[0].s > 0)
-      return L[0].v * L[0].s;
-    return null;
-  }, [eq]);
-
-  const move = (side, id) => {
-    setEq(p => {
-      const from = side === 'L' ? [...p.left] : [...p.right];
-      const to   = side === 'L' ? [...p.right] : [...p.left];
-      const i = from.findIndex(t => t.id === id);
-      if (i < 0 || from[i].unk) return p;
-      to.push({ ...from[i], s: -from[i].s });
-      from.splice(i, 1);
-      return side === 'L' ? { left: from, right: to } : { left: to, right: from };
-    });
-    setFb('');
+  /* sub-step 1: every square becomes a number */
+  const checkSq = () => {
+    const idx = [0, 1, 2].filter(i => !isX(eqOrder[i]));
+    const m = {};
+    idx.forEach(i => { if (sq[i].trim() !== '') m['s' + i] = pyNum(sq[i]) === sqOf(eqOrder[i]) ? 'ok' : 'bad'; });
+    setMarks(m);
+    if (idx.some(i => sq[i].trim() === '')) { setErr('כתבו כמה שווה כל ריבוע.'); return; }
+    const bad = idx.find(i => m['s' + i] === 'bad');
+    if (bad !== undefined) {
+      const k = tri.known[eqOrder[bad]];
+      setErr(pyNum(sq[bad]) === 2 * k ? `שימו לב: ${k}² זה ${k} · ${k}, ולא ${k} · 2.` : `בדקו שוב: ${k}² = ${k} · ${k}.`);
+      return;
+    }
+    const term = nm => (isX(nm) ? pyT('x2', 1) : pyT('c', sqOf(nm)));
+    setCur({ L: [term(eqOrder[0]), term(eqOrder[1])], R: [term(eqOrder[2])] });
+    setErr(''); setStage('iso');
   };
 
-  const simplify = () => setEq(p => {
-    const simp = ts => {
-      const us = ts.filter(t => t.unk), ns = ts.filter(t => !t.unk);
-      if (ns.length <= 1) return ts;
-      const sum = ns.reduce((a, t) => a + t.v * t.s, 0);
-      const res = [...us];
-      if (sum !== 0) res.push({ id: ns[0].id, v: Math.abs(sum), s: sum > 0 ? 1 : -1, unk: false });
-      return res.length ? res : [{ id: 'z', v: 0, s: 1, unk: false }];
-    };
-    return { left: simp(p.left), right: simp(p.right) };
-  });
+  /* sub-step 2: the same operation on both sides, like terms joined, until x² = a number */
+  const done2 = cur && pyAlone(cur.L, cur.R);
+  const like = cur && (pyLike(cur.L) || pyLike(cur.R));
+  const swapOk = cur && !pyHasX(cur.L) && pyHasX(cur.R);
+  const addSub = op === '+' || op === '−';
+  const push = (next, desc) => {
+    setHist(h => [...h, { eq: cur, desc }]); setCur(next); setSel(new Set()); setErr('');
+    if (pyAlone(next.L, next.R)) setStage('root');
+  };
+  const applyOp = () => {
+    const k = pyNum(val);
+    if (val.trim() === '') { setErr('כתבו מספר בתיבה.'); return; }
+    if (!Number.isInteger(k)) { setErr('כתבו מספר שלם, למשל 3 או −2.'); return; }
+    if (k === 0) { setErr(op === '÷' ? 'אי אפשר לחלק ב-0.' : op === '×' ? 'כפל ב-0 מוחק את כל המשוואה. בחרו מספר אחר.' : 'הוספה או חיסור של 0 לא משנים כלום.'); return; }
+    let next, desc;
+    if (addSub) {
+      const v = op === '+' ? k : -k;                  /* the term that is added to both sides */
+      /* where it cancels a term (25 + x² − 25), the computer does it; the other side is simplified by the student */
+      const add = side => {
+        const s = side.filter(t => !(t.type === 'c' && t.n === 0));
+        const i = s.findIndex(t => t.type === fam && t.n === -v);
+        if (i < 0) return [...s, pyT(fam, v)];
+        const r = s.filter((_, j) => j !== i);
+        return r.length ? r : [pyT('c', 0)];
+      };
+      next = { L: add(cur.L), R: add(cur.R) };
+      const q = pyBody(fam, Math.abs(v));
+      desc = v > 0 ? <>מוסיפים <PyM>{q}</PyM> לשני האגפים</> : <>מחסרים <PyM>{q}</PyM> משני האגפים</>;
+    } else {
+      if (op === '÷' && [...cur.L, ...cur.R].some(t => t.n % k !== 0)) { setErr('לא כל האיברים מתחלקים ב-' + pyN(k) + '. נסו פעולה אחרת.'); return; }
+      const f = t => pyT(t.type, op === '×' ? t.n * k : t.n / k || 0);
+      next = { L: cur.L.map(f), R: cur.R.map(f) };
+      desc = <>{op === '×' ? 'כופלים' : 'מחלקים'} את שני האגפים ב-<PyM>{pyPar(k)}</PyM></>;
+    }
+    push(next, desc); setVal('');
+  };
+  const simp = () => {
+    const picked = [];
+    for (const side of ['L', 'R']) for (const t of cur[side]) if (sel.has(t.id)) picked.push({ ...t, side });
+    if (picked.length < 2) return;
+    if (new Set(picked.map(t => t.type)).size > 1) { setErr('לא ניתן לפשט איברים שאינם מאותה משפחה (x², מספרים)'); return; }
+    if (new Set(picked.map(t => t.side)).size > 1) { setErr('ניתן לפשט רק איברים שנמצאים באותו צד'); return; }
+    const side = picked[0].side, type = picked[0].type;
+    const sum = picked.reduce((a, t) => a + t.n, 0);
+    const out = cur[side].filter(t => !sel.has(t.id));
+    if (sum !== 0) out.push(pyT(type, sum));
+    out.sort((a, b) => (a.type === b.type ? 0 : a.type === 'x2' ? -1 : 1));
+    push({ ...cur, [side]: out.length ? out : [pyT('c', 0)] }, <>מפשטים: <PyM>{picked.map(t => pyTermStr(t, true)).join(' , ')}</PyM></>);
+  };
+  const undo = () => { const h = hist[hist.length - 1]; if (!h) return; setHist(hist.slice(0, -1)); setCur(h.eq); setSel(new Set()); setErr(''); };
+  const toggle = id => { setSel(p => { const s = new Set(p); s.has(id) ? s.delete(id) : s.add(id); return s; }); setErr(''); };
 
-  const resetEq = () => { setEq(buildEq()); setRootMode(false); setAns(''); setFb(''); };
-
+  /* sub-step 3: the root; a length is positive */
+  const N = done2 ? cur.R[0].n : null;
+  const r = N !== null ? Math.sqrt(N) : NaN;
+  const whole = Number.isInteger(r);
   const checkRoot = () => {
-    const student = parseFloat(ans);
-    if (isNaN(student)) { setFb('\u05D4\u05D6\u05DF \u05DE\u05E1\u05E4\u05E8.'); return; }
-    const correct = Math.sqrt(solved);
-    if (Math.abs(student - correct) < 0.05) onDone(parseFloat(fmtVal(correct)));
-    else setFb('\u2717 \u05DC\u05D0 \u05E0\u05DB\u05D5\u05DF, \u05E0\u05E1\u05D4 \u05E9\u05D5\u05D1.');
+    if (ans.trim() === '') { setErr('כתבו כמה שווה x.'); return; }
+    const v = pyRootNum(ans);
+    const no = msg => { setMarks({ ...marks, r: 'bad' }); setErr(msg); };
+    if (isNaN(v)) { no('כתבו מספר, למשל 8 או 6.24.'); return; }
+    if (Math.abs(v - r) < 0.05) { setMarks({ ...marks, r: 'ok' }); setErr(''); setStage('done'); onDone(parseFloat(fmtVal(r))); return; }
+    if (Math.abs(v + r) < 0.05) { no(`נכון שגם מספר שלילי בריבוע נותן ${N}, אבל x הוא אורך של צלע, ואורך הוא תמיד מספר חיובי. לכן לוקחים רק את השורש החיובי.`); return; }
+    if (Math.abs(v - N) < 1e-9) { no(`${N} הוא הערך של x², לא של x. מוציאים שורש: איזה מספר בריבוע נותן ${N}?`); return; }
+    no(`בדקו שוב: איזה מספר בריבוע נותן ${N}?` + (whole ? '' : ' אפשר להיעזר במחשבון.'));
   };
 
-  const renderSide = (terms, side) => {
-    if (!terms.length) return <span style={{ color: '#9ca3af' }}>0</span>;
-    return terms.map((t, i) => {
-      const pre = i === 0 ? (t.s < 0 ? '\u2212' : '') : (t.s > 0 ? ' + ' : ' \u2212 ');
-      const txt = t.unk ? 'x\u00B2' : String(t.v);
-      const can = !t.unk && !rootMode;
-      return (
-        <React.Fragment key={t.id + '_' + i}>
-          <span>{pre}</span>
-          <span className={can ? 'drag' : ''} onClick={can ? () => move(side, t.id) : undefined}
-            style={t.unk ? { color: '#dc2626', fontWeight: 700 } : {}}>{txt}</span>
-        </React.Fragment>
-      );
-    });
-  };
+  const slot = (i, lock) => (
+    <input key={'s' + i} className={'qs-slot' + (marks['s' + i] ? ' ' + marks['s' + i] : '')} value={sq[i]} placeholder="?" inputMode="numeric"
+      aria-label={`${tri.known[eqOrder[i]]} בריבוע`} disabled={lock}
+      onChange={e => { const a = [...sq]; a[i] = e.target.value; setSq(a); if (marks['s' + i]) { const m = { ...marks }; delete m['s' + i]; setMarks(m); } setErr(''); }}
+      onKeyDown={e => e.key === 'Enter' && checkSq()} />
+  );
+  const sqPart = i => (isX(eqOrder[i]) ? <span key={'x' + i} className="py-x">x{'²'}</span> : slot(i, stage !== 'sq'));
+  const tap = terms => terms.map((t, i) => (
+    <button key={t.id} type="button" className={'qs-term' + (sel.has(t.id) ? ' sel' : '')} aria-pressed={sel.has(t.id)}
+      disabled={stage !== 'iso'} onClick={() => toggle(t.id)}>{pyTermStr(t, i === 0)}</button>
+  ));
 
   return (
-    <div>
-      <div style={{ color: '#6b7280', fontSize: 13, textAlign: 'center', marginBottom: 4 }}>{'\u05D7\u05D9\u05E9\u05D5\u05D1 \u05E8\u05D9\u05D1\u05D5\u05E2\u05D9\u05DD:'}</div>
-      <div style={{ direction: 'ltr', textAlign: 'center', fontSize: 14, color: '#6b7280', marginBottom: 10 }}>{sqInfo}</div>
-
-      <p style={{ marginBottom: 8, fontSize: 14 }}>{'\u05DC\u05D7\u05E5 \u05E2\u05DC \u05DE\u05E1\u05E4\u05E8 \u05DB\u05D3\u05D9 \u05DC\u05D4\u05E2\u05D1\u05D9\u05E8 \u05D0\u05D5\u05EA\u05D5 \u05DC\u05E6\u05D3 \u05D4\u05E9\u05E0\u05D9:'}</p>
-
-      <div className="eq" style={{ fontSize: 24, padding: 14, background: '#f8fafc', borderRadius: 8 }}>
-        {renderSide(eq.left, 'L')}
-        <span style={{ margin: '0 10px' }}>=</span>
-        {renderSide(eq.right, 'R')}
+    <div className="py-solve">
+      {/* the instruction of the step the student is on (1 squares · 2 isolate x² · 3 root); the lines below stay */}
+      {stage === 'sq' && <div className="qs-sub"><span className="qs-n">1</span><span>מחשבים את הריבועים: כמה שווה כל ריבוע?</span></div>}
+      {stage === 'iso' && <div className="qs-sub"><span className="qs-n">2</span><span>מבודדים את x{'²'}: עושים את אותה פעולה על שני האגפים, עד שמגיעים לצורה <PyM>x{'²'} = מספר</PyM>.</span></div>}
+      {stage === 'root' && <div className="qs-sub"><span className="qs-n">3</span><span>מוציאים שורש. למשוואה יש פתרון חיובי ופתרון שלילי, אבל x הוא אורך של צלע, ולכן לוקחים רק את השורש החיובי.</span></div>}
+      <div className="qs-lines">
+        <div className={'qs-lrow ' + (stage === 'sq' ? 'cur' : 'old')} dir="ltr">{first}</div>
+        {stage !== 'sq' && <div className="qs-did"><span aria-hidden="true">↓</span> מחשבים את הריבועים</div>}
+        {stage === 'sq' && <div className="qs-line" dir="ltr">{sqPart(0)}<span>+</span>{sqPart(1)}<span>=</span>{sqPart(2)}</div>}
+        {stage !== 'sq' && <>
+          {hist.map((h, i) => <React.Fragment key={i}>
+            <div className="qs-lrow old" dir="ltr">{pyEqStr(h.eq)}</div>
+            <div className="qs-did"><span aria-hidden="true">↓</span> {h.desc}</div>
+          </React.Fragment>)}
+          <div className={'qs-lrow cur' + (done2 ? ' std' : '')} dir="ltr">{tap(cur.L)}<span className="qs-eqs">=</span>{tap(cur.R)}</div>
+          {stage === 'done' && <>
+            <div className="qs-did"><span aria-hidden="true">↓</span> מוציאים שורש</div>
+            <div className="qs-lrow cur std py-root" dir="ltr">
+              <span>x =</span><Root>{N}</Root><span>{whole ? '= ' + r : '≈ ' + fmtVal(r)}</span>
+            </div>
+          </>}
+        </>}
       </div>
+      {stage === 'sq' && <div className="qs-act"><button className="btn bg" onClick={checkSq}>{'✓'} בדוק</button></div>}
 
-      <div style={{ textAlign: 'center', marginTop: 10, display: 'flex', gap: 8, justifyContent: 'center' }}>
-        {!rootMode && <button className="btn bp" onClick={simplify}>{'\u05E4\u05E9\u05D8 \u2295'}</button>}
-        <button className="btn" style={{ background: '#e5e7eb', color: '#374151' }} onClick={resetEq}>{'\u21BA \u05D0\u05E4\u05E1'}</button>
-      </div>
+      {/* 2 — isolate x²: the tools */}
+      {stage === 'iso' && <div className="qs-arr">
+        {(hist.length > 0 || swapOk) && <div className="qs-tools">
+          {hist.length > 0 && <button type="button" className="btn py-tool" onClick={undo}>↶ צעד אחורה</button>}
+          {swapOk && !like && <button type="button" className="btn py-tool" onClick={() => push({ L: cur.R, R: cur.L }, 'מחליפים בין האגפים')}>⇄ החלפת אגפים</button>}
+        </div>}
+        {sel.size === 0 && like && <div className="qs-like">לחצו על איברים מאותה משפחה באותו צד, ואז על ״פשט״</div>}
+        {sel.size === 0 && !like && pyAlone(cur.R, cur.L) && <div className="qs-like">x{'²'} כבר לבד. לחצו ״החלפת אגפים״ כדי לכתוב אותו משמאל.</div>}
+        {sel.size > 0 && <div className="qs-like">{sel.size === 1 ? 'איבר אחד נבחר. בחרו עוד איבר מאותה משפחה' : sel.size + ' איברים נבחרו. לחצו ״פשט״ לאיחוד'}</div>}
+        {sel.size >= 2 && <div className="qs-act"><button type="button" className="btn bg" onClick={simp}>פשט ({sel.size})</button></div>}
+        {!like && sel.size === 0 && !pyAlone(cur.R, cur.L) && <div className="qs-op">
+          <div className="qs-op-t">איזו פעולה עושים על שני האגפים?</div>
+          <div className="qs-op-row" dir="ltr">
+            {PY_OPS.map(s => <button key={s} type="button" className={'qs-sym' + (op === s ? ' on' : '')} aria-pressed={op === s} aria-label={PY_OP_NAME[s]}
+              onClick={() => { setOp(s); setErr(''); if (s === '×' || s === '÷') setFam('c'); }}>{s === '×' ? '·' : s}</button>)}
+            <input className="qs-opnum" value={val} placeholder="מספר" inputMode="numeric" aria-label="המספר"
+              onChange={e => { setVal(e.target.value); setErr(''); }} onKeyDown={e => e.key === 'Enter' && applyOp()} />
+            {addSub && <span className="qs-fam" role="group" aria-label="איזה איבר">
+              {PY_FAM.map(([k, l]) => <button key={k} type="button" className={'qs-famb' + (fam === k ? ' on' : '')} aria-pressed={fam === k} onClick={() => { setFam(k); setErr(''); }}>{l}</button>)}
+            </span>}
+          </div>
+          <div className="qs-act"><button type="button" className="btn bg" onClick={applyOp}>החל על שני האגפים</button></div>
+        </div>}
+      </div>}
 
-      {solved !== null && !rootMode && (
-        <div style={{ textAlign: 'center', marginTop: 14 }}>
-          <button className="btn bg" onClick={() => setRootMode(true)}
-            style={{ fontSize: 17, padding: '10px 28px' }}>{'\u221A'} {'\u05D4\u05D5\u05E6\u05D0 \u05E9\u05D5\u05E8\u05E9'}</button>
-        </div>
-      )}
-
-      {rootMode && (
-        <div style={{ textAlign: 'center', marginTop: 16, direction: 'ltr' }}>
-          <div style={{ fontSize: 16, marginBottom: 10, color: '#4338ca', fontWeight: 600 }}>{'\u05D4\u05D5\u05E6\u05D0 \u05E9\u05D5\u05E8\u05E9 \u05DE\u05E9\u05E0\u05D9 \u05D4\u05D0\u05D2\u05E4\u05D9\u05DD:'}</div>
-          <span style={{ fontSize: 20, fontFamily: 'monospace' }}>x = </span>
-          <input style={{ width: 80 }} value={ans}
-            onChange={e => { setAns(e.target.value); setFb(''); }}
+      {/* 3 — the root */}
+      {stage === 'root' && <>
+        <div className="qs-line" dir="ltr">
+          <span>x =</span>
+          <input className={'qs-slot' + (marks.r ? ' ' + marks.r : '')} value={ans} placeholder="?" aria-label="x שווה" data-kp-mode="math"
+            onChange={e => { setAns(e.target.value); if (marks.r) { const m = { ...marks }; delete m.r; setMarks(m); } setErr(''); }}
             onKeyDown={e => e.key === 'Enter' && checkRoot()} />
-          <button className="btn bg" style={{ marginLeft: 8 }} onClick={checkRoot}>{'\u2713'} {'\u05D1\u05D3\u05D5\u05E7'}</button>
         </div>
-      )}
+        {!whole && <div className="qs-tip">{N} אינו ריבוע של מספר שלם. כתבו את השורש בעיגול לשתי ספרות אחרי הנקודה (אפשר להיעזר במחשבון).</div>}
+        <div className="qs-act"><button className="btn bg" onClick={checkRoot}>{'✓'} בדוק</button></div>
+      </>}
 
-      {fb && <div className="fb err" style={{ textAlign: 'center' }}>{fb}</div>}
+      {err && <div className="fb err" style={{ textAlign: 'center' }}>{err}</div>}
     </div>
   );
 }
@@ -644,9 +724,9 @@ function Chapter1() {
         {phase >= 3 && (
           <div className={`card ${phase > 3 ? 'done' : 'on'}`}>
             <div className="card-t">{'\u05E9\u05DC\u05D1 4 \u2014 \u05D7\u05D9\u05E9\u05D5\u05D1 \u05D5\u05E4\u05EA\u05E8\u05D5\u05DF'}</div>
-            {phase === 3 ? (
-              <Step4 tri={tri} eqOrder={eqOrd} onDone={v => { setSolVal(v); setPhase(4); }} />
-            ) : (
+            {/* the solution lines stay on screen after it is solved (board #111) */}
+            <Step4 tri={tri} eqOrder={eqOrd} onDone={v => { setSolVal(v); setPhase(4); }} />
+            {phase > 3 && (
               <p className="eq" style={{ color: '#16a34a' }}>
                 {'\u2713'} {tri.missingName} = {solVal}
               </p>
@@ -946,10 +1026,10 @@ function Chapter2() {
         {phase >= 4 && (
           <div className={`card ${phase > 4 ? 'done' : 'on'}`}>
             <div className="card-t">{'\u05E9\u05DC\u05D1 5 \u2014 \u05D7\u05D9\u05E9\u05D5\u05D1 \u05D5\u05E4\u05EA\u05E8\u05D5\u05DF'}</div>
-            {phase === 4 ? (
-              <Step4 tri={activeTri} eqOrder={eqOrd}
-                onDone={v => { setSolVal(v); setPhase(5); }} />
-            ) : (
+            {/* the solution lines stay on screen after it is solved (board #111) */}
+            <Step4 tri={activeTri} eqOrder={eqOrd}
+              onDone={v => { setSolVal(v); setPhase(5); }} />
+            {phase > 4 && (
               <p className="eq" style={{ color: '#16a34a' }}>
                 {'\u2713'} {activeTri.missingName} = {solVal}
               </p>

@@ -960,6 +960,17 @@ html[data-page="powers-roots"] #root :is(.be-b, .be-e) > em { font-size: .9rem; 
 /* ── Pythagoras ─────────────────────────────────────────────────────────── */
 /* side chips (AB / BC / AC): finger-sized, the chosen one is filled */
 html[data-page="pythagoras"] #root .steps .card div > .btn:not(.bg, .bp[class*="new"]) { min-height: 48px; min-width: 64px; font-size: 1.1rem; font-weight: 700; }
+/* the solving step (board #111): the quadratic topic's "isolate x²" look (its qs-* rules above/below
+   also name this page); what differs here: the topic's own buttons and the root line */
+html[data-page="pythagoras"] #root .py-solve { text-align: start; }
+html[data-page="pythagoras"] #root .py-solve .qs-sub:first-child { margin-top: 4px; }
+html[data-page="pythagoras"] #root .py-solve .qs-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 700; color: var(--ink); }
+html[data-page="pythagoras"] #root .py-solve .qs-lines .qs-line { margin: 8px 0 2px; }
+html[data-page="pythagoras"] #root .py-solve .py-x { font-weight: 700; color: var(--a-900); padding: 0 4px; }
+html[data-page="pythagoras"] #root .py-solve .qs-lrow.cur { font-family: inherit; }
+html[data-page="pythagoras"] #root .py-solve .py-root { gap: 8px; }
+html[data-page="pythagoras"] #root .steps .card .qs-tools > .btn.py-tool { min-height: 40px; min-width: 0; padding: 6px 14px; font-size: .88rem; font-weight: 700; border-radius: 12px; background: var(--surface); color: var(--ink-2); border: 1.5px solid var(--line-strong); }
+html[data-page="pythagoras"] #root .py-solve .fb { margin-top: 12px; line-height: 1.5; }
 
 /* ── quadratic equations ────────────────────────────────────────────────── */
 html[data-page="quadratic-solver"] #root .card-title { font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.35; margin-bottom: 10px; }
@@ -975,36 +986,36 @@ html[data-page="quadratic-solver"] #root :is(.qs-special, .qs-example) summary::
 html[data-page="quadratic-solver"] #root .act-btn { min-height: 44px; }
 @media (max-width: 560px) {
   html[data-page="quadratic-solver"] #root .qs-template { font-size: 15px; gap: 4px; }
-  html[data-page="quadratic-solver"] #root .qs-slot { width: 40px; height: 44px; font-size: 1rem; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-slot { width: 40px; height: 44px; font-size: 1rem; }
 }
-html[data-page="quadratic-solver"] #root .qs-template .qs-slot { min-width: 0; min-height: 0; padding: 0; border-radius: 9px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-template .qs-slot { min-width: 0; min-height: 0; padding: 0; border-radius: 9px; }
 /* Step 4 redesign + root-formula explanation (fixes board #61, 2026-11-13). Math rows are always LTR
    (the old .coef-row was direction:rtl, so "x² = 4" was drawn mirrored). */
 html[data-page="quadratic-solver"] #root .qs4 .p2-eq { margin: 4px 0 16px; }
-html[data-page="quadratic-solver"] #root .qs-sub { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 10px; font-size: 1rem; line-height: 1.55; color: var(--ink); text-align: start; }
-html[data-page="quadratic-solver"] #root .qs-n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--a-100); color: var(--a-800); font-weight: 700; font-size: .9rem; display: grid; place-items: center; margin-top: 0; }
-html[data-page="quadratic-solver"] #root :is(.qs-line, .qs-template, .qs-formula, .qs-exm, .qs-step-m, .qs-res, .qs-chips) { direction: ltr; unicode-bidi: isolate; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 8px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-html[data-page="quadratic-solver"] #root .qs-line { font-size: 1.35rem; margin: 6px 0; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-sub { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 10px; font-size: 1rem; line-height: 1.55; color: var(--ink); text-align: start; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--a-100); color: var(--a-800); font-weight: 700; font-size: .9rem; display: grid; place-items: center; margin-top: 0; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root :is(.qs-line, .qs-template, .qs-formula, .qs-exm, .qs-step-m, .qs-res, .qs-chips) { direction: ltr; unicode-bidi: isolate; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 8px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-line { font-size: 1.35rem; margin: 6px 0; }
 html[data-page="quadratic-solver"] #root .qs-template { font-size: 1.3rem; margin: 14px 0 6px; flex-wrap: nowrap; gap: 8px; overflow: visible; padding: 0; }
-html[data-page="quadratic-solver"] #root :is(.qs-line, .qs-template, .qs-formula, .qs-exm, .qs-step-m) sub { font-size: .62em; vertical-align: baseline; position: relative; top: .35em; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root :is(.qs-line, .qs-template, .qs-formula, .qs-exm, .qs-step-m) sub { font-size: .62em; vertical-align: baseline; position: relative; top: .35em; }
 html[data-page="quadratic-solver"] #root .qs-template sup { font-size: .7em; vertical-align: baseline; position: relative; top: -.9em; margin-inline-start: 1px; }
 html[data-page="quadratic-solver"] #root .qs-gap { margin-inline: 2px 8px; }
 html[data-page="quadratic-solver"] #root .qs-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
 html[data-page="quadratic-solver"] #root .qs-fr-n { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 6px 5px; white-space: nowrap; }
 html[data-page="quadratic-solver"] #root .qs-fr-d { display: flex; align-items: center; justify-content: center; gap: 4px; align-self: stretch; border-top: 2px solid currentColor; padding: 5px 6px 0; white-space: nowrap; }
 /* the root sign itself is the shared one: src/components/Root.jsx + src/styles/root.css (board #65) */
-html[data-page="quadratic-solver"] #root .card input.qs-slot { box-sizing: border-box; width: 52px; min-width: 0; height: 46px; min-height: 0; margin: 0; padding: 0 2px; text-align: center; direction: ltr; font-size: 1.15rem; font-weight: 700; color: var(--ink); border: 2px dashed var(--a-300); border-radius: 12px; background: var(--surface); opacity: 1; }
-html[data-page="quadratic-solver"] #root .card .qs-line input.qs-slot { width: 76px; height: 52px; font-size: 1.3rem; }
-html[data-page="quadratic-solver"] #root .card input.qs-slot:not(:placeholder-shown) { border-style: solid; border-color: var(--line-strong); }
-html[data-page="quadratic-solver"] #root .card input.qs-slot:focus { border-style: solid; border-color: var(--a-500); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-500) 22%, transparent); outline: none; }
-html[data-page="quadratic-solver"] #root .card input.qs-slot::placeholder { color: var(--a-500); font-style: italic; font-weight: 600; font-size: 1em; opacity: .75; }
-html[data-page="quadratic-solver"] #root .card input.qs-slot.ok { border-style: solid; border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); -webkit-text-fill-color: var(--ok-800); }
-html[data-page="quadratic-solver"] #root .card input.qs-slot.bad { border-style: solid; border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-800); animation: mp-shake 300ms var(--shake-ease, ease); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .card input.qs-slot { box-sizing: border-box; width: 52px; min-width: 0; height: 46px; min-height: 0; margin: 0; padding: 0 2px; text-align: center; direction: ltr; font-size: 1.15rem; font-weight: 700; color: var(--ink); border: 2px dashed var(--a-300); border-radius: 12px; background: var(--surface); opacity: 1; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .card .qs-line input.qs-slot { width: 76px; height: 52px; font-size: 1.3rem; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .card input.qs-slot:not(:placeholder-shown) { border-style: solid; border-color: var(--line-strong); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .card input.qs-slot:focus { border-style: solid; border-color: var(--a-500); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-500) 22%, transparent); outline: none; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .card input.qs-slot::placeholder { color: var(--a-500); font-style: italic; font-weight: 600; font-size: 1em; opacity: .75; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .card input.qs-slot.ok { border-style: solid; border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); -webkit-text-fill-color: var(--ok-800); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .card input.qs-slot.bad { border-style: solid; border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-800); animation: mp-shake 300ms var(--shake-ease, ease); }
 html[data-page="quadratic-solver"] #root .qs-chips { gap: 8px; margin: 2px 0 4px; }
 html[data-page="quadratic-solver"] #root .qs-chips span { padding: 6px 14px; border-radius: 999px; background: var(--a-50); border: 1px solid var(--a-200); color: var(--a-800); font-size: 1.05rem; }
-html[data-page="quadratic-solver"] #root .qs-tip { text-align: center; font-size: .9rem; color: var(--ink-2); margin: 8px 0 0; line-height: 1.5; }
-html[data-page="quadratic-solver"] #root .qs-act { display: flex; justify-content: center; margin-top: 14px; }
-html[data-page="quadratic-solver"] #root .qs-act button { min-height: 48px; min-width: 180px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-tip { text-align: center; font-size: .9rem; color: var(--ink-2); margin: 8px 0 0; line-height: 1.5; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-act { display: flex; justify-content: center; margin-top: 14px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-act button { min-height: 48px; min-width: 180px; }
 html[data-page="quadratic-solver"] #root .qs-res { margin: 12px auto 0; padding: 8px 14px; width: fit-content; border-radius: 12px; background: var(--ok-50); color: var(--ok-800); font-size: 1.15rem; }
 html[data-page="quadratic-solver"] #root .qs4 .err-msg { margin: 12px 0 0; font-size: .95rem; line-height: 1.5; }
 html[data-page="quadratic-solver"] #root .qs-steps { display: grid; gap: 10px; margin: 4px 0 0; }
@@ -1036,12 +1047,12 @@ html[data-page="quadratic-solver"] #root .qs-calc { background: var(--surface); 
   html[data-page="quadratic-solver"] #root .qs-template .qs-fr-n, html[data-page="quadratic-solver"] #root .qs-template .qs-fr-d, html[data-page="quadratic-solver"] #root .qs-template .mp-rad-b { gap: 1px; }
   html[data-page="quadratic-solver"] #root .qs-template .mp-rad-b { padding-inline: 2px 1px; }
   html[data-page="quadratic-solver"] #root .qs-template .qs-fr-n { padding-inline: 2px; }
-  html[data-page="quadratic-solver"] #root .card .qs-template input.qs-slot { width: 40px; height: 44px; font-size: .95rem; border-radius: 10px; padding: 0; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .card .qs-template input.qs-slot { width: 40px; height: 44px; font-size: .95rem; border-radius: 10px; padding: 0; }
   html[data-page="quadratic-solver"] #root .qs-formula { font-size: 1.2rem; }
-  html[data-page="quadratic-solver"] #root .qs-line { flex-wrap: nowrap; gap: 6px; font-size: 1.2rem; }
-  html[data-page="quadratic-solver"] #root .card .qs-line input.qs-slot { width: 60px; height: 48px; font-size: 1.2rem; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-line { flex-wrap: nowrap; gap: 6px; font-size: 1.2rem; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .card .qs-line input.qs-slot { width: 60px; height: 48px; font-size: 1.2rem; }
   html[data-page="quadratic-solver"] #root .qs-exm { font-size: .98rem; }
-  html[data-page="quadratic-solver"] #root .qs-act button { width: 100%; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-act button { width: 100%; }
   html[data-page="quadratic-solver"] #root .qs-step-m { font-size: 1.05rem; }
 }
 
@@ -1050,36 +1061,36 @@ html[data-page="quadratic-solver"] #root .qs-calc { background: var(--surface); 
 html[data-page="quadratic-solver"] #root .qs-chnav { margin: 4px 0 14px; }
 html[data-page="quadratic-solver"] #root .qs-lock { text-align: center; font-size: .9rem; color: var(--ink-3); margin: 0 0 12px; text-wrap: balance; }
 html[data-page="quadratic-solver"] #root .qs-goal { text-align: center; font-size: .95rem; color: var(--ink-2); line-height: 1.55; margin: -2px 0 12px; text-wrap: balance; }
-html[data-page="quadratic-solver"] #root .qs-lines { display: grid; gap: 2px; margin: 0 0 12px; padding: 12px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--a-200); }
-html[data-page="quadratic-solver"] #root .qs-lrow { direction: ltr; unicode-bidi: isolate; text-align: center; font-variant-numeric: tabular-nums; white-space: pre-wrap; }
-html[data-page="quadratic-solver"] #root .qs-lrow.old { font-size: 1rem; font-weight: 600; color: var(--ink-3); }
-html[data-page="quadratic-solver"] #root .qs-did { text-align: center; font-size: .82rem; color: var(--a-700); font-weight: 600; margin: 0 0 4px; }
-html[data-page="quadratic-solver"] #root .qs-lrow.cur { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; font-size: 1.35rem; font-weight: 700; color: var(--a-900); margin-top: 4px; }
-html[data-page="quadratic-solver"] #root .qs-lrow.cur.std { color: var(--ok-800); }
-html[data-page="quadratic-solver"] #root .qs-eqs { padding: 0 8px; }
-html[data-page="quadratic-solver"] #root .qs-term { appearance: none; -webkit-appearance: none; border: 0; background: transparent; box-shadow: inset 0 -2px 0 var(--a-200); font: inherit; color: inherit; min-height: 44px; min-width: 40px; padding: 4px 8px; border-radius: 10px; cursor: pointer; white-space: pre; transition: background 120ms ease-out, transform 100ms ease-out; -webkit-tap-highlight-color: transparent; }
-html[data-page="quadratic-solver"] #root .qs-term:active:not(:disabled) { transform: scale(.95); }
-html[data-page="quadratic-solver"] #root .qs-term:disabled { box-shadow: none; cursor: default; opacity: 1; }
-html[data-page="quadratic-solver"] #root .qs-term.sel { background: var(--a-100); box-shadow: none; outline: 2px solid var(--a-600); outline-offset: 1px; }
-html[data-page="quadratic-solver"] #root .qs-tools { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: -4px 0 12px; }
-html[data-page="quadratic-solver"] #root .qs-tools .act-btn { min-height: 40px; padding: 6px 14px; font-size: .88rem; }
-html[data-page="quadratic-solver"] #root .qs-like { margin: 0 0 10px; text-align: center; font-size: .92rem; font-weight: 600; color: var(--warn-800, #92400e); text-wrap: balance; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-lines { display: grid; gap: 2px; margin: 0 0 12px; padding: 12px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--a-200); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-lrow { direction: ltr; unicode-bidi: isolate; text-align: center; font-variant-numeric: tabular-nums; white-space: pre-wrap; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-lrow.old { font-size: 1rem; font-weight: 600; color: var(--ink-3); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-did { text-align: center; font-size: .82rem; color: var(--a-700); font-weight: 600; margin: 0 0 4px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-lrow.cur { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; font-size: 1.35rem; font-weight: 700; color: var(--a-900); margin-top: 4px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-lrow.cur.std { color: var(--ok-800); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-eqs { padding: 0 8px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-term { appearance: none; -webkit-appearance: none; border: 0; background: transparent; box-shadow: inset 0 -2px 0 var(--a-200); font: inherit; color: inherit; min-height: 44px; min-width: 40px; padding: 4px 8px; border-radius: 10px; cursor: pointer; white-space: pre; transition: background 120ms ease-out, transform 100ms ease-out; -webkit-tap-highlight-color: transparent; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-term:active:not(:disabled) { transform: scale(.95); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-term:disabled { box-shadow: none; cursor: default; opacity: 1; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-term.sel { background: var(--a-100); box-shadow: none; outline: 2px solid var(--a-600); outline-offset: 1px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-tools { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: -4px 0 12px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-tools .act-btn { min-height: 40px; padding: 6px 14px; font-size: .88rem; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-like { margin: 0 0 10px; text-align: center; font-size: .92rem; font-weight: 600; color: var(--warn-800, #92400e); text-wrap: balance; }
 html[data-page="quadratic-solver"] #root .near-hint { text-align: center; margin: 0 0 10px; }
-html[data-page="quadratic-solver"] #root .qs-op { display: grid; gap: 10px; justify-items: center; margin-top: 4px; }
-html[data-page="quadratic-solver"] #root .qs-op-t { font-weight: 600; color: var(--ink); font-size: 1rem; text-align: center; }
-html[data-page="quadratic-solver"] #root .qs-op-row { direction: ltr; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
-html[data-page="quadratic-solver"] #root .qs-sym { width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--a-200); background: var(--surface); color: var(--a-800); font-size: 22px; font-weight: 700; padding: 0; cursor: pointer; transition: transform 100ms ease-out; }
-html[data-page="quadratic-solver"] #root .qs-sym:active { transform: scale(.94); }
-html[data-page="quadratic-solver"] #root .qs-sym.on { background: var(--a-600); border-color: var(--a-600); color: #fff; }
-html[data-page="quadratic-solver"] #root .qs-opnum { box-sizing: border-box; width: 84px; height: 44px; text-align: center; font-size: 1.15rem; font-weight: 700; border-radius: 12px; border: 1.5px solid var(--line-strong); direction: ltr; }
-html[data-page="quadratic-solver"] #root .qs-fam { display: inline-flex; border: 1.5px solid var(--a-200); border-radius: 12px; overflow: hidden; background: var(--surface); }
-html[data-page="quadratic-solver"] #root .qs-famb { appearance: none; border: 0; background: transparent; min-width: 44px; height: 41px; padding: 0 10px; font: inherit; font-size: .95rem; font-weight: 700; color: var(--a-800); cursor: pointer; }
-html[data-page="quadratic-solver"] #root .qs-famb + .qs-famb { border-inline-start: 1.5px solid var(--a-200); }
-html[data-page="quadratic-solver"] #root .qs-famb.on { background: var(--a-600); color: #fff; }
-html[data-page="quadratic-solver"] #root .qs-arr .qs-act { margin-top: 2px; }
-html[data-page="quadratic-solver"] #root .qs-arr .sel-err { text-align: center; margin-top: 10px; }
-html[data-page="quadratic-solver"] #root .qs-arr .hint { font-size: .85rem; line-height: 1.5; color: var(--ink-3); margin-top: 14px; text-wrap: balance; }
-html[data-page="quadratic-solver"] #root .qs-arr .std-banner { margin: 0 0 4px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-op { display: grid; gap: 10px; justify-items: center; margin-top: 4px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-op-t { font-weight: 600; color: var(--ink); font-size: 1rem; text-align: center; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-op-row { direction: ltr; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-sym { width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--a-200); background: var(--surface); color: var(--a-800); font-size: 22px; font-weight: 700; padding: 0; cursor: pointer; transition: transform 100ms ease-out; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-sym:active { transform: scale(.94); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-sym.on { background: var(--a-600); border-color: var(--a-600); color: #fff; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-opnum { box-sizing: border-box; width: 84px; height: 44px; text-align: center; font-size: 1.15rem; font-weight: 700; border-radius: 12px; border: 1.5px solid var(--line-strong); direction: ltr; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-fam { display: inline-flex; border: 1.5px solid var(--a-200); border-radius: 12px; overflow: hidden; background: var(--surface); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-famb { appearance: none; border: 0; background: transparent; min-width: 44px; height: 41px; padding: 0 10px; font: inherit; font-size: .95rem; font-weight: 700; color: var(--a-800); cursor: pointer; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-famb + .qs-famb { border-inline-start: 1.5px solid var(--a-200); }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-famb.on { background: var(--a-600); color: #fff; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-arr .qs-act { margin-top: 2px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-arr .sel-err { text-align: center; margin-top: 10px; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-arr .hint { font-size: .85rem; line-height: 1.5; color: var(--ink-3); margin-top: 14px; text-wrap: balance; }
+html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-arr .std-banner { margin: 0 0 4px; }
 /* lessons */
 html[data-page="quadratic-solver"] #root .qs-lesson-body { padding: 0; }
 html[data-page="quadratic-solver"] #root .qs-lesson ol.qs-ex, html[data-page="quadratic-solver"] #root .qs-info ol.qs-ex { list-style: none; counter-reset: qs; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .98rem; line-height: 1.6; }
@@ -1112,14 +1123,14 @@ html[data-page="quadratic-solver"] #root .qs-q-fx sub { font-size: .62em; positi
 html[data-page="quadratic-solver"] #root .qs-q-go { align-self: center; appearance: none; border: 0; background: transparent; color: var(--a-700); font: inherit; font-size: .88rem; font-weight: 700; min-height: 36px; padding: 4px 10px; cursor: pointer; border-radius: 10px; }
 html[data-page="quadratic-solver"] #root .qs-q-go:hover { background: var(--surface); }
 @media (max-width: 560px) {
-  html[data-page="quadratic-solver"] #root .qs-lrow.cur { font-size: 1.15rem; gap: 0; }
-  html[data-page="quadratic-solver"] #root .qs-term { min-width: 32px; padding: 4px 5px; }
-  html[data-page="quadratic-solver"] #root .qs-eqs { padding: 0 5px; }
-  html[data-page="quadratic-solver"] #root .qs-lrow.old { font-size: .92rem; }
-  html[data-page="quadratic-solver"] #root .qs-op-row { gap: 5px; }
-  html[data-page="quadratic-solver"] #root .qs-sym { width: 42px; height: 42px; }
-  html[data-page="quadratic-solver"] #root .qs-opnum { width: 76px; height: 42px; }
-  html[data-page="quadratic-solver"] #root .qs-famb { height: 39px; min-width: 42px; padding: 0 8px; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-lrow.cur { font-size: 1.15rem; gap: 0; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-term { min-width: 32px; padding: 4px 5px; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-eqs { padding: 0 5px; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-lrow.old { font-size: .92rem; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-op-row { gap: 5px; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-sym { width: 42px; height: 42px; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-opnum { width: 76px; height: 42px; }
+  html:is([data-page="quadratic-solver"], [data-page="pythagoras"]) #root .qs-famb { height: 39px; min-width: 42px; padding: 0 8px; }
   html[data-page="quadratic-solver"] #root .qs-sum { gap: 8px; }
   html[data-page="quadratic-solver"] #root .qs-q { padding: 12px 8px 10px; gap: 6px; }
   html[data-page="quadratic-solver"] #root .qs-q-h { font-size: .9rem; gap: 6px; }
