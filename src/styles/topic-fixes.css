@@ -1414,3 +1414,25 @@ html[data-page="angles-parallel"] #root .ap-replay svg { width: 16px; height: 16
 @media (prefers-reduced-motion: reduce) {
   html[data-page="linear-function"] #root .lf-handle .lf-ring { animation: none; opacity: 0; }
 }
+
+/* ── linear-function ch2 (fixes board #109): pinch-zoom drawing + one reset button ── */
+@layer page {
+  html[data-page="linear-function"] #root .lf-zoom-wrap { position: relative; display: inline-block; max-width: 100%; }
+  html[data-page="linear-function"] #root .lf-zoom { position: relative; overflow: hidden; border-radius: 8px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html[data-page="linear-function"] #root .lf-zoom-in { transform-origin: 0 0; }
+  html[data-page="linear-function"] #root .lf-zoom-in > svg { display: block; cursor: pointer; }
+  html[data-page="linear-function"] #root .lf-zoom-reset {
+    position: absolute; top: 8px; left: 8px; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 40px; padding: 8px 14px; border: 0; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: .9rem; font-weight: 700; color: #fff; background: rgba(19, 78, 74, .9);
+    box-shadow: 0 4px 14px rgba(19, 78, 74, .28); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    animation: lf-pop .22s ease-out;
+  }
+  html[data-page="linear-function"] #root .lf-zoom-reset:focus-visible { outline: 3px solid #5eead4; outline-offset: 2px; }
+  @keyframes lf-pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  html[data-page="linear-function"] #root .lf-zoom-hint { display: none; text-align: center; font-size: .85rem; color: var(--ink-3, #64748b); margin: -6px 0 8px; }
+  @media (pointer: coarse) { html[data-page="linear-function"] #root .lf-zoom-hint { display: block; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-page="linear-function"] #root .lf-zoom-reset { animation: none; }
+}

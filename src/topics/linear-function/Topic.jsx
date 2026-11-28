@@ -581,30 +581,133 @@ function Chapter1(){
 }
 
 // ── Sub-chapter 2: Plot a point ───────────────────────────────────────────────
+// Pinch / drag zoom around a drawing (fixes board #109): two fingers zoom and pan,
+// one finger pans when zoomed (scrolls the page when not), ctrl+wheel / trackpad
+// pinch zooms on a computer. A short single-finger tap (or click) is passed to onTap
+// with its screen point; taps that are part of a pinch or a drag are ignored.
+const ZOOM_MIN=1,ZOOM_MAX=3;
+function ZoomBox({children,onTap,resetLabel}){
+  const boxRef=useRef(null),inRef=useRef(null);
+  const v=useRef({s:1,tx:0,ty:0});
+  const ptrs=useRef(new Map());
+  const g=useRef(null);
+  const [zoomed,setZoomed]=useState(false);
+  function apply(nv,anim){
+    const box=boxRef.current;if(!box)return;
+    const W=box.clientWidth,H=box.clientHeight;
+    const s=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,nv.s));
+    const tx=Math.min(0,Math.max(W-s*W,nv.tx)),ty=Math.min(0,Math.max(H-s*H,nv.ty));
+    v.current={s,tx,ty};
+    const el=inRef.current;
+    el.style.transition=anim?'transform .28s cubic-bezier(.2,.8,.2,1)':'none';
+    el.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+    setZoomed(z=>(s>1.01)===z?z:!z);
+  }
+  function local(e){const r=boxRef.current.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+  // g = the current gesture, from the first finger down until the last finger up.
+  // It can be a tap only if it stayed one finger, short and (almost) still.
+  function restart(){
+    const G=g.current,ps=[...ptrs.current.values()],c=v.current;
+    if(ps.length>=2){
+      const [a,b]=ps;
+      Object.assign(G,{kind:'pinch',d0:Math.hypot(a.x-b.x,a.y-b.y)||1,m0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},s:c.s,tx:c.tx,ty:c.ty});
+    }else if(ps.length===1){
+      Object.assign(G,{kind:'one',p0:ps[0],last:ps[0],s:c.s,tx:c.tx,ty:c.ty});
+    }
+  }
+  function down(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    if(boxRef.current.setPointerCapture)boxRef.current.setPointerCapture(e.pointerId);
+    const p=local(e);p.cx=e.clientX;p.cy=e.clientY;
+    if(ptrs.current.size===0)g.current={tap:true,t0:performance.now()};
+    ptrs.current.set(e.pointerId,p);
+    if(ptrs.current.size>1)g.current.tap=false;   // a second finger: never an answer
+    restart();
+  }
+  function move(e){
+    if(!ptrs.current.has(e.pointerId))return;
+    const p=local(e);p.cx=e.clientX;p.cy=e.clientY;
+    ptrs.current.set(e.pointerId,p);
+    const G=g.current;if(!G)return;
+    if(G.kind==='pinch'){
+      const [a,b]=[...ptrs.current.values()];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+      const s=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,G.s*d/G.d0));
+      const cx=(G.m0.x-G.tx)/G.s,cy=(G.m0.y-G.ty)/G.s;
+      apply({s,tx:m.x-s*cx,ty:m.y-s*cy});
+      return;
+    }
+    if(G.tap&&Math.hypot(p.cx-G.p0.cx,p.cy-G.p0.cy)<=8)return;   // still a possible tap
+    G.tap=false;
+    if(v.current.s>1.01)apply({s:v.current.s,tx:G.tx+(p.x-G.p0.x),ty:G.ty+(p.y-G.p0.y)});
+    else if(e.pointerType!=='mouse')window.scrollBy(0,-(p.cy-G.last.cy));   // not zoomed: a finger scrolls the page
+    G.last=p;
+  }
+  function up(e){
+    if(!ptrs.current.has(e.pointerId))return;
+    const G=g.current,p=ptrs.current.get(e.pointerId);
+    ptrs.current.delete(e.pointerId);
+    if(e.type==='pointercancel'&&G)G.tap=false;
+    if(ptrs.current.size===0){
+      g.current=null;
+      if(G&&G.tap&&(e.pointerType==='mouse'||performance.now()-G.t0<700)&&onTap)onTap(p.cx,p.cy);
+    }else restart();   // one finger of a pinch lifted: carry on as a pan
+  }
+  function reset(){apply({s:1,tx:0,ty:0},true);}
+  useEffect(()=>{
+    const box=boxRef.current;if(!box)return;
+    function wheel(e){
+      if(!(e.ctrlKey||e.metaKey))return; // plain wheel keeps scrolling the page
+      e.preventDefault();
+      const r=box.getBoundingClientRect();
+      const m={x:e.clientX-r.left,y:e.clientY-r.top};
+      const c=v.current;
+      const s=Math.max(ZOOM_MIN,Math.min(ZOOM_MAX,c.s*Math.exp(-e.deltaY*0.01)));
+      const cx=(m.x-c.tx)/c.s,cy=(m.y-c.ty)/c.s;
+      apply({s,tx:m.x-s*cx,ty:m.y-s*cy});
+    }
+    box.addEventListener('wheel',wheel,{passive:false});
+    return()=>box.removeEventListener('wheel',wheel);
+  },[]);
+  return(
+    <div className="lf-zoom-wrap">
+      <div ref={boxRef} className="lf-zoom" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+        <div ref={inRef} className="lf-zoom-in">{children}</div>
+      </div>
+      {zoomed&&<button type="button" className="lf-zoom-reset" onClick={reset} aria-label={resetLabel}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        <span>{resetLabel}</span>
+      </button>}
+    </div>
+  );
+}
+
 function Chapter2(){
   const [target,setTarget]=useState(()=>({x:rnd(-6,6),y:rnd(-6,6)}));
-  const [pending,setPending]=useState(null);
   const [placed,setPlaced]=useState(null);
   const [feedback,setFeedback]=useState(null);
+  const [tries,setTries]=useState(0);
+  const [reveal,setReveal]=useState(false);
   const [score,setScore]=useState(0);
   const [hover,setHover]=useState(null);
+  const svgBox=useRef(null);
+  const done=feedback==='ok'||reveal;
 
-  function handleClick(e){
-    if(placed)return;
-    const rect=e.currentTarget.getBoundingClientRect();
-    const [rx,ry]=fromSvg((e.clientX-rect.left)*SVG_W/rect.width,(e.clientY-rect.top)*SVG_H/rect.height);
+  // a tap checks the answer right away (fixes board #109: no separate confirm step)
+  function handleTap(clientX,clientY){
+    if(done)return;
+    const svg=svgBox.current&&svgBox.current.querySelector('svg');if(!svg)return;
+    const rect=svg.getBoundingClientRect();
+    const [rx,ry]=fromSvg((clientX-rect.left)*SVG_W/rect.width,(clientY-rect.top)*SVG_H/rect.height);
     const cx=snap(rx),cy=snap(ry);
     if(cx<GRID_MIN||cx>GRID_MAX||cy<GRID_MIN||cy>GRID_MAX)return;
-    setPending({x:cx,y:cy});
-  }
-  function confirm(){
-    if(!pending)return;
-    setPlaced(pending);
-    if(pending.x===target.x&&pending.y===target.y){setFeedback('ok');setScore(s=>s+1);}
+    setPlaced({x:cx,y:cy});setTries(t=>t+1);setHover(null);
+    if(cx===target.x&&cy===target.y){setFeedback('ok');setScore(s=>s+1);}
     else setFeedback('err');
   }
   function handleMove(e){
-    if(placed)return;
+    if(done)return;
     const rect=e.currentTarget.getBoundingClientRect();
     const [rx,ry]=fromSvg((e.clientX-rect.left)*SVG_W/rect.width,(e.clientY-rect.top)*SVG_H/rect.height);
     const cx=snap(rx),cy=snap(ry);
@@ -614,27 +717,30 @@ function Chapter2(){
   function next(){
     let nx,ny;
     do{nx=rnd(-6,6);ny=rnd(-6,6);}while(nx===target.x&&ny===target.y);
-    setTarget({x:nx,y:ny});setPending(null);setPlaced(null);setFeedback(null);
+    setTarget({x:nx,y:ny});setPlaced(null);setFeedback(null);setTries(0);setReveal(false);
   }
 
   return(
     <div className="card">
       <div className="task-title">שלב 2 — סימון נקודה על הגרף</div>
       <div className="task-desc">סמן את הנקודה <strong dir="ltr">({target.x}, {target.y})</strong> על הגרף. ניקוד: {score}</div>
-      <div className="svg-wrap">
-        <Grid onClick={handleClick} onMouseMove={handleMove} highlight={!placed?hover:null}>
-          {pending&&!placed&&<DotPoint x={pending.x} y={pending.y} color="#f59e0b" r={7} label={`(${pending.x},${pending.y})`}/>}
-          {placed&&<DotPoint x={placed.x} y={placed.y} color={feedback==='ok'?'#22c55e':'#ef4444'} r={7} label={`(${placed.x},${placed.y})`}/>}
-          {feedback==='ok'&&<DotPoint x={target.x} y={target.y} color="#22c55e" r={8}/>}
-        </Grid>
+      <div className="svg-wrap" ref={svgBox}>
+        <ZoomBox onTap={handleTap} resetLabel="חזרה לגודל רגיל">
+          <Grid onMouseMove={handleMove} highlight={!done?hover:null}>
+            {placed&&!(reveal&&feedback!=='ok')&&<DotPoint x={placed.x} y={placed.y} color={feedback==='ok'?'#22c55e':'#ef4444'} r={7} label={`(${placed.x},${placed.y})`}/>}
+            {reveal&&feedback!=='ok'&&placed&&<DotPoint x={placed.x} y={placed.y} color="#ef4444" r={6}/>}
+            {(feedback==='ok'||reveal)&&<DotPoint x={target.x} y={target.y} color="#22c55e" r={8} label={reveal&&feedback!=='ok'?`(${target.x},${target.y})`:undefined}/>}
+          </Grid>
+        </ZoomBox>
       </div>
-      {pending&&!placed&&<div className="feedback info">בחרת <span dir="ltr">({pending.x},{pending.y})</span> — לחץ "אשר" לאישור</div>}
+      <div className="lf-zoom-hint">אפשר להגדיל את השרטוט בשתי אצבעות</div>
+      {!placed&&<div className="hint" style={{textAlign:'center'}}>לחצו על המקום הנכון בגרף — התשובה נבדקת מיד.</div>}
       {feedback==='ok'&&<div className="feedback ok">מצוין! סימנת נכון את <span dir="ltr">({target.x},{target.y})</span></div>}
-      {feedback==='err'&&placed&&<div className="feedback err">לא מדויק. הנקודה הנכונה היא <span dir="ltr">({target.x},{target.y})</span></div>}
+      {feedback==='err'&&!reveal&&<div key={tries} className="feedback err">לא מדויק — סימנת <span dir="ltr">({placed.x},{placed.y})</span>. נסו שוב.</div>}
+      {feedback==='err'&&reveal&&<div className="feedback info">הנקודה הנכונה היא <span dir="ltr">({target.x},{target.y})</span></div>}
       <div className="actions">
-        {!placed&&<button className="btn btn-primary" disabled={!pending} onClick={confirm}>אשר</button>}
-        {!placed&&<button className="btn btn-outline" onClick={()=>setPending(null)}>נקה</button>}
-        {placed&&<button className="btn btn-primary" onClick={next}>הבא ›</button>}
+        {feedback==='err'&&!reveal&&<button className="btn btn-outline" onClick={()=>setReveal(true)}>הראה תשובה</button>}
+        {done&&<button className="btn btn-primary" onClick={next}>הבא ›</button>}
       </div>
     </div>
   );
