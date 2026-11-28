@@ -1727,6 +1727,90 @@
       "old": "          <div className=\"ans-row\">\n            <input value={notationTxt} onChange={e=>{setNotationTxt(e.target.value);setNotationFb(null);}}\n              placeholder={data.result.type==='empty' ? 'אין פתרון' : 'לדוגמה: \\u2066-2 < x ≤ 5\\u2069'} style={{minWidth:170}}/>\n            <button className=\"btn bp\" onClick={checkNotation}>✓ בדוק</button>\n          </div>\n          {notationFb==='err' && <Fb ok={false}/>}\n          {notationFb==='gt' && <div className=\"fb err iq-gt-hint\">כמעט! את הסימן כותבים תמיד כך: <span className=\"iq-m\">&lt;</span> או <span className=\"iq-nw\"><span className=\"iq-m\">≤</span>,</span> מהמספר הקטן אל הגדול. לדוגמה: <span className=\"iq-m\">−2 &lt; x ≤ 5</span></div>}\n          {notationFb==='ok' && <Fb ok={true}/>}\n",
       "new": "          <NumberLineStatic segments={[seg1,seg2,...(data.result.type==='point'?[{type:'point',value:data.result.value,color:'#16a34a'}]:data.result.type==='interval'?[{type:'interval',a:data.result.lo,b:data.result.hi,closedA:data.result.closedLo,closedB:data.result.closedHi,color:'#16a34a'}]:[])]}/>\n          <div className=\"hint\">{data.result.type==='empty'?'האם יש תחום משותף לשני האי-שוויונות? כתבו את הפתרון של המערכת.':'בירוק: התחום המשותף. כתבו אותו.'}</div>\n          <RangeBuilder result={data.result} onCorrect={()=>setPhase(data.result.type==='empty'?6:5)}/>\n",
       "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "function SegmentShape({seg}){\n  const c=seg.color||'#db2777';\n  if(seg.type==='point'){\n    return <circle cx={xOf(seg.value)} cy={38} r={6} fill={c} stroke={c} strokeWidth={2}/>;\n",
+      "new": "// Board #106: in a system the two ranges sit on their own rows (seg.y) so they never hide each other;\n// seg.guide adds a dashed line down to the axis and the end number beside the circle.\nfunction NlGuide({v,y,r,c}){\n  return <line x1={xOf(v)} y1={y+r} x2={xOf(v)} y2={50} stroke={c} strokeWidth={2} strokeDasharray=\"4 4\" opacity={0.85}/>;\n}\nfunction NlEndLabel({v,y,r,c,dir}){\n  const x=xOf(v), left=(dir!=='left' && v>-13) || (dir==='left' && v>12);\n  return <text className=\"nl-ep\" x={left?x-r-6:x+r+6} y={y+5} textAnchor={left?'end':'start'} fontSize=\"15\" fontWeight=\"800\" fill={c}>{iqNum(v)}</text>;\n}\nfunction SegmentShape({seg}){\n  const c=seg.color||'#db2777';\n  const y=seg.y==null?38:seg.y, r=seg.guide?8:6, w=seg.guide?7:6;\n  if(seg.type==='band'){\n    const xa=xOf(seg.a), xb=xOf(seg.b);\n    return <g>\n      <rect x={xa-12} y={41} width={xb-xa+24} height={18} rx={9} fill={c} opacity={0.2}/>\n      <line x1={xa} y1={50} x2={xb} y2={50} stroke={c} strokeWidth={5}/>\n      <circle cx={xa} cy={50} r={8} fill={seg.closedA?c:'#fff'} stroke={c} strokeWidth={3}/>\n      <circle cx={xb} cy={50} r={8} fill={seg.closedB?c:'#fff'} stroke={c} strokeWidth={3}/>\n    </g>;\n  }\n  if(seg.type==='point'){\n    if(seg.y==null) return <circle cx={xOf(seg.value)} cy={38} r={6} fill={c} stroke={c} strokeWidth={2}/>;\n    return <g>\n      <circle cx={xOf(seg.value)} cy={y} r={14} fill={c} opacity={0.2}/>\n      <circle cx={xOf(seg.value)} cy={y} r={8} fill={c} stroke={c} strokeWidth={3}/>\n    </g>;\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "      <line x1={x1} y1={38} x2={x2} y2={38} stroke={c} strokeWidth={6} strokeLinecap=\"round\"/>\n      <circle cx={x1} cy={38} r={6} fill={seg.closed?c:'#fff'} stroke={c} strokeWidth={2.5}/>\n",
+      "new": "      {seg.guide && <NlGuide v={seg.value} y={y} r={r} c={c}/>}\n      {!seg.noDir && <line x1={x1} y1={y} x2={x2} y2={y} stroke={c} strokeWidth={w} strokeLinecap=\"round\"/>}\n      <circle cx={x1} cy={y} r={r} fill={seg.closed?c:'#fff'} stroke={c} strokeWidth={seg.guide?3:2.5}/>\n      {seg.guide && <NlEndLabel v={seg.value} y={y} r={r} c={c} dir={seg.dir}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "function NumberLineStatic({segments}){\n  return <div className=\"nl-wrap\"><svg className=\"nl-svg\" viewBox=\"0 0 640 90\">\n",
+      "new": "function nlViewBox(top){ return top?`0 ${-top} 640 ${90+top}`:'0 0 640 90'; }\nfunction NumberLineStatic({segments,top}){\n  return <div className=\"nl-wrap\"><svg className=\"nl-svg\" viewBox={nlViewBox(top)} style={top?{direction:'ltr'}:undefined}>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "function RayMarker({expected,color,onCorrect,staticSegments}){\n",
+      "new": "function RayMarker({expected,color,onCorrect,staticSegments,rowY,top}){\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "  const preview = value!=null ? {type:'ray',value,closed,dir:dir||'right',color:color||'#db2777'} : null;\n  return <div>\n    <div className=\"nl-wrap\"><svg ref={svgRef} className=\"nl-svg\" viewBox=\"0 0 640 90\">\n",
+      "new": "  const preview = value!=null ? {type:'ray',value,closed,dir:dir||'right',color:color||'#db2777',...(rowY!=null?{y:rowY,guide:true}:{})} : null;\n  const hy=rowY==null?38:rowY;\n  return <div>\n    <div className=\"nl-wrap\"><svg ref={svgRef} className=\"nl-svg\" viewBox={nlViewBox(top)} style={top?{direction:'ltr'}:undefined}>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "      {value!=null && !dir && <circle cx={xOf(value)} cy={38} r={6} fill={closed?(color||'#db2777'):'#fff'} stroke={color||'#db2777'} strokeWidth={2.5}/>}\n      <rect x=\"0\" y=\"20\" width=\"640\" height=\"40\" fill=\"transparent\" onClick={handleClick} style={{cursor:'pointer'}}/>\n      {value!=null && <circle cx={xOf(value)} cy={38} r={11} fill=\"transparent\" stroke=\"transparent\" onPointerDown={handlePointerDown} style={{cursor:'ew-resize'}}/>}\n",
+      "new": "      {value!=null && !dir && (rowY!=null\n        ? <SegmentShape seg={{...preview,noDir:true}}/>\n        : <circle cx={xOf(value)} cy={38} r={6} fill={closed?(color||'#db2777'):'#fff'} stroke={color||'#db2777'} strokeWidth={2.5}/>)}\n      <rect x=\"0\" y={top?-top:20} width=\"640\" height={top?62+top:40} fill=\"transparent\" onClick={handleClick} style={{cursor:'pointer'}}/>\n      {value!=null && <circle cx={xOf(value)} cy={hy} r={rowY!=null?15:11} fill=\"transparent\" stroke=\"transparent\" onPointerDown={handlePointerDown} style={{cursor:'ew-resize'}}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "function BoundaryPointsMarker({expectedPoints,color,onCorrect,staticSegments}){\n",
+      "new": "function BoundaryPointsMarker({expectedPoints,color,onCorrect,staticSegments,pointY,top}){\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "    <div className=\"nl-wrap\"><svg ref={svgRef} className=\"nl-svg\" viewBox=\"0 0 640 90\">\n      <Axis/>\n      {(staticSegments||[]).map((s,i)=><SegmentShape key={'s'+i} seg={s}/>)}\n      {points.map((p,i)=><circle key={i} cx={xOf(p.value)} cy={38} r={7} fill={p.closed?(color||'#16a34a'):'#fff'} stroke={color||'#16a34a'} strokeWidth={2.5}/>)}\n      <rect x=\"0\" y=\"20\" width=\"640\" height=\"40\" fill=\"transparent\" onClick={handleClick} style={{cursor:points.length<n?'pointer':'default'}}/>\n",
+      "new": "    <div className=\"nl-wrap\"><svg ref={svgRef} className=\"nl-svg\" viewBox={nlViewBox(top)} style={top?{direction:'ltr'}:undefined}>\n      <Axis/>\n      {(staticSegments||[]).map((s,i)=><SegmentShape key={'s'+i} seg={s}/>)}\n      {points.map((p,i)=><circle key={i} cx={xOf(p.value)} cy={pointY==null?38:pointY} r={pointY==null?7:8} fill={p.closed?(color||'#16a34a'):'#fff'} stroke={color||'#16a34a'} strokeWidth={pointY==null?2.5:3}/>)}\n      <rect x=\"0\" y={top?-top:20} width=\"640\" height={top?62+top:40} fill=\"transparent\" onClick={handleClick} style={{cursor:points.length<n?'pointer':'default'}}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "  const [listTxt,setListTxt]=useState('');\n  const [listFb,setListFb]=useState(null);\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "    setListTxt(''); setListFb(null);\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "  const seg1={type:'ray',value:r1.value,closed:r1.closed,dir:r1.dir,color:'#2563eb'};\n  const seg2={type:'ray',value:r2.value,closed:r2.closed,dir:r2.dir,color:'#ea580c'};\n\n  function checkList(){\n    const expected = data.result.type==='point' ? [data.result.value] : integersInRange(data.result.lo,data.result.closedLo,data.result.hi,data.result.closedHi);\n    const got=parseIntList(listTxt);\n    if(sameSet(got,expected)){ setListFb('ok'); setTimeout(()=>setPhase(6),500); }\n    else setListFb('err');\n  }\n",
+      "new": "  // board #106: each range on its own row above the axis, the common range as a band on the axis\n  const NL_TOP=28, ROW1=20, ROW2=-12;\n  const seg1={type:'ray',value:r1.value,closed:r1.closed,dir:r1.dir,color:'#2563eb',y:ROW1,guide:true};\n  const seg2={type:'ray',value:r2.value,closed:r2.closed,dir:r2.dir,color:'#ea580c',y:ROW2,guide:true};\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "        <RayMarker expected={r1} color=\"#2563eb\" onCorrect={()=>setPhase(3)}/>\n",
+      "new": "        <RayMarker expected={r1} color=\"#2563eb\" rowY={ROW1} top={NL_TOP} onCorrect={()=>setPhase(3)}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "        <RayMarker expected={r2} color=\"#ea580c\" staticSegments={[seg1]} onCorrect={()=>setPhase(4)}/>\n",
+      "new": "        <RayMarker expected={r2} color=\"#ea580c\" rowY={ROW2} top={NL_TOP} staticSegments={[seg1]} onCorrect={()=>setPhase(4)}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #106: system of inequalities: ranges drawn at different heights, whole-numbers step removed",
+      "old": "          color=\"#16a34a\" staticSegments={[seg1,seg2]} onCorrect={()=>setBoundaryOk(true)}/>}\n        {(data.result.type==='empty' || boundaryOk) && <div>\n          <NumberLineStatic segments={[seg1,seg2,...(data.result.type==='point'?[{type:'point',value:data.result.value,color:'#16a34a'}]:data.result.type==='interval'?[{type:'interval',a:data.result.lo,b:data.result.hi,closedA:data.result.closedLo,closedB:data.result.closedHi,color:'#16a34a'}]:[])]}/>\n          <div className=\"hint\">{data.result.type==='empty'?'האם יש תחום משותף לשני האי-שוויונות? כתבו את הפתרון של המערכת.':'בירוק: התחום המשותף. כתבו אותו.'}</div>\n          <RangeBuilder result={data.result} onCorrect={()=>setPhase(data.result.type==='empty'?6:5)}/>\n        </div>}\n      </div>}\n\n      {phase===5 && <div className=\"step-card\">\n        <div className=\"hint\">שלב 4: רשמו את כל הערכים השלמים המקיימים את שני האי-שוויונות</div>\n        <div className=\"ans-row\">\n          <input value={listTxt} onChange={e=>{setListTxt(e.target.value);setListFb(null);}} placeholder={'לדוגמה: \\u20661, 2, 3\\u2069'} style={{minWidth:160}}/>\n          <button className=\"btn bp\" onClick={checkList}>✓ בדוק</button>\n        </div>\n        {listFb==='err' && <Fb ok={false}/>}\n",
+      "new": "          color=\"#16a34a\" pointY={50} top={NL_TOP} staticSegments={[seg1,seg2]} onCorrect={()=>setBoundaryOk(true)}/>}\n        {(data.result.type==='empty' || boundaryOk) && <div>\n          <NumberLineStatic top={NL_TOP} segments={[seg1,seg2,...(data.result.type==='point'?[{type:'point',value:data.result.value,color:'#16a34a',y:50}]:data.result.type==='interval'?[{type:'band',a:data.result.lo,b:data.result.hi,closedA:data.result.closedLo,closedB:data.result.closedHi,color:'#16a34a'}]:[])]}/>\n          <div className=\"hint\">{data.result.type==='empty'?'האם יש תחום משותף לשני האי-שוויונות? כתבו את הפתרון של המערכת.':'בירוק: התחום המשותף. כתבו אותו.'}</div>\n          <RangeBuilder result={data.result} onCorrect={()=>setPhase(6)}/>\n        </div>}\n",
+      "count": 1
     }
   ],
   "parabola-practice": [
