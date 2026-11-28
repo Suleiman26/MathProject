@@ -3793,6 +3793,90 @@
       "old": "    {phase==='write'&&<>\n      <div className=\"hint\">כתבו משוואה מתאימה למציאת x</div>\n      <div className=\"ans-row\">\n        <input value={eqInput} onChange={e=>{setEqInput(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&checkWrite()} style={{width:180}}/>\n        <button className=\"btn bp\" onClick={checkWrite}>✓ בדוק</button>\n      </div>\n      <Fb fb={fb}/>\n    </>}\n    {phase==='solve'&&<>\n      <div className=\"step-done\">✓ המשוואה נכתבה נכון</div>\n      <div className=\"hint\">פתרו את המשוואה</div>\n      <EqSolverBox key={`${data.expr1.a},${data.expr1.b},${data.expr2.a},${data.expr2.b},${config.rule}`}\n",
       "new": "    <Task given={[<Mx><Ang n={data.pair[0]+1}/> = ({fmtExpr(data.expr1)})°</Mx>,<Mx><Ang n={data.pair[1]+1}/> = ({fmtExpr(data.expr2)})°</Mx>]} find={<>את <Mx>x</Mx> ואת הזוויות</>}/>\n    {phase==='write'&&<>\n      <div className=\"hint\">כתבו משוואה מתאימה למציאת x</div>\n      <div className=\"ans-row\">\n        <input value={eqInput} onChange={e=>{setEqInput(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&checkWrite()} style={{width:180}}/>\n        <button className=\"btn bp\" onClick={checkWrite}>✓ בדוק</button>\n      </div>\n      <Fb fb={fb}/>\n    </>}\n    {phase==='solve'&&<>\n      <div className=\"step-done\">✓ המשוואה נכתבה נכון</div>\n      <div className=\"hint\">פתרו את המשוואה</div>\n      <EqSolverBox key={`${data.expr1.a},${data.expr1.b},${data.expr2.a},${data.expr2.b},${config.rule}`}\n",
       "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "function genRelationNumeric(pairs,rule){\n  const pair=pick(pairs);\n  const a=randInt(20,160);\n  const other=rule==='equal'?a:180-a;\n  const swap=Math.random()<0.5;\n  const givenIdx=swap?pair[1]:pair[0];\n  const askIdx=swap?pair[0]:pair[1];\n  const givenVal=swap?other:a;\n  const askVal=swap?a:other;\n  return {pair,givenIdx,askIdx,givenVal,askVal};\n}\nfunction genRelationEquation(pairs,rule){\n",
+      "new": "/* the numeric exercise (one angle given, its partner asked) moved to Practice.jsx (board #104): its value is\n   now picked so that the figure can be drawn to scale, and the figure turns from exercise to exercise. */\nfunction genRelationEquation(pairs,rule){\n  /* board #104: the figure is drawn to scale, so both angles must be drawable (35°–145°, not ~90°) */\n  for(;;){const d=genRelationEquationRaw(pairs,rule);if(drawable(d.expr1.val)&&drawable(d.expr2.val))return d;}\n}\nfunction genRelationEquationRaw(pairs,rule){\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "function RelationNumeric({config}){\n  const [data,setData]=useState(()=>genRelationNumeric(config.pairs,config.rule));\n  const [val,setVal]=useState('');\n  const [fb,setFb]=useState(null);\n  const [done,setDone]=useState(false);\n  function reset(){setData(genRelationNumeric(config.pairs,config.rule));setVal('');setFb(null);setDone(false);}\n  function check(){\n    const n=parseInt(val,10);\n    if(n===data.askVal){setFb('ok');setDone(true);}\n    else setFb('err');\n  }\n  const showValues=Array(config.diagram==='two'?4:8).fill(null);\n  showValues[data.givenIdx]=data.givenVal;\n  const Diagram=config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;\n  return <div className=\"step-card\">\n    <div className=\"svg-wrap\"><Diagram highlight={data.pair} showValues={showValues} onlyIndices={config.diagram==='two'?data.pair:undefined}/></div>\n    <Task given={<Mx><Ang n={data.givenIdx+1}/> = {data.givenVal}°</Mx>} find={<Mx><Ang n={data.askIdx+1}/> = <b className=\"ap-q\">?</b></Mx>}/>\n    {!done&&<div className=\"ans-row ap-ans\">\n      <span className=\"ap-ans-field\" dir=\"ltr\"><span className=\"ap-m\"><Ang n={data.askIdx+1}/> =</span>\n      <input value={val} onChange={e=>{setVal(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:70}} aria-label=\"גודל הזווית\"/>\n      <span>°</span></span>\n      <button className=\"btn bp\" onClick={check}>✓ בדוק</button>\n    </div>}\n    {fb==='err'&&<Fb fb={fb}/>}\n    {done&&<div className=\"banner\">✅ כל הכבוד!<button className=\"btn bg\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\nfunction FindAnglesStep({pair,expr1,expr2,x0,onDone}){\n",
+      "new": "function FindAnglesStep({pair,expr1,expr2,x0,onDone,name=i=>i+1}){\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "      <span><Ang n={pair[0]+1}/> =</span>\n      <input value={v1} onChange={e=>{setV1(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:60}}/>\n      <span>°</span>\n      <span style={{marginRight:14}}><Ang n={pair[1]+1}/> =</span>\n",
+      "new": "      <span><Ang n={name(pair[0])}/> =</span>\n      <input value={v1} onChange={e=>{setV1(e.target.value);setFb(null);}} onKeyDown={e=>e.key==='Enter'&&check()} style={{width:60}}/>\n      <span>°</span>\n      <span style={{marginRight:14}}><Ang n={name(pair[1])}/> =</span>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "function RelationEquation({config}){\n  const [data,setData]=useState(()=>genRelationEquation(config.pairs,config.rule));\n",
+      "new": "/* board #104: the equation's figure, drawn to scale at x0 and turned; every second one uses letters */\nfunction withEqFigure(kind,gen,n,avoid){return eqWithFigure(kind,gen,n%2?'named':'num',Math.random,avoid);}\nfunction eqGiven(data){\n  const g=[<Mx key=\"1\"><Ang n={data.name(data.pair[0])}/> = ({fmtExpr(data.expr1)})°</Mx>,<Mx key=\"2\"><Ang n={data.name(data.pair[1])}/> = ({fmtExpr(data.expr2)})°</Mx>];\n  return data.style==='named'&&data.fig.kind==='par'?[<ParallelOf key=\"p\"/>,...g]:g;\n}\nfunction RelationEquation({config}){\n  const kind=config.diagram==='two'?'two':'par';\n  const [n,setN]=useState(0);\n  const [data,setData]=useState(()=>withEqFigure(kind,()=>genRelationEquation(config.pairs,config.rule),0));\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "  function reset(){setData(genRelationEquation(config.pairs,config.rule));setPhase('write');setEqInput('');setFb(null);}\n",
+      "new": "  function reset(){setN(n+1);setData(withEqFigure(kind,()=>genRelationEquation(config.pairs,config.rule),n+1,data.cls));setPhase('write');setEqInput('');setFb(null);}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "  const Diagram=config.diagram==='two'?TwoLinesSVG:ParallelLinesSVG;\n  const N=config.diagram==='two'?4:8;\n  const diagramLabels=Array(N).fill(0).map((_,i)=>String(i+1));\n  diagramLabels[data.pair[0]]=`(${fmtExpr(data.expr1)})°`;\n  diagramLabels[data.pair[1]]=`(${fmtExpr(data.expr2)})°`;\n  return <div className=\"step-card\">\n    <div className=\"svg-wrap\"><Diagram highlight={data.pair} labels={diagramLabels}/></div>\n    <Task given={[<Mx><Ang n={data.pair[0]+1}/> = ({fmtExpr(data.expr1)})°</Mx>,<Mx><Ang n={data.pair[1]+1}/> = ({fmtExpr(data.expr2)})°</Mx>]} find={<>את <Mx>x</Mx> ואת הזוויות</>}/>\n",
+      "new": "  return <div className=\"step-card\">\n    <div className=\"svg-wrap\"><Fig lay={data.lay}/></div>\n    <Task given={eqGiven(data)} find={<>את <Mx>x</Mx> ואת הזוויות</>}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "    {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} onDone={()=>setPhase('done')}/>}\n    {phase==='done'&&<div className=\"banner\">✅ כל הכבוד!<button className=\"btn bg\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\nfunction RelationChapterView({config}){\n",
+      "new": "    {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} name={data.name} onDone={()=>setPhase('done')}/>}\n    {phase==='done'&&<div className=\"banner\">✅ כל הכבוד!<button className=\"btn bg\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\nfunction RelationChapterView({config}){\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "      {tab==='b'&&<RelationNumeric key={config.key+'-num'} config={config}/>}\n",
+      "new": "      {tab==='b'&&<NumericDeck key={config.key+'-num'} config={config}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "function genCh6Identify(){\n  const key=pick(Object.keys(REL_MAP));\n  const pair=key.split(',').map(Number);\n  return {pair,rel:REL_MAP[key]};\n}\nfunction Ch6Identify(){\n  const [data,setData]=useState(genCh6Identify);\n  const [choice,setChoice]=useState('');\n  const [fb,setFb]=useState(null);\n  const [done,setDone]=useState(false);\n  function reset(){setData(genCh6Identify());setChoice('');setFb(null);setDone(false);}\n  function check(){\n    if(choice===data.rel){setFb('ok');setDone(true);}\n    else setFb('err');\n  }\n  return <div className=\"step-card\">\n    <div className=\"svg-wrap\"><ParallelLinesSVG highlight={data.pair}/></div>\n    <div className=\"hint\">מה הקשר בין <Ang n={data.pair[0]+1}/> ל-<Ang n={data.pair[1]+1}/>?</div>\n    {!done&&<>\n      <div className=\"choice-row\">\n        {['מתאימות','מתחלפות','חד-צדדיות','צמודות','קודקודיות'].map(c=>\n          <button key={c} className={`choice-btn ${choice===c?'active':''}`} onClick={()=>{setChoice(c);setFb(null);}}>{c}</button>)}\n      </div>\n      <div style={{textAlign:'center'}}><button className=\"btn bg\" disabled={!choice} onClick={check}>✓ בדוק</button></div>\n      <Fb fb={fb}/>\n    </>}\n    {done&&<div className=\"banner\">✅ כל הכבוד! זוויות {data.rel}<button className=\"btn bg\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n",
+      "new": "/* \"identify the marked pair\" moved to Practice.jsx (board #104: turning figures, a letters version and a\n   true/false version in turn); it asks about the same pairs (REL_MAP's keys). */\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "  const [data,setData]=useState(genCh6Equation);\n",
+      "new": "  const [n,setN]=useState(0);\n  const [data,setData]=useState(()=>withEqFigure('par',genCh6Equation,0));\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "  function reset(){setData(genCh6Equation());setPhase('write');setEqInput('');setFb(null);}\n",
+      "new": "  function reset(){setN(n+1);setData(withEqFigure('par',genCh6Equation,n+1,data.cls));setPhase('write');setEqInput('');setFb(null);}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "  const diagramLabels=Array(8).fill(0).map((_,i)=>String(i+1));\n  diagramLabels[data.pair[0]]=`(${fmtExpr(data.expr1)})°`;\n  diagramLabels[data.pair[1]]=`(${fmtExpr(data.expr2)})°`;\n  return <div className=\"step-card\">\n    <div className=\"svg-wrap\"><ParallelLinesSVG highlight={data.pair} labels={diagramLabels}/></div>\n",
+      "new": "  return <div className=\"step-card\">\n    <div className=\"svg-wrap\"><Fig lay={data.lay}/></div>\n    <Task given={eqGiven(data)} find={<>את <Mx>x</Mx> ואת הזוויות</>}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "    {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} onDone={()=>setPhase('done')}/>}\n",
+      "new": "    {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} name={data.name} onDone={()=>setPhase('done')}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #104: varied figures (rotations, slanted parallels, to scale) + new exercise styles",
+      "old": "      </div>\n      {sub==='id'&&<Ch6Identify key=\"id\"/>}\n      {sub==='eq'&&<Ch6Equation key=\"eq\"/>}\n",
+      "new": "        <button className={`sub-tab ${sub==='all'?'active':''}`} onClick={()=>setSub('all')}>מציאת כל הזוויות</button>\n      </div>\n      {sub==='id'&&<IdentifyDeck key=\"id\" keys={Object.keys(REL_MAP)}/>}\n      {sub==='eq'&&<Ch6Equation key=\"eq\"/>}\n      {sub==='all'&&<FindAllDeck key=\"all\"/>}\n",
+      "count": 1
     }
   ]
 }
