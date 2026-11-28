@@ -10,7 +10,12 @@
      place: 'where Sulaiman should put it, e.g. משוואות ← אחרי "1. ביטוי אלגברי"',
      lesson: [ { t: 'card title', items: [ <item>, … ] }, … ],
      gens: [ { id, make(R) → question, verify(q) → true | 'what is wrong' }, … ],
+     parts: [ { id: 'mode', name: 'שכיח', gens: ['mode-table', …] }, … ],   // optional (board #105)
    }
+   parts: the practice is split into parts (e.g. one per statistical measure). The student picks a
+   part above the question and the deck draws only from that part's generators. Every generator is in
+   exactly one part. A lesson card may say { t, part: 'mode', items } to end with a "practise this"
+   button that opens that part. Without parts the practice draws from all the generators.
    Lesson items:  'rich paragraph'  |  { f: 'math' }  (a centred formula)
      | { list: ['rich', …] }  |  { note: 'rich' }  |  { fig: {…} }
      | { ex: 'rich question', sol: ['rich step', …] }   (a worked example)
@@ -103,7 +108,9 @@ export const factor = (r, v = 'x') => (r === 0 ? v : `(${v} ${signed(r)})`);
 /* ── checking answers ─────────────────────────────────────────────────────── */
 /** What the student typed → a number, or null. Accepts "−3", "-3", "2.5", "2,5". */
 export function parseNum(s) {
-  const t = String(s == null ? '' : s).trim().replace(/[−–]/g, '-').replace(',', '.').replace(/\s+/g, '');
+  let t = String(s == null ? '' : s).trim().replace(/[−–]/g, '-').replace(/\s+/g, '');
+  // "12,000" / "1,250,000" is a thousands separator (board #105: salaries); "2,5" and "0,125" stay decimals
+  t = /^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(t) ? t.replace(/,/g, '') : t.replace(',', '.');
   if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
   const v = Number(t);
   return Number.isFinite(v) ? v : null;
@@ -229,14 +236,35 @@ export function validateChapter(ch) {
       else if (!it.fig) errs.push(`${w}: unknown lesson item`);
     });
   });
+  if (ch.parts != null) {
+    const ids = new Set((ch.gens || []).map((g) => g.id)), used = [];
+    if (!Array.isArray(ch.parts) || ch.parts.length < 2) errs.push('parts: at least two, or none');
+    (Array.isArray(ch.parts) ? ch.parts : []).forEach((p, pi) => {
+      if (!p || typeof p.id !== 'string' || !p.id || typeof p.name !== 'string' || !p.name.trim()) errs.push(`parts[${pi}]: needs id and name`);
+      if (!p || !Array.isArray(p.gens) || !p.gens.length) { errs.push(`parts[${pi}]: no generators`); return; }
+      p.gens.forEach((id) => { if (!ids.has(id)) errs.push(`parts[${pi}]: no generator "${id}"`); used.push(id); });
+    });
+    if (new Set((ch.parts || []).map((p) => p && p.id)).size !== (ch.parts || []).length) errs.push('parts: repeated id');
+    if (used.length !== new Set(used).size) errs.push('parts: a generator is in two parts');
+    ids.forEach((id) => { if (!used.includes(id)) errs.push(`parts: generator "${id}" is in no part`); });
+  }
+  (ch.lesson || []).forEach((card, ci) => {
+    if (card.part != null && !(ch.parts || []).some((p) => p.id === card.part)) errs.push(`lesson[${ci}].part: no part "${card.part}"`);
+  });
   if (!Array.isArray(ch.gens) || !ch.gens.length) errs.push('needs a generator');   // (a chapter split in two topics may keep one, board #84)
   (ch.gens || []).forEach((g) => { if (!g.id || typeof g.make !== 'function' || typeof g.verify !== 'function') errs.push(`generator ${g.id || '?'}: needs id, make, verify`); });
   return errs;
 }
 
-/** Gives one question after another, going through the chapter's generators in a shuffled round. */
-export function deck(ch, rand = Math.random) {
+/** The generators of one practice part (its index in ch.parts), or all of them when the chapter has no parts. */
+export function partGens(ch, part) {
+  const p = ch.parts && ch.parts[part];
+  return p ? p.gens.map((id) => ch.gens.find((g) => g.id === id)).filter(Boolean) : ch.gens;
+}
+/** Gives one question after another, going through the generators (all, or one part's) in a shuffled round. */
+export function deck(ch, rand = Math.random, part = null) {
   const R = makeR(rand);
+  const gens = partGens(ch, part);
   let round = [];
-  return () => { if (!round.length) round = R.shuffle(ch.gens); const g = round.pop(); const q = g.make(R); return { ...q, gen: g.id, key: `${g.id}-${Math.floor(rand() * 1e9)}` }; };
+  return () => { if (!round.length) round = R.shuffle(gens); const g = round.pop(); const q = g.make(R); return { ...q, gen: g.id, key: `${g.id}-${Math.floor(rand() * 1e9)}` }; };
 }

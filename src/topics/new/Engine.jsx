@@ -28,15 +28,21 @@ function LessonItem({ it }) {
   return null;
 }
 function Lesson({ ch, onStart }) {
+  const parts = ch.parts || [];
   return (
     <>
-      {ch.lesson.map((card, i) => (
-        <div className="card nw-lesson" key={i}>
-          <div className="card-t">{card.t}</div>
-          {card.items.map((it, k) => <LessonItem it={it} key={k} />)}
-        </div>
-      ))}
-      <div className="center nw-go"><button className="btn bp nw-start" onClick={onStart}>הבנתי, לתרגול</button></div>
+      {ch.lesson.map((card, i) => {
+        const pi = card.part != null ? parts.findIndex((p) => p.id === card.part) : -1;
+        return (
+          <div className="card nw-lesson" key={i}>
+            <div className="card-t">{card.t}</div>
+            {card.items.map((it, k) => <LessonItem it={it} key={k} />)}
+            {/* a card of one practice part ends with a way into that part (board #105) */}
+            {pi >= 0 && <div className="nw-topart-row"><button className="nw-topart" onClick={() => onStart(pi)}>לתרגול: {parts[pi].name}<span aria-hidden="true">←</span></button></div>}
+          </div>
+        );
+      })}
+      <div className="center nw-go"><button className="btn bp nw-start" onClick={() => onStart()}>הבנתי, לתרגול</button></div>
     </>
   );
 }
@@ -61,9 +67,25 @@ function Steps({ q }) {
   );
 }
 
-function Practice({ ch }) {
+/* the practice parts of a chapter (board #105): one step each, the open one stands out, a part with
+   solved exercises gets a ✓. It sits above the question card (not inside it), so the admin snapshot of a
+   question leaves it out */
+function Parts({ parts, part, counts, onPick }) {
+  return (
+    <nav className="nw-parts" aria-label="חלקי התרגול">
+      {parts.map((p, i) => (
+        <button key={p.id} className={`nw-part${i === part ? ' on' : ''}`} aria-current={i === part ? 'step' : undefined} onClick={() => onPick(i)}>
+          <span className={`nw-part-n${counts[i] ? ' done' : ''}`} aria-hidden="true">{counts[i] ? '✓' : i + 1}</span>
+          <span className="nw-part-t">{p.name}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
+
+function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextPart = null, nextName = '' }) {
   const next = useRef(null);
-  if (!next.current) next.current = deck(ch);
+  if (!next.current) next.current = deck(ch, Math.random, part);
   const [q, setQ] = useState(() => next.current());
   const boxes = boxesOf(q);
   const [vals, setVals] = useState(() => boxes.map(emptyValue));
@@ -74,7 +96,6 @@ function Practice({ ch }) {
   const [msg, setMsg] = useState(null);              // { kind: 'err' | 'warn', text }
   const [tries, setTries] = useState(0);
   const [shown, setShown] = useState(false);         // the solution was opened (does not count as solved)
-  const [count, setCount] = useState(0);
   const over = won || shown;
 
   function fresh() {
@@ -94,7 +115,7 @@ function Practice({ ch }) {
     const format = res.find((r) => r && !r.ok && r.format);
     if (format) { setMsg({ kind: 'warn', text: format.msg }); return; }
     setOk(res.map((r) => !!(r && r.ok)));
-    if (solved) { setWon(true); setMsg(null); setCount((n) => n + 1); return; }
+    if (solved) { setWon(true); setMsg(null); onWin(); return; }
     if (res.some((r) => r && !r.ok)) {
       setTries((n) => n + 1);
       setMsg({ kind: 'err', text: q.hint || (res.some((r) => r && r.ok) ? 'חלק מהתשובות נכונות. בדקו שוב את התיבות שלא נצבעו בירוק.' : 'לא מדויק. בדקו את החישוב ונסו שוב.') });
@@ -106,7 +127,7 @@ function Practice({ ch }) {
     if (i === groups[g].correct) {
       const got = [...gotIt, g];
       setGotIt(got); setMsg(null);
-      if (got.length === groups.length) { setWon(true); setCount((n) => n + 1); }
+      if (got.length === groups.length) { setWon(true); onWin(); }
       return;
     }
     setPicked((p) => (p.includes(`${g}:${i}`) ? p : [...p, `${g}:${i}`]));
@@ -213,6 +234,8 @@ function Practice({ ch }) {
           כל הכבוד! תשובה נכונה
           <Steps q={q} />
           <button className="btn bp" onClick={fresh}>תרגיל חדש</button>
+          {/* after a few right answers in one part, the next part is offered (board #105) */}
+          {onNextPart && count >= 3 && <button className="btn nw-nextpart" onClick={onNextPart}>לחלק הבא: {nextName}</button>}
         </div>
       )}
       {shown && <div className="center nw-go"><button className="btn bp nw-new" onClick={fresh}>תרגיל חדש</button></div>}
@@ -224,9 +247,24 @@ function Practice({ ch }) {
 /* staff: the "חדש" module shows the team where the chapter is recommended to live; a chapter
    that already lives in its topic (board #84, 2026-11-21) does not */
 export default function Chapter({ ch, staff = false }) {
-  const seenKey = `mp-new-seen-${ch.id}`;
+  const seenKey = `mp-new-seen-${ch.id}`, partKey = `mp-new-part-${ch.id}`;
+  const parts = ch.parts || null;
   const [tab, setTab] = useState(() => { try { return localStorage.getItem(seenKey) ? 'practice' : 'learn'; } catch (e) { return 'learn'; } });
-  function go(t) {
+  // the open practice part (board #105): remembered on this device, like the open tab
+  const [part, setPart] = useState(() => {
+    if (!parts) return null;
+    try { const v = Number(localStorage.getItem(partKey)); return Number.isInteger(v) && v >= 0 && v < parts.length ? v : 0; } catch (e) { return 0; }
+  });
+  const [counts, setCounts] = useState(() => (parts || [null]).map(() => 0));   // exercises solved in each part, this visit
+  function pick(i) {
+    setPart(i);
+    try { localStorage.setItem(partKey, String(i)); } catch (e) {}
+    try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) {}
+  }
+  const k = part == null ? 0 : part;
+  const win = () => setCounts((c) => c.map((n, i) => (i === k ? n + 1 : n)));
+  function go(t, p) {
+    if (parts && p != null) pick(p);
     setTab(t);
     if (t === 'practice') { try { localStorage.setItem(seenKey, '1'); } catch (e) {} }
     try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) {}
@@ -243,7 +281,13 @@ export default function Chapter({ ch, staff = false }) {
         <button className={`sub-tab ${tab === 'learn' ? 'active' : ''}`} onClick={() => go('learn')}>הסבר ודוגמאות</button>
         <button className={`sub-tab ${tab === 'practice' ? 'active' : ''}`} onClick={() => go('practice')}>תרגול</button>
       </div>
-      {tab === 'learn' ? <Lesson ch={ch} onStart={() => go('practice')} /> : <Practice ch={ch} />}
+      {tab === 'learn' ? <Lesson ch={ch} onStart={(p) => go('practice', p)} /> : (
+        <>
+          {parts && <Parts parts={parts} part={part} counts={counts} onPick={pick} />}
+          <Practice ch={ch} part={part} count={counts[k]} onWin={win} key={part == null ? 'all' : part}
+            onNextPart={parts && part < parts.length - 1 ? () => pick(part + 1) : null} nextName={parts && part < parts.length - 1 ? parts[part + 1].name : ''} />
+        </>
+      )}
     </div>
   );
 }

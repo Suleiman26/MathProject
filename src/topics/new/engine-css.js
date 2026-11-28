@@ -53,11 +53,31 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-ex-q{font-size:1.02rem;line-height:1.8;color:var(--ink);font-weight:600;margin:0}
 #root .nw-steps{list-style:none;counter-reset:nw;margin:12px 0 0;padding:0;display:grid;gap:10px;text-align:start}
 #root .nw-steps li{counter-increment:nw;position:relative;padding-inline-start:36px;min-height:28px;font-size:1rem;line-height:1.75;color:var(--ink);font-weight:500}
+/* a long calculation in a step (a sum of big numbers, board #105) wraps inside itself instead of widening the
+   whole list past the card; math that fits on one line is drawn exactly as before */
+#root .nw-steps .nw-m{white-space:normal}
 #root .nw-steps li::before{content:counter(nw);position:absolute;inset-inline-start:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--a-100);color:var(--a-800);font-size:.85rem;font-weight:700;display:flex;align-items:center;justify-content:center}
 #root .nw-go{display:flex;justify-content:center;margin:4px 0 28px}
 #root .nw-go .btn{min-height:52px;width:min(100%,340px);font-size:1.02rem}
 
 /* ── practice ── */
+/* practice parts (board #105): one segmented track of numbered steps under the tabs; the open step is a
+   white tile with the accent number, a part with solved exercises shows ✓ */
+#root .nw-parts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0 0 14px;padding:4px;border-radius:18px;background:color-mix(in srgb,var(--a-50) 80%,#fff);border:1px solid var(--a-100)}
+#root .nw-part{display:flex;align-items:center;justify-content:center;gap:7px;min-height:50px;padding:6px 6px;border:0;border-radius:14px;background:transparent;color:var(--a-800);font:inherit;font-size:.95rem;font-weight:600;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 160ms ease-out,box-shadow 160ms ease-out,color 160ms ease-out,transform 100ms ease-out}
+#root .nw-part:active{transform:scale(.97)}
+#root .nw-part.on{background:#fff;color:var(--a-900);font-weight:700;box-shadow:0 1px 2px rgb(28 27 25 / .06),0 4px 12px rgb(28 27 25 / .07)}
+#root .nw-part-n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a-100);color:var(--a-800);font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+#root .nw-part.on .nw-part-n{background:var(--a-600);color:#fff}
+#root .nw-part-n.done{background:var(--ok-100);color:var(--ok-800)}
+#root .nw-part.on .nw-part-n.done{background:var(--ok-600);color:#fff}
+@media (hover:hover) and (pointer:fine){#root .nw-part:not(.on):hover{background:rgb(255 255 255 / .6)}}
+@media (max-width:400px){#root .nw-part{flex-direction:column;gap:3px;min-height:56px;font-size:.88rem}}
+#root .nw-topart-row{display:flex;justify-content:flex-end;margin-top:16px}
+#root .nw-topart{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--r-pill);border:1.5px solid var(--a-200);background:#fff;color:var(--a-800);font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 140ms ease-out,border-color 140ms ease-out,transform 100ms ease-out}
+#root .nw-topart:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){#root .nw-topart:hover{background:var(--a-50);border-color:var(--a-300)}}
+#root .nw-banner .nw-nextpart{display:block;margin:10px auto 0;min-height:44px;border:0;background:transparent;box-shadow:none;color:var(--ok-800);font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 #root .nw-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 #root .nw-tag{margin:0;padding:5px 12px;border-radius:var(--r-pill);background:var(--a-50);color:var(--a-800);font-size:.85rem;font-weight:700;line-height:1.3}
 #root .nw-count{font-size:.82rem;color:var(--ink-3)}

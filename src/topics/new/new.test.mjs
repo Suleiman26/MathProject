@@ -13,7 +13,8 @@ import STATISTICS from '../statistics/chapters.js';
 import SYSTEMS from '../systems/chapters.js';
 import wordProblems, { wordsLinear, wordsQuadratic } from './chapters/equations/word-problems.js';
 import frequency, { VARS, KINDS } from './chapters/data/frequency.js';
-import { seeded, makeR, validate, validateChapter, boxesOf, checkAll, checkBox, parseNum, num, fracStr, poly, sum, deck, choiceGroups } from './core.js';
+import central, { PARTS, MEAN_TABLES } from './chapters/data/central.js';
+import { seeded, makeR, validate, validateChapter, boxesOf, checkAll, checkBox, parseNum, num, fracStr, poly, sum, deck, choiceGroups, partGens } from './core.js';
 
 const RUNS = Number(process.env.RUNS || 3000);
 
@@ -158,4 +159,85 @@ test('validate: several multiple-choice groups on one card (board #102)', () => 
   assert.ok(validate({ ...base, choices: [{ ask: 'א', options: ['1', '2'], correct: 2 }, { ask: 'ב', options: ['כן', 'לא'], correct: 0 }] }).length > 0);
   assert.ok(validate({ ...base, choices: [{ options: ['1', '2'], correct: 0 }, { ask: 'ב', options: ['כן', 'לא'], correct: 0 }] }).length > 0, 'a group without its question line');
   assert.deepEqual(validate({ ...base, choices: { options: ['1', '2'], correct: 0 } }), []);
+});
+
+/* board #105: the statistical-measures chapter, practised in four parts */
+test('parseNum: a thousands separator ("12,000") is a whole number, "2,5" and "0,125" stay decimals', () => {
+  assert.equal(parseNum('12,000'), 12000); assert.equal(parseNum('1,250,000'), 1250000); assert.equal(parseNum('306,000.5'), 306000.5);
+  assert.equal(parseNum('2,5'), 2.5); assert.equal(parseNum('0,125'), 0.125); assert.equal(parseNum('12,00'), 12);
+  assert.equal(parseNum('12,0000'), 12); assert.equal(parseNum('1,2,3'), null);
+  assert.equal(checkBox({ ans: 12240 }, '12,240').ok, true); assert.equal(checkBox({ ans: 12.24 }, '12,24').ok, true);
+});
+
+test('practice parts: the chapter contract checks them, and the deck draws only from the open part', () => {
+  assert.deepEqual(central.parts.map((p) => [p.id, p.name]), [['mode', 'שכיח'], ['mean', 'ממוצע'], ['median', 'חציון'], ['range', 'טווח']]);
+  assert.equal(central.parts, PARTS);
+  // the lesson goes in the same order: every part has its card, in the order of the parts
+  assert.deepEqual(central.lesson.filter((c) => c.part).map((c) => c.part), ['mode', 'mean', 'median', 'range']);
+  central.parts.forEach((p, i) => {
+    const next = deck(central, seeded(i + 1), i), got = new Set();
+    for (let k = 0; k < 60; k++) got.add(next().gen);
+    assert.deepEqual([...got].sort(), [...p.gens].sort(), p.id);
+    assert.deepEqual(partGens(central, i).map((g) => g.id), p.gens);
+  });
+  assert.equal(partGens(central, null).length, central.gens.length);
+  const bad = (parts, lesson = central.lesson) => validateChapter({ ...central, parts, lesson });
+  assert.ok(bad(PARTS.slice(0, 3)).some((e) => e.includes('in no part')), 'a generator left out');
+  assert.ok(bad([...PARTS.slice(0, 3), { ...PARTS[3], gens: ['mode-range', 'median'] }]).some((e) => e.includes('two parts')));
+  assert.ok(bad([...PARTS, { id: 'x', name: 'x', gens: ['nope'] }]).some((e) => e.includes('no generator "nope"')));
+  assert.ok(bad(PARTS, [...central.lesson, { t: 'ת', part: 'nope', items: ['א'] }]).some((e) => e.includes('no part "nope"')));
+  // a chapter without parts is unchanged: no parts, the deck uses every generator
+  assert.ok(ALL.filter((c) => c.id !== 'central').every((c) => c.parts == null));
+});
+
+test('mode practice: one mode, every kind of source, numbers and names', () => {
+  const R = makeR(seeded(105)); const seen = new Set();
+  for (const id of PARTS[0].gens) {
+    const g = central.gens.find((x) => x.id === id);
+    for (let i = 0; i < 1500; i++) {
+      const q = g.make(R);
+      assert.equal(g.verify(q), true);
+      const kind = q.fig.type === 'pics' ? q.fig.kind : q.rows ? 'number' : 'name';
+      seen.add(`${id}:${kind}`);
+      if (q.choices) assert.ok(q.choices.options.length >= 3);
+      // the number of a number mode is never also the count of the mode (the wrong method must not pass)
+      if (q.rows && q.rows[1]) assert.notEqual(q.rows[0].parts[0].ans, q.rows[1].parts[0].ans);
+    }
+  }
+  for (const want of ['mode-table:number', 'mode-table:name', 'mode-bars:number', 'mode-bars:name', 'mode-list:number', 'mode-list:name',
+    'mode-picture:shirt', 'mode-picture:car', 'mode-picture:balloon', 'mode-picture:shape']) assert.ok(seen.has(want), want);
+  // verify() catches a wrong mode and a tie
+  const g = central.gens.find((x) => x.id === 'mode-picture');
+  const q = g.make(makeR(seeded(1)));
+  assert.notEqual(g.verify({ ...q, choices: { ...q.choices, correct: (q.choices.correct + 1) % q.choices.options.length } }), true);
+  const tie = { ...q, text: 'בתמונה [[5]] בלונים.', fig: { ...q.fig, kind: 'balloon', items: ['red', 'blue', 'red', 'green', 'blue'] },
+    choices: { options: ['אדום', 'כחול', 'ירוק'], correct: 0 }, data: { n: 5 } };
+  assert.equal(g.verify(tie), 'the mode is not unique');
+});
+
+test('mean of a frequency table: every context, the answers checked one by one, friendly numbers', () => {
+  const g = central.gens.find((x) => x.id === 'mean-from-table');
+  const R = makeR(seeded(1050)); const ctxs = new Set(); let salaries = 0;
+  for (let i = 0; i < 5000; i++) {
+    const q = g.make(R);
+    assert.equal(g.verify(q), true);
+    ctxs.add(q.text);
+    const [count, total, mean] = q.rows.map((r) => r.parts[0].ans);
+    // recompute from the table as a student would: the cells as shown
+    const cells = q.fig.rows.map(([v, c]) => [parseNum(v.slice(2, -2)), parseNum(c.slice(2, -2))]);
+    assert.equal(count, cells.reduce((s, [, c]) => s + c, 0));
+    assert.equal(total, cells.reduce((s, [v, c]) => s + v * c, 0));
+    assert.ok(Math.abs(mean - total / count) < 1e-9, 'the mean is exact');
+    assert.ok(Math.abs(mean * 10 - Math.round(mean * 10)) < 1e-9, 'at most one decimal');
+    assert.notEqual(mean, Math.round((total / cells.length) * 10) / 10, 'dividing by the rows would give the same mean');
+    if (q.text.includes('משכורות')) {
+      salaries++;
+      assert.ok(q.fig.rows.every(([v]) => /^\[\[\d{1,2},000\]\]$/.test(v)), 'salaries are written with a thousands separator');
+      assert.ok(q.steps.join(' ').includes(',000'));
+      // typed with a thousands separator, the answers are accepted
+      assert.equal(checkAll(q, [String(count), total.toLocaleString('en-US'), mean.toLocaleString('en-US')]).solved, true);
+    }
+  }
+  assert.equal(new Set([...ctxs].map((t) => t.split('.')[0])).size, MEAN_TABLES.length, 'every context comes up');
+  assert.ok(salaries > 300);
 });

@@ -7,7 +7,7 @@
 export const PLACED = [
   // new topic "סטטיסטיקה והסתברות" (src/topics/statistics), in the suggested order
   { id: 'frequency', topic: 'statistics', chapter: '1. שכיחות ושכיחות יחסית' },
-  { id: 'central', topic: 'statistics', chapter: '2. ממוצע, חציון, שכיח וטווח' },
+  { id: 'central', topic: 'statistics', chapter: '2. מדדים סטטיסטיים' },
   { id: 'probability', topic: 'statistics', chapter: '3. הסתברות' },
   { id: 'probability-two-stage', topic: 'statistics', chapter: '4. הסתברות: מאורע משלים ודו-שלבי' },
   // algebra, at the suggested places
