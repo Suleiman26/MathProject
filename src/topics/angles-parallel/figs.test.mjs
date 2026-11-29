@@ -280,6 +280,33 @@ test('fill all the angles: every answer is the drawn angle', () => {
   }
 });
 
+test('board #115: fill several inside a relation chapter asks only that relation', () => {
+  const r = F.seeded(115);
+  for (const rel of Object.keys(F.PAIRS)) {
+    let prev;
+    for (let k = 0; k < RUNS; k++) {
+      const it = F.genRelationAll(rel, r, prev && prev.cls);
+      const ctx = `relall/${rel}#${k}`;
+      if (prev) assert.notEqual(it.cls, prev.cls, ctx);
+      prev = it;
+      checkNumbering(it.fig);
+      assert.equal(it.kind, F.KIND_OF[rel], ctx);
+      const g = it.givens.map((x) => x.idx);
+      assert.equal(new Set([...g, ...it.asked]).size, g.length + it.asked.length, ctx + ': no repeats');
+      if (g.length === 2) assert.notEqual(it.givens[0].val, it.givens[1].val, ctx + ': two different givens');
+      it.givens.forEach((x) => assert.ok(Math.abs(measured(it.fig, x.idx) - x.val) < 0.5, ctx + ': given to scale'));
+      it.asked.forEach((a, q) => {
+        assert.ok(Math.abs(measured(it.fig, a) - it.answers[q]) < 0.5, ctx + ': answer ∢' + (a + 1));
+        /* the asked angle is tied to a given one by THIS relation, read from the drawing */
+        const src = it.givens.find((x) => drawnRelation(it.fig, x.idx, a) === rel);
+        assert.ok(src, ctx + ': ∢' + (a + 1) + ' follows from the chapter relation');
+        assert.equal(it.answers[q], F.RULE[rel] === 'equal' ? src.val : 180 - src.val, ctx + ': value');
+      });
+      checkLabels(it, ctx);
+    }
+  }
+});
+
 test('identify the relation (numbered and letters)', () => {
   const r = F.seeded(9);
   for (const style of ['num', 'named']) {

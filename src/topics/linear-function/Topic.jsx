@@ -236,11 +236,12 @@ function Frac({n,d}){
 // a number inside a subtraction: negative numbers get brackets, "5 − (−2)"
 function inSub(v){return v<0?`(${fmtN(v)})`:fmtN(v);}
 // the task, read in order: picture → נתון → מצאו → labelled answer boxes
-function Task({given,find,note}){
+// board #116: the second label fits the task ("סמנו", "זהו", "משימה"); "מצאו" only where something is found
+function Task({given,find,note,lbl='מצאו'}){
   return(
     <div className="lf-task">
       {given!=null&&<div className="lf-task-row"><span className="lf-task-lbl">נתון</span><div className="lf-task-vals">{given}</div></div>}
-      {find!=null&&<div className="lf-task-row is-find"><span className="lf-task-lbl">מצאו</span><div className="lf-task-vals">{find}</div></div>}
+      {find!=null&&<div className="lf-task-row is-find"><span className="lf-task-lbl">{lbl}</span><div className="lf-task-vals">{find}</div></div>}
       {note!=null&&<div className="lf-task-note">{note}</div>}
     </div>
   );
@@ -710,7 +711,7 @@ function Chapter1(){
         </Grid>
       </div>
       <Task given={<span>הנקודות <M>{PT_LABELS.map((l,i)=><b key={l} style={{color:PT_COLORS[i]}}>{i?', ':''}{l}</b>)}</M> על הגרף</span>}
-        find={<span>זהה את ערך ה-x וערך ה-y של כל נקודה</span>}/>
+        lbl="זהו" find={<span>את ערך ה-x וערך ה-y של כל נקודה</span>}/>
       <div className="lf-answers">
         {targets.map((t,i)=>{
           const st=results?(results[i]?' is-ok':' is-bad'):'';
@@ -778,7 +779,7 @@ function Chapter2(){
   return(
     <div className="card">
       <div className="task-title">שלב 2 — סימון נקודה על הגרף <Score n={score}/></div>
-      <Task given={<span>הנקודה <Pt x={target.x} y={target.y}/></span>} find={<span>סמן את הנקודה על הגרף</span>}/>
+      <Task given={<span>הנקודה <Pt x={target.x} y={target.y}/></span>} lbl="סמנו" find={<span>את הנקודה על הגרף</span>}/>
       <div className="svg-wrap">
         <Grid onClick={handleClick} onMouseMove={handleMove} highlight={!done?hover:null}>
           {placed&&!(reveal&&feedback!=='ok')&&<DotPoint x={placed.x} y={placed.y} color={feedback==='ok'?'#22c55e':'#ef4444'} r={7} label={`(${placed.x},${placed.y})`}/>}
@@ -1227,7 +1228,7 @@ function ChapterIdEq(){
     <div className="card">
       <div className="task-title">שלב 7 — זיהוי שיפוע וחיתוך ממשוואה</div>
       <Task given={<span>משוואת ישר: <span className="lf-eqbig lf-m" dir="ltr">{eqStr(q.m,q.b).replace(/-/g,'−')}</span></span>}
-        find={<span>זהו את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y</span>}/>
+        lbl="זהו" find={<span>את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y</span>}/>
       <MBFields vals={vals} setV={setV} disabled={feedback?.type==='ok'}/>
       {feedback&&<div className={`feedback ${feedback.type}`}>{feedback.msg}</div>}
       <div className="actions lf-center">
@@ -1312,7 +1313,7 @@ function ChapterRearrangeIdEq(){
     <div className="card">
       <div className="task-title">שלב 8 — סידור משוואה וזיהוי שיפוע וחיתוך</div>
       <Task given={<span>המשוואה הבאה אינה בצורה <M>y = mx + b</M>.</span>}
-        find={<span>בצעו את אותה פעולה על שני האגפים (בדיוק כמו בפתרון
+        lbl="משימה" find={<span>בצעו את אותה פעולה על שני האגפים (בדיוק כמו בפתרון
         משוואות) עד שתגיעו לצורה הזו, ואז זהו את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y.</span>}/>
 
       <div className="solve-grid">
@@ -1413,14 +1414,14 @@ function Chapter5(){
       <div className="task-title">שלב 9 — משוואת ישר לפי שיפוע ונקודה</div>
       {step===1&&<>
         <Task given={<><span>שיפוע: <M>m = {fmtN(q.m_n)}</M></span><span>עובר דרך: <Pt x={q.px} y={q.py}/></span></>}
-          find={<span><strong>א.</strong> כתוב את משוואת הישר</span>}/>
+          lbl="משימה א" find={<span>כתבו את משוואת הישר</span>}/>
         <PointSlopeEditor key={`${q.px},${q.py},${q.m_n}`}
           m={q.m_n} px={q.px} py={q.py} b={q.b}
           onSolved={()=>setStep(2)}/>
       </>}
       {step===2&&<>
         <Task given={<span>משוואת הישר: <LineEq m={q.m_n} b={q.b}/></span>}
-          find={<span><strong>ב.</strong> לחץ על נקודה נוספת שנמצאת על הישר.</span>}/>
+          lbl="משימה ב" find={<span>לחצו על נקודה נוספת שנמצאת על הישר.</span>}/>
         <div className="svg-wrap">
           <Grid onClick={handleClick} onMouseMove={handleMove} highlight={ptFb?.type!=='ok'?hover:null}>
             <DotPoint x={q.px} y={q.py} color="#f59e0b" r={8} label={`(${q.px},${q.py})`}/>

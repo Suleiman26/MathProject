@@ -406,6 +406,40 @@ export function genFindAll(kind, rng = Math.random, avoid, all7 = false) {
   return { type: 'findall', style: 'num', kind, givenIdx, givenVal: v, asked, answers: asked.map((i) => F.fig.regions[i].val), ...F, name: (i) => String(i + 1) };
 }
 
+/**
+ * Board #115 (Sulaiman: "we practise vertical angles here, don't ask about anything else"): the
+ * "fill several" exercise inside a relation chapter asks ONLY angles that follow from that chapter's
+ * relation. Every asked angle is the partner of a given angle (vertical: ∢1, ∢2 given → ∢3, ∢4;
+ * adjacent: one angle → its two neighbours; parallels: one angle of two pairs → their partners).
+ * When two angles are given they always differ (one acute, one obtuse), so neither is a hint.
+ */
+export function genRelationAll(rel, rng = Math.random, avoid) {
+  const kind = KIND_OF[rel];
+  let givens, asked, pairs;
+  if (rel === 'adjacent') {
+    const g = rint(rng, 0, 3);
+    givens = [g];
+    asked = [(g + 1) % 4, (g + 3) % 4];
+    pairs = asked.map((a) => [g, a]);
+  } else {
+    for (;;) {
+      const ps = PAIRS[rel].slice();
+      const i = rint(rng, 0, ps.length - 1);
+      let j = rint(rng, 0, ps.length - 2); if (j >= i) j++;
+      pairs = [ps[i], ps[j]].map((p) => (rng() < 0.5 ? [p[1], p[0]] : p));
+      givens = pairs.map((p) => p[0]);
+      /* angles of equal parity are equal: give one of each */
+      if (givens[0] % 2 !== givens[1] % 2) break;
+    }
+    asked = pairs.map((p) => p[1]);
+  }
+  const v = niceAngle(rng);
+  const specOf = (fig) => ({ marked: Object.fromEntries(givens.map((g) => [g, 'hl'])), values: Object.fromEntries(givens.map((g) => [g, valStr(fig.regions[g].val)])), numbers: 'all' });
+  const F = figureFor(kind, givens[0], v, rng, specOf, avoid);
+  const gv = givens.map((g) => ({ idx: g, val: F.fig.regions[g].val }));
+  return { type: 'findall', style: 'num', kind, rel, pairs, givens: gv, givenIdx: givens[0], givenVal: gv[0].val, asked, answers: asked.map((i) => F.fig.regions[i].val), ...F, name: (i) => String(i + 1) };
+}
+
 /** identify the relation of a marked pair in a parallels figure (style 'num' or 'named'). */
 export function genIdentify(style, rng = Math.random, avoid, keys) {
   const key = rpick(rng, keys);

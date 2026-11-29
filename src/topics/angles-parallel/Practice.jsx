@@ -13,7 +13,7 @@
 import React, { useState } from 'react';
 import Fig from './Fig';
 import { Ang, Mx, Task, ParallelOf } from './kit';
-import { genNumeric, genFindAll, genIdentify, genTrueFalse, REL_LABEL, KIND_OF } from './figs';
+import { genNumeric, genFindAll, genRelationAll, genIdentify, genTrueFalse, REL_LABEL, KIND_OF } from './figs';
 
 function Fb({ fb }) {
   if (!fb) return null;
@@ -78,7 +78,7 @@ function FindAllCard({ it, onNext }) {
   return (
     <div className="step-card">
       <div className="svg-wrap"><Fig lay={it.lay} /></div>
-      <Task given={<Mx><Ang n={it.givenIdx + 1} /> = {it.givenVal}°</Mx>} find={all ? find : <Mx>{find}</Mx>} />
+      <Task given={(it.givens || [{ idx: it.givenIdx, val: it.givenVal }]).map((g) => <Mx key={g.idx}><Ang n={g.idx + 1} /> = {g.val}°</Mx>)} find={all ? find : <Mx>{find}</Mx>} />
       <div className={`ap-grid${it.asked.length > 4 ? ' is-many' : ''}`}>
         {it.asked.map((i, k) => (
           <span key={i} className="ap-ans-field" dir="ltr">
@@ -153,10 +153,10 @@ function TrueFalseCard({ it, onNext }) {
 }
 
 /* ───────── the decks ───────── */
-/** Chapters 1–5, tab "תרגיל מספרי": numbered → letters → fill-all, in turn. */
+/** Chapters 1–5, tab "תרגיל מספרי": numbered → letters → fill several, in turn; every asked angle comes from the chapter's own relation (board #115). */
 export function NumericDeck({ config }) {
   const kind = KIND_OF[config.key];
-  const [it, next, n] = useDeck(['num', 'named', 'all'], (k, avoid) => (k === 'all' ? genFindAll(kind, Math.random, avoid) : genNumeric(config.key, k, Math.random, avoid)));
+  const [it, next, n] = useDeck(['num', 'named', 'all'], (k, avoid) => (k === 'all' ? genRelationAll(config.key, Math.random, avoid) : genNumeric(config.key, k, Math.random, avoid)));
   return it.type === 'findall' ? <FindAllCard key={n} it={it} onNext={next} /> : <NumericCard key={n} it={it} onNext={next} />;
 }
 /** Chapter 6, "זיהוי זוויות מסומנות": numbered → letters → true/false, in turn. */

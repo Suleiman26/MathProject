@@ -413,6 +413,54 @@
       "old": "            מצוין! משוואת הישר: y = {q.m_n}x{cs(q.b)}\n          </div>\n          <div className=\"actions\" style={{marginTop:8}}>\n",
       "new": "            מצוין! משוואת הישר: <LineEq m={q.m_n} b={q.b}/>\n          </div>\n          <div className=\"actions lf-center\" style={{marginTop:8}}>\n",
       "count": 1
+    },
+    {
+      "why": "Fixes board item #116: task label fits the task (סמנו / זהו / משימה), not always מצאו",
+      "old": "function Task({given,find,note}){\n",
+      "new": "// board #116: the second label fits the task (\"סמנו\", \"זהו\", \"משימה\"); \"מצאו\" only where something is found\nfunction Task({given,find,note,lbl='מצאו'}){\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #116: task label fits the task (סמנו / זהו / משימה), not always מצאו",
+      "old": "      {find!=null&&<div className=\"lf-task-row is-find\"><span className=\"lf-task-lbl\">מצאו</span><div className=\"lf-task-vals\">{find}</div></div>}\n",
+      "new": "      {find!=null&&<div className=\"lf-task-row is-find\"><span className=\"lf-task-lbl\">{lbl}</span><div className=\"lf-task-vals\">{find}</div></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #116: task label fits the task (סמנו / זהו / משימה), not always מצאו",
+      "old": "        find={<span>זהה את ערך ה-x וערך ה-y של כל נקודה</span>}/>\n",
+      "new": "        lbl=\"זהו\" find={<span>את ערך ה-x וערך ה-y של כל נקודה</span>}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #116: task label fits the task (סמנו / זהו / משימה), not always מצאו",
+      "old": "      <Task given={<span>הנקודה <Pt x={target.x} y={target.y}/></span>} find={<span>סמן את הנקודה על הגרף</span>}/>\n",
+      "new": "      <Task given={<span>הנקודה <Pt x={target.x} y={target.y}/></span>} lbl=\"סמנו\" find={<span>את הנקודה על הגרף</span>}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #116: task label fits the task (סמנו / זהו / משימה), not always מצאו",
+      "old": "        find={<span>זהו את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y</span>}/>\n",
+      "new": "        lbl=\"זהו\" find={<span>את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y</span>}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #116: task label fits the task (סמנו / זהו / משימה), not always מצאו",
+      "old": "        find={<span>בצעו את אותה פעולה על שני האגפים (בדיוק כמו בפתרון\n",
+      "new": "        lbl=\"משימה\" find={<span>בצעו את אותה פעולה על שני האגפים (בדיוק כמו בפתרון\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #116: task label fits the task (סמנו / זהו / משימה), not always מצאו",
+      "old": "          find={<span><strong>א.</strong> כתוב את משוואת הישר</span>}/>\n",
+      "new": "          lbl=\"משימה א\" find={<span>כתבו את משוואת הישר</span>}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #116: task label fits the task (סמנו / זהו / משימה), not always מצאו",
+      "old": "          find={<span><strong>ב.</strong> לחץ על נקודה נוספת שנמצאת על הישר.</span>}/>\n",
+      "new": "          lbl=\"משימה ב\" find={<span>לחצו על נקודה נוספת שנמצאת על הישר.</span>}/>\n",
+      "count": 1
     }
   ],
   "equation-solver": [
