@@ -461,6 +461,48 @@
       "old": "          find={<span><strong>ב.</strong> לחץ על נקודה נוספת שנמצאת על הישר.</span>}/>\n",
       "new": "          lbl=\"משימה ב\" find={<span>לחצו על נקודה נוספת שנמצאת על הישר.</span>}/>\n",
       "count": 1
+    },
+    {
+      "why": "Fixes board item #117: ch9 substitution laid out cleanly, x / −x instead of 1x, real minus, plural instructions",
+      "old": "function quadRect(qid){\n",
+      "new": "// \"m·x\" written the way a teacher writes it: x, −x, 3x, −3x (board #117)\nfunction mx(m){return m===1?'x':m===-1?'−x':fmtN(m)+'x';}\nfunction quadRect(qid){\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #117: ch9 substitution laid out cleanly, x / −x instead of 1x, real minus, plural instructions",
+      "old": "    const y1v=parseInt(inp.y1),mv=parseFloat(inp.m.replace(',','.')),x1v=parseInt(inp.x1);\n",
+      "new": "    const nv=t=>t.trim().replace(/[−–]/g,'-').replace(',','.'); // a typed \"−\" counts as minus\n    const y1v=Number(nv(inp.y1)),mv=parseFloat(nv(inp.m)),x1v=Number(nv(inp.x1));\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #117: ch9 substitution laid out cleanly, x / −x instead of 1x, real minus, plural instructions",
+      "old": "  // display helpers\n",
+      "new": "  // display helpers (board #117: a real minus \"−\", and \"x\" / \"−x\" instead of \"1x\" / \"-1x\")\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #117: ch9 substitution laid out cleanly, x / −x instead of 1x, real minus, plural instructions",
+      "old": "\n  if(phase==='sub'){\n    return(<div>\n      <div className=\"hint\" style={{marginBottom:8}}>\n        הצב את הנתונים בנוסחה:{' '}\n        <M>y − y₁ = m · (x − x₁)</M>\n      </div>\n      {/* dir=\"ltr\" as HTML attr forces LTR regardless of RTL context */}\n      <div className=\"formula-box\" dir=\"ltr\" style={{direction:'ltr',flexWrap:'wrap',gap:6,alignItems:'center'}}>\n        <span className=\"lf-side\"><span>y &minus;</span>\n        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:2}}>\n          <input className=\"math-input\" value={inp.y1}\n            onChange={e=>{setInp(p=>({...p,y1:e.target.value}));setSubFb(null);}}\n            style={{width:52}} dir=\"ltr\"/>\n          <span style={{fontSize:'0.7rem',color:'#6b7280'}}>y₁</span>\n        </div></span>\n        <span className=\"lf-side\"><span>=</span>\n        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:2}}>\n          <input className=\"math-input\" value={inp.m}\n            onChange={e=>{setInp(p=>({...p,m:e.target.value}));setSubFb(null);}}\n            style={{width:52}} dir=\"ltr\"/>\n          <span style={{fontSize:'0.7rem',color:'#6b7280'}}>m</span>\n        </div>\n        <span>&middot; (x &minus;</span>\n        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:2}}>\n          <input className=\"math-input\" value={inp.x1}\n            onChange={e=>{setInp(p=>({...p,x1:e.target.value}));setSubFb(null);}}\n            style={{width:52}} dir=\"ltr\"/>\n          <span style={{fontSize:'0.7rem',color:'#6b7280'}}>x₁</span>\n        </div>\n        <span>)</span></span>\n      </div>\n      {subFb&&<div className={`feedback ${subFb.type}`}>{subFb.msg}</div>}\n      {subFb?.type!=='ok'&&\n        <button className=\"btn btn-primary\" style={{marginTop:8}} onClick={checkSub}\n          disabled={!inp.y1||!inp.m||!inp.x1}>בדוק הצבה</button>}\n",
+      "new": "  const mxTxt=mx(m);\n  function setIn(k,v){setInp(p=>({...p,[k]:v}));setSubFb(null);}\n  function cell(k,lbl){\n    return<span className=\"lf-cell\">\n      <input className=\"math-input\" value={inp[k]} onChange={e=>setIn(k,e.target.value)} dir=\"ltr\" inputMode=\"text\"/>\n      <i>{lbl}</i>\n    </span>;\n  }\n\n  if(phase==='sub'){\n    return(<div className=\"lf-ps\">\n      <div className=\"lf-ps-say\">הציבו את הנתונים בנוסחה:</div>\n      <div className=\"lf-formula lf-ps-rule\"><M>y − y₁ = m · (x − x₁)</M></div>\n      <div className=\"lf-ansrow lf-ps-row\" dir=\"ltr\">\n        <span className=\"lf-side\"><span>y −</span>{cell('y1','y₁')}</span>\n        <span className=\"lf-side\"><span>=</span>{cell('m','m')}<span>· (x −</span>{cell('x1','x₁')}<span>)</span></span>\n      </div>\n      {subFb&&<div className={`feedback ${subFb.type}`}>{subFb.msg}</div>}\n      {subFb?.type!=='ok'&&<div className=\"actions lf-center\">\n        <button className=\"btn btn-primary\" onClick={checkSub}\n          disabled={!inp.y1||!inp.m||!inp.x1}>בדוק הצבה</button></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #117: ch9 substitution laid out cleanly, x / −x instead of 1x, real minus, plural instructions",
+      "old": "  return(<div>\n    <div className=\"hint\" style={{marginBottom:10}}>\n      פתחנו סוגריים:{' '}\n      <span dir=\"ltr\" style={{display:'inline-block',fontWeight:700}}>\n        y{cs(leftC)} = {m}x{cs(rightC)}\n      </span>\n      <br/>גרור את האיבר הכחול לצד הימין כדי לבודד את y:\n    </div>\n    {/* direction:ltr is critical — without it RTL reverses the sides */}\n    <div dir=\"ltr\" style={{\n      display:'flex',alignItems:'center',justifyContent:'center',\n      direction:'ltr',gap:16,padding:'14px',background:'#f0fdfa',\n      borderRadius:10,border:'1px solid #99f6e4',flexWrap:'wrap'\n    }}>\n      {/* Left side: y + draggable chip */}\n      <div style={{display:'flex',gap:6,alignItems:'center',\n        padding:'8px 14px',background:'#f0fdfa',borderRadius:8,minHeight:46}}>\n        <span style={{fontSize:'1.2rem',fontWeight:700}}>y</span>\n        {!moved&&\n          <span onPointerDown={startDrag} style={{\n            padding:'4px 12px',borderRadius:6,fontSize:'1rem',fontWeight:700,\n            background:isDrag?'#5eead4':'#ccfbf1',\n            border:'2px solid #0d9488',cursor:'grab',\n            userSelect:'none',touchAction:'none',\n            opacity:isDrag?0.4:1,whiteSpace:'nowrap'\n          }}>{chipLabel}</span>}\n      </div>\n\n      <span style={{fontSize:'1.5rem',fontWeight:700,color:'#134e4a'}}>=</span>\n\n      {/* Right side — drop zone */}\n      <div ref={dropRef} style={{\n        display:'flex',gap:6,alignItems:'center',\n        padding:'8px 14px',minHeight:46,\n        background:'#f0fdf4',borderRadius:8,minWidth:90,\n        justifyContent:'center',\n        border:`2px dashed ${isDrag?'#22c55e':'#bbf7d0'}`\n      }}>\n        <span style={{fontSize:'1.2rem',fontWeight:700,whiteSpace:'nowrap'}}>\n          {m}x{cs(moved?newRightC:rightC)}\n        </span>\n        {moved&&<span style={{color:'#22c55e',fontSize:'1.1rem'}}>✓</span>}\n",
+      "new": "  return(<div className=\"lf-ps\">\n    <div className=\"lf-ps-say\">פתחנו סוגריים:</div>\n    <div className=\"lf-formula lf-ps-rule\"><M>y{cs(leftC)} = {mxTxt}{cs(rightC)}</M></div>\n    <div className=\"lf-ps-say\">גררו את האיבר המסומן אל הצד הירוק, כדי לבודד את <M>y</M>:</div>\n    {/* direction:ltr is critical — without it RTL reverses the sides */}\n    <div className=\"lf-ps-drag\" dir=\"ltr\">\n      <div className=\"lf-ps-left\">\n        <span className=\"lf-ps-y\">y</span>\n        {!moved&&\n          <span className={`lf-ps-chip${isDrag?' is-drag':''}`} onPointerDown={startDrag}>{chipLabel}</span>}\n      </div>\n      <span className=\"lf-ps-eq\">=</span>\n      <div ref={dropRef} className={`lf-ps-drop${isDrag?' is-on':''}`}>\n        <span className=\"lf-ps-y\">{mxTxt}{cs(moved?newRightC:rightC)}</span>\n        {moved&&<span className=\"lf-ps-ok\">✓</span>}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #117: ch9 substitution laid out cleanly, x / −x instead of 1x, real minus, plural instructions",
+      "old": "    {isDrag&&<div style={{\n      position:'fixed',left:ghostPos.x,top:ghostPos.y,\n      transform:'translate(-50%,-50%)',\n      padding:'4px 12px',borderRadius:6,\n      background:'#0d9488',color:'#fff',\n      fontWeight:700,fontSize:'1rem',\n      pointerEvents:'none',zIndex:9999,whiteSpace:'nowrap'\n    }}>{chipLabel}</div>}\n\n    {!moved&&<div className=\"hint\" style={{marginTop:8,color:'#0d9488'}}>\n      גרור את האיבר הכחול לצד הירוק (ימין)\n    </div>}\n    {moved&&<div className=\"feedback ok\" style={{marginTop:8,direction:'ltr'}}>\n      y = {m}x{cs(newRightC)} ✓\n    </div>}\n",
+      "new": "    {isDrag&&<div className=\"lf-ps-ghost\" style={{left:ghostPos.x,top:ghostPos.y}}>{chipLabel}</div>}\n\n    {moved&&<div className=\"feedback ok\"><M>y = {mxTxt}{cs(newRightC)}</M> ✓</div>}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #117: ch9 substitution laid out cleanly, x / −x instead of 1x, real minus, plural instructions",
+      "old": "  return<span className=\"lf-m lf-eqbig\" dir=\"ltr\">y = {fmtN(m)}x{c}</span>;\n",
+      "new": "  return<span className=\"lf-m lf-eqbig\" dir=\"ltr\">y = {mx(m)}{c}</span>;\n",
+      "count": 1
     }
   ],
   "equation-solver": [

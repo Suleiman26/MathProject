@@ -417,6 +417,8 @@ function XYPair({vx,vy,big}){
   );
 }
 function fmtN(v){return v<0?'−'+(-v):String(v);}
+// "m·x" written the way a teacher writes it: x, −x, 3x, −3x (board #117)
+function mx(m){return m===1?'x':m===-1?'−x':fmtN(m)+'x';}
 function quadRect(qid){
   const [ox,oy]=toSvg(0,0);
   const left=PAD, right=SVG_W-PAD, top=PAD, bottom=SVG_H-PAD;
@@ -1003,7 +1005,8 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
   },[]);
 
   function checkSub(){
-    const y1v=parseInt(inp.y1),mv=parseFloat(inp.m.replace(',','.')),x1v=parseInt(inp.x1);
+    const nv=t=>t.trim().replace(/[−–]/g,'-').replace(',','.'); // a typed "−" counts as minus
+    const y1v=Number(nv(inp.y1)),mv=parseFloat(nv(inp.m)),x1v=Number(nv(inp.x1));
     if(y1v!==py){setSubFb({type:'err',msg:<><M>y₁</M> אמור להיות <M>{fmtN(py)}</M></>});return;}
     if(Math.abs(mv-m)>0.01){setSubFb({type:'err',msg:<><M>m</M> אמור להיות <M>{fmtN(m)}</M></>});return;}
     if(x1v!==px){setSubFb({type:'err',msg:<><M>x₁</M> אמור להיות <M>{fmtN(px)}</M></>});return;}
@@ -1022,112 +1025,58 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
     e.currentTarget.setPointerCapture(e.pointerId);
   }
 
-  // display helpers
+  // display helpers (board #117: a real minus "−", and "x" / "−x" instead of "1x" / "-1x")
   function cs(c){
     if(c===0)return '';
     return c>0?' + '+c:' − '+Math.abs(c);
   }
   const chipLabel=leftC>0?'+ '+leftC:'− '+Math.abs(leftC);
+  const mxTxt=mx(m);
+  function setIn(k,v){setInp(p=>({...p,[k]:v}));setSubFb(null);}
+  function cell(k,lbl){
+    return<span className="lf-cell">
+      <input className="math-input" value={inp[k]} onChange={e=>setIn(k,e.target.value)} dir="ltr" inputMode="text"/>
+      <i>{lbl}</i>
+    </span>;
+  }
 
   if(phase==='sub'){
-    return(<div>
-      <div className="hint" style={{marginBottom:8}}>
-        הצב את הנתונים בנוסחה:{' '}
-        <M>y − y₁ = m · (x − x₁)</M>
-      </div>
-      {/* dir="ltr" as HTML attr forces LTR regardless of RTL context */}
-      <div className="formula-box" dir="ltr" style={{direction:'ltr',flexWrap:'wrap',gap:6,alignItems:'center'}}>
-        <span className="lf-side"><span>y &minus;</span>
-        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:2}}>
-          <input className="math-input" value={inp.y1}
-            onChange={e=>{setInp(p=>({...p,y1:e.target.value}));setSubFb(null);}}
-            style={{width:52}} dir="ltr"/>
-          <span style={{fontSize:'0.7rem',color:'#6b7280'}}>y₁</span>
-        </div></span>
-        <span className="lf-side"><span>=</span>
-        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:2}}>
-          <input className="math-input" value={inp.m}
-            onChange={e=>{setInp(p=>({...p,m:e.target.value}));setSubFb(null);}}
-            style={{width:52}} dir="ltr"/>
-          <span style={{fontSize:'0.7rem',color:'#6b7280'}}>m</span>
-        </div>
-        <span>&middot; (x &minus;</span>
-        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:2}}>
-          <input className="math-input" value={inp.x1}
-            onChange={e=>{setInp(p=>({...p,x1:e.target.value}));setSubFb(null);}}
-            style={{width:52}} dir="ltr"/>
-          <span style={{fontSize:'0.7rem',color:'#6b7280'}}>x₁</span>
-        </div>
-        <span>)</span></span>
+    return(<div className="lf-ps">
+      <div className="lf-ps-say">הציבו את הנתונים בנוסחה:</div>
+      <div className="lf-formula lf-ps-rule"><M>y − y₁ = m · (x − x₁)</M></div>
+      <div className="lf-ansrow lf-ps-row" dir="ltr">
+        <span className="lf-side"><span>y −</span>{cell('y1','y₁')}</span>
+        <span className="lf-side"><span>=</span>{cell('m','m')}<span>· (x −</span>{cell('x1','x₁')}<span>)</span></span>
       </div>
       {subFb&&<div className={`feedback ${subFb.type}`}>{subFb.msg}</div>}
-      {subFb?.type!=='ok'&&
-        <button className="btn btn-primary" style={{marginTop:8}} onClick={checkSub}
-          disabled={!inp.y1||!inp.m||!inp.x1}>בדוק הצבה</button>}
+      {subFb?.type!=='ok'&&<div className="actions lf-center">
+        <button className="btn btn-primary" onClick={checkSub}
+          disabled={!inp.y1||!inp.m||!inp.x1}>בדוק הצבה</button></div>}
     </div>);
   }
 
   // drag phase — expanded: y + leftC = m*x + rightC
-  return(<div>
-    <div className="hint" style={{marginBottom:10}}>
-      פתחנו סוגריים:{' '}
-      <span dir="ltr" style={{display:'inline-block',fontWeight:700}}>
-        y{cs(leftC)} = {m}x{cs(rightC)}
-      </span>
-      <br/>גרור את האיבר הכחול לצד הימין כדי לבודד את y:
-    </div>
+  return(<div className="lf-ps">
+    <div className="lf-ps-say">פתחנו סוגריים:</div>
+    <div className="lf-formula lf-ps-rule"><M>y{cs(leftC)} = {mxTxt}{cs(rightC)}</M></div>
+    <div className="lf-ps-say">גררו את האיבר המסומן אל הצד הירוק, כדי לבודד את <M>y</M>:</div>
     {/* direction:ltr is critical — without it RTL reverses the sides */}
-    <div dir="ltr" style={{
-      display:'flex',alignItems:'center',justifyContent:'center',
-      direction:'ltr',gap:16,padding:'14px',background:'#f0fdfa',
-      borderRadius:10,border:'1px solid #99f6e4',flexWrap:'wrap'
-    }}>
-      {/* Left side: y + draggable chip */}
-      <div style={{display:'flex',gap:6,alignItems:'center',
-        padding:'8px 14px',background:'#f0fdfa',borderRadius:8,minHeight:46}}>
-        <span style={{fontSize:'1.2rem',fontWeight:700}}>y</span>
+    <div className="lf-ps-drag" dir="ltr">
+      <div className="lf-ps-left">
+        <span className="lf-ps-y">y</span>
         {!moved&&
-          <span onPointerDown={startDrag} style={{
-            padding:'4px 12px',borderRadius:6,fontSize:'1rem',fontWeight:700,
-            background:isDrag?'#5eead4':'#ccfbf1',
-            border:'2px solid #0d9488',cursor:'grab',
-            userSelect:'none',touchAction:'none',
-            opacity:isDrag?0.4:1,whiteSpace:'nowrap'
-          }}>{chipLabel}</span>}
+          <span className={`lf-ps-chip${isDrag?' is-drag':''}`} onPointerDown={startDrag}>{chipLabel}</span>}
       </div>
-
-      <span style={{fontSize:'1.5rem',fontWeight:700,color:'#134e4a'}}>=</span>
-
-      {/* Right side — drop zone */}
-      <div ref={dropRef} style={{
-        display:'flex',gap:6,alignItems:'center',
-        padding:'8px 14px',minHeight:46,
-        background:'#f0fdf4',borderRadius:8,minWidth:90,
-        justifyContent:'center',
-        border:`2px dashed ${isDrag?'#22c55e':'#bbf7d0'}`
-      }}>
-        <span style={{fontSize:'1.2rem',fontWeight:700,whiteSpace:'nowrap'}}>
-          {m}x{cs(moved?newRightC:rightC)}
-        </span>
-        {moved&&<span style={{color:'#22c55e',fontSize:'1.1rem'}}>✓</span>}
+      <span className="lf-ps-eq">=</span>
+      <div ref={dropRef} className={`lf-ps-drop${isDrag?' is-on':''}`}>
+        <span className="lf-ps-y">{mxTxt}{cs(moved?newRightC:rightC)}</span>
+        {moved&&<span className="lf-ps-ok">✓</span>}
       </div>
     </div>
 
-    {isDrag&&<div style={{
-      position:'fixed',left:ghostPos.x,top:ghostPos.y,
-      transform:'translate(-50%,-50%)',
-      padding:'4px 12px',borderRadius:6,
-      background:'#0d9488',color:'#fff',
-      fontWeight:700,fontSize:'1rem',
-      pointerEvents:'none',zIndex:9999,whiteSpace:'nowrap'
-    }}>{chipLabel}</div>}
+    {isDrag&&<div className="lf-ps-ghost" style={{left:ghostPos.x,top:ghostPos.y}}>{chipLabel}</div>}
 
-    {!moved&&<div className="hint" style={{marginTop:8,color:'#0d9488'}}>
-      גרור את האיבר הכחול לצד הירוק (ימין)
-    </div>}
-    {moved&&<div className="feedback ok" style={{marginTop:8,direction:'ltr'}}>
-      y = {m}x{cs(newRightC)} ✓
-    </div>}
+    {moved&&<div className="feedback ok"><M>y = {mxTxt}{cs(newRightC)}</M> ✓</div>}
   </div>);
 }
 
@@ -1367,7 +1316,7 @@ function ChapterRearrangeIdEq(){
 // "y = 2x − 3" written once, left to right, with a real minus (fixes board #113)
 function LineEq({m,b}){
   const c=b===0?'':b>0?` + ${b}`:` − ${Math.abs(b)}`;
-  return<span className="lf-m lf-eqbig" dir="ltr">y = {fmtN(m)}x{c}</span>;
+  return<span className="lf-m lf-eqbig" dir="ltr">y = {mx(m)}{c}</span>;
 }
 function Chapter5(){
   function genQ(){

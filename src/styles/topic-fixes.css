@@ -1538,3 +1538,32 @@ html[data-page="angles-parallel"] #root .ap-why { display: block; margin-top: 8p
   html[data-page="linear-function"] #root .lf-side { display: inline-flex; align-items: flex-start; gap: 6px; white-space: nowrap; }
   html[data-page="linear-function"] #root .lf-side > span { line-height: 48px; }
 }
+
+/* ── linear-function: task labels on one line + ch9/ch10 substitution (fixes board #117) ── */
+@layer page {
+  /* "משימה א" / "משימה ב" never break inside their pill */
+  html[data-page="linear-function"] #root .lf-task-row { grid-template-columns: minmax(4.2em, max-content) minmax(0, 1fr); }
+  html[data-page="linear-function"] #root .lf-task-lbl { white-space: nowrap; }
+  @media (max-width: 480px) {
+    html[data-page="linear-function"] #root .lf-task-row { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* the work area sits under the task, same width, everything centred */
+  html[data-page="linear-function"] #root .lf-ps { width: min(100%, 460px); margin: 4px auto 0; display: grid; gap: 10px; justify-items: center; }
+  html[data-page="linear-function"] #root .lf-ps-say { font-size: 1rem; font-weight: 600; color: #475569; text-align: center; line-height: 1.6; text-wrap: balance; }
+  html[data-page="linear-function"] #root .lf-ps-rule { margin: 0; padding: 8px 18px; border-radius: 14px; background: #f0fdfa; color: #0f766e; font-size: 1.2rem; }
+  html[data-page="linear-function"] #root .lf-ps-row { flex-wrap: wrap; row-gap: 12px; column-gap: 6px; margin: 4px 0 2px; padding: 14px 12px 10px; width: 100%; border-radius: 16px; border: 1.5px solid #e3e8ef; background: #fff; }
+  html[data-page="linear-function"] #root .lf-ps-row input { width: 64px; }
+  html[data-page="linear-function"] #root .lf-ps .feedback { margin: 0; }
+  html[data-page="linear-function"] #root .lf-ps .actions { margin: 2px 0 0; width: 100%; }
+  /* drag: y [chip] = [green drop side] */
+  html[data-page="linear-function"] #root .lf-ps-drag { display: flex; align-items: center; justify-content: center; gap: 14px; direction: ltr; unicode-bidi: isolate; width: 100%; padding: 14px; border-radius: 16px; background: #f0fdfa; border: 1.5px solid #99f6e4; }
+  html[data-page="linear-function"] #root .lf-ps-left { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
+  html[data-page="linear-function"] #root .lf-ps-y { font-size: 1.3rem; font-weight: 700; color: #134e4a; white-space: nowrap; font-variant-numeric: lining-nums; }
+  html[data-page="linear-function"] #root .lf-ps-eq { font-size: 1.5rem; font-weight: 700; color: #134e4a; }
+  html[data-page="linear-function"] #root .lf-ps-chip { padding: 6px 14px; border-radius: 10px; font-size: 1.15rem; font-weight: 700; white-space: nowrap; background: #ccfbf1; color: #134e4a; border: 2px solid #0d9488; cursor: grab; -webkit-user-select: none; user-select: none; touch-action: none; box-shadow: 0 2px 0 #0d9488; }
+  html[data-page="linear-function"] #root .lf-ps-chip.is-drag { opacity: .35; }
+  html[data-page="linear-function"] #root .lf-ps-drop { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; min-width: 110px; padding: 6px 14px; border-radius: 12px; background: #f0fdf4; border: 2px dashed #86efac; transition: border-color .2s, background-color .2s; }
+  html[data-page="linear-function"] #root .lf-ps-drop.is-on { border-color: #22c55e; background: #dcfce7; }
+  html[data-page="linear-function"] #root .lf-ps-ok { color: #16a34a; font-size: 1.1rem; }
+  html[data-page="linear-function"] #root .lf-ps-ghost { position: fixed; transform: translate(-50%, -50%); padding: 6px 14px; border-radius: 10px; background: #0d9488; color: #fff; font-weight: 700; font-size: 1.15rem; pointer-events: none; z-index: 9999; white-space: nowrap; direction: ltr; box-shadow: 0 8px 20px rgba(13, 148, 136, .35); }
+}
