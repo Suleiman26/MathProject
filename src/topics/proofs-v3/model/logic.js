@@ -59,6 +59,9 @@ export function justifies(reason, claim, known, fig, facts) {
     case 'given': return isKnown(facts || known, c, fig);       // only what the question says
     case 'midpoint': case 'bisector': case 'median': {
       const kind = { midpoint: 'mid', bisector: 'bis', median: 'median' }[reason];
+      // the definition used backwards (fix-list 35): the two halves known equal → "AD חוצה את ∢BAC", "AD תיכון לצלע
+      // BC", "D אמצע BC" (the drawing only says which parts are the halves)
+      if (c.k === kind) return marksOf(c, fig).some((g) => (g.type === 'seg' || g.type === 'ang') && isKnown(known, eq(...g.parts.map((p) => (typeof p === 'string' ? seg(p) : ang(angNameOf(p))))), fig));
       return known.filter((k) => k.k === kind).some((k) => marksOf(k, fig).some((g) => same(eq(...g.parts.map((p) => (typeof p === 'string' ? seg(p) : ang(angNameOf(p))))), c, fig)));
     }
     case 'altitude': {

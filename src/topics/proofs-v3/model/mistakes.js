@@ -2,7 +2,7 @@
    Pure. Kinds: goal · unknown (true, not known yet) · reason (right claim, wrong reason) · notBetween / missing (the
    theorem's conditions are not there) · order (vertex order) · false (not true in this drawing) · done (already written).
    `**…**` in a sentence is bold. */
-import { same, sameTrisOtherOrder, text, termText, eq } from './claims.js';
+import { same, sameTrisOtherOrder, text, termText, eq, SHAPES } from './claims.js';
 import { holds } from './geo-check.js';
 import { congConditions, corresponds, pairsOf } from './logic.js';
 const safeSame = (a, b, fig) => { try { return same(eq(a, a), eq(b, b), fig); } catch { return false; } };
@@ -33,6 +33,14 @@ export const SENT = {
   orderSelf: 'הסדר חשוב: {a} משותף לשני המשולשים, ולכן הוא מתאים לעצמו. נסו שוב את סדר האותיות.',
   // the given is a congruence / a similarity: the drawing has tints, no ticks — name the matching instead
   falseCong: 'לא בדיוק: לפי סדר האותיות, {x} מתאימה ל־{y}.',
+  // check 3: a wrong apex (g9b #12), a false value / shape (g9d #16), theorem vs converse (g9d #13), the grade 8 parallel
+  // theorem used where its converse is needed (g9c U5)
+  apex: 'הראש הוא הקודקוד שבין שתי השוקיים — מול הבסיס. אילו שתי צלעות (או זוויות) שוות כאן?',
+  falseVal: '{x} לא {v}. מה כתוב בנתון, ומה כבר יודעים?',
+  falseShape: '{p} לא {k} בציור הזה. מה מספיק כדי להוכיח {k}? (כרטיס הצורה)',
+  convWanted: 'זה המשפט עצמו, וכאן צריך את ההפוך שלו: מה שהמשפט נותן כבר ידוע, ומוכיחים את מה שהוא דורש.',
+  thmWanted: 'זה המשפט ההפוך. כאן צריך את המשפט עצמו: מה שהוא דורש כבר ידוע, ומוכיחים את מה שהוא נותן.',
+  parConverse: 'זה המשפט מכיתה ח׳ (מהמקבילים אל הזוויות). כאן צריך את ההפוך: מהזוויות אל המקבילים.',
   falseSim: 'בדמיון הצלעות לא שוות — יחס שווה יש רק בין צלעות **מתאימות**. בדקו לפי סדר האותיות מה מתאים למה.',
 };
 export const fillSent = (k, v = {}) => SENT[k].replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '');
@@ -66,6 +74,8 @@ export function classifyClaim(picked, ctx) {
   const twin = [target, ...rows, goal].filter(Boolean).find((r) => sameTrisOtherOrder(r, picked));
   if (twin) { const h = orderHint(twin, picked); return h.a === h.b ? { kind: 'order', text: fillSent('orderSelf', h) } : say('order', h); }
   if (goal && same(goal, picked, fig)) return say('goal');
+  // the right triangle, the wrong apex ("△KLM שווה שוקיים (הראש K)" where the head is L)
+  if (picked.k === 'shape' && picked.kind === 'isosceles' && [target, ...rows, goal, ...done].some((r) => r && r.k === 'shape' && r.kind === 'isosceles' && [...r.p].sort().join('') === [...picked.p].sort().join('') && r.apex !== picked.apex)) return { kind: 'false', text: SENT.apex };
   if (rows.some((r) => same(r, picked, fig))) return say('unknown');
   let ok = false;
   try { ok = holds(fig, picked); } catch { ok = false; }
@@ -81,7 +91,18 @@ export function classifyClaim(picked, ctx) {
     // similarity: a ratio (or a side equality) that does not hold — there are no marks to look at
     if ((picked.k === 'ratio' || (picked.k === 'eq' && picked.x.t === 'seg')) && [...(ctx.facts || []), ...done, ...rows, goal].some((x) => x && x.k === 'sim')) return { kind: 'false', text: fillSent('falseSim') };
   }
+  if (!ok && picked.k === 'val') return { kind: 'false', text: fillSent('falseVal', { x: termText(picked.x), v: `${picked.v}${picked.u || ''}` }) };
+  if (!ok && picked.k === 'shape' && picked.kind !== 'isosceles' && SHAPES[picked.kind]) return { kind: 'false', text: fillSent('falseShape', { p: picked.p, k: SHAPES[picked.kind] }) };
   return say(ok ? 'unknown' : 'false');
+}
+/** The picked reason and the right one are a theorem and its converse (either way) → the sentence that names the
+    direction, else null. `right` = the line's reason; R = the card index. */
+export function converseMix(picked, right, R = {}) {
+  if (!picked || !right || picked === right) return null;
+  if (R[right] && R[right].converseOf === picked) return SENT.convWanted;
+  if (R[picked] && R[picked].converseOf === right) return SENT.thmWanted;
+  // two converses of one theorem (iso-apex has three) are not a direction mix-up
+  return null;
 }
 
 /**
@@ -97,6 +118,9 @@ export function classifyReason(reasonId, claim, ctx) {
     return { kind: 'notBetween', text: fillSent(reasonId === 'hl' ? 'missing.hl' : 'missing.sss') };
   }
   if (reasonId === 'given' && !facts.some((f) => same(f, claim, fig))) return { kind: 'reason', text: fillSent('notGiven') };
+  const mix = converseMix(reasonId, ctx.right, ctx.R);
+  if (mix) return { kind: 'reason', text: mix };
+  if (claim.k === 'par' && (reasonId === 'corresponding' || reasonId === 'alternate')) return { kind: 'reason', text: SENT.parConverse };
   // the near misses: name the mix-up (two kinds of "זוויות מתאימות", a side vs an angle)
   const R = ctx.R || {};
   const name = (id) => (R[id] && R[id].short) || id;

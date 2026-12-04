@@ -103,6 +103,17 @@ export function marksFor(p, doneIdx, extra = []) {
   const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x] ?? (parent[x] = x))));
   const union = (a, b) => { parent[a] ??= a; parent[b] ??= b; parent[find(a)] = find(b); };
   for (const { c } of shown) for (const g of safeMarks(c, fig)) if (g.type === 'seg' || g.type === 'ang') { const ks = g.parts.map((q) => pk(fig, g.type, q)); ks.forEach((k) => union(ks[0], k)); }
+  // a shown half "MN = ½KL" whose two halves KN = NL are already one group: MN joins it (one tick for all three —
+  // check 3 g9d #11); a half of a side with no marked middle stays unmarked
+  const halfParts = [];
+  for (const { c } of shown) if (c.k === 'half' && c.x.t === 'seg' && c.y.t === 'seg') {
+    const [a, b] = [...c.y.p];
+    for (const M of Object.keys(fig.points)) {
+      const k1 = pk(fig, 'seg', a + M), k2 = pk(fig, 'seg', M + b);
+      if (M === a || M === b || parent[k1] === undefined || parent[k2] === undefined || find(k1) !== find(k2)) continue;
+      union(pk(fig, 'seg', c.x.p), k1); halfParts.push({ c, part: c.x.p });
+    }
+  }
   // tick counts in the order the groups first appear in the whole proof (the given first), so a group keeps its count
   // while nothing merges it
   const order = { seg: [], ang: [] };
@@ -115,6 +126,10 @@ export function marksFor(p, doneIdx, extra = []) {
   for (const { c } of all) if (c.k === 'par' && ![...parN.keys()].some((x) => same(x, c, fig))) parN.set(c, Math.min(2, parN.size + 1));
   const parOf = (c) => { for (const [x, n] of parN) if (same(x, c, fig)) return n; return 1; };
   const out = [], seen = new Set();
+  for (const h of halfParts) {
+    const id = `seg:${pk(fig, 'seg', h.part)}`;
+    if (!seen.has(id)) { seen.add(id); out.push({ type: 'seg', part: h.part, n: groupN('seg', h.part), from: 'given' }); }
+  }
   for (const item of shown) {
     for (const g of safeMarks(item.c, fig)) for (const part of g.parts) {
       const id = `${g.type}:${pk(fig, g.type, part)}`;
@@ -161,7 +176,9 @@ export function whyOf(p, row, R = {}, reasonId = null) {
     case 'sas': case 'asa': case 'sss': case 'hl': return `יש ${DESC[row.reason]} — ולכן המשולשים חופפים.`;
     case 'cp-sides': return `${termText(c.x)} ו־${termText(c.y)} הן צלעות מתאימות במשולשים החופפים.`;
     case 'cp-angles': return `${termText(c.x)} ו־${termText(c.y)} הן זוויות מתאימות במשולשים החופפים.`;
-    default: return R[row.reason] ? R[row.reason].plain || '' : '';
+    // a card's `plain` may be phrased as a question ("שני זוגות של צלעות נגדיות שוות? זו מקבילית.") — after a right
+    // answer the "why" is a statement: the card's full wording then (check 3 g9c U4)
+    default: { const c = R[row.reason]; if (!c) return ''; return c.plain && !c.plain.includes('?') ? c.plain : c.full || (c.plain || '').replace(/\?/g, ':'); }
   }
 }
 
@@ -282,9 +299,14 @@ export function planChoicesOf(p, chapter, lesson, R = null) {
   const isSide = (id) => { const c = (chapter.theorems || []).find((x) => x.id === id) || (R && R[id]); return !!c && (c.group === 'angles' || c.group === 'parallel'); };
   const extra = [...(chapter.theorems || []).map((c) => c.id), ...(chapter.cards || [])].filter((id, i, a) => a.indexOf(id) === i && isSide(id) && met(id));
   for (const id of [...extra, ...uniq]) if (pool.length < 3 && !pool.includes(id)) pool.push(id);
-  const others = pool.filter((id) => id !== th);
-  // every theorem a valid proof of this problem uses is a right answer (planAccepts); the question needs a wrong one
+  // every theorem a valid proof of this problem uses is a right answer (planAccepts); the question needs a wrong one:
+  // when every choice so far is right, one more card of the chapter's list that the proof does not use comes in
   const ok = planAccepts(p);
+  if (!pool.some((id) => id !== th && !ok.has(id))) {
+    const more = (chapter.reasons || []).find((id) => !ok.has(id) && met(id) && R && R[id] && ['angles', 'parallel', 'theorem'].includes(R[id].group));
+    if (more) pool.push(more);
+  }
+  const others = pool.filter((id) => id !== th);
   const wrong = others.filter((id) => !ok.has(id));
   if (!others.length || !wrong.length) return [];
   const pick = others.length > 3 ? [...shuffled(wrong, `${p.id}:plan`).slice(0, 2), ...shuffled(others.filter((id) => !wrong.slice(0, 2).includes(id)), `${p.id}:plan2`)].slice(0, 3) : others;

@@ -16,7 +16,7 @@ import Figure, { marksOfClaims } from './Figure.jsx';
 import { MathText, Claim, IcBulb, IcNext, IcDown, IcCheck, IcClose, IcPen, TriSign } from './ui.jsx';
 import { text, same, eq, seg, ang, cong, sim, bis, median, alt, mid, shape, half, val, ratio, gt } from './model/claims.js';
 import { justifies } from './model/logic.js';
-import { classifyClaim, classifyReason, AFTER, escalates, fillSent } from './model/mistakes.js';
+import { classifyClaim, classifyReason, converseMix, AFTER, escalates, fillSent } from './model/mistakes.js';
 import { GROUPS, CONGRUENCE } from './model/reasons.js';
 import { stagesOf, rowsOf, eligible, knownFor, stageClosed, freeClaim, marksFor, lookOf, whyOf, askOf, planOf, claimChipsOf, reasonChipsOf, THEOREM_OF, planChoicesOf, planAccepts, keyTheorems, valueChipsOf, shuffled } from './model/problem.js';
 import { segKey, angKey } from '../proofs/core.js';
@@ -259,7 +259,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     if (id === row.reason) { setDone([...done, row.i]); setStripRow(row.i); setPhase('read'); setFb({ tone: 'ok', text: `נכון! ${whyOf(p, row, R)}` }); return; }
     const n = tries + 1; setTries(n);
     if (n >= 2) { setDone([...done, row.i]); setStripRow(row.i); setPhase('read'); setFb({ tone: 'info', text: `הנימוק הוא **${R[row.reason].short}**: ${whyOf(p, row, R)}` }); return; }
-    setFb({ tone: 'warn', text: classifyReason(id, row.claim, { fig, known: known(done), facts: p.facts || [], R }).text });
+    setFb({ tone: 'warn', text: classifyReason(id, row.claim, { fig, known: known(done), facts: p.facts || [], R, right: row.reason }).text });
   }
 
   /* ── plan ("איזה משפט?") ───────────────────────────────────────────── */
@@ -282,7 +282,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     }
     const c = CONGRUENCE.includes(id) && isCong
       ? classifyReason(id, rows[ci].claim, { fig, known: known(rows.slice(0, ci).map((r) => r.i)), facts: p.facts, R })
-      : { text: fillSent('plan', { r: R[id].short }) };
+      : { text: converseMix(id, theorem, R) || fillSent('plan', { r: R[id].short }) };
     stats.current.mistakes += 1;
     const n = tries + 1; setTries(n);
     if (n >= AFTER.show) { setPlan(theorem); setPhase('claim'); stats.current.shown = true; resetLine(); setFb({ tone: 'info', text: `${c.text} המשפט כאן: **${R[theorem].short}**.` }); return; }
@@ -333,7 +333,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
       setFb({ tone: 'ok', text: `נכון! ${whyOf(p, row, R, id)}` });
       return;
     }
-    mistake(classifyReason(id, row.claim, { fig, known: known(done), facts: p.facts || [], R }).text, row, 'reason');
+    mistake(classifyReason(id, row.claim, { fig, known: known(done), facts: p.facts || [], R, right: row.reason }).text, row, 'reason');
   }
 
   function goOn() {
@@ -486,8 +486,9 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     if (phase === 'next') return fb && fb.tone === 'warn' ? 'מנסים שוב.' : 'ממשיכים לשורה הבאה.';
     if (phase === 'reason') return free ? 'בוחרים נימוק מהרשימה.' : `בוחרים נימוק לשורה ${(target ? done.length : 0) + 1}.`;
     if (fixed) return 'בוחרים את הטענה הבאה.';
-    if (kind === 'seg') return 'נוגעים בציור בשתי צלעות שוות.';
-    if (kind === 'ang') return 'נוגעים בציור בשתי זוויות שוות.';
+    // one part (its length / size) or two (equal, ∥, ⊥…) — check 3 g9d #1
+    if (kind === 'seg') return 'נוגעים בציור בצלע אחת או בשתיים.';
+    if (kind === 'ang') return 'נוגעים בציור בזווית אחת או בשתיים.';
     if (kind === 'tri') return 'נוגעים בקודקודים לפי הסדר: משולש אחד, ואז השני.';
     if (kind === 'ratio') return 'נוגעים בצלעות לפי הסדר: מונה, מכנה, ואז מונה ומכנה של השבר השני.';
     if (kind === 'shape') return 'נוגעים בקודקודים של הצורה, לפי הסדר.';
