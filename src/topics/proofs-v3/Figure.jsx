@@ -175,7 +175,7 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
           const busy = Object.entries(L.pts).some(([q, c]) => q !== m.part[0] && q !== m.part[1] && Math.hypot(c[0] - m0[0], c[1] - m0[1]) < 12)
             || marks.some((x) => x.type === 'seg' && Object.values(L.pts).length && (() => { const p = L.pts[x.part[0]], q = L.pts[x.part[1]]; return p && q && Math.hypot((p[0] + q[0]) / 2 - m0[0], (p[1] + q[1]) / 2 - m0[1]) < 12; })());
           if (busy) m0 = [a[0] + (b[0] - a[0]) * 0.32, a[1] + (b[1] - a[1]) * 0.32];
-          const cs = (m.n || 1) > 1 ? [[m0[0] - d[0] * 3.5, m0[1] - d[1] * 3.5], [m0[0] + d[0] * 3.5, m0[1] + d[1] * 3.5]] : [m0];
+          const na = Math.min(3, m.n || 1), cs = [...Array(na)].map((_, i) => { const o = (i - (na - 1) / 2) * 7; return [m0[0] + d[0] * o, m0[1] + d[1] * o]; });
           return <g key={k} className={cls}><path d={cs.map(arrow).join('')} /></g>;
         }
         return null;

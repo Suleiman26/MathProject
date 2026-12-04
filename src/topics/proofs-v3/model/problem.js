@@ -121,9 +121,9 @@ export function marksFor(p, doneIdx, extra = []) {
   const num = { seg: {}, ang: {} }, count = { seg: 0, ang: 0 };
   for (const type of ['seg', 'ang']) for (const k of order[type]) { if (parent[k] === undefined) continue; const r = find(k); if (!num[type][r]) num[type][r] = Math.min(3, ++count[type]); }
   const groupN = (type, part) => num[type][find(pk(fig, type, part))] || 1;
-  // parallel pairs: the first pair gets one arrow, the second two (">>"), so two pairs never look like one
+  // parallel pairs: the first pair gets one arrow, the second two (">>"), a third three — two pairs never look like one
   const parN = new Map();
-  for (const { c } of all) if (c.k === 'par' && ![...parN.keys()].some((x) => same(x, c, fig))) parN.set(c, Math.min(2, parN.size + 1));
+  for (const { c } of all) if (c.k === 'par' && ![...parN.keys()].some((x) => same(x, c, fig))) parN.set(c, Math.min(3, parN.size + 1));
   const parOf = (c) => { for (const [x, n] of parN) if (same(x, c, fig)) return n; return 1; };
   const out = [], seen = new Set();
   for (const h of halfParts) {
@@ -369,6 +369,8 @@ export function valueChipsOf(p, x, doneIdx = []) {
   const own = rowsOf(p).filter((r) => !doneIdx.includes(r.i) && r.claim.k === 'val' && r.claim.x.t === t && sameTerm(r.claim.x)).map((r) => ({ v: r.claim.v, u: r.claim.u }));
   const list = [];
   for (const v of [...own, ...valuesIn(p, t)]) if (list.length < 3 && !list.some((w) => w.v === v.v)) list.push(v);
+  // a problem that writes only one angle number (∢ABC = 90° in ch.7 w-a1): never only the right chip
+  if (t === 'ang') for (const v of [60, 45, 120, 30]) if (list.length < 3 && !list.some((w) => w.v === v)) list.push({ v, u: '°' });
   const u = (v) => v.u || (t === 'ang' ? '°' : '');
   return shuffled(list.map((v) => val(x, v.v, u(v))), `${p.id}:val:${x.p}`);
 }
