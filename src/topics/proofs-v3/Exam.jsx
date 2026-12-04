@@ -15,20 +15,17 @@ import Calc from './Calc.jsx';
 import { examParts, partDone } from './model/calc.js';
 import { LessonBar } from './Lesson.jsx';
 import { IcCheck, IcNext, IcLock } from './ui.jsx';
-import { recordExam, recordMaster, masterOpen, masterFrom, chapterOf, badgeOf, masterWaits, masterDrawing, lessonDone } from './model/progress.js';
-import { variantOf } from './model/problem.js';
+import { recordExam, recordMaster, masterOpen, masterFrom, chapterOf, badgeOf, masterWaits, masterDrawing, examDrawing, lessonDone } from './model/progress.js';
+import { tryOf } from './model/problem.js';
 
 const dateHe = (iso) => { try { return new Date(iso).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' }); } catch { return iso.slice(0, 10); } };
 
 export default function Exam({ chapter, kind, R, progress, now, onBack, onTools }) {
   const { state, update } = progress;
   const isMaster = kind === 'master';
-  // the master question: a new drawing of it after any earlier try (the authored one first)
-  const [p] = useState(() => {
-    const base = isMaster ? chapter.master : chapter.exam;
-    const k = isMaster ? masterDrawing(state, chapter.id) : 0;
-    return k > 0 && !base.parts ? variantOf(base, k, (k * 67) % 360, k % 2 === 1) : base;
-  });
+  // every try after the first one comes on a new drawing (turned, other letters) and, when the author wrote them,
+  // with other numbers — the master question AND "כמו במבחן" (a retry after "הראו לי" must not be the same question)
+  const [p] = useState(() => tryOf(isMaster ? chapter.master : chapter.exam, isMaster ? masterDrawing(state, chapter.id) : examDrawing(state, chapter.id)));
   const [result, setResult] = useState(null);
   const [practice, setPractice] = useState(false);
   const segs = examParts(p);
@@ -36,10 +33,35 @@ export default function Exam({ chapter, kind, R, progress, now, onBack, onTools 
   const [acc, setAcc] = useState({ shown: false, hints: 0 });
   const waits = isMaster && masterWaits(state, chapter.id, now);
   const counts = !isMaster || (masterOpen(state, chapter.id, now) && !waits);
+  // whether THIS try counts, frozen when it starts (finishing it with a hint sets the wait at once)
+  const [countedTry] = useState(() => counts);
   const ready = chapter.lessons.every((l) => lessonDone(state, chapter.id, l.id));
   const C = chapterOf(state, chapter.id);
   const title = isMaster ? 'שאלת שולט' : 'כמו במבחן';
   const bar = <LessonBar title={title} sub={chapter.name} onBack={onBack} onTools={() => onTools(null)} />;
+
+  // the result first: a hinted master try sets the wait at once, and must still show its result card
+  if (result) {
+    const lv = badgeOf(state, chapter);
+    return (
+      <div className="pv3-screen">
+        {bar}
+        <section className="pv3-endcard">
+          <span className="pv3-endcard-ic"><IcCheck /></span>
+          <p className="pv3-parts">{segs.flatMap((sg) => (sg.kind === 'proof' ? sg.labels : [sg.label])).map((t) => <span key={t} className="pv3-part-ok"><IcCheck />{t}</span>)}</p>
+          {!isMaster && (result.shown
+            ? <><h2>פתרתם את השאלה</h2><p>עם עזרה ("הראו לי"). נסו שוב בלי — בציור חדש — ותגיעו לרמה 2: מוכיחים לבד.</p></>
+            : lv >= 2
+              ? <><h2>רמה 2: מוכיחים לבד</h2><p>חזרו בעוד יומיים לשאלה אחת — ותהיו שולטים.</p></>
+              : <><h2>פתרתם לבד!</h2><p>בלי "הראו לי". רמה 2 תגיע כשתסיימו את כל השיעורים של הפרק.</p></>)}
+          {isMaster && (lv >= 3 && countedTry && !result.hints && !result.shown
+            ? <><h2>רמה 3: שולטים!</h2><p>פתרתם הוכחה שלמה, לבד, בלי רמזים, ביום אחר. זה מה שצריך במבחן.</p></>
+            : <><h2>פתרתם את שאלת השולט</h2><p>{!countedTry ? 'זה היה תרגול. השאלה תיספר לרמה 3 ביום שהיא נפתחת.' : 'עם רמז. מחר אפשר לנסות שוב, בציור חדש, בלי רמזים — ולהגיע לרמה 3.'}</p></>)}
+        </section>
+        <div className="pv3-thumb"><button type="button" className="pv3-main" onClick={onBack}><span>חזרה לפרק</span><IcNext /></button></div>
+      </div>
+    );
+  }
 
   if (isMaster && !counts && !practice) {
     return (
@@ -57,28 +79,6 @@ export default function Exam({ chapter, kind, R, progress, now, onBack, onTools 
           <button type="button" className="pv3-main is-soft" onClick={() => setPractice(true)}><span>לנסות עכשיו (לא נספר לרמה)</span></button>
           <button type="button" className="pv3-link is-center" onClick={onBack}>חזרה לפרק</button>
         </div>
-      </div>
-    );
-  }
-
-  if (result) {
-    const lv = badgeOf(state, chapter);
-    return (
-      <div className="pv3-screen">
-        {bar}
-        <section className="pv3-endcard">
-          <span className="pv3-endcard-ic"><IcCheck /></span>
-          <p className="pv3-parts">{segs.flatMap((sg) => (sg.kind === 'proof' ? sg.labels : [sg.label])).map((t) => <span key={t} className="pv3-part-ok"><IcCheck />{t}</span>)}</p>
-          {!isMaster && (result.shown
-            ? <><h2>פתרתם את השאלה</h2><p>עם "הראו לי את השורה". נסו שוב בלי — ותגיעו לרמה 2: מוכיחים לבד.</p></>
-            : lv >= 2
-              ? <><h2>רמה 2: מוכיחים לבד</h2><p>חזרו בעוד יומיים לשאלה אחת — ותהיו שולטים.</p></>
-              : <><h2>פתרתם לבד!</h2><p>בלי "הראו לי את השורה". רמה 2 תגיע כשתסיימו את כל השיעורים של הפרק.</p></>)}
-          {isMaster && (lv >= 3 && counts && !result.hints && !result.shown
-            ? <><h2>רמה 3: שולטים!</h2><p>פתרתם הוכחה שלמה, לבד, בלי רמזים, ביום אחר. זה מה שצריך במבחן.</p></>
-            : <><h2>פתרתם את שאלת השולט</h2><p>{!counts ? 'זה היה תרגול. השאלה תיספר לרמה 3 ביום שהיא נפתחת.' : 'עם רמז. מחר אפשר לנסות שוב, בציור חדש, בלי רמזים — ולהגיע לרמה 3.'}</p></>)}
-        </section>
-        <div className="pv3-thumb"><button type="button" className="pv3-main" onClick={onBack}><span>חזרה לפרק</span><IcNext /></button></div>
       </div>
     );
   }

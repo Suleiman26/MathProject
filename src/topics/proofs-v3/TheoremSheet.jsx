@@ -25,8 +25,9 @@ export function TheoremCard({ card, R, noPlain = false }) {
     return (
       <div className="pv3-card is-shape">
         <div className="pv3-shape-cols">
-          <div className="pv3-shape-col is-if"><p className="pv3-shape-h">אם זו {card.short}, אז…</p><ul>{card.props.map((x, i) => <li key={i}><MathText s={x} /></li>)}</ul></div>
-          <div className="pv3-shape-col is-then"><p className="pv3-shape-h">כדי להוכיח {card.short}, מספיק אחד מאלה:</p><ul>{card.suffices.map((x, i) => <li key={i}><MathText s={x} /></li>)}</ul></div>
+          {/* `gender`: 'm' → "אם זה דלתון" (דלתון, טרפז, מלבן, ריבוע); 'f' or none → "אם זו מקבילית" */}
+          <div className="pv3-shape-col is-if"><p className="pv3-shape-h">אם {card.this || (card.gender === 'm' ? 'זה' : 'זו')} {card.short}, אז…</p><ul>{card.props.map((x, i) => <li key={i}><MathText s={x} /></li>)}</ul></div>
+          <div className="pv3-shape-col is-then"><p className="pv3-shape-h">כדי להוכיח {card.short}, מספיק אחד מאלה:</p><ul>{card.suffices.map((x, i) => <li key={i}><MathText s={x} /></li>)}</ul>{card.note && <p className="pv3-shape-note"><MathText s={card.note} /></p>}</div>
         </div>
         {card.fig && <div className="pv3-stage is-small"><Figure fig={card.fig} marks={marksOfClaims(card.fig, card.marks || [])} values={valuesOfCalc({ marks: card.marks || [] }, card.fig)} label={card.short} compact /></div>}
       </div>
@@ -119,7 +120,7 @@ export default function TheoremSheet({ chapters, R, focusId, onClose, memory = [
       <div className="pv3-sheet" role="dialog" aria-modal="true" aria-labelledby="pv3-th-t" onClick={(e) => e.stopPropagation()}>
         <div className="pv3-sheet-h">
           <span className="pv3-sheet-ic"><TriSign /></span>
-          <div><h2 id="pv3-th-t" className="pv3-sheet-t">המשפטים</h2>{cur && <p className="pv3-sheet-s">{cur.name}</p>}</div>
+          <div><h2 id="pv3-th-t" className="pv3-sheet-t">המשפטים</h2>{cur && <p className="pv3-sheet-s"><MathText s={cur.name} /></p>}</div>
           <button ref={close} type="button" className="pv3-x" onClick={onClose} aria-label="סגירה"><IcClose /></button>
         </div>
         <div className="pv3-sheet-b">

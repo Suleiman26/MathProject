@@ -40,7 +40,7 @@ test('text of every claim kind', () => {
   assert.equal(text(half('AB', 'AC')), 'AB = ½AC');
   assert.equal(text(ratio([['AB', 'DE'], ['BC', 'EF']])), 'AB/DE = BC/EF');
   assert.equal(text(shape('parallelogram', 'ABCD')), 'ABCD מקבילית');
-  assert.equal(text(shape('isosceles', 'ABC', 'A')), '△ABC שווה שוקיים (הראש A)');
+  assert.equal(text(shape('isosceles', 'ABC', 'A')), '△ABC שווה שוקיים\u00a0(הראש\u00a0A)');   // no-break spaces: "(הראש A)" never wraps alone (fix round 2)
   assert.equal(text(shape('isosceles', 'ABC')), '△ABC שווה שוקיים');
 });
 

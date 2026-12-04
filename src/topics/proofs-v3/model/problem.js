@@ -60,6 +60,10 @@ export function marksFor(p, doneIdx) {
   for (const { c } of all) for (const g of safeMarks(c, fig)) if (g.type === 'seg' || g.type === 'ang') { const ks = g.parts.map((q) => pk(fig, g.type, q)); ks.forEach((k) => union(ks[0], k)); }
   const num = { seg: {}, ang: {} }, count = { seg: 0, ang: 0 };
   const groupN = (type, part) => { const r = find(pk(fig, type, part)); if (!num[type][r]) num[type][r] = Math.min(3, ++count[type]); return num[type][r]; };
+  // parallel pairs: the first pair gets one arrow, the second two (">>"), so two pairs never look like one
+  const parN = new Map();
+  for (const { c } of all) if (c.k === 'par' && ![...parN.keys()].some((x) => same(x, c, fig))) parN.set(c, Math.min(2, parN.size + 1));
+  const parOf = (c) => { for (const [x, n] of parN) if (same(x, c, fig)) return n; return 1; };
   const out = [], seen = new Set();
   for (const item of all) {
     if (item.from === 'line' && !doneIdx.includes(item.line)) continue;
@@ -67,7 +71,7 @@ export function marksFor(p, doneIdx) {
       const id = `${g.type}:${pk(fig, g.type, part)}`;
       if (seen.has(id)) continue;
       seen.add(id);
-      out.push({ type: g.type, part, n: g.type === 'seg' || g.type === 'ang' ? groupN(g.type, part) : 1, from: item.from, line: item.line });
+      out.push({ type: g.type, part, n: g.type === 'seg' || g.type === 'ang' ? groupN(g.type, part) : g.type === 'par' ? parOf(item.c) : 1, from: item.from, line: item.line });
     }
   }
   return out;
@@ -83,7 +87,13 @@ export function lookOf(p, row) {
 /* ── the "why" of a line ───────────────────────────────────────────────── */
 const DESC = { sas: 'שתי צלעות שוות והזווית שביניהן', asa: 'שתי זוויות שוות והצלע שביניהן', sss: 'שלוש צלעות שוות', hl: 'משולשים ישרי זווית עם יתר שווה וניצב שווה' };
 /** One plain sentence: why this line is allowed. The author's `why`, else one made from the line and the given. */
-export function whyOf(p, row, R = {}) {
+export function whyOf(p, row, R = {}, reasonId = null) {
+  // another valid reason the student picked (∢PQS = ∢PRT by "זוויות צמודות" instead of the exterior angle): its own
+  // sentence (`by: { adjacent: { why } }`), never the author's sentence for the other reason
+  if (reasonId && reasonId !== row.reason) {
+    const alt = row.by && row.by[reasonId];
+    return alt && alt.why ? alt.why : whyOf(p, { ...row, reason: reasonId, why: null }, R);
+  }
   if (row.why) return row.why;
   const c = row.claim, t = text(c), facts = p.facts || [];
   // the given fact this line comes from (a problem may have two bisectors)
@@ -91,7 +101,7 @@ export function whyOf(p, row, R = {}) {
   switch (row.reason) {
     case 'given': return `כתוב בנתון: ${t}.`;
     case 'midpoint': { const f = fact('mid'); return f ? `${f.p} אמצע ${f.s}, ולכן הוא מחלק אותו לשני קטעים שווים.` : `אמצע קטע מחלק אותו לשני קטעים שווים.`; }
-    case 'bisector': { const f = fact('bis'); return f ? `${f.s} חוצה את ∢${f.a}, ולכן שתי הזוויות שווות.` : 'חוצה זווית מחלק אותה לשתי זוויות שוות.'; }
+    case 'bisector': { const f = fact('bis'); return f ? `${f.s} חוצה את ∢${f.a}, ולכן שתי הזוויות שוות.` : 'חוצה זווית מחלק אותה לשתי זוויות שוות.'; }
     case 'median': { const f = fact('median'); return f ? `${f.s} תיכון, ולכן ${f.s[1]} אמצע הצלע שמולו.` : 'תיכון מגיע לאמצע הצלע שמולו.'; }
     case 'altitude': { const f = fact('alt'); return f ? `${f.s} גובה, ולכן הוא יוצר זוויות ישרות עם הצלע.` : 'גובה מאונך לצלע שמולו.'; }
     case 'common-side': return `${termText(c.x)} היא צלע בשני המשולשים.`;
@@ -121,7 +131,8 @@ export function variantOf(p, k = 1, deg = 0, flip = false) {
   const rl = (c) => (c ? relabel(c, map) : c);
   const rs = (s) => (typeof s === 'string' ? s.replace(/[A-Z]/g, (q) => map[q] || q) : s);
   const row = (r) => ({
-    ...r, claim: rl(r.claim), why: rs(r.why), ask: rs(r.ask), look: r.look && r.look.map(rs),
+    ...r, claim: rl(r.claim), why: rs(r.why), ask: rs(r.ask), look: r.look && r.look.map(rs), work: rs(r.work),
+    by: r.by && Object.fromEntries(Object.entries(r.by).map(([id, v]) => [id, { ...v, why: rs(v.why), work: rs(v.work) }])),
     claimChips: r.claimChips && r.claimChips.map(rl),
     wrong: r.wrong && Object.fromEntries(Object.entries(r.wrong).map(([a, b]) => [rs(a), b])),
   });
@@ -129,9 +140,33 @@ export function variantOf(p, k = 1, deg = 0, flip = false) {
     ...p, id: `${p.id}~${k}`, fig: renamed(turned(p.fig, deg, flip), map), given: rs(p.given), plan: rs(p.plan),
     facts: (p.facts || []).map(rl), goal: rl(p.goal),
   };
-  if (p.stages) out.stages = p.stages.map((s) => ({ ...s, title: rs(s.title), goal: rl(s.goal), rows: s.rows.map(row) }));
-  else out.rows = p.rows.map(row);
+  if (p.stages) out.stages = p.stages.map((s) => ({ ...s, title: rs(s.title), goal: rl(s.goal), rows: s.rows.map(row), carry: s.carry && s.carry.map((x) => ({ ...x, claim: rl(x.claim), from: rs(x.from) })) }));
+  else if (p.parts) {
+    // an exam written as parts: the proof parts like rows, a calculation part like a calculation (model/calc.js)
+    const rt = (x) => (x && typeof x === 'object' ? { ...x, p: rs(x.p) } : x);
+    out.parts = p.parts.map((pt) => (pt.kind === 'num'
+      ? { ...pt, given: rs(pt.given), ask: rs(pt.ask), lookAsk: rs(pt.lookAsk), of: rt(pt.of), facts: pt.facts && pt.facts.map(rl), marks: pt.marks && pt.marks.map(rl),
+        look: pt.look && pt.look.map(rs), wrong: pt.wrong && Object.fromEntries(Object.entries(pt.wrong).map(([a, b]) => [a, rs(b)])),
+        steps: (pt.steps || []).map((st) => ({ ...st, text: rs(st.text), claim: rl(st.claim) })),
+        areas: pt.areas && { given: pt.areas.given && Object.fromEntries(Object.entries(pt.areas.given).map(([a, b]) => [rs(a), b])), ratio: pt.areas.ratio && pt.areas.ratio.map(([a, b, n]) => [rs(a), rs(b), n]), answer: pt.areas.answer && pt.areas.answer.map(rs) } }
+      : { ...pt, goal: rl(pt.goal), rows: pt.rows.map(row) }));
+    out.goal = rl(p.goal);
+  } else out.rows = p.rows.map(row);
   return out;
+}
+/** An exam / master question for its k-th try (k = 0: the authored one). A try after an earlier one comes on a new
+    drawing (turned, mirrored, other letters) AND, when the author wrote other numbers (`variants: [{ fig, given?,
+    facts?, parts: { ב: { given, facts, answer, steps, wrong… } } }]`), with other numbers too. */
+export function tryOf(p, k) {
+  if (!k) return p;
+  const vs = p.variants || [];
+  let base = p;
+  if (vs.length) {
+    const v = vs[(k - 1) % vs.length];
+    base = { ...p, ...v, parts: p.parts && p.parts.map((pt) => ({ ...pt, ...((v.parts && v.parts[pt.label]) || {}) })) };
+    delete base.variants;
+  }
+  return variantOf(base, k, (k * 67) % 360, k % 2 === 1);
 }
 
 /* ── hint 1's question, the plan line, the chips ───────────────────────── */
@@ -166,8 +201,10 @@ const metBy = (chapter, lesson) => {
 };
 /** The chapter's key theorems (the tool pill, the plan question): its own cards in the group "משפטים", else the
     congruence theorems of its reason list. */
-export function keyTheorems(chapter) {
-  const own = (chapter.theorems || []).filter((c) => c.group === 'theorem').map((c) => c.id);
+export function keyTheorems(chapter, R = null) {
+  // its own theorem cards, and (with the card index R) the theorem cards it reuses by id in `cards` (fix-list 31)
+  const reused = R ? (chapter.cards || []).filter((id) => R[id] && R[id].group === 'theorem') : [];
+  const own = [...new Set([...(chapter.theorems || []).filter((c) => c.group === 'theorem').map((c) => c.id), ...reused])];
   return own.length ? own : CONG.filter((id) => (chapter.reasons || []).includes(id));
 }
 /**
@@ -177,12 +214,17 @@ export function keyTheorems(chapter) {
  * the chapter's list that have been met (today's behaviour, with ניצב ויתר from the lesson that teaches it). When the
  * pool has more than 3 others, 3 are drawn (the same every visit). [] when there is nothing to choose.
  */
-export function planChoicesOf(p, chapter, lesson) {
+export function planChoicesOf(p, chapter, lesson, R = null) {
   const th = THEOREM_OF(p);
   if (!th) return [];
   const met = metBy(chapter, lesson);
-  const all = p.theorem ? [...keyTheorems(chapter), ...(CONG.includes(th) ? CONG.filter((id) => (chapter.reasons || []).includes(id)) : [])]
-    : CONG.filter((id) => (chapter.reasons || []).includes(id));
+  const own = CONG.filter((id) => (chapter.reasons || []).includes(id));
+  // a chapter whose own theorems are too few for a real choice (similarity: ז.ז only) gets the congruence theorems
+  // too ("≅ או ∼?") — the same list whatever the answer is
+  const keys = keyTheorems(chapter, R);
+  const triRel = rowsOf(p).some((r) => r.claim.k === 'cong' || r.claim.k === 'sim');
+  const all = p.theorem ? [...keys, ...(CONG.includes(th) || (keys.length < 3 && triRel) ? own.length ? own : CONG : [])]
+    : own;
   const uniq = [...new Set(all)];
   // the theorems met so far; topped up to 3 with the chapter's next ones (in its order) so an early lesson still
   // has a real choice — the same list whatever the answer is
@@ -218,15 +260,32 @@ export function shuffled(list, seed) {
   for (let i = a.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+/** The numbers a problem writes (its facts and lines) for terms of one type ('ang' / 'seg'), with 90° for angles. */
+export function valuesIn(p, t) {
+  const out = [];
+  for (const c of [...(p.facts || []), ...rowsOf(p).map((r) => r.claim)]) if (c.k === 'val' && c.x.t === t && !out.some((x) => x.v === c.v)) out.push({ v: c.v, u: c.u });
+  if (t === 'ang' && !out.some((x) => x.v === 90)) out.push({ v: 90, u: '°' });
+  return out;
+}
 /** Claim chips of a line (the right one + wrong ones, at most n): the author's, else made from the problem: the
     congruence in the wrong order, the goal, a later line, two parts that are not equal. */
-export function claimChipsOf(p, row, n = 3) {
+export function claimChipsOf(p, row, n = 3, { noLater = false, also = [] } = {}) {
   const fig = p.fig, rows = rowsOf(p);
+  // לבד / the exam ("מרשימה"): no line that cannot come yet; other lines that may be written now come too (`also`)
+  if (noLater) {
+    const later = (c) => rows.some((r) => r.i !== row.i && same(r.claim, c, fig)) && !also.some((x) => same(x, c, fig));
+    const base = claimChipsOf({ ...p, rows: undefined, stages: [{ title: null, goal: finalGoal(p), rows: [row] }] }, { ...row, i: 0 }, n + 3);
+    const list = [row.claim, ...also.filter((x) => !same(x, row.claim, fig))].slice(0, 2);
+    for (const c of [...(row.claimChips || []), ...base]) if (list.length < n && !later(c) && !list.some((x) => same(x, c, fig))) list.push(c);
+    return shuffled(list, `${p.id}:${row.i}:cl`);
+  }
   let list = row.claimChips ? [...row.claimChips] : null;
   if (!list) {
     const cand = [];
     const c = row.claim;
-    if (c.k === 'cong') { cand.push({ ...c, b: c.b[0] + c.b[2] + c.b[1] }); cand.push({ ...c, b: c.b[1] + c.b[0] + c.b[2] }); }
+    if (c.k === 'cong' || c.k === 'sim') { cand.push({ ...c, b: c.b[0] + c.b[2] + c.b[1] }); cand.push({ ...c, b: c.b[1] + c.b[0] + c.b[2] }); }
+    if (c.k === 'half') cand.push({ ...c, x: c.y, y: c.x });
+    if (c.k === 'val') for (const v of valuesIn(p, c.x.t)) if (v.v !== c.v) cand.push({ ...c, v: v.v, u: v.u });
     const g = finalGoal(p);
     if (g && !same(g, c, fig)) cand.push(g);
     for (const r of rows) if (r.i > row.i) cand.push(r.claim);

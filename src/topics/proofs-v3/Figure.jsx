@@ -30,6 +30,11 @@ export const marksOfClaims = (fig, claims) => marksFor({ fig, facts: claims, row
 function valuePlace(L, fig, v) {
   const P = L.pts;
   const un = (d) => { const l = Math.hypot(d[0], d[1]) || 1; return [d[0] / l, d[1] / l]; };
+  if (v.kind === 'area') {                               // an area: the number (or "?") in the middle of its shape
+    const ps = v.part.map((q) => P[q]);
+    if (ps.some((x) => !x)) return null;
+    return { x: ps.reduce((s, x) => s + x[0], 0) / ps.length, y: ps.reduce((s, x) => s + x[1], 0) / ps.length };
+  }
   if (v.kind === 'ang') {
     const o = P[v.part.v], a = P[v.part.r[0]], b = P[v.part.r[1]];
     if (!o || !a || !b) return null;
@@ -125,17 +130,25 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
           if (!a || !b) return null;
           let d = [b[0] - a[0], b[1] - a[1]]; const l = Math.hypot(d[0], d[1]) || 1; d = [d[0] / l, d[1] / l];
           if (d[0] < -1e-6 || (Math.abs(d[0]) < 1e-6 && d[1] < 0)) d = [-d[0], -d[1]];     // both arrows point the same way
-          const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], n = [-d[1], d[0]], s = 5;
-          const tip = [c[0] + d[0] * s, c[1] + d[1] * s];
-          return <g key={k} className={cls}><path d={`M${r1(c[0] - d[0] * s + n[0] * s)} ${r1(c[1] - d[1] * s + n[1] * s)}L${r1(tip[0])} ${r1(tip[1])}L${r1(c[0] - d[0] * s - n[0] * s)} ${r1(c[1] - d[1] * s - n[1] * s)}`} /></g>;
+          const n = [-d[1], d[0]], s = 5;
+          // one arrow for the first parallel pair, two (">>") for the second
+          const arrow = (c) => { const tip = [c[0] + d[0] * s, c[1] + d[1] * s]; return `M${r1(c[0] - d[0] * s + n[0] * s)} ${r1(c[1] - d[1] * s + n[1] * s)}L${r1(tip[0])} ${r1(tip[1])}L${r1(c[0] - d[0] * s - n[0] * s)} ${r1(c[1] - d[1] * s - n[1] * s)}`; };
+          const m0 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          const cs = (m.n || 1) > 1 ? [[m0[0] - d[0] * 3.5, m0[1] - d[1] * 3.5], [m0[0] + d[0] * 3.5, m0[1] + d[1] * 3.5]] : [m0];
+          return <g key={k} className={cls}><path d={cs.map(arrow).join('')} /></g>;
         }
         return null;
       })}
       {values.map((v, i) => {
-        const at = valuePlace(L, fig, v);
+        let at = valuePlace(L, fig, v);
         if (!at) return null;
+        // a whole side with a point on it (AB over D): the number sits beside a thin line along the WHOLE side, so it
+        // never reads as the length of the piece AD
+        const ls = v.kind === 'seg' ? longSide(v.part) : null;
+        if (ls) at = { x: (ls.a[0] + ls.b[0]) / 2 + ls.n[0] * 21, y: (ls.a[1] + ls.b[1]) / 2 + ls.n[1] * 21 };
         return (
           <g key={`v${i}`} className={`pv3-val${v.ask ? ' is-ask' : ''}`}>
+            {ls && <path className="pv3-mk-dim" d={`M${r1(ls.a[0] + ls.off[0] - ls.n[0] * 3)} ${r1(ls.a[1] + ls.off[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}M${r1(ls.a[0] + ls.off[0])} ${r1(ls.a[1] + ls.off[1])}L${r1(ls.b[0] + ls.off[0])} ${r1(ls.b[1] + ls.off[1])}M${r1(ls.b[0] + ls.off[0] - ls.n[0] * 3)} ${r1(ls.b[1] + ls.off[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}`} />}
             {at.arc && <path className="pv3-val-arc" d={at.arc} />}
             <text x={r1(at.x)} y={r1(at.y)} dy=".36em" direction="ltr">{v.text}</text>
           </g>

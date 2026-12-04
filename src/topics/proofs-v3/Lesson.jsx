@@ -30,7 +30,7 @@ import Pick from './Pick.jsx';
 import Calc from './Calc.jsx';
 import Intro from './Intro.jsx';
 import { isCalc, calcVariant } from './model/calc.js';
-import { IcBack, IcBook, IcCheck, IcNext } from './ui.jsx';
+import { IcBack, IcBook, IcCheck, IcNext, MathText } from './ui.jsx';
 import { recordStep, recordMemory, stepOf, lessonOf, aloneWithChips, dueCards, lessonDone, NEED_CLEAN, aloneStart, settleLevel, memoryCards } from './model/progress.js';
 import { variantOf } from './model/problem.js';
 import { introducedBy, memoryOf } from './content/index.js';
@@ -44,7 +44,7 @@ export function LessonBar({ title, sub, onBack, onTools, step = -1, doneSteps = 
     <div className="pv3-top">
       <div className="pv3-bar">
         <button type="button" className="pv3-back" onClick={onBack} aria-label={`חזרה: ${sub}`}><IcBack /></button>
-        <div className="pv3-bar-t"><b>{title}</b><span>{sub}</span></div>
+        <div className="pv3-bar-t"><b><MathText s={title} /></b><span><MathText s={sub} /></span></div>
         <button type="button" className="pv3-box is-word" onClick={onTools}><IcBook /><span>המשפטים</span></button>
       </div>
       {step >= 0 && (

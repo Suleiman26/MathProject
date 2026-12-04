@@ -405,8 +405,23 @@ const L4 = {
 // exam: ∢AED = ∢ABC ("crossed"): AD = 4, AE = 6, AC = 8, AB = 12 (AD·AB = AE·AC = 48); D and E far from the middles
 // of AB and AC, so the numbers written on the drawing never sit next to them
 const EXAM_FIG = crossed(12, 8, 4, 6, 60, 30);
+/** Part ב with other numbers (a retry): AD = d, AE = e, EC = c → AC = e + c, AB = e · AC / d, DB = AB − d. */
+const examCalc = (d, e, c) => {
+  const ac = e + c, ab = (e * ac) / d;
+  return {
+    given: `AD = ${d}, AE = ${e}, EC = ${c}.`, facts: [val(seg('AD'), d), val(seg('AE'), e), val(seg('EC'), c)], answer: ab - d,
+    wrong: { [ab]: 'זו כל הצלע AB. צריך רק את החלק DB.', [+((d * ac) / e - d).toFixed(3)]: 'בדקו את ההתאמה: E מתאים ל־B, ולכן AE מתאימה ל־AB — ולא ל־AC.' },
+    steps: [
+      { text: `AC = ${e} + ${c} = ${ac}`, claim: val(seg('AC'), ac) },
+      { text: 'לפי סעיף א: △AED ∼ △ABC', claim: sim('AED', 'ABC'), reason: 'aa' },
+      { text: 'AE/AB = AD/AC', claim: ratio([['AE', 'AB'], ['AD', 'AC']]), reason: 'sim-ratio' },
+      { text: `${e}/AB = ${d}/${ac}, ולכן AB = ${e} · ${ac}/${d} = ${ab}`, claim: val(seg('AB'), ab) },
+      { text: `DB = ${ab} − ${d} = ${ab - d}`, claim: val(seg('DB'), ab - d) },
+    ],
+  };
+};
 const EXAM = {
-  id: 'exam', fig: EXAM_FIG, given: 'D על AB ו־E על AC, כך ש־∢AED = ∢ABC.',
+  id: 'exam', fig: EXAM_FIG, variants: [{ fig: crossed(15, 9, 3, 5, 60, 30), parts: { ב: examCalc(3, 5, 4) } }, { fig: crossed(10, 8, 4, 5, 60, 30), parts: { ב: examCalc(4, 5, 3) } }], given: 'D על AB ו־E על AC, כך ש־∢AED = ∢ABC.',
   facts: [on('D', 'AB'), on('E', 'AC'), eq(ang('AED'), ang('ABC'))], plan: 'זווית נתונה + זווית משותפת ← ז.ז ← יחס הצלעות', theorem: 'aa',
   parts: [
     { label: 'א', goal: sim('AED', 'ABC'), rows: [
@@ -422,7 +437,7 @@ const EXAM = {
         { text: 'לפי סעיף א: △AED ∼ △ABC', claim: sim('AED', 'ABC'), reason: 'aa' },
         { text: 'AE/AB = AD/AC', claim: ratio([['AE', 'AB'], ['AD', 'AC']]), reason: 'sim-ratio' },
         { text: '6/AB = 4/8, ולכן AB = 6 · 8/4 = 12', claim: val(seg('AB'), 12) },
-        { text: 'DB = 12 - 4 = 8', claim: val(seg('DB'), 8) },
+        { text: 'DB = 12 − 4 = 8', claim: val(seg('DB'), 8) },
       ],
       look: ['AE', 'EC', 'AD', 'DB'], lookAsk: 'E מתאים ל־B ו־D ל־C. איזו צלע מתאימה ל־AE? ומה אורך AC כולה?', tool: 'sim-ratio',
       wrong: { 12: 'זו כל הצלע AB. צריך רק את החלק DB.', 1.333: 'בדקו את ההתאמה: E מתאים ל־B, ולכן AE מתאימה ל־AB — ולא ל־AC.', 5: 'AC היא כל הצלע: AE ועוד EC.' } },
@@ -431,8 +446,19 @@ const EXAM = {
 
 // master: ∢C = 90° and CD ⊥ AB: AC = 10, AB = 25, AD = 4 (D far from the middle of AB)
 const MASTER_FIG = turned(altFoot(10, 25), 200, true);
+/** Part ב with other numbers: AC = b, AB = c → AD = b · b / c. */
+const masterCalc = (b, c) => ({
+  given: `AC = ${b}, AB = ${c}.`, facts: [val(seg('AC'), b), val(seg('AB'), c)], answer: (b * b) / c,
+  wrong: { [c - b]: 'במשולשים דומים לא מחסרים — כותבים יחס בין צלעות מתאימות.', [+((c * c) / b).toFixed(3)]: 'כפלתם ביחס ההפוך: AD קצרה מ־AC.' },
+  steps: [
+    { text: 'לפי סעיף א: △ADC ∼ △ACB', claim: sim('ADC', 'ACB'), reason: 'aa' },
+    { text: 'AD/AC = AC/AB', claim: ratio([['AD', 'AC'], ['AC', 'AB']]), reason: 'sim-ratio' },
+    { text: `AD/${b} = ${b}/${c}` },
+    { text: `AD = ${b} · ${b}/${c} = ${(b * b) / c}`, claim: val(seg('AD'), (b * b) / c) },
+  ],
+});
 const MASTER = {
-  id: 'master', fig: MASTER_FIG, given: 'D על AB, כך ש־∢ADC = ∢ACB = 90°.',
+  id: 'master', fig: MASTER_FIG, variants: [{ fig: turned(altFoot(12, 16), 200, true), parts: { ב: masterCalc(12, 16) } }, { fig: turned(altFoot(15, 25), 200, true), parts: { ב: masterCalc(15, 25) } }], given: 'D על AB, כך ש־∢ADC = ∢ACB = 90°.',
   facts: [on('D', 'AB'), eq(ang('ADC'), ang('ACB'), 90)], plan: 'זוויות ישרות + זווית משותפת ← ז.ז ← יחס הצלעות', theorem: 'aa',
   parts: [
     { label: 'א', goal: sim('ADC', 'ACB'), rows: [
@@ -463,7 +489,7 @@ const MEMORY = [
   { id: 'm-def-2', theorem: 'sim-def', kind: 'follows', q: '△ABC ∼ △PQR. מה אפשר לכתוב?', choices: ['∢C = ∢R', '∢C = ∢Q', 'AB = PQ'], answer: 0,
     why: 'C האות השלישית ב־△ABC, ו־R האות השלישית ב־△PQR. הצלעות לא שוות — רק היחס.' },
   { id: 'm-def-3', theorem: 'sim-def', kind: 'which', q: '△KLM ∼ △DEF. איזו זווית שווה ל־∢L?', choices: ['∢E', '∢D', '∢F'], answer: 0, why: 'L האות השנייה, ו־E האות השנייה.' },
-  { id: 'm-def-4', theorem: 'sim-def', kind: 'enough', q: '△ABC ∼ △DEF. האם בטוח ש־AB = DE?', choices: ['לא — רק היחס בין הצלעות המתאימות שווה', 'כן — הן צלעות מתאימות'], answer: 0,
+  { id: 'm-def-4', theorem: 'sim-def', kind: 'enough', q: '△ABC ∼ △DEF. האם בטוח ש־AB = DE?', choices: ['כן — הן צלעות מתאימות', 'לא — רק היחס בין הצלעות המתאימות שווה'], answer: 1,
     why: 'במשולשים דומים צלעות מתאימות שוות רק כשיחס הדמיון הוא 1. בדרך כלל אחת גדולה מהשנייה.' },
   // ז.ז
   { id: 'm-aa-1', theorem: 'aa', kind: 'which', q: 'מסומנים שני זוגות של זוויות שוות. מה אפשר לומר על המשולשים?', fig: M_AA, marks: [eq(ang('BAC'), ang('EDF')), eq(ang('ABC'), ang('DEF'))],
@@ -471,7 +497,7 @@ const MEMORY = [
   { id: 'm-aa-2', theorem: 'aa', kind: 'complete', q: 'השלימו: אם לשני משולשים זוויות שוות, ___.', choices: ['אז הם דומים', 'אז הם חופפים', 'אז הצלעות שלהם שוות'], answer: 0, why: 'זה משפט ז.ז.' },
   { id: 'm-aa-3', theorem: 'aa', kind: 'follows', q: 'D על AB ו־E על AC, כך ש־DE ∥ BC. מה נובע לפי ז.ז?', choices: ['△ADE ∼ △ABC', '△ADE ∼ △ACB', '△ADE ≅ △ABC'], answer: 0,
     why: '∢A משותפת, ו־∢ADE = ∢ABC (מתאימות). D מתאים ל־B, ו־E ל־C.' },
-  { id: 'm-aa-4', theorem: 'aa', kind: 'enough', q: 'בשני משולשים יש זווית ישרה, ואין עוד נתונים. האם הם בטוח דומים?', choices: ['לא בהכרח — צריך עוד זוג של זוויות שוות', 'כן — כל המשולשים ישרי הזווית דומים'], answer: 0,
+  { id: 'm-aa-4', theorem: 'aa', kind: 'enough', q: 'בשני משולשים יש זווית ישרה, ואין עוד נתונים. האם הם בטוח דומים?', choices: ['כן — כל המשולשים ישרי הזווית דומים', 'לא בהכרח — צריך עוד זוג של זוויות שוות'], answer: 1,
     why: 'זווית ישרה היא רק זוג אחד. לז.ז צריך שני זוגות.' },
   // צלעות מתאימות במשולשים דומים
   { id: 'm-rat-1', theorem: 'sim-ratio', kind: 'follows', q: '△ABC ∼ △DEF. איזה יחס נכון?', choices: ['AB/DE = BC/EF', 'AB/DE = EF/BC', 'AB/EF = BC/DE'], answer: 0,
