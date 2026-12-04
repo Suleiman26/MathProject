@@ -68,7 +68,8 @@ export function text(c) {
     case 'gt': return `${termText(c.x)} > ${termText(c.y)}`;
     case 'half': return `${termText(c.x)} = ½${termText(c.y)}`;
     case 'ratio': return c.pairs.map(([a, b]) => `${a}/${b}`).join(' = ');
-    case 'shape': return c.kind === 'isosceles' || c.kind === 'right-tri' ? `△${c.p} ${SHAPES[c.kind]}` : `${c.p} ${SHAPES[c.kind]}`;
+    // an isosceles triangle names its apex: "△ABC שווה שוקיים" alone is the same text for apex A, B or C
+    case 'shape': return c.kind === 'isosceles' || c.kind === 'right-tri' ? `△${c.p} ${SHAPES[c.kind]}${c.kind === 'isosceles' && c.apex ? ` (הראש ${c.apex})` : ''}` : `${c.p} ${SHAPES[c.kind]}`;
     default: throw new Error(`claims: unknown kind ${c && c.k}`);
   }
 }

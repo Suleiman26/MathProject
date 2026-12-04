@@ -13,8 +13,8 @@ import Exam from './Exam.jsx';
 import TheoremSheet from './TheoremSheet.jsx';
 import { GRADES, BUILT, R, olderChapters } from './content/index.js';
 import { useProgress, nowISO, nowOverridden } from './state.js';
-import { badgeOf, BADGES, doneCount, lessonDone, nextLesson, masterOpen, masterFrom, chapterOf, needsRefresh, recordMemory } from './model/progress.js';
-import { IcBack, IcBox, IcCheck, IcNext, IcLock, IcDown, TriSign } from './ui.jsx';
+import { badgeOf, BADGES, doneCount, lessonDone, nextLesson, masterOpen, masterFrom, chapterOf, needsRefresh, recordMemory, openChapterOf, continueTarget } from './model/progress.js';
+import { IcBack, IcBook, IcCheck, IcNext, IcLock, IcDown, TriSign } from './ui.jsx';
 
 const dateHe = (iso) => { try { return new Date(iso).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' }); } catch { return iso.slice(0, 10); } };
 
@@ -37,6 +37,8 @@ export default function Course({ grade }) {
   const built = G.chapters.filter((c) => !c.soon);
   const inClass = G.chapters.find((c) => !c.soon && (c.months || []).includes(month)) || null;
   const [openCh, setOpenCh] = useState(() => (inClass || built[0] || {}).id || null);
+  // a returning student: the chapter they were in opens (and "ממשיכים" follows it), not this month's or the first
+  useEffect(() => { if (ready) setOpenCh(openChapterOf(state, built, inClass)); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   const [view, setView] = useState({ screen: 'course' });         // { screen:'course'|'lesson'|'exam'|'master', ch, lesson }
   const [sheet, setSheet] = useState(null);                       // { focus }
 
@@ -97,22 +99,23 @@ export default function Course({ grade }) {
     );
   }
 
-  // the "ממשיכים" button: the open chapter's next lesson, else its exam (a chapter with no exam: the next chapter)
+  // the "ממשיכים" button: the open chapter's next lesson, else its exam, then its master question (a chapter with no
+  // exam: the next chapter's lesson) — model/progress.js continueTarget
   const cur = built.find((c) => c.id === openCh) || inClass || built[0];
   const nl = cur && ready ? nextLesson(state, cur) : cur ? cur.lessons[0] : null;
-  const after = cur && !cur.exam && !nl ? built.slice(built.indexOf(cur) + 1).find((c) => !ready || nextLesson(state, c)) : null;
-  const afterL = after ? (ready ? nextLesson(state, after) : after.lessons[0]) : null;
-  const cont = cur && (nl ? { label: `ממשיכים · שיעור ${nl.n}`, sub: nl.name, go: () => open({ screen: 'lesson', ch: cur.id, lesson: nl.id }) }
-    : !cur.exam ? (afterL ? { label: `ממשיכים · פרק ${after.n}`, sub: after.name, go: () => { setOpenCh(after.id); open({ screen: 'lesson', ch: after.id, lesson: afterL.id }); } } : null)
-      : badgeOf(state, cur) < 2 ? { label: 'ממשיכים', sub: 'כמו במבחן', go: () => open({ screen: 'exam', ch: cur.id }) }
-        : badgeOf(state, cur) < 3 ? { label: 'ממשיכים', sub: 'שאלת שולט', go: () => open({ screen: 'master', ch: cur.id }) } : null);
+  const tgt = cur ? (ready ? continueTarget(state, built, cur.id) : { ch: cur.id, screen: 'lesson', lesson: cur.lessons[0] && cur.lessons[0].id }) : null;
+  const tCh = tgt && built.find((c) => c.id === tgt.ch), tL = tgt && tgt.lesson && tCh ? tCh.lessons.find((l) => l.id === tgt.lesson) : null;
+  const cont = !tgt || !tCh ? null
+    : tgt.screen === 'lesson' && tL ? { label: tCh.id === cur.id ? `ממשיכים · שיעור ${tL.n}` : `ממשיכים · פרק ${tCh.n}`, sub: tCh.id === cur.id ? tL.name : tCh.name, go: () => { setOpenCh(tCh.id); open({ screen: 'lesson', ch: tCh.id, lesson: tL.id }); } }
+      : tgt.screen === 'exam' ? { label: 'ממשיכים', sub: 'כמו במבחן', go: () => open({ screen: 'exam', ch: tCh.id }) }
+        : tgt.screen === 'master' ? { label: 'ממשיכים', sub: 'שאלת שולט', go: () => open({ screen: 'master', ch: tCh.id }) } : null;
 
   return (
     <div className="pv3 pv3-course">
       <header className="pv3-head">
         <span className="pv3-head-ic"><TriSign /></span>
         <div className="pv3-head-t"><h1>הוכחות</h1><p>גיאומטריה · כיתה {grade === 8 ? 'ח׳' : 'ט׳'}</p></div>
-        {built.length > 0 && <button type="button" className="pv3-box" onClick={() => tools(null)} aria-label="המשפטים"><IcBox /></button>}
+        {built.length > 0 && <button type="button" className="pv3-box is-word" onClick={() => tools(null)}><IcBook /><span>המשפטים</span></button>}
       </header>
       {nowOverridden() && <p className="pv3-now-note">מצב בדיקה: היום הוא {dateHe(now)} (מתוך הכתובת)</p>}
       {G.building && (
@@ -171,7 +174,7 @@ export default function Course({ grade }) {
                   </button>
                   <button type="button" className={`pv3-lesson is-master${C.masterClean ? ' is-done' : ''}`} onClick={() => open({ screen: 'master', ch: c.id })}>
                     <span className="pv3-lesson-n" aria-hidden="true">{C.masterClean ? <IcCheck /> : mOpen ? c.lessons.length + 2 : <IcLock />}</span>
-                    <span className="pv3-lesson-t">שאלת שולט<small>{C.masterClean ? 'רמה 3' : !C.l2At ? 'אחרי "כמו במבחן"' : mOpen ? 'פתוחה עכשיו · בלי רמזים' : `נפתחת ב־${dateHe(masterFrom(state, c.id))}`}</small></span>
+                    <span className="pv3-lesson-t">שאלת שולט<small>{C.masterClean ? 'רמה 3' : !C.l2At ? (C.examClean ? 'אחרי כל השיעורים' : 'אחרי "כמו במבחן"') : mOpen ? 'פתוחה עכשיו · בלי רמזים' : `נפתחת ב־${dateHe(masterFrom(state, c.id))}`}</small></span>
                   </button>
                   </>}
                 </div>

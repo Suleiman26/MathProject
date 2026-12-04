@@ -203,13 +203,13 @@ const L2 = {
 const L3 = {
   id: 'asa', n: 3, name: 'משפט ז.צ.ז', theorem: 'asa', introduces: ['asa'],
   example: {
-    whyRow: 0, whyChoices: ['alternate', 'vertical'],
+    whyRow: 1, whyChoices: ['alternate', 'vertical'],
     problem: {
       id: 'a-ex', fig: PARZ([0, 5], [6.5, 5], [8, 0], [1.5, 0], [4, 2.5]), given: 'AB ∥ CD. הקטעים AC ו־BD נחתכים בנקודה O, ו־O אמצע AC.',
       facts: [par('AB', 'CD'), mid('O', 'AC')], goal: cong('AOB', 'COD'),
       rows: [
-        { claim: eq(ang('BAO'), ang('DCO')), reason: 'alternate', why: 'AB ∥ CD, ו־AC חותך את שניהם: ∢BAO ו־∢DCO הן זוויות מתחלפות.' },
         { claim: eq('AO', 'OC'), reason: 'midpoint', why: 'O אמצע AC, אז AO = OC.' },
+        { claim: eq(ang('BAO'), ang('DCO')), reason: 'alternate', why: 'AB ∥ CD, ו־AC חותך את שניהם: ∢BAO ו־∢DCO הן זוויות מתחלפות.' },
         { claim: eq(ang('AOB'), ang('COD')), reason: 'vertical', why: 'AC ו־BD נחתכים ב־O, ו־∢AOB, ∢COD נמצאות זו מול זו.' },
         { claim: cong('AOB', 'COD'), reason: 'asa', why: 'שתי זוויות (∢BAO, ∢AOB) והצלע שביניהן (AO) שוות לשתי זוויות (∢DCO, ∢COD) ולצלע שביניהן (CO).' },
       ],
@@ -316,12 +316,12 @@ const L4 = {
 const L5 = {
   id: 'hl', n: 5, name: 'משפט ניצב ויתר', theorem: 'hl', introduces: ['hl'],
   example: {
-    whyRow: 0, whyChoices: ['altitude', 'given'],
+    whyRow: 1, whyChoices: ['altitude', 'given'],
     problem: {
       id: 'h-ex', fig: ISO([4, 6.5], [0, 0], [8, 0], [4, 0]), given: 'AB = AC ו־AD גובה לצלע BC.', facts: [eq('AB', 'AC'), alt('AD', 'ABC')], goal: cong('ABD', 'ACD'),
       rows: [
+        { claim: eq('AB', 'AC'), reason: 'given', why: 'כתוב בנתון. AB ו־AC יהיו היתרים: הן מול הזוויות הישרות.' },
         { claim: eq(ang('ADB'), ang('ADC'), 90), reason: 'altitude', why: 'AD גובה, ולכן ∢ADB ו־∢ADC ישרות: שני המשולשים ישרי זווית.' },
-        { claim: eq('AB', 'AC'), reason: 'given', why: 'כתוב בנתון. AB ו־AC הן היתרים: הן מול הזוויות הישרות.' },
         { claim: eq('AD', 'AD'), reason: 'common-side', why: 'AD היא ניצב בשני המשולשים.' },
         { claim: cong('ABD', 'ACD'), reason: 'hl', why: 'שני משולשים ישרי זווית: היתר שווה (AB = AC) וניצב שווה (AD).' },
       ],
@@ -387,7 +387,7 @@ const L6 = {
     { id: 'w-p1', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 0, false, [11, 0]), marks: [eq('AB', 'DE'), eq(ang('ABC'), ang('DEF')), eq('BC', 'EF')], choices: WHICH, answer: 0, check: { cong: cong('ABC', 'DEF'), by: 'sas' }, why: 'שתי צלעות שוות, והזווית השווה נמצאת ביניהן.' },
     { id: 'w-p2', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T6, 0, true, [16, 0]), marks: [eq(ang('CAB'), ang('FDE')), eq('AB', 'DE'), eq(ang('ABC'), ang('DEF'))], choices: WHICH, answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'asa' }, why: 'שתי זוויות שוות, והצלע השווה מחברת אותן.' },
     { id: 'w-p3', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 180, false, [16, 4]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq('CA', 'FD')], choices: WHICH, answer: 2, check: { cong: cong('ABC', 'DEF'), by: 'sss' }, why: 'שלוש הצלעות שוות.' },
-    { id: 'w-p4', kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. איזה משפט מתאים?', fig: ssa('ABC', 'DEF', 6, 35, 4, [10, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))], choices: WHICH, answer: 3, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'הזווית לא נמצאת בין שתי הצלעות. בציור רואים: המשולשים שונים.' },
+    { id: 'w-p4', kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. איזה משפט מתאים?', fig: ssa('ABC', 'DEF', 6, 35, 4, [10, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))], choices: WHICH, answer: 3, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'הזווית לא נמצאת בין שתי הצלעות, ולכן הנתונים לא מספיקים: יש שני משולשים שונים עם אותם סימונים, כמו בציור.' },
   ],
   complete: [
     { id: 'w-c1', fig: ISO([3.5, 6], [0, 0], [7, 0], [3.5, 0]), given: 'AB = AC ו־BD = CD.', facts: [eq('AB', 'AC'), eq('BD', 'CD')], goal: cong('ABD', 'ACD'),
@@ -551,18 +551,24 @@ const L8 = {
 };
 
 /* ── "כמו במבחן" and the later-day master question ────────────────────── */
+// two altitudes of one triangle (D on AC, E on AB, BD ⊥ AC, CE ⊥ AB, BD = CE): overlapping right triangles, ניצב ויתר,
+// then the base angles. A new drawing and a new pattern — not a lesson's problem again.
+const EX_A = [0, 7.5], EX_B = [-4, 0], EX_C = [4, 0];
+const footOn = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], t = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2); return lerp(a, b, t); };
+const EXAM_FIG = figure({ points: { A: EX_A, B: EX_B, C: EX_C, D: footOn(EX_B, EX_A, EX_C), E: footOn(EX_C, EX_A, EX_B) }, draw: ['AEB', 'ADC', 'BC', 'BD', 'CE'], tris: ['BEC', 'CDB'] });
 const EXAM = {
-  id: 'exam', fig: QUAD([0, 0], [7, 0], [9, 4.5], [2, 4.5]), given: 'AD = BC ו־∢ADB = ∢CBD.', facts: [eq('AD', 'BC'), eq(ang('ADB'), ang('CBD'))],
-  goal: eq('AB', 'CD'),
+  id: 'exam', fig: EXAM_FIG, given: 'D על AC ו־E על AB, כך ש־∢BEC = ∢CDB = 90° ו־BD = CE.',
+  facts: [on('D', 'AC'), on('E', 'AB'), eq(ang('BEC'), ang('CDB'), 90), eq('BD', 'CE')],
+  goal: eq(ang('ABC'), ang('ACB')),
   stages: [
-    { title: 'סעיף א', goal: cong('ABD', 'CDB'), rows: [
-      { claim: eq('AD', 'BC'), reason: 'given' },
-      { claim: eq(ang('ADB'), ang('CBD')), reason: 'given' },
-      { claim: eq('BD', 'DB'), reason: 'common-side' },
-      { claim: cong('ABD', 'CDB'), reason: 'sas' },
+    { title: 'סעיף א', goal: cong('BEC', 'CDB'), rows: [
+      { claim: eq(ang('BEC'), ang('CDB'), 90), reason: 'given' },
+      { claim: eq('BC', 'CB'), reason: 'common-side' },
+      { claim: eq('CE', 'BD'), reason: 'given' },
+      { claim: cong('BEC', 'CDB'), reason: 'hl' },
     ] },
-    { title: 'סעיף ב', goal: eq('AB', 'CD'), rows: [
-      { claim: eq('AB', 'CD'), reason: 'cp-sides' },
+    { title: 'סעיף ב', goal: eq(ang('ABC'), ang('ACB')), rows: [
+      { claim: eq(ang('ABC'), ang('ACB')), reason: 'cp-angles' },
     ] },
   ],
 };
@@ -578,7 +584,7 @@ const MASTER = {
       { claim: cong('ADC', 'AEB'), reason: 'asa' },
     ] },
     { title: 'סעיף ב', goal: eq('AB', 'AC'), rows: [
-      { claim: eq('AC', 'AB'), reason: 'cp-sides' },
+      { claim: eq('AB', 'AC'), reason: 'cp-sides' },
     ] },
   ],
 };
@@ -588,22 +594,22 @@ const MEMORY = [
   // צ.ז.צ
   { id: 'm-sas-1', theorem: 'sas', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T6, 180, false, [15, 4.5]), marks: [eq('AB', 'DE'), eq(ang('ABC'), ang('DEF')), eq('BC', 'EF')], choices: WHICH, answer: 0, check: { cong: cong('ABC', 'DEF'), by: 'sas' }, why: 'שתי צלעות שוות והזווית שביניהן.' },
   { id: 'm-sas-2', theorem: 'sas', kind: 'complete', q: 'השלימו: אם שתי צלעות במשולש אחד שוות לשתי צלעות במשולש אחר, וגם ___, אז המשולשים חופפים.', choices: ['הזוויות הכלואות בין הצלעות שוות זו לזו', 'הצלעות השלישיות שוות זו לזו', 'זווית אחת במשולש שווה לזווית במשולש האחר'], answer: 0, why: 'צ.ז.צ: הזווית חייבת להיות בין שתי הצלעות.' },
-  { id: 'm-sas-3', theorem: 'sas', kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. האם המשולשים בטוח חופפים?', fig: ssa('ABC', 'DEF', 6, 32, 4.2, [9.5, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))], choices: ['כן, לפי צ.ז.צ', 'אי אפשר לדעת'], answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'הזווית לא בין שתי הצלעות. בציור רואים: המשולשים שונים.' },
+  { id: 'm-sas-3', theorem: 'sas', kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. האם המשולשים בטוח חופפים?', fig: ssa('ABC', 'DEF', 6, 32, 4.2, [9.5, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))], choices: ['כן, לפי צ.ז.צ', 'אי אפשר לדעת'], answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'הזווית לא בין שתי הצלעות, ולכן הנתונים לא מספיקים: יש שני משולשים שונים עם אותם סימונים, כמו בציור.' },
   { id: 'm-sas-4', theorem: 'sas', kind: 'follows', q: 'AB ו־CD נחתכים ב־O, ו־O אמצע של שניהם. מה עוד צריך כדי להגיע לצ.ז.צ ב־△AOC ו־△BOD?', choices: ['∢AOC = ∢BOD (זוויות קדקודיות)', 'AC = BD', '∢OAC = ∢OBD'], answer: 0, why: 'AO = OB ו־CO = OD; הזווית שביניהן היא הזווית ב־O.' },
   // ז.צ.ז
   { id: 'm-asa-1', theorem: 'asa', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 0, true, [18, 0]), marks: [eq(ang('CAB'), ang('FDE')), eq('AB', 'DE'), eq(ang('ABC'), ang('DEF'))], choices: WHICH, answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'asa' }, why: 'שתי זוויות שוות והצלע שביניהן.' },
   { id: 'm-asa-2', theorem: 'asa', kind: 'complete', q: 'השלימו: אם שתי זוויות במשולש אחד שוות לשתי זוויות במשולש אחר, וגם ___, אז המשולשים חופפים.', choices: ['הצלעות הנמצאות בין הזוויות שוות זו לזו', 'הזוויות השלישיות שוות זו לזו', 'צלע אחת במשולש שווה לצלע במשולש האחר'], answer: 0, why: 'ז.צ.ז: הצלע נמצאת בין שתי הזוויות.' },
-  { id: 'm-asa-3', theorem: 'asa', kind: 'enough', q: 'שלוש הזוויות שוות בהתאמה. האם המשולשים בטוח חופפים?', fig: figure({ points: { A: T6[0], B: T6[1], C: T6[2], D: [10, 0], E: [10 + 0.6 * T6[1][0], 0], F: [10 + 0.6 * T6[2][0], 0.6 * T6[2][1]] }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq(ang('CAB'), ang('FDE')), eq(ang('ABC'), ang('DEF'))], check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, choices: ['כן, לפי ז.צ.ז', 'אי אפשר לדעת'], answer: 1, why: 'בלי צלע שווה אין חפיפה: משולש קטן ומשולש גדול יכולים להיות עם אותן זוויות.' },
+  { id: 'm-asa-3', theorem: 'asa', kind: 'enough', q: 'שלוש הזוויות שוות בהתאמה. האם המשולשים בטוח חופפים?', fig: figure({ points: { A: T6[0], B: T6[1], C: T6[2], D: [10, 0], E: [10 + 0.6 * T6[1][0], 0], F: [10 + 0.6 * T6[2][0], 0.6 * T6[2][1]] }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq(ang('CAB'), ang('FDE')), eq(ang('ABC'), ang('DEF')), eq(ang('BCA'), ang('EFD'))], check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, choices: ['כן, לפי ז.צ.ז', 'אי אפשר לדעת'], answer: 1, why: 'בלי צלע שווה הנתונים לא מספיקים: משולש קטן ומשולש גדול יכולים להיות עם אותן זוויות, כמו בציור.' },
   { id: 'm-asa-4', theorem: 'asa', kind: 'follows', q: 'AD חוצה את ∢BAC ו־AD גובה לצלע BC. אילו שלושה דברים מביאים לז.צ.ז ב־△ABD ו־△ACD?', choices: ['∢BAD = ∢CAD, AD = AD, ∢ADB = ∢ADC', 'AB = AC, AD = AD, BD = CD', '∢B = ∢C, AB = AC, AD = AD'], answer: 0, why: 'שתי זוויות (ב־A וב־D) והצלע AD שביניהן.' },
   // צ.צ.צ
   { id: 'm-sss-1', theorem: 'sss', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T6, 90, false, [13, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq('CA', 'FD')], choices: WHICH, answer: 2, check: { cong: cong('ABC', 'DEF'), by: 'sss' }, why: 'שלוש הצלעות שוות.' },
   { id: 'm-sss-2', theorem: 'sss', kind: 'complete', q: 'השלימו: אם ___ במשולש אחד שוות לשלוש צלעות במשולש אחר, אז שני המשולשים חופפים.', choices: ['שלוש צלעות', 'שתי צלעות', 'שלוש זוויות'], answer: 0, why: 'צ.צ.צ: שלוש צלעות מול שלוש צלעות.' },
-  { id: 'm-sss-3', theorem: 'sss', kind: 'enough', q: 'מסומנות שתי צלעות שוות. האם המשולשים בטוח חופפים?', fig: figure({ points: { A: [0, 0], B: [6, 0], C: [1, 4.5], D: [9, 0], E: [15, 0], F: [12.6, 3.3] }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq('AB', 'DE')], choices: ['כן, לפי צ.צ.צ', 'אי אפשר לדעת'], answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'שתי צלעות לא מספיקות. בציור רואים: המשולשים שונים.' },
+  { id: 'm-sss-3', theorem: 'sss', kind: 'enough', q: 'מסומנים שני זוגות של צלעות שוות. האם המשולשים בטוח חופפים?', fig: figure({ points: { A: [0, 0], B: [6, 0], C: [1, 4.5], D: [9, 0], E: [15, 0], F: pol(Math.hypot(5, 4.5), 100, [15, 0]) }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq('AB', 'DE'), eq('BC', 'EF')], choices: ['כן, לפי צ.צ.צ', 'אי אפשר לדעת'], answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'לצ.צ.צ צריך שלושה זוגות. על הצלע השלישית לא ידוע כלום, ולכן הנתונים לא מספיקים: יש משולשים שונים עם אותם סימונים, כמו בציור.' },
   { id: 'm-sss-4', theorem: 'sss', kind: 'follows', q: 'AB = AD ו־CB = CD (ABCD מרובע עם האלכסון AC). מה עוד צריך לצ.צ.צ ב־△ABC ו־△ADC?', choices: ['AC = AC (צלע משותפת)', '∢BAC = ∢DAC', 'BD = BD'], answer: 0, why: 'הצלע השלישית בשני המשולשים היא AC עצמה.' },
   // ניצב ויתר
   { id: 'm-hl-1', theorem: 'hl', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', R46, 0, true, [16, 0]), marks: [eq(ang('ACB'), ang('DFE'), 90), eq('AB', 'DE'), eq('AC', 'DF')], choices: ['צ.ז.צ', 'צ.צ.צ', 'ניצב ויתר', 'אי אפשר לדעת'], answer: 2, check: { cong: cong('ABC', 'DEF'), by: 'hl' }, why: 'משולשים ישרי זווית: היתר שווה וניצב שווה.' },
   { id: 'm-hl-2', theorem: 'hl', kind: 'complete', q: 'השלימו: שני משולשים ישרי זווית שלהם ___ שווה ויתר שווה חופפים זה לזה.', choices: ['ניצב', 'זווית חדה', 'היקף'], answer: 0, why: 'ניצב ויתר.' },
-  { id: 'm-hl-3', theorem: 'hl', kind: 'enough', q: 'שני משולשים ישרי זווית, והיתר שלהם שווה. האם הם בטוח חופפים?', fig: figure({ points: { C: [0, 0], A: [0, 5], B: [3, 0], F: [8, 0], D: [8, 3.4], E: [12.6, 0] }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq(ang('ACB'), ang('DFE'), 90)], choices: ['כן, לפי ניצב ויתר', 'אי אפשר לדעת'], answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'צריך גם ניצב שווה. בציור רואים: המשולשים שונים.' },
+  { id: 'm-hl-3', theorem: 'hl', kind: 'enough', q: 'שני משולשים ישרי זווית, והיתר שלהם שווה. האם הם בטוח חופפים?', fig: figure({ points: { C: [0, 0], A: [0, 5], B: [3, 0], F: [8, 0], D: [8, 2.2], E: [13.4, 0] }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq(ang('ACB'), ang('DFE'), 90), eq('AB', 'DE')], choices: ['כן, לפי ניצב ויתר', 'אי אפשר לדעת'], answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'לניצב ויתר צריך גם ניצב שווה. בלי ניצב הנתונים לא מספיקים: יש משולשים שונים עם יתר שווה, כמו בציור.' },
   { id: 'm-hl-4', theorem: 'hl', kind: 'follows', q: 'במשולש ישר זווית, איזו צלע היא היתר?', choices: ['הצלע שמול הזווית הישרה', 'הצלע הקצרה ביותר', 'צלע שנוגעת בזווית הישרה'], answer: 0, why: 'היתר נמצא מול הזווית הישרה, והוא הצלע הארוכה.' },
   // צלעות מתאימות
   { id: 'm-cps-1', theorem: 'cp-sides', kind: 'follows', q: '△ABC ≅ △DEF. מה אפשר לכתוב?', choices: ['BC = EF', 'BC = DF', 'AB = EF'], answer: 0, why: 'B מתאים ל־E ו־C ל־F.' },

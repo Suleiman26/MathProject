@@ -38,6 +38,7 @@
    wrong opens hint 2 by itself; the 3rd shows the way and the answer, and the question moves on. */
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Figure from './Figure.jsx';
+import { HelpStrip } from './ProofBoard.jsx';
 import { MathText, IcBulb, IcNext, IcCheck } from './ui.jsx';
 import { termText } from './model/claims.js';
 import { marksFor } from './model/problem.js';
@@ -50,6 +51,7 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
   const [val, setVal] = useState('');
   const [tries, setTries] = useState(0);
   const [hint, setHint] = useState(0);
+  const [help, setHelp] = useState(null);           // hint 2's card, in place under the steps (not the full sheet)
   const [open, setOpen] = useState(0);                 // solution steps shown by "הראו לי"
   const [fb, setFb] = useState(null);                  // { tone:'ok'|'warn'|'info', text }
   const [solved, setSolved] = useState(false);
@@ -95,7 +97,7 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
       return;
     }
     setFb({ tone: 'warn', text: wrongOf(q, val).text });
-    if (n >= AFTER.tool) { setHint((h) => Math.max(h, 2)); if (tool && onOpenCard && R[tool] && R[tool].fig) onOpenCard(tool); }
+    if (n >= AFTER.tool) { setHint((h) => Math.max(h, 2)); if (tool && R[tool]) setHelp(tool); }
   }
 
   function askHint() {
@@ -104,8 +106,8 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
     const h = hint + 1; setHint(h);
     if (h === 1) { setFb({ tone: 'info', text: askOfCalc(q) }); return; }
     if (h === 2 && tool && R[tool]) {
-      setFb({ tone: 'info', text: `הכלי לשאלה הזו: **${R[tool].short}**.` });
-      if (onOpenCard && R[tool].fig) onOpenCard(tool);
+      setFb({ tone: 'info', text: `הכלי לשאלה הזו: **${R[tool].short}**. הניסוח שלו מתחת לציור.` });
+      setHelp(tool);
       return;
     }
     // hint 3 and on: one more step of the way
@@ -151,6 +153,7 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
         </div>
       )}
 
+      {help && R[help] && !solved && <HelpStrip card={R[help]} onOpenCard={onOpenCard} onClose={() => setHelp(null)} />}
       <div className="pv3-thumb">
         {fb && <div className={`pv3-fb is-${fb.tone}`} role={fb.tone === 'warn' ? 'alert' : 'status'}><p><MathText s={fb.text} /></p></div>}
         {!solved && (

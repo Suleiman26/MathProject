@@ -22,10 +22,19 @@ export const rowsOf = (p) => stagesOf(p).flatMap((s) => s.rows);
 /** The last line of the problem = its goal (the content test checks this). */
 export const finalGoal = (p) => { const st = stagesOf(p); return st[st.length - 1].goal; };
 
+/** What a line may lean on after some lines are written: the given facts that the proof never writes as a line of its
+    own (O אמצע AB, behind "AO = OB · אמצע קטע"), plus the lines written so far. A given fact that IS a line of the proof
+    (AB = AC · נתון) counts only once it is written, so a theorem's line never comes before the lines it needs: the
+    notebook page then reads in the order a teacher expects (premises first, the conclusion after). */
+export function knownFor(p, doneIdx) {
+  const rows = rowsOf(p), fig = p.fig;
+  const asLine = (f) => rows.some((r) => same(r.claim, f, fig));
+  return [...(p.facts || []).filter((f) => !asLine(f)), ...doneIdx.map((i) => rows[i].claim)];
+}
 /** The lines that may be written next, given the lines already written (indices): not written yet, and the reason
-    really proves the claim from the given + the lines so far. Lines of a later stage wait for the earlier stage. */
+    really proves the claim from what may be leaned on now (knownFor). Lines of a later stage wait for the earlier stage. */
 export function eligible(p, doneIdx) {
-  const rows = rowsOf(p), known = [...(p.facts || []), ...doneIdx.map((i) => rows[i].claim)];
+  const rows = rowsOf(p), known = knownFor(p, doneIdx);
   const firstOpenStage = Math.min(...rows.filter((r) => !doneIdx.includes(r.i)).map((r) => r.si), Infinity);
   return rows.filter((r) => !doneIdx.includes(r.i) && r.si === firstOpenStage && justifies(r.reason, r.claim, known, p.fig, p.facts || []));
 }
@@ -143,16 +152,63 @@ export function askOf(p, row) {
   for (const [r, k] of [['bisector', 'bis'], ['median', 'median'], ['altitude', 'alt']]) if (row.reason === r && f(k)) return `מה ידוע על ${f(k).s}?`;
   return ASK[row.reason] || 'מה ידוע על החלקים המודגשים?';
 }
-export const THEOREM_OF = (p) => { const r = rowsOf(p).find((x) => ['sas', 'asa', 'sss', 'hl'].includes(x.reason)); return r ? r.reason : null; };
+/** The key theorem of a problem ("איזה משפט?"): its `theorem` field (chapters 3+ name it), else its first congruence. */
+export const THEOREM_OF = (p) => {
+  if (p.theorem) return p.theorem;
+  const r = rowsOf(p).find((x) => ['sas', 'asa', 'sss', 'hl'].includes(x.reason)); return r ? r.reason : null;
+};
+const CONG = ['sas', 'asa', 'sss', 'hl'];
+/** The cards a lesson's student has met by now: introduced by this lesson or an earlier one of the chapter (a card the
+    chapter introduces later is not met yet; a card it never introduces comes from an earlier chapter = met). */
+const metBy = (chapter, lesson) => {
+  const later = new Set((chapter.lessons || []).filter((l) => lesson && l.n > lesson.n).flatMap((l) => l.introduces || []));
+  return (id) => !later.has(id);
+};
+/** The chapter's key theorems (the tool pill, the plan question): its own cards in the group "משפטים", else the
+    congruence theorems of its reason list. */
+export function keyTheorems(chapter) {
+  const own = (chapter.theorems || []).filter((c) => c.group === 'theorem').map((c) => c.id);
+  return own.length ? own : CONG.filter((id) => (chapter.reasons || []).includes(id));
+}
+/**
+ * The choices of "איזה משפט?" for a problem (at most 4, the answer always among them). The pool never depends on
+ * whether a theorem is the answer, so the list never gives it away: with a `theorem` field, the chapter's key theorems
+ * the student has met (plus the congruence theorems when the answer is one); without it, the congruence theorems of
+ * the chapter's list that have been met (today's behaviour, with ניצב ויתר from the lesson that teaches it). When the
+ * pool has more than 3 others, 3 are drawn (the same every visit). [] when there is nothing to choose.
+ */
+export function planChoicesOf(p, chapter, lesson) {
+  const th = THEOREM_OF(p);
+  if (!th) return [];
+  const met = metBy(chapter, lesson);
+  const all = p.theorem ? [...keyTheorems(chapter), ...(CONG.includes(th) ? CONG.filter((id) => (chapter.reasons || []).includes(id)) : [])]
+    : CONG.filter((id) => (chapter.reasons || []).includes(id));
+  const uniq = [...new Set(all)];
+  // the theorems met so far; topped up to 3 with the chapter's next ones (in its order) so an early lesson still
+  // has a real choice — the same list whatever the answer is
+  const pool = uniq.filter(met);
+  // too few for a real choice: the chapter's next theorems, then its own other theorem cards (angles, parallel lines —
+  // e.g. ch.3's exterior angle next to "זוויות צמודות" and "סכום זוויות במשולש")
+  const extra = (chapter.theorems || []).filter((c) => c.group === 'angles' || c.group === 'parallel').map((c) => c.id);
+  for (const id of [...uniq, ...extra]) if (pool.length < 3 && !pool.includes(id)) pool.push(id);
+  const others = pool.filter((id) => id !== th);
+  if (!others.length) return [];
+  const pick = others.length > 3 ? shuffled(others, `${p.id}:plan`).slice(0, 3) : others;
+  // the chapter's own order, the answer at its own place in it (an answer from another chapter: a stable shuffle)
+  if (pool.includes(th)) return pool.filter((id) => id === th || pick.includes(id));
+  return shuffled([th, ...pick], `${p.id}:plan-order`);
+}
+
 const PLAN = { sas: '2 צלעות + הזווית שביניהן', asa: '2 זוויות + הצלע שביניהן', sss: '3 צלעות', hl: 'זווית ישרה + יתר + ניצב' };
 const SHORT = { sas: 'צ.ז.צ', asa: 'ז.צ.ז', sss: 'צ.צ.צ', hl: 'ניצב ויתר' };
-/** The one-line plan above the table (משלימים): the author's, else "2 צלעות + הזווית שביניהן ← חפיפה (צ.ז.צ) ← מסקנה". */
+/** The one-line plan above the table (משלימים): the author's, else "2 צלעות + הזווית שביניהן ← חפיפה (צ.ז.צ) ← מסקנה"
+    (from the problem's first congruence; '' when it has none and the author wrote no plan). */
 export function planOf(p) {
   if (p.plan) return p.plan;
-  const th = THEOREM_OF(p), rows = rowsOf(p);
-  if (!th) return rows.length ? 'חפיפה ← צלעות וזוויות מתאימות' : '';
-  const ci = rows.findIndex((r) => r.reason === th);
-  return `${PLAN[th]} ← חפיפה (${SHORT[th]})${ci < rows.length - 1 ? ' ← מסקנה' : ''}`;
+  const rows = rowsOf(p), r = rows.find((x) => CONG.includes(x.reason));
+  if (!r) return rows.some((x) => x.claim.k === 'cong') ? 'חפיפה ← צלעות וזוויות מתאימות' : '';
+  const ci = rows.indexOf(r);
+  return `${PLAN[r.reason]} ← חפיפה (${SHORT[r.reason]})${ci < rows.length - 1 ? ' ← מסקנה' : ''}`;
 }
 
 /* deterministic shuffle (the same chips every visit) */

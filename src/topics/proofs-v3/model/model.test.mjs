@@ -40,7 +40,8 @@ test('text of every claim kind', () => {
   assert.equal(text(half('AB', 'AC')), 'AB = ½AC');
   assert.equal(text(ratio([['AB', 'DE'], ['BC', 'EF']])), 'AB/DE = BC/EF');
   assert.equal(text(shape('parallelogram', 'ABCD')), 'ABCD מקבילית');
-  assert.equal(text(shape('isosceles', 'ABC', 'A')), '△ABC שווה שוקיים');
+  assert.equal(text(shape('isosceles', 'ABC', 'A')), '△ABC שווה שוקיים (הראש A)');
+  assert.equal(text(shape('isosceles', 'ABC')), '△ABC שווה שוקיים');
 });
 
 test('same(): equality is order-free, a congruence keeps its matching in every spelling', () => {

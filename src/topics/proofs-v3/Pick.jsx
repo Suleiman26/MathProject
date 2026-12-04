@@ -26,7 +26,7 @@ export default function Pick({ q, label, once = false, onDone, doneLabel = 'הב
   const values = q.fig ? valuesOfCalc({ marks: [...(q.marks || []), ...(end && q.marksAfter ? q.marksAfter : [])] }, q.fig) : [];
   const wrongNow = !end && picked.length > 0;
   return (
-    <div className="pv3-pick">
+    <div className={`pv3-pick${q.fig ? '' : ' is-nofig'}`}>
       {label && <p className="pv3-pill-label">{label}</p>}
       <section className="pv3-given is-q">
         {q.title && <h2 className="pv3-q-title">{q.title}</h2>}
@@ -40,7 +40,7 @@ export default function Pick({ q, label, once = false, onDone, doneLabel = 'הב
         </div>
       )}
       <div className="pv3-thumb">
-        {wrongNow && <div className="pv3-fb is-warn" role="alert"><p>{q.wrongText || 'לא בדיוק. הסתכלו שוב על מה שמסומן, ונסו שוב.'}</p></div>}
+        {wrongNow && <div className="pv3-fb is-warn" role="alert"><p>{q.wrongText || (marks.length ? 'לא בדיוק. הסתכלו שוב על מה שמסומן, ונסו שוב.' : q.fig ? 'לא בדיוק. הסתכלו שוב בציור, ונסו שוב.' : 'לא בדיוק. קראו שוב את השאלה, ונסו שוב.')}</p></div>}
         {end && (
           <div className={`pv3-fb ${end.right ? 'is-ok' : 'is-info'}`} role="status">
             <p>{end.right ? <b>נכון! </b> : <><b>התשובה: </b><MathText s={q.choices[q.answer]} />. </>}<MathText s={q.why} /></p>
