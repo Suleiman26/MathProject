@@ -1,0 +1,18 @@
+  labels {"A":[77.2,20.9],"B":[13.4,174.9],"C":[306.6,174.9],"D":[242.8,20.9]}
+  tap on ∢ACB → איזו?
+
+ACB
+
+DCB | preview נוגעים בזווית
+  then ∢DBC → איזו?
+
+DBC
+
+ABC | preview ACB = …
+  preview now ACB = 
+DBC
+course: open chapter חפיפת משולשים | ממשיכים: ממשיכים · שיעור 4 משפט צ.צ.צ
+exam given: נתוןD על AC ו־E על AB, כך ש־
+BEC = 
+CDB = 90° ו־BD = CE. | empty rows: 1
+sheet groups: משפטים / נובע מהמשפט / הגדרות / רואים בציור / ישרים מקבילים / זוויות

@@ -13,11 +13,11 @@ const CSS = `
 #root .pv3-rs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;width:calc(100% - 24px);max-width:560px;margin:8px auto 0;padding:6px 12px;border:1px dashed #e2d6c8;border-radius:12px;background:#fffdf9;color:#6b6358;font-size:.8rem;line-height:1.3}
 #root .pv3-rs-t{font-weight:600;color:#4f4d48}
 #root .pv3-rs nav{display:flex;flex-wrap:wrap;gap:6px}
-#root .pv3-rs a{display:inline-flex;align-items:center;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid #e7e0d6;background:#fff;color:#9a3412;text-decoration:none;font-weight:600}
-#root .pv3-rs a:hover{background:#fff7ed}
+#root .pv3-rs a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #e7e0d6;background:#fff;color:#9a3412;text-decoration:none;font-weight:600}
+@media (hover:hover){#root .pv3-rs a:hover{background:#fff7ed}}
 #root .pv3-rs a[aria-current="page"]{background:#f4efe8;color:#6b6358;border-color:transparent;pointer-events:none}
 #root .pv3-rs a:focus-visible{outline:2px solid #ea580c;outline-offset:2px}
-html.pv3-focus #root .pv3-rs{display:none}
+html.pv3-focus:not(.pv3-demo) #root .pv3-rs{display:none}
 `;
 
 export default function ReviewStrip({ which }) {

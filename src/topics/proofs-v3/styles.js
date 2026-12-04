@@ -11,6 +11,7 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3 *{box-sizing:border-box}
 #root .pv3 :where(button){font:inherit;color:inherit}
 #root .pv3 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#root .pv3-nw{white-space:nowrap}
 #root .pv3-m{display:inline;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 #root .pv3-ang{display:inline-block;width:.82em;height:.7em;margin-inline-end:.06em;vertical-align:-.02em}
 #root .pv3-ang svg,#root .pv3-par svg{display:block;width:100%;height:100%}
@@ -56,7 +57,7 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-refresh{margin:-4px 14px 10px;font-size:.8rem;color:var(--warn);background:var(--warn0);border-radius:10px;padding:6px 10px}
 #root .pv3-lessons{display:flex;flex-direction:column;padding:0 10px 10px}
 #root .pv3-lesson{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 6px;border:0;border-top:1px solid #f3ede4;background:none;text-align:right;cursor:pointer;border-radius:12px}
-#root .pv3-lesson:hover{background:#fdf8f2}
+@media (hover:hover){#root .pv3-lesson:hover{background:#fdf8f2}}
 #root .pv3-lesson-n{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:#f4efe8;font-size:.82rem;font-weight:700;color:var(--ink2)}
 #root .pv3-lesson-n .pv3-ic{width:15px;height:15px}
 #root .pv3-lesson.is-done .pv3-lesson-n{background:#e3f1e6;color:var(--ok)}
@@ -68,13 +69,18 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-lesson.is-exam .pv3-lesson-t,#root .pv3-lesson.is-master .pv3-lesson-t{color:var(--acc7);font-weight:700}
 
 /* ── lesson top ── */
-#root .pv3-top{position:sticky;top:0;z-index:40;margin:0 -16px;padding:8px 16px 6px;background:linear-gradient(#faf7f2 82%,rgb(250 247 242/0))}
+#root .pv3-top{position:sticky;top:0;z-index:40;margin:0 -16px;padding:8px 16px 6px;background:#faf7f2}
+#root .pv3-top::after{content:'';position:absolute;inset-inline:0;top:100%;height:10px;background:linear-gradient(#faf7f2,rgb(250 247 242/0));pointer-events:none}
 #root .pv3-bar{display:flex;align-items:center;gap:10px;padding:6px 8px;background:var(--card);border-radius:22px;box-shadow:0 1px 2px rgb(28 27 25/.05),0 6px 18px -12px rgb(28 27 25/.18)}
 #root .pv3-back{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:0;background:#f4efe8;cursor:pointer}
 #root .pv3-bar-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
-#root .pv3-bar-t b{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#root .pv3-bar-t b{font-size:.94rem;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 #root .pv3-bar-t span{font-size:.75rem;color:var(--ink3)}
 #root .pv3-bar .pv3-box{width:40px;height:40px}
+#root .pv3-box.is-word{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:auto;min-width:56px;height:44px;padding:2px 10px;border-radius:16px}
+#root .pv3-bar .pv3-box.is-word{width:auto;height:44px}
+#root .pv3-box.is-word .pv3-ic{width:17px;height:17px}
+#root .pv3-box.is-word span{font-size:.66rem;font-weight:700;line-height:1;color:#fde7cf}
 #root .pv3-steps{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:6px}
 #root .pv3-step{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border-radius:999px;border:0;background:#efe9e1;color:var(--ink3);font-size:.8rem;font-weight:600;cursor:pointer}
 #root .pv3-step .pv3-ic{width:14px;height:14px}
@@ -101,8 +107,7 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-dir.is-prove{background:#e8efff;color:var(--blue)}
 #root .pv3-dir.is-use{background:#f1ebff;color:#6d28d9}
 #root .pv3-sentinel{height:1px;margin-top:-10px}
-#root .pv3-pin{position:sticky;top:60px;z-index:30;height:0;margin:0}
-#root .pv3-screen:has(.pv3-steps) .pv3-pin{top:100px}
+#root .pv3-pin{position:sticky;top:60px;z-index:39;height:0;margin:0}
 #root .pv3-pin-in{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:16px;background:rgb(255 255 255/.96);box-shadow:0 6px 18px -10px rgb(28 27 25/.3);font-weight:800;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s;pointer-events:none}
 #root .pv3-pin.is-on .pv3-pin-in{opacity:1;transform:none}
 #root .pv3-tool{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 6px 4px 12px;border:0;border-radius:22px;background:#1f1d1a;color:#f6f1ea;text-align:right;cursor:pointer;box-shadow:0 8px 20px -12px rgb(0 0 0/.5)}
@@ -132,8 +137,9 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-dot{fill:#fff;stroke:var(--acc7);stroke-width:1.6}
 #root .pv3-dot.is-sel{fill:var(--acc)}
 #root .pv3-hit{fill:transparent;stroke:transparent;stroke-linecap:round;cursor:pointer;pointer-events:all;-webkit-tap-highlight-color:transparent}
-@media (hover:hover){#root line.pv3-hit:hover{stroke:rgb(234 88 12/.10)}#root :is(path,circle).pv3-hit:hover{fill:rgb(234 88 12/.10)}}
 #root .pv3-hit:focus-visible{outline:none;stroke:rgb(234 88 12/.35)}
+#root .pv3-hit-all{fill:transparent;stroke:none;cursor:pointer;pointer-events:all;-webkit-tap-highlight-color:transparent}
+#root .pv3-mk-dim{fill:none;stroke-width:1.3;opacity:.75}
 @keyframes pv3-in{from{opacity:0}to{opacity:1}}
 #root .pv3-now{margin:0;padding:0 4px;font-size:.92rem;color:var(--ink2)}
 #root .pv3-now b{color:var(--ink)}
@@ -144,7 +150,7 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-fold{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 10px;border:0;border-radius:14px;background:#f1f8f2;color:var(--ok);cursor:pointer;text-align:right}
 #root .pv3-fold b{color:var(--ok)}
 #root .pv3-fold .pv3-ic{width:16px;height:16px}
-#root .pv3-row{scroll-margin-top:150px;scroll-margin-bottom:140px;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:42px;padding:4px 8px;border-radius:14px}
+#root .pv3-row{scroll-margin-top:calc(var(--pv3-top,100px) + 56px);scroll-margin-bottom:calc(var(--pv3-thumb,140px) + 16px);display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:42px;padding:4px 8px;border-radius:14px}
 #root .pv3-row.is-active{background:#fff3e6}
 #root .pv3-row.is-strip:not(.is-active){background:#f8f5f0}
 #root .pv3-n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#f1ece5;font-size:.8rem;font-weight:700;color:var(--ink2)}
@@ -160,6 +166,7 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-ph{display:block;height:9px;border-radius:6px;background:#f0ebe4}
 #root .pv3-row .pv3-ph.is-short{width:52px;justify-self:end}
 #root .pv3-row.is-empty{opacity:.9}
+#root .pv3-strip,#root .pv3-help,#root .pv3-help-wrap{scroll-margin-top:calc(var(--pv3-top,100px) + 56px);scroll-margin-bottom:calc(var(--pv3-thumb,140px) + 16px)}
 #root .pv3-strip{padding:10px 14px;border-radius:16px;background:var(--ok0);border:1px solid var(--okl)}
 #root .pv3-strip p{margin:0}
 #root .pv3-strip-h{font-size:.85rem;color:#14532d}
@@ -168,6 +175,20 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-word .pv3-if{color:var(--blue)}
 #root .pv3-word .pv3-then{color:var(--acc7);font-weight:600}
 #root .pv3-word.is-small{font-size:.85rem}
+/* hint 2 in place: the card's wording + its small drawing, under the table */
+#root .pv3-help{padding:10px 14px 8px;border-radius:16px;background:#fff;border:1.5px solid #fdba74;box-shadow:0 6px 18px -12px rgb(28 27 25/.2);animation:pv3-in .25s ease-out both}
+#root .pv3-help p{margin:0}
+#root .pv3-help-h{display:flex;align-items:center;gap:8px}
+#root .pv3-help-h p{flex:1;font-size:.92rem}
+#root .pv3-help-k{color:var(--acc7)}
+#root .pv3-help-x{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:0;background:#f4efe8;cursor:pointer}
+#root .pv3-help-x .pv3-ic{width:16px;height:16px}
+#root .pv3-help-w{margin-top:4px!important;font-size:.9rem;line-height:1.5}
+#root .pv3-help-fig{margin-top:6px;border-radius:12px;background:var(--cream)}
+#root .pv3-help-fig .pv3-fig{max-height:110px}
+#root .pv3-help .pv3-link{display:block;margin:2px 0 0 auto}
+#root .pv3-given.is-lit{box-shadow:0 0 0 2px #fdba74,0 6px 18px -12px rgb(28 27 25/.14)}
+#root mark.pv3-lit{background:#ffedd5;color:inherit;border-radius:6px;padding:0 3px}
 #root .pv3-fb{padding:10px 14px;border-radius:16px;font-size:.92rem;animation:pv3-in .25s ease-out both}
 #root .pv3-fb p{margin:0}
 #root .pv3-fb.is-ok{background:var(--ok0);border:1px solid var(--okl);color:#14532d}
@@ -180,8 +201,12 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-thumb.is-course{margin-top:12px}
 #root .pv3-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #root .pv3-chips.is-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#root .pv3-chips.is-plan{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+#root .pv3-chips.is-plan.is-long{grid-template-columns:repeat(2,minmax(0,1fr))}
+#root .pv3-chips.is-plan .pv3-chip,#root .pv3-chips.is-two .pv3-chip{padding:4px 8px;line-height:1.2;text-align:center}
+#root .pv3-chips.is-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #root .pv3-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:.92rem;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgb(28 27 25/.05)}
-#root .pv3-chip:hover{border-color:#fdba74}
+@media (hover:hover){#root .pv3-chip:hover{border-color:#fdba74}#root .pv3-opt:hover{border-color:#fdba74}#root .pv3-rpick:hover{border-color:#fdba74;background:#fffaf4}}
 #root .pv3-chip.is-on{background:var(--acc1);border-color:var(--acc);color:#9a3412}
 #root .pv3-chip.is-math{font-size:1rem}
 #root .pv3-chip.is-self small{font-weight:500;color:var(--ink3);font-size:.72rem}
@@ -207,13 +232,14 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:8px 16px;border-radius:18px;border:1.5px solid transparent;background:#f3ede5;text-align:right;cursor:pointer}
 #root .pv3-opt b{font-size:.98rem}
 #root .pv3-opt span{font-size:.8rem;color:var(--ink2)}
-#root .pv3-opt:hover{border-color:#fdba74}
 #root .pv3-opt.is-right{background:var(--ok0);border-color:#86c79a}
 #root .pv3-opt.is-wrong{background:var(--warn0);border-color:var(--warnl)}
 #root .pv3-opt:disabled{opacity:.55;cursor:default}
 
 /* ── question (Pick) ── */
 #root .pv3-pick{flex:1;display:flex;flex-direction:column;gap:10px;padding-top:4px}
+#root .pv3-pick.is-nofig{flex:0 0 auto}
+#root .pv3-pick.is-nofig .pv3-thumb{position:static;margin-top:4px!important;background:none}
 #root .pv3-given.is-q{padding:14px}
 #root .pv3-q-title{margin:0 0 4px;font-size:1.05rem;font-weight:800}
 #root .pv3-q-text{font-size:1rem;color:var(--ink)}
@@ -273,6 +299,12 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-card-when{font-size:.88rem}
 #root .pv3-card-ex{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:800}
 #root .pv3-card-ex .pv3-card-k{width:100%}
+#root .pv3-pair{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:20px;background:#f3ede5}
+#root .pv3-pair-t{margin:0 4px;font-size:.74rem;font-weight:800;color:var(--ink3)}
+#root .pv3-pair-b{display:grid;gap:6px}
+@media (min-width:700px){#root .pv3-pair-b{grid-template-columns:1fr 1fr;align-items:start}}
+#root .pv3-pair-c{position:relative}
+#root .pv3-pair-k{position:absolute;top:-6px;inset-inline-end:12px;z-index:1;padding:1px 8px;border-radius:999px;background:#1f1d1a;color:#fdba74;font-size:.68rem;font-weight:800}
 #root .pv3-older-h{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;padding:0 14px;border-radius:16px;border:1px dashed var(--line);background:#fff;font-weight:700;cursor:pointer}
 #root .pv3-sheet-note{margin:4px 2px 0;font-size:.78rem;color:var(--ink3)}
 #root .pv3-shape-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -288,7 +320,6 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-rgroup-t{margin:0 2px 6px;font-size:.78rem;font-weight:800;color:var(--ink3)}
 #root .pv3-rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #root .pv3-rpick{min-height:48px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.88rem;line-height:1.25;cursor:pointer}
-#root .pv3-rpick:hover{border-color:#fdba74;background:#fffaf4}
 
 /* ── a question-only lesson: the explanation cards ── */
 #root .pv3-intro{flex:1;display:flex;flex-direction:column;gap:10px;padding-top:4px}
@@ -325,7 +356,8 @@ html.pv3-sheet-open body{overflow:hidden}
 }
 @media (min-width:1000px){
   #root .pv3.pv3-in{max-width:1120px}
-  #root .pv3-in .pv3-board:not(.is-end){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;row-gap:10px;align-items:start}
+  /* the drawing spans the rows; the last row is the only flexible one, so the rows on the left keep their own heights */
+  #root .pv3-in .pv3-board:not(.is-end){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:repeat(13,auto) minmax(0,1fr);column-gap:28px;row-gap:10px;align-items:start;align-content:start}
   #root .pv3-in .pv3-board > *{grid-column:1}
   #root .pv3-in .pv3-board > .pv3-stage{grid-column:2;grid-row:1 / span 14;position:sticky;top:120px;padding:16px}
   #root .pv3-in .pv3-board .pv3-fig{max-height:min(520px,calc(100dvh - 170px))}

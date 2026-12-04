@@ -19,7 +19,8 @@ const CH = DEMO_CHAPTER;
 
 export default function Demo9() {
   const [step, setStep] = useState(0);
-  useEffect(() => { const html = document.documentElement; html.classList.add('pv3-focus'); return () => html.classList.remove('pv3-focus'); }, []);
+  // the review strip stays on the demo (the way back to the other versions)
+  useEffect(() => { const html = document.documentElement; html.classList.add('pv3-focus', 'pv3-demo'); return () => html.classList.remove('pv3-focus', 'pv3-demo'); }, []);
   const top = () => { try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { /* old */ } };
   return (
     <div className="pv3 pv3-in is-demo">

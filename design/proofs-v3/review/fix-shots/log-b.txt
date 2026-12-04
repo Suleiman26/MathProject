@@ -1,0 +1,10 @@
+L5 plan chips: צ.ז.צ / ז.צ.ז / צ.צ.צ / ניצב ויתר
+  drawing 262 458 | plan ask top 661
+  wrong plan → לצ.ז.צ צריך זווית בין שתי הצלעות. כאן היא לא ביניהן.
+L2 לבד resumes at: נתוןהקטעים KM ו־LN נחתכים בנקודה P, כך ש־P אמצע KM ו־LP = PN.
+  goal → את זה עוד לא יודעים — זה מה שצריך להוכיח.
+  order → הסדר חשוב: L מתאים ל־N. נסו שוב את סדר האותיות. | sheet open: 0
+  false line → נכון, אבל עוד לא הוכחנו את זה. מה כבר ידוע? | rows written: 0 | help strip: 0
+  hint1 → מה ידוע על הנקודה P?
+  hint2 → הכלי לשורה הזו: אמצע קטע. הניסוח שלו מתחת לטבלה. | help strip: 1 | sheet: 0
+  pinned: 1 {"pinTop":104,"topBottom":108}
