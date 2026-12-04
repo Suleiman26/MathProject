@@ -6,6 +6,7 @@ import { key, same, marksOf, angPart, eq, seg, ang } from './claims.js';
 import { angKey, segKey } from '../../proofs/core.js';
 import { holds, measure as holdsAngle } from './geo-check.js';
 import { sub, dot } from '../../new/chapters/geometry/geo.js';
+import { RULES } from './rules/index.js';
 
 const angNameOf = (a) => `${a.r[0]}${a.v}${a.r[1]}`;
 const isKnown = (known, c, fig) => known.some((k) => same(k, c, fig));
@@ -81,7 +82,12 @@ export function justifies(reason, claim, known, fig, facts) {
     case 'sas': case 'asa': case 'sss': case 'hl': return c.k === 'cong' && congConditions(c, known, fig)[reason];
     case 'cp-sides': return c.k === 'eq' && c.x.t === 'seg' && known.some((g) => corresponds(g, c, fig));
     case 'cp-angles': return c.k === 'eq' && c.x.t === 'ang' && known.some((g) => corresponds(g, c, fig));
-    default: return false;
+    default: {
+      const rule = RULES[reason];
+      if (!rule) return false;
+      const h = { isKnown, same, holds, measure: holdsAngle, congConditions, corresponds, pairsOf, opposite: (v, p, q) => opposite(fig, v, p, q) };
+      return !!rule(c, known, fig, facts, h);
+    }
   }
 }
 
