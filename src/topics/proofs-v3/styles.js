@@ -166,7 +166,7 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-ph{display:block;height:9px;border-radius:6px;background:#f0ebe4}
 #root .pv3-row .pv3-ph.is-short{width:52px;justify-self:end}
 #root .pv3-row.is-empty{opacity:.9}
-#root .pv3-strip,#root .pv3-help{scroll-margin-top:calc(var(--pv3-top,100px) + 56px);scroll-margin-bottom:calc(var(--pv3-thumb,140px) + 16px)}
+#root .pv3-strip,#root .pv3-help,#root .pv3-help-wrap{scroll-margin-top:calc(var(--pv3-top,100px) + 56px);scroll-margin-bottom:calc(var(--pv3-thumb,140px) + 16px)}
 #root .pv3-strip{padding:10px 14px;border-radius:16px;background:var(--ok0);border:1px solid var(--okl)}
 #root .pv3-strip p{margin:0}
 #root .pv3-strip-h{font-size:.85rem;color:#14532d}

@@ -1,0 +1,10 @@
+L1 example why: למה מותר לכתוב BC = EF? | chips צלעות מתאימות במשולשים חופפים / נתון
+  wrong why → הטענה נכונה, אבל היא לא כתובה בנתון. חפשו נימוק אחר. {"thumbTop":636,"activeBottom":620,"hidden":false}
+L1 Q2 chips: △ABC ≅ △DEF / △ABC ≅ △EDF / △ABC ≅ △DFE
+  order chip → הסדר חשוב: A מתאים ל־D. נסו שוב את סדר האותיות.
+L3 example why: למה מותר לכתוב 
+BAO = 
+DCO? {"thumbTop":711,"activeBottom":662,"hidden":false}
+L5 example why: למה מותר לכתוב 
+ADB = 
+ADC = 90°?

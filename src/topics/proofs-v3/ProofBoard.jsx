@@ -127,10 +127,10 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
   useEffect(() => {
     const t = tableRef.current; if (!t) return;
     const strip = mode === 'example' && phase !== 'why' ? t.parentElement && t.parentElement.querySelector('.pv3-strip') : null;
-    const el = strip || t.querySelector('.pv3-row.is-active') || t.querySelector('.pv3-row.is-strip');
-    if (el && el.scrollIntoView && (done.length > (mode === 'example' ? 1 : 0) || phase === 'why')) { try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* old browsers */ } }
-  }, [done.length, phase, pending]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (help && helpRef.current && helpRef.current.scrollIntoView) { try { helpRef.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* old */ } } }, [help]);
+    // hint 2's strip, when open, is what must be seen (one scroll only: a second smooth scroll would cancel the first)
+    const el = (help && helpRef.current) || strip || t.querySelector('.pv3-row.is-active') || t.querySelector('.pv3-row.is-strip');
+    if (el && el.scrollIntoView && (help || done.length > (mode === 'example' ? 1 : 0) || phase === 'why')) { try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* old browsers */ } }
+  }, [done.length, phase, pending, fb, thumbH, help]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const known = (list = done) => [...(p.facts || []), ...list.map((i) => rows[i].claim)];
   const stageOfRow = (i) => rows[i].si;
@@ -365,8 +365,8 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
   const focus = useMemo(() => {
     if (finished) return [];
     if (hint >= 1 && target) return lookOf(p, target);
-    if (mode === 'example' && stripRow != null) return lookOf(p, rows[stripRow]);
     if (mode === 'example' && phase === 'why' && rows[whyRow]) return lookOf(p, rows[whyRow]);
+    if (mode === 'example' && stripRow != null) return lookOf(p, rows[stripRow]);
     if (mode === 'reasons' && target) return lookOf(p, target);
     if (pending != null) return lookOf(p, rows[pending]);
     return [];
@@ -525,7 +525,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
         })}
       </div>
 
-      {helpCard && <div ref={helpRef}><HelpStrip card={helpCard} onOpenCard={onOpenCard} onClose={() => setHelp(null)} /></div>}
+      {helpCard && <div ref={helpRef} className="pv3-help-wrap"><HelpStrip card={helpCard} onOpenCard={onOpenCard} onClose={() => setHelp(null)} /></div>}
       {stripRow != null && done.includes(stripRow) && R[chosen[stripRow] || rows[stripRow].reason] && (
         <div className="pv3-strip" aria-live="polite">
           <p className="pv3-strip-h"><b>{R[chosen[stripRow] || rows[stripRow].reason].short}</b>{R[chosen[stripRow] || rows[stripRow].reason].group === 'written' ? ' — כתוב בשאלה.' : ''}</p>

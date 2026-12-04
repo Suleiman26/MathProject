@@ -187,7 +187,10 @@ export function planChoicesOf(p, chapter, lesson) {
   // the theorems met so far; topped up to 3 with the chapter's next ones (in its order) so an early lesson still
   // has a real choice — the same list whatever the answer is
   const pool = uniq.filter(met);
-  for (const id of uniq) if (pool.length < 3 && !pool.includes(id)) pool.push(id);
+  // too few for a real choice: the chapter's next theorems, then its own other theorem cards (angles, parallel lines —
+  // e.g. ch.3's exterior angle next to "זוויות צמודות" and "סכום זוויות במשולש")
+  const extra = (chapter.theorems || []).filter((c) => c.group === 'angles' || c.group === 'parallel').map((c) => c.id);
+  for (const id of [...uniq, ...extra]) if (pool.length < 3 && !pool.includes(id)) pool.push(id);
   const others = pool.filter((id) => id !== th);
   if (!others.length) return [];
   const pick = others.length > 3 ? shuffled(others, `${p.id}:plan`).slice(0, 3) : others;
