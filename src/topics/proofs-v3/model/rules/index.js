@@ -16,6 +16,7 @@ import parallelogram from './parallelogram.js';
 import rectangle from './rectangle.js';
 import rhombus from './rhombus.js';
 import square from './square.js';
+import medianHyp from './median-hyp.js';
 
 export const RULES = {
   ...isosceles,
@@ -30,4 +31,5 @@ export const RULES = {
   ...rectangle,
   ...rhombus,
   ...square,
+  ...medianHyp,
 };

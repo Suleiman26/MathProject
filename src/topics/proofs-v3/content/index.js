@@ -18,6 +18,7 @@ import parallelogram9 from './g9/parallelogram.js';
 import rectangle9 from './g9/rectangle.js';
 import rhombus9 from './g9/rhombus.js';
 import square9 from './g9/square.js';
+import medianHyp9 from './g9/median-hyp.js';
 import { reasonIndex } from '../model/reasons.js';
 
 const soon = (grade, n, name, when, months) => ({ id: `g${grade}-soon-${n}`, grade, n, name, when, months, soon: true, lessons: [] });
@@ -34,7 +35,7 @@ export const GRADES = {
     ],
   },
   9: {
-    grade: 9, title: 'הוכחות · כיתה ט׳', building: true,
+    grade: 9, title: 'הוכחות · כיתה ט׳',
     chapters: [
       review9,
       kite9,
@@ -46,7 +47,7 @@ export const GRADES = {
       rectangle9,
       rhombus9,
       square9,
-      soon(9, 10, 'התיכון ליתר במשולש ישר זווית', 'אפריל', [4]),
+      medianHyp9,
       areaRatio9,
     ],
   },
