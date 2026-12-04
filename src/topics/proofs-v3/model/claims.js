@@ -3,6 +3,7 @@
    parts it talks about all come from its structure, so content authors never write "AO = OB" by hand.
 
    Terms:  seg('AB') · ang('ABC') (vertex = the middle letter) or ang('A') when the figure makes it unambiguous · tri('ABC')
+           area('ABC') (a triangle's area, "S△ABC"; 4+ letters = a polygon in order, give it a label: area('DBCE', 'שטח הטרפז'))
    Claims: eq(x, y) · cong('ABC','DEF') (vertex order = the matching) · sim('ABC','DEF') · par('AB','CD') · perp('AD','BC')
            mid('M','AB') · bis('AD','BAC') · median('AD','ABC') · alt('AD','ABC') · on('D','BC') · val(x, 40, '°')
            gt(x, y) · half(x, y) (x = ½y) · ratio([['AB','DE'],['BC','EF']]) · shape(kind, 'ABCD', apex?)
@@ -13,6 +14,8 @@ import { angKey, segKey, triKey } from '../../proofs/core.js';
 export const seg = (p) => ({ t: 'seg', p });
 export const ang = (p) => ({ t: 'ang', p: p.replace(/^∢/, '') });
 export const tri = (p) => ({ t: 'tri', p: p.replace(/^△/, '') });
+/** An area: area('ABC') = S△ABC; a polygon (letters in order) with a label for its text: area('DBCE', 'שטח הטרפז'). */
+export const area = (p, label) => ({ t: 'area', p: p.replace(/^S?△/, ''), ...(label ? { label } : {}) });
 /** A term from a shorthand string (or the term itself). */
 export function term(x) {
   if (x && typeof x === 'object') return x;
@@ -47,7 +50,7 @@ export const SHAPES = {
 export const KINDS = ['eq', 'cong', 'sim', 'par', 'perp', 'mid', 'bis', 'median', 'alt', 'on', 'val', 'gt', 'half', 'ratio', 'shape'];
 
 /* ── text ──────────────────────────────────────────────────────────────── */
-export const termText = (x) => (x.t === 'seg' ? x.p : x.t === 'ang' ? `∢${x.p}` : `△${x.p}`);
+export const termText = (x) => (x.t === 'seg' ? x.p : x.t === 'ang' ? `∢${x.p}` : x.t === 'area' ? x.label || (x.p.length === 3 ? `S△${x.p}` : `S${x.p}`) : `△${x.p}`);
 /** The side of triangle t opposite the vertex the segment s starts from (median / altitude: "AD תיכון לצלע BC"). */
 export const opposite = (s, t) => [...t].filter((q) => q !== s[0]).join('');
 
@@ -69,7 +72,8 @@ export function text(c) {
     case 'half': return `${termText(c.x)} = ½${termText(c.y)}`;
     case 'ratio': return c.pairs.map(([a, b]) => `${a}/${b}`).join(' = ');
     // an isosceles triangle names its apex: "△ABC שווה שוקיים" alone is the same text for apex A, B or C
-    case 'shape': return c.kind === 'isosceles' || c.kind === 'right-tri' ? `△${c.p} ${SHAPES[c.kind]}${c.kind === 'isosceles' && c.apex ? ` (הראש ${c.apex})` : ''}` : `${c.p} ${SHAPES[c.kind]}`;
+    // no-break spaces in "(הראש A)": the apex never wraps alone to the next line
+    case 'shape': return c.kind === 'isosceles' || c.kind === 'right-tri' ? `△${c.p} ${SHAPES[c.kind]}${c.kind === 'isosceles' && c.apex ? `\u00a0(הראש\u00a0${c.apex})` : ''}` : `${c.p} ${SHAPES[c.kind]}`;
     default: throw new Error(`claims: unknown kind ${c && c.k}`);
   }
 }
@@ -96,6 +100,7 @@ const NOFIG = { points: {}, lines: [], tris: [] };
 function termKey(x, fig) {
   if (x.t === 'seg') return `s${segKey(x.p)}`;
   if (x.t === 'tri') return `t${triKey(x.p)}`;
+  if (x.t === 'area') return `r${x.p.length === 3 ? triKey(x.p) : cyc(x.p)}`;
   if (!fig) { const s = x.p; return s.length === 3 ? `a${s[1]}:${[s[0], s[2]].sort().join('')}` : `a${s}`; }
   return `a${angKey(fig, angPart(fig, x.p))}`;
 }
@@ -183,7 +188,7 @@ export function marksOf(c, fig) {
 export function partsOf(c, fig) {
   const out = [];
   const add = (kind, part) => out.push({ kind, part });
-  const termPart = (x) => (x.t === 'seg' ? add('seg', x.p) : x.t === 'ang' ? add('ang', angPart(fig, x.p)) : add('tri', T(x.p)));
+  const termPart = (x) => (x.t === 'seg' ? add('seg', x.p) : x.t === 'ang' ? add('ang', angPart(fig, x.p)) : x.t === 'area' ? (x.p.length === 3 ? add('tri', T(x.p)) : null) : add('tri', T(x.p)));
   switch (c.k) {
     case 'eq': case 'gt': case 'half': termPart(c.x); termPart(c.y); break;
     case 'val': termPart(c.x); break;

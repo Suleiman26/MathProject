@@ -78,7 +78,7 @@ const L1 = {
       plan: 'סכום זוויות ← ∢A = 30° ← הניצב מול 30° = חצי היתר',
       rows: [
         { claim: R90('ACB'), reason: 'given', why: 'כתוב בנתון: המשולש ישר זווית ב־C, ולכן היתר הוא AB (מול הזווית הישרה).' },
-        { claim: A('BAC', 30), reason: 'angle-sum', why: 'במשולש ABC: ∢BAC = 180° - 90° - 60° = 30°.',
+        { claim: A('BAC', 30), reason: 'angle-sum', why: 'במשולש ABC: ∢BAC = 180° − 90° − 60° = 30°.',
           claimChips: [A('BAC', 30), A('BAC', 60), A('ABC', 30)] },
         { claim: H('BC', 'AB'), reason: 'r30', why: 'משולש ישר זווית עם זווית של 30° (∢A): הניצב שמולה, BC, שווה לחצי היתר AB.',
           claimChips: [H('BC', 'AB'), H('AC', 'AB'), H('AB', 'BC')] },
@@ -121,8 +121,8 @@ const L1 = {
       facts: [R90('ACB'), on('B', 'AE'), A('CBE', 120)], goal: H('BC', 'AB'),
       plan: 'זוויות צמודות ← ∢ABC = 60° ← סכום זוויות ← ∢A = 30° ← הניצב מול 30°',
       rows: [
-        { claim: A('ABC', 60), reason: 'adjacent', why: '∢ABC צמודה ל־∢CBE: ∢ABC = 180° - 120° = 60°.', claimChips: [A('ABC', 60), A('ABC', 120), A('BAC', 60)] },
-        { claim: A('BAC', 30), reason: 'angle-sum', why: 'במשולש ABC: ∢BAC = 180° - 90° - 60° = 30°.', claimChips: [A('BAC', 30), A('BAC', 60), A('ACB', 30)] },
+        { claim: A('ABC', 60), reason: 'adjacent', why: '∢ABC צמודה ל־∢CBE: ∢ABC = 180° − 120° = 60°.', claimChips: [A('ABC', 60), A('ABC', 120), A('BAC', 60)] },
+        { claim: A('BAC', 30), reason: 'angle-sum', why: 'במשולש ABC: ∢BAC = 180° − 90° − 60° = 30°.', claimChips: [A('BAC', 30), A('BAC', 60), A('ACB', 30)] },
         { claim: H('BC', 'AB'), reason: 'r30', reasonChips: ['r30', 'r30-conv', 'angle-sum'], why: 'משולש ישר זווית עם ∢A = 30°: הניצב שמולה, BC, שווה לחצי היתר AB.',
           claimChips: [H('BC', 'AB'), H('AC', 'AB'), H('BC', 'AC')] },
       ] },
@@ -131,7 +131,7 @@ const L1 = {
       plan: 'ישרים מאונכים ← ∢B = 90° ← סכום זוויות ← ∢C = 30° ← הניצב מול 30°',
       rows: [
         { claim: R90('ABC'), reason: 'perp-def', why: 'AB ⊥ BC, ולכן ∢ABC = 90°: המשולש ישר זווית ב־B, והיתר הוא AC.', claimChips: [R90('ABC'), R90('BAC'), A('ABC', 60)] },
-        { claim: A('ACB', 30), reason: 'angle-sum', why: 'במשולש ABC: ∢ACB = 180° - 90° - 60° = 30°.', claimChips: [A('ACB', 30), A('ACB', 60), A('BAC', 30)] },
+        { claim: A('ACB', 30), reason: 'angle-sum', why: 'במשולש ABC: ∢ACB = 180° − 90° − 60° = 30°.', claimChips: [A('ACB', 30), A('ACB', 60), A('BAC', 30)] },
         { claim: H('AB', 'AC'), reason: 'r30', reasonChips: ['r30', 'r30-conv', 'perp-def'], why: '∢C = 30°, והניצב שמולה הוא AB: AB שווה לחצי היתר AC.', ask: 'איזה ניצב נמצא מול ∢C? ומהו היתר?',
           claimChips: [H('AB', 'AC'), H('BC', 'AC'), H('AB', 'BC')] },
       ] },
@@ -140,7 +140,7 @@ const L1 = {
     { id: 'r-a1', dir: 'use', theorem: 'r30', fig: RT(10, 'KLM', 200, true), given: 'במשולש KLM: ∢KML = 90°, ∢KLM = 60°.',
       facts: [R90('KML'), A('KLM', 60)], goal: H('LM', 'KL'), plan: 'סכום זוויות ← ∢K = 30° ← הניצב מול 30°',
       rows: [
-        { claim: A('LKM', 30), reason: 'angle-sum', why: 'במשולש KLM: ∢LKM = 180° - 90° - 60° = 30°.', ask: 'כמה מעלות חסרות במשולש KLM?',
+        { claim: A('LKM', 30), reason: 'angle-sum', why: 'במשולש KLM: ∢LKM = 180° − 90° − 60° = 30°.', ask: 'כמה מעלות חסרות במשולש KLM?',
           claimChips: [A('LKM', 30), A('LKM', 60), A('KLM', 30)] },
         { claim: H('LM', 'KL'), reason: 'r30', why: '∢K = 30°, והניצב שמולה הוא LM: LM שווה לחצי היתר KL.', ask: 'איזה ניצב נמצא מול ∢K? ומהו היתר?',
           claimChips: [H('LM', 'KL'), H('KM', 'KL'), H('KL', 'LM')] },
@@ -148,16 +148,16 @@ const L1 = {
     { id: 'r-a2', dir: 'use', theorem: 'r30', fig: ADJ(12, 'PQRS', 150, true, 0.25), given: 'במשולש PQR: ∢PRQ = 90°. S על המשך PQ מעבר ל־Q, ו־∢RQS = 120°.',
       facts: [R90('PRQ'), on('Q', 'PS'), A('RQS', 120)], goal: H('QR', 'PQ'), plan: 'זוויות צמודות ← סכום זוויות ← הניצב מול 30°',
       rows: [
-        { claim: A('PQR', 60), reason: 'adjacent', why: '∢PQR צמודה ל־∢RQS: ∢PQR = 180° - 120° = 60°.', ask: 'איזו זווית צמודה ל־∢RQS?',
+        { claim: A('PQR', 60), reason: 'adjacent', why: '∢PQR צמודה ל־∢RQS: ∢PQR = 180° − 120° = 60°.', ask: 'איזו זווית צמודה ל־∢RQS?',
           claimChips: [A('PQR', 60), A('PQR', 120), A('QPR', 60)] },
-        { claim: A('QPR', 30), reason: 'angle-sum', why: 'במשולש PQR: ∢QPR = 180° - 90° - 60° = 30°.', claimChips: [A('QPR', 30), A('QPR', 60), A('PRQ', 30)] },
+        { claim: A('QPR', 30), reason: 'angle-sum', why: 'במשולש PQR: ∢QPR = 180° − 90° − 60° = 30°.', claimChips: [A('QPR', 30), A('QPR', 60), A('PRQ', 30)] },
         { claim: H('QR', 'PQ'), reason: 'r30', why: '∢P = 30°, והניצב שמולה הוא QR: QR שווה לחצי היתר PQ.', claimChips: [H('QR', 'PQ'), H('PR', 'PQ'), H('PQ', 'QR')] },
       ] },
     { id: 'r-a3', dir: 'use', theorem: 'r30', fig: RT(9, 'GEF', -60), given: 'במשולש EFG: EF ⊥ FG, ∢FEG = 60°.',
       facts: [perp('EF', 'FG'), A('FEG', 60)], goal: H('EF', 'EG'), plan: 'ישרים מאונכים ← סכום זוויות ← הניצב מול 30°',
       rows: [
         { claim: R90('EFG'), reason: 'perp-def', why: 'EF ⊥ FG, ולכן ∢EFG = 90°: היתר הוא EG.', claimChips: [R90('EFG'), R90('FEG'), A('EFG', 60)] },
-        { claim: A('EGF', 30), reason: 'angle-sum', why: 'במשולש EFG: ∢EGF = 180° - 90° - 60° = 30°.', claimChips: [A('EGF', 30), A('EGF', 60), A('FEG', 30)] },
+        { claim: A('EGF', 30), reason: 'angle-sum', why: 'במשולש EFG: ∢EGF = 180° − 90° − 60° = 30°.', claimChips: [A('EGF', 30), A('EGF', 60), A('FEG', 30)] },
         { claim: H('EF', 'EG'), reason: 'r30', why: '∢G = 30°, והניצב שמולה הוא EF: EF שווה לחצי היתר EG.', claimChips: [H('EF', 'EG'), H('FG', 'EG'), H('EG', 'EF')] },
       ] },
   ],
@@ -180,7 +180,7 @@ const L2 = {
         { claim: H('BC', 'AB'), reason: 'given', why: 'כתוב בנתון: הניצב BC הוא חצי מהיתר AB (AB מול הזווית הישרה).' },
         { claim: A('BAC', 30), reason: 'r30-conv', why: 'משולש ישר זווית שבו הניצב BC שווה לחצי היתר: הזווית שמול BC — ∢A — בת 30°.',
           claimChips: [A('BAC', 30), A('ABC', 30), A('BAC', 60)] },
-        { claim: A('ABC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢ABC = 180° - 90° - 30° = 60°.', claimChips: [A('ABC', 60), A('ABC', 30), A('BAC', 60)] },
+        { claim: A('ABC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢ABC = 180° − 90° − 30° = 60°.', claimChips: [A('ABC', 60), A('ABC', 30), A('BAC', 60)] },
       ],
     },
   },
@@ -222,15 +222,15 @@ const L2 = {
         { claim: R90('ABC'), reason: 'perp-def', why: 'AB ⊥ BC, ולכן ∢ABC = 90°: היתר הוא AC.', claimChips: [R90('ABC'), R90('BAC'), A('ACB', 30)] },
         { claim: A('ACB', 30), reason: 'r30-conv', reasonChips: ['r30-conv', 'r30', 'perp-def'], why: 'הניצב AB שווה לחצי היתר AC, ולכן הזווית שמולו — ∢C — בת 30°.',
           claimChips: [A('ACB', 30), A('BAC', 30), A('ACB', 60)] },
-        { claim: A('BAC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢BAC = 180° - 90° - 30° = 60°.', claimChips: [A('BAC', 60), A('BAC', 30), A('ACB', 60)] },
+        { claim: A('BAC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢BAC = 180° − 90° − 30° = 60°.', claimChips: [A('BAC', 60), A('BAC', 30), A('ACB', 60)] },
       ] },
     { id: 'v-c2', dir: 'prove', theorem: 'r30-conv', fig: ADJ(10, 'ABCE', 160, false, 0.35), given: 'במשולש ABC: ∢ACB = 90°, BC = ½AB. E על המשך AB מעבר ל־B.',
       facts: [R90('ACB'), H('BC', 'AB'), on('B', 'AE')], goal: A('CBE', 120),
       plan: 'המשפט ההפוך ← ∢A = 30° ← סכום זוויות ← ∢ABC = 60° ← זוויות צמודות',
       rows: [
         { claim: A('BAC', 30), reason: 'r30-conv', why: 'הניצב BC שווה לחצי היתר AB, ולכן ∢A (מול BC) בת 30°.', claimChips: [A('BAC', 30), A('ABC', 30), A('BAC', 60)] },
-        { claim: A('ABC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢ABC = 180° - 90° - 30° = 60°.', claimChips: [A('ABC', 60), A('ABC', 30), A('CBE', 60)] },
-        { claim: A('CBE', 120), reason: 'adjacent', reasonChips: ['adjacent', 'angle-sum', 'r30-conv'], why: '∢CBE צמודה ל־∢ABC: ∢CBE = 180° - 60° = 120°.',
+        { claim: A('ABC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢ABC = 180° − 90° − 30° = 60°.', claimChips: [A('ABC', 60), A('ABC', 30), A('CBE', 60)] },
+        { claim: A('CBE', 120), reason: 'adjacent', reasonChips: ['adjacent', 'angle-sum', 'r30-conv'], why: '∢CBE צמודה ל־∢ABC: ∢CBE = 180° − 60° = 120°.',
           claimChips: [A('CBE', 120), A('CBE', 60), A('CBE', 150)] },
       ] },
   ],
@@ -240,37 +240,46 @@ const L2 = {
       rows: [
         { claim: A('LKM', 30), reason: 'r30-conv', why: 'הניצב LM שווה לחצי היתר KL, ולכן הזווית שמולו — ∢K — בת 30°.', ask: 'איזו זווית נמצאת מול LM?',
           claimChips: [A('LKM', 30), A('KLM', 30), A('LKM', 60)] },
-        { claim: A('KLM', 60), reason: 'angle-sum', why: 'במשולש KLM: ∢KLM = 180° - 90° - 30° = 60°.', claimChips: [A('KLM', 60), A('KLM', 30), A('LKM', 60)] },
+        { claim: A('KLM', 60), reason: 'angle-sum', why: 'במשולש KLM: ∢KLM = 180° − 90° − 30° = 60°.', claimChips: [A('KLM', 60), A('KLM', 30), A('LKM', 60)] },
       ] },
     { id: 'v-a2', dir: 'prove', theorem: 'r30-conv', fig: RT(10, 'GEF', 30, true), given: 'במשולש EFG: EF ⊥ FG, EF = ½EG.',
       facts: [perp('EF', 'FG'), H('EF', 'EG')], goal: A('FEG', 60), plan: 'ישרים מאונכים ← המשפט ההפוך ← סכום זוויות',
       rows: [
         { claim: R90('EFG'), reason: 'perp-def', why: 'EF ⊥ FG, ולכן ∢EFG = 90°: היתר הוא EG.', claimChips: [R90('EFG'), R90('FEG'), A('EGF', 30)] },
         { claim: A('EGF', 30), reason: 'r30-conv', why: 'הניצב EF שווה לחצי היתר EG, ולכן ∢G (מול EF) בת 30°.', claimChips: [A('EGF', 30), A('FEG', 30), A('EGF', 60)] },
-        { claim: A('FEG', 60), reason: 'angle-sum', why: 'במשולש EFG: ∢FEG = 180° - 90° - 30° = 60°.', claimChips: [A('FEG', 60), A('FEG', 30), A('EGF', 60)] },
+        { claim: A('FEG', 60), reason: 'angle-sum', why: 'במשולש EFG: ∢FEG = 180° − 90° − 30° = 60°.', claimChips: [A('FEG', 60), A('FEG', 30), A('EGF', 60)] },
       ] },
     { id: 'v-a3', dir: 'prove', theorem: 'r30-conv', fig: ADJ(12, 'PQRS', -40, true, 0.3), given: 'במשולש PQR: ∢PRQ = 90°, QR = ½PQ. S על המשך PQ מעבר ל־Q.',
       facts: [R90('PRQ'), H('QR', 'PQ'), on('Q', 'PS')], goal: A('RQS', 120), plan: 'המשפט ההפוך ← סכום זוויות ← זוויות צמודות',
       rows: [
         { claim: A('QPR', 30), reason: 'r30-conv', why: 'הניצב QR שווה לחצי היתר PQ, ולכן ∢P (מול QR) בת 30°.', claimChips: [A('QPR', 30), A('PQR', 30), A('QPR', 60)] },
-        { claim: A('PQR', 60), reason: 'angle-sum', why: 'במשולש PQR: ∢PQR = 180° - 90° - 30° = 60°.', claimChips: [A('PQR', 60), A('PQR', 30), A('RQS', 60)] },
-        { claim: A('RQS', 120), reason: 'adjacent', why: '∢RQS צמודה ל־∢PQR: ∢RQS = 180° - 60° = 120°.', claimChips: [A('RQS', 120), A('RQS', 60), A('RQS', 150)] },
+        { claim: A('PQR', 60), reason: 'angle-sum', why: 'במשולש PQR: ∢PQR = 180° − 90° − 30° = 60°.', claimChips: [A('PQR', 60), A('PQR', 30), A('RQS', 60)] },
+        { claim: A('RQS', 120), reason: 'adjacent', why: '∢RQS צמודה ל־∢PQR: ∢RQS = 180° − 60° = 120°.', claimChips: [A('RQS', 120), A('RQS', 60), A('RQS', 150)] },
       ] },
   ],
 };
 
 /* ── "כמו במבחן" and the later-day master question ───────────────── */
 // exam: ∢C = 90°, ∢A = 30°, CD the altitude to AB; AB = 16 (true lengths): BC = 8, BD = 4
+/** Part ב with other numbers (a retry): AB = h → BC = h/2, BD = h/4. */
+const examCalc = (h) => ({
+  given: `AB = ${h}.`, facts: [val(seg('AB'), h)], answer: h / 4,
+  wrong: { [h / 2]: 'זה BC. לפי סעיף א, BD הוא חצי מ־BC.', [(3 * h) / 4]: 'זה AD. שאלו על BD — החלק הקטן של היתר.' },
+  steps: [
+    { text: `במשולש ABC: ∢A = 30°, ולכן BC = ½AB = ½ · ${h} = ${h / 2}`, claim: val(seg('BC'), h / 2), reason: 'r30' },
+    { text: `לפי סעיף א: BD = ½BC = ½ · ${h / 2} = ${h / 4}`, claim: val(seg('BD'), h / 4), reason: 'r30' },
+  ],
+});
 const EXAM = {
-  id: 'exam', dir: 'use', theorem: 'r30', fig: ALT(16, 'ABCD', 0),
+  id: 'exam', dir: 'use', theorem: 'r30', fig: ALT(16, 'ABCD', 0), variants: [{ fig: ALT(24, 'ABCD', 0), parts: { ב: examCalc(24) } }, { fig: ALT(12, 'ABCD', 0), parts: { ב: examCalc(12) } }],
   given: 'במשולש ABC: ∢ACB = 90°, ∢BAC = 30°. CD גובה ליתר AB.',
   facts: [R90('ACB'), A('BAC', 30), alt('CD', 'ABC')],
   plan: 'גובה ← זוויות ישרות ב־D ← סכום זוויות (פעמיים) ← ∢BCD = 30° ← הניצב מול 30°',
   parts: [
     { label: 'א', goal: H('BD', 'BC'), rows: [
       { claim: eq(ang('CDB'), ang('CDA'), 90), reason: 'altitude' },
-      { claim: A('ABC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢ABC = 180° - 90° - 30° = 60°.', claimChips: [A('ABC', 60), A('ABC', 30), A('BCD', 60)] },
-      { claim: A('BCD', 30), reason: 'angle-sum', why: 'במשולש BCD: ∢BCD = 180° - 90° - 60° = 30°.', claimChips: [A('BCD', 30), A('BCD', 60), A('ACD', 30)] },
+      { claim: A('ABC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢ABC = 180° − 90° − 30° = 60°.', claimChips: [A('ABC', 60), A('ABC', 30), A('BCD', 60)] },
+      { claim: A('BCD', 30), reason: 'angle-sum', why: 'במשולש BCD: ∢BCD = 180° − 90° − 60° = 30°.', claimChips: [A('BCD', 30), A('BCD', 60), A('ACD', 30)] },
       { claim: H('BD', 'BC'), reason: 'r30', why: 'במשולש BCD (ישר זווית ב־D) ∢BCD = 30°, והניצב שמולה הוא BD: BD = ½BC.',
         claimChips: [H('BD', 'BC'), H('CD', 'BC'), H('BD', 'AB')] },
     ] },
@@ -285,17 +294,26 @@ const EXAM = {
   ],
 };
 // master: the converse. △KLM: ∢M = 90°, KM = ½KL, MN the altitude to KL; KL = 20 (true lengths): KM = 10, KN = 5
+/** Part ב with other numbers: KL = h → KM = h/2, KN = h/4. */
+const masterCalc = (h) => ({
+  given: `KL = ${h}.`, facts: [val(seg('KL'), h)], answer: h / 4,
+  wrong: { [h / 2]: 'זה KM. KN הוא חצי מ־KM (מול ∢KMN = 30°).', [(3 * h) / 4]: 'זה LN. שאלו על KN — החלק הקטן של היתר.' },
+  steps: [
+    { text: `KM = ½KL = ½ · ${h} = ${h / 2}`, claim: val(seg('KM'), h / 2), reason: 'given' },
+    { text: `במשולש KMN (ישר זווית ב־N): ∢KMN = 30° לפי סעיף א, ולכן KN = ½KM = ${h / 4}`, claim: val(seg('KN'), h / 4), reason: 'r30' },
+  ],
+});
 const MASTER = {
-  id: 'master', dir: 'prove', theorem: 'r30-conv', fig: ALT(20, 'LKMN', 200, true),
+  id: 'master', dir: 'prove', theorem: 'r30-conv', fig: ALT(20, 'LKMN', 200, true), variants: [{ fig: ALT(28, 'LKMN', 200, true), parts: { ב: masterCalc(28) } }, { fig: ALT(12, 'LKMN', 200, true), parts: { ב: masterCalc(12) } }],
   given: 'במשולש KLM: ∢KML = 90°, KM = ½KL. MN גובה ליתר KL.',
   facts: [R90('KML'), H('KM', 'KL'), alt('MN', 'KLM')],
   plan: 'המשפט ההפוך ← ∢L = 30° ← סכום זוויות (פעמיים) ← ∢KMN = 30°',
   parts: [
     { label: 'א', goal: A('KMN', 30), rows: [
       { claim: A('KLM', 30), reason: 'r30-conv', why: 'הניצב KM שווה לחצי היתר KL, ולכן הזווית שמולו — ∢L — בת 30°.', claimChips: [A('KLM', 30), A('LKM', 30), A('KLM', 60)] },
-      { claim: A('LKM', 60), reason: 'angle-sum', why: 'במשולש KLM: ∢LKM = 180° - 90° - 30° = 60°.', claimChips: [A('LKM', 60), A('LKM', 30), A('KMN', 60)] },
+      { claim: A('LKM', 60), reason: 'angle-sum', why: 'במשולש KLM: ∢LKM = 180° − 90° − 30° = 60°.', claimChips: [A('LKM', 60), A('LKM', 30), A('KMN', 60)] },
       { claim: eq(ang('MNK'), ang('MNL'), 90), reason: 'altitude' },
-      { claim: A('KMN', 30), reason: 'angle-sum', why: 'במשולש KMN: ∢KMN = 180° - 90° - 60° = 30°.', claimChips: [A('KMN', 30), A('KMN', 60), A('LMN', 30)] },
+      { claim: A('KMN', 30), reason: 'angle-sum', why: 'במשולש KMN: ∢KMN = 180° − 90° − 60° = 30°.', claimChips: [A('KMN', 30), A('KMN', 60), A('LMN', 30)] },
     ] },
     { label: 'ב', kind: 'num', given: 'KL = 20.', facts: [val(seg('KL'), 20)],
       ask: 'חשבו את KN.', of: seg('KN'), answer: 5, unit: '',

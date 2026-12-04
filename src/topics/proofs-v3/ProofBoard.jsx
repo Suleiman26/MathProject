@@ -14,11 +14,11 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Figure, { marksOfClaims } from './Figure.jsx';
 import { MathText, Claim, IcBulb, IcNext, IcDown, IcCheck, IcClose, IcPen, TriSign } from './ui.jsx';
-import { text, same, eq, seg, ang, cong, bis, median, alt, mid, shape } from './model/claims.js';
+import { text, same, eq, seg, ang, cong, sim, bis, median, alt, mid, shape, half, val, ratio, gt } from './model/claims.js';
 import { justifies } from './model/logic.js';
 import { classifyClaim, classifyReason, AFTER, escalates, fillSent } from './model/mistakes.js';
 import { GROUPS, CONGRUENCE } from './model/reasons.js';
-import { stagesOf, rowsOf, eligible, knownFor, marksFor, lookOf, whyOf, askOf, planOf, claimChipsOf, reasonChipsOf, THEOREM_OF, planChoicesOf, keyTheorems } from './model/problem.js';
+import { stagesOf, rowsOf, eligible, knownFor, marksFor, lookOf, whyOf, askOf, planOf, claimChipsOf, reasonChipsOf, THEOREM_OF, planChoicesOf, keyTheorems, valuesIn, shuffled } from './model/problem.js';
 import { segKey, angKey } from '../proofs/core.js';
 import { valuesOfCalc } from './model/calc.js';
 
@@ -27,13 +27,14 @@ const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect
 /** The full wording of a reason, the two halves in two colours. */
 export function Wording({ card, small }) {
   if (!card) return null;
-  if (card.if) return <span className={`pv3-word${small ? ' is-small' : ''}`}><span className="pv3-if"><MathText s={card.if} /></span> <span className="pv3-then"><MathText s={card.then} /></span></span>;
+  // `oneColour`: a definition / a subject-first sentence where the אם / אז split falls in the wrong place (B1, G2–G4)
+  if (card.if && !card.oneColour) return <span className={`pv3-word${small ? ' is-small' : ''}`}><span className="pv3-if"><MathText s={card.if} /></span> <span className="pv3-then"><MathText s={card.then} /></span></span>;
   return <span className={`pv3-word${small ? ' is-small' : ''}`}><MathText s={card.full} /></span>;
 }
 
 /** Hint 2 in place (thinking.md §B: the wording sits where it is used): the card's name, its full wording, a small
     drawing with only its pattern, and a link to the whole card in the sheet. Also used by the calculation screen. */
-export function HelpStrip({ card, onOpenCard, onClose }) {
+export function HelpStrip({ card, onOpenCard, onClose, lit = null }) {
   if (!card) return null;
   return (
     <div className="pv3-help" role="note" aria-label={`הכלי: ${card.short}`}>
@@ -42,7 +43,7 @@ export function HelpStrip({ card, onOpenCard, onClose }) {
         {onClose && <button type="button" className="pv3-help-x" onClick={onClose} aria-label="לסגור את הכלי"><IcClose /></button>}
       </div>
       {card.group === 'written'
-        ? <p className="pv3-help-w">זה כתוב בשאלה — מסומן למעלה, בנתון.</p>
+        ? <p className="pv3-help-w">{lit ? <>בנתון כתוב: <b><MathText s={lit} /></b></> : 'זה כתוב בשאלה — בנתון.'}</p>
         : <p className="pv3-help-w"><Wording card={card} small /></p>}
       {card.fig && <div className="pv3-help-fig"><Figure fig={card.fig} marks={marksOfClaims(card.fig, card.marks || [])} values={valuesOfCalc({ marks: card.marks || [] }, card.fig)} label={`ציור: ${card.short}`} compact /></div>}
       {card.group !== 'written' && onOpenCard && <button type="button" className="pv3-link" onClick={() => onOpenCard(card.id)}>לכרטיס המלא</button>}
@@ -59,12 +60,13 @@ function GivenText({ s, lit }) {
 
 export default function ProofBoard({ problem, mode, R, chapter, lesson = null, whyRow = -1, whyChoices = [], fold = false, onOpenCard, onDone, doneLabel = 'הבא', title = null }) {
   const p = problem, fig = p.fig;
+  fold = fold || !!(chapter && chapter.grade >= 9);      // grade 9: a finished stage folds into one line (thinking.md §E)
   const stages = useMemo(() => stagesOf(p), [p]);
   const rows = useMemo(() => rowsOf(p), [p]);
   const fixed = mode === 'reasons' || mode === 'last2' || mode === 'chips';
   const free = mode === 'alone' || mode === 'exam' || mode === 'master';
   const theorem = THEOREM_OF(p);
-  const planChoices = useMemo(() => (mode === 'alone' ? planChoicesOf(p, chapter, lesson) : []), [p, chapter, lesson, mode]);
+  const planChoices = useMemo(() => (mode === 'alone' ? planChoicesOf(p, chapter, lesson, R) : []), [p, chapter, lesson, mode, R]);
   const askPlan = mode === 'alone' && planChoices.length >= 2;
   const whyFirst = mode === 'example' && whyRow === 0;
 
@@ -121,7 +123,9 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     return () => ro.disconnect();
   }, [phase === 'end']); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const finished = done.length === rows.length;
+  // the proof is done when every line is written — or, in לבד / the exam, when its goal (the last line) is written by
+  // a valid shorter way ("KL = KM" straight from two equal angles)
+  const finished = done.length === rows.length || (free && done.includes(rows.length - 1));
   // keep the line being worked on in view, above the thumb zone (the example: the strip with its wording)
   const tableRef = useRef(null);
   useEffect(() => {
@@ -129,8 +133,19 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     const strip = mode === 'example' && phase !== 'why' ? t.parentElement && t.parentElement.querySelector('.pv3-strip') : null;
     // hint 2's strip, when open, is what must be seen (one scroll only: a second smooth scroll would cancel the first)
     const el = (help && helpRef.current) || strip || t.querySelector('.pv3-row.is-active') || t.querySelector('.pv3-row.is-strip');
-    if (el && el.scrollIntoView && (help || done.length > (mode === 'example' ? 1 : 0) || phase === 'why')) { try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* old browsers */ } }
+    // the first line asked in משלימים may open under the chips: lift it too (only when it really is hidden)
+    const hidden = () => { const th = thumbRef.current; return !!(el && th && el.getBoundingClientRect().bottom > th.getBoundingClientRect().top - 8); };
+    if (el && el.scrollIntoView && (help || done.length > (mode === 'example' ? 1 : 0) || phase === 'why' || ((mode === 'reasons' || mode === 'last2') && hidden()))) { try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch { /* old browsers */ } }
   }, [done.length, phase, pending, fb, thumbH, help]); // eslint-disable-line react-hooks/exhaustive-deps
+  // "איזה משפט?": the question's chips must not cover the bottom of the drawing (a long given pushes it down)
+  useEffect(() => {
+    if (phase !== 'plan' || !thumbH || !topRef.current || !thumbRef.current) return;
+    const st = topRef.current.querySelector('.pv3-stage');
+    if (!st) return;
+    const r = st.getBoundingClientRect(), gap = r.bottom - thumbRef.current.getBoundingClientRect().top + 8;
+    const room = r.top - (topH || 60) - 8;
+    if (gap > 0 && room > 0) { try { window.scrollBy({ top: Math.min(gap, room), behavior: 'smooth' }); } catch { window.scrollBy(0, Math.min(gap, room)); } }
+  }, [phase, thumbH]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const known = (list = done) => [...(p.facts || []), ...list.map((i) => rows[i].claim)];
   const stageOfRow = (i) => rows[i].si;
@@ -156,7 +171,8 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     setTries(n);
     if (n >= AFTER.show && row) { showLine(row, t); return; }
     setFb({ tone: 'warn', text: t });
-    if (n >= AFTER.tool && row && row.reason && R[row.reason]) { setHint((h) => Math.max(h, 2)); setHelp(row.reason); }
+    // the help that opens by itself is help too: it counts as a hint (the master question's "no hints" rule)
+    if (n >= AFTER.tool && row && row.reason && R[row.reason]) { if (hint < 2) stats.current.hints += 1; setHint((h) => Math.max(h, 2)); setHelp(row.reason); }
   };
   function writeLine(row, reasonId, how) {
     const next = [...done, row.i];
@@ -219,8 +235,12 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
 
   /* ── plan ("איזה משפט?") ───────────────────────────────────────────── */
   function pickPlan(id) {
-    if (id === theorem) { setPlan(id); setPhase('claim'); resetLine(); setFb({ tone: 'ok', text: `נכון! ${R[id].plain}` }); return; }
+    if (id === theorem) { setPlan(id); setPhase('claim'); resetLine(); setFb({ tone: 'ok', text: `נכון! משתמשים ב**${R[id].short}**.` }); return; }
     const ci = rows.findIndex((r) => r.reason === theorem);
+    // another theorem that really proves the key line (∢PQS = ∢PRT by "זוויות צמודות" too): right as well
+    if (ci >= 0 && justifies(id, rows[ci].claim, knownFor(p, rows.slice(0, ci).map((r) => r.i)), fig, p.facts || [])) {
+      setPlan(id); setPhase('claim'); resetLine(); setFb({ tone: 'ok', text: `נכון! גם **${R[id].short}** מוכיח כאן את השורה החשובה.` }); return;
+    }
     const c = CONGRUENCE.includes(id) && isCong
       ? classifyReason(id, rows[ci].claim, { fig, known: known(rows.slice(0, ci).map((r) => r.i)), facts: p.facts, R })
       : { text: fillSent('plan', { r: R[id].short }) };
@@ -234,19 +254,23 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
   function tryClaim(claim) {
     setChooser(null);
     const remaining = rows.filter((r) => !done.includes(r.i));
-    const hasMarks = marks.length > 0;
+    const hasMarks = marks.some((m) => m.type !== 'tri');      // tints are not "marks" to look at
     if (fixed) {
       const row = target;
       if (same(claim, row.claim, fig)) { acceptClaim(row); return; }
-      const c = classifyClaim(claim, { fig, goal: goalNow, done: done.map((i) => rows[i].claim), rows: remaining.filter((r) => r.i !== row.i).map((r) => r.claim), target: row.claim, focusReason: row.reason, wrong: row.wrong || {}, marks: hasMarks });
+      const c = classifyClaim(claim, { fig, goal: goalNow, done: done.map((i) => rows[i].claim), rows: remaining.filter((r) => r.i !== row.i).map((r) => r.claim), target: row.claim, focusReason: row.reason, wrong: row.wrong || {}, marks: hasMarks, facts: p.facts || [] });
       mistake(c.text, row, c.kind);
       return;
     }
     const el = eligible(p, done);
     const hitRow = el.find((r) => same(r.claim, claim, fig));
     if (hitRow) { acceptClaim(hitRow); return; }
+    // the goal by a shorter honest way: a reason of the chapter proves it from what is known now
+    const last = rows[rows.length - 1];
+    if (last.si === curStage && !done.includes(last.i) && same(last.claim, claim, fig)
+      && (chapter.reasons || []).some((id) => id !== 'given' && R[id] && justifies(id, claim, known(done), fig, p.facts || []))) { acceptClaim(last); return; }
     const focus = target;
-    const c = classifyClaim(claim, { fig, goal: goalNow, done: done.map((i) => rows[i].claim), rows: remaining.map((r) => r.claim), target: focus && focus.claim, focusReason: focus && focus.reason, wrong: (focus && focus.wrong) || {}, marks: hasMarks });
+    const c = classifyClaim(claim, { fig, goal: goalNow, done: done.map((i) => rows[i].claim), rows: remaining.map((r) => r.claim), target: focus && focus.claim, focusReason: focus && focus.reason, wrong: (focus && focus.wrong) || {}, marks: hasMarks, facts: p.facts || [] });
     // a true line that has to wait for the lines it needs: say so
     const waits = c.kind === 'unknown' && remaining.some((r) => same(r.claim, claim, fig));
     mistake(waits ? 'נכון, אבל עוד מוקדם: קודם כותבים את השורות שמהן זה נובע.' : c.text, focus, c.kind);
@@ -267,7 +291,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     if (ok) {
       writeLine(row, id);
       setPhase('next');
-      setFb({ tone: 'ok', text: `נכון! ${whyOf(p, row, R)}` });
+      setFb({ tone: 'ok', text: `נכון! ${whyOf(p, row, R, id)}` });
       return;
     }
     mistake(classifyReason(id, row.claim, { fig, known: known(done), facts: p.facts || [], R }).text, row, 'reason');
@@ -306,28 +330,34 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     setChooser(null); setFb(null);
     setSel((cur) => {
       if (kind === 'tri') { if (cur.length >= 6) return [id]; return [...cur, id]; }
+      // a ratio taps sides in order (top, bottom, top, bottom…) — the same side may come twice (AD/AC = AC/AB)
+      if (kind === 'ratio') { if (cur.length >= 6) return [id]; return [...cur, id]; }
+      if (kind === 'shape') { if (cur.includes(id)) return cur.filter((x) => x !== id); if (cur.length >= 4) return [id]; return [...cur, id]; }
       if (cur.includes(id)) return cur.filter((x) => x !== id);
       if (cur.length >= 2) return [id];
       return [...cur, id];
     });
   }
   const tris = fig.tris.map((t) => t.join(''));
-  // a side / an angle that belongs to both triangles: offered as "AD = AD"
+  // a side / an angle that belongs to two of the drawing's triangles: offered as "AD = AD" (also when the drawing has
+  // more triangles than the two that share it — the kite's four)
   const self = useMemo(() => {
-    if (sel.length !== 1 || !partIndex[sel[0]]) return null;
+    if (sel.length !== 1 || !partIndex[sel[0]] || kind === 'ratio') return null;
     const x = partIndex[sel[0]];
-    if (x.kind === 'seg' && tris.length >= 2 && tris.every((t) => [...x.name].every((q) => t.includes(q)))) return eq(seg(x.name), seg(x.name));
+    if (x.kind === 'seg' && tris.filter((t) => [...x.name].every((q) => t.includes(q))).length >= 2) return eq(seg(x.name), seg(x.name));
     if (x.kind === 'ang' && tris.length >= 2) {
       const v = x.part.v, k = angKey(fig, x.part);
-      const names = fig.tris.map((t) => (t.includes(v) ? `${t.filter((q) => q !== v)[0]}${v}${t.filter((q) => q !== v)[1]}` : null));
-      if (names.every((nm) => nm && angKey(fig, { v, r: [nm[0], nm[2]] }) === k)) return eq(ang(names[0]), ang(names[1]));
+      const names = fig.tris.filter((t) => t.includes(v)).map((t) => `${t.filter((q) => q !== v)[0]}${v}${t.filter((q) => q !== v)[1]}`)
+        .filter((nm) => { try { return angKey(fig, { v, r: [nm[0], nm[2]] }) === k; } catch { return false; } });
+      if (names.length >= 2) return eq(ang(names[0]), ang(names[1]));
     }
     return null;
-  }, [sel, partIndex, fig, tris]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sel, partIndex, fig, tris, kind]); // eslint-disable-line react-hooks/exhaustive-deps
   // lines that are not an equality (fix-list 6/10): "AD חוצה את ∢BAC", "AD תיכון לצלע BC", "AD גובה לצלע BC",
-  // "M אמצע KL" from ONE tapped side, "△ABC שווה שוקיים (הראש A)" from three tapped corners. Offered only when the
-  // proof has a line of that kind, and always every kind of it (never just the right one).
+  // "M אמצע KL" from ONE tapped side; a shape from its corners ("צורה"). Offered only when the proof has a line of that
+  // kind, and then every kind of its family (bisector / median / altitude together: never just the right one).
   const lineKinds = useMemo(() => new Set(rows.map((r) => r.claim.k)), [rows]);
+  const cevians = ['bis', 'median', 'alt'].some((k) => lineKinds.has(k));
   const fromSide = useMemo(() => {
     if (kind !== 'seg' || sel.length !== 1 || !partIndex[sel[0]]) return [];
     const s = partIndex[sel[0]].name, out = [];
@@ -337,29 +367,63 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
         const at = l.indexOf(F);
         if (at <= 0 || at >= l.length - 1 || l.includes(V)) continue;
         const B = l[0], C = l[l.length - 1];
-        if (lineKinds.has('bis')) out.push(bis(V + F, B + V + C));
-        if (lineKinds.has('median')) out.push(median(V + F, V + B + C));
-        if (lineKinds.has('alt')) out.push(alt(V + F, V + B + C));
+        if (cevians) out.push(bis(V + F, B + V + C), median(V + F, V + B + C), alt(V + F, V + B + C));
       }
     }
     if (lineKinds.has('mid')) for (const l of lines) if ((l[0] === s[0] && l[l.length - 1] === s[1]) || (l[0] === s[1] && l[l.length - 1] === s[0])) for (const M of l.slice(1, -1)) out.push(mid(M, s));
     const seen = new Set();
-    return out.filter((c) => { const t = text(c); if (seen.has(t)) return false; seen.add(t); return true; }).slice(0, 3);
-  }, [kind, sel, partIndex, fig, lineKinds]);
+    return out.filter((c) => { const t = text(c); if (seen.has(t)) return false; seen.add(t); return true; }).slice(0, 4);
+  }, [kind, sel, partIndex, fig, lineKinds, cevians]);
+  // half / value lines (fix-list 29): two sides → "AB = ½CD" both ways; one side or angle → its value, one of the
+  // numbers the problem writes (never only the right one)
+  const extraChips = useMemo(() => {
+    const ps = sel.map((id) => partIndex[id]).filter(Boolean);
+    const out = [];
+    if (kind === 'seg' && ps.length === 2 && lineKinds.has('half')) out.push(half(seg(ps[0].name), seg(ps[1].name)), half(seg(ps[1].name), seg(ps[0].name)));
+    // "greater than" (fix-list 34): two sides or two angles → both ways
+    if ((kind === 'seg' || kind === 'ang') && ps.length === 2 && lineKinds.has('gt')) { const T = kind === 'seg' ? seg : ang; out.push(gt(T(ps[0].name), T(ps[1].name)), gt(T(ps[1].name), T(ps[0].name))); }
+    if ((kind === 'seg' || kind === 'ang') && ps.length === 1 && lineKinds.has('val')) {
+      const t = kind === 'seg' ? 'seg' : 'ang';
+      if (rows.some((r) => r.claim.k === 'val' && r.claim.x.t === t)) for (const v of valuesIn(p, t).slice(0, 3)) out.push(val(t === 'seg' ? seg(ps[0].name) : ang(ps[0].name), v.v, v.u || (t === 'ang' ? '°' : '')));
+    }
+    return out;
+  }, [kind, sel, partIndex, lineKinds, rows, p]);
+  // "צורה": three corners → the triangle is isosceles (which apex?); four corners → the quadrilateral's kind
+  const shapeKinds = useMemo(() => [...new Set(rows.filter((r) => r.claim.k === 'shape' && r.claim.p.length === 4).map((r) => r.claim.kind))], [rows]);
   const fromCorners = useMemo(() => {
-    if (kind !== 'tri' || sel.length !== 3 || !lineKinds.has('shape')) return [];
+    if (kind !== 'shape' || sel.length < 3) return [];
     const n = sel.map((id) => partIndex[id] && partIndex[id].name);
-    if (n.some((x) => !x) || new Set(n).size < 3) return [];
-    return n.map((apex) => shape('isosceles', n.join(''), apex));
-  }, [kind, sel, partIndex, lineKinds]);
+    if (n.some((x) => !x) || new Set(n).size < n.length) return [];
+    if (n.length === 3) return rows.some((r) => r.claim.k === 'shape' && r.claim.p.length === 3) ? n.map((apex) => shape('isosceles', n.join(''), apex)) : [];
+    const ks = [...shapeKinds, ...['kite', 'parallelogram', 'trapezoid'].filter((k) => !shapeKinds.includes(k))].slice(0, 3);
+    return shapeKinds.length ? ks.map((k) => shape(k, n.join(''))) : [];
+  }, [kind, sel, partIndex, rows, shapeKinds]);
+  // two triangles: congruent (≅) or similar (∼) — what this proof writes; both kinds → the student chooses
+  const triRels = useMemo(() => ['cong', 'sim'].filter((k) => lineKinds.has(k)), [lineKinds]);
   const preview = useMemo(() => {
     const ps = sel.map((id) => partIndex[id]).filter(Boolean);
     if (kind === 'seg' && ps.length === 2) return eq(seg(ps[0].name), seg(ps[1].name));
     if (kind === 'ang' && ps.length === 2) return eq(ang(ps[0].name), ang(ps[1].name));
-    if (kind === 'tri' && ps.length === 6) return cong(ps.slice(0, 3).map((x) => x.name).join(''), ps.slice(3).map((x) => x.name).join(''));
+    if (kind === 'tri' && ps.length === 6 && triRels.length < 2) {
+      const a = ps.slice(0, 3).map((x) => x.name).join(''), b = ps.slice(3).map((x) => x.name).join('');
+      return triRels[0] === 'sim' ? sim(a, b) : cong(a, b);
+    }
+    if (kind === 'ratio' && (ps.length === 4 || ps.length === 6)) { const pr = []; for (let i = 0; i < ps.length; i += 2) pr.push([ps[i].name, ps[i + 1].name]); return ratio(pr); }
     return null;
-  }, [sel, kind, partIndex]);
-  const triDraft = kind === 'tri' ? (() => { const n = sel.map((id) => partIndex[id] && partIndex[id].name); const a = n.slice(0, 3).join('').padEnd(3, '_'), b = n.slice(3).join('').padEnd(3, '_'); return `△${a} ≅ △${b}`; })() : null;
+  }, [sel, kind, partIndex, triRels]);
+  const triBoth = useMemo(() => {
+    const ps = sel.map((id) => partIndex[id]).filter(Boolean);
+    if (kind !== 'tri' || ps.length !== 6 || triRels.length < 2) return [];
+    const a = ps.slice(0, 3).map((x) => x.name).join(''), b = ps.slice(3).map((x) => x.name).join('');
+    return [cong(a, b), sim(a, b)];
+  }, [sel, kind, partIndex, triRels]);
+  const draft = (() => {
+    const n = sel.map((id) => partIndex[id] && partIndex[id].name);
+    if (kind === 'tri') { const a = n.slice(0, 3).join('').padEnd(3, '_'), b = n.slice(3).join('').padEnd(3, '_'); return `△${a} ${triRels.length === 1 && triRels[0] === 'sim' ? '∼' : triRels.length === 2 ? '?' : '≅'} △${b}`; }
+    if (kind === 'ratio') { const x = [0, 1, 2, 3].map((i) => n[i] || '__'); return `${x[0]}/${x[1]} = ${x[2]}/${x[3]}`; }
+    if (kind === 'shape') return n.length ? n.join('') : null;
+    return null;
+  })();
 
   /* ── what the drawing shows ────────────────────────────────────────── */
   const focus = useMemo(() => {
@@ -371,7 +435,9 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     if (pending != null) return lookOf(p, rows[pending]);
     return [];
   }, [hint, target, mode, stripRow, pending, finished, p, rows, phase, whyRow]);
-  const tapMode = free && phase === 'claim' && (kind === 'seg' ? 'seg' : kind === 'ang' ? 'ang' : kind === 'tri' ? 'pt' : null);
+  const tapMode = free && phase === 'claim' && (kind === 'seg' || kind === 'ratio' ? 'seg' : kind === 'ang' ? 'ang' : kind === 'tri' || kind === 'shape' ? 'pt' : null);
+  // the given numbers on the drawing (∢A = 30°), and a written line's number once it is written
+  const values = useMemo(() => valuesOfCalc({ marks: [...(p.facts || []), ...done.map((i) => rows[i].claim).filter((c) => c.k === 'val')] }, fig), [p, fig, done, rows]);
 
   /* ── words ─────────────────────────────────────────────────────────── */
   const now = (() => {
@@ -384,13 +450,19 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     if (kind === 'seg') return 'נוגעים בציור בשתי צלעות שוות.';
     if (kind === 'ang') return 'נוגעים בציור בשתי זוויות שוות.';
     if (kind === 'tri') return 'נוגעים בקודקודים לפי הסדר: משולש אחד, ואז השני.';
+    if (kind === 'ratio') return 'נוגעים בצלעות לפי הסדר: מונה, מכנה, ואז מונה ומכנה של השבר השני.';
+    if (kind === 'shape') return 'נוגעים בקודקודים של הצורה, לפי הסדר.';
     if (kind === 'list') return 'בוחרים את הטענה מהרשימה.';
     return 'כותבים את הטענה הבאה: מה משווים?';
   })();
 
-  const toolCard = plan || (lesson && lesson.theorem) || null;
-  const keys = keyTheorems(chapter).filter((id) => R[id]);
-  const ownReasons = (chapter.reasons || []).filter((id) => id !== 'given' && R[id]).slice(0, 4);
+  // the tool pill: in לבד / the exam never ONE theorem the student has not chosen (only the plan they picked); in
+  // משלימים the problem's own theorem first (a lesson may teach three)
+  const toolCard = free ? plan : (p.theorem || (lesson && lesson.theorem) || null);
+  const used = mode === 'exam' || mode === 'master' ? rows.map((r) => r.reason).filter((id) => R[id] && R[id].group === 'theorem') : [];
+  const keys = [...new Set([...keyTheorems(chapter, R), ...used])].filter((id) => R[id]);
+  const intro = (lesson && lesson.introduces) || [];
+  const ownReasons = [...intro, ...(chapter.reasons || [])].filter((id, i, a) => a.indexOf(id) === i && id !== 'given' && R[id] && R[id].group !== 'theorem' && R[id].group !== 'follows');
   const stageTitle = (s) => s.title;
   const rowNo = (i) => done.indexOf(i) + 1;
   const planOne = planOf(p);
@@ -420,9 +492,12 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
               <table className="pv3-note-tb">
                 <thead><tr><th scope="col">טענה</th><th scope="col">נימוק</th></tr></thead>
                 <tbody>
+                  {(s.carry || []).map((x, k) => <tr key={`c${k}`} className="is-carry"><td><Claim c={x.claim} /></td><td><b><MathText s={x.from} /></b></td></tr>)}
                   {done.filter((i) => stageOfRow(i) === si).map((i) => {
                     const r = rows[i], rid = chosen[i] || r.reason, c = R[rid];
-                    return <tr key={i}><td><Claim c={r.claim} /></td><td><b>{c.short}</b>{c.group !== 'written' && <span className="pv3-note-full"><MathText s={c.full} /></span>}</td></tr>;
+                    // the work behind a one-line theorem (two sums for "זווית חיצונית"): what a teacher wants to see
+                    const work = rid === r.reason ? r.work : r.by && r.by[rid] && r.by[rid].work;
+                    return <tr key={i}><td><Claim c={r.claim} />{work && <span className="pv3-note-work"><MathText s={work} /></span>}</td><td><b>{c.short}</b>{c.group !== 'written' && <span className="pv3-note-full"><MathText s={c.full} /></span>}</td></tr>;
                   })}
                 </tbody>
               </table>
@@ -469,7 +544,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
       </button>
 
       <div className="pv3-stage">
-        <Figure fig={fig} marks={marks} focus={focus} tap={tapMode} selected={sel} onTap={onTap} label={`הציור: ${p.given}`} nameOf={(id) => partIndex[id] && partIndex[id].name} />
+        <Figure fig={fig} marks={marks} focus={focus} values={values} tap={tapMode} selected={sel} onTap={onTap} label={`הציור: ${p.given}`} nameOf={(id) => partIndex[id] && partIndex[id].name} />
       </div>
 
       <p className="pv3-now" aria-live="polite"><b>מה עושים עכשיו: </b>{now}</p>
@@ -491,6 +566,13 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
                   ? <button type="button" className="pv3-fold" onClick={() => setOpenStage(si)}><IcCheck /><b>{s.title}</b><Claim c={s.goal} /></button>
                   : <p className="pv3-stage-t">{s.title}</p>
               )}
+              {!folded && si <= curStage && (s.carry || []).map((x, k) => (
+                <div key={`c${k}`} role="row" className="pv3-row is-carry">
+                  <span className="pv3-n" aria-hidden="true">·</span>
+                  <span role="cell" className="pv3-claim"><Claim c={x.claim} /></span>
+                  <span role="cell" className="pv3-reason"><span className="pv3-rchip is-static"><MathText s={x.from} /></span></span>
+                </div>
+              ))}
               {!folded && lines.map((i) => {
                 const r = rows[i], isDone = done.includes(i), isPend = pending === i;
                 const showClaim = isDone || isPend || mode === 'reasons';
@@ -525,7 +607,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
         })}
       </div>
 
-      {helpCard && <div ref={helpRef} className="pv3-help-wrap"><HelpStrip card={helpCard} onOpenCard={onOpenCard} onClose={() => setHelp(null)} /></div>}
+      {helpCard && <div ref={helpRef} className="pv3-help-wrap"><HelpStrip card={helpCard} lit={help === 'given' && target ? text(target.claim) : null} onOpenCard={onOpenCard} onClose={() => setHelp(null)} /></div>}
       {stripRow != null && done.includes(stripRow) && R[chosen[stripRow] || rows[stripRow].reason] && (
         <div className="pv3-strip" aria-live="polite">
           <p className="pv3-strip-h"><b>{R[chosen[stripRow] || rows[stripRow].reason].short}</b>{R[chosen[stripRow] || rows[stripRow].reason].group === 'written' ? ' — כתוב בשאלה.' : ''}</p>
@@ -544,7 +626,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
         {mode === 'example' && phase === 'why' && (
           <div className="pv3-ask">
             <p className="pv3-ask-q">למה מותר לכתוב <Claim c={rows[whyRow].claim} />?</p>
-            <div className="pv3-chips is-two" role="group" aria-label="נימוקים">{whyChoices.map((id) => <button key={id} type="button" className="pv3-chip" onClick={() => answerWhy(id)}>{R[id].short}</button>)}</div>
+            <div className="pv3-chips is-two" role="group" aria-label="נימוקים">{shuffled(whyChoices, `${p.id}:why`).map((id) => <button key={id} type="button" className="pv3-chip" onClick={() => answerWhy(id)}>{R[id].short}</button>)}</div>
           </div>
         )}
         {phase === 'plan' && (
@@ -573,20 +655,23 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
               </div>
             ) : kind === 'list' ? (
               <div className="pv3-chips" role="group" aria-label="טענות">
-                {target && claimChipsOf(p, target, 4).map((c) => <button key={text(c)} type="button" className="pv3-chip is-math" onClick={() => tryClaim(c)}><Claim c={c} /></button>)}
+                {target && claimChipsOf(p, target, 4, { noLater: true, also: eligible(p, done).filter((r) => r.i !== target.i).map((r) => r.claim) }).map((c) => <button key={text(c)} type="button" className="pv3-chip is-math" onClick={() => tryClaim(c)}><Claim c={c} /></button>)}
+                <button type="button" className="pv3-link" onClick={() => { setKind(null); setFb(null); }}>חזרה לציור</button>
               </div>
             ) : (
               <div className="pv3-chips is-kinds" role="group" aria-label="מה משווים?">
-                {[['seg', 'צלעות'], ['ang', 'זוויות'], ['tri', 'משולשים'], ['list', 'מרשימה']].map(([k, he]) => (
+                {[['seg', 'צלעות'], ['ang', 'זוויות'], ['tri', 'משולשים'], ...(lineKinds.has('ratio') ? [['ratio', 'יחס']] : []), ...(lineKinds.has('shape') ? [['shape', 'צורה']] : []), ['list', 'מרשימה']].map(([k, he]) => (
                   <button key={k} type="button" className={`pv3-chip${kind === k ? ' is-on' : ''}`} aria-pressed={kind === k} onClick={() => { setKind(k); setSel([]); setChooser(null); setFb(null); }}>{he}</button>
                 ))}
               </div>
             )}
-            {(kind === 'seg' || kind === 'ang' || kind === 'tri') && (
+            {(kind === 'seg' || kind === 'ang' || kind === 'tri' || kind === 'ratio' || kind === 'shape') && (
               <div className="pv3-preview">
-                <span className="pv3-preview-c">{preview ? <Claim c={preview} /> : kind === 'tri' ? <MathText s={triDraft} /> : sel.length === 1 ? <MathText s={`${kind === 'ang' ? '∢' : ''}${partIndex[sel[0]] ? partIndex[sel[0]].name : ''} = …`} /> : <span className="pv3-muted">{kind === 'seg' ? 'נוגעים בצלע' : kind === 'ang' ? 'נוגעים בזווית' : 'נוגעים בקודקוד'}</span>}</span>
+                {/* the draft is maths: one left-to-right island ("△ABC ≅ △___" never flips) */}
+                <span className="pv3-preview-c">{preview ? <Claim c={preview} /> : draft && (kind !== 'shape' || sel.length) ? <bdi dir="ltr" className="pv3-m pv3-draft">{draft}</bdi> : sel.length === 1 ? <MathText s={`${kind === 'ang' ? '∢' : ''}${partIndex[sel[0]] ? partIndex[sel[0]].name : ''} = …`} /> : <span className="pv3-muted">{kind === 'seg' ? 'נוגעים בצלע' : kind === 'ang' ? 'נוגעים בזווית' : kind === 'ratio' ? 'נוגעים בצלע' : 'נוגעים בקודקוד'}</span>}</span>
                 {self && !preview && <button type="button" className="pv3-chip is-math is-self" onClick={() => tryClaim(self)}><Claim c={self} /><small>בשני המשולשים</small></button>}
-                {!preview && [...fromSide, ...fromCorners].map((c) => <button key={text(c)} type="button" className="pv3-chip is-math is-self" onClick={() => tryClaim(c)}><Claim c={c} /></button>)}
+                {!preview && [...fromSide, ...fromCorners, ...triBoth].map((c) => <button key={text(c)} type="button" className="pv3-chip is-math is-self" onClick={() => tryClaim(c)}><Claim c={c} /></button>)}
+                {extraChips.map((c) => <button key={text(c)} type="button" className="pv3-chip is-math is-self" onClick={() => tryClaim(c)}><Claim c={c} /></button>)}
                 {(sel.length > 0 || kind === 'list') && <button type="button" className="pv3-link" onClick={() => { setSel([]); setChooser(null); }}>לנקות</button>}
               </div>
             )}

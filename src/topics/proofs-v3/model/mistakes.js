@@ -2,9 +2,10 @@
    Pure. Kinds: goal · unknown (true, not known yet) · reason (right claim, wrong reason) · notBetween / missing (the
    theorem's conditions are not there) · order (vertex order) · false (not true in this drawing) · done (already written).
    `**…**` in a sentence is bold. */
-import { same, sameTrisOtherOrder, text } from './claims.js';
+import { same, sameTrisOtherOrder, text, termText, eq } from './claims.js';
 import { holds } from './geo-check.js';
-import { congConditions, corresponds } from './logic.js';
+import { congConditions, corresponds, pairsOf } from './logic.js';
+const safeSame = (a, b, fig) => { try { return same(eq(a, a), eq(b, b), fig); } catch { return false; } };
 
 export const SENT = {
   goal: 'את זה עוד לא יודעים — זה מה שצריך להוכיח.',
@@ -28,7 +29,11 @@ export const SENT = {
   'mix.sideNotAngle': 'זו **צלע**, לא זווית: צלעות מתאימות במשולשים חופפים.',
   'mix.angleNotSide': 'זו **זווית**, לא צלע: זוויות מתאימות במשולשים חופפים.',
   'mix.noCong': 'עוד לא הוכחנו שהמשולשים חופפים. קודם חפיפה — ורק אחר כך צלעות וזוויות מתאימות.',
-  plan: '{r} לא מתאים להוכחה הזו. מה כתוב בנתון, ומה צריך להוכיח?',
+  plan: 'המשפט "{r}" לא מתאים כאן. מה כתוב בנתון, ומה צריך להוכיח?',
+  orderSelf: 'הסדר חשוב: {a} משותף לשני המשולשים, ולכן הוא מתאים לעצמו. נסו שוב את סדר האותיות.',
+  // the given is a congruence / a similarity: the drawing has tints, no ticks — name the matching instead
+  falseCong: 'לא בדיוק: לפי סדר האותיות, {x} מתאימה ל־{y}.',
+  falseSim: 'בדמיון הצלעות לא שוות — יחס שווה יש רק בין צלעות **מתאימות**. בדקו לפי סדר האותיות מה מתאים למה.',
 };
 export const fillSent = (k, v = {}) => SENT[k].replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '');
 
@@ -59,11 +64,23 @@ export function classifyClaim(picked, ctx) {
   if (wrong[t] && SENT[wrong[t]]) return say(wrong[t]);
   if (done.some((d) => same(d, picked, fig))) return say('done');
   const twin = [target, ...rows, goal].filter(Boolean).find((r) => sameTrisOtherOrder(r, picked));
-  if (twin) return say('order', orderHint(twin, picked));
+  if (twin) { const h = orderHint(twin, picked); return h.a === h.b ? { kind: 'order', text: fillSent('orderSelf', h) } : say('order', h); }
   if (goal && same(goal, picked, fig)) return say('goal');
   if (rows.some((r) => same(r, picked, fig))) return say('unknown');
   let ok = false;
   try { ok = holds(fig, picked); } catch { ok = false; }
+  if (!ok) {
+    // a congruence in the given (no ticks on the drawing): which part matches the one picked
+    const g = [...(ctx.facts || []), ...done].find((x) => x.k === 'cong');
+    if (g && picked.k === 'eq' && (picked.x.t === 'seg' || picked.x.t === 'ang')) {
+      const { sides, angles } = pairsOf(g);
+      const m = [...sides, ...angles].map((e) => [e.x, e.y]).find(([a, b]) => termText(a) === termText(picked.x) || termText(b) === termText(picked.x)
+        || (fig && (safeSame(a, picked.x, fig) || safeSame(b, picked.x, fig))));
+      if (m) { const [a, b] = termText(m[0]) === termText(picked.x) || (fig && safeSame(m[0], picked.x, fig)) ? m : [m[1], m[0]]; return { kind: 'false', text: fillSent('falseCong', { x: termText(a), y: termText(b) }) }; }
+    }
+    // similarity: a ratio (or a side equality) that does not hold — there are no marks to look at
+    if ((picked.k === 'ratio' || (picked.k === 'eq' && picked.x.t === 'seg')) && [...(ctx.facts || []), ...done, ...rows, goal].some((x) => x && x.k === 'sim')) return { kind: 'false', text: fillSent('falseSim') };
+  }
   return say(ok ? 'unknown' : 'false');
 }
 

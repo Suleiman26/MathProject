@@ -69,9 +69,10 @@ export function valuesOfCalc(q, fig = q.fig, { solved = false } = {}) {
     try {
       if (x.t === 'ang') out.push({ kind: 'ang', part: angPart(fig, x.p), text: t, ask });
       else if (x.t === 'seg') out.push({ kind: 'seg', part: x.p, text: t, ask });
+      else if (x.t === 'area') out.push({ kind: 'area', part: [...x.p], text: t, ask });
     } catch { /* not on the drawing */ }
   };
-  for (const c of marksOfCalc(q)) if (c.k === 'val' && !(c.x.t === 'ang' && c.v === 90)) add(c.x, `${num(c.v)}${c.u || ''}`, false);
+  for (const c of marksOfCalc(q)) if (c.k === 'val' && !(c.x.t === 'ang' && c.v === 90)) add(c.x, `${c.x.t === 'area' ? 'S = ' : ''}${num(c.v)}${c.u || ''}`, false);
   if (q.of) add(q.of, solved ? answerText(q) : '?', !solved);
   return out;
 }

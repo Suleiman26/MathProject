@@ -97,7 +97,7 @@ const L1 = {
     { title: 'מהי זווית חיצונית?', fig: EXT_FIG,
       text: 'ממשיכים את הצלע BC מעבר ל־C, עד הנקודה D. נוצרת זווית מחוץ למשולש: ∢ACD.\nזו **זווית חיצונית** למשולש — זווית ה**צמודה** לזווית פנימית שלו (כאן ל־∢ACB).\nשתי הזוויות הפנימיות האחרות, ∢A ו־∢B, **אינן צמודות** לה: הן לא נוגעות בה.' },
     { title: 'שני דברים שכבר יודעים מכיתה ז׳', fig: EXT_FIG, marks: [val(ang('A'), 50, '°'), val(ang('B'), 70, '°'), val(ang('ACB'), 60, '°')],
-      text: '**סכום זוויות במשולש** הוא 180°. כאן: ∢ACB = 180° - 50° - 70° = 60°.\n**סכום זוויות צמודות** הוא 180°. ולכן: ∢ACD = 180° - 60° = 120°.\nושימו לב: 50° + 70° = 120°. בדיוק ∢ACD!' },
+      text: '**סכום זוויות במשולש** הוא 180°. כאן: ∢ACB = 180° − 50° − 70° = 60°.\n**סכום זוויות צמודות** הוא 180°. ולכן: ∢ACD = 180° − 60° = 120°.\nושימו לב: 50° + 70° = 120°. בדיוק ∢ACD!' },
     { title: 'המשפט', fig: EXT_FIG, marks: [val(ang('A'), 50, '°'), val(ang('B'), 70, '°'), val(ang('ACD'), 120, '°')],
       text: '**זווית חיצונית למשולש שווה לסכום הזוויות הפנימיות שאינן צמודות לה.**\nבציור: ∢ACD = ∢A + ∢B. זה נכון בכל משולש: ∢ACB משלימה ל־180° גם את ∢A + ∢B וגם את ∢ACD.\nבהוכחה ובחישוב כותבים את הנימוק: **זווית חיצונית למשולש**.' },
   ],
@@ -121,11 +121,11 @@ const L1 = {
       facts: [val(ang('A'), 50, '°'), val(ang('ACD'), 125, '°'), on('C', 'BD')],
       ask: 'חשבו את ∢B.', of: ang('B'), answer: 75, unit: '°',
       look: ['∢A', '∢B', '∢ACD'], lookAsk: 'הזווית החיצונית כבר ידועה: ∢ACD = ∢A + ∢B. מה חסר בסכום?',
-      wrong: { 55: 'זו ∢ACB (180° - 125°), הזווית הצמודה ל־∢ACD. מחפשים את ∢B.', 175: 'חיברתם. כאן הזווית החיצונית כבר ידועה: 125° = 50° + ∢B.' },
+      wrong: { 55: 'זו ∢ACB (180° − 125°), הזווית הצמודה ל־∢ACD. מחפשים את ∢B.', 175: 'חיברתם. כאן הזווית החיצונית כבר ידועה: 125° = 50° + ∢B.' },
       steps: [
         { text: '∢ACD = ∢A + ∢B', reason: 'exterior' },
         { text: '125° = 50° + ∢B', claim: val(ang('ACD'), 125, '°') },
-        { text: '∢B = 125° - 50° = 75°', claim: val(ang('B'), 75, '°') },
+        { text: '∢B = 125° − 50° = 75°', claim: val(ang('B'), 75, '°') },
       ] },
     { id: 'e1-p3', kind: 'enough', title: 'נכון או לא?', q: 'מישהו כתב: ∢ACD = ∢A + ∢ACB. זה נכון?', fig: P1_FIG,
       choices: ['כן', 'לא — ∢ACB צמודה ל־∢ACD, ולכן היא לא בסכום'], answer: 1, wrongText: 'בדקו: האם ∢ACB נוגעת ב־∢ACD?',
@@ -134,11 +134,11 @@ const L1 = {
       facts: [val(ang('KLN'), 140, '°'), val(ang('M'), 35, '°'), on('L', 'MN')],
       ask: 'חשבו את ∢K.', of: ang('K'), answer: 105, unit: '°',
       look: ['∢KLN', '∢M', '∢K'], lookAsk: 'הזווית החיצונית כאן היא ∢KLN. אילו שתי זוויות פנימיות לא נוגעות בה?',
-      wrong: { 40: 'זו ∢KLM (180° - 140°), הזווית הצמודה ל־∢KLN. מחפשים את ∢K.', 175: 'חיברתם. כאן הזווית החיצונית כבר ידועה: 140° = ∢K + 35°.' },
+      wrong: { 40: 'זו ∢KLM (180° − 140°), הזווית הצמודה ל־∢KLN. מחפשים את ∢K.', 175: 'חיברתם. כאן הזווית החיצונית כבר ידועה: 140° = ∢K + 35°.' },
       steps: [
         { text: '∢KLN זווית חיצונית ל־△KLM: ∢KLN = ∢K + ∢M', reason: 'exterior' },
         { text: '140° = ∢K + 35°', claim: val(ang('KLN'), 140, '°') },
-        { text: '∢K = 140° - 35° = 105°', claim: val(ang('K'), 105, '°') },
+        { text: '∢K = 140° − 35° = 105°', claim: val(ang('K'), 105, '°') },
       ] },
   ],
 };
@@ -180,7 +180,7 @@ const L2 = {
       rows: [
         { claim: eq(ang('ABE'), ang('ACD')), reason: 'given', why: 'כתוב בנתון.' },
         { claim: eq(ang('BAE'), ang('CAD')), reason: 'common-angle', why: '∢A היא זווית בשני המשולשים, ABE ו־ACD.' },
-        { claim: eq(ang('BEC'), ang('BDC')), reason: 'exterior', look: ['∢BEC', '∢BDC'], ask: 'מאיזה משולש ∢BEC היא זווית חיצונית? ו־∢BDC?',
+        { claim: eq(ang('BEC'), ang('BDC')), reason: 'exterior', look: ['∢BEC', '∢BDC'], ask: 'מאיזה משולש ∢BEC היא זווית חיצונית? ו־∢BDC?', work: '∢BEC = ∢A + ∢ABE, ∢BDC = ∢A + ∢ACD — הסכומים שווים.',
           why: '∢BEC זווית חיצונית ל־△ABE, ולכן היא ∢A + ∢ABE. ∢BDC זווית חיצונית ל־△ACD, ולכן היא ∢A + ∢ACD. שני הסכומים שווים.' },
       ],
     },
@@ -190,11 +190,11 @@ const L2 = {
       facts: [val(ang('ACD'), 115, '°'), val(ang('B'), 48, '°'), on('C', 'BD')],
       ask: 'חשבו את ∢A.', of: ang('A'), answer: 67, unit: '°',
       look: ['∢ACD', '∢B', '∢A'], lookAsk: '∢ACD זווית חיצונית. אילו שתי זוויות יחד שוות לה?',
-      wrong: { 65: 'זו ∢ACB (180° - 115°), הזווית הצמודה ל־∢ACD. מחפשים את ∢A.', 163: 'חיברתם. כאן הזווית החיצונית ידועה: 115° = ∢A + 48°.' },
+      wrong: { 65: 'זו ∢ACB (180° − 115°), הזווית הצמודה ל־∢ACD. מחפשים את ∢A.', 163: 'חיברתם. כאן הזווית החיצונית ידועה: 115° = ∢A + 48°.' },
       steps: [
         { text: '∢ACD = ∢A + ∢B', reason: 'exterior' },
         { text: '115° = ∢A + 48°', claim: val(ang('ACD'), 115, '°') },
-        { text: '∢A = 115° - 48° = 67°', claim: val(ang('A'), 67, '°') },
+        { text: '∢A = 115° − 48° = 67°', claim: val(ang('A'), 67, '°') },
       ] },
     { kind: 'num', id: 'u-k2', fig: K2_FIG, given: 'ב־△ABC: ∢B = ∢ACB ו־∢A = 40°. ממשיכים את BC מעבר ל־C עד D.',
       facts: [eq(ang('B'), ang('ACB')), val(ang('A'), 40, '°'), on('C', 'BD')],
@@ -202,7 +202,7 @@ const L2 = {
       look: ['∢A', '∢B', '∢ACB'], lookAsk: 'קודם: כמה ∢B? (∢B ו־∢ACB שוות, וסכום שלוש הזוויות 180°.)',
       wrong: { 70: 'זו ∢B (או ∢ACB). ∢ACD היא הזווית שבחוץ: ∢A + ∢B.', 140: '140° = ∢B + ∢ACB יחד. ∢ACD שווה ל־∢A + ∢B.' },
       steps: [
-        { text: '∢B + ∢ACB = 180° - 40° = 140°, והן שוות: ∢B = 70°', claim: val(ang('B'), 70, '°'), reason: 'angle-sum' },
+        { text: '∢B + ∢ACB = 180° − 40° = 140°, והן שוות: ∢B = 70°', claim: val(ang('B'), 70, '°'), reason: 'angle-sum' },
         { text: '∢ACD = ∢A + ∢B', reason: 'exterior' },
         { text: '∢ACD = 40° + 70° = 110°', claim: val(ang('ACD'), 110, '°') },
       ] },
@@ -214,7 +214,7 @@ const L2 = {
       rows: [
         { claim: eq(ang('AED'), ang('ABC')), reason: 'given', reasonChips: ['given', 'exterior', 'vertical'] },
         { claim: eq(ang('DAE'), ang('BAC')), reason: 'common-angle', reasonChips: ['common-angle', 'given', 'vertical'], why: '∢A היא זווית בשני המשולשים, ADE ו־ABC.' },
-        { claim: eq(ang('BDE'), ang('ACF')), reason: 'exterior', reasonChips: ['exterior', 'vertical', 'given'], ask: '∢BDE חיצונית לאיזה משולש? ו־∢ACF?',
+        { claim: eq(ang('BDE'), ang('ACF')), reason: 'exterior', reasonChips: ['exterior', 'vertical', 'given'], ask: '∢BDE חיצונית לאיזה משולש? ו־∢ACF?', work: '∢BDE = ∢A + ∢AED, ∢ACF = ∢A + ∢ABC — הסכומים שווים.',
           why: '∢BDE חיצונית ל־△ADE: היא ∢A + ∢AED. ∢ACF חיצונית ל־△ABC: היא ∢A + ∢ABC. הסכומים שווים.' },
       ] },
     { id: 'u-c2', fig: I_FIG, theorem: 'exterior', given: '∢ABC = ∢ACB. D על BC, ו־AD חוצה את ∢BAC.',
@@ -223,7 +223,7 @@ const L2 = {
       rows: [
         { claim: eq(ang('ABD'), ang('ACD')), reason: 'given' },
         { claim: eq(ang('BAD'), ang('CAD')), reason: 'bisector' },
-        { claim: eq(ang('ADC'), ang('ADB')), reason: 'exterior', reasonChips: ['exterior', 'vertical', 'bisector'], look: ['∢ADC', '∢ADB'],
+        { claim: eq(ang('ADC'), ang('ADB')), reason: 'exterior', reasonChips: ['exterior', 'vertical', 'bisector'], look: ['∢ADC', '∢ADB'], work: '∢ADC = ∢B + ∢BAD, ∢ADB = ∢C + ∢CAD — הסכומים שווים.',
           claimChips: [eq(ang('ADC'), ang('ADB')), eq('BD', 'DC'), eq(ang('ADC'), ang('BAC'))], wrong: { 'BD = DC': 'unknown' },
           ask: '∢ADC חיצונית ל־△ABD, ו־∢ADB חיצונית ל־△ACD. מה שווה בזוויות הרחוקות שלהן?',
           why: '∢ADC = ∢B + ∢BAD (חיצונית ל־△ABD), ∢ADB = ∢C + ∢CAD (חיצונית ל־△ACD). ∢B = ∢C ו־∢BAD = ∢CAD — הסכומים שווים.' },
@@ -239,7 +239,7 @@ const L2 = {
       rows: [
         { claim: eq(ang('KLR'), ang('KMP')), reason: 'given' },
         { claim: eq(ang('LKR'), ang('MKP')), reason: 'common-angle', why: '∢K היא זווית בשני המשולשים, KLR ו־KMP.' },
-        { claim: eq(ang('LRM'), ang('LPM')), reason: 'exterior', ask: '∢LRM חיצונית לאיזה משולש? ו־∢LPM?',
+        { claim: eq(ang('LRM'), ang('LPM')), reason: 'exterior', ask: '∢LRM חיצונית לאיזה משולש? ו־∢LPM?', work: '∢LRM = ∢K + ∢KLR, ∢LPM = ∢K + ∢KMP — הסכומים שווים.',
           why: '∢LRM חיצונית ל־△KLR: היא ∢K + ∢KLR. ∢LPM חיצונית ל־△KMP: היא ∢K + ∢KMP. הסכומים שווים.' },
       ] },
     { kind: 'num', id: 'u-a2', fig: A2_FIG, given: 'ב־△ABC, D על BC ו־AD חוצה את ∢BAC. ∢B = 38° ו־∢BAC = 72°.',
@@ -257,16 +257,18 @@ const L2 = {
       facts: [eq(ang('PQR'), ang('PRQ')), on('Q', 'SR'), on('R', 'QT')], goal: eq(ang('PQS'), ang('PRT')),
       rows: [
         { claim: eq(ang('PQR'), ang('PRQ')), reason: 'given' },
-        { claim: eq(ang('PQS'), ang('PRT')), reason: 'exterior', ask: '∢PQS ו־∢PRT חיצוניות ל־△PQR. אילו זוויות רחוקות יש לכל אחת?',
+        { claim: eq(ang('PQS'), ang('PRT')), reason: 'exterior', ask: '∢PQS ו־∢PRT חיצוניות ל־△PQR. אילו זוויות רחוקות יש לכל אחת?', work: '∢PQS = ∢P + ∢PRQ, ∢PRT = ∢P + ∢PQR — הסכומים שווים.',
+          // the other honest way (grade 7): adjacent angles of equal angles
+          by: { adjacent: { why: '∢PQS = 180° − ∢PQR ו־∢PRT = 180° − ∢PRQ (זוויות צמודות). ∢PQR = ∢PRQ — ולכן גם ∢PQS = ∢PRT.', work: '∢PQS = 180° − ∢PQR, ∢PRT = 180° − ∢PRQ — ההפרשים שווים.' } },
           why: '∢PQS = ∢P + ∢PRQ ו־∢PRT = ∢P + ∢PQR (זוויות חיצוניות). ∢PQR = ∢PRQ — הסכומים שווים.' },
       ] },
     { kind: 'num', id: 'u-a4', fig: A4_FIG, given: 'ממשיכים את BC לשני הצדדים: E מעבר ל־B ו־D מעבר ל־C. ∢ABE = 140° ו־∢ACD = 115°.',
       facts: [on('B', 'EC'), on('C', 'BD'), val(ang('ABE'), 140, '°'), val(ang('ACD'), 115, '°')],
       ask: 'חשבו את ∢A.', of: ang('A'), answer: 75, unit: '°',
       look: ['∢ABE', '∢ABC', '∢ACD'], lookAsk: 'קודם: כמה ∢ABC? היא צמודה ל־∢ABE.',
-      wrong: { 65: 'זו ∢ACB (180° - 115°). מחפשים את ∢A.', 40: 'זו ∢ABC. עכשיו: ∢ACD = ∢A + ∢ABC.', 255: 'חיברתם את שתי הזוויות החיצוניות. נסו דרך ∢ABC.' },
+      wrong: { 65: 'זו ∢ACB (180° − 115°). מחפשים את ∢A.', 40: 'זו ∢ABC. עכשיו: ∢ACD = ∢A + ∢ABC.', 255: 'חיברתם את שתי הזוויות החיצוניות. נסו דרך ∢ABC.' },
       steps: [
-        { text: '∢ABC = 180° - 140° = 40°', claim: val(ang('ABC'), 40, '°'), reason: 'adjacent' },
+        { text: '∢ABC = 180° − 140° = 40°', claim: val(ang('ABC'), 40, '°'), reason: 'adjacent' },
         { text: '∢ACD = ∢A + ∢ABC', reason: 'exterior' },
         { text: '115° = ∢A + 40°, ולכן ∢A = 75°', claim: val(ang('A'), 75, '°') },
       ] },
@@ -275,19 +277,32 @@ const L2 = {
 
 /* ── "כמו במבחן": a proof part, then a calculation on the same drawing ─── */
 // △ABC with ∢B = 40°, ∢ACB = 35°; D on BC with ∢BAD = 35°; BA continued past A to G
-const EXAM_FIG = (() => {
-  const pA = apex(40, 35, 9), pB = [0, 0], pC = [9, 0];
-  return figure({ points: { A: pA, B: pB, C: pC, D: rayHit(pA, pB, pC, 35, pB, pC), G: past(pB, pA, 2.6) }, draw: ['BDC', 'BAG', 'AC', 'AD'], tris: ['ABD', 'ABC'], angles: ['ADC', 'GAC'] });
-})();
+const examFig = (b, c) => {
+  const pA = apex(b, c, 9), pB = [0, 0], pC = [9, 0];
+  return figure({ points: { A: pA, B: pB, C: pC, D: rayHit(pA, pB, pC, c, pB, pC), G: past(pB, pA, 2.6) }, draw: ['BDC', 'BAG', 'AC', 'AD'], tris: ['ABD', 'ABC'], angles: ['ADC', 'GAC'] });
+};
+const EXAM_FIG = examFig(40, 35);
+/** Part ב with other numbers (a retry: a new drawing AND new numbers): ∢B = b, ∢ACB = c → ∢ADC = b + c, ∢DAC = 180 − b − 2c. */
+const examCalc = (b, c) => ({
+  given: `∢B = ${b}° ו־∢ACB = ${c}°.`, facts: [val(ang('ABC'), b, '°'), val(ang('ACB'), c, '°')], answer: 180 - b - 2 * c,
+  wrong: { [180 - b - c]: 'זו כל ∢BAC. מחפשים רק את החלק ∢DAC.', [b + c]: 'זו ∢ADC. עכשיו: במשולש ADC יש עוד שתי זוויות.' },
+  steps: [
+    { text: `∢BAD = ∢ACB = ${c}°`, claim: val(ang('BAD'), c, '°'), reason: 'given' },
+    { text: '∢ADC חיצונית ל־△ABD: ∢ADC = ∢B + ∢BAD', reason: 'exterior' },
+    { text: `∢ADC = ${b}° + ${c}° = ${b + c}°`, claim: val(ang('ADC'), b + c, '°') },
+    { text: `ב־△ADC: ∢DAC = 180° − ${b + c}° − ${c}° = ${180 - b - 2 * c}°`, claim: val(ang('DAC'), 180 - b - 2 * c, '°'), reason: 'angle-sum' },
+  ],
+});
 const EXAM = {
   id: 'exam', fig: EXAM_FIG, theorem: 'exterior', given: 'D על BC, כך ש־∢BAD = ∢ACB. ממשיכים את BA מעבר ל־A עד G.',
   facts: [on('D', 'BC'), on('A', 'BG'), eq(ang('BAD'), ang('ACB'))],
   plan: '∢B משותפת + ∢BAD = ∢ACB ← הזוויות החיצוניות ∢ADC ו־∢GAC שוות',
+  variants: [{ fig: examFig(45, 35), parts: { ב: examCalc(45, 35) } }, { fig: examFig(50, 25), parts: { ב: examCalc(50, 25) } }],
   parts: [
     { label: 'א', goal: eq(ang('ADC'), ang('GAC')), rows: [
       { claim: eq(ang('BAD'), ang('ACB')), reason: 'given' },
       { claim: eq(ang('ABD'), ang('ABC')), reason: 'common-angle', why: '∢B היא זווית בשני המשולשים, ABD ו־ABC.' },
-      { claim: eq(ang('ADC'), ang('GAC')), reason: 'exterior', ask: '∢ADC חיצונית לאיזה משולש? ו־∢GAC?',
+      { claim: eq(ang('ADC'), ang('GAC')), reason: 'exterior', ask: '∢ADC חיצונית לאיזה משולש? ו־∢GAC?', work: '∢ADC = ∢B + ∢BAD, ∢GAC = ∢B + ∢ACB — הסכומים שווים.',
         why: '∢ADC חיצונית ל־△ABD: היא ∢B + ∢BAD. ∢GAC חיצונית ל־△ABC: היא ∢B + ∢ACB. הסכומים שווים, כי ∢BAD = ∢ACB.' },
     ] },
     { label: 'ב', kind: 'num', given: '∢B = 40° ו־∢ACB = 35°.', facts: [val(ang('ABC'), 40, '°'), val(ang('ACB'), 35, '°')],
@@ -298,7 +313,7 @@ const EXAM = {
         { text: '∢BAD = ∢ACB = 35°', claim: val(ang('BAD'), 35, '°'), reason: 'given' },
         { text: '∢ADC חיצונית ל־△ABD: ∢ADC = ∢B + ∢BAD', reason: 'exterior' },
         { text: '∢ADC = 40° + 35° = 75°', claim: val(ang('ADC'), 75, '°') },
-        { text: 'ב־△ADC: ∢DAC = 180° - 75° - 35° = 70°', claim: val(ang('DAC'), 70, '°'), reason: 'angle-sum' },
+        { text: 'ב־△ADC: ∢DAC = 180° − 75° − 35° = 70°', claim: val(ang('DAC'), 70, '°'), reason: 'angle-sum' },
       ] },
   ],
 };
@@ -316,10 +331,11 @@ const MASTER = {
   stages: [
     { title: 'סעיף א', goal: eq(ang('BDO'), ang('CEO')), rows: [
       { claim: eq(ang('ABE'), ang('ACD')), reason: 'given' },
-      { claim: eq(ang('BDO'), ang('CEO')), reason: 'exterior', ask: '∢BDO חיצונית לאיזה משולש? ו־∢CEO?',
+      { claim: eq(ang('BDO'), ang('CEO')), reason: 'exterior', ask: '∢BDO חיצונית לאיזה משולש? ו־∢CEO?', work: '∢BDO = ∢A + ∢ACD, ∢CEO = ∢A + ∢ABE — הסכומים שווים.',
         why: '∢BDO חיצונית ל־△ADC: היא ∢A + ∢ACD. ∢CEO חיצונית ל־△AEB: היא ∢A + ∢ABE. הסכומים שווים.' },
     ] },
-    { title: 'סעיף ב', goal: cong('DBO', 'ECO'), rows: [
+    // the three conditions of ז.צ.ז next to the congruence: two of them come from before (shown, not written again)
+    { title: 'סעיף ב', goal: cong('DBO', 'ECO'), carry: [{ claim: eq(ang('BDO'), ang('CEO')), from: 'סעיף א' }, { claim: eq(ang('DBO'), ang('ECO')), from: 'נתון: ∢ABE = ∢ACD' }], rows: [
       { claim: eq('BD', 'CE'), reason: 'given' },
       { claim: cong('DBO', 'ECO'), reason: 'asa', why: '∢BDO = ∢CEO (סעיף א), BD = CE, ו־∢DBO = ∢ECO (זו ∢ABE = ∢ACD מהנתון): שתי זוויות והצלע שביניהן — ז.צ.ז.' },
     ] },
@@ -336,16 +352,16 @@ const MEMORY = [
     choices: ['זוויות קדקודיות', 'זוויות צמודות', 'סכום זוויות במשולש'], answer: 1, why: '∢ACB ו־∢ACD זו ליד זו על הישר BD: זוויות צמודות, יחד 180°.' },
   { id: 'm-adj-2', theorem: 'adjacent', kind: 'complete', q: 'השלימו: סכום זוויות צמודות הוא ___.', choices: ['90°', '180°', '360°'], answer: 1, why: 'שתי זוויות צמודות יחד יוצרות זווית שטוחה: 180°.' },
   { id: 'm-adj-3', theorem: 'adjacent', kind: 'follows', q: 'B, C ו־D על ישר אחד. ∢ACD = 115°. כמה ∢ACB?', fig: M_ADJ, marks: [val(ang('ACD'), 115, '°')],
-    choices: ['65°', '115°', '245°'], answer: 0, why: '∢ACB = 180° - 115° = 65°.' },
+    choices: ['65°', '115°', '245°'], answer: 0, why: '∢ACB = 180° − 115° = 65°.' },
   { id: 'm-adj-4', theorem: 'adjacent', kind: 'enough', q: 'לשתי זוויות יש קודקוד משותף ושוק משותפת. האם בטוח שסכומן 180°?',
     choices: ['כן', 'לא בהכרח — השוקיים האחרות צריכות להיות על ישר אחד'], answer: 1, why: 'זוויות צמודות = קודקוד ושוק משותפים, והשוקיים האחרות ממשיכות זו את זו לישר אחד.' },
   // סכום זוויות במשולש
   { id: 'm-sum-1', theorem: 'angle-sum', kind: 'which', q: 'ב־△KLM: ∢L = 55° ו־∢M = 75°. לפי מה ∢K = 50°?', fig: M_SUM, marks: [val(ang('L'), 55, '°'), val(ang('M'), 75, '°')],
-    choices: ['סכום זוויות במשולש', 'זווית חיצונית למשולש', 'זוויות צמודות'], answer: 0, why: '∢K = 180° - 55° - 75° = 50°: סכום זוויות במשולש.' },
+    choices: ['סכום זוויות במשולש', 'זווית חיצונית למשולש', 'זוויות צמודות'], answer: 0, why: '∢K = 180° − 55° − 75° = 50°: סכום זוויות במשולש.' },
   { id: 'm-sum-2', theorem: 'angle-sum', kind: 'complete', q: 'השלימו: סכום זוויות במשולש הוא ___.', choices: ['90°', '360°', '180°'], answer: 2, why: 'שלוש הזוויות של כל משולש יחד: 180°.' },
-  { id: 'm-sum-3', theorem: 'angle-sum', kind: 'follows', q: 'ב־△ABC: ∢A = 35° ו־∢B = 85°. כמה ∢C?', choices: ['60°', '50°', '120°'], answer: 0, why: '∢C = 180° - 35° - 85° = 60°.' },
+  { id: 'm-sum-3', theorem: 'angle-sum', kind: 'follows', q: 'ב־△ABC: ∢A = 35° ו־∢B = 85°. כמה ∢C?', choices: ['60°', '50°', '120°'], answer: 0, why: '∢C = 180° − 35° − 85° = 60°.' },
   { id: 'm-sum-4', theorem: 'angle-sum', kind: 'enough', q: 'במשולש ידועה רק זווית אחת: 80°. אפשר לחשב כל אחת משתי האחרות?',
-    choices: ['כן', 'לא — יודעים רק שסכומן 100°'], answer: 1, why: 'יודעים רק את הסכום שלהן: 180° - 80° = 100°. זה יכול להיות 50° ו־50°, או 30° ו־70°.' },
+    choices: ['כן', 'לא — יודעים רק שסכומן 100°'], answer: 1, why: 'יודעים רק את הסכום שלהן: 180° − 80° = 100°. זה יכול להיות 50° ו־50°, או 30° ו־70°.' },
   // זווית חיצונית למשולש
   { id: 'm-ext-1', theorem: 'exterior', kind: 'which', q: '∢A = 40° ו־∢B = 75°. לפי מה ∢ACD = 115°?', fig: M_EXT, marks: [val(ang('A'), 40, '°'), val(ang('B'), 75, '°')],
     choices: ['זוויות צמודות', 'זווית חיצונית למשולש', 'זוויות קדקודיות'], answer: 1, why: '∢ACD חיצונית ל־△ABC, ולכן היא ∢A + ∢B = 40° + 75°.' },

@@ -79,11 +79,15 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
   }, [open, solved]);
   const tool = toolOfCalc(q);
 
+  // the site's phone keypad (src/components/Keypad.jsx) learns the verdict from the "mp:fb" event: wrong → it stays
+  // open with the number selected; right → the field goes away and it closes
+  const tell = (kind) => { try { window.dispatchEvent(new CustomEvent('mp:fb', { detail: { kind, el: inputRef.current } })); } catch { /* old */ } };
   function check() {
     if (solved) return;
     const x = parseNum(val);
-    if (x == null) { setFb({ tone: 'warn', text: wrongOf(q, val).text }); return; }
+    if (x == null) { setFb({ tone: 'warn', text: wrongOf(q, val).text }); tell('bad'); return; }
     if (isRight(q, x)) {
+      tell('ok');
       setSolved(true);
       setFb({ tone: 'ok', text: `נכון! ${q.of ? `${termText(q.of)} = ` : ''}${answerText(q)}.` });
       return;
@@ -92,12 +96,16 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
     const n = tries + 1; setTries(n);
     if (n >= AFTER.show) {
       stats.current.shown = true;
+      tell('ok');
       setSolved(true);
+      setHelp(null);
       setFb({ tone: 'info', text: `התשובה: **${q.of ? `${termText(q.of)} = ` : ''}${answerText(q)}**. הנה הדרך — קראו אותה שלב אחרי שלב.` });
       return;
     }
     setFb({ tone: 'warn', text: wrongOf(q, val).text });
-    if (n >= AFTER.tool) { setHint((h) => Math.max(h, 2)); if (tool && R[tool]) setHelp(tool); }
+    tell('bad');
+    // the help that opens by itself is help too: it counts as a hint (the master question's "no hints" rule)
+    if (n >= AFTER.tool) { setHint((h) => Math.max(h, 2)); if (tool && R[tool]) { setHelp(tool); if (hint < 2) stats.current.hints += 1; } }
   }
 
   function askHint() {
@@ -114,10 +122,11 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
     stats.current.shown = true;
     const k = Math.min(steps.length, open + 1);
     setOpen(k);
+    setHelp(null);                                     // the steps take the help strip's place (it pushed them away)
     setFb({ tone: 'info', text: k < steps.length ? 'הנה שלב מהדרך. נסו להמשיך לבד.' : 'זו כל הדרך. עכשיו כותבים את המספר.' });
   }
 
-  const now = solved ? 'פתרתם! הדרך המלאה למטה.' : open > 0 ? 'ממשיכים מהשלב שלמטה, וכותבים את המספר.' : 'מחשבים, וכותבים את המספר למטה.';
+  const now = solved ? (stats.current.shown && tries >= AFTER.show ? 'הנה הדרך המלאה למטה.' : 'פתרתם! הדרך המלאה למטה.') : open > 0 ? 'ממשיכים מהשלב שלמטה, וכותבים את המספר.' : 'מחשבים, וכותבים את המספר למטה.';
   const hintLabel = hint === 0 ? 'רמז' : hint === 1 ? 'עוד רמז' : open === 0 ? 'הראו לי' : 'עוד שלב';
   const canHint = !solved && (hint < 2 || open < steps.length);
 
@@ -154,7 +163,7 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
       )}
 
       {help && R[help] && !solved && <HelpStrip card={R[help]} onOpenCard={onOpenCard} onClose={() => setHelp(null)} />}
-      <div className="pv3-thumb">
+      <div className="pv3-thumb pv3-calc-thumb" data-kp-scope="">
         {fb && <div className={`pv3-fb is-${fb.tone}`} role={fb.tone === 'warn' ? 'alert' : 'status'}><p><MathText s={fb.text} /></p></div>}
         {!solved && (
           <form className="pv3-answer" onSubmit={(e) => { e.preventDefault(); check(); }}>
@@ -173,7 +182,7 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
             </button>
           )}
           {!solved
-            ? <button type="button" className="pv3-main" onClick={check} disabled={!val.trim()}><span>בודקים</span><IcNext /></button>
+            ? <button type="button" className="pv3-main" data-kp-ok="" onClick={check} disabled={!val.trim()}><span>בודקים</span><IcNext /></button>
             : <button type="button" className="pv3-main" onClick={() => onDone && onDone({ ...stats.current, mode })}><span>{doneLabel}</span><IcNext /></button>}
         </div>
       </div>

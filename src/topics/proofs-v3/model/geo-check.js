@@ -18,6 +18,11 @@ function pt(fig, q) {
 export function measure(fig, x) {
   if (x.t === 'seg') return dist(pt(fig, x.p[0]), pt(fig, x.p[1])) * (fig.scale || 1);
   if (x.t === 'ang') { const a = angPart(fig, x.p); return angle(pt(fig, a.r[0]), pt(fig, a.v), pt(fig, a.r[1])); }
+  if (x.t === 'area') {                                  // shoelace over the corners in order, × scale²
+    const P = [...x.p].map((q) => pt(fig, q)); let s2 = 0;
+    for (let i = 0; i < P.length; i++) s2 += cross(P[i], P[(i + 1) % P.length]);
+    return (Math.abs(s2) / 2) * (fig.scale || 1) ** 2;
+  }
   throw new Error(`geo-check: ${termText(x)} has no single measure`);
 }
 const lenOf = (fig, s) => dist(pt(fig, s[0]), pt(fig, s[1]));

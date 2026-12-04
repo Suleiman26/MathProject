@@ -98,7 +98,8 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-given p{margin:0}
 #root .pv3-given-t{font-size:.95rem;color:var(--ink2)}
 #root .pv3-goal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px!important;font-size:1.15rem;font-weight:800}
-#root .pv3-goal.is-part{font-size:1rem;margin-top:6px!important}
+#root .pv3-goal.is-part{display:block;font-size:1rem;margin-top:6px!important;line-height:1.7}
+#root .pv3-goal.is-part .pv3-tag{margin-inline-end:8px}
 #root .pv3-goal-c{font-weight:800}
 #root .pv3-tag{display:inline-flex;align-items:center;flex:none;padding:2px 9px;margin-inline-end:6px;border-radius:999px;font-size:.74rem;font-weight:700;vertical-align:1px}
 #root .pv3-tag.is-given{background:#e6f3e8;color:#166534}
@@ -108,7 +109,7 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-dir.is-use{background:#f1ebff;color:#6d28d9}
 #root .pv3-sentinel{height:1px;margin-top:-10px}
 #root .pv3-pin{position:sticky;top:60px;z-index:39;height:0;margin:0}
-#root .pv3-pin-in{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:16px;background:rgb(255 255 255/.96);box-shadow:0 6px 18px -10px rgb(28 27 25/.3);font-weight:800;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s;pointer-events:none}
+#root .pv3-pin-in{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px -10px rgb(28 27 25/.3);font-weight:800;opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s;pointer-events:none}
 #root .pv3-pin.is-on .pv3-pin-in{opacity:1;transform:none}
 #root .pv3-tool{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 6px 4px 12px;border:0;border-radius:22px;background:#1f1d1a;color:#f6f1ea;text-align:right;cursor:pointer;box-shadow:0 8px 20px -12px rgb(0 0 0/.5)}
 #root .pv3-tool-ic{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:#34312c;color:#fdba74}
@@ -340,6 +341,10 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-before .pv3-ic{width:15px;height:15px}
 #root .pv3-before b{color:var(--ok)}
 #root .pv3-steps-tb .pv3-claim{font-weight:600;font-size:.98rem}
+#root .pv3-steps-tb .pv3-row{grid-template-columns:28px minmax(0,1fr) auto}
+#root .pv3-steps-tb .pv3-reason:empty{display:none}
+#root .pv3-steps-tb .pv3-row:has(.pv3-reason:empty){grid-template-columns:28px minmax(0,1fr)}
+#root .pv3-steps-tb .pv3-rchip{max-width:96px;font-size:.7rem}
 #root .pv3-answer{display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
 #root .pv3-answer-l{font-size:1.15rem;font-weight:800;white-space:nowrap}
 #root .pv3-answer-box{display:flex;align-items:center;gap:4px;flex:1;max-width:220px;min-height:56px;padding:0 14px;border-radius:18px;border:2px solid #fdba74;background:#fff;box-shadow:0 1px 2px rgb(28 27 25/.05)}
@@ -371,5 +376,16 @@ html.pv3-sheet-open body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   #root .pv3 *{animation:none!important;transition:none!important}
 }
+
+/* fix round 2 */
+#root .pv3-row.is-carry{opacity:.8;background:#f7f3ec}
+#root .pv3-row.is-carry .pv3-rchip{background:#ece6dc;color:var(--ink2)}
+#root .pv3-note-tb tr.is-carry td{color:var(--ink2);font-style:normal;background:#faf7f2}
+#root .pv3-note-work{display:block;margin-top:3px;font-size:.8rem;font-weight:500;color:var(--ink2);line-height:1.45}
+#root .pv3-shape-note{margin:8px 0 0;font-size:.8rem;color:var(--ink2)}
+#root .pv3-val .pv3-mk-dim{stroke:#8a857c;fill:none;stroke-width:1.2}
+#root .pv3-draft{font-size:1.1rem;font-weight:800;letter-spacing:.02em}
+/* the site's phone keypad (Keypad.jsx) is open: the calculation's answer, feedback and "בודקים" sit above it */
+html.kp-open #root .pv3-calc-thumb{bottom:var(--kp-h,0px)}
 `;
 export default css;
