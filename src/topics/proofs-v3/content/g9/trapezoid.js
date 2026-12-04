@@ -603,7 +603,7 @@ const L4 = {
 };
 
 /* ── "כמו במבחן" (a proof part + a calculation part) and the later-day master question ── */
-const EX = (() => { const t = 3 * Math.tan(25 * RAD); return { A: [0, 0], B: [12, 0], C: [6 + t, 3], D: [6 - t, 3], E: [6, 0] }; })();
+const EX = (() => { const t = 4.5 * Math.tan(35 * RAD); return { A: [0, 0], B: [16, 0], C: [8 + t, 4.5], D: [8 - t, 4.5], E: [8, 0] }; })();   // ∢DEC = 70°
 const EXAM = {
   id: 'exam', dir: 'use', theorem: 'iso-trap-angles',
   fig: figure({ points: EX, draw: ['AEB', 'BC', 'CD', 'DA', 'ED', 'EC'], tris: ['AED', 'BEC'], angles: ['DEC', 'EDC'] }),
@@ -617,14 +617,15 @@ const EXAM = {
       { claim: eq('AD', 'BC'), reason: 'given' },
       { claim: cong('AED', 'BEC'), reason: 'sas' },
     ] },
-    { label: 'ב', kind: 'num', given: '∢DEC = 50°.', facts: [val(ang('DEC'), 50, '°')],
-      ask: 'חשבו את ∢EDC.', of: ang('EDC'), answer: 65, unit: '°',
+    { label: 'ב', kind: 'num', given: '∢DEC = 70°.', facts: [val(ang('DEC'), 70, '°')],
+      ask: 'חשבו את ∢EDC.', of: ang('EDC'), answer: 55, unit: '°',
       look: ['ED', 'EC', '∢DEC', '∢EDC'], lookAsk: 'מה הוכחתם בסעיף א על ED ו־EC? איזה משולש זה נותן?',
-      wrong: { 50: 'זו ∢DEC, הזווית שבראש. מחפשים זווית ליד הבסיס DC.', 130: 'זה הסכום של שתי זוויות הבסיס. כל אחת מהן היא חצי.' },
+      wrong: { 70: 'זו ∢DEC, הזווית שבראש. מחפשים זווית ליד הבסיס DC.', 110: 'זה הסכום של שתי זוויות הבסיס. כל אחת מהן היא חצי.' },
       steps: [
-        { text: 'ED = EC (צלעות מתאימות במשולשים החופפים מסעיף א)', claim: eq('ED', 'EC'), reason: 'cp-sides' },
-        { text: '△DEC שווה שוקיים, ולכן ∢EDC = ∢ECD', claim: eq(ang('EDC'), ang('ECD')), reason: 'iso-base-angles' },
-        { text: '∢EDC = (180° − 50°) : 2 = 65°', claim: val(ang('EDC'), 65, '°'), reason: 'angle-sum' },
+        { text: 'מסעיף א: ED = EC', claim: eq('ED', 'EC'), reason: 'cp-sides' },
+        { text: '∢EDC = ∢ECD', claim: eq(ang('EDC'), ang('ECD')), reason: 'iso-base-angles' },
+        { text: 'סכום הזוויות במשולש: ∢EDC + ∢ECD = 180° − 70° = 110°', reason: 'angle-sum' },
+        { text: 'שתי הזוויות שוות, ולכן ∢EDC = 55°', claim: val(ang('EDC'), 55, '°') },
       ] },
   ],
 };
@@ -726,6 +727,26 @@ const MEMORY = [
   { id: 'm-ibd-4', theorem: 'iso-trap-by-diags', kind: 'enough', q: 'במרובע ABCD האלכסונים שווים: AC = BD. האם ABCD בטוח טרפז שווה שוקיים?', choices: ['כן', 'לא בהכרח'], answer: 1,
     why: 'צריך לדעת קודם שזה טרפז. גם במלבן, למשל, האלכסונים שווים.' },
 ];
+
+/* hint 1's question for this chapter's own reasons (problem.js only knows the shared ones) */
+const ASKS = {
+  'par-by-alternate': 'איזה ישר חותך את שני הקטעים? אילו זוויות "בצורת Z" כבר ידוע שהן שוות?',
+  'par-by-corresponding': 'איזה ישר חותך את שני הקטעים? אילו זוויות "בצורת F" כבר ידוע שהן שוות?',
+  'trap-def': 'איזה זוג של צלעות נגדיות כבר מקביל? ומה ידוע על שתי הצלעות האחרות — הן נפגשות?',
+  'iso-trap-def': 'ידוע שזה טרפז. מה כבר ידוע על השוקיים?',
+  'iso-trap-angles': 'הטרפז שווה שוקיים. אילו זוויות נמצאות ליד אותו בסיס?',
+  'iso-trap-diags': 'הטרפז שווה שוקיים. מה ידוע על האלכסונים שלו?',
+  'iso-trap-by-angles': 'ידוע שזה טרפז. מה כבר הוכחנו על הזוויות שליד בסיס אחד?',
+  'iso-trap-by-diags': 'ידוע שזה טרפז. מה כבר הוכחנו על האלכסונים?',
+};
+function withAsks(p) {
+  if (!p) return p;
+  const rows = [...(p.rows || []), ...(p.stages || []).flatMap((s) => s.rows), ...(p.parts || []).flatMap((s) => s.rows || [])];
+  for (const r of rows) if (!r.ask && ASKS[r.reason]) r.ask = ASKS[r.reason];
+  return p;
+}
+for (const l of [L1, L2, L3, L4]) [l.example && l.example.problem, ...(l.complete || []), ...(l.alone || [])].forEach(withAsks);
+withAsks(EXAM); withAsks(MASTER);
 
 export default {
   id: 'g9-trapezoid', grade: 9, n: 5, name: 'ישרים מקבילים וטרפז', when: 'נובמבר–דצמבר', months: [11, 12],

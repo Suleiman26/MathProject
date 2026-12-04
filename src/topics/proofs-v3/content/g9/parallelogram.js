@@ -28,8 +28,6 @@ const pg = (a, b, deg, names = 'ABCD') => {
 const mid2 = (p, q) => lerp(p, q, 0.5);
 /** The point opposite p through the centre c (central symmetry). */
 const opp = (c, p) => [2 * c[0] - p[0], 2 * c[1] - p[1]];
-/** The foot of the perpendicular from p to the line ab. */
-const footOf = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], t = ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / (d[0] ** 2 + d[1] ** 2); return lerp(a, b, t); };
 const len = (p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]);
 
 const PG = (p) => shape('parallelogram', p);
@@ -134,8 +132,9 @@ const Q2P = (() => { const P = pg(9, 5.5, 64), c = mid2(P.A, P.C), E = lerp(P.A,
 const Q2F = turned(figure({ points: Q2P, draw: ['AED', 'DC', 'CFB', 'BA', 'BE', 'DF'], tris: ['ABE', 'CDF'] }), 180);
 const A1P = (() => { const P = pg(8.5, 6, 52), c = mid2(P.A, P.C), E = lerp(P.B, P.C, 0.25); return { ...P, E, F: opp(c, E) }; })();
 const A1F = turned(figure({ points: A1P, draw: ['AB', 'BEC', 'CD', 'DFA', 'AE', 'CF'], tris: ['ABE', 'CDF'] }), 90);
-const A2P = (() => { const P = pg(8, 10, 62), E = footOf(P.A, P.B, P.D), F = footOf(P.C, P.B, P.D); return { ...P, E, F }; })();
-const A2F = turned(figure({ points: A2P, draw: ['AB', 'BC', 'CD', 'DA', 'BEFD', 'AE', 'CF'], tris: ['ABE', 'CDF'] }), -20, true);
+// לבד 2: the diagonal BD lies flat; the heights from A and C fall on it (∢ABD = 40°, AB = 7, BD = 16)
+const A2P = (() => { const c = Math.cos(40 * RAD) * 7, h = Math.sin(40 * RAD) * 7; return { B: [0, 0], D: [16, 0], A: [c, -h], C: [16 - c, h], E: [c, 0], F: [16 - c, 0] }; })();
+const A2F = figure({ points: A2P, draw: ['AB', 'BC', 'CD', 'DA', 'BEFD', 'AE', 'CF'], tris: ['ABE', 'CDF'] });
 // לבד 3 (calc): △ABD with ∢ABD = 47°, ∢ADB = 38° on AB = 8 (law of sines), C = B + D
 const A3P = (() => { const AD = (8 * Math.sin(47 * RAD)) / Math.sin(38 * RAD), D = [AD * Math.cos(95 * RAD), AD * Math.sin(95 * RAD)]; return { A: [0, 0], B: [8, 0], C: [8 + D[0], D[1]], D }; })();
 const A3F = figure({ points: A3P, draw: ['ABCDA', 'BD'], tris: ['ABD', 'CDB'] });
@@ -243,7 +242,7 @@ const L1 = {
       facts: [...PGF('ABCD'), val(ang('ADB'), 38, '°'), val(ang('ABD'), 47, '°')], marks: [par('AB', 'DC'), val(ang('ADB'), 38, '°'), val(ang('ABD'), 47, '°')],
       ask: 'חשבו את ∢BDC.', of: ang('BDC'), answer: 47, unit: '°',
       look: ['∢ABD', '∢BDC', 'AB', 'DC'], lookAsk: 'AB ∥ DC, והאלכסון BD חותך את שתיהן. איזו זווית "בצורת Z" שווה ל־∢BDC?',
-      wrong: { 38: 'זו ∢ADB. ∢BDC נמצאת בצד השני של האלכסון — בין BD ל־DC.', 95: 'זו ∢A (180° − 38° − 47°). מחפשים זווית בקודקוד D.' },
+      wrong: { 38: 'זו ∢ADB. ∢BDC נמצאת בצד השני של האלכסון — בין BD ל־DC.', 95: 'זו ∢A, הזווית השלישית במשולש ABD. מחפשים זווית בקודקוד D.' },
       steps: [
         { text: 'AB ∥ DC (ABCD מקבילית)', claim: par('AB', 'DC'), reason: 'pgram-def' },
         { text: '∢BDC = ∢ABD (זוויות מתחלפות בין מקבילים)', claim: eq(ang('BDC'), ang('ABD')), reason: 'alternate' },
@@ -303,7 +302,7 @@ const L2 = {
       wrong: { 14: 'זה כל האלכסון BD. OD הוא רק חלק ממנו.', 28: 'O חוצה את BD: OD הוא חצי, לא פי 2.' },
       steps: [
         { text: 'ABCD מקבילית: האלכסונים חוצים זה את זה, BO = OD', claim: eq('BO', 'OD'), reason: 'pgram-diags' },
-        { text: 'OD = 14 : 2 = 7', claim: val(seg('OD'), 7) },
+        { text: 'OD הוא חצי מ־BD: OD = 7', claim: val(seg('OD'), 7) },
       ] },
   ],
   complete: [
@@ -369,7 +368,7 @@ const L2 = {
       wrong: { 18: 'זה כל האלכסון AC. OC הוא רק חלק ממנו.', 36: 'O חוצה את AC: OC הוא חצי.' },
       steps: [
         { text: 'ABCD מקבילית: האלכסונים חוצים זה את זה, AO = OC', claim: eq('AO', 'OC'), reason: 'pgram-diags' },
-        { text: 'OC = 18 : 2 = 9', claim: val(seg('OC'), 9) },
+        { text: 'OC הוא חצי מ־AC: OC = 9', claim: val(seg('OC'), 9) },
       ] },
   ],
 };
@@ -581,7 +580,7 @@ const L4 = {
 };
 
 /* ── "כמו במבחן" and the later-day master question ───────────────── */
-const XP = (() => { const P = pg(10, 5.8, 57), E = lerp(P.B, P.D, 0.22), F = lerp(P.D, P.B, 0.22); return { ...P, E, F }; })();
+const XP = (() => { const P = pg(10, 6, 110), E = lerp(P.B, P.D, 0.28), F = lerp(P.D, P.B, 0.28); return { ...P, E, F }; })();
 const EXAM = {
   id: 'exam', dir: 'prove', theorem: 'pgram-by-pair',
   fig: figure({ points: XP, draw: ['ABCDA', 'BEFD', 'AE', 'EC', 'CF', 'FA'], tris: ['ABE', 'CDF'], angles: ['AEF', 'CFE', 'AEB', 'CFD'] }),
@@ -605,7 +604,7 @@ const EXAM = {
     ] },
   ],
 };
-const MP = (() => { const P = D2O(pg(10.5, 5.6, 63)), E = lerp(P.A, P.D, 0.35); return { ...P, E, F: opp(P.O, E) }; })();
+const MP = (() => { const P = D2O(pg(10.5, 6.4, 63)), E = lerp(P.A, P.D, 0.42); return { ...P, E, F: opp(P.O, E) }; })();
 const MASTER = {
   id: 'master', dir: 'prove', theorem: 'pgram-by-diags',
   fig: turned(figure({ points: MP, draw: ['AB', 'BFC', 'CD', 'DEA', 'AOC', 'BOD', 'EOF', 'AF', 'CE'], tris: ['AOE', 'COF'] }), 180),
@@ -733,6 +732,28 @@ const MEMORY = [
     why: 'זוג אחד לא מספיק.',
     counter: { fig: KITE_A, marks: [eq(ang('ABC'), ang('ADC'))], note: 'דלתון: ∢B = ∢D, אבל ∢A ≠ ∢C.' } },
 ];
+
+/* hint 1's question for this chapter's own reasons (problem.js only knows the shared ones) */
+const ASKS = {
+  'par-by-alternate': 'איזה ישר חותך את שני הקטעים? אילו זוויות "בצורת Z" כבר ידוע שהן שוות?',
+  'par-by-corresponding': 'איזה ישר חותך את שני הקטעים? אילו זוויות "בצורת F" כבר ידוע שהן שוות?',
+  'pgram-sides': 'אילו צלעות של המקבילית נמצאות זו מול זו?',
+  'pgram-angles': 'אילו זוויות של המקבילית נמצאות זו מול זו?',
+  'pgram-diags': 'O מפגש האלכסונים של המקבילית. מה האלכסונים עושים זה לזה?',
+  'pgram-by-sides': 'מה כבר הוכחנו על שני הזוגות של הצלעות הנגדיות?',
+  'pgram-by-pair': 'יש זוג של צלעות נגדיות שידוע עליו גם "שוות" וגם "מקבילות"?',
+  'pgram-by-diags': 'אילו קטעים הם האלכסונים של המרובע? מה ידוע על נקודת החיתוך שלהם?',
+  'pgram-by-adjacent': 'כמה כל אחת מארבע הזוויות? מה הסכום של כל שתי זוויות סמוכות?',
+  'pgram-by-angles': 'מה כבר הוכחנו על שני הזוגות של הזוויות הנגדיות?',
+};
+function withAsks(p) {
+  if (!p) return p;
+  const rows = [...(p.rows || []), ...(p.stages || []).flatMap((s) => s.rows), ...(p.parts || []).flatMap((s) => s.rows || [])];
+  for (const r of rows) if (!r.ask && ASKS[r.reason]) r.ask = ASKS[r.reason];
+  return p;
+}
+for (const l of [L1, L2, L3, L4]) [l.example && l.example.problem, ...(l.complete || []), ...(l.alone || [])].forEach(withAsks);
+withAsks(EXAM); withAsks(MASTER);
 
 export default {
   id: 'g9-parallelogram', grade: 9, n: 6, name: 'מקבילית', when: 'דצמבר–ינואר', months: [12, 1],
