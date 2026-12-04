@@ -13,6 +13,9 @@ import isosceles9 from './isosceles9.js';
 import sidesAngles from './sides-angles.js';
 import trapezoid from './trapezoid.js';
 import parallelogram from './parallelogram.js';
+import rectangle from './rectangle.js';
+import rhombus from './rhombus.js';
+import square from './square.js';
 
 export const RULES = {
   ...isosceles,
@@ -24,4 +27,7 @@ export const RULES = {
   ...sidesAngles,
   ...trapezoid,
   ...parallelogram,
+  ...rectangle,
+  ...rhombus,
+  ...square,
 };
