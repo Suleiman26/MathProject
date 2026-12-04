@@ -8,10 +8,14 @@ import isosceles from './isosceles.js';
 import exterior from './exterior.js';
 import similarity from './similarity.js';
 import kite from './kite.js';
+import isosceles9 from './isosceles9.js';
+import sidesAngles from './sides-angles.js';
 
 export const RULES = {
   ...isosceles,
   ...exterior,
   ...similarity,
   ...kite,
+  ...isosceles9,
+  ...sidesAngles,
 };
