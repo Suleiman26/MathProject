@@ -18,7 +18,7 @@ import { text, same, eq, seg, ang, cong, sim, bis, median, alt, mid, shape, half
 import { justifies } from './model/logic.js';
 import { classifyClaim, classifyReason, AFTER, escalates, fillSent } from './model/mistakes.js';
 import { GROUPS, CONGRUENCE } from './model/reasons.js';
-import { stagesOf, rowsOf, eligible, knownFor, marksFor, lookOf, whyOf, askOf, planOf, claimChipsOf, reasonChipsOf, THEOREM_OF, planChoicesOf, keyTheorems, valuesIn, shuffled } from './model/problem.js';
+import { stagesOf, rowsOf, eligible, knownFor, marksFor, lookOf, whyOf, askOf, planOf, claimChipsOf, reasonChipsOf, THEOREM_OF, planChoicesOf, keyTheorems, valueChipsOf, shuffled } from './model/problem.js';
 import { segKey, angKey } from '../proofs/core.js';
 import { valuesOfCalc } from './model/calc.js';
 
@@ -384,10 +384,10 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
     if ((kind === 'seg' || kind === 'ang') && ps.length === 2 && lineKinds.has('gt')) { const T = kind === 'seg' ? seg : ang; out.push(gt(T(ps[0].name), T(ps[1].name)), gt(T(ps[1].name), T(ps[0].name))); }
     if ((kind === 'seg' || kind === 'ang') && ps.length === 1 && lineKinds.has('val')) {
       const t = kind === 'seg' ? 'seg' : 'ang';
-      if (rows.some((r) => r.claim.k === 'val' && r.claim.x.t === t)) for (const v of valuesIn(p, t).slice(0, 3)) out.push(val(t === 'seg' ? seg(ps[0].name) : ang(ps[0].name), v.v, v.u || (t === 'ang' ? '°' : '')));
+      if (rows.some((r) => r.claim.k === 'val' && r.claim.x.t === t)) out.push(...valueChipsOf(p, t === 'seg' ? seg(ps[0].name) : ang(ps[0].name), done));
     }
     return out;
-  }, [kind, sel, partIndex, lineKinds, rows, p]);
+  }, [kind, sel, partIndex, lineKinds, rows, p, done]);
   // "צורה": three corners → the triangle is isosceles (which apex?); four corners → the quadrilateral's kind
   const shapeKinds = useMemo(() => [...new Set(rows.filter((r) => r.claim.k === 'shape' && r.claim.p.length === 4).map((r) => r.claim.kind))], [rows]);
   const fromCorners = useMemo(() => {

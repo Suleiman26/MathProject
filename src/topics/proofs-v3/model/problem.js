@@ -5,7 +5,7 @@
    problem = { id, fig, given:'…', facts:[claims], goal, plan?, dir?: 'use'|'prove', theorem?, planChoices?,
                rows:[row] | stages:[{ title, goal, rows }] }
    row     = { claim, reason, why?, look?:['AO','∢AOC','△AOC'], ask?, claimChips?:[claims], reasonChips?:[ids], wrong? } */
-import { text, same, marksOf, partsOf, relabel, angPart, termText } from './claims.js';
+import { text, same, marksOf, partsOf, relabel, angPart, termText, eq, val } from './claims.js';
 import { justifies } from './logic.js';
 import { holds } from './geo-check.js';
 const holdsSafe = (fig, c) => { try { return holds(fig, c); } catch { return true; } };
@@ -266,6 +266,18 @@ export function valuesIn(p, t) {
   for (const c of [...(p.facts || []), ...rowsOf(p).map((r) => r.claim)]) if (c.k === 'val' && c.x.t === t && !out.some((x) => x.v === c.v)) out.push({ v: c.v, u: c.u });
   if (t === 'ang' && !out.some((x) => x.v === 90)) out.push({ v: 90, u: '°' });
   return out;
+}
+/** The value chips for ONE tapped side / angle (לבד, exam): its own value when a line not written yet says it (so a
+    needed value is never cut off by the cap — check 3 g9b #1), topped up to 3 with the other numbers the problem writes,
+    in a stable shuffled order (the right one is not always first). `x` = the tapped term ({ t:'seg'|'ang', p }). */
+export function valueChipsOf(p, x, doneIdx = []) {
+  const fig = p.fig, t = x.t;
+  const sameTerm = (y) => { try { return same(eq(y, y), eq(x, x), fig); } catch { return false; } };
+  const own = rowsOf(p).filter((r) => !doneIdx.includes(r.i) && r.claim.k === 'val' && r.claim.x.t === t && sameTerm(r.claim.x)).map((r) => ({ v: r.claim.v, u: r.claim.u }));
+  const list = [];
+  for (const v of [...own, ...valuesIn(p, t)]) if (list.length < 3 && !list.some((w) => w.v === v.v)) list.push(v);
+  const u = (v) => v.u || (t === 'ang' ? '°' : '');
+  return shuffled(list.map((v) => val(x, v.v, u(v))), `${p.id}:val:${x.p}`);
 }
 /** Claim chips of a line (the right one + wrong ones, at most n): the author's, else made from the problem: the
     congruence in the wrong order, the goal, a later line, two parts that are not equal. */

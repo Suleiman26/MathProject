@@ -14,10 +14,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GRADES, BUILT, R } from './index.js';
-import { text, same, key, KINDS } from '../model/claims.js';
+import { text, same, key, KINDS, termText, angPart } from '../model/claims.js';
 import { holds, lookalikes, crowded } from '../model/geo-check.js';
 import { justifies, congConditions } from '../model/logic.js';
-import { stagesOf, rowsOf, finalGoal, whyOf, claimChipsOf, reasonChipsOf, askOf, planOf, marksFor, knownFor, tryOf } from '../model/problem.js';
+import { stagesOf, rowsOf, finalGoal, whyOf, claimChipsOf, reasonChipsOf, askOf, planOf, marksFor, knownFor, tryOf, valueChipsOf } from '../model/problem.js';
 import { angKey, segKey } from '../../proofs/core.js';
 import { measure } from '../model/geo-check.js';
 import { isCalc, examParts, UNITS, TOL, valuesOfCalc } from '../model/calc.js';
@@ -105,6 +105,19 @@ function checkProblem(F, where, p, chapter, { tap = false, step } = {}) {
           if (x.t === 'seg') F.need(tapSegs.has(segKey(x.p)), w, `${x.p} cannot be tapped: add it to the drawing (draw, or long:['${x.p}'] when points lie on it)`);
           if (x.t === 'ang') F.need(tapAngs.has(safe(() => angKey(fig, x.p.length === 3 ? { v: x.p[1], r: [x.p[0], x.p[2]] } : null), '?')), w, `∢${x.p} cannot be tapped: add it to fig angles or make it a triangle corner`);
         }
+      }
+      // every side / angle a line names can be tapped (values, "greater than", halves, parallels too — check 3 g9b #2, g9c U6)
+      if (tap && ['val', 'gt', 'half'].includes(r.claim.k)) {
+        for (const x of [r.claim.x, r.claim.y].filter((y) => y && (y.t === 'seg' || y.t === 'ang'))) {
+          if (x.t === 'seg') F.need(tapSegs.has(segKey(x.p)), w, `${x.p} cannot be tapped: add it to the drawing (draw, or long:['${x.p}'] when points lie on it)`);
+          if (x.t === 'ang') F.need(tapAngs.has(safe(() => angKey(fig, x.p.length === 3 ? { v: x.p[1], r: [x.p[0], x.p[2]] } : angPart(fig, x.p)), '?')), w, `∢${x.p} cannot be tapped: add it to fig angles or make it a triangle corner`);
+        }
+      }
+      if (tap && r.claim.k === 'par') for (const sg of [r.claim.x, r.claim.y]) F.need(tapSegs.has(segKey(sg)), w, `${sg} cannot be tapped as one side (for "${t}"): add long:['${sg}'] to the drawing`);
+      // a value line: its own value is among the chips of its tapped part (never cut off by the cap — check 3 g9b #1)
+      if (tap && r.claim.k === 'val' && (r.claim.x.t === 'seg' || r.claim.x.t === 'ang')) {
+        const chips = safe(() => valueChipsOf(p, r.claim.x, []), []);
+        F.need(chips.some((c) => same(c, r.claim, fig)), w, `the value chips of ${termText(r.claim.x)} (${chips.map((c) => safe(() => text(c), '?')).join(' · ')}) do not hold "${t}"`);
       }
       if (tap && r.claim.k === 'cong') for (const tt of [r.claim.a, r.claim.b]) F.need(fig.tris.some((x) => [...x].sort().join('') === [...tt].sort().join('')), w, `△${tt} is not one of the drawing's triangles (fig tris)`);
       known.push(r.claim);
