@@ -13,6 +13,8 @@ import right309 from './g9/right30.js';
 import areaRatio9 from './g9/area-ratio.js';
 import isosceles9 from './g9/isosceles9.js';
 import sidesAngles9 from './g9/sides-angles.js';
+import trapezoid9 from './g9/trapezoid.js';
+import parallelogram9 from './g9/parallelogram.js';
 import { reasonIndex } from '../model/reasons.js';
 
 const soon = (grade, n, name, when, months) => ({ id: `g${grade}-soon-${n}`, grade, n, name, when, months, soon: true, lessons: [] });
@@ -36,8 +38,8 @@ export const GRADES = {
       isosceles9,
       sidesAngles9,
       right309,
-      soon(9, 5, 'ישרים מקבילים וטרפז', 'נובמבר–דצמבר', [11, 12]),
-      soon(9, 6, 'מקבילית', 'דצמבר–ינואר', [12, 1]),
+      trapezoid9,
+      parallelogram9,
       soon(9, 7, 'מלבן', 'ינואר–פברואר', [1, 2]),
       soon(9, 8, 'מעוין', 'מרץ', [3]),
       soon(9, 9, 'ריבוע', 'מרץ–אפריל', [3, 4]),
