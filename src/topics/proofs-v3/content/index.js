@@ -7,6 +7,8 @@ import congruence from './g8/congruence.js';
 import exterior from './g8/exterior.js';
 import isosceles from './g8/isosceles.js';
 import similarity from './g8/similarity.js';
+import review9 from './g9/review.js';
+import kite9 from './g9/kite.js';
 import { reasonIndex } from '../model/reasons.js';
 
 const soon = (grade, n, name, when, months) => ({ id: `g${grade}-soon-${n}`, grade, n, name, when, months, soon: true, lessons: [] });
@@ -25,8 +27,8 @@ export const GRADES = {
   9: {
     grade: 9, title: 'הוכחות · כיתה ט׳', building: true,
     chapters: [
-      soon(9, 0, 'חזרה: חפיפה מכיתה ח׳', 'ספטמבר', [9]),
-      soon(9, 1, 'דלתון', 'ספטמבר', [9]),
+      review9,
+      kite9,
       soon(9, 2, 'משולש שווה שוקיים — משפטים הפוכים', 'אוקטובר', [10]),
       soon(9, 3, 'יחסי צלעות וזוויות במשולש', 'נובמבר', [11]),
       soon(9, 4, 'משולש ישר זווית 30°-60°-90°', 'נובמבר', [11]),
