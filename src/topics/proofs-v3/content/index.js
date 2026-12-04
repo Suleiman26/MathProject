@@ -15,6 +15,7 @@ import isosceles9 from './g9/isosceles9.js';
 import sidesAngles9 from './g9/sides-angles.js';
 import trapezoid9 from './g9/trapezoid.js';
 import parallelogram9 from './g9/parallelogram.js';
+import rectangle9 from './g9/rectangle.js';
 import { reasonIndex } from '../model/reasons.js';
 
 const soon = (grade, n, name, when, months) => ({ id: `g${grade}-soon-${n}`, grade, n, name, when, months, soon: true, lessons: [] });
@@ -40,7 +41,7 @@ export const GRADES = {
       right309,
       trapezoid9,
       parallelogram9,
-      soon(9, 7, 'מלבן', 'ינואר–פברואר', [1, 2]),
+      rectangle9,
       soon(9, 8, 'מעוין', 'מרץ', [3]),
       soon(9, 9, 'ריבוע', 'מרץ–אפריל', [3, 4]),
       soon(9, 10, 'התיכון ליתר במשולש ישר זווית', 'אפריל', [4]),
