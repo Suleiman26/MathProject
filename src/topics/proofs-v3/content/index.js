@@ -9,6 +9,8 @@ import isosceles from './g8/isosceles.js';
 import similarity from './g8/similarity.js';
 import review9 from './g9/review.js';
 import kite9 from './g9/kite.js';
+import right309 from './g9/right30.js';
+import areaRatio9 from './g9/area-ratio.js';
 import { reasonIndex } from '../model/reasons.js';
 
 const soon = (grade, n, name, when, months) => ({ id: `g${grade}-soon-${n}`, grade, n, name, when, months, soon: true, lessons: [] });
@@ -31,14 +33,14 @@ export const GRADES = {
       kite9,
       soon(9, 2, 'משולש שווה שוקיים — משפטים הפוכים', 'אוקטובר', [10]),
       soon(9, 3, 'יחסי צלעות וזוויות במשולש', 'נובמבר', [11]),
-      soon(9, 4, 'משולש ישר זווית 30°-60°-90°', 'נובמבר', [11]),
+      right309,
       soon(9, 5, 'ישרים מקבילים וטרפז', 'נובמבר–דצמבר', [11, 12]),
       soon(9, 6, 'מקבילית', 'דצמבר–ינואר', [12, 1]),
       soon(9, 7, 'מלבן', 'ינואר–פברואר', [1, 2]),
       soon(9, 8, 'מעוין', 'מרץ', [3]),
       soon(9, 9, 'ריבוע', 'מרץ–אפריל', [3, 4]),
       soon(9, 10, 'התיכון ליתר במשולש ישר זווית', 'אפריל', [4]),
-      soon(9, 11, 'דמיון: יחס שטחים', 'מאי', [5]),
+      areaRatio9,
     ],
   },
 };
