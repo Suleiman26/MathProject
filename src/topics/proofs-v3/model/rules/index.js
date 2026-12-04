@@ -9,6 +9,8 @@ import exterior from './exterior.js';
 import similarity from './similarity.js';
 import kite from './kite.js';
 import right30 from './right30.js';
+import isosceles9 from './isosceles9.js';
+import sidesAngles from './sides-angles.js';
 
 export const RULES = {
   ...isosceles,
@@ -16,4 +18,6 @@ export const RULES = {
   ...similarity,
   ...kite,
   ...right30,
+  ...isosceles9,
+  ...sidesAngles,
 };
