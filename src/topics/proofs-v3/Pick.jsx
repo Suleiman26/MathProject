@@ -2,9 +2,14 @@
 /* Proofs v3: one multiple-choice question — "איזה משפט מתאים?", "מספיק או לא?" (with a counter-example drawing after the
    answer), the order of the vertices, and the memory questions ("שאלת זיכרון 1 מתוך 2").
    `once` (memory): one answer counts; a wrong one shows the right choice and why. Otherwise a wrong answer gets one calm
-   sentence and another try; the second wrong try shows the answer. */
+   sentence and another try; the second wrong try shows the answer.
+
+   Question: { id, kind?, title?, q, choices:[2–4 strings], answer:<index>, why, fig?, marks?:[claims],
+               marksAfter?:[claims] (drawn once answered: "mark the given on the drawing"), counter?:{ fig, marks, note },
+               wrongText? }. A `val` mark (val(ang('A'), 50, '°')) writes its number on the drawing. */
 import React, { useState } from 'react';
 import Figure, { marksOfClaims } from './Figure.jsx';
+import { valuesOfCalc } from './model/calc.js';
 import { MathText, IcNext } from './ui.jsx';
 
 export default function Pick({ q, label, once = false, onDone, doneLabel = 'הבא' }) {
@@ -17,7 +22,8 @@ export default function Pick({ q, label, once = false, onDone, doneLabel = 'הב
     setPicked(next);
     if (once || next.length >= 2) setEnd({ right: false });
   }
-  const marks = q.fig ? marksOfClaims(q.fig, q.marks || []) : [];
+  const marks = q.fig ? marksOfClaims(q.fig, [...(q.marks || []), ...(end && q.marksAfter ? q.marksAfter : [])]) : [];
+  const values = q.fig ? valuesOfCalc({ marks: [...(q.marks || []), ...(end && q.marksAfter ? q.marksAfter : [])] }, q.fig) : [];
   const wrongNow = !end && picked.length > 0;
   return (
     <div className="pv3-pick">
@@ -26,7 +32,7 @@ export default function Pick({ q, label, once = false, onDone, doneLabel = 'הב
         {q.title && <h2 className="pv3-q-title">{q.title}</h2>}
         <p className="pv3-q-text"><MathText s={q.q} /></p>
       </section>
-      {q.fig && <div className="pv3-stage"><Figure fig={q.fig} marks={marks} label="ציור לשאלה" /></div>}
+      {q.fig && <div className="pv3-stage"><Figure fig={q.fig} marks={marks} values={values} label="ציור לשאלה" /></div>}
       {end && q.counter && (
         <div className="pv3-counter">
           <p className="pv3-counter-t"><b>דוגמה נגדית: </b><MathText s={q.counter.note} /></p>

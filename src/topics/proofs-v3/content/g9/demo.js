@@ -1,7 +1,7 @@
 /* Grade 9 engine demo (review only, /topics/proofs-9?demo=1): NOT course content and not listed in content/index.js.
    Wording: docs/proofs/ministry-theorems.md (I1–I9). content/content.test.mjs checks that every claim is true. */
 import { figure } from '../../model/figure.js';
-import { eq, ang, cong, par, shape } from '../../model/claims.js';
+import { eq, ang, cong, par, shape, val } from '../../model/claims.js';
 
 const PG = figure({ points: { A: [0, 0], B: [7, 0], C: [9, 4], D: [2, 4] }, draw: ['ABCDA', 'AC'], tris: ['ABC', 'CDA'] });
 const TRAP = figure({ points: { A: [0, 0], B: [8, 0], C: [6, 3], D: [2, 3] }, draw: ['ABCDA'] });
@@ -37,5 +37,25 @@ export const DEMO_ENOUGH = {
   id: 'g9-demo-enough', kind: 'enough', title: 'מספיק או לא?', q: 'במרובע ABCD: AB ∥ CD ו־AD = BC. האם ABCD בטוח מקבילית?',
   choices: ['כן, זו מקבילית', 'לא בהכרח'], answer: 1, why: 'זוג אחד מקביל והזוג השני שווה — זה יכול להיות טרפז שווה שוקיים.',
   counter: { fig: TRAP, marks: [par('AB', 'CD'), eq('AD', 'BC')], note: 'טרפז שווה שוקיים: AB ∥ CD ו־AD = BC, אבל AD ו־BC לא מקבילות.' },
+};
+
+/* A calculation question (Calc.jsx, kind:'num'): the same engine any chapter uses for "חשבו את…". The answer is the
+   measure of `of` on the drawing; content.test.mjs checks it, the given and every step. */
+const DEG = Math.PI / 180;
+const AC = (8 * Math.sin(105 * DEG)) / Math.sin(45 * DEG);         // △ABC: ∢BAC = 30°, ∢ACB = 45° on AB = 8
+const PG2 = figure({ points: { A: [0, 0], B: [8, 0], C: [AC * Math.cos(30 * DEG), AC * Math.sin(30 * DEG)], D: [AC * Math.cos(30 * DEG) - 8, AC * Math.sin(30 * DEG)] }, draw: ['ABCDA', 'AC'], tris: ['ABC', 'CDA'] });
+export const DEMO_CALC = {
+  kind: 'num', id: 'g9-demo-calc', fig: PG2,
+  given: 'ABCD מקבילית (AB ∥ CD ו־AD ∥ BC). ∢BAC = 30° ו־∢ACB = 45°.',
+  facts: [par('AB', 'CD'), par('AD', 'BC'), val(ang('BAC'), 30, '°'), val(ang('ACB'), 45, '°')],
+  marks: [par('AB', 'CD'), val(ang('BAC'), 30, '°'), val(ang('ACB'), 45, '°')],   // one pair of arrows: the pair this question uses
+  ask: 'חשבו את ∢ACD.', of: ang('ACD'), answer: 30, unit: '°',
+  look: ['∢BAC', '∢ACD', 'AB', 'CD'], lookAsk: 'AB ∥ CD, והאלכסון AC חותך את שתיהן. איזו זווית "בצורת Z" שווה ל־∢ACD?',
+  wrong: { 45: 'זו ∢ACB. ∢ACD נמצאת בצד השני של האלכסון — בין AC ל־CD.', 105: 'זו ∢ABC. מחפשים את הזווית בקודקוד C, בין AC ל־CD.' },
+  steps: [
+    { text: 'AB ∥ CD', claim: par('AB', 'CD'), reason: 'given' },
+    { text: '∢ACD = ∢BAC', claim: eq(ang('ACD'), ang('BAC')), reason: 'alternate' },
+    { text: '∢ACD = 30°', claim: val(ang('ACD'), 30, '°'), reason: 'given' },
+  ],
 };
 
