@@ -15,7 +15,7 @@
    Wording (docs/proofs/ministry-theorems.md): B7, B8, H1, H3–H6 [ת] · H2 has no official wording (unofficial).
    Every proof says its key theorem (`theorem`, the answer of "איזה משפט?"); a shape problem says its direction (dir). */
 import { figure, turned } from '../../model/figure.js';
-import { eq, ang, cong, mid, on, par, perp, shape, val } from '../../model/claims.js';
+import { eq, ang, seg, cong, mid, on, par, perp, shape, val } from '../../model/claims.js';
 
 /* ── drawing helpers (maths coordinates, y up) ────────────────────────── */
 const RAD = Math.PI / 180;
@@ -52,13 +52,17 @@ export const CARDS = [
   {
     id: 'trap', kind: 'shape', short: 'טרפז', gender: 'm', group: 'shape', src: 'H1, B7, B8',
     props: ['הבסיסים מקבילים: יש ביניהם זוויות מתחלפות שוות וזוויות מתאימות שוות', 'רק זוג אחד מקביל: השוקיים לא מקבילות'],
-    suffices: ['זוג אחד של צלעות נגדיות מקבילות, והזוג השני לא מקביל (ההגדרה)', 'את "מקבילות" מוכיחים בזוויות מתחלפות שוות או בזוויות מתאימות שוות', 'שהשוקיים לא מקבילות רואים כשהן (או ההמשכים שלהן) נפגשות בנקודה'],
+    // U1: one condition (not alternatives), and the how-to lines as notes under it (sufficesHead / notes: engine fields)
+    sufficesHead: 'כדי להוכיח טרפז צריך:',
+    suffices: ['זוג מקביל + זוג לא מקביל (ההגדרה)'],
+    notes: ['את "מקבילות" מוכיחים בזוויות מתחלפות שוות או בזוויות מתאימות שוות.', 'את "לא מקבילות" רואים כשהשוקיים (או ההמשכים שלהן) נפגשות בנקודה.'],
     fig: T_CARD, marks: [par('AB', 'DC')],
   },
   {
     id: 'iso-trap', kind: 'shape', short: 'טרפז שווה שוקיים', gender: 'm', group: 'shape', src: 'H2–H6',
     props: ['השוקיים שוות זו לזו', 'זוויות הבסיס שוות זו לזו (ליד כל אחד משני הבסיסים)', 'האלכסונים שווים זה לזה'],
-    suffices: ['קודם: שזה טרפז. ואז אחד מאלה:', 'השוקיים שוות (ההגדרה)', 'זוויות הבסיס שוות זו לזו', 'האלכסונים שווים זה לזה'],
+    sufficesHead: 'כדי להוכיח טרפז שווה שוקיים: קודם שזה טרפז, ואז אחד מאלה:',
+    suffices: ['השוקיים שוות (ההגדרה)', 'זוויות הבסיס שוות זו לזו', 'האלכסונים שווים זה לזה'],
     fig: I_CARD, marks: [par('AB', 'DC'), eq('AD', 'BC')],
   },
   {
@@ -131,7 +135,8 @@ const ROW = figure({ points: { A: [0, 0], B: [5, 0], C: [10, 0], D: [1.2, 4.2], 
 const Q2F = figure({ points: { A: [0, 0], B: [7, 0], C: [9.5, 4], D: [2.5, 4] }, draw: ['ABCDA', 'AC'], tris: ['ABC', 'CDA'] });
 // לבד 1: values — ∢AEG = 117°, ∢EFD = 63° (the transversal leans at 63°)
 const A1F = [4, 0], A1E = at(A1F, 63, 6 / Math.sin(63 * RAD));
-const A1 = figure({ points: { A: [0, 6], E: A1E, B: [12, 6], C: [0, 0], F: A1F, D: [12, 0], G: at(A1E, 63, 2.6), H: at(A1F, 243, 2.4) }, draw: ['AEB', 'CFD', 'GEFH'], angles: ['AEG', 'GEB', 'EFD', 'BEF'] });
+// AEF is tappable too: the alternate route ∢AEF = 180° − 117° = 63° = ∢EFD ("Z"); AB and CD tappable whole (for "AB ∥ CD")
+const A1 = figure({ points: { A: [0, 6], E: A1E, B: [12, 6], C: [0, 0], F: A1F, D: [12, 0], G: at(A1E, 63, 2.6), H: at(A1F, 243, 2.4) }, draw: ['AEB', 'CFD', 'GEFH'], angles: ['AEG', 'GEB', 'EFD', 'BEF', 'AEF'], long: ['AB', 'CD'] });
 // לבד 2: a quadrilateral, the diagonal BD: AB = CD and ∢ABD = ∢CDB → △ABD ≅ △CDB → AD ∥ BC
 const A2 = turned(figure({ points: { A: [0, 0], B: [7.5, 0], C: [10.5, 4.6], D: [3, 4.6] }, draw: ['ABCDA', 'BD'], tris: ['ABD', 'CDB'] }), 180);
 // לבד 3: P Q R on one line (Q the middle), △PQS ≅ △QRT by צ.ז.צ → QS ∥ RT
@@ -218,12 +223,13 @@ const L1 = {
         { title: 'שלב ב: מקבילים', goal: par('AB', 'CD'), rows: [
           { claim: eq(ang('BAC'), ang('DCA')), reason: 'cp-angles' },
           { claim: par('AB', 'CD'), reason: 'par-by-alternate', claimChips: [par('AB', 'CD'), par('AC', 'BD'), eq('AB', 'BC')],
-            reasonChips: ['par-by-alternate', 'alternate', 'par-by-corresponding'] },
+            reasonChips: ['par-by-alternate', 'alternate', 'par-by-corresponding'],
+            why: 'האלכסון AC חותך את AB ואת CD. ∢BAC ו־∢DCA מתחלפות ("Z") ושוות — ולכן AB ∥ CD.' },
         ] },
       ] },
   ],
   alone: [
-    { id: 'p-a1', theorem: 'par-by-corresponding', fig: A1, given: 'הישר GH חותך את AB ב־E ואת CD ב־F. ∢AEG = 117° ו־∢EFD = 63°.',
+    { id: 'p-a1', theorem: 'par-by-corresponding', alsoPlans: ['par-by-alternate'], fig: A1, given: 'הישר GH חותך את AB ב־E ואת CD ב־F. ∢AEG = 117° ו־∢EFD = 63°.',
       facts: [val(ang('AEG'), 117, '°'), val(ang('EFD'), 63, '°')], goal: par('AB', 'CD'),
       rows: [
         { claim: val(ang('GEB'), 63, '°'), reason: 'adjacent', claimChips: [val(ang('GEB'), 63, '°'), val(ang('GEB'), 117, '°'), val(ang('BEF'), 63, '°')],
@@ -316,7 +322,7 @@ const L2 = {
       why: 'הטרפז כתוב בנתון: משתמשים בבסיסים המקבילים.' },
   ],
   complete: [
-    { id: 't-c1', dir: 'prove', theorem: 'trap-def', fig: Q1T, given: 'ABCD מרובע. השוקיים AD ו־BC נפגשות בהמשכן בנקודה E (D על EA, C על EB). ∢DCA = ∢CAB.',
+    { id: 't-c1', dir: 'prove', theorem: 'trap-def', fig: Q1T, given: 'ABCD מרובע. הצלעות AD ו־BC נפגשות בהמשכן בנקודה E (D על EA, C על EB). ∢DCA = ∢CAB.',
       facts: [on('D', 'EA'), on('C', 'EB'), eq(ang('DCA'), ang('CAB'))], goal: TRAP('ABCD'),
       plan: 'זוויות מתחלפות שוות ← DC ∥ AB ← השוקיים נפגשות ב־E ← טרפז',
       rows: [
@@ -337,7 +343,7 @@ const L2 = {
       ] },
   ],
   alone: [
-    { id: 't-a1', dir: 'prove', theorem: 'trap-def', fig: TA1, given: 'KLMN מרובע. השוקיים NK ו־ML נפגשות בהמשכן בנקודה P (N על PK, M על PL). ∢NMK = ∢MKL.',
+    { id: 't-a1', dir: 'prove', theorem: 'trap-def', fig: TA1, given: 'KLMN מרובע. הצלעות NK ו־ML נפגשות בהמשכן בנקודה P (N על PK, M על PL). ∢NMK = ∢MKL.',
       facts: [on('N', 'PK'), on('M', 'PL'), eq(ang('NMK'), ang('MKL'))], goal: TRAP('KLMN'),
       rows: [
         { claim: eq(ang('NMK'), ang('MKL')), reason: 'given' },
@@ -345,7 +351,7 @@ const L2 = {
           why: 'KM חותך את NM ואת KL. ∢NMK ו־∢MKL מתחלפות ("Z") ושוות — ולכן NM ∥ KL.' },
         { claim: TRAP('KLMN'), reason: 'trap-def', claimChips: TCH('KLMN'), why: 'KL ∥ NM, והשוקיים נפגשות ב־P: זוג יחיד מקביל — טרפז.' },
       ] },
-    { id: 't-a2', dir: 'prove', theorem: 'trap-def', fig: TA2, given: 'ABCD מרובע. השוקיים AD ו־BC נפגשות בהמשכן ב־E (D על EA, C על EB). ממשיכים את DC מעבר ל־C עד F. ∢ACF = 145° ו־∢CAB = 35°.',
+    { id: 't-a2', dir: 'prove', theorem: 'trap-def', fig: TA2, given: 'ABCD מרובע. הצלעות AD ו־BC נפגשות בהמשכן ב־E (D על EA, C על EB). ממשיכים את DC מעבר ל־C עד F. ∢ACF = 145° ו־∢CAB = 35°.',
       facts: [on('D', 'EA'), on('C', 'EB'), on('C', 'DF'), val(ang('ACF'), 145, '°'), val(ang('CAB'), 35, '°')], goal: TRAP('ABCD'),
       rows: [
         { claim: val(ang('ACD'), 35, '°'), reason: 'adjacent', why: '∢ACD צמודה ל־∢ACF: 180° − 145° = 35°.', ask: 'איזו זווית צמודה ל־∢ACF, וכמה היא?',
@@ -372,7 +378,8 @@ const IQ2 = turned(figure({ points: itz(10, 3.4, 4.6), draw: ['ABCDA', 'AC', 'BD
 const IK = itz(10, 3.6 / Math.tan(58 * RAD), 3.6);                  // ∢A = ∢B = 58°
 const IK_FIG = figure({ points: IK, draw: ['ABCDA'], tris: ['DAB', 'CBA'] });
 const IA1 = (() => { const P = itz(11, 3.2, 3.8); return turned(figure({ points: { ...P, K: [5.5, 3.8] }, draw: ['AB', 'BC', 'CKD', 'DA', 'KA', 'KB'], tris: ['ADK', 'BCK'] }), 180); })();
-const IA2 = (() => { const P = itz(10, 2.6, 3.6, 'KLMN'), O = meet(P.K, P.M, P.L, P.N); return turned(figure({ points: { ...P, O }, draw: ['KLMNK', 'KOM', 'LON'], tris: ['NKL', 'MLK'] }), 90); })();
+// wide, not turned (check 3 B3a): ∢KLN (30°) and ∢MLK (67°) at L are far enough apart to tap
+const IA2 = (() => { const P = itz(13, 2.5, 6, 'KLMN'), O = meet(P.K, P.M, P.L, P.N); return figure({ points: { ...P, O }, draw: ['KLMNK', 'KOM', 'LON'], tris: ['NKL', 'MLK'] }); })();
 const IA3 = (() => { const P = itz(10, 2.5, 3.4, 'PQRS'), E = apexOf(P, 'PQRS'); return turned(figure({ points: { ...P, E }, draw: ['ESP', 'ERQ', 'PQ', 'SR'], tris: ['EPQ'] }), -25); })();
 const L3 = {
   id: 'iso', n: 3, name: 'טרפז שווה שוקיים: תכונות', theorem: 'iso-trap-angles', introduces: ['iso-trap-def', 'iso-trap', 'iso-trap-angles', 'iso-trap-diags'],
@@ -495,7 +502,8 @@ const IH_FIG = figure({ points: IH, draw: ['AEFB', 'BC', 'CD', 'DA', 'DE', 'CF']
 const IM = { ...itz(12, 3, 3.4), E: [6, 0] };
 const IM_FIG = turned(figure({ points: IM, draw: ['AEB', 'BC', 'CD', 'DA', 'ED', 'EC'], tris: ['AED', 'BEC'], angles: ['AED', 'BEC'] }), 180);
 const IA4 = (() => { const P = itz(10, 2.4, 3.8), E = apexOf(P); return turned(figure({ points: { ...P, E }, draw: ['EDA', 'ECB', 'AB', 'DC'], tris: ['EAB'] }), 15); })();
-const IA5 = (() => { const P = H4(itz(10, 3.2, 4.2, 'KLMN'), 'P', 'R', 'KLMN'); return turned(figure({ points: P, draw: ['KPRL', 'LM', 'MN', 'NK', 'NP', 'MR'], tris: ['KNP', 'LMR'] }), 90); })();
+// wide (check 3 P5): upside down, not turned by 90°, so P and R sit clear of the right-angle marks
+const IA5 = (() => { const P = H4(itz(12, 3.4, 4.6, 'KLMN'), 'P', 'R', 'KLMN'); return turned(figure({ points: P, draw: ['KPRL', 'LM', 'MN', 'NK', 'NP', 'MR'], tris: ['KNP', 'LMR'] }), 180); })();
 const IA6 = (() => { const P = itz(11, 3.6, 4.6, 'PQRS'), O = meet(P.P, P.R, P.Q, P.S); return turned(figure({ points: { ...P, O }, draw: ['PQRSP', 'POR', 'QOS'], tris: ['POS', 'QOR'] }), 200, true); })();
 const L4 = {
   id: 'iso-prove', n: 4, name: 'איך מוכיחים שטרפז הוא שווה שוקיים', theorem: 'iso-trap-by-angles', introduces: ['iso-trap-by-angles', 'iso-trap-by-diags'],
@@ -582,7 +590,8 @@ const L4 = {
         ] },
         { title: 'שלב ב: שווה שוקיים', goal: ISO('KLMN'), rows: [
           { claim: eq(ang('NKP'), ang('MLR')), reason: 'cp-angles' },
-          { claim: ISO('KLMN'), reason: 'iso-trap-by-angles', claimChips: ICH('KLMN') },
+          { claim: ISO('KLMN'), reason: 'iso-trap-by-angles', claimChips: ICH('KLMN'),
+            why: 'KLMN טרפז, ו־∢NKL = ∢MLK (∢NKP היא ∢NKL, ∢MLR היא ∢MLK): זוויות הבסיס שוות — טרפז שווה שוקיים.' },
         ] },
       ] },
     { id: 'v-a3', dir: 'prove', theorem: 'iso-trap-def', fig: IA6, given: 'PQRS טרפז (PQ ∥ SR). האלכסונים נחתכים בנקודה O, ו־OP = OQ, OS = OR.',
@@ -602,51 +611,72 @@ const L4 = {
   ],
 };
 
-/* ── "כמו במבחן" (a proof part + a calculation part) and the later-day master question ── */
-const EX = (() => { const t = 4.5 * Math.tan(35 * RAD); return { A: [0, 0], B: [16, 0], C: [8 + t, 4.5], D: [8 - t, 4.5], E: [8, 0] }; })();   // ∢DEC = 70°
+/* ── "כמו במבחן" (a proof part + a calculation part) and the later-day master question ──
+   Both are new questions (check 3 U2: not a lesson item again). Exam: the heights from the short base → AE = FB, then
+   a length. Master: the legs meet at E → ED = EC (the small base's angles), then △EDB ≅ △ECA. */
+/** The exam drawing: AB = ab on the bottom, the heights DE and CF of length h, EF = ef (lengths true: 1 unit = 1). */
+const exFig = (ab, ef, h) => {
+  const e = (ab - ef) / 2;
+  return figure({ points: { A: [0, 0], E: [e, 0], F: [e + ef, 0], B: [ab, 0], C: [e + ef, h], D: [e, h] },
+    draw: ['AEFB', 'BC', 'CD', 'DA', 'DE', 'CF'], tris: ['ADE', 'BCF'] });
+};
+/** Part ב with these numbers: AB = ab, EF = ef → AE = (ab − ef) / 2. */
+const exCalc = (ab, ef) => {
+  const two = ab - ef, ae = two / 2;
+  return {
+    given: `AB = ${ab} ו־EF = ${ef}.`, facts: [val(seg('AB'), ab), val(seg('EF'), ef)], answer: ae,
+    wrong: { [two]: `זה AE ו־FB ביחד. הם שווים, ולכן כל אחד מהם חצי: ${two} : 2.`, [ab / 2]: `זה חצי מ־AB. קודם מורידים את EF: ${ab} − ${ef}.` },
+    steps: [
+      { text: 'מסעיף א: AE = FB', claim: eq('AE', 'FB'), reason: 'cp-sides' },
+      { text: `AE + FB = AB − EF = ${ab} − ${ef} = ${two}` },
+      { text: `AE ו־FB שוות, ולכן כל אחת מהן חצי: AE = ${ae}`, claim: val(seg('AE'), ae) },
+    ],
+  };
+};
 const EXAM = {
   id: 'exam', dir: 'use', theorem: 'iso-trap-angles',
-  fig: figure({ points: EX, draw: ['AEB', 'BC', 'CD', 'DA', 'ED', 'EC'], tris: ['AED', 'BEC'], angles: ['DEC', 'EDC'] }),
-  given: 'ABCD טרפז שווה שוקיים (AB ∥ DC, AD = BC). E אמצע AB.',
-  facts: [ISO('ABCD'), par('AB', 'DC'), eq('AD', 'BC'), mid('E', 'AB')],
-  plan: 'סעיף א: זוויות הבסיס ← צ.ז.צ · סעיף ב: ED = EC ← △DEC שווה שוקיים ← זוויות הבסיס שלו',
+  fig: exFig(20, 12, 5),
+  variants: [{ fig: exFig(22, 10, 5.4), parts: { ב: exCalc(22, 10) } }, { fig: exFig(21, 11, 6), parts: { ב: exCalc(21, 11) } }],
+  given: 'ABCD טרפז שווה שוקיים (AB ∥ DC, AD = BC). DE ⊥ AB ו־CF ⊥ AB (E, F על AB).',
+  facts: [ISO('ABCD'), par('AB', 'DC'), eq('AD', 'BC'), on('E', 'AB'), on('F', 'AB'), perp('DE', 'AB'), perp('CF', 'AB')],
+  plan: 'סעיף א: זווית ישרה + זוויות הבסיס ← הזווית השלישית ← ז.צ.ז ← AE = FB · סעיף ב: AB פחות EF, לחלק לשניים',
   parts: [
-    { label: 'א', goal: cong('AED', 'BEC'), rows: [
-      { claim: eq('AE', 'EB'), reason: 'midpoint' },
-      { claim: eq(ang('DAE'), ang('CBE')), reason: 'iso-trap-angles' },
-      { claim: eq('AD', 'BC'), reason: 'given' },
-      { claim: cong('AED', 'BEC'), reason: 'sas' },
+    { label: 'א', dir: 'use', goal: eq('AE', 'FB'), rows: [
+      { claim: eq(ang('DEA'), ang('CFB'), 90), reason: 'perp-def', why: 'DE ⊥ AB ו־CF ⊥ AB: הזוויות ב־E וב־F ישרות.' },
+      { claim: eq(ang('DAE'), ang('CBF')), reason: 'iso-trap-angles', why: 'ABCD טרפז שווה שוקיים: זוויות הבסיס ליד AB שוות (∢DAE היא ∢DAB, ו־∢CBF היא ∢CBA).' },
+      { claim: eq(ang('ADE'), ang('BCF')), reason: 'angle-sum', why: 'בשני המשולשים יש כבר שתי זוויות שוות, ולכן גם הזווית השלישית שווה (סכום הזוויות 180°).',
+        ask: 'בשני המשולשים כבר יש שתי זוויות שוות. מה עם הזווית השלישית?' },
+      { claim: eq('AD', 'BC'), reason: 'given', why: 'כתוב בנתון: השוקיים שוות.' },
+      { claim: cong('ADE', 'BCF'), reason: 'asa', why: 'שתי זוויות (ב־A וב־D) והצלע AD שביניהן — ז.צ.ז.' },
+      { claim: eq('AE', 'FB'), reason: 'cp-sides', why: 'AE ו־FB נמצאות מול הזוויות השוות ∢ADE ו־∢BCF: צלעות מתאימות.' },
     ] },
-    { label: 'ב', kind: 'num', given: '∢DEC = 70°.', facts: [val(ang('DEC'), 70, '°')],
-      ask: 'חשבו את ∢EDC.', of: ang('EDC'), answer: 55, unit: '°',
-      look: ['ED', 'EC', '∢DEC', '∢EDC'], lookAsk: 'מה הוכחתם בסעיף א על ED ו־EC? איזה משולש זה נותן?',
-      wrong: { 70: 'זו ∢DEC, הזווית שבראש. מחפשים זווית ליד הבסיס DC.', 110: 'זה הסכום של שתי זוויות הבסיס. כל אחת מהן היא חצי.' },
-      steps: [
-        { text: 'מסעיף א: ED = EC', claim: eq('ED', 'EC'), reason: 'cp-sides' },
-        { text: '∢EDC = ∢ECD', claim: eq(ang('EDC'), ang('ECD')), reason: 'iso-base-angles' },
-        { text: 'סכום הזוויות במשולש: ∢EDC + ∢ECD = 180° − 70° = 110°', reason: 'angle-sum' },
-        { text: 'שתי הזוויות שוות, ולכן ∢EDC = 55°', claim: val(ang('EDC'), 55, '°') },
-      ] },
+    { label: 'ב', kind: 'num', ...exCalc(20, 12),
+      ask: 'חשבו את AE.', of: seg('AE'), unit: '',
+      look: ['AE', 'FB', 'EF', 'AB'], lookAsk: 'מה הוכחתם בסעיף א על AE ו־FB? ואיזה חלק של AB נשאר להם אחרי EF?', tool: 'cp-sides' },
   ],
 };
-const MS = (() => { const P = itz(12, 3.2, 4.6), O = meet(P.A, P.C, P.B, P.D); return { ...P, O }; })();
+// the master: A [0,0], B [12,0], the short base DC at height 3.2, the legs meet at E above it (∢E = 82°, not right)
+const MS = (() => { const P = itz(12, 2.8, 3.2); return { ...P, E: apexOf(P) }; })();
 const MASTER = {
   id: 'master', dir: 'use', theorem: 'iso-trap-angles',
-  fig: turned(figure({ points: MS, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['DAB', 'CBA'] }), 180),
-  given: 'ABCD טרפז שווה שוקיים (AB ∥ DC, AD = BC). האלכסונים נחתכים בנקודה O.',
-  facts: [ISO('ABCD'), par('AB', 'DC'), eq('AD', 'BC'), on('O', 'AC'), on('O', 'BD')],
-  goal: shape('isosceles', 'OAB', 'O'),
+  fig: figure({ points: MS, draw: ['EDA', 'ECB', 'AB', 'DC', 'DB', 'CA'], tris: ['EDB', 'ECA'], angles: ['ADC', 'BCD', 'EDC', 'ECD', 'EAB', 'EBA'], long: ['EA', 'EB'] }),
+  given: 'ABCD טרפז שווה שוקיים (AB ∥ DC, AD = BC). ממשיכים את השוקיים AD ו־BC, והן נפגשות בנקודה E (D על EA, C על EB).',
+  facts: [ISO('ABCD'), par('AB', 'DC'), eq('AD', 'BC'), on('D', 'EA'), on('C', 'EB')],
+  goal: cong('EDB', 'ECA'),
+  plan: 'סעיף א: זוויות הבסיס ליד DC ← הצמודות להן שוות ← ED = EC · סעיף ב: EA = EB + ∢E משותפת ← צ.ז.צ',
   stages: [
-    { title: 'סעיף א', goal: cong('DAB', 'CBA'), rows: [
-      { claim: eq('AD', 'BC'), reason: 'given' },
-      { claim: eq(ang('DAB'), ang('CBA')), reason: 'iso-trap-angles' },
-      { claim: eq('AB', 'BA'), reason: 'common-side' },
-      { claim: cong('DAB', 'CBA'), reason: 'sas' },
+    { title: 'סעיף א', goal: eq('ED', 'EC'), rows: [
+      { claim: eq(ang('ADC'), ang('BCD')), reason: 'iso-trap-angles', why: 'ABCD טרפז שווה שוקיים: גם שתי הזוויות שליד הבסיס הקטן DC שוות.',
+        ask: 'ליד איזה בסיס נמצאות ∢ADC ו־∢BCD? מה ידוע עליהן?' },
+      { claim: eq(ang('EDC'), ang('ECD')), reason: 'adjacent', why: '∢EDC צמודה ל־∢ADC, ו־∢ECD צמודה ל־∢BCD. זוויות שצמודות לזוויות שוות — שוות.',
+        ask: '∢EDC צמודה לאיזו זווית של הטרפז? ו־∢ECD?' },
+      { claim: eq('ED', 'EC'), reason: 'iso-conv-angles', why: 'ב־△EDC שתי הזוויות ליד DC שוות — ולכן הצלעות שמולן שוות: ED = EC.' },
     ] },
-    { title: 'סעיף ב', goal: shape('isosceles', 'OAB', 'O'), rows: [
-      { claim: eq(ang('ABD'), ang('BAC')), reason: 'cp-angles' },
-      { claim: shape('isosceles', 'OAB', 'O'), reason: 'iso-conv-angles', why: 'ב־△OAB שתי הזוויות ליד AB שוות — ולכן הוא שווה שוקיים.',
-        claimChips: [shape('isosceles', 'OAB', 'O'), shape('isosceles', 'OAB', 'A'), shape('isosceles', 'OCD', 'O')] },
+    { title: 'סעיף ב', goal: cong('EDB', 'ECA'), rows: [
+      { claim: eq(ang('EAB'), ang('EBA')), reason: 'iso-trap-angles', why: 'זוויות הבסיס ליד AB שוות (∢EAB היא ∢DAB, ו־∢EBA היא ∢CBA).' },
+      { claim: eq('EA', 'EB'), reason: 'iso-conv-angles', why: 'ב־△EAB שתי הזוויות ליד AB שוות — ולכן EA = EB.' },
+      { claim: eq(ang('DEB'), ang('CEA')), reason: 'common-angle' },
+      { claim: cong('EDB', 'ECA'), reason: 'sas', why: 'שתי צלעות (ED, EB) והזווית שביניהן (∢E) — צ.ז.צ.' },
     ] },
   ],
 };
@@ -659,11 +689,11 @@ const MEMORY = [
     choices: ['אם זוויות מתחלפות שוות, הישרים מקבילים', 'זוויות מתחלפות בין ישרים מקבילים שוות', 'זוויות קדקודיות שוות'], answer: 0,
     why: 'מהזוויות אל המקבילים — המשפט ההפוך.' },
   { id: 'm-pa-2', theorem: 'par-by-alternate', kind: 'complete', q: 'השלימו: אם שתי זוויות ___ בין שני ישרים שוות זו לזו, אזי שני הישרים מקבילים.', choices: ['מתחלפות', 'צמודות', 'קדקודיות'], answer: 0,
-    why: 'מתחלפות ("Z") — או מתאימות ("F"), זה המשפט השני.' },
+    why: 'זוויות "בצורת Z". (זוויות "בצורת F" — מתאימות — זה המשפט השני.)' },
   { id: 'm-pa-3', theorem: 'par-by-alternate', kind: 'follows', q: 'AB ו־CD נחתכים על ידי EF, ו־∢BEF = ∢EFC (מתחלפות). מה נובע?', choices: ['AB ∥ CD', 'AB = CD', 'EF ⊥ AB'], answer: 0,
     why: 'זוויות מתחלפות שוות ← הישרים מקבילים.' },
   { id: 'm-pa-4', theorem: 'par-by-alternate', kind: 'enough', q: 'AB ו־CD נחתכים על ידי EF, ו־∢BEF = ∢EFD (שתיהן בין הישרים, באותו צד של EF). האם בטוח AB ∥ CD?', choices: ['כן', 'לא בהכרח'], answer: 1,
-    why: 'אלה לא זוויות מתחלפות (ולא מתאימות). זוויות כאלה שוות רק אם שתיהן 90°.' },
+    why: 'אלה לא זוויות מתחלפות ולא מתאימות, ולכן השוויון שלהן לא מוכיח שהישרים מקבילים.' },
   // מתאימות שוות ← מקבילים
   { id: 'm-pc-1', theorem: 'par-by-corresponding', kind: 'which', q: 'כתוב בנתון ∢GEB = ∢EFD. לפי מה AB ∥ CD?', fig: LINES, marks: [eq(ang('GEB'), ang('EFD'))],
     choices: ['אם זוויות מתאימות שוות, הישרים מקבילים', 'זוויות מתאימות בין ישרים מקבילים שוות', 'זוויות צמודות'], answer: 0,
@@ -676,7 +706,7 @@ const MEMORY = [
     why: 'זוויות קדקודיות תמיד שוות — הן לא אומרות כלום על המקבילים.' },
   // הגדרת טרפז
   { id: 'm-td-1', theorem: 'trap-def', kind: 'complete', q: 'השלימו: טרפז הוא מרובע שבו יש ___ של צלעות המקבילות זו לזו.', choices: ['זוג יחיד', 'שני זוגות', 'שלושה זוגות'], answer: 0,
-    why: 'זוג יחיד. שני זוגות מקבילים — זו מקבילית.' },
+    why: 'בשני זוגות מקבילים זו כבר מקבילית, לא טרפז.' },
   { id: 'm-td-2', theorem: 'trap-def', kind: 'which', q: 'ABCD טרפז (AB ∥ DC). אילו צלעות הן השוקיים?', fig: MT, choices: ['AD ו־BC', 'AB ו־DC', 'AC ו־BD'], answer: 0,
     why: 'הצלעות המקבילות (AB, DC) הן הבסיסים; האחרות הן השוקיים. AC ו־BD הם אלכסונים.' },
   { id: 'm-td-3', theorem: 'trap-def', kind: 'enough', q: 'במרובע ABCD: AB ∥ DC וגם AD ∥ BC. האם ABCD טרפז?', choices: ['כן', 'לא'], answer: 1,
@@ -688,7 +718,7 @@ const MEMORY = [
     choices: ['בטרפז שווה שוקיים זוויות הבסיס שוות', 'זוויות מתחלפות בין ישרים מקבילים', 'במשולש שווה שוקיים זוויות הבסיס שוות'], answer: 0,
     why: '∢D ו־∢C הן זוויות הבסיס ליד הבסיס DC.' },
   { id: 'm-ita-2', theorem: 'iso-trap-angles', kind: 'complete', q: 'השלימו: בטרפז שווה שוקיים ___ שוות זו לזו.', choices: ['זוויות הבסיס', 'הזוויות הנגדיות', 'כל הזוויות'], answer: 0,
-    why: 'זוויות הבסיס — שתי הזוויות שליד אותו בסיס.' },
+    why: 'שתי הזוויות שליד אותו בסיס שוות: ∢A = ∢B ו־∢D = ∢C.' },
   { id: 'm-ita-3', theorem: 'iso-trap-angles', kind: 'follows', q: 'KLMN טרפז שווה שוקיים (KL ∥ NM, KN = LM). מה נובע?', choices: ['∢NKL = ∢MLK', '∢NKL = ∢LMN', 'KL = NM'], answer: 0,
     why: '∢K ו־∢L ליד הבסיס KL. ∢K ו־∢M הן זוויות נגדיות — לא שוות.' },
   { id: 'm-ita-4', theorem: 'iso-trap-angles', kind: 'enough', q: 'ABCD טרפז (AB ∥ DC) — לא ידוע שהוא שווה שוקיים. האם בטוח ש־∢A = ∢B?', choices: ['כן', 'לא בהכרח'], answer: 1,
@@ -710,7 +740,7 @@ const MEMORY = [
     choices: ['בטרפז שווה שוקיים האלכסונים שווים', 'טרפז שבו האלכסונים שווים הוא שווה שוקיים', 'צלע משותפת'], answer: 0,
     why: 'הטרפז שווה השוקיים ידוע, והאלכסונים הם המסקנה — המשפט (לא ההפוך).' },
   { id: 'm-itd-2', theorem: 'iso-trap-diags', kind: 'complete', q: 'השלימו: בטרפז שווה שוקיים ___ שווים זה לזה.', choices: ['האלכסונים', 'הבסיסים', 'כל הצלעות'], answer: 0,
-    why: 'האלכסונים שווים. הבסיסים בדרך כלל שונים.' },
+    why: 'בטרפז ABCD כזה AC = BD. הבסיסים AB ו־DC בדרך כלל באורכים שונים.' },
   { id: 'm-itd-3', theorem: 'iso-trap-diags', kind: 'follows', q: 'KLMN טרפז שווה שוקיים (KL ∥ NM, KN = LM). מה נובע?', choices: ['KM = LN', 'KL = NM', 'KM ⊥ LN'], answer: 0,
     why: 'KM ו־LN הם האלכסונים.' },
   { id: 'm-itd-4', theorem: 'iso-trap-diags', kind: 'enough', q: 'ABCD טרפז (AB ∥ DC) — לא שווה שוקיים. האם בטוח AC = BD?', choices: ['כן', 'לא בהכרח'], answer: 1,
@@ -721,7 +751,7 @@ const MEMORY = [
     choices: ['טרפז שבו האלכסונים שווים הוא טרפז שווה שוקיים', 'בטרפז שווה שוקיים האלכסונים שווים', 'צ.צ.צ'], answer: 0,
     why: 'מהאלכסונים אל "שווה שוקיים" — המשפט ההפוך.' },
   { id: 'm-ibd-2', theorem: 'iso-trap-by-diags', kind: 'complete', q: 'השלימו: טרפז שבו ___ שווים זה לזה הוא טרפז שווה שוקיים.', choices: ['האלכסונים', 'הבסיסים', 'הגבהים'], answer: 0,
-    why: 'האלכסונים.' },
+    why: 'בטרפז ABCD (AB ∥ DC): אם AC = BD, הוא שווה שוקיים.' },
   { id: 'm-ibd-3', theorem: 'iso-trap-by-diags', kind: 'follows', q: 'PQRS טרפז (PQ ∥ SR), ו־PR = QS. מה נובע?', choices: ['PQRS טרפז שווה שוקיים', 'PQ = SR', 'PR ⊥ QS'], answer: 0,
     why: 'PR ו־QS הם האלכסונים, והם שווים.' },
   { id: 'm-ibd-4', theorem: 'iso-trap-by-diags', kind: 'enough', q: 'במרובע ABCD האלכסונים שווים: AC = BD. האם ABCD בטוח טרפז שווה שוקיים?', choices: ['כן', 'לא בהכרח'], answer: 1,
