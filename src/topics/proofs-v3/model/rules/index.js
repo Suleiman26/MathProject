@@ -8,10 +8,12 @@ import isosceles from './isosceles.js';
 import exterior from './exterior.js';
 import similarity from './similarity.js';
 import kite from './kite.js';
+import right30 from './right30.js';
 
 export const RULES = {
   ...isosceles,
   ...exterior,
   ...similarity,
   ...kite,
+  ...right30,
 };
