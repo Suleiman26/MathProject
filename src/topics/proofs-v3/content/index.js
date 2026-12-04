@@ -1,0 +1,53 @@
+/* Proofs v3: the chapters per grade, in the Ministry's order (פריסת הוראה תשפ"ז). A chapter not built yet is a
+   placeholder ({ soon: true }): the course shows it with "בקרוב" and it cannot be opened.
+   Adding a chapter: write content/g<grade>/<name>.js (see g8/congruence.js), put it in its place below, run
+   `node --test src/topics/proofs-v3/content/content.test.mjs`. */
+import congruence from './g8/congruence.js';
+import { reasonIndex } from '../model/reasons.js';
+
+const soon = (grade, n, name, when, months) => ({ id: `g${grade}-soon-${n}`, grade, n, name, when, months, soon: true, lessons: [] });
+
+export const GRADES = {
+  8: {
+    grade: 8, title: 'הוכחות · כיתה ח׳',
+    chapters: [
+      soon(8, 1, 'מה זו הוכחה', 'ינואר', [1]),
+      congruence,
+      soon(8, 3, 'זווית חיצונית למשולש', 'מרץ', [3]),
+      soon(8, 4, 'משולש שווה שוקיים', 'מרץ', [3]),
+      soon(8, 5, 'דמיון משולשים', 'מרץ–אפריל', [3, 4]),
+    ],
+  },
+  9: {
+    grade: 9, title: 'הוכחות · כיתה ט׳', building: true,
+    chapters: [
+      soon(9, 0, 'חזרה: חפיפה מכיתה ח׳', 'ספטמבר', [9]),
+      soon(9, 1, 'דלתון', 'ספטמבר', [9]),
+      soon(9, 2, 'משולש שווה שוקיים — משפטים הפוכים', 'אוקטובר', [10]),
+      soon(9, 3, 'יחסי צלעות וזוויות במשולש', 'נובמבר', [11]),
+      soon(9, 4, 'משולש ישר זווית 30°-60°-90°', 'נובמבר', [11]),
+      soon(9, 5, 'ישרים מקבילים וטרפז', 'נובמבר–דצמבר', [11, 12]),
+      soon(9, 6, 'מקבילית', 'דצמבר–ינואר', [12, 1]),
+      soon(9, 7, 'מלבן', 'ינואר–פברואר', [1, 2]),
+      soon(9, 8, 'מעוין', 'מרץ', [3]),
+      soon(9, 9, 'ריבוע', 'מרץ–אפריל', [3, 4]),
+      soon(9, 10, 'התיכון ליתר במשולש ישר זווית', 'אפריל', [4]),
+      soon(9, 11, 'דמיון: יחס שטחים', 'מאי', [5]),
+    ],
+  },
+};
+
+/** Every chapter that exists (all grades). */
+export const BUILT = Object.values(GRADES).flatMap((g) => g.chapters.filter((c) => !c.soon));
+/** Every reason / card: the shared ones + each chapter's own. */
+export const R = reasonIndex(...BUILT.map((c) => c.theorems || []));
+/** The chapters of a grade that older memory questions may come from (grade 9 also pulls grade 8). */
+export const olderChapters = (grade, chapter) => BUILT.filter((c) => c.grade < grade || (c.grade === grade && c.n < chapter.n));
+/** The cards a lesson's memory questions may ask about: introduced by its earlier lessons, plus all earlier chapters'. */
+export function memoryPool(chapter, lesson) {
+  const here = chapter.lessons.filter((l) => l.n < lesson.n).flatMap((l) => l.introduces || []);
+  const older = olderChapters(chapter.grade, chapter).flatMap((c) => c.lessons.flatMap((l) => l.introduces || []));
+  return [...new Set([...here, ...older])];
+}
+/** The memory questions about a card, from every built chapter. */
+export const memoryOf = (card) => BUILT.flatMap((c) => c.memory || []).filter((m) => m.theorem === card);
