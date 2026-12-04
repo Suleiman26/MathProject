@@ -7,7 +7,7 @@ const PG = figure({ points: { A: [0, 0], B: [7, 0], C: [9, 4], D: [2, 4] }, draw
 const TRAP = figure({ points: { A: [0, 0], B: [8, 0], C: [6, 3], D: [2, 3] }, draw: ['ABCDA'] });
 
 export const DEMO_CARDS = [
-  { id: 'pgram-sides', short: 'מרובע שבו הצלעות הנגדיות שוות', name: 'משפט הפוך · מקבילית', group: 'theorem', src: 'I8', plain: 'שני זוגות של צלעות נגדיות שוות? זו מקבילית.', full: 'מרובע שבו הצלעות הנגדיות שוות זו לזו הוא מקבילית.', if: 'מרובע שבו הצלעות הנגדיות שוות זו לזו', then: 'הוא מקבילית.', when: 'מוכיחים שמרובע הוא מקבילית, ויודעים על שני זוגות צלעות נגדיות.', fig: PG, marks: [eq('AB', 'CD'), eq('BC', 'DA')], example: { claim: shape('parallelogram', 'ABCD'), reason: 'pgram-sides' } },
+  { id: 'pgram-by-sides', short: 'מרובע שבו הצלעות הנגדיות שוות', name: 'משפט הפוך · מקבילית', group: 'theorem', src: 'I8', plain: 'שני זוגות של צלעות נגדיות שוות? זו מקבילית.', full: 'מרובע שבו הצלעות הנגדיות שוות זו לזו הוא מקבילית.', if: 'מרובע שבו הצלעות הנגדיות שוות זו לזו', then: 'הוא מקבילית.', when: 'מוכיחים שמרובע הוא מקבילית, ויודעים על שני זוגות צלעות נגדיות.', fig: PG, marks: [eq('AB', 'CD'), eq('BC', 'DA')], example: { claim: shape('parallelogram', 'ABCD'), reason: 'pgram-by-sides' } },
   {
     id: 'pgram', kind: 'shape', short: 'מקבילית', group: 'shape', src: 'I1–I9',
     props: ['צלעות נגדיות שוות זו לזו', 'זוויות נגדיות שוות זו לזו', 'האלכסונים חוצים זה את זה', 'סכום זוויות סמוכות הוא 180°'],
@@ -15,7 +15,7 @@ export const DEMO_CARDS = [
     fig: PG, marks: [par('AB', 'CD'), eq('AB', 'CD'), eq('BC', 'DA')],
   },
 ];
-export const DEMO_CHAPTER = { id: 'g9-demo', grade: 9, n: 6, name: 'מקבילית (דוגמה לבדיקה)', reasons: ['given', 'alternate', 'common-side', 'sas', 'cp-sides', 'pgram-sides'], theorems: DEMO_CARDS, cards: ['pgram', 'pgram-sides'] };
+export const DEMO_CHAPTER = { id: 'g9-demo', grade: 9, n: 6, name: 'מקבילית (דוגמה לבדיקה)', reasons: ['given', 'alternate', 'common-side', 'sas', 'cp-sides', 'pgram-by-sides'], theorems: DEMO_CARDS, cards: ['pgram', 'pgram-by-sides'] };
 
 export const DEMO_PROOF = {
   id: 'g9-demo-proof', fig: PG, dir: 'prove', plan: 'שלב א: חפיפה (צ.ז.צ) ← שלב ב: שני זוגות צלעות נגדיות שוות ← מקבילית', given: 'ABCD מרובע. AB ∥ CD ו־AB = CD.', facts: [par('AB', 'CD'), eq('AB', 'CD')],
@@ -29,7 +29,7 @@ export const DEMO_PROOF = {
     ] },
     { title: 'שלב ב: מקבילית', goal: shape('parallelogram', 'ABCD'), rows: [
       { claim: eq('BC', 'DA'), reason: 'cp-sides' },
-      { claim: shape('parallelogram', 'ABCD'), reason: 'pgram-sides', why: 'AB = CD וגם BC = DA: שני זוגות של צלעות נגדיות שוות.' },
+      { claim: shape('parallelogram', 'ABCD'), reason: 'pgram-by-sides', why: 'AB = CD וגם BC = DA: שני זוגות של צלעות נגדיות שוות.' },
     ] },
   ],
 };

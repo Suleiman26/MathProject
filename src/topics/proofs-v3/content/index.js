@@ -10,6 +10,7 @@ import similarity from './g8/similarity.js';
 import review9 from './g9/review.js';
 import kite9 from './g9/kite.js';
 import trapezoid9 from './g9/trapezoid.js';
+import parallelogram9 from './g9/parallelogram.js';
 import { reasonIndex } from '../model/reasons.js';
 
 const soon = (grade, n, name, when, months) => ({ id: `g${grade}-soon-${n}`, grade, n, name, when, months, soon: true, lessons: [] });
@@ -34,7 +35,7 @@ export const GRADES = {
       soon(9, 3, 'יחסי צלעות וזוויות במשולש', 'נובמבר', [11]),
       soon(9, 4, 'משולש ישר זווית 30°-60°-90°', 'נובמבר', [11]),
       trapezoid9,
-      soon(9, 6, 'מקבילית', 'דצמבר–ינואר', [12, 1]),
+      parallelogram9,
       soon(9, 7, 'מלבן', 'ינואר–פברואר', [1, 2]),
       soon(9, 8, 'מעוין', 'מרץ', [3]),
       soon(9, 9, 'ריבוע', 'מרץ–אפריל', [3, 4]),
