@@ -260,7 +260,7 @@ const K2_FIG = figure({ points: K2, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB',
 const K2N = figure({ points: K2, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB', 'COD'] });
 const DQ1 = turned(figure({ points: D2O(pg(10, 5, 55)), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB', 'COD'] }), 0);
 const DQ2 = (() => { const P = D2O(pg(10, 5.6, 62)), E = lerp(P.O, P.A, 0.5), F = lerp(P.O, P.C, 0.5); return turned(figure({ points: { ...P, E, F }, draw: ['ABCDA', 'AEOFC', 'BOD', 'BE', 'DF'], tris: ['BOE', 'DOF'] }), 180); })();
-const DA1 = (() => { const P = { ...pg(9.5, 5.4, 66, 'KLMN') }, O = mid2(P.K, P.M), E = lerp(P.K, P.L, 0.3); return turned(figure({ points: { ...P, O, P: E, R: opp(O, E) }, draw: ['KPL', 'LM', 'MRN', 'NK', 'KOM', 'LON', 'PO', 'OR'], tris: ['KOP', 'MOR'] }), 90); })();
+const DA1 = (() => { const P = { ...pg(9.5, 5.4, 66, 'KLMN') }, O = mid2(P.K, P.M), E = lerp(P.K, P.L, 0.3); return turned(figure({ points: { ...P, O, P: E, R: opp(O, E) }, draw: ['KPL', 'LM', 'MRN', 'NK', 'KOM', 'LON', 'PO', 'OR'], tris: ['KOP', 'MOR'] }), 180); })();   // wide (check 3 P5): not turned by 90°
 const DA2 = (() => { const P = pg(9, 6, 57, 'PQRS'), O = mid2(P.P, P.R), K = lerp(O, P.P, 0.45), L = lerp(O, P.R, 0.45); return turned(figure({ points: { ...P, O, K, L }, draw: ['PQRSP', 'PKOLR', 'QOS', 'QK', 'SL'], tris: ['QOK', 'SOL'] }), -35, true); })();
 const DA3P = D2O(pg(10, 5.2, 50));
 const DA3 = figure({ points: DA3P, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB', 'COD'], scale: 18 / len(DA3P.A, DA3P.C) });
@@ -450,7 +450,8 @@ const L3 = {
       ] },
   ],
   alone: [
-    { id: 's-a1', dir: 'prove', theorem: 'pgram-by-pair', fig: SA1, given: 'KLMN מרובע. KL = MN ו־∢LKM = ∢NMK.',
+    // another full proof (check 3 M1c): KL = MN, ∢LKM = ∢NMK, KM common → △KLM ≅ △MNK (צ.ז.צ) → LM = NK → by the sides
+    { id: 's-a1', dir: 'prove', theorem: 'pgram-by-pair', alsoPlans: ['pgram-by-sides'], fig: SA1, given: 'KLMN מרובע. KL = MN ו־∢LKM = ∢NMK.',
       facts: [eq('KL', 'MN'), eq(ang('LKM'), ang('NMK'))], goal: PG('KLMN'),
       rows: [
         { claim: eq(ang('LKM'), ang('NMK')), reason: 'given' },
@@ -470,11 +471,12 @@ const L3 = {
         ] },
         { title: 'שלב ב: מקבילית', goal: PG('ABCD'), rows: [
           { claim: eq('DC', 'BA'), reason: 'cp-sides' },
-          { claim: PG('ABCD'), reason: 'pgram-by-sides', claimChips: PCH('ABCD') },
+          { claim: PG('ABCD'), reason: 'pgram-by-sides', claimChips: PCH('ABCD'), why: 'AD = CB (נתון) ו־DC = BA: שני זוגות של צלעות נגדיות שוות — מקבילית.' },
         ] },
       ] },
     { kind: 'num', id: 's-a3', fig: SA3, given: 'ABCD מרובע. AB = DC = 7, AD = BC = 4 ו־∢DAB = 64°.',
-      facts: [eq('AB', 'DC'), eq('AD', 'BC'), val(ang('DAB'), 64, '°')], marks: [eq('AB', 'DC'), eq('AD', 'BC'), val(ang('DAB'), 64, '°')],
+      facts: [eq('AB', 'DC'), eq('AD', 'BC'), val(seg('AB'), 7), val(seg('DC'), 7), val(seg('AD'), 4), val(seg('BC'), 4), val(ang('DAB'), 64, '°')],
+      marks: [eq('AB', 'DC'), eq('AD', 'BC'), val(seg('AB'), 7), val(seg('DC'), 7), val(seg('AD'), 4), val(seg('BC'), 4), val(ang('DAB'), 64, '°')],
       ask: 'חשבו את ∢BCD.', of: ang('BCD'), answer: 64, unit: '°',
       look: ['AB', 'DC', 'AD', 'BC'], lookAsk: 'קודם: איזו צורה זו? (הסתכלו על הצלעות הנגדיות.) ואז: מה ידוע על ∢A ו־∢C בצורה הזו?',
       wrong: { 116: 'זו זווית סמוכה ל־∢A (∢B או ∢D). ∢C נמצאת מול ∢A.' },
@@ -494,6 +496,8 @@ const VQ2 = (() => { const P = pg(9, 5.5, 70), E = [P.C[0] + 3, P.C[1]]; return 
 const VA1 = turned(figure({ points: D2O(pg(10, 5, 48)), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOD', 'COB'] }), 180, true);
 const VA2 = (() => { const P = D2O(pg(10, 5.8, 55)), E = lerp(P.O, P.B, 0.5), F = lerp(P.O, P.D, 0.5); return turned(figure({ points: { ...P, E, F }, draw: ['ABCDA', 'AOC', 'BEOFD', 'AE', 'EC', 'CF', 'FA'], tris: ['AOE', 'COF'] }), 30); })();
 const VA3 = turned(figure({ points: (() => { const P = pg(9, 6, 52, 'KLMN'); return { ...P, O: mid2(P.K, P.M) }; })(), draw: ['KLMNK', 'KOM', 'LON'], tris: ['KOL', 'MON'] }), -60);
+/** A kite with axis BD (A and C mirror each other): ∢A = ∢C, but it is no parallelogram. */
+const KITE_BD = figure({ points: { A: [3, 3.5], B: [10, 0], C: [3, -3.5], D: [0, 0] }, draw: ['ABCDA', 'BD'], tris: ['ABD', 'CBD'] });
 const KITE_A = figure({ points: { A: [0, 0], B: [3, 3.5], C: [10, 0], D: [3, -3.5] }, draw: ['ABCDA', 'AC'], tris: ['ABC', 'ADC'] });
 const L4 = {
   id: 'by-diags', n: 4, name: 'איך מוכיחים: אלכסונים וזוויות', theorem: 'pgram-by-diags', introduces: ['pgram-by-diags', 'pgram-by-adjacent', 'pgram-by-angles'],
@@ -517,7 +521,7 @@ const L4 = {
       counter: { fig: figure({ points: { A: [0, 0], B: [10, 0], C: [7.4, 4], D: [2.6, 4] }, draw: ['ABCDA', 'AC', 'BD'] }), marks: [eq('AC', 'BD')], note: 'טרפז שווה שוקיים: AC = BD, אבל הוא לא מקבילית.' } },
     { id: 'v-p2', kind: 'enough', title: 'מספיק או לא?', q: 'במרובע ABCD: ∢A = ∢C, וזה הכול. האם ABCD בטוח מקבילית?', choices: ['כן', 'לא בהכרח'], answer: 1,
       why: 'זוג אחד של זוויות נגדיות שוות לא מספיק. צריך את שני הזוגות: ∢A = ∢C וגם ∢B = ∢D.',
-      counter: { fig: KITE_A, marks: [eq(ang('ABC'), ang('ADC'))], note: 'דלתון: ∢B = ∢D, אבל הוא לא מקבילית.' } },
+      counter: { fig: KITE_BD, marks: [eq(ang('DAB'), ang('BCD'))], note: 'דלתון: ∢A = ∢C, אבל הוא לא מקבילית.' } },
     { id: 'v-p3', kind: 'which', title: 'איזה משפט?', q: 'במרובע ABCD: ∢A = 70°, ∢B = 110°, ∢C = 70°, ∢D = 110°. לפי מה ABCD מקבילית?',
       choices: ['כל שתי זוויות סמוכות — סכומן 180°', 'האלכסונים חוצים זה את זה', 'הצלעות הנגדיות שוות'], answer: 0,
       why: '70° + 110° = 180° בכל זוג של זוויות סמוכות. (גם "זוויות נגדיות שוות" מתאים כאן.)' },
@@ -582,19 +586,19 @@ const L4 = {
 /* ── "כמו במבחן" and the later-day master question ───────────────── */
 const XP = (() => { const P = pg(10, 6, 110), E = lerp(P.B, P.D, 0.28), F = lerp(P.D, P.B, 0.28); return { ...P, E, F }; })();
 const EXAM = {
-  id: 'exam', dir: 'prove', theorem: 'pgram-by-pair',
+  id: 'exam', theorem: 'pgram-by-pair',
   fig: figure({ points: XP, draw: ['ABCDA', 'BEFD', 'AE', 'EC', 'CF', 'FA'], tris: ['ABE', 'CDF'], angles: ['AEF', 'CFE', 'AEB', 'CFD'] }),
   given: `${PGT('ABCD')}. E ו־F על האלכסון BD, כך ש־BE = DF.`,
   facts: [...PGF('ABCD'), on('E', 'BD'), on('F', 'BD'), eq('BE', 'DF')],
   goal: PG('AECF'),
   stages: [
-    { title: 'סעיף א', goal: cong('ABE', 'CDF'), rows: [
+    { title: 'סעיף א', dir: 'use', goal: cong('ABE', 'CDF'), rows: [
       { claim: eq('AB', 'CD'), reason: 'pgram-sides' },
       { claim: eq(ang('ABE'), ang('CDF')), reason: 'alternate' },
       { claim: eq('BE', 'DF'), reason: 'given' },
       { claim: cong('ABE', 'CDF'), reason: 'sas' },
     ] },
-    { title: 'סעיף ב', goal: PG('AECF'), rows: [
+    { title: 'סעיף ב', dir: 'prove', goal: PG('AECF'), rows: [
       { claim: eq('AE', 'CF'), reason: 'cp-sides' },
       { claim: eq(ang('AEB'), ang('CFD')), reason: 'cp-angles' },
       { claim: eq(ang('AEF'), ang('CFE')), reason: 'adjacent', why: '∢AEF צמודה ל־∢AEB, ו־∢CFE צמודה ל־∢CFD. זוויות שצמודות לזוויות שוות — שוות.' },
@@ -606,19 +610,19 @@ const EXAM = {
 };
 const MP = (() => { const P = D2O(pg(10.5, 6.4, 63)), E = lerp(P.A, P.D, 0.42); return { ...P, E, F: opp(P.O, E) }; })();
 const MASTER = {
-  id: 'master', dir: 'prove', theorem: 'pgram-by-diags',
+  id: 'master', theorem: 'pgram-by-diags',
   fig: turned(figure({ points: MP, draw: ['AB', 'BFC', 'CD', 'DEA', 'AOC', 'BOD', 'EOF', 'AF', 'CE'], tris: ['AOE', 'COF'] }), 180),
   given: `${PGT('ABCD')}. האלכסונים נחתכים ב־O. ישר שעובר דרך O חותך את AD ב־E ואת BC ב־F.`,
   facts: [...PGF('ABCD'), on('O', 'AC'), on('O', 'BD'), on('O', 'EF'), on('E', 'AD'), on('F', 'BC')],
   goal: PG('AFCE'),
   stages: [
-    { title: 'סעיף א', goal: cong('AOE', 'COF'), rows: [
+    { title: 'סעיף א', dir: 'use', goal: cong('AOE', 'COF'), rows: [
       { claim: eq(ang('OAE'), ang('OCF')), reason: 'alternate' },
       { claim: eq('AO', 'OC'), reason: 'pgram-diags' },
       { claim: eq(ang('AOE'), ang('COF')), reason: 'vertical' },
       { claim: cong('AOE', 'COF'), reason: 'asa' },
     ] },
-    { title: 'סעיף ב', goal: PG('AFCE'), rows: [
+    { title: 'סעיף ב', dir: 'prove', goal: PG('AFCE'), rows: [
       { claim: eq('OE', 'OF'), reason: 'cp-sides' },
       { claim: PG('AFCE'), reason: 'pgram-by-diags', claimChips: PCH('AFCE'), why: 'במרובע AFCE האלכסונים AC ו־EF נחתכים ב־O, ו־O אמצע של שניהם — מקבילית.' },
     ] },
@@ -631,7 +635,7 @@ const ISO_M = figure({ points: { A: [0, 0], B: [10, 0], C: [7.4, 4], D: [2.6, 4]
 const MEMORY = [
   // הגדרה
   { id: 'm-gd-1', theorem: 'pgram-def', kind: 'complete', q: 'השלימו: מקבילית היא מרובע שבו יש ___ של צלעות המקבילות זו לזו.', choices: ['שני זוגות', 'זוג יחיד', 'שלושה זוגות'], answer: 0,
-    why: 'שני זוגות. זוג יחיד — זה טרפז.' },
+    why: 'AB ∥ DC וגם AD ∥ BC. בזוג יחיד — זה טרפז.' },
   { id: 'm-gd-2', theorem: 'pgram-def', kind: 'follows', q: 'ABCD מקבילית. מה נובע ישר מההגדרה?', choices: ['AB ∥ DC ו־AD ∥ BC', 'AC = BD', 'AB = BC'], answer: 0,
     why: 'ההגדרה: שני זוגות של צלעות נגדיות מקבילות.' },
   { id: 'm-gd-3', theorem: 'pgram-def', kind: 'which', q: 'הוכחנו AB ∥ DC וגם AD ∥ BC. לפי מה ABCD מקבילית?', choices: ['הגדרת מקבילית', 'מרובע שבו הצלעות הנגדיות שוות', 'הגדרת טרפז'], answer: 0,
@@ -643,8 +647,8 @@ const MEMORY = [
   { id: 'm-gs-1', theorem: 'pgram-sides', kind: 'which', q: 'ABCD מקבילית. לפי מה AD = BC?', fig: MF, marks: [par('AB', 'DC'), par('AD', 'BC')],
     choices: ['צלעות נגדיות במקבילית שוות', 'האלכסונים במקבילית חוצים זה את זה', 'מרובע שבו הצלעות הנגדיות שוות הוא מקבילית'], answer: 0,
     why: 'המקבילית ידועה, והצלעות הן המסקנה — המשפט (לא ההפוך).' },
-  { id: 'm-gs-2', theorem: 'pgram-sides', kind: 'complete', q: 'השלימו: צלעות ___ במקבילית שוות זו לזו.', choices: ['נגדיות', 'סמוכות', 'כל ה'], answer: 0,
-    why: 'נגדיות: AB = DC, AD = BC. צלעות סמוכות בדרך כלל שונות.' },
+  { id: 'm-gs-2', theorem: 'pgram-sides', kind: 'complete', q: 'השלימו: צלעות ___ במקבילית שוות זו לזו.', choices: ['נגדיות', 'סמוכות', 'מאונכות'], answer: 0,
+    why: 'במקבילית ABCD: AB = DC ו־AD = BC. צלעות סמוכות שוות רק במעוין.' },
   { id: 'm-gs-3', theorem: 'pgram-sides', kind: 'follows', q: 'KLMN מקבילית, KL = 9. מה עוד ידוע?', choices: ['MN = 9', 'LM = 9', 'KM = 9'], answer: 0,
     why: 'MN היא הצלע שמול KL.' },
   { id: 'm-gs-4', theorem: 'pgram-sides', kind: 'enough', q: 'ABCD מקבילית. האם בטוח AB = BC?', choices: ['כן', 'לא בהכרח'], answer: 1,
@@ -654,7 +658,7 @@ const MEMORY = [
     choices: ['זוויות נגדיות במקבילית שוות', 'זוויות מתחלפות בין מקבילים', 'סכום זוויות סמוכות במקבילית'], answer: 0,
     why: '∢B ו־∢D זו מול זו.' },
   { id: 'm-ga-2', theorem: 'pgram-angles', kind: 'complete', q: 'השלימו: זוויות ___ במקבילית שוות זו לזו.', choices: ['נגדיות', 'סמוכות', 'מתחלפות'], answer: 0,
-    why: 'נגדיות. סמוכות — סכומן 180°.' },
+    why: '∢A = ∢C ו־∢B = ∢D. לזוויות סמוכות יש סכום 180°.' },
   { id: 'm-ga-3', theorem: 'pgram-angles', kind: 'follows', q: 'ABCD מקבילית, ∢A = 75°. מה עוד ידוע?', choices: ['∢C = 75°', '∢B = 75°', '∢D = 75°'], answer: 0,
     why: '∢C מול ∢A. ∢B ו־∢D הן 105°.' },
   { id: 'm-ga-4', theorem: 'pgram-angles', kind: 'enough', q: 'ABCD מקבילית. האם בטוח ∢A = ∢B?', choices: ['כן', 'לא בהכרח'], answer: 1,
@@ -663,7 +667,7 @@ const MEMORY = [
   { id: 'm-gj-1', theorem: 'pgram-adjacent', kind: 'which', q: 'ABCD מקבילית, ∢A = 65°. לפי מה ∢B = 115°?', choices: ['סכום זוויות סמוכות במקבילית הוא 180°', 'זוויות נגדיות במקבילית שוות', 'זוויות צמודות'], answer: 0,
     why: '∢A ו־∢B ליד אותה צלע AB — סמוכות.' },
   { id: 'm-gj-2', theorem: 'pgram-adjacent', kind: 'complete', q: 'השלימו: סכום זוויות סמוכות במקבילית הוא ___.', choices: ['180°', '90°', '360°'], answer: 0,
-    why: '180°. (360° הוא הסכום של כל ארבע הזוויות.)' },
+    why: 'למשל ∢A + ∢B = 180°. (360° הוא הסכום של כל ארבע הזוויות.)' },
   { id: 'm-gj-3', theorem: 'pgram-adjacent', kind: 'follows', q: 'KLMN מקבילית, ∢K = 52°. כמה ∢L?', choices: ['128°', '52°', '38°'], answer: 0,
     why: '∢K ו־∢L סמוכות: 180° − 52° = 128°.' },
   { id: 'm-gj-4', theorem: 'pgram-adjacent', kind: 'enough', q: 'ABCD מקבילית. האם בטוח ∢A + ∢C = 180°?', choices: ['כן', 'לא בהכרח'], answer: 1,
@@ -672,8 +676,8 @@ const MEMORY = [
   { id: 'm-gg-1', theorem: 'pgram-diags', kind: 'which', q: 'ABCD מקבילית, והאלכסונים נחתכים ב־O. לפי מה BO = OD?', fig: MF, marks: [par('AB', 'DC'), par('AD', 'BC')],
     choices: ['האלכסונים במקבילית חוצים זה את זה', 'הגדרת אמצע קטע', 'צלעות נגדיות במקבילית שוות'], answer: 0,
     why: '"אמצע קטע" צריך להיות כתוב בנתון. כאן O אמצע BD כי ABCD מקבילית.' },
-  { id: 'm-gg-2', theorem: 'pgram-diags', kind: 'complete', q: 'השלימו: האלכסונים במקבילית ___ זה את זה.', choices: ['חוצים', 'שווים ל', 'מאונכים ל'], answer: 0,
-    why: 'חוצים: O אמצע של שניהם.' },
+  { id: 'm-gg-2', theorem: 'pgram-diags', kind: 'complete', q: 'השלימו: האלכסונים במקבילית ___.', choices: ['חוצים זה את זה', 'שווים זה לזה', 'מאונכים זה לזה'], answer: 0,
+    why: 'נקודת החיתוך O היא אמצע של שני האלכסונים. שווים — רק במלבן; מאונכים — רק במעוין.' },
   { id: 'm-gg-3', theorem: 'pgram-diags', kind: 'follows', q: 'ABCD מקבילית, האלכסונים נחתכים ב־O, ו־AO = 5. מה עוד ידוע?', choices: ['OC = 5', 'BO = 5', 'BD = 10'], answer: 0,
     why: 'O אמצע AC, ולכן OC = AO. על BD לא ידוע כלום.' },
   { id: 'm-gg-4', theorem: 'pgram-diags', kind: 'enough', q: 'ABCD מקבילית. האם בטוח AC = BD?', choices: ['כן', 'לא בהכרח'], answer: 1,
@@ -683,8 +687,8 @@ const MEMORY = [
   { id: 'm-bs-1', theorem: 'pgram-by-sides', kind: 'which', q: 'במרובע ABCD הוכחנו AB = DC ו־AD = BC. לפי מה הוא מקבילית?',
     choices: ['מרובע שבו הצלעות הנגדיות שוות הוא מקבילית', 'צלעות נגדיות במקבילית שוות', 'הגדרת מקבילית'], answer: 0,
     why: 'מהצלעות אל המקבילית — המשפט ההפוך.' },
-  { id: 'm-bs-2', theorem: 'pgram-by-sides', kind: 'complete', q: 'השלימו: מרובע שבו הצלעות ___ שוות זו לזו הוא מקבילית.', choices: ['הנגדיות', 'הסמוכות', 'כל ה'], answer: 0,
-    why: 'הנגדיות. צלעות סמוכות שוות — זה דלתון.' },
+  { id: 'm-bs-2', theorem: 'pgram-by-sides', kind: 'complete', q: 'השלימו: מרובע שבו הצלעות ___ שוות זו לזו הוא מקבילית.', choices: ['הנגדיות', 'הסמוכות', 'המאונכות'], answer: 0,
+    why: 'AB = DC וגם AD = BC — כל צלע שווה לזו שמולה. צלעות סמוכות שוות — זה דלתון.' },
   { id: 'm-bs-3', theorem: 'pgram-by-sides', kind: 'follows', q: 'במרובע KLMN: KL = MN ו־LM = NK. מה נובע?', choices: ['KLMN מקבילית', 'KLMN דלתון', 'KLMN טרפז'], answer: 0,
     why: 'שני זוגות של צלעות נגדיות שוות.' },
   { id: 'm-bs-4', theorem: 'pgram-by-sides', kind: 'enough', q: 'במרובע ABCD: AB = DC, וזה הכול. האם ABCD בטוח מקבילית?', choices: ['כן', 'לא בהכרח'], answer: 1,
@@ -704,8 +708,8 @@ const MEMORY = [
   { id: 'm-bd-1', theorem: 'pgram-by-diags', kind: 'which', q: 'במרובע ABCD האלכסונים נחתכים ב־O, ו־AO = OC, BO = OD. לפי מה הוא מקבילית?',
     choices: ['מרובע שבו האלכסונים חוצים זה את זה הוא מקבילית', 'האלכסונים במקבילית חוצים זה את זה', 'הגדרת אמצע קטע'], answer: 0,
     why: 'מהאלכסונים אל המקבילית — המשפט ההפוך.' },
-  { id: 'm-bd-2', theorem: 'pgram-by-diags', kind: 'complete', q: 'השלימו: מרובע שבו האלכסונים ___ זה את זה הוא מקבילית.', choices: ['חוצים', 'שווים ל', 'מאונכים ל'], answer: 0,
-    why: 'חוצים. אלכסונים שווים לא מספיקים.' },
+  { id: 'm-bd-2', theorem: 'pgram-by-diags', kind: 'complete', q: 'השלימו: מרובע שבו האלכסונים ___ הוא מקבילית.', choices: ['חוצים זה את זה', 'שווים זה לזה', 'מאונכים זה לזה'], answer: 0,
+    why: 'בטרפז שווה שוקיים האלכסונים שווים, ובדלתון הם מאונכים — ושניהם לא מקביליות.' },
   { id: 'm-bd-3', theorem: 'pgram-by-diags', kind: 'follows', q: 'במרובע KLMN, O אמצע KM וגם אמצע LN. מה נובע?', choices: ['KLMN מקבילית', 'KM = LN', 'KM ⊥ LN'], answer: 0,
     why: 'O מפגש האלכסונים ואמצע של שניהם.' },
   { id: 'm-bd-4', theorem: 'pgram-by-diags', kind: 'enough', q: 'במרובע ABCD האלכסונים נחתכים ב־O, ו־AO = OC בלבד. האם ABCD בטוח מקבילית?', choices: ['כן', 'לא בהכרח'], answer: 1,
@@ -715,7 +719,7 @@ const MEMORY = [
     choices: ['אם הסכום של כל שתי זוויות סמוכות הוא 180°, המרובע מקבילית', 'סכום זוויות סמוכות במקבילית הוא 180°', 'מרובע שבו האלכסונים חוצים זה את זה'], answer: 0,
     why: '80° + 100° = 180° בכל זוג סמוך: המשפט ההפוך.' },
   { id: 'm-bj-2', theorem: 'pgram-by-adjacent', kind: 'complete', q: 'השלימו: אם הסכום של כל שתי זוויות ___ במרובע הוא 180°, אזי המרובע הוא מקבילית.', choices: ['סמוכות', 'נגדיות', 'צמודות'], answer: 0,
-    why: 'סמוכות — שתי זוויות ליד אותה צלע.' },
+    why: 'שתי זוויות ליד אותה צלע, כמו ∢A ו־∢B. (נגדיות במקבילית שוות זו לזו.)' },
   { id: 'm-bj-3', theorem: 'pgram-by-adjacent', kind: 'follows', q: 'במרובע KLMN: ∢K = 60°, ∢L = 120°, ∢M = 60°, ∢N = 120°. מה נובע?', choices: ['KLMN מקבילית', 'KLMN טרפז שווה שוקיים', 'אי אפשר לדעת'], answer: 0,
     why: 'כל זוג סמוך משלים ל־180°.' },
   { id: 'm-bj-4', theorem: 'pgram-by-adjacent', kind: 'enough', q: 'במרובע ABCD: ∢A + ∢B = 180°, וזה הכול. האם ABCD בטוח מקבילית?', choices: ['כן', 'לא בהכרח'], answer: 1,
@@ -725,7 +729,7 @@ const MEMORY = [
     choices: ['מרובע שבו כל שתי זוויות נגדיות שוות הוא מקבילית', 'זוויות נגדיות במקבילית שוות', 'הגדרת מקבילית'], answer: 0,
     why: 'מהזוויות אל המקבילית — המשפט ההפוך.' },
   { id: 'm-ba-2', theorem: 'pgram-by-angles', kind: 'complete', q: 'השלימו: מרובע שבו כל שתי זוויות ___ שוות הוא מקבילית.', choices: ['נגדיות', 'סמוכות', 'חדות'], answer: 0,
-    why: 'נגדיות — שני הזוגות.' },
+    why: '∢A = ∢C וגם ∢B = ∢D: שני הזוגות.' },
   { id: 'm-ba-3', theorem: 'pgram-by-angles', kind: 'follows', q: 'במרובע PQRS: ∢P = ∢R ו־∢Q = ∢S. מה נובע?', choices: ['PQRS מקבילית', 'PQRS דלתון', 'PQ = QR'], answer: 0,
     why: 'שני זוגות של זוויות נגדיות שוות.' },
   { id: 'm-ba-4', theorem: 'pgram-by-angles', kind: 'enough', q: 'במרובע ABCD: ∢B = ∢D בלבד. האם ABCD בטוח מקבילית?', choices: ['כן', 'לא בהכרח'], answer: 1,
