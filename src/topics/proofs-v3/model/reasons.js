@@ -40,7 +40,7 @@ export const REASONS = {
   }),
   bisector: card({
     id: 'bisector', short: 'חוצה זווית', name: 'הגדרה', group: 'definition', src: 'A5',
-    plain: 'חוצה זווית? שתי הזוויות שווות.',
+    plain: 'חוצה זווית? שתי הזוויות שוות.',
     if: 'חוצה זווית הוא קרן העוברת בקודקוד הזווית', then: 'ומחלקת אותה לשתי זוויות השוות זו לזו.',
     when: 'כתוב בנתון "חוצה את הזווית" — מסמנים שתי זוויות שוות.',
     fig: figure({ points: { A: [0, 0], B: [10, 0], C: P(10, 70), D: P(10, 35) }, draw: ['AB', 'AC', 'AD'], angles: ['BAD', 'DAC'] }),
@@ -74,12 +74,12 @@ export const REASONS = {
     id: 'common-angle', short: 'זווית משותפת', name: 'רואים בציור', group: 'seen', unofficial: true, src: '2O',
     plain: 'אותה זווית בשני המשולשים — שווה לעצמה.',
     if: 'זווית משותפת לשני משולשים', then: 'שווה לעצמה.',
-    when: 'שני משולשים שיוצאים מאותו קדקוד, על אותן שתי קרניים.',
+    when: 'שני משולשים שיוצאים מאותו קודקוד, על אותן שתי קרניים.',
     fig: figure({ points: { A: [0, 0], D: [5, 0], B: [10, 0], E: P(5, 60), C: P(10, 60) }, draw: ['ADB', 'AEC', 'BE', 'CD'], tris: ['ABE', 'ACD'] }),
     marks: [eq(ang('BAE'), ang('CAD'))], example: { claim: eq(ang('A'), ang('A')), reason: 'common-angle' },
   }),
   vertical: card({
-    id: 'vertical', short: 'זוויות קדקודיות', name: 'משפט', group: 'seen', src: 'A4',
+    id: 'vertical', short: 'זוויות קדקודיות', name: 'משפט', group: 'angles', src: 'A4',
     plain: 'שני ישרים נחתכים? הזוויות שמול זו את זו שוות.',
     if: 'זוויות קדקודיות', then: 'שוות זו לזו.',
     when: 'שני קטעים נחתכים בנקודה, ויש זווית מכל צד של נקודת החיתוך.',

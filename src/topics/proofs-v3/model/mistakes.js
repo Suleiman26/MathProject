@@ -4,7 +4,7 @@
    `**…**` in a sentence is bold. */
 import { same, sameTrisOtherOrder, text } from './claims.js';
 import { holds } from './geo-check.js';
-import { congConditions } from './logic.js';
+import { congConditions, corresponds } from './logic.js';
 
 export const SENT = {
   goal: 'את זה עוד לא יודעים — זה מה שצריך להוכיח.',
@@ -14,6 +14,7 @@ export const SENT = {
   notGiven: 'הטענה נכונה, אבל היא לא כתובה בנתון. חפשו נימוק אחר.',
   order: 'הסדר חשוב: {a} מתאים ל־{b}. נסו שוב את סדר האותיות.',
   false: 'זה לא נכון בציור הזה. הסתכלו שוב על הסימונים.',
+  falseNoMarks: 'זה לא נכון בציור הזה. בדקו שוב מה כתוב בנתון.',
   done: 'את זה כבר כתבנו. מה השורה הבאה?',
   'notBetween.sas': 'לצ.ז.צ צריך זווית **בין** שתי הצלעות. כאן היא לא ביניהן.',
   'notBetween.asa': 'לז.צ.ז צריך צלע **בין** שתי הזוויות. כאן היא לא ביניהן.',
@@ -21,30 +22,43 @@ export const SENT = {
   'missing.asa': 'לז.צ.ז צריך שתי זוויות שוות **והצלע שביניהן**. זה לא מה שיש כאן.',
   'missing.sss': 'לצ.צ.צ צריך **שלוש** צלעות שוות. כאן אין שלוש.',
   'missing.hl': 'לניצב ויתר צריך שני משולשים **ישרי זווית**, יתר שווה וניצב שווה. זה לא מה שיש כאן.',
+  // the near misses (a reason of the right family, the wrong kind) — name the mix-up
+  'mix.parallel': '{r} — רק כשיש בנתון **ישרים מקבילים**. כאן השוויון בא ממקום אחר.',
+  'mix.cpForParallel': '{r} — רק כשיש בנתון ישרים מקבילים. כאן השוויון בא **מהחפיפה**: זוויות מתאימות במשולשים חופפים.',
+  'mix.sideNotAngle': 'זו **צלע**, לא זווית: צלעות מתאימות במשולשים חופפים.',
+  'mix.angleNotSide': 'זו **זווית**, לא צלע: זוויות מתאימות במשולשים חופפים.',
+  'mix.noCong': 'עוד לא הוכחנו שהמשולשים חופפים. קודם חפיפה — ורק אחר כך צלעות וזוויות מתאימות.',
+  plan: '{r} לא מתאים להוכחה הזו. מה כתוב בנתון, ומה צריך להוכיח?',
 };
 export const fillSent = (k, v = {}) => SENT[k].replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '');
 
-/** The first corner of the right matching that the picked one pairs differently: "A מתאים ל־B". */
+/** A corner of the right matching that the picked one pairs differently: "L מתאים ל־N". A corner that both triangles
+    share (P in △KPL ≅ △MPN) is named only when no other corner moved: "P מתאים ל־P" reads as nonsense. */
 export function orderHint(right, picked) {
-  const mapOf = (c) => { const m = {}; [...c.a].forEach((q, i) => { m[q] = c.b[i]; m[c.b[i]] = q; }); return m; };
-  const R = mapOf(right), W = mapOf(picked);
-  for (const q of right.a) if (W[q] !== R[q]) return { a: q, b: R[q] };
-  return { a: right.a[0], b: right.b[0] };
+  // the picked matching, written from the right one's first triangle (the student may have written the two the other way)
+  const sorted = (s) => [...s].sort().join('');
+  const flip = sorted(picked.a) !== sorted(right.a) && sorted(picked.b) === sorted(right.a);
+  const [pa, pb] = flip ? [picked.b, picked.a] : [picked.a, picked.b];
+  const W = {}; [...pa].forEach((q, i) => { W[q] = pb[i]; });
+  const diff = [...right.a].map((q, i) => ({ a: q, b: right.b[i] })).filter((x) => W[x.a] !== x.b);
+  const best = diff.find((x) => x.a !== x.b) || diff[0];
+  return best || { a: right.a[0], b: right.b[0] };
 }
 
 /**
  * A picked claim that was not accepted.
- * ctx: { fig, goal, done:[claims written], rows:[remaining row claims], focusReason (the reason of the line asked now),
- *        wrong:{ '<claim text>': kind } (the author's override) }
+ * ctx: { fig, goal, done:[claims written], rows:[remaining row claims], target (the claim of the line asked now — a
+ *        vertex-order slip on it is named first), focusReason (the reason of the line asked now),
+ *        wrong:{ '<claim text>': kind } (the author's override), marks (false = the drawing shows no marks) }
  * → { kind, text }
  */
 export function classifyClaim(picked, ctx) {
-  const { fig, goal, done = [], rows = [], wrong = {} } = ctx;
+  const { fig, goal, done = [], rows = [], wrong = {}, target = null } = ctx;
   const t = text(picked);
-  const say = (kind, v) => ({ kind, text: fillSent(kind === 'unknown' && ctx.focusReason === 'given' ? 'unknownGiven' : kind, v) });
+  const say = (kind, v) => ({ kind, text: fillSent(kind === 'unknown' && ctx.focusReason === 'given' ? 'unknownGiven' : kind === 'false' && ctx.marks === false ? 'falseNoMarks' : kind, v) });
   if (wrong[t] && SENT[wrong[t]]) return say(wrong[t]);
   if (done.some((d) => same(d, picked, fig))) return say('done');
-  const twin = [...rows, goal].filter(Boolean).find((r) => sameTrisOtherOrder(r, picked));
+  const twin = [target, ...rows, goal].filter(Boolean).find((r) => sameTrisOtherOrder(r, picked));
   if (twin) return say('order', orderHint(twin, picked));
   if (goal && same(goal, picked, fig)) return say('goal');
   if (rows.some((r) => same(r, picked, fig))) return say('unknown');
@@ -66,8 +80,24 @@ export function classifyReason(reasonId, claim, ctx) {
     return { kind: 'notBetween', text: fillSent(reasonId === 'hl' ? 'missing.hl' : 'missing.sss') };
   }
   if (reasonId === 'given' && !facts.some((f) => same(f, claim, fig))) return { kind: 'reason', text: fillSent('notGiven') };
+  // the near misses: name the mix-up (two kinds of "זוויות מתאימות", a side vs an angle)
+  const R = ctx.R || {};
+  const name = (id) => (R[id] && R[id].short) || id;
+  const isAng = claim.k === 'eq' && claim.x.t === 'ang', isSeg = claim.k === 'eq' && claim.x.t === 'seg';
+  const congKnown = known.some((g) => corresponds(g, claim, fig));
+  const parKnown = known.some((k) => k.k === 'par');
+  if ((reasonId === 'corresponding' || reasonId === 'alternate') && !parKnown) {
+    return { kind: 'reason', text: fillSent(congKnown && isAng ? 'mix.cpForParallel' : 'mix.parallel', { r: name(reasonId) }) };
+  }
+  if (reasonId === 'cp-angles' && isSeg) return { kind: 'reason', text: fillSent(congKnown ? 'mix.sideNotAngle' : 'mix.noCong') };
+  if (reasonId === 'cp-sides' && isAng) return { kind: 'reason', text: fillSent(congKnown ? 'mix.angleNotSide' : 'mix.noCong') };
+  if ((reasonId === 'cp-angles' || reasonId === 'cp-sides') && !known.some((k) => k.k === 'cong')) return { kind: 'reason', text: fillSent('mix.noCong') };
   return { kind: 'reason', text: fillSent('reason') };
 }
 
 /** After how many tries a line opens help by itself: 2nd mistake → hint 2 (the tool), 3rd → the line is shown. */
 export const AFTER = { tool: 2, show: 3 };
+/** Does a claim mistake of this kind count toward that help? A goal, a vertex-order slip or a line already written has
+    its own clear sentence and is about no particular line, so it never opens help or shows a line by itself
+    (thinking.md §C: "never stuck for more than 3 tries on ONE line"). */
+export const escalates = (kind) => !['goal', 'order', 'done'].includes(kind);

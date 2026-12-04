@@ -1,18 +1,26 @@
 'use client';
 /* Proofs v3: "המשפטים" — a sheet that slides up over the lesson (✕ closes it, the lesson stays behind). One group per
-   kind (משפטים, נובע מהמשפט, הגדרות, רואים בציור…), the current chapter first; older chapters (grade 9: "מכיתה ח׳")
+   kind — the chapter's theorems first (משפטים, נובע מהמשפט, then הגדרות, רואים בציור…), a theorem and its converse
+   side by side — the current chapter first; older chapters (grade 9: "מכיתה ח׳")
    in a closed group. Each entry opens the 4-part card: the wording with אם / אז in two colours · a drawing with only
    that pattern marked · "מתי משתמשים" · one example row. A grade-9 shape card has two columns: properties |
-   "כדי להוכיח… מספיק אחד מאלה". "בחנו את עצמכם" runs the memory questions of the chapter. */
+   "כדי להוכיח… מספיק אחד מאלה". "בחנו את עצמכם" runs 6 memory questions of the chapter: one of each kind first
+   ("מספיק או לא?" first of all), a new mix every day. */
 import React, { useEffect, useRef, useState } from 'react';
 import Figure, { marksOfClaims } from './Figure.jsx';
 import Pick from './Pick.jsx';
 import { Wording } from './ProofBoard.jsx';
 import { MathText, Claim, IcClose, IcDown, TriSign } from './ui.jsx';
 import { GROUPS } from './model/reasons.js';
+import { valuesOfCalc } from './model/calc.js';
+import { shuffled } from './model/problem.js';
+import { nowISO } from './state.js';
+
+// the sheet's order: the theorems and what follows from them first, then definitions and the rest
+const SHEET_GROUPS = [...GROUPS.filter((g) => g.id === 'theorem' || g.id === 'follows'), ...GROUPS.filter((g) => g.id !== 'theorem' && g.id !== 'follows')];
 
 /** The 4-part card. */
-export function TheoremCard({ card, R }) {
+export function TheoremCard({ card, R, noPlain = false }) {
   if (card.kind === 'shape') {
     return (
       <div className="pv3-card is-shape">
@@ -20,14 +28,14 @@ export function TheoremCard({ card, R }) {
           <div className="pv3-shape-col is-if"><p className="pv3-shape-h">אם זו {card.short}, אז…</p><ul>{card.props.map((x, i) => <li key={i}><MathText s={x} /></li>)}</ul></div>
           <div className="pv3-shape-col is-then"><p className="pv3-shape-h">כדי להוכיח {card.short}, מספיק אחד מאלה:</p><ul>{card.suffices.map((x, i) => <li key={i}><MathText s={x} /></li>)}</ul></div>
         </div>
-        {card.fig && <div className="pv3-stage is-small"><Figure fig={card.fig} marks={marksOfClaims(card.fig, card.marks || [])} label={card.short} compact /></div>}
+        {card.fig && <div className="pv3-stage is-small"><Figure fig={card.fig} marks={marksOfClaims(card.fig, card.marks || [])} values={valuesOfCalc({ marks: card.marks || [] }, card.fig)} label={card.short} compact /></div>}
       </div>
     );
   }
   return (
     <div className="pv3-card">
-      {card.plain && <p className="pv3-card-plain"><span className="pv3-card-k">במילים פשוטות</span><MathText s={card.plain} /></p>}
-      {card.fig && <div className="pv3-stage is-small"><Figure fig={card.fig} marks={marksOfClaims(card.fig, card.marks || [])} label={`ציור: ${card.short}`} compact /></div>}
+      {card.plain && !noPlain && <p className="pv3-card-plain"><span className="pv3-card-k">במילים פשוטות</span><MathText s={card.plain} /></p>}
+      {card.fig && <div className="pv3-stage is-small"><Figure fig={card.fig} marks={marksOfClaims(card.fig, card.marks || [])} values={valuesOfCalc({ marks: card.marks || [] }, card.fig)} label={`ציור: ${card.short}`} compact /></div>}
       <p className="pv3-card-full"><span className="pv3-card-k">הניסוח המלא</span><Wording card={card} /></p>
       {card.when && <p className="pv3-card-when"><span className="pv3-card-k">מתי משתמשים</span><MathText s={card.when} /></p>}
       {card.example && (
@@ -45,7 +53,7 @@ function Entry({ card, R, open, onToggle, refFn }) {
         <span className="pv3-entry-tx"><b>{card.short}</b><span><MathText s={card.plain || card.full} /></span></span>
         <IcDown className="pv3-ic pv3-entry-go" />
       </button>
-      {open && <TheoremCard card={card} R={R} />}
+      {open && <TheoremCard card={card} R={R} noPlain />}
     </div>
   );
 }
@@ -69,14 +77,42 @@ export default function TheoremSheet({ chapters, R, focusId, onClose, memory = [
   }, [focusId]);
   const toggle = (id) => setOpen((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const [cur, ...older] = chapters;
-  const groupsOf = (ch) => GROUPS.map((g) => ({ ...g, cards: (ch.cards || []).map((id) => R[id]).filter((c) => c && c.group === g.id) })).filter((g) => g.cards.length);
-  const startQuiz = () => {
-    const list = [...memory].sort((a, b) => (a.id < b.id ? -1 : 1));
-    // one of each card first, then the rest: a short, mixed set
-    const seen = new Set(), first = [], rest = [];
-    for (const m of list) (seen.has(m.theorem) ? rest : (seen.add(m.theorem), first)).push(m);
-    setQuiz({ list: [...first, ...rest].slice(0, 6), i: 0, right: 0 });
+  // a theorem and its converse(s) sit together (in the theorem's group), as one pair
+  const groupsOf = (ch) => {
+    const all = (ch.cards || []).map((id) => R[id]).filter(Boolean);
+    const conv = (c) => all.filter((x) => x.converseOf === c.id);
+    const placed = new Set();
+    return SHEET_GROUPS.map((g) => {
+      const items = [];
+      for (const c of all.filter((x) => x.group === g.id)) {
+        if (placed.has(c.id) || (c.converseOf && all.some((x) => x.id === c.converseOf))) continue;
+        placed.add(c.id);
+        const cs = conv(c).filter((x) => !placed.has(x.id));
+        cs.forEach((x) => placed.add(x.id));
+        items.push(cs.length ? { pair: [c, ...cs] } : { card: c });
+      }
+      return { ...g, items };
+    }).filter((g) => g.items.length);
   };
+  const startQuiz = () => {
+    // a new mix every day: one of each kind first ("is it enough?" first of all), each card at most once while it can be
+    const day = nowISO().slice(0, 10);
+    const KINDS = ['enough', 'complete', 'which', 'follows'];
+    const by = Object.fromEntries(KINDS.map((k) => [k, shuffled(memory.filter((m) => m.kind === k), `${day}:${k}`)]));
+    const out = [], cards = new Set();
+    for (let round = 0; out.length < 6 && round < 8; round++) {
+      for (const k of KINDS) {
+        if (out.length >= 6) break;
+        const list = by[k];
+        const i = list.findIndex((m) => !cards.has(m.theorem));
+        const m = i >= 0 ? list.splice(i, 1)[0] : round > 1 ? list.shift() : null;
+        if (m) { out.push(m); cards.add(m.theorem); }
+      }
+    }
+    const rest = shuffled(memory.filter((m) => !out.includes(m) && !KINDS.includes(m.kind)), day);
+    setQuiz({ list: [...out, ...rest].slice(0, 6), i: 0, right: 0 });
+  };
+  const entry = (c, refOn = true) => <Entry key={c.id} card={c} R={R} open={open.has(c.id)} onToggle={() => toggle(c.id)} refFn={refOn ? (el) => { refs.current[c.id] = el; } : () => {}} />;
 
   return (
     <div className="pv3-sheet-bg" onClick={onClose}>
@@ -104,13 +140,20 @@ export default function TheoremSheet({ chapters, R, focusId, onClose, memory = [
               {cur && groupsOf(cur).map((g) => (
                 <div key={g.id} className="pv3-group">
                   <p className="pv3-group-t">{g.he}</p>
-                  {g.cards.map((c) => <Entry key={c.id} card={c} R={R} open={open.has(c.id)} onToggle={() => toggle(c.id)} refFn={(el) => { refs.current[c.id] = el; }} />)}
+                  {g.items.map((it) => (it.pair
+                    ? (
+                      <div key={it.pair[0].id} className="pv3-pair" role="group" aria-label={`${it.pair[0].short} והמשפט ההפוך`}>
+                        <p className="pv3-pair-t">משפט ← והמשפט ההפוך שלו</p>
+                        <div className="pv3-pair-b">{it.pair.map((c, k) => <div key={c.id} className={`pv3-pair-c${k ? ' is-conv' : ''}`}>{k > 0 && <span className="pv3-pair-k">הפוך</span>}{entry(c)}</div>)}</div>
+                      </div>
+                    )
+                    : entry(it.card)))}
                 </div>
               ))}
               {older.length > 0 && (
                 <div className="pv3-group is-older">
                   <button type="button" className="pv3-older-h" aria-expanded={olderOpen} onClick={() => setOlderOpen(!olderOpen)}>{older[0].grade === 8 && cur && cur.grade === 9 ? 'מכיתה ח׳' : 'מפרקים קודמים'}<IcDown /></button>
-                  {olderOpen && older.flatMap((ch) => groupsOf(ch).flatMap((g) => g.cards)).filter((c, i, a) => a.findIndex((x) => x.id === c.id) === i).map((c) => <Entry key={c.id} card={c} R={R} open={open.has(c.id)} onToggle={() => toggle(c.id)} refFn={() => {}} />)}
+                  {olderOpen && older.flatMap((ch) => groupsOf(ch).flatMap((g) => g.items.flatMap((it) => it.pair || [it.card]))).filter((c, i, a) => a.findIndex((x) => x.id === c.id) === i).map((c) => entry(c, false))}
                 </div>
               )}
               <p className="pv3-sheet-note">כאן רק משפטים, הגדרות ותכונות. חישובים לא נמצאים כאן.</p>

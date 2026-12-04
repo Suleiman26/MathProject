@@ -2,7 +2,9 @@
 /* Proofs v3: "כמו במבחן" (two parts, alone: tap the drawing, reasons from the chapter's whole list) and the later-day
    "שולט" question (a different drawing, no hints, 2+ days after level 2, written in the notebook and compared).
    Level 2 = the exam solved without "הראו לי את השורה". Level 3 = the master question with no hint at all, on a day
-   2+ days after level 2. A badge is never taken away.
+   2+ days after level 2. A badge is never taken away. After a try with a hint (or any earlier try, practice too), the
+   next try comes on a new drawing of it (turned, other letters), and a hinted try that counted makes the student wait
+   for the next day before a try counts again.
    An exam is written with `stages` (two proof parts) or with `parts`, which may hold a calculation part:
      { id, fig, given, facts, parts:[{ label:'א', goal, rows }, { label:'ב', kind:'num', ask, of, answer, unit, steps,
        given?, facts? }] }  (schema: Calc.jsx). The proof parts are one board; each calc part is its own screen on the
@@ -13,20 +15,28 @@ import Calc from './Calc.jsx';
 import { examParts, partDone } from './model/calc.js';
 import { LessonBar } from './Lesson.jsx';
 import { IcCheck, IcNext, IcLock } from './ui.jsx';
-import { recordExam, recordMaster, masterOpen, masterFrom, chapterOf, badgeOf } from './model/progress.js';
+import { recordExam, recordMaster, masterOpen, masterFrom, chapterOf, badgeOf, masterWaits, masterDrawing, lessonDone } from './model/progress.js';
+import { variantOf } from './model/problem.js';
 
 const dateHe = (iso) => { try { return new Date(iso).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' }); } catch { return iso.slice(0, 10); } };
 
 export default function Exam({ chapter, kind, R, progress, now, onBack, onTools }) {
   const { state, update } = progress;
   const isMaster = kind === 'master';
-  const p = isMaster ? chapter.master : chapter.exam;
+  // the master question: a new drawing of it after any earlier try (the authored one first)
+  const [p] = useState(() => {
+    const base = isMaster ? chapter.master : chapter.exam;
+    const k = isMaster ? masterDrawing(state, chapter.id) : 0;
+    return k > 0 && !base.parts ? variantOf(base, k, (k * 67) % 360, k % 2 === 1) : base;
+  });
   const [result, setResult] = useState(null);
   const [practice, setPractice] = useState(false);
   const segs = examParts(p);
   const [seg, setSeg] = useState(0);
   const [acc, setAcc] = useState({ shown: false, hints: 0 });
-  const counts = !isMaster || masterOpen(state, chapter.id, now);
+  const waits = isMaster && masterWaits(state, chapter.id, now);
+  const counts = !isMaster || (masterOpen(state, chapter.id, now) && !waits);
+  const ready = chapter.lessons.every((l) => lessonDone(state, chapter.id, l.id));
   const C = chapterOf(state, chapter.id);
   const title = isMaster ? 'שאלת שולט' : 'כמו במבחן';
   const bar = <LessonBar title={title} sub={chapter.name} onBack={onBack} onTools={() => onTools(null)} />;
@@ -37,8 +47,11 @@ export default function Exam({ chapter, kind, R, progress, now, onBack, onTools 
         {bar}
         <section className="pv3-endcard is-wait">
           <span className="pv3-endcard-ic is-lock"><IcLock /></span>
-          <h2>{C.l2At ? `שאלת השולט נפתחת ב־${dateHe(masterFrom(state, chapter.id))}` : 'קודם: כמו במבחן'}</h2>
-          <p>{C.l2At ? 'רמה 3 צריכה יום אחר: חוזרים בעוד יומיים, ופותרים בלי רמזים.' : 'פותרים את "כמו במבחן" לבד, ואחרי יומיים השאלה הזו נפתחת.'}</p>
+          <h2>{waits ? 'מחר אפשר לנסות שוב' : C.l2At ? `שאלת השולט נפתחת ב־${dateHe(masterFrom(state, chapter.id))}` : C.examClean ? 'קודם: כל השיעורים' : 'קודם: כמו במבחן'}</h2>
+          <p>{waits ? 'היום כבר ראיתם רמז בשאלה הזו. מחר היא תחכה לכם בציור חדש — ופותרים בלי רמזים.'
+            : C.l2At ? 'רמה 3 צריכה יום אחר: חוזרים בעוד יומיים, ופותרים בלי רמזים.'
+              : C.examClean ? 'כשכל השיעורים של הפרק גמורים מגיעים לרמה 2, ואחרי יומיים השאלה הזו נפתחת.'
+                : 'פותרים את "כמו במבחן" לבד, ואחרי יומיים השאלה הזו נפתחת.'}</p>
         </section>
         <div className="pv3-thumb">
           <button type="button" className="pv3-main is-soft" onClick={() => setPractice(true)}><span>לנסות עכשיו (לא נספר לרמה)</span></button>
@@ -58,10 +71,12 @@ export default function Exam({ chapter, kind, R, progress, now, onBack, onTools 
           <p className="pv3-parts">{segs.flatMap((sg) => (sg.kind === 'proof' ? sg.labels : [sg.label])).map((t) => <span key={t} className="pv3-part-ok"><IcCheck />{t}</span>)}</p>
           {!isMaster && (result.shown
             ? <><h2>פתרתם את השאלה</h2><p>עם "הראו לי את השורה". נסו שוב בלי — ותגיעו לרמה 2: מוכיחים לבד.</p></>
-            : <><h2>רמה 2: מוכיחים לבד</h2><p>חזרו בעוד יומיים לשאלה אחת — ותהיו שולטים.</p></>)}
-          {isMaster && (lv >= 3 && counts && !result.hints
+            : lv >= 2
+              ? <><h2>רמה 2: מוכיחים לבד</h2><p>חזרו בעוד יומיים לשאלה אחת — ותהיו שולטים.</p></>
+              : <><h2>פתרתם לבד!</h2><p>בלי "הראו לי את השורה". רמה 2 תגיע כשתסיימו את כל השיעורים של הפרק.</p></>)}
+          {isMaster && (lv >= 3 && counts && !result.hints && !result.shown
             ? <><h2>רמה 3: שולטים!</h2><p>פתרתם הוכחה שלמה, לבד, בלי רמזים, ביום אחר. זה מה שצריך במבחן.</p></>
-            : <><h2>פתרתם את שאלת השולט</h2><p>{!counts ? 'זה היה תרגול. השאלה תיספר לרמה 3 ביום שהיא נפתחת.' : 'עם רמז. מחר אפשר לנסות שוב בלי רמזים — ולהגיע לרמה 3.'}</p></>)}
+            : <><h2>פתרתם את שאלת השולט</h2><p>{!counts ? 'זה היה תרגול. השאלה תיספר לרמה 3 ביום שהיא נפתחת.' : 'עם רמז. מחר אפשר לנסות שוב, בציור חדש, בלי רמזים — ולהגיע לרמה 3.'}</p></>)}
         </section>
         <div className="pv3-thumb"><button type="button" className="pv3-main" onClick={onBack}><span>חזרה לפרק</span><IcNext /></button></div>
       </div>
@@ -76,7 +91,7 @@ export default function Exam({ chapter, kind, R, progress, now, onBack, onTools 
       try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { /* old */ }
       return;
     }
-    update((s) => (isMaster ? recordMaster(s, chapter.id, { hints: all.hints + (all.shown ? 1 : 0) }, now) : recordExam(s, chapter.id, { shown: all.shown }, now)));
+    update((s) => (isMaster ? recordMaster(s, chapter.id, { hints: all.hints + (all.shown ? 1 : 0) }, now) : recordExam(s, chapter.id, { shown: all.shown, ready }, now)));
     setResult(all);
     try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { /* old */ }
   };

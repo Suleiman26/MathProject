@@ -30,10 +30,10 @@ import Pick from './Pick.jsx';
 import Calc from './Calc.jsx';
 import Intro from './Intro.jsx';
 import { isCalc, calcVariant } from './model/calc.js';
-import { IcBack, IcBox, IcCheck, IcNext } from './ui.jsx';
-import { recordStep, recordMemory, stepOf, lessonOf, aloneWithChips, dueCards, lessonDone, NEED_CLEAN } from './model/progress.js';
+import { IcBack, IcBook, IcCheck, IcNext } from './ui.jsx';
+import { recordStep, recordMemory, stepOf, lessonOf, aloneWithChips, dueCards, lessonDone, NEED_CLEAN, aloneStart, settleLevel, memoryCards } from './model/progress.js';
 import { variantOf } from './model/problem.js';
-import { memoryPool, memoryOf } from './content/index.js';
+import { introducedBy, memoryOf } from './content/index.js';
 
 export const STEPS = ['דוגמה', 'משלימים', 'לבד'];
 export const PICK_STEPS = ['הסבר', 'שאלות'];
@@ -45,7 +45,7 @@ export function LessonBar({ title, sub, onBack, onTools, step = -1, doneSteps = 
       <div className="pv3-bar">
         <button type="button" className="pv3-back" onClick={onBack} aria-label={`חזרה: ${sub}`}><IcBack /></button>
         <div className="pv3-bar-t"><b>{title}</b><span>{sub}</span></div>
-        <button type="button" className="pv3-box" onClick={onTools} aria-label="המשפטים"><IcBox /></button>
+        <button type="button" className="pv3-box is-word" onClick={onTools}><IcBook /><span>המשפטים</span></button>
       </div>
       {step >= 0 && (
         <nav className="pv3-steps" aria-label="שלבי השיעור">
@@ -68,10 +68,11 @@ const pickOne = (list, seed) => list[Math.abs([...seed].reduce((h, c) => (h * 31
 export default function Lesson({ chapter, lesson, R, progress, now, onBack, onTools, onNext, nextLesson }) {
   const { state, update } = progress;
   const L = lessonOf(state, chapter.id, lesson.id);
-  // memory questions first (from lesson 2): up to two cards that are due, one question about each
+  // memory questions first (from lesson 2): up to two cards that are due, one question about each. A card is asked only
+  // after the student finished the lesson that introduced it, and first 1 day later (thinking.md §B: spaced, not minutes)
   const memQs = useMemo(() => {
     if (lesson.n < 2) return [];
-    const pool = memoryPool(chapter, lesson).filter((c) => memoryOf(c).length);
+    const pool = memoryCards(state, introducedBy(chapter, lesson), now).filter((c) => memoryOf(c).length);
     return dueCards(state, pool, now, 2).map((c) => pickOne(memoryOf(c), `${c}${now.slice(0, 10)}`));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const [mem, setMem] = useState(0);
@@ -80,15 +81,19 @@ export default function Lesson({ chapter, lesson, R, progress, now, onBack, onTo
   const picks = lesson.pick || [];
   const calcs = lesson.calc || [];
   const [step, setStep] = useState(() => (isPick ? (L.ex || !intro.length ? 1 : 0) : stepOf(state, chapter.id, lesson.id)));
-  // inside משלימים: picks, calcs, then Q1, Q2 · inside לבד: the problem number · a question-only lesson: the question
-  const [sub, setSub] = useState(() => (isPick && L.pk && L.pk < picks.length ? L.pk : 0));
+  // לבד's problem k: the authored ones, then new drawings of them (their ids end with ~k)
+  const aloneId = (k) => { const b = (lesson.alone || [])[k % Math.max(1, (lesson.alone || []).length)]; return b ? (k < lesson.alone.length ? b.id : `${b.id}~${k}`) : String(k); };
+  const firstAlone = () => (isPick || !lesson.alone ? 0 : aloneStart(state, chapter.id, lesson.id, aloneId));
+  // inside משלימים: picks, calcs, then Q1, Q2 · inside לבד: the problem number (resumes at the first one not seen) ·
+  // a question-only lesson: the question
+  const [sub, setSub] = useState(() => (isPick ? (L.pk && L.pk < picks.length ? L.pk : 0) : stepOf(state, chapter.id, lesson.id) === 2 ? firstAlone() : 0));
   const [introDone, setIntroDone] = useState(() => !intro.length || L.ex);
   const [end, setEnd] = useState(false);
   const doneSteps = isPick
     ? [(L.ex || L.done) && 0, L.done && 1].filter((x) => x === 0 || x === 1)
     : [L.ex && 0, L.c[0] && L.c[1] && 1, L.done && 2].filter((x) => x !== false && x !== undefined && x !== null);
 
-  const go = (s) => { setStep(s); setSub(0); setEnd(false); window.scrollTo && window.scrollTo({ top: 0, behavior: 'instant' }); };
+  const go = (s) => { setStep(s); setSub(s === 2 && !isPick ? firstAlone() : 0); setEnd(false); window.scrollTo && window.scrollTo({ top: 0, behavior: 'instant' }); };
   const top = () => { try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); } };
   const steps = isPick ? (intro.length ? PICK_STEPS : null) : STEPS;
   const bar = (stepNo) => <LessonBar title={lesson.name} sub={chapter.name} onBack={onBack} onTools={() => onTools(lesson.theorem)} step={steps ? stepNo : -1} steps={steps || STEPS} doneSteps={doneSteps} onStep={go} />;
@@ -135,7 +140,7 @@ export default function Lesson({ chapter, lesson, R, progress, now, onBack, onTo
     const item = picks[Math.min(sub, picks.length - 1)];
     const label = `שאלה ${sub + 1} מתוך ${picks.length}`;
     const next = () => {
-      const after = recordStep(state, chapter.id, lesson.id, 'pick', { i: sub, of: picks.length }, now);
+      const after = settleLevel(recordStep(state, chapter.id, lesson.id, 'pick', { i: sub, of: picks.length }, now), chapter, now);
       update(() => after);
       if (sub + 1 >= picks.length) setEnd(true); else setSub(sub + 1);
       top();
@@ -208,7 +213,7 @@ export default function Lesson({ chapter, lesson, R, progress, now, onBack, onTo
   const prob = fresh ? base : isCalc(base) ? calcVariant(base, k, deg, flip) : variantOf(base, k, deg, flip);
   const chips = aloneWithChips(state, chapter.id, lesson.id);
   const finishAlone = ({ shown }) => {
-    const after = recordStep(state, chapter.id, lesson.id, 'alone', { id: prob.id, shown }, now);
+    const after = settleLevel(recordStep(state, chapter.id, lesson.id, 'alone', { id: prob.id, shown }, now), chapter, now);
     update(() => after);
     if (lessonDone(after, chapter.id, lesson.id)) setEnd(true); else setSub(sub + 1);
     top();

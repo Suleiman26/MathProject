@@ -6,9 +6,10 @@
    לבד the tappable parts (segments, angles, or corner points), and (calculation questions) the numbers: "50°" inside its
    angle with one arc, "6" beside its side, "?" on the part asked (`values`, from model/calc.js valuesOfCalc). */
 import React, { useMemo, useRef } from 'react';
-import { layout, markGeom, partsNear } from '../proofs/figure-core.js';
+import { layout, markGeom } from '../proofs/figure-core.js';
 import { segKey, angKey, triKey } from '../proofs/core.js';
 import { marksFor } from './model/problem.js';
+import { partsAt } from './model/hit.js';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const pts = (list) => list.map((p) => `${r1(p[0])},${r1(p[1])}`).join(' ');
@@ -64,22 +65,34 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
     if (!el || !e || !(e.clientX || e.clientY) || !el.getScreenCTM) return null;
     try { const m = el.getScreenCTM(), p = el.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(m.inverse()); return [q.x, q.y]; } catch { return null; }
   }
-  function hit(e, id, kind) {
-    if (!onTap) return;
-    let near = [id];
-    if (kind === 'seg') {
-      const p = svgPoint(e);
-      if (p) {
-        const ids = partsNear(L, p, 9).filter((x) => x.startsWith('s:'));
-        if (ids.length > 1) near = ids;
-      }
-    }
-    onTap(id, near);
+  // one forgiving hit test for the whole drawing (model/hit.js): the nearest part under the finger; several → "איזו?"
+  const idOfHit = (h) => (h.kind === 'seg' ? `s:${segKey(h.seg.n)}` : h.kind === 'ang' ? `a:${angKey(fig, h.ang.part)}` : `p:${h.name}`);
+  function hitAt(e) {
+    if (!onTap || !tap) return;
+    const p = svgPoint(e);
+    if (!p) return;
+    const ids = [...new Set(partsAt(L, p, tap).map(idOfHit))];
+    if (ids.length) onTap(ids[0], ids);
   }
   const key = (id, kind) => (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap && onTap(id, [id], kind); } };
 
   const segHalo = (g, cls) => <line key={`${cls}${g.id}`} className={cls} x1={r1(g.a[0])} y1={r1(g.a[1])} x2={r1(g.b[0])} y2={r1(g.b[1])} />;
   const wedge = (a, cls, k) => { const h = L.hits.find((x) => x.kind === 'ang' && x.id === a.id); return h ? <path key={k} className={cls} d={h.d} /> : null; };
+  // a side with points on it (AB over D): its equal-ticks go on a thin line beside the whole side, so "AB = AC" never
+  // reads as a mark on the piece AD
+  const centre = (() => { const ns = Object.keys(L.pts); return ns.reduce((c, n) => [c[0] + L.pts[n][0] / ns.length, c[1] + L.pts[n][1] / ns.length], [0, 0]); })();
+  function longSide(part) {
+    const a = L.pts[part[0]], b = L.pts[part[1]];
+    if (!a || !b) return null;
+    const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(d[0], d[1]) || 1;
+    const inner = Object.entries(L.pts).some(([q, c]) => q !== part[0] && q !== part[1]
+      && Math.abs((c[0] - a[0]) * d[1] - (c[1] - a[1]) * d[0]) / l < 0.8 && ((c[0] - a[0]) * d[0] + (c[1] - a[1]) * d[1]) / l > 4 && ((c[0] - a[0]) * d[0] + (c[1] - a[1]) * d[1]) / l < l - 4);
+    if (!inner) return null;
+    let n = [-d[1] / l, d[0] / l];
+    const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    if ((m[0] - centre[0]) * n[0] + (m[1] - centre[1]) * n[1] < 0) n = [-n[0], -n[1]];
+    return { off: [n[0] * 9, n[1] * 9], a, b, n };
+  }
 
   return (
     <svg ref={svgRef} className={`pv3-fig${tap ? ' is-tap' : ''}${compact ? ' is-compact' : ''}`} viewBox={`0 0 ${W} ${H}`} role={tap ? 'group' : 'img'} aria-label={label} focusable="false">
@@ -96,7 +109,15 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
       {marks.map((m) => {
         const k = `${m.type}:${m.type === 'seg' || m.type === 'par' ? segKey(m.part) : m.type === 'tri' ? triKey(m.part) : angKey(fig, m.part)}`;
         const cls = `pv3-mk${m.from === 'given' ? ' is-given' : ''}`;
-        if (m.type === 'seg') return <g key={k} className={cls}>{markGeom(L, m.part, { ticks: m.n }).lines.map((q, i) => <line key={i} x1={r1(q[0])} y1={r1(q[1])} x2={r1(q[2])} y2={r1(q[3])} />)}</g>;
+        if (m.type === 'seg') {
+          const ls = longSide(m.part), o = ls ? ls.off : [0, 0];
+          return (
+            <g key={k} className={cls}>
+              {ls && <path className="pv3-mk-dim" d={`M${r1(ls.a[0] + o[0] - ls.n[0] * 3)} ${r1(ls.a[1] + o[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}M${r1(ls.a[0] + o[0])} ${r1(ls.a[1] + o[1])}L${r1(ls.b[0] + o[0])} ${r1(ls.b[1] + o[1])}M${r1(ls.b[0] + o[0] - ls.n[0] * 3)} ${r1(ls.b[1] + o[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}`} />}
+              {markGeom(L, m.part, { ticks: m.n }).lines.map((q, i) => <line key={i} x1={r1(q[0] + o[0])} y1={r1(q[1] + o[1])} x2={r1(q[2] + o[0])} y2={r1(q[3] + o[1])} />)}
+            </g>
+          );
+        }
         if (m.type === 'ang') { const a = angleOf(m.part); return <g key={k} className={cls}>{markGeom(L, m.part, { arcs: m.n }).arcs.map((d, i) => <path key={i} d={d} />)}{a && m.n === 1 ? null : null}</g>; }
         if (m.type === 'right') { const g = markGeom(L, m.part, { right: true }); return g.square ? <g key={k} className={cls}><path d={g.square} /></g> : null; }
         if (m.type === 'par') {
@@ -125,18 +146,20 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
         <circle key={`d${n}`} className={`pv3-dot${sel.has(`p:${n}`) ? ' is-sel' : ''}`} cx={r1(p[0])} cy={r1(p[1])} r="4.2" />
       ))}
       {/* hit shapes: a wide line per segment, a wedge per angle, a disc per corner (and its letter) */}
+      {/* the parts as buttons for the keyboard and screen readers; a pointer tap goes to the overlay below them */}
       {tap === 'seg' && L.hits.filter((h) => h.kind === 'seg').map((h) => {
         const g = L.segs.find((x) => x.id === h.id), id = `s:${segKey(g.n)}`;
-        return <line key={h.id} className="pv3-hit" x1={h.x1} y1={h.y1} x2={h.x2} y2={h.y2} strokeWidth={h.w} role="button" tabIndex={0} aria-label={`הצלע ${said(id, g.n.join(''))}`} aria-pressed={sel.has(id)} onClick={(e) => hit(e, id, 'seg')} onKeyDown={key(id, 'seg')} />;
+        return <line key={h.id} className="pv3-hit" x1={h.x1} y1={h.y1} x2={h.x2} y2={h.y2} strokeWidth={h.w} role="button" tabIndex={0} aria-label={`הצלע ${said(id, g.n.join(''))}`} aria-pressed={sel.has(id)} onKeyDown={key(id, 'seg')} />;
       })}
       {tap === 'ang' && L.angles.map((a) => {
         const h = L.hits.find((x) => x.kind === 'ang' && x.id === a.id), id = `a:${angKey(fig, a.part)}`;
-        return h ? <path key={`h${a.id}`} className="pv3-hit" d={h.d} role="button" tabIndex={0} aria-label={`הזווית ${said(id, `${a.part.r[0]}${a.part.v}${a.part.r[1]}`)}`} aria-pressed={sel.has(id)} onClick={(e) => hit(e, id, 'ang')} onKeyDown={key(id, 'ang')} /> : null;
+        return h ? <path key={`h${a.id}`} className="pv3-hit" d={h.d} role="button" tabIndex={0} aria-label={`הזווית ${said(id, `${a.part.r[0]}${a.part.v}${a.part.r[1]}`)}`} aria-pressed={sel.has(id)} onKeyDown={key(id, 'ang')} /> : null;
       })}
       {tap === 'pt' && L.labels.map((l) => {
         const p = L.pts[l.p], id = `p:${l.p}`, mx = (p[0] + l.x) / 2, my = (p[1] + l.y) / 2;
-        return <circle key={`h${l.p}`} className="pv3-hit" cx={r1(mx)} cy={r1(my)} r="19" role="button" tabIndex={0} aria-label={`הקודקוד ${l.p}`} aria-pressed={sel.has(id)} onClick={() => onTap && onTap(id, [id])} onKeyDown={key(id, 'pt')} />;
+        return <circle key={`h${l.p}`} className="pv3-hit" cx={r1(mx)} cy={r1(my)} r="19" role="button" tabIndex={0} aria-label={`הקודקוד ${l.p}`} aria-pressed={sel.has(id)} onKeyDown={key(id, 'pt')} />;
       })}
+      {tap && <rect className="pv3-hit-all" x={-30} y={-30} width={W + 60} height={H + 60} aria-hidden="true" onClick={hitAt} />}
     </svg>
   );
 }

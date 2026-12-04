@@ -5,27 +5,41 @@
 import React from 'react';
 import { text } from './model/claims.js';
 
-const MATH = /[A-Z0-9∢△½](?:[A-Z0-9∢△≅∼∥⊥°½=<>+/·\- ]*[A-Z0-9°½])?/g;
+const MATH = /[A-Z0-9∢△½−](?:[A-Z0-9∢△≅∼∥⊥°½=<>+/·\-− ]*[A-Z0-9°½])?/g;          // − (U+2212) too: "180° − 40°" stays one island
 
 const AngSign = () => (
   <span className="pv3-ang" role="img" aria-label="∢"><svg viewBox="0 0 14 12" aria-hidden="true" focusable="false"><path d="M12.5 1.5L1.5 10.5H13" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M6.4 6.6a4.6 4.6 0 0 1 1.1 3.9" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg></span>
 );
 
 const ParSign = () => (
-  <span className="pv3-par" role="img" aria-label="∥"><svg viewBox="0 0 10 14" aria-hidden="true" focusable="false"><path d="M4 1.5L1.5 12.5M8.5 1.5L6 12.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg></span>
+  <span className="pv3-par" role="img" aria-label="∥"><svg viewBox="0 0 10 14" aria-hidden="true" focusable="false"><path d="M3 1.5V12.5M7 1.5V12.5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg></span>
 );
 
+// a one-letter Hebrew prefix glued to the maths by a maqaf ("ו־", "ל־", "ב־") and the punctuation right after it ("." ")")
+// stay on the maths' line: they never wrap alone to the next line
+const PREFIX = /(^|[\s(])([והבלכמש]־)$/;
+const PUNCT = /^[.,:;!?)\]׳"]+/;
 function islands(s, keyBase) {
   const out = [];
   let last = 0, m, i = 0;
   MATH.lastIndex = 0;
   while ((m = MATH.exec(s))) {
-    if (m.index > last) out.push(s.slice(last, m.index));
+    let before = s.slice(last, m.index);
+    const pre = before.match(PREFIX);
+    const glue = pre ? pre[2] : '';
+    if (glue) before = before.slice(0, before.length - glue.length);
+    if (before) out.push(before);
     const k = `${keyBase}-${i++}`;
     // ∢ and ∥ are missing or thin in most fonts: drawn as small signs instead (screen readers still get the symbol)
     const bits = m[0].split(/([∢∥])/);
-    out.push(<bdi key={k} dir="ltr" className="pv3-m">{bits.map((b, j) => (b === '∢' ? <AngSign key={j} /> : b === '∥' ? <ParSign key={j} /> : b))}</bdi>);
+    const inner = bits.map((b, j) => (b === '∢' ? <AngSign key={j} /> : b === '∥' ? <ParSign key={j} /> : b));
     last = m.index + m[0].length;
+    const post = s.slice(last).match(PUNCT);
+    const tail = post ? post[0] : '';
+    last += tail.length;
+    out.push(glue || tail
+      ? <span key={k} className="pv3-nw">{glue}<bdi dir="ltr" className="pv3-m">{inner}</bdi>{tail}</span>
+      : <bdi key={k} dir="ltr" className="pv3-m">{inner}</bdi>);
   }
   if (last < s.length) out.push(s.slice(last));
   return out;

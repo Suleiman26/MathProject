@@ -17,7 +17,7 @@ import { GRADES, BUILT, R } from './index.js';
 import { text, same, key, KINDS } from '../model/claims.js';
 import { holds, lookalikes, crowded } from '../model/geo-check.js';
 import { justifies, congConditions } from '../model/logic.js';
-import { stagesOf, rowsOf, finalGoal, whyOf, claimChipsOf, reasonChipsOf, askOf, planOf, marksFor } from '../model/problem.js';
+import { stagesOf, rowsOf, finalGoal, whyOf, claimChipsOf, reasonChipsOf, askOf, planOf, marksFor, knownFor } from '../model/problem.js';
 import { angKey, segKey } from '../../proofs/core.js';
 import { measure } from '../model/geo-check.js';
 import { isCalc, examParts, UNITS, TOL, valuesOfCalc } from '../model/calc.js';
@@ -78,6 +78,9 @@ function checkProblem(F, where, p, chapter, { tap = false, step } = {}) {
         F.need(chapter.reasons.includes(r.reason), w, `reason "${r.reason}" is not in the chapter's reason list (chapter.reasons)`);
         F.need(justifies(r.reason, r.claim, known, fig, p.facts || []), w,
           `"${R[r.reason].short}" does not prove "${t}" from the given and the lines before it` + (r.claim.k === 'cong' ? ` (known: ${known.map(text).join(' · ')})` : ''));
+        // a given fact that is also a line counts only once that line is written (the notebook order: premises first)
+        F.need(justifies(r.reason, r.claim, knownFor(p, rows.filter((x) => x.i < r.i).map((x) => x.i)), fig, p.facts || []), w,
+          `"${t}" leans on a given fact that is written as a LATER line — write that line first`);
       }
       F.need(whyOf(p, r, R).length > 3, w, 'no "why" sentence (write `why`, or use a reason that has an automatic one)');
       F.need(askOf(p, r).length > 3, w, 'no hint-1 question');
@@ -87,6 +90,7 @@ function checkProblem(F, where, p, chapter, { tap = false, step } = {}) {
       F.need(cc.some((c) => same(c, r.claim, fig)), w, `claim chips do not hold the right claim "${t}"`);
       F.need(cc.filter((c) => same(c, r.claim, fig)).length === 1, w, 'the right claim appears twice among the chips');
       F.need(new Set(cc.map((c) => safe(() => key(c, fig), Math.random()))).size === cc.length, w, 'two claim chips say the same thing');
+      F.need(new Set(cc.map((c) => safe(() => text(c), Math.random()))).size === cc.length, w, `two claim chips read the same (${cc.map((c) => safe(() => text(c), '?')).join(' · ')})`);
       for (const c of cc) if (!same(c, r.claim, fig)) checkClaim(F, `${w} › chip`, c, fig);
       const rc = safe(() => reasonChipsOf(p, r, chapter.reasons, 3), []);
       F.need(rc.length >= 2 && rc.length <= MAX_CHIPS, w, `reason chips: ${rc.length} (need 2–${MAX_CHIPS})`);
@@ -110,6 +114,10 @@ function checkProblem(F, where, p, chapter, { tap = false, step } = {}) {
   }
   F.need(p.goal && same(p.goal, finalGoal(p), fig) && same(p.goal, rows[rows.length - 1].claim, fig), where, `the problem's goal "${p.goal ? text(p.goal) : '—'}" must be its last line "${text(rows[rows.length - 1].claim)}"`);
   F.need(typeof planOf(p) === 'string', where, 'no plan line');
+  if (p.theorem != null) {
+    F.need(R[p.theorem], where, `theorem "${p.theorem}" does not exist`);
+    F.need(rows.some((r) => r.reason === p.theorem), where, `theorem "${p.theorem}" (the answer of "איזה משפט?") is the reason of none of its lines`);
+  }
   F.need(Array.isArray(safe(() => marksFor(p, rows.map((r) => r.i)))), where, 'the drawing marks cannot be built');
   // the same drawing never comes back in לבד as the example (checked by the caller with the figure's points)
   void step;

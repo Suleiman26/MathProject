@@ -51,5 +51,11 @@ export function memoryPool(chapter, lesson) {
   const older = olderChapters(chapter.grade, chapter).flatMap((c) => c.lessons.flatMap((l) => l.introduces || []));
   return [...new Set([...here, ...older])];
 }
+/** Where each card a lesson's memory questions may ask about was introduced: [{ card, ch, lesson }] — the chapter's
+    earlier lessons and every earlier chapter's lessons (progress.memoryCards keeps the ones the student finished). */
+export function introducedBy(chapter, lesson) {
+  const of = (c, ls) => ls.flatMap((l) => (l.introduces || []).map((card) => ({ card, ch: c.id, lesson: l.id })));
+  return [...of(chapter, chapter.lessons.filter((l) => l.n < lesson.n)), ...olderChapters(chapter.grade, chapter).flatMap((c) => of(c, c.lessons))];
+}
 /** The memory questions about a card, from every built chapter. */
 export const memoryOf = (card) => BUILT.flatMap((c) => c.memory || []).filter((m) => m.theorem === card);
