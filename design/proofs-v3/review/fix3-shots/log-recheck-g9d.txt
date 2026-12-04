@@ -1,0 +1,43 @@
+=== d#3 ch8 exam part ב: AC ⊥ BD by tapping two sides
+  reason מעוין הוא מקבילית → נכון! כל מעוין הוא גם מקבילית (הצלעות הנגדיות שלו שוות). לכן יש לו את כל התכונות של מקבילית.
+  reason האלכסונים במקבילית → נכון! במקבילית האלכסונים חוצים זה את זה: נקודת החיתוך O היא אמצע של שניהם.
+  reason נתון → נכון! כתוב בנתון: OE = OF.
+  reason מרובע שבו האלכסונים חוצים זה את זה → נכון! במרובע EBFD האלכסונים הם EF ו־BD. O אמצע של שניהם — מקבילית.
+  chooser for AC: picked
+  chooser for BD: picked
+  chips ["AC = BD","AC ⊥ BD"] | ⊥/∥ icons 0
+  claim → נכון: AC ⊥ BD. עכשיו הנימוק.
+  reason האלכסונים במעוין מאונכים → נכון! במעוין האלכסונים מאונכים זה לזה: בנקודת החיתוך O יש ארבע זוויות ישרות.
+SHOT after-d3-perp-line
+  reason מקבילית שבה האלכסונים מאונכים → נכון! EBFD מקבילית, והאלכסונים שלה (EF על AC, ו־BD) מאונכים — מעוין.
+SHOT after-d3-exam-notebook
+=== d#2 ch10 exam: KL = ½AB by tapping
+  reason ישרים מאונכים → נכון! MK ⊥ AC, ולכן MKC = 90°.
+  reason ישרים מאונכים → נכון! ML ⊥ BC, ולכן MLC = 90°.
+  reason מרובע עם 3 זוויות ישרות → נכון! במרובע CKML שלוש זוויות ישרות: C (נתון), K ו־ L — ולכן הוא מלבן.
+  reason האלכסונים במלבן → נכון! KL ו־CM הם האלכסונים של המלבן CKML, והאלכסונים במלבן שווים.
+SHOT after-d18-ticks-KL-CM
+  chooser for KL: picked
+  chooser for AB: picked
+  chips ["KL = ½AB","AB = ½KL"]
+SHOT after-d2-half-chips
+  reason התיכון ליתר → נכון! CM הוא התיכון ליתר במשולש ABC, ולכן CM = ½AB. ו־KL = CM — לכן KL = ½AB.
+SHOT after-d2-exam-notebook
+=== d#1 ch7 L2 לבד w-a1: ∢ABC = 90° by tapping one angle
+  plan chips ["מקבילית עם זווית ישרה","מקבילית שבה האלכסונים שווים","מרובע שבו האלכסונים חוצים זה את זה"]
+  plan → נכון! המשפט: מקבילית עם זווית ישרה.
+  now מה עושים עכשיו: נוגעים בציור בזווית אחת או בשתיים.
+  value chips ["ABC = 90°"]
+SHOT after-d1-tap-ABC
+=== d#4 master at level 3, practice with a hint
+SHOT after-d4-master-start
+  hint → F אמצע DE וגם אמצע GH. מה זה אומר על האלכסונים של DGEH?
+CONSOLE Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — 
+CONSOLE Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — 
+CONSOLE Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — 
+CONSOLE Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — 
+  result סעיף א סעיף ב כבר שולטים ✓ זה היה תרגול. רמה 3 נשארת שלכם.
+SHOT after-d4-master-result
+=== desktop 1280×800: ch8 exam + ch6 sheet
+SHOT after-desk-ch8-exam
+SHOT after-desk-ch5-new-exam

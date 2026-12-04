@@ -1,0 +1,9 @@
+=== b#1 ch3 L2 as-a1: value chips of ∢KNM, then KM > KN
+  plan מול הזווית הגדולה — הצלע הגדולה → נכון! המשפט: מול הזווית הגדולה — הצלע הגדולה.
+  chooser for KNM: picked
+  value chips ["KNM = 75°","KNM = 45°","KNM = 30°"]
+SHOT after-b1-value-chips-KNM
+  reason זווית חיצונית למשולש → נכון! זווית חיצונית (מחוץ למשולש, צמודה לאחת הזוויות שלו) שווה לסכום שתי הזוויות של המשולש שלא נוגעות בה.
+  gt chips ["KM > KN","KN > KM"]
+  reason מול הזווית הגדולה — הצלע הגדולה → נכון! ב־△KNM: מול KNM = 75° נמצאת KM, ומול M = 50° נמצאת KN. לכן KM > KN.
+SHOT after-b6-as-a1-notebook
