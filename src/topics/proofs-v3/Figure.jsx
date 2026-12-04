@@ -1,0 +1,108 @@
+'use client';
+/* Proofs v3: the drawing. Reuses the old build's tested layout engine (src/topics/proofs/figure-core.js: scaling,
+   letters placed off every line, tick / arc / square geometry, hit shapes, "what is near this tap").
+   Shows: the triangles (tinted once a congruence is written), the marks (given from the start, each proven line
+   when it is written; equal parts share their number of ticks / arcs), the active line's parts (focus), and in
+   לבד the tappable parts (segments, angles, or corner points). */
+import React, { useMemo, useRef } from 'react';
+import { layout, markGeom, partsNear } from '../proofs/figure-core.js';
+import { segKey, angKey, triKey } from '../proofs/core.js';
+import { marksFor } from './model/problem.js';
+
+const r1 = (n) => Math.round(n * 10) / 10;
+const pts = (list) => list.map((p) => `${r1(p[0])},${r1(p[1])}`).join(' ');
+export const W = 320, H = 200;
+
+/** A part's id on a figure: 's:AB', 'a:<angle key>', 't:ABC', 'p:A'. */
+export function idOf(fig, kind, part) {
+  if (kind === 'seg') return `s:${segKey(part)}`;
+  if (kind === 'ang') return `a:${angKey(fig, part)}`;
+  if (kind === 'tri') return `t:${triKey(part)}`;
+  return `p:${part}`;
+}
+/** The drawing marks of a list of claims (a question's drawing). */
+export const marksOfClaims = (fig, claims) => marksFor({ fig, facts: claims, rows: [] }, []);
+
+export default function Figure({ fig, marks = [], focus = [], tap = null, selected = [], onTap, label = 'ציור', compact = false, nameOf = null }) {
+  const said = (id, fallback) => (nameOf && nameOf(id)) || fallback;
+  const L = useMemo(() => layout(fig, W, H), [fig]);
+  const svgRef = useRef(null);
+  const angleOf = (part) => L.angles.find((a) => angKey(fig, a.part) === angKey(fig, part));
+
+  const focusIds = new Set(focus.map((f) => idOf(fig, f.kind, f.part)));
+  const sel = new Set(selected);
+
+  // the tints: a congruence's two triangles (first warm, second cool)
+  const tints = marks.filter((m) => m.type === 'tri').map((m, i) => ({ pts: [...m.part].map((q) => L.pts[q]), cls: i % 2 ? 'pv3-tint2' : 'pv3-tint1', key: `t${triKey(m.part)}` }));
+
+  function svgPoint(e) {
+    const el = svgRef.current;
+    if (!el || !e || !(e.clientX || e.clientY) || !el.getScreenCTM) return null;
+    try { const m = el.getScreenCTM(), p = el.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(m.inverse()); return [q.x, q.y]; } catch { return null; }
+  }
+  function hit(e, id, kind) {
+    if (!onTap) return;
+    let near = [id];
+    if (kind === 'seg') {
+      const p = svgPoint(e);
+      if (p) {
+        const ids = partsNear(L, p, 9).filter((x) => x.startsWith('s:'));
+        if (ids.length > 1) near = ids;
+      }
+    }
+    onTap(id, near);
+  }
+  const key = (id, kind) => (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap && onTap(id, [id], kind); } };
+
+  const segHalo = (g, cls) => <line key={`${cls}${g.id}`} className={cls} x1={r1(g.a[0])} y1={r1(g.a[1])} x2={r1(g.b[0])} y2={r1(g.b[1])} />;
+  const wedge = (a, cls, k) => { const h = L.hits.find((x) => x.kind === 'ang' && x.id === a.id); return h ? <path key={k} className={cls} d={h.d} /> : null; };
+
+  return (
+    <svg ref={svgRef} className={`pv3-fig${tap ? ' is-tap' : ''}${compact ? ' is-compact' : ''}`} viewBox={`0 0 ${W} ${H}`} role={tap ? 'group' : 'img'} aria-label={label} focusable="false">
+      {tints.map((t) => <polygon key={t.key} className={`pv3-tint ${t.cls}`} points={pts(t.pts)} />)}
+      {L.tris.filter((t) => focusIds.has(`t:${triKey(t.n)}`) || sel.has(`t:${triKey(t.n)}`)).map((t) => <polygon key={`f${t.id}`} className="pv3-focus-tri" points={pts(t.pts)} />)}
+      {L.segs.map((g) => {
+        const id = `s:${segKey(g.n)}`;
+        return <line key={g.id} className={`pv3-sg${focusIds.has(id) ? ' is-focus' : ''}${sel.has(id) ? ' is-sel' : ''}`} x1={r1(g.a[0])} y1={r1(g.a[1])} x2={r1(g.b[0])} y2={r1(g.b[1])} />;
+      })}
+      {L.segs.filter((g) => focusIds.has(`s:${segKey(g.n)}`)).map((g) => segHalo(g, 'pv3-halo'))}
+      {L.angles.filter((a) => focusIds.has(`a:${angKey(fig, a.part)}`)).map((a) => wedge(a, 'pv3-halo-ang', `h${a.id}`))}
+      {L.angles.filter((a) => sel.has(`a:${angKey(fig, a.part)}`)).map((a) => wedge(a, 'pv3-sel-ang', `s${a.id}`))}
+      {tap === 'ang' && L.angles.filter((a) => !sel.has(`a:${angKey(fig, a.part)}`)).map((a) => <path key={`q${a.id}`} className="pv3-arc-quiet" d={a.d} />)}
+      {marks.map((m) => {
+        const k = `${m.type}:${m.type === 'seg' || m.type === 'par' ? segKey(m.part) : m.type === 'tri' ? triKey(m.part) : angKey(fig, m.part)}`;
+        const cls = `pv3-mk${m.from === 'given' ? ' is-given' : ''}`;
+        if (m.type === 'seg') return <g key={k} className={cls}>{markGeom(L, m.part, { ticks: m.n }).lines.map((q, i) => <line key={i} x1={r1(q[0])} y1={r1(q[1])} x2={r1(q[2])} y2={r1(q[3])} />)}</g>;
+        if (m.type === 'ang') { const a = angleOf(m.part); return <g key={k} className={cls}>{markGeom(L, m.part, { arcs: m.n }).arcs.map((d, i) => <path key={i} d={d} />)}{a && m.n === 1 ? null : null}</g>; }
+        if (m.type === 'right') { const g = markGeom(L, m.part, { right: true }); return g.square ? <g key={k} className={cls}><path d={g.square} /></g> : null; }
+        if (m.type === 'par') {
+          const a = L.pts[m.part[0]], b = L.pts[m.part[1]];
+          if (!a || !b) return null;
+          let d = [b[0] - a[0], b[1] - a[1]]; const l = Math.hypot(d[0], d[1]) || 1; d = [d[0] / l, d[1] / l];
+          if (d[0] < -1e-6 || (Math.abs(d[0]) < 1e-6 && d[1] < 0)) d = [-d[0], -d[1]];     // both arrows point the same way
+          const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], n = [-d[1], d[0]], s = 5;
+          const tip = [c[0] + d[0] * s, c[1] + d[1] * s];
+          return <g key={k} className={cls}><path d={`M${r1(c[0] - d[0] * s + n[0] * s)} ${r1(c[1] - d[1] * s + n[1] * s)}L${r1(tip[0])} ${r1(tip[1])}L${r1(c[0] - d[0] * s - n[0] * s)} ${r1(c[1] - d[1] * s - n[1] * s)}`} /></g>;
+        }
+        return null;
+      })}
+      {L.labels.map((l) => <text key={l.p} className={`pv3-lb${sel.has(`p:${l.p}`) ? ' is-sel' : ''}`} x={r1(l.x)} y={r1(l.y)} dy=".36em">{l.p}</text>)}
+      {tap === 'pt' && Object.entries(L.pts).map(([n, p]) => (
+        <circle key={`d${n}`} className={`pv3-dot${sel.has(`p:${n}`) ? ' is-sel' : ''}`} cx={r1(p[0])} cy={r1(p[1])} r="4.2" />
+      ))}
+      {/* hit shapes: a wide line per segment, a wedge per angle, a disc per corner (and its letter) */}
+      {tap === 'seg' && L.hits.filter((h) => h.kind === 'seg').map((h) => {
+        const g = L.segs.find((x) => x.id === h.id), id = `s:${segKey(g.n)}`;
+        return <line key={h.id} className="pv3-hit" x1={h.x1} y1={h.y1} x2={h.x2} y2={h.y2} strokeWidth={h.w} role="button" tabIndex={0} aria-label={`הצלע ${said(id, g.n.join(''))}`} aria-pressed={sel.has(id)} onClick={(e) => hit(e, id, 'seg')} onKeyDown={key(id, 'seg')} />;
+      })}
+      {tap === 'ang' && L.angles.map((a) => {
+        const h = L.hits.find((x) => x.kind === 'ang' && x.id === a.id), id = `a:${angKey(fig, a.part)}`;
+        return h ? <path key={`h${a.id}`} className="pv3-hit" d={h.d} role="button" tabIndex={0} aria-label={`הזווית ${said(id, `${a.part.r[0]}${a.part.v}${a.part.r[1]}`)}`} aria-pressed={sel.has(id)} onClick={(e) => hit(e, id, 'ang')} onKeyDown={key(id, 'ang')} /> : null;
+      })}
+      {tap === 'pt' && L.labels.map((l) => {
+        const p = L.pts[l.p], id = `p:${l.p}`, mx = (p[0] + l.x) / 2, my = (p[1] + l.y) / 2;
+        return <circle key={`h${l.p}`} className="pv3-hit" cx={r1(mx)} cy={r1(my)} r="19" role="button" tabIndex={0} aria-label={`הקודקוד ${l.p}`} aria-pressed={sel.has(id)} onClick={() => onTap && onTap(id, [id])} onKeyDown={key(id, 'pt')} />;
+      })}
+    </svg>
+  );
+}

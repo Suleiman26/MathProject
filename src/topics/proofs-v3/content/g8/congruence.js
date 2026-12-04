@@ -53,10 +53,10 @@ function OVER(A, B, C, t, names = 'ABCDE') {
 const HYP = (deg, names = 'ABCD') => { const [a, b, c, d] = [...names]; return figure({ points: { [a]: [0, 0], [c]: [10, 0], [b]: pol(5, deg, [5, 0]), [d]: pol(5, -deg, [5, 0]) }, draw: [a + b + c + d + a, a + c], tris: [a + b + c, a + d + c] }); };
 
 /* ── the chapter's cards ───────────────────────────────────────────────── */
-const SAS_FIG = pair('ABC', 'DEF', T7, 0, false, [9, 0]);
+const SAS_FIG = pair('ABC', 'DEF', T7, 0, false, [11, 0]);
 const ASA_FIG = pair('ABC', 'DEF', T6, 0, false, [8.5, 0]);
-const SSS_FIG = pair('ABC', 'DEF', T7, 0, false, [9, 0]);
-const HL_FIG = pair('ABC', 'DEF', R46, 0, true, [14, 0]);
+const SSS_FIG = pair('ABC', 'DEF', T7, 0, false, [11, 0]);
+const HL_FIG = pair('ABC', 'DEF', R46, 0, true, [16, 0]);
 const CP_FIG = pair('ABC', 'DEF', T7, 180, false, [16, 4]);
 
 export const CARDS = [
@@ -113,7 +113,7 @@ export const CARDS = [
 
 /* ── lessons ───────────────────────────────────────────────────────────── */
 const L1 = {
-  id: 'order', n: 1, name: 'משולשים חופפים וסדר הקודקודים', theorem: 'cp-sides', introduces: ['cong-def', 'cp-sides', 'cp-angles'],
+  id: 'order', n: 1, name: 'משולשים חופפים וסדר הקודקודים', theorem: 'cong-def', introduces: ['cong-def', 'cp-sides', 'cp-angles'],
   example: {
     whyRow: 1, whyChoices: ['cp-sides', 'given'],
     problem: {
@@ -131,7 +131,7 @@ const L1 = {
   complete: [
     { id: 'o-c1', fig: pair('KLM', 'PRS', T6, 150, false, [13, 5]), given: '△KLM ≅ △PRS.', facts: [cong('KLM', 'PRS')], goal: eq(ang('KLM'), ang('PRS')),
       rows: [{ claim: cong('KLM', 'PRS'), reason: 'given' }, { claim: eq(ang('KLM'), ang('PRS')), reason: 'cp-angles' }] },
-    { id: 'o-c2', fig: pair('ABC', 'DEF', T7, 0, true, [16, 0]), given: '△ABC ≅ △DEF.', facts: [cong('ABC', 'DEF')], goal: eq('AC', 'DF'),
+    { id: 'o-c2', fig: pair('ABC', 'DEF', T7, 0, true, [18, 0]), given: '△ABC ≅ △DEF.', facts: [cong('ABC', 'DEF')], goal: eq('AC', 'DF'),
       rows: [{ claim: cong('ABC', 'DEF'), reason: 'given' }, { claim: eq('AC', 'DF'), reason: 'cp-sides' }] },
   ],
   alone: [
@@ -149,7 +149,7 @@ const L2 = {
   example: {
     whyRow: 2, whyChoices: ['vertical', 'given'],
     problem: {
-      id: 's-ex', fig: X1, given: 'הקטעים AB ו־CD נחתכים בנקודה O. O אמצע AB ו־O אמצע CD.', facts: [mid('O', 'AB'), mid('O', 'CD')], goal: cong('AOC', 'BOD'),
+      id: 's-ex', fig: X1, given: 'הקטעים AB ו־CD נחתכים בנקודה O, ו־O אמצע של כל אחד מהם.', facts: [mid('O', 'AB'), mid('O', 'CD')], goal: cong('AOC', 'BOD'),
       rows: [
         { claim: eq('AO', 'OB'), reason: 'midpoint', why: 'O אמצע AB, אז הוא מחלק אותו לשני קטעים שווים.' },
         { claim: eq('CO', 'OD'), reason: 'midpoint', why: 'O אמצע CD, אז הוא מחלק אותו לשני קטעים שווים.' },
@@ -183,7 +183,7 @@ const L2 = {
         { claim: cong('ABC', 'ADC'), reason: 'sas' },
       ] },
     { id: 's-a2', fig: figure({ points: { P: [0, 0], K: [-6, 1.5], M: [6, -1.5], L: [-1.5, -4], N: [1.5, 4] }, draw: ['KPM', 'LPN', 'KL', 'MN'], tris: ['KPL', 'MPN'] }),
-      given: 'הקטעים KM ו־LN נחתכים בנקודה P. P אמצע KM ו־LP = PN.', facts: [mid('P', 'KM'), eq('LP', 'PN')], goal: cong('KPL', 'MPN'),
+      given: 'הקטעים KM ו־LN נחתכים בנקודה P, כך ש־P אמצע KM ו־LP = PN.', facts: [mid('P', 'KM'), eq('LP', 'PN')], goal: cong('KPL', 'MPN'),
       rows: [
         { claim: eq('KP', 'PM'), reason: 'midpoint' },
         { claim: eq('LP', 'PN'), reason: 'given' },
@@ -233,7 +233,7 @@ const L3 = {
   ],
   alone: [
     { id: 'a-a1', fig: figure({ points: { M: [0, 0], E: [-5, 2], F: [5, -2], G: [-0.5, -4], H: [0.5, 4] }, draw: ['EMF', 'GMH', 'EG', 'FH'], tris: ['EMG', 'FMH'] }),
-      given: 'הקטעים EF ו־GH נחתכים בנקודה M. M אמצע EF ו־∢GEM = ∢HFM.', facts: [mid('M', 'EF'), eq(ang('GEM'), ang('HFM'))], goal: cong('EMG', 'FMH'),
+      given: 'הקטעים EF ו־GH נחתכים בנקודה M, כך ש־M אמצע EF ו־∢GEM = ∢HFM.', facts: [mid('M', 'EF'), eq(ang('GEM'), ang('HFM'))], goal: cong('EMG', 'FMH'),
       rows: [
         { claim: eq(ang('GEM'), ang('HFM')), reason: 'given' },
         { claim: eq('EM', 'MF'), reason: 'midpoint' },
@@ -335,7 +335,7 @@ const L5 = {
         { claim: eq('AC', 'AC'), reason: 'common-side' },
         { claim: cong('ABC', 'ADC'), reason: 'hl' },
       ] },
-    { id: 'h-c2', fig: pair('ABC', 'DEF', R46, 0, true, [14, 0]), given: '∢ACB = ∢DFE = 90°, AB = DE ו־AC = DF.', facts: [eq(ang('ACB'), ang('DFE'), 90), eq('AB', 'DE'), eq('AC', 'DF')], goal: cong('ABC', 'DEF'),
+    { id: 'h-c2', fig: pair('ABC', 'DEF', R46, 0, true, [16, 0]), given: '∢ACB = ∢DFE = 90°, AB = DE ו־AC = DF.', facts: [eq(ang('ACB'), ang('DFE'), 90), eq('AB', 'DE'), eq('AC', 'DF')], goal: cong('ABC', 'DEF'),
       rows: [
         { claim: eq(ang('ACB'), ang('DFE'), 90), reason: 'given' },
         { claim: eq('AB', 'DE'), reason: 'given' },
@@ -384,8 +384,8 @@ const L6 = {
     },
   },
   pick: [
-    { id: 'w-p1', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 0, false, [9, 0]), marks: [eq('AB', 'DE'), eq(ang('ABC'), ang('DEF')), eq('BC', 'EF')], choices: WHICH, answer: 0, check: { cong: cong('ABC', 'DEF'), by: 'sas' }, why: 'שתי צלעות שוות, והזווית השווה נמצאת ביניהן.' },
-    { id: 'w-p2', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T6, 0, true, [14, 0]), marks: [eq(ang('CAB'), ang('FDE')), eq('AB', 'DE'), eq(ang('ABC'), ang('DEF'))], choices: WHICH, answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'asa' }, why: 'שתי זוויות שוות, והצלע השווה מחברת אותן.' },
+    { id: 'w-p1', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 0, false, [11, 0]), marks: [eq('AB', 'DE'), eq(ang('ABC'), ang('DEF')), eq('BC', 'EF')], choices: WHICH, answer: 0, check: { cong: cong('ABC', 'DEF'), by: 'sas' }, why: 'שתי צלעות שוות, והזווית השווה נמצאת ביניהן.' },
+    { id: 'w-p2', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T6, 0, true, [16, 0]), marks: [eq(ang('CAB'), ang('FDE')), eq('AB', 'DE'), eq(ang('ABC'), ang('DEF'))], choices: WHICH, answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'asa' }, why: 'שתי זוויות שוות, והצלע השווה מחברת אותן.' },
     { id: 'w-p3', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 180, false, [16, 4]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq('CA', 'FD')], choices: WHICH, answer: 2, check: { cong: cong('ABC', 'DEF'), by: 'sss' }, why: 'שלוש הצלעות שוות.' },
     { id: 'w-p4', kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. איזה משפט מתאים?', fig: ssa('ABC', 'DEF', 6, 35, 4, [10, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))], choices: WHICH, answer: 3, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'הזווית לא נמצאת בין שתי הצלעות. בציור רואים: המשולשים שונים.' },
   ],
@@ -414,7 +414,7 @@ const L6 = {
         { claim: cong('ABC', 'ADC'), reason: 'hl' },
       ] },
     { id: 'w-a2', fig: figure({ points: { E: [0, 0], A: [-3, 5], B: [3, -5], C: [-7, -2], D: [7, 2] }, draw: ['AEB', 'CED', 'AC', 'BD'], tris: ['AEC', 'BED'] }),
-      given: 'הקטעים AB ו־CD נחתכים בנקודה E. AE = EB ו־CE = ED.', facts: [eq('AE', 'EB'), eq('CE', 'ED')], goal: cong('AEC', 'BED'),
+      given: 'הקטעים AB ו־CD נחתכים בנקודה E, כך ש־AE = EB ו־CE = ED.', facts: [eq('AE', 'EB'), eq('CE', 'ED')], goal: cong('AEC', 'BED'),
       rows: [
         { claim: eq('AE', 'EB'), reason: 'given' },
         { claim: eq('CE', 'ED'), reason: 'given' },
@@ -467,7 +467,7 @@ const L7 = {
   ],
   alone: [
     { id: 't-a1', fig: figure({ points: { P: [0, 0], K: [-6, 3], L: [6, -3], M: [-1, -3.2], N: [1, 3.2] }, draw: ['KPL', 'MPN', 'KM', 'LN'], tris: ['KPM', 'LPN'] }),
-      given: 'הקטעים KL ו־MN נחתכים בנקודה P. P אמצע KL ו־P אמצע MN.', facts: [mid('P', 'KL'), mid('P', 'MN')], goal: eq(ang('KMP'), ang('LNP')),
+      given: 'הקטעים KL ו־MN נחתכים בנקודה P, ו־P אמצע של כל אחד מהם.', facts: [mid('P', 'KL'), mid('P', 'MN')], goal: eq(ang('KMP'), ang('LNP')),
       rows: [
         { claim: eq('KP', 'PL'), reason: 'midpoint' },
         { claim: eq('MP', 'PN'), reason: 'midpoint' },
@@ -499,7 +499,7 @@ const L8 = {
   example: {
     whyRow: 1, whyChoices: ['common-angle', 'vertical'],
     problem: {
-      id: 'v-ex', fig: OVER([4, 8], [0, 0], [8, 0], 0.45), given: 'D על AB ו־E על AC. AB = AC ו־AD = AE.', facts: [on('D', 'AB'), on('E', 'AC'), eq('AB', 'AC'), eq('AD', 'AE')], goal: cong('ABE', 'ACD'),
+      id: 'v-ex', fig: OVER([4, 8], [0, 0], [8, 0], 0.45), given: 'D על AB ו־E על AC, כך ש־AB = AC ו־AD = AE.', facts: [on('D', 'AB'), on('E', 'AC'), eq('AB', 'AC'), eq('AD', 'AE')], goal: cong('ABE', 'ACD'),
       rows: [
         { claim: eq('AB', 'AC'), reason: 'given', why: 'כתוב בנתון. AB היא צלע של △ABE, ו־AC של △ACD.' },
         { claim: eq(ang('BAE'), ang('CAD')), reason: 'common-angle', why: '∢A היא זווית בשני המשולשים: ב־△ABE וב־△ACD. המשולשים עולים זה על זה.' },
@@ -516,7 +516,7 @@ const L8 = {
         { claim: eq('BC', 'CB'), reason: 'common-side' },
         { claim: cong('ABC', 'DCB'), reason: 'sas' },
       ] },
-    { id: 'v-c2', fig: OVER([4.5, 8.5], [0, 0], [9, 0], 0.35), given: 'D על AB ו־E על AC. AB = AC ו־∢ABE = ∢ACD.', facts: [on('D', 'AB'), on('E', 'AC'), eq('AB', 'AC'), eq(ang('ABE'), ang('ACD'))], goal: cong('ABE', 'ACD'),
+    { id: 'v-c2', fig: OVER([4.5, 8.5], [0, 0], [9, 0], 0.35), given: 'D על AB ו־E על AC, כך ש־AB = AC ו־∢ABE = ∢ACD.', facts: [on('D', 'AB'), on('E', 'AC'), eq('AB', 'AC'), eq(ang('ABE'), ang('ACD'))], goal: cong('ABE', 'ACD'),
       rows: [
         { claim: eq(ang('BAE'), ang('CAD')), reason: 'common-angle' },
         { claim: eq('AB', 'AC'), reason: 'given' },
@@ -532,7 +532,7 @@ const L8 = {
         { claim: eq(ang('ACB'), ang('DBC')), reason: 'given' },
         { claim: cong('ABC', 'DCB'), reason: 'asa' },
       ] },
-    { id: 'v-a2', fig: turned(OVER([4.5, 7.5], [0, 0], [9, 0], 0.3, 'KLMPR'), 180), given: 'P על KL ו־R על KM. KL = KM ו־KP = KR.', facts: [on('P', 'KL'), on('R', 'KM'), eq('KL', 'KM'), eq('KP', 'KR')], goal: eq('LR', 'MP'),
+    { id: 'v-a2', fig: turned(OVER([4.5, 7.5], [0, 0], [9, 0], 0.3, 'KLMPR'), 180), given: 'P על KL ו־R על KM, כך ש־KL = KM ו־KP = KR.', facts: [on('P', 'KL'), on('R', 'KM'), eq('KL', 'KM'), eq('KP', 'KR')], goal: eq('LR', 'MP'),
       rows: [
         { claim: eq('KL', 'KM'), reason: 'given' },
         { claim: eq(ang('LKR'), ang('MKP')), reason: 'common-angle' },
@@ -567,7 +567,7 @@ const EXAM = {
   ],
 };
 const MASTER = {
-  id: 'master', fig: turned(OVER([4, 7], [0, 0], [8, 0], 0.35), 160, true), given: 'D על AB ו־E על AC. AD = AE ו־∢ADC = ∢AEB.',
+  id: 'master', fig: turned(OVER([4, 7], [0, 0], [8, 0], 0.35), 160, true), given: 'D על AB ו־E על AC, כך ש־AD = AE ו־∢ADC = ∢AEB.',
   facts: [on('D', 'AB'), on('E', 'AC'), eq('AD', 'AE'), eq(ang('ADC'), ang('AEB'))],
   goal: eq('AB', 'AC'),
   stages: [
@@ -591,9 +591,9 @@ const MEMORY = [
   { id: 'm-sas-3', theorem: 'sas', kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. האם המשולשים בטוח חופפים?', fig: ssa('ABC', 'DEF', 6, 32, 4.2, [9.5, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))], choices: ['כן, לפי צ.ז.צ', 'אי אפשר לדעת'], answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'הזווית לא בין שתי הצלעות. בציור רואים: המשולשים שונים.' },
   { id: 'm-sas-4', theorem: 'sas', kind: 'follows', q: 'AB ו־CD נחתכים ב־O, ו־O אמצע של שניהם. מה עוד צריך כדי להגיע לצ.ז.צ ב־△AOC ו־△BOD?', choices: ['∢AOC = ∢BOD (זוויות קדקודיות)', 'AC = BD', '∢OAC = ∢OBD'], answer: 0, why: 'AO = OB ו־CO = OD; הזווית שביניהן היא הזווית ב־O.' },
   // ז.צ.ז
-  { id: 'm-asa-1', theorem: 'asa', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 0, true, [16, 0]), marks: [eq(ang('CAB'), ang('FDE')), eq('AB', 'DE'), eq(ang('ABC'), ang('DEF'))], choices: WHICH, answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'asa' }, why: 'שתי זוויות שוות והצלע שביניהן.' },
+  { id: 'm-asa-1', theorem: 'asa', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 0, true, [18, 0]), marks: [eq(ang('CAB'), ang('FDE')), eq('AB', 'DE'), eq(ang('ABC'), ang('DEF'))], choices: WHICH, answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'asa' }, why: 'שתי זוויות שוות והצלע שביניהן.' },
   { id: 'm-asa-2', theorem: 'asa', kind: 'complete', q: 'השלימו: אם שתי זוויות במשולש אחד שוות לשתי זוויות במשולש אחר, וגם ___, אז המשולשים חופפים.', choices: ['הצלעות הנמצאות בין הזוויות שוות זו לזו', 'הזוויות השלישיות שוות זו לזו', 'צלע אחת במשולש שווה לצלע במשולש האחר'], answer: 0, why: 'ז.צ.ז: הצלע נמצאת בין שתי הזוויות.' },
-  { id: 'm-asa-3', theorem: 'asa', kind: 'enough', q: 'שלוש הזוויות שוות בהתאמה. האם המשולשים בטוח חופפים?', fig: figure({ points: { A: T6[0], B: T6[1], C: T6[2], D: [8, 0], E: [8 + 0.6 * T6[1][0], 0], F: [8 + 0.6 * T6[2][0], 0.6 * T6[2][1]] }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq(ang('CAB'), ang('FDE')), eq(ang('ABC'), ang('DEF'))], check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, choices: ['כן, לפי ז.צ.ז', 'אי אפשר לדעת'], answer: 1, why: 'בלי צלע שווה אין חפיפה: משולש קטן ומשולש גדול יכולים להיות עם אותן זוויות.' },
+  { id: 'm-asa-3', theorem: 'asa', kind: 'enough', q: 'שלוש הזוויות שוות בהתאמה. האם המשולשים בטוח חופפים?', fig: figure({ points: { A: T6[0], B: T6[1], C: T6[2], D: [10, 0], E: [10 + 0.6 * T6[1][0], 0], F: [10 + 0.6 * T6[2][0], 0.6 * T6[2][1]] }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq(ang('CAB'), ang('FDE')), eq(ang('ABC'), ang('DEF'))], check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, choices: ['כן, לפי ז.צ.ז', 'אי אפשר לדעת'], answer: 1, why: 'בלי צלע שווה אין חפיפה: משולש קטן ומשולש גדול יכולים להיות עם אותן זוויות.' },
   { id: 'm-asa-4', theorem: 'asa', kind: 'follows', q: 'AD חוצה את ∢BAC ו־AD גובה לצלע BC. אילו שלושה דברים מביאים לז.צ.ז ב־△ABD ו־△ACD?', choices: ['∢BAD = ∢CAD, AD = AD, ∢ADB = ∢ADC', 'AB = AC, AD = AD, BD = CD', '∢B = ∢C, AB = AC, AD = AD'], answer: 0, why: 'שתי זוויות (ב־A וב־D) והצלע AD שביניהן.' },
   // צ.צ.צ
   { id: 'm-sss-1', theorem: 'sss', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T6, 90, false, [13, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq('CA', 'FD')], choices: WHICH, answer: 2, check: { cong: cong('ABC', 'DEF'), by: 'sss' }, why: 'שלוש הצלעות שוות.' },
@@ -601,7 +601,7 @@ const MEMORY = [
   { id: 'm-sss-3', theorem: 'sss', kind: 'enough', q: 'מסומנות שתי צלעות שוות. האם המשולשים בטוח חופפים?', fig: figure({ points: { A: [0, 0], B: [6, 0], C: [1, 4.5], D: [9, 0], E: [15, 0], F: [12.6, 3.3] }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq('AB', 'DE')], choices: ['כן, לפי צ.צ.צ', 'אי אפשר לדעת'], answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'שתי צלעות לא מספיקות. בציור רואים: המשולשים שונים.' },
   { id: 'm-sss-4', theorem: 'sss', kind: 'follows', q: 'AB = AD ו־CB = CD (ABCD מרובע עם האלכסון AC). מה עוד צריך לצ.צ.צ ב־△ABC ו־△ADC?', choices: ['AC = AC (צלע משותפת)', '∢BAC = ∢DAC', 'BD = BD'], answer: 0, why: 'הצלע השלישית בשני המשולשים היא AC עצמה.' },
   // ניצב ויתר
-  { id: 'm-hl-1', theorem: 'hl', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', R46, 0, true, [14, 0]), marks: [eq(ang('ACB'), ang('DFE'), 90), eq('AB', 'DE'), eq('AC', 'DF')], choices: ['צ.ז.צ', 'צ.צ.צ', 'ניצב ויתר', 'אי אפשר לדעת'], answer: 2, check: { cong: cong('ABC', 'DEF'), by: 'hl' }, why: 'משולשים ישרי זווית: היתר שווה וניצב שווה.' },
+  { id: 'm-hl-1', theorem: 'hl', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', R46, 0, true, [16, 0]), marks: [eq(ang('ACB'), ang('DFE'), 90), eq('AB', 'DE'), eq('AC', 'DF')], choices: ['צ.ז.צ', 'צ.צ.צ', 'ניצב ויתר', 'אי אפשר לדעת'], answer: 2, check: { cong: cong('ABC', 'DEF'), by: 'hl' }, why: 'משולשים ישרי זווית: היתר שווה וניצב שווה.' },
   { id: 'm-hl-2', theorem: 'hl', kind: 'complete', q: 'השלימו: שני משולשים ישרי זווית שלהם ___ שווה ויתר שווה חופפים זה לזה.', choices: ['ניצב', 'זווית חדה', 'היקף'], answer: 0, why: 'ניצב ויתר.' },
   { id: 'm-hl-3', theorem: 'hl', kind: 'enough', q: 'שני משולשים ישרי זווית, והיתר שלהם שווה. האם הם בטוח חופפים?', fig: figure({ points: { C: [0, 0], A: [0, 5], B: [3, 0], F: [8, 0], D: [8, 3.4], E: [12.6, 0] }, draw: ['ABCA', 'DEFD'], tris: ['ABC', 'DEF'] }), marks: [eq(ang('ACB'), ang('DFE'), 90)], choices: ['כן, לפי ניצב ויתר', 'אי אפשר לדעת'], answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'צריך גם ניצב שווה. בציור רואים: המשולשים שונים.' },
   { id: 'm-hl-4', theorem: 'hl', kind: 'follows', q: 'במשולש ישר זווית, איזו צלע היא היתר?', choices: ['הצלע שמול הזווית הישרה', 'הצלע הקצרה ביותר', 'צלע שנוגעת בזווית הישרה'], answer: 0, why: 'היתר נמצא מול הזווית הישרה, והוא הצלע הארוכה.' },

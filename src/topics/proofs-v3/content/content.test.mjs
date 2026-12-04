@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GRADES, BUILT, R } from './index.js';
 import { text, same, key, KINDS } from '../model/claims.js';
-import { holds, lookalikes } from '../model/geo-check.js';
+import { holds, lookalikes, crowded } from '../model/geo-check.js';
 import { justifies, congConditions } from '../model/logic.js';
 import { stagesOf, rowsOf, finalGoal, whyOf, claimChipsOf, reasonChipsOf, askOf, planOf, marksFor } from '../model/problem.js';
 import { angKey, segKey } from '../../proofs/core.js';
@@ -59,6 +59,7 @@ function checkProblem(F, where, p, chapter, { tap = false, step } = {}) {
   const uniqSegs = [...new Map(triSegs.map((s) => [segKey(s), s])).values()];
   const uniqAngs = [...new Map(triAngs.map((a) => [safe(() => angKey(fig, { v: a[1], r: [a[0], a[2]] }), a), a])).values()];
   for (const msg of lookalikes(fig, { segs: uniqSegs, angs: uniqAngs })) F.need(false, `${where} › drawing`, `${msg} — move a point so the drawing says only what is true`);
+  for (const msg of crowded(fig)) F.need(false, `${where} › drawing`, msg);
   const tapSegs = new Set(fig.segs.map(segKey)), tapAngs = new Set(fig.angles.map((a) => angKey(fig, a)));
   for (const [si, st] of stages.entries()) {
     for (const r of st.rows) {
@@ -116,6 +117,7 @@ function checkPick(F, where, q, { memory = false } = {}) {
   F.need(typeof q.why === 'string' && q.why.length > 3, where, 'no one-line explanation (`why`) for after the answer');
   if (memory) F.need(['which', 'complete', 'follows', 'enough'].includes(q.kind), where, `memory kind must be which / complete / follows / enough (is ${q.kind})`);
   if (q.fig) {
+    for (const msg of crowded(q.fig)) F.need(false, `${where} › drawing`, msg);
     for (const [i, m] of (q.marks || []).entries()) { const w = `${where} › mark ${i + 1}`; if (checkClaim(F, w, m, q.fig)) F.need(truthOf(q.fig, m), w, `the mark "${text(m)}" is NOT true on the drawing`); }
     if (q.check) {
       const c = q.check.cong, cond = safe(() => congConditions(c, q.marks || [], q.fig), {});
@@ -134,7 +136,7 @@ function checkPick(F, where, q, { memory = false } = {}) {
   }
 }
 
-function checkCard(F, where, c) {
+function checkCard(F, where, c, RR = R) {
   F.need(c.id && c.short && c.group, where, 'a card needs id, short, group');
   if (c.kind === 'shape') {                                    // grade 9: two columns, properties | "to prove it, enough"
     F.need(Array.isArray(c.props) && c.props.length, where, 'shape card: no properties (`props`)');
@@ -146,8 +148,9 @@ function checkCard(F, where, c) {
   if (c.group !== 'written') {
     F.need(c.plain && c.when, where, 'a card needs `plain` (simple words) and `when` (מתי משתמשים)');
     F.need(c.fig && c.example, where, 'a card needs a drawing (fig) and an example row');
+    if (c.fig) for (const msg of crowded(c.fig)) F.need(false, `${where} › drawing`, msg);
     if (c.fig) for (const m of c.marks || []) F.need(truthOf(c.fig, m), where, `the card mark "${text(m)}" is not true on its drawing`);
-    if (c.fig && c.example) { F.need(truthOf(c.fig, c.example.claim), where, `the example "${text(c.example.claim)}" is not true on its drawing`); F.need(R[c.example.reason], where, `example reason "${c.example.reason}" does not exist`); }
+    if (c.fig && c.example) { F.need(truthOf(c.fig, c.example.claim), where, `the example "${text(c.example.claim)}" is not true on its drawing`); F.need(RR[c.example.reason], where, `example reason "${c.example.reason}" does not exist`); }
   }
 }
 
@@ -249,4 +252,22 @@ test('the validator itself catches a wrong line, a false given, a missing chip a
   assert.match(run({ ...base, rows: base.rows.slice(0, 3) }), /goal .* must be its last line/);
   const lean = figure({ points: { A: [0, 6], B: [10, 0], C: [1.2, 1], D: [8.8, 5], O: [5, 3], E: [0.1, 6.05] }, draw: ['AOB', 'COD', 'AC', 'BD', 'OE'], tris: ['AOC', 'BOD', 'AOE'] });
   assert.match(run({ ...base, fig: lean }), /look/);
+});
+
+test('grade 9 engine demo (?demo=1): every claim true, stages, direction, shape card, counter-example', async () => {
+  const { DEMO_CARDS, DEMO_PROOF, DEMO_ENOUGH } = await import('./g9/demo.js');
+  const F = fails();
+  const p = DEMO_PROOF, fig = p.fig;
+  for (const f of p.facts) F.need(truthOf(fig, f), 'demo fact', text(f));
+  const known = [...p.facts];
+  for (const r of rowsOf(p)) {
+    F.need(truthOf(fig, r.claim), `demo line ${r.i + 1}`, `"${text(r.claim)}" not true`);
+    if (R[r.reason]) F.need(justifies(r.reason, r.claim, known, fig, p.facts), `demo line ${r.i + 1}`, `${r.reason} does not prove it`);
+    known.push(r.claim);
+  }
+  F.need(p.dir === 'prove' && stagesOf(p).length === 2, 'demo', 'needs a direction and two stages');
+  const RR = { ...R, ...Object.fromEntries(DEMO_CARDS.map((c) => [c.id, c])) };
+  for (const c of DEMO_CARDS) checkCard(F, `demo card ${c.id}`, c, RR);
+  checkPick(F, 'demo enough', DEMO_ENOUGH);
+  assert.deepEqual(F.out, [], `\n${F.out.join('\n')}\n`);
 });

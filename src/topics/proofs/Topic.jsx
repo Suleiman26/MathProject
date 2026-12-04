@@ -25,6 +25,7 @@ import ProofFigure from './ProofFigure.jsx';
 import Theorems from './Theorems.jsx';
 import { IcCheck, IcBook, IcDown, IcLock, IcSeal } from './signs.jsx';
 import { isAdminFrame } from '@/lib/admin-frame';
+import ReviewStrip from '../proofs-v3/ReviewStrip.jsx';
 
 /* the drawing in the hero: one fixed, good-looking instance per level; a level without one shows its subject's */
 const HERO = {
@@ -194,6 +195,7 @@ export default function App({ devRescue }) {
 
   return (
     <div className="prf prf-book">
+    <ReviewStrip which="old" />
     <div className={`prf-topic${inProof ? ' prf-in-proof' : ''}`}>
       <div className="hdr prf-mast" {...swipe}>
         <h1 className={`prf-wm${slide}`} key={subject.id} aria-label={`${T['lbl.title']} · ${subject.name}`}>{subject.short}</h1>

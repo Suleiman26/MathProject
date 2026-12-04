@@ -2,7 +2,7 @@
    (maths coordinates, y up). The content test runs it on every given fact and every proof line, so a chapter can never
    teach something its own drawing contradicts. `honesty(fig, claims)` finds drawings that LOOK like they say more than
    they do (two sides almost equal, an angle almost right). */
-import { dist, angle, sub, dot } from '../../new/chapters/geometry/geo.js';
+import { dist, angle, sub, dot, distPointSeg } from '../../new/chapters/geometry/geo.js';
 import { angPart, opposite, termText } from './claims.js';
 
 const TOL = 1e-6;
@@ -143,6 +143,20 @@ export function lookalikes(fig, parts) {
       const [b, y] = A[j];
       if (Math.abs(x - y) > 1e-6 && Math.abs(x - y) < 4) out.push(`∢${a} (${x.toFixed(1)}°) and ∢${b} (${y.toFixed(1)}°) look equal but are not`);
     }
+  }
+  return out;
+}
+
+/** Two separate triangles (no shared point) drawn too close: their letters would crowd. → messages */
+export function crowded(fig) {
+  const out = [], T = (fig.tris || []).map((t) => [...t]);
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
+    const a = T[i], b = T[j];
+    if (a.some((q) => b.includes(q))) continue;
+    const side = Math.max(...[a, b].flatMap((t) => [0, 1, 2].map((k) => lenOf(fig, t[k] + t[(k + 1) % 3]))));
+    let d = Infinity;
+    for (const [p, q] of [[a, b], [b, a]]) for (const v of p) for (let k = 0; k < 3; k++) d = Math.min(d, distPointSeg(pt(fig, v), pt(fig, q[k]), pt(fig, q[(k + 1) % 3])));
+    if (d < 0.3 * side) out.push(`△${a.join('')} and △${b.join('')} are only ${d.toFixed(2)} apart (need ≥ ${(0.3 * side).toFixed(2)}) — move one away so the letters do not crowd`);
   }
   return out;
 }
