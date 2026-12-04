@@ -109,7 +109,8 @@ const E1_FIG = figure({ points: E1, draw: ['AEB', 'BC', 'CD', 'DFA', 'AC', 'CE',
 const K1N = figure({ points: rhO(7, 64), draw: ['ABCDA', 'AOC', 'BOD'] });
 const K1C = figure({ points: rh(8, 70), draw: ['ABCDA', 'AC'], tris: ['ABC', 'ADC'], angles: ['DAB'] });
 const Q1F = turned(figure({ points: rh(8, 64), draw: ['ABCDA', 'AC'], tris: ['ABC', 'ADC'] }), 180);
-const Q2F = (() => { const P = rhO(8, 58), E = lerp(P.O, P.B, 0.8), F = lerp(P.O, P.D, 0.8); return turned(figure({ points: { ...P, E, F }, draw: ['ABCDA', 'AOC', 'BEOFD', 'AE', 'AF'], tris: ['AOE', 'AOF'] }), 90); })();
+// drawn wide: the long diagonal AC level (turned by −35°, half of ∢A), E and F halfway out on OB and OD
+const Q2F = (() => { const P = rhO(8, 70), E = lerp(P.O, P.B, 0.55), F = lerp(P.O, P.D, 0.55); return turned(figure({ points: { ...P, E, F }, draw: ['ABCDA', 'AOC', 'BEOFD', 'AE', 'AF'], tris: ['AOE', 'AOF'] }), -35); })();
 const A1F = (() => { const P = rh(8, 56), E = lerp(P.A, P.C, 0.72); return turned(figure({ points: { ...P, E }, draw: ['ABCDA', 'AEC', 'BE', 'DE'], tris: ['ABE', 'ADE'] }), -40, true); })();
 const A2F = (() => { const P = rh(8, 110), E = foot(P.C, P.A, P.B), F = foot(P.C, P.A, P.D); return turned(figure({ points: { ...P, E, F }, draw: ['AEB', 'BC', 'CD', 'DFA', 'AC', 'CE', 'CF'], tris: ['AEC', 'AFC'] }), 200); })();
 const A3F = figure({ points: rhO(8, 64), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB', 'COD'] });
@@ -338,7 +339,7 @@ const L2 = {
 const XP = (() => { const P = rhO(9, 62), E = lerp(P.O, P.A, 0.5), F = lerp(P.O, P.C, 0.5); return { ...P, E, F }; })();
 const EXAM = {
   id: 'exam', dir: 'prove', theorem: 'rhom-by-perp',
-  fig: figure({ points: XP, draw: ['ABCDA', 'AEOFC', 'BOD', 'BE', 'ED', 'DF', 'FB'], tris: ['BOE', 'DOF'] }),
+  fig: figure({ points: XP, draw: ['ABCDA', 'AEOFC', 'BOD', 'BE', 'ED', 'DF', 'FB'], tris: ['BOE', 'DOF'], long: ['AC', 'BD'], angles: ['AOB', 'BOC', 'COD', 'DOA'] }),
   given: 'ABCD מעוין. האלכסונים נחתכים ב־O. E על OA ו־F על OC, כך ש־OE = OF.',
   facts: [RHOM('ABCD'), on('O', 'AC'), on('O', 'BD'), on('E', 'OA'), on('F', 'OC'), eq('OE', 'OF')],
   goal: RHOM('EBFD'),

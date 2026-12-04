@@ -40,12 +40,14 @@ const C0 = rcO(9, 5.5);
 const CARD = figure({ points: rc(9, 5.5), draw: ['ABCDA'], tris: ['ABC', 'CDA'] });
 const CARD_O = figure({ points: C0, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB', 'COD'] });
 const RIGHTS = [R90('DAB'), R90('ABC'), R90('BCD'), R90('CDA')];
+/** The four halves of the diagonals equal, as one tick group (AC = BD drawn on the halves, not as two crossing offset lines). */
+const HALVES = [eq('AO', 'BO'), eq('BO', 'CO'), eq('CO', 'DO')];
 export const CARDS = [
   {
     id: 'rect', kind: 'shape', short: 'מלבן', gender: 'm', group: 'shape', src: 'J1–J5',
     props: ['כל הזוויות ישרות (90°)', 'מלבן הוא מקבילית: הצלעות הנגדיות שוות ומקבילות', 'האלכסונים חוצים זה את זה', 'האלכסונים שווים זה לזה'],
     suffices: ['מרובע שכל הזוויות שלו ישרות (ההגדרה) — מספיקות 3 זוויות ישרות', 'מקבילית שבה יש זווית ישרה', 'מקבילית שבה האלכסונים שווים זה לזה'],
-    fig: CARD_O, marks: [R90('DAB'), eq('AC', 'BD')],
+    fig: CARD_O, marks: [R90('DAB'), ...HALVES],
   },
   {
     id: 'rect-def', short: 'הגדרת מלבן', name: 'הגדרה', group: 'definition', src: 'J1',
@@ -66,7 +68,7 @@ export const CARDS = [
     plain: 'במלבן האלכסונים שווים: AC = BD. הם גם חוצים זה את זה (כמו בכל מקבילית), ולכן ארבעת החצאים שווים: AO = BO = CO = DO.',
     if: 'האלכסונים במלבן', then: 'שווים זה לזה.',
     when: 'יודעים שהמרובע מלבן, ובשאלה יש אלכסונים: AC = BD, וגם חצי של אלכסון אחד שווה לחצי של השני (AO = BO).',
-    fig: CARD_O, marks: [eq('AC', 'BD')], example: { claim: eq('AC', 'BD'), reason: 'rect-diags' },
+    fig: CARD_O, marks: HALVES, example: { claim: eq('AC', 'BD'), reason: 'rect-diags' },
   },
   {
     id: 'rect-by-3right', short: 'מרובע עם 3 זוויות ישרות', name: 'משפט · מלבן', group: 'theorem', src: 'J5',
@@ -87,7 +89,7 @@ export const CARDS = [
     plain: 'מקבילית שהאלכסונים שלה שווים? זה מלבן.',
     if: 'מקבילית שבה האלכסונים שווים זה לזה', then: 'היא מלבן.',
     when: 'צריך להוכיח מלבן: קודם מקבילית, ואז AC = BD (או חצי של אלכסון אחד שווה לחצי של השני, למשל AO = BO).',
-    fig: CARD_O, marks: [mid('O', 'AC'), mid('O', 'BD'), eq('AC', 'BD')], example: { claim: RECT('ABCD'), reason: 'rect-by-diags' },
+    fig: CARD_O, marks: [mid('O', 'AC'), mid('O', 'BD'), eq('AO', 'BO')], example: { claim: RECT('ABCD'), reason: 'rect-by-diags' },
   },
 ].map((c) => (c.if ? { ...c, full: `${c.if} ${c.then}` } : c));
 
@@ -106,7 +108,7 @@ const A3F = figure({ points: A3P, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB', '
 const L1 = {
   id: 'props', n: 1, name: 'תכונות המלבן', theorem: 'rect-diags', introduces: ['rect', 'rect-def', 'rect-pgram', 'rect-diags'],
   intro: [
-    { title: 'מלבן הוא גם מקבילית', fig: CARD_O, marks: [R90('DAB'), R90('ABC'), R90('BCD'), R90('CDA'), eq('AC', 'BD')],
+    { title: 'מלבן הוא גם מקבילית', fig: CARD_O, marks: [...RIGHTS, ...HALVES],
       text: 'מלבן הוא מרובע שכל הזוויות שלו **ישרות**.\n**כל מלבן הוא מקבילית** — ולכן יש לו את כל התכונות של מקבילית: צלעות נגדיות שוות ומקבילות, והאלכסונים חוצים זה את זה.\nויש לו תכונה משלו: **האלכסונים שווים**.\nבהוכחה כותבים קודם שורה "ABCD מקבילית — מלבן הוא מקבילית", ואחריה משתמשים בתכונות של מקבילית.' },
   ],
   example: {
@@ -171,9 +173,9 @@ const L1 = {
       plan: 'האלכסונים שווים וחוצים זה את זה (AO = BO, OD = OC) + קדקודיות ← צ.ז.צ ← ∢ODA = ∢OCB',
       stages: [
         { title: 'שלב א: חפיפה', goal: cong('AOD', 'BOC'), rows: [
-          { claim: eq('AO', 'BO'), reason: 'rect-diags', why: 'האלכסונים במלבן שווים, ו־O אמצע של שניהם: החצאים שווים, AO = BO.' },
+          { claim: eq('AO', 'BO'), reason: 'rect-diags', why: 'האלכסונים במלבן שווים, ו־O אמצע של שניהם: החצאים שווים, AO = BO.', work: 'AO = ½AC = ½BD = BO' },
           { claim: eq(ang('AOD'), ang('BOC')), reason: 'vertical' },
-          { claim: eq('OD', 'OC'), reason: 'rect-diags', why: 'שוב חצי של אלכסון אחד וחצי של השני: OD = OC.' },
+          { claim: eq('OD', 'OC'), reason: 'rect-diags', why: 'שוב חצי של אלכסון אחד וחצי של השני: OD = OC.', work: 'OD = ½BD = ½AC = OC' },
           { claim: cong('AOD', 'BOC'), reason: 'sas' },
         ] },
         { title: 'שלב ב: מסקנה', goal: eq(ang('ODA'), ang('OCB')), rows: [
@@ -232,7 +234,7 @@ const ISO_T = figure({ points: { A: [0, 0], B: [10, 0], C: [7.4, 4], D: [2.6, 4]
 const ONE_R = figure({ points: { A: [0, 0], B: [9, 0], C: [7, 4], D: [0, 5.5] }, draw: ['ABCDA'], tris: ['DAB'] });
 const WQ1 = figure({ points: rc(9, 6), draw: ['ABCDA', 'AC', 'BD'], tris: ['ABC', 'DCB'] });
 const WQ2 = turned(figure({ points: rc(9.5, 5), draw: ['ABCDA'], tris: [] }), 180);
-const WA1 = turned(figure({ points: rc(10, 5), draw: ['ABCDA'], tris: [] }), 90);
+const WA1 = turned(figure({ points: rc(10, 5), draw: ['ABCDA'], tris: [], angles: ['DAB', 'ABC', 'BCD', 'CDA'] }), 90);
 const WA2 = turned(figure({ points: rc(9, 5.5), draw: ['ABCDA', 'AC', 'BD'], tris: ['DAB', 'CBA'] }), -30, true);
 const WA3P = rcO(8, 6);
 const WA3 = figure({ points: WA3P, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB', 'COD'] });
@@ -334,12 +336,24 @@ const L2 = {
 };
 
 /* ── "כמו במבחן" and the later-day master question ───────────────── */
-// exam: a 12 × 6 rectangle; E, F on AB with AE = BF = 6·tan 30° (so ∢ADE = ∢BCF = 30°)
-const XT = 6 * Math.tan(30 * RAD);
-const XP = { ...rc(12, 6), E: [XT, 0], F: [12 - XT, 0] };
+// exam: a 12 × 6 rectangle; E, F on AB with AE = BF = 6·tan x (so ∢ADE = ∢BCF = x); x = 30° (later tries: 25°, 35°)
+const examFig = (x) => {
+  const t = 6 * Math.tan(x * RAD);
+  return figure({ points: { ...rc(12, 6), E: [t, 0], F: [12 - t, 0] }, draw: ['AEFB', 'BC', 'CD', 'DA', 'DE', 'CF'], tris: ['ADE', 'BCF'], angles: ['DCF'] });
+};
+const examCalc = (x) => ({
+  given: `∢ADE = ${x}°.`, facts: [A('ADE', x)], answer: 90 - x,
+  wrong: { [x]: 'זו ∢BCF. ∢DCF היא החלק השני של ∢C.', 90: 'זו כל הזווית ∢BCD. ∢DCF היא רק חלק ממנה.' },
+  steps: [
+    { text: `לפי סעיף א: ∢BCF = ∢ADE = ${x}° (זוויות מתאימות במשולשים חופפים)`, claim: eq(ang('BCF'), ang('ADE')), reason: 'cp-angles' },
+    { text: 'במלבן ∢BCD = 90°', claim: R90('BCD'), reason: 'rect-def' },
+    { text: `∢DCF = 90° - ${x}° = ${90 - x}°`, claim: A('DCF', 90 - x) },
+  ],
+});
 const EXAM = {
   id: 'exam', dir: 'use', theorem: 'rect-def',
-  fig: figure({ points: XP, draw: ['AEFB', 'BC', 'CD', 'DA', 'DE', 'CF'], tris: ['ADE', 'BCF'], angles: ['DCF'] }),
+  fig: examFig(30),
+  variants: [{ fig: examFig(25), parts: { ב: examCalc(25) } }, { fig: examFig(35), parts: { ב: examCalc(35) } }],
   given: 'ABCD מלבן. E ו־F על AB, כך ש־AE = BF.',
   facts: [RECT('ABCD'), on('E', 'AB'), on('F', 'AB'), eq('AE', 'BF')],
   plan: 'זוויות ישרות + צלעות נגדיות + נתון ← צ.ז.צ · ואז זוויות מתאימות ← ∢DCF',
@@ -351,23 +365,32 @@ const EXAM = {
       { claim: eq('AE', 'BF'), reason: 'given' },
       { claim: cong('ADE', 'BCF'), reason: 'sas' },
     ] },
-    { label: 'ב', kind: 'num', given: '∢ADE = 30°.', facts: [A('ADE', 30)],
-      ask: 'חשבו את ∢DCF.', of: ang('DCF'), answer: 60, unit: '°',
-      look: ['∢ADE', '∢BCF', '∢DCF'], lookAsk: 'לפי סעיף א: איזו זווית שווה ל־∢ADE? ומה כל ∢BCD במלבן?', tool: 'rect-def',
-      wrong: { 30: 'זו ∢BCF. ∢DCF היא החלק השני של ∢C.', 90: 'זו כל הזווית ∢BCD. ∢DCF היא רק חלק ממנה.' },
-      steps: [
-        { text: 'לפי סעיף א: ∢BCF = ∢ADE = 30° (זוויות מתאימות במשולשים חופפים)', claim: eq(ang('BCF'), ang('ADE')), reason: 'cp-angles' },
-        { text: 'במלבן ∢BCD = 90°', claim: R90('BCD'), reason: 'rect-def' },
-        { text: '∢DCF = 90° - 30° = 60°', claim: A('DCF', 60) },
-      ] },
+    { label: 'ב', kind: 'num', ...examCalc(30),
+      ask: 'חשבו את ∢DCF.', of: ang('DCF'), unit: '°',
+      look: ['∢ADE', '∢BCF', '∢DCF'], lookAsk: 'לפי סעיף א: איזו זווית שווה ל־∢ADE? ומה כל ∢BCD במלבן?', tool: 'rect-def' },
   ],
 };
-// master: a 7·tan… rectangle with ∢OAD = 35°: AD = 10, AB = 10·tan 35°; E the middle of AD, OE ⊥ AD
-const MW = 10 * Math.tan(35 * RAD);
-const MP = { ...rcO(MW, 10), E: [0, 5] };
+// master: a rectangle with ∢OAD = x: AD = 10, AB = 10·tan x; E the middle of AD, OE ⊥ AD. x = 35° (later tries: 25°,
+// 55° — never near 45°, so the rectangle never looks like a square, and ∢AOB = 2x is never the answer 90° − x)
+const masterFig = (x) => {
+  const P = { ...rcO(10 * Math.tan(x * RAD), 10), E: [0, 5] };
+  return turned(figure({ points: P, draw: ['AB', 'BC', 'CD', 'DEA', 'AOC', 'BOD', 'OE'], tris: ['AOE', 'DOE'], angles: ['OAB', 'OBA'] }), 90);
+};
+const masterCalc = (x) => ({
+  given: `∢OAD = ${x}°.`, facts: [A('OAD', x)], answer: 90 - x,
+  wrong: { [x]: 'זו ∢OAD. ∢OBA נמצאת ליד הצלע AB.', 90: 'זו כל הזווית ∢DAB.',
+    [180 - 2 * x]: 'זו ∢AOD — הזווית בין האלכסונים מול AD. ∢OBA נמצאת ליד הצלע AB.',
+    [2 * x]: 'זו ∢AOB — הזווית בין האלכסונים. ∢OBA היא זווית בסיס במשולש AOB.' },
+  steps: [
+    { text: 'לפי סעיף א ABCD מלבן: ∢DAB = 90°', claim: R90('DAB'), reason: 'rect-def' },
+    { text: `∢OAB = 90° - ${x}° = ${90 - x}°`, claim: A('OAB', 90 - x) },
+    { text: `AO = BO (האלכסונים במלבן שווים וחוצים זה את זה), ולכן ∢OBA = ∢OAB = ${90 - x}°`, claim: A('OBA', 90 - x), reason: 'iso-base-angles' },
+  ],
+});
 const MASTER = {
   id: 'master', dir: 'prove', theorem: 'rect-by-diags',
-  fig: turned(figure({ points: MP, draw: ['AB', 'BC', 'CD', 'DEA', 'AOC', 'BOD', 'OE'], tris: ['AOE', 'DOE'], angles: ['OAB', 'OBA'] }), 90),
+  fig: masterFig(35),
+  variants: [{ fig: masterFig(25), parts: { ב: masterCalc(25) } }, { fig: masterFig(55), parts: { ב: masterCalc(55) } }],
   given: `${PGT('ABCD')}. האלכסונים נחתכים ב־O. E אמצע AD, ו־OE ⊥ AD.`,
   facts: [...PGF('ABCD'), on('O', 'AC'), on('O', 'BD'), mid('E', 'AD'), perp('OE', 'AD')],
   plan: 'צ.ז.צ ← AO = DO (חצאים של שני האלכסונים) ← מקבילית שבה האלכסונים שווים ← מלבן',
@@ -381,15 +404,9 @@ const MASTER = {
       { claim: RECT('ABCD'), reason: 'rect-by-diags', claimChips: RCH('ABCD'),
         why: 'ABCD מקבילית, ו־AO = DO: חצי של אלכסון אחד שווה לחצי של השני — ולכן AC = BD. מקבילית שבה האלכסונים שווים היא מלבן.' },
     ] },
-    { label: 'ב', kind: 'num', given: '∢OAD = 35°.', facts: [A('OAD', 35)],
-      ask: 'חשבו את ∢OBA.', of: ang('OBA'), answer: 55, unit: '°',
-      look: ['∢OAD', '∢OAB', 'AO', 'BO'], lookAsk: 'לפי סעיף א ABCD מלבן: כמה ∢DAB? ומה ידוע על AO ו־BO?', tool: 'rect-diags',
-      wrong: { 35: 'זו ∢OAD. ∢OBA נמצאת ליד הצלע AB.', 90: 'זו כל הזווית ∢DAB.', 110: 'זו ∢AOB.' },
-      steps: [
-        { text: 'לפי סעיף א ABCD מלבן: ∢DAB = 90°', claim: R90('DAB'), reason: 'rect-def' },
-        { text: '∢OAB = 90° - 35° = 55°', claim: A('OAB', 55) },
-        { text: 'AO = BO (האלכסונים במלבן שווים וחוצים זה את זה), ולכן ∢OBA = ∢OAB = 55°', claim: A('OBA', 55), reason: 'iso-base-angles' },
-      ] },
+    { label: 'ב', kind: 'num', ...masterCalc(35),
+      ask: 'חשבו את ∢OBA.', of: ang('OBA'), unit: '°',
+      look: ['∢OAD', '∢OAB', 'AO', 'BO'], lookAsk: 'לפי סעיף א ABCD מלבן: כמה ∢DAB? ומה ידוע על AO ו־BO?', tool: 'rect-diags' },
   ],
 };
 

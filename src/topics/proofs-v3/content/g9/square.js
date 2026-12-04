@@ -36,6 +36,8 @@ const R90 = (n) => val(ang(n), 90, '°');
 const A = (n, d) => val(ang(n), d, '°');
 /** The four sides equal, as one chain (one tick group on the drawing). */
 const SIDES = (n) => { const [P, Q, R, S] = [...n]; return [eq(P + Q, Q + R), eq(Q + R, R + S), eq(R + S, S + P)]; };
+/** The four halves of the diagonals equal, as one tick group (AC = BD drawn on the halves, not as two crossing offset lines). */
+const HALVES = [eq('AO', 'BO'), eq('BO', 'CO'), eq('CO', 'DO')];
 const RIGHTS = (n) => { const [P, Q, R, S] = [...n]; return [R90(S + P + Q), R90(P + Q + R), R90(Q + R + S), R90(R + S + P)]; };
 
 /* ── the chapter's cards ───────────────────────────────────────────────── */
@@ -60,7 +62,7 @@ export const CARDS = [
     plain: 'לריבוע יש זוויות ישרות (כמו למלבן) וצלעות שוות (כמו למעוין). לכן יש לו את כל התכונות של שניהם.',
     if: 'ריבוע', then: 'הוא מלבן וגם מעוין.',
     when: 'יודעים שהמרובע ריבוע, וצריך תכונה של מלבן (אלכסונים שווים) או של מעוין (אלכסונים מאונכים, חוצים זוויות): כותבים קודם "ABCD מלבן" או "ABCD מעוין".',
-    fig: CARD_O, marks: [eq('AC', 'BD'), perp('AC', 'BD')], example: { claim: RHOM('ABCD'), reason: 'sq-rect-rhom' },
+    fig: CARD_O, marks: [...HALVES, perp('AC', 'BD')], example: { claim: RHOM('ABCD'), reason: 'sq-rect-rhom' },
   },
   {
     id: 'sq-by-rect-adjacent', short: 'מלבן שבו צלעות סמוכות שוות', name: 'משפט הפוך · ריבוע', group: 'theorem', src: 'L3',
@@ -74,7 +76,7 @@ export const CARDS = [
     plain: 'מעוין שהאלכסונים שלו שווים? זה ריבוע.',
     if: 'מעוין שבו האלכסונים שווים', then: 'הוא ריבוע.',
     when: 'צריך להוכיח ריבוע, וכבר ידוע (או הוכחנו) שהמרובע מעוין: מראים AC = BD (או חצי של אלכסון אחד שווה לחצי של השני).',
-    fig: CARD_O, marks: [...SIDES('ABCD'), eq('AC', 'BD')], example: { claim: SQ('ABCD'), reason: 'sq-by-rhom-diags' },
+    fig: CARD_O, marks: [...SIDES('ABCD'), ...HALVES], example: { claim: SQ('ABCD'), reason: 'sq-by-rhom-diags' },
   },
 ].map((c) => (c.if ? { ...c, full: `${c.if} ${c.then}` } : c));
 
@@ -91,7 +93,7 @@ const A3F = figure({ points: A3P, draw: ['AB', 'BEC', 'CD', 'DA', 'AE'], tris: [
 const L1 = {
   id: 'props', n: 1, name: 'תכונות הריבוע', theorem: 'sq-rect-rhom', introduces: ['sq', 'sq-def', 'sq-rect-rhom'],
   intro: [
-    { title: 'ריבוע הוא מלבן וגם מעוין', fig: CARD_O, marks: [...SIDES('ABCD'), R90('DAB'), eq('AC', 'BD'), perp('AC', 'BD')],
+    { title: 'ריבוע הוא מלבן וגם מעוין', fig: CARD_O, marks: [...SIDES('ABCD'), R90('DAB'), ...HALVES, perp('AC', 'BD')],
       text: 'ריבוע הוא מרובע שכל הצלעות שלו **שוות** וכל הזוויות שלו **ישרות**.\nלכן הוא **מלבן** (זוויות ישרות) וגם **מעוין** (צלעות שוות) — ויש לו את כל התכונות של שניהם:\n• האלכסונים **שווים** (מלבן)\n• האלכסונים **מאונכים** וחוצים את הזוויות (מעוין)\nבהוכחה כותבים קודם "ABCD מלבן" או "ABCD מעוין", ואז משתמשים בתכונה.' },
   ],
   example: {
@@ -139,7 +141,7 @@ const L1 = {
       plan: 'ריבוע הוא מלבן ← האלכסונים שווים וחוצים זה את זה (AO = BO) ← △AOB שווה שוקיים ← ∢OAB = ∢OBA',
       rows: [
         { claim: RECT('ABCD'), reason: 'sq-rect-rhom', claimChips: RCH('ABCD') },
-        { claim: eq('AO', 'BO'), reason: 'rect-diags', why: 'האלכסונים במלבן שווים וחוצים זה את זה: AO = BO.' },
+        { claim: eq('AO', 'BO'), reason: 'rect-diags', why: 'האלכסונים במלבן שווים וחוצים זה את זה: AO = BO.', work: 'AO = ½AC = ½BD = BO' },
         { claim: eq(ang('OAB'), ang('OBA')), reason: 'iso-base-angles' },
       ] },
     { id: 'q-c2', dir: 'use', theorem: 'rect-diags', fig: Q2F, given: 'ABCD ריבוע. האלכסונים נחתכים ב־O. E על OA ו־F על OB, כך ש־OE = OF.',
@@ -148,7 +150,7 @@ const L1 = {
       stages: [
         { title: 'שלב א: חפיפה', goal: cong('AOF', 'BOE'), rows: [
           { claim: RECT('ABCD'), reason: 'sq-rect-rhom', claimChips: RCH('ABCD') },
-          { claim: eq('AO', 'BO'), reason: 'rect-diags' },
+          { claim: eq('AO', 'BO'), reason: 'rect-diags', work: 'AO = ½AC = ½BD = BO' },
           { claim: eq(ang('AOF'), ang('BOE')), reason: 'common-angle', why: '∢AOF ו־∢BOE הן אותה זווית: ∢AOB (F על OB, E על OA).' },
           { claim: eq('OF', 'OE'), reason: 'given' },
           { claim: cong('AOF', 'BOE'), reason: 'sas' },
@@ -206,7 +208,7 @@ const RH_C = figure({ points: rh(7, 62), draw: ['ABCDA'] });
 const XQ = figure({ points: { A: [-2, 0], C: [6, 0], B: [0, 3], D: [0, -5], O: [0, 0] }, draw: ['ABCDA', 'AOC', 'BOD'] });
 const WQ1 = figure({ points: sq(8), draw: ['ABCDA', 'AC', 'BD'], tris: ['ABC', 'BAD'] });
 const WQ2 = turned(figure({ points: sq(7.5), draw: ['ABCDA', 'AC'], tris: ['ABC', 'ADC'] }), 90);
-const WA1 = turned(figure({ points: sqO(7.5), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['ABD'] }), 180, true);
+const WA1 = turned(figure({ points: sqO(7.5), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['ABD'], long: ['AC', 'BD'], angles: ['AOB', 'BOC', 'COD', 'DOA'] }), 180, true);
 const WA2 = turned(figure({ points: sq(7), draw: ['ABCDA', 'AC', 'BD'], tris: ['BCD', 'ADC'] }), -30);
 const WA3 = figure({ points: sq(7.5), draw: ['ABCDA', 'AC', 'BD'], tris: ['ABC', 'BAD'] });
 const L2 = {
@@ -324,12 +326,25 @@ const EXAM = {
     ] },
   ],
 };
-// master: P on the diagonal AC with ∢ABP = 20° (B [8,0], the ray from B at 20° above BA meets AC: y = x)
-const MT = 8 / (Math.cos(20 * RAD) + Math.sin(20 * RAD));
-const MP = { ...sq(8), P: [MT * Math.sin(20 * RAD), MT * Math.sin(20 * RAD)] };
+// master: P on the diagonal AC with ∢ABP = x (B [8,0], the ray from B at x above BA meets AC: y = x); x = 20° (later
+// tries: 15°, 30°)
+const masterFig = (x) => {
+  const t = 8 / (Math.cos(x * RAD) + Math.sin(x * RAD)), y = t * Math.sin(x * RAD);
+  return turned(figure({ points: { ...sq(8), P: [y, y] }, draw: ['ABCDA', 'APC', 'BP', 'DP'], tris: ['ABP', 'ADP'], angles: ['PDC'] }), 180);
+};
+const masterCalc = (x) => ({
+  given: `∢ABP = ${x}°.`, facts: [A('ABP', x)], answer: 90 - x,
+  wrong: { [x]: 'זו ∢ADP. ∢PDC היא החלק השני של ∢D.', 90: 'זו כל הזווית ∢ADC.' },
+  steps: [
+    { text: `לפי סעיף א: ∢ADP = ∢ABP = ${x}° (זוויות מתאימות במשולשים חופפים)`, claim: eq(ang('ADP'), ang('ABP')), reason: 'cp-angles' },
+    { text: 'בריבוע ∢ADC = 90°', claim: R90('ADC'), reason: 'sq-def' },
+    { text: `∢PDC = 90° - ${x}° = ${90 - x}°`, claim: A('PDC', 90 - x) },
+  ],
+});
 const MASTER = {
   id: 'master', dir: 'use', theorem: 'rhom-diags-bisect',
-  fig: turned(figure({ points: MP, draw: ['ABCDA', 'APC', 'BP', 'DP'], tris: ['ABP', 'ADP'], angles: ['PDC'] }), 180),
+  fig: masterFig(20),
+  variants: [{ fig: masterFig(15), parts: { ב: masterCalc(15) } }, { fig: masterFig(30), parts: { ב: masterCalc(30) } }],
   given: 'ABCD ריבוע. P נקודה על האלכסון AC.',
   facts: [SQ('ABCD'), on('P', 'AC')],
   plan: 'ריבוע הוא מעוין ← AB = AD, האלכסון AC חוצה את ∢A ← צ.ז.צ · ואז זוויות מתאימות ← ∢PDC',
@@ -341,15 +356,9 @@ const MASTER = {
       { claim: eq('AP', 'AP'), reason: 'common-side' },
       { claim: cong('ABP', 'ADP'), reason: 'sas' },
     ] },
-    { label: 'ב', kind: 'num', given: '∢ABP = 20°.', facts: [A('ABP', 20)],
-      ask: 'חשבו את ∢PDC.', of: ang('PDC'), answer: 70, unit: '°',
-      look: ['∢ABP', '∢ADP', '∢PDC'], lookAsk: 'לפי סעיף א: איזו זווית שווה ל־∢ABP? ומה כל ∢ADC בריבוע?', tool: 'sq-def',
-      wrong: { 20: 'זו ∢ADP. ∢PDC היא החלק השני של ∢D.', 90: 'זו כל הזווית ∢ADC.' },
-      steps: [
-        { text: 'לפי סעיף א: ∢ADP = ∢ABP = 20° (זוויות מתאימות במשולשים חופפים)', claim: eq(ang('ADP'), ang('ABP')), reason: 'cp-angles' },
-        { text: 'בריבוע ∢ADC = 90°', claim: R90('ADC'), reason: 'sq-def' },
-        { text: '∢PDC = 90° - 20° = 70°', claim: A('PDC', 70) },
-      ] },
+    { label: 'ב', kind: 'num', ...masterCalc(20),
+      ask: 'חשבו את ∢PDC.', of: ang('PDC'), unit: '°',
+      look: ['∢ABP', '∢ADP', '∢PDC'], lookAsk: 'לפי סעיף א: איזו זווית שווה ל־∢ABP? ומה כל ∢ADC בריבוע?', tool: 'sq-def' },
   ],
 };
 
