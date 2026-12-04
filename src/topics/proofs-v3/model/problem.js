@@ -26,17 +26,59 @@ export const finalGoal = (p) => { const st = stagesOf(p); return st[st.length - 
     own (O אמצע AB, behind "AO = OB · אמצע קטע"), plus the lines written so far. A given fact that IS a line of the proof
     (AB = AC · נתון) counts only once it is written, so a theorem's line never comes before the lines it needs: the
     notebook page then reads in the order a teacher expects (premises first, the conclusion after). */
-export function knownFor(p, doneIdx) {
+export function knownFor(p, doneIdx, more = []) {
   const rows = rowsOf(p), fig = p.fig;
   const asLine = (f) => rows.some((r) => same(r.claim, f, fig));
-  return [...(p.facts || []).filter((f) => !asLine(f)), ...doneIdx.map((i) => rows[i].claim)];
+  // `more`: the student's own extra lines (a true line of another honest route, check 3 g9b #3)
+  return [...(p.facts || []).filter((f) => !asLine(f)), ...doneIdx.filter((i) => rows[i]).map((i) => rows[i].claim), ...more];
+}
+/** Is stage si closed? Every line written — or (לבד / exam) its goal, its last line, written by a shorter honest way. */
+export function stageClosed(p, si, doneIdx) {
+  const st = stagesOf(p)[si];
+  return !!st && (st.rows.every((r) => doneIdx.includes(r.i)) || doneIdx.includes(st.rows[st.rows.length - 1].i));
 }
 /** The lines that may be written next, given the lines already written (indices): not written yet, and the reason
     really proves the claim from what may be leaned on now (knownFor). Lines of a later stage wait for the earlier stage. */
-export function eligible(p, doneIdx) {
-  const rows = rowsOf(p), known = knownFor(p, doneIdx);
-  const firstOpenStage = Math.min(...rows.filter((r) => !doneIdx.includes(r.i)).map((r) => r.si), Infinity);
+export function eligible(p, doneIdx, more = []) {
+  const rows = rowsOf(p), known = knownFor(p, doneIdx, more);
+  const firstOpenStage = stagesOf(p).findIndex((_, si) => !stageClosed(p, si, doneIdx));
   return rows.filter((r) => !doneIdx.includes(r.i) && r.si === firstOpenStage && justifies(r.reason, r.claim, known, p.fig, p.facts || []));
+}
+/**
+ * לבד / the exam: what a claim the student built may be (pure; ProofBoard uses it).
+ *   { row }            a line of the proof that may be written now (its own reason proves it), or a later line of the
+ *                      same stage that a reason of the chapter already proves now (another honest order)
+ *   { row, auto }      the current stage's goal by a shorter honest way (a chapter reason proves it from what is known);
+ *                      `auto` = the stage's given lines not written yet — written for the student, muted, so the
+ *                      notebook proof never skips a given it leans on (check 3 g9c M5)
+ *   { row: extra }     a true line the proof does not write, proven now by a chapter reason: the student's own line of
+ *                      another route ({ claim, reason, si, i, extra:true }; AB = AC by צלעות מתאימות — check 3 g9b #3)
+ *   null               none of these (the caller names the mistake)
+ * `extras` = the extra lines made so far (their `i` continue after the proof's lines); `reasons` = the chapter's list.
+ */
+export function freeClaim(p, reasons, doneIdx, extras, claim) {
+  const rows = rowsOf(p), fig = p.fig, facts = p.facts || [];
+  const base = doneIdx.filter((i) => i < rows.length);
+  const more = doneIdx.filter((i) => i >= rows.length).map((i) => extras.find((x) => x.i === i)).filter(Boolean).map((x) => x.claim);
+  const hit = eligible(p, base, more).find((r) => same(r.claim, claim, fig));
+  if (hit) return { row: hit };
+  const stages = stagesOf(p);
+  const si = stages.findIndex((_, k) => !stageClosed(p, k, base));
+  if (si < 0) return null;
+  const st = stages[si], goalRow = st.rows[st.rows.length - 1];
+  const all = [...facts, ...base.map((i) => rows[i].claim), ...more];
+  if (same(goalRow.claim, claim, fig) && reasons.some((id) => id !== 'given' && justifies(id, claim, all, fig, facts))) {
+    return { row: goalRow, auto: st.rows.filter((r) => r.reason === 'given' && !doneIdx.includes(r.i) && r.i !== goalRow.i).map((r) => r.i) };
+  }
+  const written = [...base.map((i) => rows[i].claim), ...more];
+  if (written.some((c) => same(c, claim, fig))) return null;
+  const before = knownFor(p, base, more);
+  const by = reasons.find((id) => justifies(id, claim, before, fig, facts));
+  if (!by) return null;
+  const later = rows.find((r) => !doneIdx.includes(r.i) && r.si === si && same(r.claim, claim, fig));
+  if (later) return { row: later };
+  if (rows.some((r) => !doneIdx.includes(r.i) && same(r.claim, claim, fig))) return null;      // a line of a later stage: waits
+  return { row: { claim, reason: by, si, i: rows.length + extras.length, extra: true } };
 }
 /** The known claims after some lines (facts first). */
 export const knownAfter = (p, doneIdx) => { const rows = rowsOf(p); return [...(p.facts || []), ...doneIdx.map((i) => rows[i].claim)]; };
@@ -50,23 +92,30 @@ const pk = (fig, type, part) => (type === 'seg' || type === 'par' ? `s${segKey(p
  * the same number of ticks (segments) or arcs (angles) through the whole proof.
  * → [{ type:'seg'|'ang'|'right'|'par'|'tri', part, n, from:'given'|'line', line? }]
  */
-export function marksFor(p, doneIdx) {
+export function marksFor(p, doneIdx, extra = []) {
   const rows = rowsOf(p), fig = p.fig;
-  const all = [...(p.facts || []).map((c) => ({ c, from: 'given' })), ...rows.map((r) => ({ c: r.claim, from: 'line', line: r.i }))];
-  // union the parts of every equality over the whole proof, so a group keeps its tick count from the first mark on
+  const all = [...(p.facts || []).map((c) => ({ c, from: 'given' })), ...rows.map((r) => ({ c: r.claim, from: 'line', line: r.i })),
+    ...extra.map((r) => ({ c: r.claim, from: 'line', line: r.i }))];
+  // what the drawing shows NOW: the given and the lines written so far (fix-list 42: a group never merges with another
+  // before the line that makes them equal is written — AO = OC and BO = OD keep different ticks until OA = OB)
+  const shown = all.filter((x) => x.from === 'given' || doneIdx.includes(x.line));
   const parent = {};
   const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x] ?? (parent[x] = x))));
   const union = (a, b) => { parent[a] ??= a; parent[b] ??= b; parent[find(a)] = find(b); };
-  for (const { c } of all) for (const g of safeMarks(c, fig)) if (g.type === 'seg' || g.type === 'ang') { const ks = g.parts.map((q) => pk(fig, g.type, q)); ks.forEach((k) => union(ks[0], k)); }
+  for (const { c } of shown) for (const g of safeMarks(c, fig)) if (g.type === 'seg' || g.type === 'ang') { const ks = g.parts.map((q) => pk(fig, g.type, q)); ks.forEach((k) => union(ks[0], k)); }
+  // tick counts in the order the groups first appear in the whole proof (the given first), so a group keeps its count
+  // while nothing merges it
+  const order = { seg: [], ang: [] };
+  for (const { c } of all) for (const g of safeMarks(c, fig)) if (g.type === 'seg' || g.type === 'ang') for (const q of g.parts) { const k = pk(fig, g.type, q); if (!order[g.type].includes(k)) order[g.type].push(k); }
   const num = { seg: {}, ang: {} }, count = { seg: 0, ang: 0 };
-  const groupN = (type, part) => { const r = find(pk(fig, type, part)); if (!num[type][r]) num[type][r] = Math.min(3, ++count[type]); return num[type][r]; };
+  for (const type of ['seg', 'ang']) for (const k of order[type]) { if (parent[k] === undefined) continue; const r = find(k); if (!num[type][r]) num[type][r] = Math.min(3, ++count[type]); }
+  const groupN = (type, part) => num[type][find(pk(fig, type, part))] || 1;
   // parallel pairs: the first pair gets one arrow, the second two (">>"), so two pairs never look like one
   const parN = new Map();
   for (const { c } of all) if (c.k === 'par' && ![...parN.keys()].some((x) => same(x, c, fig))) parN.set(c, Math.min(2, parN.size + 1));
   const parOf = (c) => { for (const [x, n] of parN) if (same(x, c, fig)) return n; return 1; };
   const out = [], seen = new Set();
-  for (const item of all) {
-    if (item.from === 'line' && !doneIdx.includes(item.line)) continue;
+  for (const item of shown) {
     for (const g of safeMarks(item.c, fig)) for (const part of g.parts) {
       const id = `${g.type}:${pk(fig, g.type, part)}`;
       if (seen.has(id)) continue;
@@ -226,19 +275,28 @@ export function planChoicesOf(p, chapter, lesson, R = null) {
   const all = p.theorem ? [...keys, ...(CONG.includes(th) || (keys.length < 3 && triRel) ? own.length ? own : CONG : [])]
     : own;
   const uniq = [...new Set(all)];
-  // the theorems met so far; topped up to 3 with the chapter's next ones (in its order) so an early lesson still
-  // has a real choice — the same list whatever the answer is
+  // the theorems met so far; topped up to 3 with the chapter's own angle / parallel cards (and the ones it reuses:
+  // ch.4's "סכום זוויות במשולש", "זוויות צמודות" — check 3 g9b #9), and only then with a theorem the chapter teaches
+  // later — the same list whatever the answer is
   const pool = uniq.filter(met);
-  // too few for a real choice: the chapter's next theorems, then its own other theorem cards (angles, parallel lines —
-  // e.g. ch.3's exterior angle next to "זוויות צמודות" and "סכום זוויות במשולש")
-  const extra = (chapter.theorems || []).filter((c) => c.group === 'angles' || c.group === 'parallel').map((c) => c.id);
-  for (const id of [...uniq, ...extra]) if (pool.length < 3 && !pool.includes(id)) pool.push(id);
+  const isSide = (id) => { const c = (chapter.theorems || []).find((x) => x.id === id) || (R && R[id]); return !!c && (c.group === 'angles' || c.group === 'parallel'); };
+  const extra = [...(chapter.theorems || []).map((c) => c.id), ...(chapter.cards || [])].filter((id, i, a) => a.indexOf(id) === i && isSide(id) && met(id));
+  for (const id of [...extra, ...uniq]) if (pool.length < 3 && !pool.includes(id)) pool.push(id);
   const others = pool.filter((id) => id !== th);
-  if (!others.length) return [];
-  const pick = others.length > 3 ? shuffled(others, `${p.id}:plan`).slice(0, 3) : others;
+  // every theorem a valid proof of this problem uses is a right answer (planAccepts); the question needs a wrong one
+  const ok = planAccepts(p);
+  const wrong = others.filter((id) => !ok.has(id));
+  if (!others.length || !wrong.length) return [];
+  const pick = others.length > 3 ? [...shuffled(wrong, `${p.id}:plan`).slice(0, 2), ...shuffled(others.filter((id) => !wrong.slice(0, 2).includes(id)), `${p.id}:plan2`)].slice(0, 3) : others;
   // the chapter's own order, the answer at its own place in it (an answer from another chapter: a stable shuffle)
   if (pool.includes(th)) return pool.filter((id) => id === th || pick.includes(id));
   return shuffled([th, ...pick], `${p.id}:plan-order`);
+}
+/** The answers "איזה משפט?" accepts for a problem: its key theorem, every reason a line of the proof uses (the
+    exterior angle in the first line, the converse that gives AB ∥ CD before the trapezoid's definition closes it —
+    check 3 g9b #4, g9c M1), and the author's other real routes (`alsoPlans`). "נתון" and the like never come as chips. */
+export function planAccepts(p) {
+  return new Set([THEOREM_OF(p), ...rowsOf(p).map((r) => r.reason), ...(p.alsoPlans || [])].filter(Boolean));
 }
 
 const PLAN = { sas: '2 צלעות + הזווית שביניהן', asa: '2 זוויות + הצלע שביניהן', sss: '3 צלעות', hl: 'זווית ישרה + יתר + ניצב' };

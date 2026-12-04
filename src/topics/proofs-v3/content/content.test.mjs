@@ -50,7 +50,10 @@ function checkProblem(F, where, p, chapter, { tap = false, step } = {}) {
   if (!F.need(fig && fig.points && Array.isArray(fig.segs), where, 'no drawing (fig) — build it with figure({ points, draw, tris })')) return;
   F.need(typeof p.given === 'string' && p.given.trim().length > 0, where, 'no given text (`given`)');
   F.need(Array.isArray(p.facts), where, '`facts` must list the given as claims');
-  F.need(!p.dir || ['use', 'prove'].includes(p.dir), where, `dir must be 'use' or 'prove' (is ${p.dir})`);
+  const DIRS = ['use', 'prove', 'prove-use'];
+  F.need(!p.dir || DIRS.includes(p.dir), where, `dir must be 'use', 'prove' or 'prove-use' (is ${p.dir})`);
+  for (const s of p.stages || []) F.need(!s.dir || DIRS.includes(s.dir), where, `a stage's dir must be 'use', 'prove' or 'prove-use' (is ${s.dir})`);
+  for (const id of p.alsoPlans || []) F.need(R[id] && (chapter.reasons || []).includes(id), where, `alsoPlans "${id}" is not a reason of the chapter`);
   for (const [i, f] of (p.facts || []).entries()) {
     const w = `${where} › fact ${i + 1}`;
     if (checkClaim(F, w, f, fig)) F.need(truthOf(fig, f), w, `the given "${text(f)}" is NOT true on the drawing's coordinates`);

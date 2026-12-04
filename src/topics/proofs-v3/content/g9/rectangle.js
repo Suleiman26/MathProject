@@ -229,7 +229,7 @@ const L1 = {
 /* ── lesson 2: how to prove a rectangle ──────────────────────────────── */
 const S2_FIG = figure({ points: rc(9, 5), draw: ['ABCDA'], tris: [] });
 const V2 = rcO(10, 6);
-const V2_FIG = figure({ points: V2, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB'] });
+const V2_FIG = figure({ points: V2, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB'], long: ['AC', 'BD'] });
 const ISO_T = figure({ points: { A: [0, 0], B: [10, 0], C: [7.4, 4], D: [2.6, 4] }, draw: ['ABCDA', 'AC', 'BD'] });
 const ONE_R = figure({ points: { A: [0, 0], B: [9, 0], C: [7, 4], D: [0, 5.5] }, draw: ['ABCDA'], tris: ['DAB'] });
 const WQ1 = figure({ points: rc(9, 6), draw: ['ABCDA', 'AC', 'BD'], tris: ['ABC', 'DCB'] });
@@ -245,17 +245,20 @@ const L2 = {
       text: 'כדי להוכיח שמרובע הוא מלבן **לא צריך** להוכיח את כל התכונות. מספיק אחד מאלה:\n• מרובע עם **3 זוויות ישרות** (הרביעית כבר ישרה)\n• **מקבילית** עם **זווית ישרה אחת**\n• **מקבילית** שבה **האלכסונים שווים**\nבשתי הדרכים האחרונות מוכיחים קודם שהמרובע מקבילית.' },
   ],
   example: {
-    whyRow: 2, whyChoices: ['rect-by-diags', 'rect-by-right'],
+    whyRow: 3, whyChoices: ['rect-by-diags', 'rect-by-right'],
     problem: {
       id: 'w-ex', dir: 'prove', theorem: 'rect-by-diags', fig: V2_FIG,
       given: 'ABCD מרובע. האלכסונים נחתכים ב־O, ו־O אמצע של שניהם. ∢OAB = ∢OBA.',
       facts: [mid('O', 'AC'), mid('O', 'BD'), eq(ang('OAB'), ang('OBA'))], goal: RECT('ABCD'),
-      plan: 'האלכסונים חוצים זה את זה ← מקבילית · ∢OAB = ∢OBA ← OA = OB ← האלכסונים שווים ← מלבן',
+      plan: 'האלכסונים חוצים זה את זה ← מקבילית · ∢OAB = ∢OBA ← OA = OB ← AC = BD ← מלבן',
       rows: [
         { claim: PG('ABCD'), reason: 'pgram-by-diags', claimChips: PCH('ABCD'), why: 'O אמצע AC וגם אמצע BD: האלכסונים חוצים זה את זה — מקבילית.' },
         { claim: eq('OA', 'OB'), reason: 'iso-conv-angles', why: 'במשולש AOB: ∢OAB = ∢OBA, ולכן הצלעות שמולן שוות: OB = OA.' },
+        { claim: eq('AC', 'BD'), reason: 'pgram-diags', work: 'AC = 2·OA = 2·OB = BD', claimChips: [eq('AC', 'BD'), eq('AB', 'BC'), eq('AC', 'AB')],
+          ask: 'O אמצע של שני האלכסונים, ו־OA = OB. מה זה אומר על האלכסונים עצמם?',
+          why: 'O אמצע AC וגם אמצע BD: AC = 2·OA ו־BD = 2·OB. החצאים שווים, ולכן גם האלכסונים שווים: AC = BD.' },
         { claim: RECT('ABCD'), reason: 'rect-by-diags', claimChips: RCH('ABCD'),
-          why: 'OA חצי מ־AC ו־OB חצי מ־BD, והחצאים שווים — ולכן AC = BD. מקבילית שבה האלכסונים שווים היא מלבן.' },
+          why: 'ABCD מקבילית, והאלכסונים שלה שווים: AC = BD. מקבילית שבה האלכסונים שווים היא מלבן.' },
       ],
     },
   },
@@ -374,7 +377,7 @@ const EXAM = {
 // 55° — never near 45°, so the rectangle never looks like a square, and ∢AOB = 2x is never the answer 90° − x)
 const masterFig = (x) => {
   const P = { ...rcO(10 * Math.tan(x * RAD), 10), E: [0, 5] };
-  return turned(figure({ points: P, draw: ['AB', 'BC', 'CD', 'DEA', 'AOC', 'BOD', 'OE'], tris: ['AOE', 'DOE'], angles: ['OAB', 'OBA'] }), 90);
+  return turned(figure({ points: P, draw: ['AB', 'BC', 'CD', 'DEA', 'AOC', 'BOD', 'OE'], tris: ['AOE', 'DOE'], angles: ['OAB', 'OBA'], long: ['AC', 'BD'] }), 90);
 };
 const masterCalc = (x) => ({
   given: `∢OAD = ${x}°.`, facts: [A('OAD', x)], answer: 90 - x,
@@ -393,7 +396,7 @@ const MASTER = {
   variants: [{ fig: masterFig(25), parts: { ב: masterCalc(25) } }, { fig: masterFig(55), parts: { ב: masterCalc(55) } }],
   given: `${PGT('ABCD')}. האלכסונים נחתכים ב־O. E אמצע AD, ו־OE ⊥ AD.`,
   facts: [...PGF('ABCD'), on('O', 'AC'), on('O', 'BD'), mid('E', 'AD'), perp('OE', 'AD')],
-  plan: 'צ.ז.צ ← AO = DO (חצאים של שני האלכסונים) ← מקבילית שבה האלכסונים שווים ← מלבן',
+  plan: 'צ.ז.צ ← AO = DO (חצאים של שני האלכסונים) ← AC = BD ← מקבילית שבה האלכסונים שווים ← מלבן',
   parts: [
     { label: 'א', goal: RECT('ABCD'), rows: [
       { claim: eq('AE', 'ED'), reason: 'midpoint' },
@@ -401,8 +404,10 @@ const MASTER = {
       { claim: eq('OE', 'OE'), reason: 'common-side' },
       { claim: cong('AOE', 'DOE'), reason: 'sas' },
       { claim: eq('AO', 'DO'), reason: 'cp-sides' },
+      { claim: eq('AC', 'BD'), reason: 'pgram-diags', work: 'AC = 2·AO = 2·DO = BD', ask: 'ABCD מקבילית: O אמצע של שני האלכסונים. ו־AO = DO — מה זה נותן על AC ו־BD?',
+        why: 'ABCD מקבילית, ולכן O אמצע AC וגם אמצע BD: AC = 2·AO ו־BD = 2·DO. AO = DO — ולכן AC = BD.' },
       { claim: RECT('ABCD'), reason: 'rect-by-diags', claimChips: RCH('ABCD'),
-        why: 'ABCD מקבילית, ו־AO = DO: חצי של אלכסון אחד שווה לחצי של השני — ולכן AC = BD. מקבילית שבה האלכסונים שווים היא מלבן.' },
+        why: 'ABCD מקבילית, והאלכסונים שלה שווים: AC = BD. מקבילית שבה האלכסונים שווים היא מלבן.' },
     ] },
     { label: 'ב', kind: 'num', ...masterCalc(35),
       ask: 'חשבו את ∢OBA.', of: ang('OBA'), unit: '°',

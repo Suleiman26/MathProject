@@ -290,7 +290,7 @@ const L2 = {
           { claim: RHOM('ABCD'), reason: 'rhom-by-bisect', claimChips: HCH('ABCD'), why: 'ABCD מקבילית (נתון), והאלכסון AC חוצה את ∢A — מעוין.' },
         ] },
       ] },
-    { id: 'w-c2', dir: 'prove', theorem: 'rhom-by-adjacent', fig: WQ2, given: `${PGT('ABCD')}. האלכסונים נחתכים ב־O. ∢DAC = ∢DCA.`,
+    { id: 'w-c2', dir: 'prove-use', theorem: 'rhom-by-adjacent', fig: WQ2, given: `${PGT('ABCD')}. האלכסונים נחתכים ב־O. ∢DAC = ∢DCA.`,
       facts: [...PGF('ABCD'), on('O', 'AC'), on('O', 'BD'), eq(ang('DAC'), ang('DCA'))], goal: perp('AC', 'BD'),
       plan: '∢DAC = ∢DCA ← DA = DC ← מעוין ← האלכסונים מאונכים',
       rows: [

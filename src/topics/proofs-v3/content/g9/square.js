@@ -270,7 +270,7 @@ const L2 = {
       ] },
   ],
   alone: [
-    { id: 'v-a1', dir: 'prove', theorem: 'sq-by-rect-adjacent', fig: WA1, given: 'ABCD מלבן. האלכסונים נחתכים ב־O. ∢ABD = ∢ADB.',
+    { id: 'v-a1', dir: 'prove-use', theorem: 'sq-by-rect-adjacent', fig: WA1, given: 'ABCD מלבן. האלכסונים נחתכים ב־O. ∢ABD = ∢ADB.',
       facts: [RECT('ABCD'), on('O', 'AC'), on('O', 'BD'), eq(ang('ABD'), ang('ADB'))], goal: perp('AC', 'BD'),
       rows: [
         { claim: eq('AB', 'AD'), reason: 'iso-conv-angles', ask: 'במשולש ABD יש שתי זוויות שוות. מה זה אומר על הצלעות שמולן?' },
