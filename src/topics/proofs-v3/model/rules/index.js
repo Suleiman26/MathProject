@@ -6,8 +6,10 @@
    Add one import + one spread line per chapter below. */
 import isosceles from './isosceles.js';
 import exterior from './exterior.js';
+import similarity from './similarity.js';
 
 export const RULES = {
   ...isosceles,
   ...exterior,
+  ...similarity,
 };

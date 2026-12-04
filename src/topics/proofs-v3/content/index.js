@@ -6,6 +6,7 @@ import intro from './g8/intro.js';
 import congruence from './g8/congruence.js';
 import exterior from './g8/exterior.js';
 import isosceles from './g8/isosceles.js';
+import similarity from './g8/similarity.js';
 import { reasonIndex } from '../model/reasons.js';
 
 const soon = (grade, n, name, when, months) => ({ id: `g${grade}-soon-${n}`, grade, n, name, when, months, soon: true, lessons: [] });
@@ -18,7 +19,7 @@ export const GRADES = {
       congruence,
       exterior,
       isosceles,
-      soon(8, 5, 'דמיון משולשים', 'מרץ–אפריל', [3, 4]),
+      similarity,
     ],
   },
   9: {
