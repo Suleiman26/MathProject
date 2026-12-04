@@ -85,7 +85,7 @@ const K1C = figure({ points: sqO(7), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB'
 const Q1F = turned(figure({ points: sqO(8), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB'] }), 90);
 const Q2F = (() => { const P = sqO(8), E = lerp(P.O, P.A, 0.45), F = lerp(P.O, P.B, 0.45); return figure({ points: { ...P, E, F }, draw: ['ABCDA', 'AEOC', 'BFOD', 'AF', 'BE'], tris: ['AOF', 'BOE'] }); })();
 const A1F = turned(figure({ points: { ...sq(7), E: [3, 0], F: [7, 3] }, draw: ['AEB', 'BFC', 'CD', 'DA', 'DE', 'AF'], long: ['AB'], tris: ['DAE', 'ABF'] }), 180);
-const A2F = turned(figure({ points: { ...sq(8), E: [3, 0], F: [0, 3] }, draw: ['AEB', 'BC', 'CD', 'DFA', 'AC', 'CE', 'CF'], tris: ['AEC', 'AFC'] }), -45);
+const A2F = turned(figure({ points: { ...sq(8), E: [5, 0], F: [0, 5] }, draw: ['AEB', 'BC', 'CD', 'DFA', 'AC', 'CE', 'CF'], tris: ['AEC', 'AFC'] }), -45);
 const A3P = { ...sq(8), E: [8, 8 * Math.tan(25 * RAD)] };
 const A3F = figure({ points: A3P, draw: ['AB', 'BEC', 'CD', 'DA', 'AE'], tris: ['ABE'], angles: ['AEC'] });
 const L1 = {
@@ -203,7 +203,7 @@ const L1 = {
 const S2_FIG = figure({ points: sq(6.5), draw: ['ABCDA'], tris: [] });
 const V2_FIG = figure({ points: sq(8), draw: ['ABCDA', 'AC'], tris: ['ABC'] });
 const RH_C = figure({ points: rh(7, 62), draw: ['ABCDA'] });
-const XQ = figure({ points: { A: [-2, 0], C: [6, 0], B: [0, 3], D: [0, -5] }, draw: ['ABCDA', 'AC', 'BD'] });
+const XQ = figure({ points: { A: [-2, 0], C: [6, 0], B: [0, 3], D: [0, -5], O: [0, 0] }, draw: ['ABCDA', 'AOC', 'BOD'] });
 const WQ1 = figure({ points: sq(8), draw: ['ABCDA', 'AC', 'BD'], tris: ['ABC', 'BAD'] });
 const WQ2 = turned(figure({ points: sq(7.5), draw: ['ABCDA', 'AC'], tris: ['ABC', 'ADC'] }), 90);
 const WA1 = turned(figure({ points: sqO(7.5), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['ABD'] }), 180, true);
@@ -235,7 +235,7 @@ const L2 = {
       counter: { fig: RH_C, marks: SIDES('ABCD'), note: 'מעוין: כל הצלעות שוות, אבל הזוויות לא ישרות.' } },
     { id: 'v-p2', kind: 'enough', title: 'מספיק או לא?', q: 'במרובע ABCD האלכסונים שווים ומאונכים זה לזה. האם ABCD בטוח ריבוע?', choices: ['כן', 'לא בהכרח'], answer: 1,
       why: 'האלכסונים צריכים גם **לחצות** זה את זה (מקבילית). כאן הם לא נחתכים באמצע.',
-      counter: { fig: XQ, marks: [eq('AC', 'BD'), perp('AC', 'BD')], note: 'AC = BD ו־AC ⊥ BD, אבל הם לא חוצים זה את זה: לא ריבוע.' } },
+      counter: { fig: XQ, marks: [eq('AC', 'BD'), perp('AC', 'BD')], note: 'AC = BD ו־AC ⊥ BD, אבל O לא אמצע שלהם: לא ריבוע.' } },
     { id: 'v-p3', kind: 'enough', title: 'מספיק או לא?', q: 'ABCD מעוין, ו־∢A = 90°. האם ABCD בטוח ריבוע?', choices: ['כן', 'לא בהכרח'], answer: 0,
       why: 'מעוין הוא מקבילית; מקבילית עם זווית ישרה היא מלבן; ומלבן שכל הצלעות שלו שוות הוא ריבוע.' },
     { id: 'v-p4', kind: 'enough', title: 'מספיק או לא?', q: 'ABCD מלבן, ו־AC ⊥ BD. האם ABCD בטוח ריבוע?', choices: ['כן', 'לא בהכרח'], answer: 0,
@@ -416,6 +416,7 @@ const ASKS = {
   'rhom-diags-bisect': 'הזוויות האלה הן משני צדי אלכסון של המעוין, באותו קודקוד. מה האלכסון עושה לזווית?',
   'rhom-by-bisect': 'כבר הוכחנו שזו מקבילית? האלכסון חוצה זווית?',
   'pgram-diags': 'O מפגש האלכסונים של המקבילית. מה האלכסונים עושים זה לזה?',
+  'iso-base-angles': 'במשולש יש שתי צלעות שוות. מה ידוע על הזוויות שמולן?',
   'iso-conv-angles': 'במשולש יש שתי זוויות שוות. מה זה אומר על הצלעות שמולן?',
   'perp-def': 'מה אומר "מאונך" על הזוויות בנקודת החיתוך?',
 };

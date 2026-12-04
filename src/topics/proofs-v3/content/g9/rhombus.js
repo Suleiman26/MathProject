@@ -104,7 +104,7 @@ export const CARDS = [
 ].map((c) => (c.if ? { ...c, full: `${c.if} ${c.then}` } : c));
 
 /* ── lesson 1: the properties ─────────────────────────────────────────── */
-const E1 = (() => { const P = rh(8, 70); return { ...P, E: lerp(P.A, P.B, 0.4), F: lerp(P.A, P.D, 0.4) }; })();
+const E1 = (() => { const P = rh(8, 70); return { ...P, E: lerp(P.A, P.B, 0.55), F: lerp(P.A, P.D, 0.55) }; })();
 const E1_FIG = figure({ points: E1, draw: ['AEB', 'BC', 'CD', 'DFA', 'AC', 'CE', 'CF'], tris: ['AEC', 'AFC'] });
 const K1N = figure({ points: rhO(7, 64), draw: ['ABCDA', 'AOC', 'BOD'] });
 const K1C = figure({ points: rh(8, 70), draw: ['ABCDA', 'AC'], tris: ['ABC', 'ADC'], angles: ['DAB'] });
@@ -232,7 +232,7 @@ const L1 = {
 /* ── lesson 2: how to prove a rhombus ────────────────────────────────── */
 const S2_FIG = figure({ points: rh(7, 64), draw: ['ABCDA'], tris: [] });
 const V2_FIG = figure({ points: rhO(8, 66), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['AOB', 'COD'] });
-const KITE_D = figure({ points: { A: [0, 0], B: [3, 3.5], C: [10, 0], D: [3, -3.5] }, draw: ['ABCDA', 'AC', 'BD'] });
+const KITE_D = figure({ points: { A: [0, 0], B: [3, 3.5], C: [10, 0], D: [3, -3.5], O: [3, 0] }, draw: ['ABCDA', 'AOC', 'BOD'] });
 const KITE_S = figure({ points: { A: [0, 0], B: [4, 3], C: [8, 0], D: [4, -6] }, draw: ['ABCDA'] });
 const WQ1 = (() => { const P = rh(8, 64), E = lerp(P.A, P.B, 0.45), F = lerp(P.A, P.D, 0.45); return figure({ points: { ...P, E, F }, draw: ['AEB', 'BC', 'CD', 'DFA', 'AC', 'CE', 'CF'], tris: ['AEC', 'AFC'] }); })();
 const WQ2 = turned(figure({ points: rhO(8, 72), draw: ['ABCDA', 'AOC', 'BOD'], tris: ['ADC'] }), 90);
@@ -477,6 +477,7 @@ const ASKS = {
   'pgram-angles': 'אילו זוויות של המקבילית נמצאות זו מול זו?',
   'pgram-diags': 'O מפגש האלכסונים של המקבילית. מה האלכסונים עושים זה לזה?',
   'pgram-by-diags': 'אילו קטעים הם האלכסונים של המרובע? מה ידוע על נקודת החיתוך שלהם?',
+  'iso-base-angles': 'במשולש יש שתי צלעות שוות. מה ידוע על הזוויות שמולן?',
   'iso-conv-angles': 'במשולש יש שתי זוויות שוות. מה זה אומר על הצלעות שמולן?',
   'perp-def': 'מה אומר "מאונך" על הזוויות בנקודת החיתוך?',
 };
