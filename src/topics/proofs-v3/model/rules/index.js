@@ -5,7 +5,9 @@
    allowed to confirm what the theorem's conditions already guarantee (e.g. which angles are alternate).
    Add one import + one spread line per chapter below. */
 import isosceles from './isosceles.js';
+import similarity from './similarity.js';
 
 export const RULES = {
   ...isosceles,
+  ...similarity,
 };
