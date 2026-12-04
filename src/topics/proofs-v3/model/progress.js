@@ -2,7 +2,8 @@
    (localStorage key `pv3:progress`). Account sync is a later step.
 
    state = { v:1,
-     lessons:  { '<chapter>/<lesson>': { ex, c:[q1, q2], alone:{ clean, shown, seen:[ids] }, done, at } },
+     lessons:  { '<chapter>/<lesson>': { ex, c:[q1, q2], alone:{ clean, shown, seen:[ids] }, pk?, done, at } },
+               (a question-only lesson, kind:'pick': ex = the explanation read, pk = questions answered, done = all)
      chapters: { '<chapter>': { examAt, examClean, l2At, masterAt, masterClean } },
      memory:   { '<card>': { box, due, last:'ok'|'bad', at } },
      last:     { ch, lesson } }
@@ -38,7 +39,9 @@ export function save(store, state) { try { if (store) store.setItem(KEY, JSON.st
 export const lessonKey = (ch, lesson) => `${ch}/${lesson}`;
 export const lessonOf = (state, ch, lesson) => state.lessons[lessonKey(ch, lesson)] || { ex: false, c: [false, false], alone: { clean: 0, shown: 0, seen: [] }, done: false };
 
-/** One step finished. step: 'ex' | 'c0' | 'c1' | 'alone' (info: { id, shown }) → the new state. */
+/** One step finished. step: 'ex' | 'c0' | 'c1' | 'alone' (info: { id, shown }) → the new state.
+    A question-only lesson: 'intro' (the explanation read) | 'pick' (info: { i, of }: question i of `of` answered;
+    done when all are). */
 export function recordStep(state, ch, lesson, step, info = {}, now = new Date().toISOString()) {
   const k = lessonKey(ch, lesson), L = lessonOf(state, ch, lesson);
   const next = { ...L, c: [...L.c], alone: { ...L.alone, seen: [...L.alone.seen] }, at: now };
@@ -49,11 +52,15 @@ export function recordStep(state, ch, lesson, step, info = {}, now = new Date().
     if (info.id && !next.alone.seen.includes(info.id)) next.alone.seen.push(info.id);
     if (info.shown) next.alone.shown += 1; else next.alone.clean += 1;
     if (next.alone.clean >= NEED_CLEAN) next.done = true;
+  } else if (step === 'intro') next.ex = true;
+  else if (step === 'pick') {
+    next.pk = Math.max(L.pk || 0, (info.i ?? 0) + 1);
+    if (info.of && next.pk >= info.of) next.done = true;
   }
   return { ...state, lessons: { ...state.lessons, [k]: next }, last: { ch, lesson } };
 }
 export const lessonDone = (state, ch, lesson) => lessonOf(state, ch, lesson).done;
-/** The step a lesson resumes at: 0 דוגמה · 1 משלימים · 2 לבד. */
+/** The step a lesson resumes at: 0 דוגמה · 1 משלימים · 2 לבד (a question-only lesson: 0 הסבר · 1 שאלות). */
 export function stepOf(state, ch, lesson) {
   const L = lessonOf(state, ch, lesson);
   if (L.c[0] && L.c[1]) return 2;
@@ -79,7 +86,8 @@ export function recordMaster(state, ch, { hints }, now = new Date().toISOString(
 export function masterFrom(state, ch) { const C = chapterOf(state, ch); return C.l2At ? addDays(C.l2At, MASTER_DAYS) : null; }
 export function masterOpen(state, ch, now) { const C = chapterOf(state, ch); return !!C.l2At && daysBetween(C.l2At, now) >= MASTER_DAYS; }
 
-/** The chapter's badge 0–3. chapter = { id, lessons:[{ id }] }. */
+/** The chapter's badge 0–3. chapter = { id, lessons:[{ id }] }. A chapter with no exam (`exam: null`, grade 8
+    chapter 1 "מה זו הוכחה") stops at 1 = all its lessons done; the course shows it as "הושלם", not as a level. */
 export function badgeOf(state, chapter) {
   const C = chapterOf(state, chapter.id);
   const all = chapter.lessons.length > 0 && chapter.lessons.every((l) => lessonDone(state, chapter.id, l.id));

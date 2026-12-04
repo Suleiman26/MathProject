@@ -3,6 +3,9 @@
    taught, "בכיתה עכשיו" on this month's chapter, one badge per chapter: מכיר/ה → מוכיח/ה לבד → שולט/ת, the lessons
    done); the open chapter lists its lessons with ✓, then "כמו במבחן" and the later-day "שאלת שולט"; one "ממשיכים"
    button under the thumb. A chapter not built yet says "בקרוב" and cannot be opened. No locks.
+   A chapter without an exam (`exam: null` — grade 8 chapter 1 "מה זו הוכחה", an introduction) has no levels: its card
+   shows the ring until every lesson is done, then a calm "הושלם" pill; it lists no "כמו במבחן" / "שאלת שולט", and when
+   it is done "ממשיכים" goes on to the next chapter.
    The lesson / exam screens open in place (the phone's back button returns here). */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Lesson from './Lesson.jsx';
@@ -94,12 +97,15 @@ export default function Course({ grade }) {
     );
   }
 
-  // the "ממשיכים" button: the open chapter's next lesson, else its exam
+  // the "ממשיכים" button: the open chapter's next lesson, else its exam (a chapter with no exam: the next chapter)
   const cur = built.find((c) => c.id === openCh) || inClass || built[0];
   const nl = cur && ready ? nextLesson(state, cur) : cur ? cur.lessons[0] : null;
+  const after = cur && !cur.exam && !nl ? built.slice(built.indexOf(cur) + 1).find((c) => !ready || nextLesson(state, c)) : null;
+  const afterL = after ? (ready ? nextLesson(state, after) : after.lessons[0]) : null;
   const cont = cur && (nl ? { label: `ממשיכים · שיעור ${nl.n}`, sub: nl.name, go: () => open({ screen: 'lesson', ch: cur.id, lesson: nl.id }) }
-    : badgeOf(state, cur) < 2 ? { label: 'ממשיכים', sub: 'כמו במבחן', go: () => open({ screen: 'exam', ch: cur.id }) }
-      : badgeOf(state, cur) < 3 ? { label: 'ממשיכים', sub: 'שאלת שולט', go: () => open({ screen: 'master', ch: cur.id }) } : null);
+    : !cur.exam ? (afterL ? { label: `ממשיכים · פרק ${after.n}`, sub: after.name, go: () => { setOpenCh(after.id); open({ screen: 'lesson', ch: after.id, lesson: afterL.id }); } } : null)
+      : badgeOf(state, cur) < 2 ? { label: 'ממשיכים', sub: 'כמו במבחן', go: () => open({ screen: 'exam', ch: cur.id }) }
+        : badgeOf(state, cur) < 3 ? { label: 'ממשיכים', sub: 'שאלת שולט', go: () => open({ screen: 'master', ch: cur.id }) } : null);
 
   return (
     <div className="pv3 pv3-course">
@@ -139,7 +145,8 @@ export default function Course({ grade }) {
                 <span className="pv3-ch-t">
                   <b>{c.name}</b>
                   <span>{inClass && inClass.id === c.id ? <em className="pv3-nowtag">בכיתה עכשיו</em> : c.when}{` · ${dn}/${c.lessons.length} שיעורים`}</span>
-                  {lv > 0 && <span className={`pv3-badge is-l${lv}`}>רמה {lv} · {BADGES[lv].he}</span>}
+                  {lv > 0 && c.exam && <span className={`pv3-badge is-l${lv}`}>רמה {lv} · {BADGES[lv].he}</span>}
+                  {lv > 0 && !c.exam && <span className="pv3-badge is-done"><IcCheck />הושלם</span>}
                 </span>
                 {lv === 0 && <Ring part={dn / c.lessons.length} />}
                 <IcDown className="pv3-ic pv3-ch-go" />
@@ -157,6 +164,7 @@ export default function Course({ grade }) {
                       </button>
                     );
                   })}
+                  {c.exam && <>
                   <button type="button" className={`pv3-lesson is-exam${C.examClean ? ' is-done' : ''}`} onClick={() => open({ screen: 'exam', ch: c.id })}>
                     <span className="pv3-lesson-n" aria-hidden="true">{C.examClean ? <IcCheck /> : c.lessons.length + 1}</span>
                     <span className="pv3-lesson-t">כמו במבחן<small>שאלה בשני סעיפים, לבד</small></span>
@@ -165,6 +173,7 @@ export default function Course({ grade }) {
                     <span className="pv3-lesson-n" aria-hidden="true">{C.masterClean ? <IcCheck /> : mOpen ? c.lessons.length + 2 : <IcLock />}</span>
                     <span className="pv3-lesson-t">שאלת שולט<small>{C.masterClean ? 'רמה 3' : !C.l2At ? 'אחרי "כמו במבחן"' : mOpen ? 'פתוחה עכשיו · בלי רמזים' : `נפתחת ב־${dateHe(masterFrom(state, c.id))}`}</small></span>
                   </button>
+                  </>}
                 </div>
               )}
             </li>

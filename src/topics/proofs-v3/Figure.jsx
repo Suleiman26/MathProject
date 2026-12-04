@@ -3,7 +3,8 @@
    letters placed off every line, tick / arc / square geometry, hit shapes, "what is near this tap").
    Shows: the triangles (tinted once a congruence is written), the marks (given from the start, each proven line
    when it is written; equal parts share their number of ticks / arcs), the active line's parts (focus), and in
-   לבד the tappable parts (segments, angles, or corner points). */
+   לבד the tappable parts (segments, angles, or corner points), and (calculation questions) the numbers: "50°" inside its
+   angle with one arc, "6" beside its side, "?" on the part asked (`values`, from model/calc.js valuesOfCalc). */
 import React, { useMemo, useRef } from 'react';
 import { layout, markGeom, partsNear } from '../proofs/figure-core.js';
 import { segKey, angKey, triKey } from '../proofs/core.js';
@@ -23,7 +24,30 @@ export function idOf(fig, kind, part) {
 /** The drawing marks of a list of claims (a question's drawing). */
 export const marksOfClaims = (fig, claims) => marksFor({ fig, facts: claims, rows: [] }, []);
 
-export default function Figure({ fig, marks = [], focus = [], tap = null, selected = [], onTap, label = 'ציור', compact = false, nameOf = null }) {
+/** Where a number sits: inside its angle (further out when the angle is narrow), or beside its side (away from the
+    drawing's middle). → { x, y, arc? } in the layout's pixels. */
+function valuePlace(L, fig, v) {
+  const P = L.pts;
+  const un = (d) => { const l = Math.hypot(d[0], d[1]) || 1; return [d[0] / l, d[1] / l]; };
+  if (v.kind === 'ang') {
+    const o = P[v.part.v], a = P[v.part.r[0]], b = P[v.part.r[1]];
+    if (!o || !a || !b) return null;
+    const u1 = un([a[0] - o[0], a[1] - o[1]]), u2 = un([b[0] - o[0], b[1] - o[1]]);
+    const bis = un([u1[0] + u2[0], u1[1] + u2[1]]), half = Math.acos(Math.max(-1, Math.min(1, u1[0] * u2[0] + u1[1] * u2[1]))) / 2;
+    const at = L.angles.find((x) => angKey(fig, x.part) === angKey(fig, v.part));
+    const d = Math.min(64, Math.max((at ? at.r : 18) + 14, 13 / Math.max(Math.sin(half), 0.2)));
+    return { x: o[0] + bis[0] * d, y: o[1] + bis[1] * d, arc: markGeom(L, v.part, { arcs: 1 }).arcs[0] };
+  }
+  const a = P[v.part[0]], b = P[v.part[1]];
+  if (!a || !b) return null;
+  const names = Object.keys(P), c = names.reduce((s, n) => [s[0] + P[n][0] / names.length, s[1] + P[n][1] / names.length], [0, 0]);
+  const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let n = un([-(b[1] - a[1]), b[0] - a[0]]);
+  if ((m[0] - c[0]) * n[0] + (m[1] - c[1]) * n[1] < 0) n = [-n[0], -n[1]];
+  return { x: m[0] + n[0] * 13, y: m[1] + n[1] * 13 };
+}
+
+export default function Figure({ fig, marks = [], focus = [], tap = null, selected = [], onTap, label = 'ציור', compact = false, nameOf = null, values = [] }) {
   const said = (id, fallback) => (nameOf && nameOf(id)) || fallback;
   const L = useMemo(() => layout(fig, W, H), [fig]);
   const svgRef = useRef(null);
@@ -85,6 +109,16 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
           return <g key={k} className={cls}><path d={`M${r1(c[0] - d[0] * s + n[0] * s)} ${r1(c[1] - d[1] * s + n[1] * s)}L${r1(tip[0])} ${r1(tip[1])}L${r1(c[0] - d[0] * s - n[0] * s)} ${r1(c[1] - d[1] * s - n[1] * s)}`} /></g>;
         }
         return null;
+      })}
+      {values.map((v, i) => {
+        const at = valuePlace(L, fig, v);
+        if (!at) return null;
+        return (
+          <g key={`v${i}`} className={`pv3-val${v.ask ? ' is-ask' : ''}`}>
+            {at.arc && <path className="pv3-val-arc" d={at.arc} />}
+            <text x={r1(at.x)} y={r1(at.y)} dy=".36em" direction="ltr">{v.text}</text>
+          </g>
+        );
       })}
       {L.labels.map((l) => <text key={l.p} className={`pv3-lb${sel.has(`p:${l.p}`) ? ' is-sel' : ''}`} x={r1(l.x)} y={r1(l.y)} dy=".36em">{l.p}</text>)}
       {tap === 'pt' && Object.entries(L.pts).map(([n, p]) => (

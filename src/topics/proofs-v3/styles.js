@@ -11,7 +11,7 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3 *{box-sizing:border-box}
 #root .pv3 :where(button){font:inherit;color:inherit}
 #root .pv3 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#root .pv3-m{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+#root .pv3-m{display:inline;direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
 #root .pv3-ang{display:inline-block;width:.82em;height:.7em;margin-inline-end:.06em;vertical-align:-.02em}
 #root .pv3-ang svg,#root .pv3-par svg{display:block;width:100%;height:100%}
 #root .pv3-par{display:inline-block;width:.55em;height:.78em;margin:0 .12em;vertical-align:-.06em}
@@ -290,6 +290,34 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-rpick{min-height:48px;padding:6px 10px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.88rem;line-height:1.25;cursor:pointer}
 #root .pv3-rpick:hover{border-color:#fdba74;background:#fffaf4}
 
+/* ── a question-only lesson: the explanation cards ── */
+#root .pv3-intro{flex:1;display:flex;flex-direction:column;gap:10px;padding-top:4px}
+#root .pv3-icard{padding:16px 16px 14px;background:var(--card);border-radius:20px;box-shadow:0 1px 2px rgb(28 27 25/.05),0 6px 18px -12px rgb(28 27 25/.14);animation:pv3-in .25s ease-out both}
+#root .pv3-icard-t{margin:0 0 8px;font-size:1.15rem;font-weight:800;line-height:1.3}
+#root .pv3-icard-p{margin:0;font-size:1rem;line-height:1.6;color:var(--ink2)}
+#root .pv3-icard-p + .pv3-icard-p{margin-top:8px}
+#root .pv3-icard-p b{color:var(--ink)}
+#root .pv3-badge.is-done{display:inline-flex;align-items:center;gap:4px;background:#e3f1e6;color:var(--ok)}
+#root .pv3-badge.is-done .pv3-ic{width:13px;height:13px}
+
+/* ── a calculation question: numbers on the drawing, the answer field ── */
+#root .pv3-val text{font-size:13px;font-weight:800;fill:var(--ink2);text-anchor:middle;font-family:var(--font);paint-order:stroke;stroke:var(--cream);stroke-width:3px;direction:ltr;unicode-bidi:isolate}
+#root .pv3-val-arc{fill:none;stroke:#8a857c;stroke-width:1.6;stroke-linecap:round}
+#root .pv3-val.is-ask text{fill:var(--acc);font-size:15px}
+#root .pv3-val.is-ask .pv3-val-arc{stroke:var(--acc);stroke-width:2.2}
+#root .pv3-before{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px!important;font-size:.88rem;color:var(--ok)}
+#root .pv3-before .pv3-ic{width:15px;height:15px}
+#root .pv3-before b{color:var(--ok)}
+#root .pv3-steps-tb .pv3-claim{font-weight:600;font-size:.98rem}
+#root .pv3-answer{display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
+#root .pv3-answer-l{font-size:1.15rem;font-weight:800;white-space:nowrap}
+#root .pv3-answer-box{display:flex;align-items:center;gap:4px;flex:1;max-width:220px;min-height:56px;padding:0 14px;border-radius:18px;border:2px solid #fdba74;background:#fff;box-shadow:0 1px 2px rgb(28 27 25/.05)}
+#root .pv3-answer-box:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px rgb(234 88 12/.15)}
+#root .pv3-answer-in{flex:1;min-width:0;width:100%;height:52px;border:0;outline:none;background:transparent;font:inherit;font-size:1.6rem;font-weight:800;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+#root .pv3-answer-in::placeholder{color:#d6cbbd}
+#root .pv3-answer-u{font-size:1.5rem;font-weight:800;color:var(--ink2)}
+#root .pv3-main:disabled{opacity:.5;cursor:default;box-shadow:none}
+
 /* ── desktop: the drawing beside the proof (slide 16), the course stays one column ── */
 @media (min-width:900px){
   #root .pv3{max-width:600px}
@@ -301,7 +329,7 @@ html.pv3-sheet-open body{overflow:hidden}
   #root .pv3-in .pv3-board > *{grid-column:1}
   #root .pv3-in .pv3-board > .pv3-stage{grid-column:2;grid-row:1 / span 14;position:sticky;top:120px;padding:16px}
   #root .pv3-in .pv3-board .pv3-fig{max-height:min(520px,calc(100dvh - 170px))}
-  #root .pv3-in .pv3-board.is-end,#root .pv3-in .pv3-pick,#root .pv3-in .pv3-endcard,#root .pv3-in .pv3-skip,#root .pv3-in .pv3-pill-label,#root .pv3-in .pv3-screen > .pv3-thumb{max-width:600px;margin-inline:auto;width:100%}
+  #root .pv3-in .pv3-board.is-end,#root .pv3-in .pv3-pick,#root .pv3-in .pv3-intro,#root .pv3-in .pv3-endcard,#root .pv3-in .pv3-skip,#root .pv3-in .pv3-pill-label,#root .pv3-in .pv3-screen > .pv3-thumb{max-width:600px;margin-inline:auto;width:100%}
   #root .pv3-in .pv3-pin{display:none}
 }
 @media (max-width:360px){

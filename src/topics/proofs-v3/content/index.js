@@ -2,6 +2,7 @@
    placeholder ({ soon: true }): the course shows it with "בקרוב" and it cannot be opened.
    Adding a chapter: write content/g<grade>/<name>.js (see g8/congruence.js), put it in its place below, run
    `node --test src/topics/proofs-v3/content/content.test.mjs`. */
+import intro from './g8/intro.js';
 import congruence from './g8/congruence.js';
 import isosceles from './g8/isosceles.js';
 import { reasonIndex } from '../model/reasons.js';
@@ -12,7 +13,7 @@ export const GRADES = {
   8: {
     grade: 8, title: 'הוכחות · כיתה ח׳',
     chapters: [
-      soon(8, 1, 'מה זו הוכחה', 'ינואר', [1]),
+      intro,
       congruence,
       soon(8, 3, 'זווית חיצונית למשולש', 'מרץ', [3]),
       isosceles,
