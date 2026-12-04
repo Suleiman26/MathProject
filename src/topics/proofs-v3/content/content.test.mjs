@@ -342,14 +342,15 @@ test("a card's memory questions live in one chapter only", () => {
   assert.deepEqual(out, []);
 });
 
-test('grades: chapters in order, placeholders cannot be opened, grade 9 says it is being built', () => {
+test('grades: chapters in order, placeholders cannot be opened, every grade 9 chapter is built', () => {
   for (const g of Object.values(GRADES)) {
     const ns = g.chapters.map((c) => c.n);
     assert.deepEqual(ns, [...ns].sort((a, b) => a - b), `grade ${g.grade}: chapters not in order`);
     for (const c of g.chapters) if (c.soon) assert.equal(c.lessons.length, 0, `${c.id}: a placeholder has no lessons`);
   }
   assert.deepEqual(GRADES[8].chapters.map((c) => c.name), ['מה זו הוכחה', 'חפיפת משולשים', 'זווית חיצונית למשולש', 'משולש שווה שוקיים', 'דמיון משולשים']);
-  assert.ok(GRADES[9].building);
+  assert.ok(!GRADES[9].building, 'grade 9 is complete: no "being built" note');
+  assert.deepEqual(GRADES[9].chapters.filter((c) => c.soon).map((c) => c.id), []);
 });
 
 test('the slides example (lesson 2) is exactly the approved one', async () => {
