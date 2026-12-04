@@ -1,0 +1,2 @@
+ch5 ["ABCD |dir=ltr ub=isolate","AB  DC |dir=ltr ub=isolate","AD = BC |dir=ltr ub=isolate","DE ⊥ AB |dir=ltr ub=isolate","CF ⊥ AB |dir=ltr ub=isolate","E |dir=ltr ub=isolate","F |dir=ltr ub=isolate","AB |dir=ltr ub=isolate"]
+ch6 ["ABCD |dir=ltr ub=isolate","AB  DC |dir=ltr ub=isolate","AD  BC |dir=ltr ub=isolate","E |dir=ltr ub=isolate","F |dir=ltr ub=isolate","BD |dir=ltr ub=isolate","BE = DF |dir=ltr ub=isolate"]

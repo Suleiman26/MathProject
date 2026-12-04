@@ -64,7 +64,8 @@ export const CARDS = [
 
 /* ── lesson 1: the theorem and its converse ───────────────────────────── */
 // counter-examples: a triangle that is not right (CM ≠ ½AB) · M on AB but not its middle (CM = ½AB, ∢C not right)
-const NOT_RIGHT = figure({ points: { A: [0, 0], B: [10, 0], M: [5, 0], C: [3.5, 6] }, draw: ['AMB', 'BC', 'CA', 'CM'] });
+// NOT_RIGHT: ∢C ≈ 115° (clearly not right) and CM ≈ 3.4 (clearly not 5)
+const NOT_RIGHT = figure({ points: { A: [0, 0], B: [10, 0], M: [5, 0], C: [6.5, 3] }, draw: ['AMB', 'BC', 'CA', 'CM'] });
 const NOT_MID = figure({ points: { A: [0, 0], B: [10, 0], M: [2, 0], C: [2 + 5 * Math.cos(40 * RAD), 5 * Math.sin(40 * RAD)] }, draw: ['AMB', 'BC', 'CA', 'CM'] });
 // two right triangles on one hypotenuse AB: C above it, D below it
 const TWO = (() => {
@@ -89,7 +90,7 @@ const L1 = {
       plan: 'התיכון ליתר ← CM = AM ← משולש שווה שוקיים ← זוויות הבסיס שוות',
       rows: [
         { claim: R90('ACB'), reason: 'given', why: 'כתוב בנתון: המשולש ישר זווית ב־C, ולכן היתר הוא AB, ו־CM הוא התיכון ליתר.' },
-        { claim: eq('CM', 'AM'), reason: 'med-hyp', why: 'במשולש ישר זווית התיכון ליתר שווה למחצית היתר: CM = ½AB. וגם AM = ½AB (M אמצע AB). לכן CM = AM.',
+        { claim: eq('CM', 'AM'), reason: 'med-hyp', why: 'במשולש ישר זווית התיכון ליתר שווה למחצית היתר: CM = ½AB. וגם AM = ½AB (M אמצע AB). לכן CM = AM.', work: 'CM = ½AB = AM',
           claimChips: [eq('CM', 'AM'), eq('CM', 'AC'), eq('AC', 'BC')] },
         { claim: eq(ang('MCA'), ang('MAC')), reason: 'iso-base-angles', why: 'במשולש AMC: MC = MA, ולכן הזוויות שמולן שוות: ∢MCA = ∢MAC.',
           claimChips: [eq(ang('MCA'), ang('MAC')), eq(ang('MCA'), ang('MBC')), eq(ang('MCB'), ang('MAC'))] },
@@ -105,7 +106,7 @@ const L1 = {
       why: 'התיכון CM שווה לחצי הצלע AB שהוא חוצה. לפי המשפט ההפוך הזווית הישרה היא בקודקוד שממנו יוצא התיכון: ∢ACB, מול AB.' },
     { id: 'mh-p3', kind: 'enough', title: 'מספיק או לא?', q: 'במשולש ABC: M אמצע AB, ולא ידוע שיש במשולש זווית ישרה. האם בטוח CM = ½AB?', choices: ['כן', 'לא בהכרח'], answer: 1,
       why: 'המשפט מדבר רק על משולש ישר זווית. בלי זווית ישרה התיכון יכול להיות ארוך או קצר מחצי הצלע.',
-      counter: { fig: NOT_RIGHT, marks: [val(seg('AM'), 5), val(seg('MB'), 5)], note: 'M אמצע AB ו־AB = 10, אבל ∢C אינה ישרה — ו־CM ארוך מ־5.' } },
+      counter: { fig: NOT_RIGHT, marks: [val(seg('AM'), 5), val(seg('MB'), 5)], note: 'M אמצע AB ו־AB = 10, אבל ∢C אינה ישרה — ו־CM קצר מ־5.' } },
   ],
   calc: [
     { kind: 'num', id: 'mh-k1', fig: RTM(14, 110, 'ABCM', 15), given: 'במשולש ABC: ∢ACB = 90°, M אמצע AB, ו־AB = 14.',
@@ -135,7 +136,7 @@ const L1 = {
       plan: 'התיכון ליתר (בשני המשולשים) ← CM = DM ← משולש שווה שוקיים ← זוויות הבסיס',
       rows: [
         { claim: eq('CM', 'DM'), reason: 'med-hyp', reasonChips: ['med-hyp', 'med-hyp-conv', 'midpoint'],
-          why: 'CM תיכון ליתר AB במשולש ABC, ו־DM תיכון ליתר AB במשולש ABD. כל אחד מהם שווה ל־½AB — ולכן CM = DM.',
+          why: 'CM תיכון ליתר AB במשולש ABC, ו־DM תיכון ליתר AB במשולש ABD. כל אחד מהם שווה ל־½AB — ולכן CM = DM.', work: 'CM = ½AB = DM',
           ask: 'CM ו־DM יוצאים משתי זוויות ישרות אל אמצע AB. מה ידוע על כל אחד מהם?',
           claimChips: [eq('CM', 'DM'), eq('CM', 'CD'), eq('AC', 'AD')] },
         { claim: eq(ang('MCD'), ang('MDC')), reason: 'iso-base-angles', why: 'במשולש CMD: MC = MD, ולכן הזוויות שמולן שוות.',
@@ -156,7 +157,7 @@ const L1 = {
     { id: 'mh-a1', dir: 'use', theorem: 'med-hyp', fig: RTM(12, 130, 'PQRK', 200, true), given: 'במשולש PQR: ∢PRQ = 90°, K אמצע PQ.',
       facts: [R90('PRQ'), mid('K', 'PQ')], goal: eq(ang('KRQ'), ang('KQR')), plan: 'התיכון ליתר ← RK = QK ← זוויות הבסיס',
       rows: [
-        { claim: eq('RK', 'QK'), reason: 'med-hyp', why: 'RK הוא התיכון ליתר PQ (K אמצע PQ, ∢R = 90°): RK = ½PQ = QK.', ask: 'מאיזו זווית יוצא RK, ולאן הוא מגיע?',
+        { claim: eq('RK', 'QK'), reason: 'med-hyp', why: 'RK הוא התיכון ליתר PQ (K אמצע PQ, ∢R = 90°): RK = ½PQ = QK.', work: 'RK = ½PQ = QK', ask: 'מאיזו זווית יוצא RK, ולאן הוא מגיע?',
           claimChips: [eq('RK', 'QK'), eq('RK', 'RQ'), eq('PR', 'QR')] },
         { claim: eq(ang('KRQ'), ang('KQR')), reason: 'iso-base-angles', why: 'במשולש QKR: KR = KQ, ולכן הזוויות שמולן שוות.',
           claimChips: [eq(ang('KRQ'), ang('KQR')), eq(ang('KRQ'), ang('RKQ')), eq(ang('KRP'), ang('KQR'))] },
@@ -227,7 +228,7 @@ const L2 = {
         ] },
         { title: 'שלב ב: מסקנה', goal: eq('CM', 'AM'), rows: [
           { claim: eq('CM', 'AM'), reason: 'rect-diags', claimChips: [eq('CM', 'AM'), eq('CM', 'AC'), eq('AC', 'CB')],
-            why: 'האלכסונים במלבן שווים: CD = AB. CM חצי מ־CD ו־AM חצי מ־AB — ולכן CM = AM. זה בדיוק המשפט: התיכון ליתר = ½ היתר.' },
+            why: 'האלכסונים במלבן שווים: CD = AB. CM חצי מ־CD ו־AM חצי מ־AB — ולכן CM = AM. זה בדיוק המשפט: התיכון ליתר = ½ היתר.', work: 'CM = ½CD = ½AB = AM' },
         ] },
       ],
     },
@@ -265,7 +266,7 @@ const L2 = {
         { claim: R90('ADC'), reason: 'rect-def', why: '∢ADC היא ∢D של המלבן: כל הזוויות במלבן ישרות. לכן המשולש ADC ישר זווית, והיתר שלו הוא AC.',
           claimChips: [R90('ADC'), R90('AOD'), R90('DAC')] },
         { claim: eq('DO', 'AO'), reason: 'med-hyp', reasonChips: ['med-hyp', 'midpoint', 'rect-def'],
-          why: 'במשולש ADC (ישר זווית ב־D) O אמצע היתר AC: DO הוא התיכון ליתר, ולכן DO = ½AC = AO.',
+          why: 'במשולש ADC (ישר זווית ב־D) O אמצע היתר AC: DO הוא התיכון ליתר, ולכן DO = ½AC = AO.', work: 'DO = ½AC = AO',
           claimChips: [eq('DO', 'AO'), eq('DO', 'AD'), eq('AD', 'DC')] },
         { claim: eq(ang('ODA'), ang('OAD')), reason: 'iso-base-angles', why: 'במשולש AOD: OD = OA, ולכן הזוויות שמולן שוות.',
           claimChips: [eq(ang('ODA'), ang('OAD')), eq(ang('ODA'), ang('AOD')), eq(ang('ODC'), ang('OAD'))] },
@@ -299,7 +300,7 @@ const L2 = {
       rows: [
         { claim: R90('PSR'), reason: 'rect-def', why: '∢PSR היא ∢S של המלבן: ישרה. המשולש PSR ישר זווית, והיתר שלו PR.', ask: 'איזו זווית של המלבן נמצאת במשולש PSR?',
           claimChips: [R90('PSR'), R90('STR'), R90('SPR')] },
-        { claim: eq('ST', 'RT'), reason: 'med-hyp', why: 'במשולש PSR (ישר זווית ב־S) T אמצע היתר PR: ST = ½PR = RT.', ask: 'ST יוצא מהזווית הישרה אל אמצע PR. מה ידוע עליו?',
+        { claim: eq('ST', 'RT'), reason: 'med-hyp', why: 'במשולש PSR (ישר זווית ב־S) T אמצע היתר PR: ST = ½PR = RT.', work: 'ST = ½PR = RT', ask: 'ST יוצא מהזווית הישרה אל אמצע PR. מה ידוע עליו?',
           claimChips: [eq('ST', 'RT'), eq('ST', 'SR'), eq('PS', 'SR')] },
         { claim: eq(ang('TSR'), ang('TRS')), reason: 'iso-base-angles', why: 'במשולש SRT: TS = TR, ולכן הזוויות שמולן שוות.',
           claimChips: [eq(ang('TSR'), ang('TRS')), eq(ang('TSR'), ang('STR')), eq(ang('PSR'), ang('TRS'))] },
@@ -320,7 +321,7 @@ const L2 = {
 // exam: △ABC with ∢C = 90°, M the middle of AB, MK ⊥ AC, ML ⊥ BC → CKML is a rectangle, KL = CM = ½AB
 function examFig(a, b, deg = 0, flip = false) {
   const P = { C: [0, 0], A: [a, 0], B: [0, b], M: [a / 2, b / 2], K: [a / 2, 0], L: [0, b / 2] };
-  return turned(figure({ points: P, draw: ['CKA', 'AMB', 'BLC', 'MK', 'ML', 'CM', 'KL'], angles: ['ACB', 'MKC', 'MLC'] }), deg, flip);
+  return turned(figure({ points: P, draw: ['CKA', 'AMB', 'BLC', 'MK', 'ML', 'CM', 'KL'], angles: ['ACB', 'MKC', 'MLC'], long: ['AB'] }), deg, flip);
 }
 const EXAM = {
   id: 'exam', dir: 'use', theorem: 'med-hyp', fig: examFig(8, 6, 0, true),
@@ -346,7 +347,8 @@ const EXAM = {
 // rectangle (the converse + a parallelogram); part ב: ∢NML = x → ∢MKL = 90° − x (on later tries: other angles)
 function masterFig(x) {
   const P = rtm(10, 180 - 2 * x, 'KLMN');                 // ∢L = 90° − th/2 = x
-  return turned(figure({ points: { ...P, P: across(P, 'M', 'N') }, draw: ['KNL', 'MNP', 'KM', 'ML', 'LP', 'PK'], tris: ['KNM', 'LNM'], angles: ['KML'] }), 200, true);
+  // turned by x + 10°: the side ML almost level (it lies at −x), so the rectangle fills a wide box (check 3 g9d #23)
+  return turned(figure({ points: { ...P, P: across(P, 'M', 'N') }, draw: ['KNL', 'MNP', 'KM', 'ML', 'LP', 'PK'], tris: ['KNM', 'LNM'], angles: ['KML'] }), x + 10);
 }
 const masterCalc = (x) => ({
   given: `∢NML = ${x}°.`, facts: [A('NML', x)], answer: 90 - x,
@@ -398,7 +400,7 @@ const MEMORY = [
     why: 'חצי מהיתר: 22 / 2 = 11.' },
   { id: 'm-mh-4', theorem: 'med-hyp', kind: 'enough', q: 'במשולש ABC אין זווית ישרה. M אמצע AB ו־AB = 10. האם בטוח CM = 5?', choices: ['לא בהכרח', 'כן'], answer: 0,
     why: 'המשפט מדבר רק על משולש ישר זווית.',
-    counter: { fig: NOT_RIGHT, marks: [val(seg('AM'), 5), val(seg('MB'), 5)], note: 'M אמצע AB (AB = 10), אבל ∢C אינה ישרה — ו־CM ארוך מ־5.' } },
+    counter: { fig: NOT_RIGHT, marks: [val(seg('AM'), 5), val(seg('MB'), 5)], note: 'M אמצע AB (AB = 10), אבל ∢C אינה ישרה — ו־CM קצר מ־5.' } },
   { id: 'm-mh-5', theorem: 'med-hyp', kind: 'follows', q: 'במשולש ABC: ∢C = 90°, ו־M אמצע AB. מה נכון?', choices: ['CM = AM = BM', 'CM = AC', 'CM ⊥ AB'], answer: 0,
     why: 'CM = ½AB, וגם AM ו־BM הם חצאים של AB: שלושת הקטעים מ־M שווים.' },
   // המשפט ההפוך

@@ -123,7 +123,7 @@ export function examParts(p) {
       out.push(proof);
     }
     proof.labels.push(label);
-    proof.problem.stages.push({ title: label, goal: pt.goal, rows: pt.rows });
+    proof.problem.stages.push({ title: label, goal: pt.goal, rows: pt.rows, ...(pt.dir ? { dir: pt.dir } : {}) });
     proof.problem.goal = pt.goal;
   }
   return out;

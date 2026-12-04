@@ -37,8 +37,14 @@ export function anglesAt(L, p) {
   }
   if (hold.length) {
     // the corner nearest the tap; at it, every angle that holds the tap (nested ones → the chooser, narrowest first)
-    const v = hold.reduce((m, x) => (x.dv < m.dv ? x : m)).a.vn;
-    return hold.filter((x) => x.a.vn === v).sort((x, y) => x.full - y.full).map((x) => ({ kind: 'ang', ang: x.a }));
+    const best = hold.reduce((m, x) => (x.dv < m.dv ? x : m)), v = best.a.vn;
+    const out = hold.filter((x) => x.a.vn === v).sort((x, y) => x.full - y.full);
+    // check 3 (g9b #10, g9c B3): another corner whose opening holds the tap almost as near (a small turned triangle,
+    // A and O almost touching) → the chooser, never a silent guess
+    const other = hold.filter((x) => x.a.vn !== v && x.dv <= best.dv * 1.6 + 6).sort((x, y) => x.dv - y.dv);
+    // an angle at the same corner whose wedge edge is within ~12 px of the tap (a thin angle next to a wide one)
+    const edge = near.filter((x) => x.a.vn === v && x.off * x.dv < 12 && !out.some((o) => o.a === x.a));
+    return [...out, ...edge, ...other].map((x) => ({ kind: 'ang', ang: x.a }));
   }
   const best = near.filter((x) => x.off < 0.5).sort((x, y) => (x.off * 30 + x.dv) - (y.off * 30 + y.dv))[0];
   return best ? [{ kind: 'ang', ang: best.a }] : [];

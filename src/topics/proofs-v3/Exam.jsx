@@ -35,6 +35,8 @@ export default function Exam({ chapter, kind, R, progress, now, onBack, onTools 
   const counts = !isMaster || (masterOpen(state, chapter.id, now) && !waits);
   // whether THIS try counts, frozen when it starts (finishing it with a hint sets the wait at once)
   const [countedTry] = useState(() => counts);
+  // already "שולט" before this try: the result says so, never "come back to reach level 3" (check 3 g9d #4)
+  const [wasClean] = useState(() => !!chapterOf(state, chapter.id).masterClean);
   const ready = chapter.lessons.every((l) => lessonDone(state, chapter.id, l.id));
   const C = chapterOf(state, chapter.id);
   const title = isMaster ? 'שאלת שולט' : 'כמו במבחן';
@@ -54,7 +56,8 @@ export default function Exam({ chapter, kind, R, progress, now, onBack, onTools 
             : lv >= 2
               ? <><h2>רמה 2: מוכיחים לבד</h2><p>חזרו בעוד יומיים לשאלה אחת — ותהיו שולטים.</p></>
               : <><h2>פתרתם לבד!</h2><p>בלי "הראו לי". רמה 2 תגיע כשתסיימו את כל השיעורים של הפרק.</p></>)}
-          {isMaster && (lv >= 3 && countedTry && !result.hints && !result.shown
+          {isMaster && wasClean && <><h2>כבר שולטים ✓</h2><p>{result.hints || result.shown ? 'זה היה תרגול. רמה 3 נשארת שלכם.' : 'פתרתם שוב, בלי רמזים. רמה 3 נשארת שלכם.'}</p></>}
+          {isMaster && !wasClean && (lv >= 3 && countedTry && !result.hints && !result.shown
             ? <><h2>רמה 3: שולטים!</h2><p>פתרתם הוכחה שלמה, לבד, בלי רמזים, ביום אחר. זה מה שצריך במבחן.</p></>
             : <><h2>פתרתם את שאלת השולט</h2><p>{!countedTry ? 'זה היה תרגול. השאלה תיספר לרמה 3 ביום שהיא נפתחת.' : 'עם רמז. מחר אפשר לנסות שוב, בציור חדש, בלי רמזים — ולהגיע לרמה 3.'}</p></>)}
         </section>

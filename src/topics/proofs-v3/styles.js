@@ -151,6 +151,11 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-fold{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 10px;border:0;border-radius:14px;background:#f1f8f2;color:var(--ok);cursor:pointer;text-align:right}
 #root .pv3-fold b{color:var(--ok)}
 #root .pv3-fold .pv3-ic{width:16px;height:16px}
+#root .pv3-fold-sep{color:var(--ink3);font-weight:700}
+#root .pv3-fold .pv3-m{color:var(--ink2);font-weight:600}
+/* check 3 g9d #5, fix-list 32: a long claim / step wraps at its spaces instead of running under the reason chip */
+#root .pv3-claim .pv3-m{white-space:normal}
+#root .pv3-claim{overflow:visible}
 #root .pv3-row{scroll-margin-top:calc(var(--pv3-top,100px) + 56px);scroll-margin-bottom:calc(var(--pv3-thumb,140px) + 16px);display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:42px;padding:4px 8px;border-radius:14px}
 #root .pv3-row.is-active{background:#fff3e6}
 #root .pv3-row.is-strip:not(.is-active){background:#f8f5f0}
@@ -382,6 +387,10 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-row.is-carry .pv3-rchip{background:#ece6dc;color:var(--ink2)}
 #root .pv3-note-tb tr.is-carry td{color:var(--ink2);font-style:normal;background:#faf7f2}
 #root .pv3-note-work{display:block;margin-top:3px;font-size:.8rem;font-weight:500;color:var(--ink2);line-height:1.45}
+/* the work line is a row of its own across both columns (check 3 re-check: the chain
+   "∢KNM = ∢KLN + ∢LKN = 30° + 45° = 75°" in the claim cell squeezed the reasons to one word per line) */
+#root .pv3-note-tb tr.is-work td{padding-top:0;border-bottom:1px solid #f1ebe2}
+#root .pv3-note-tb tr.has-work td{border-bottom:0}
 #root .pv3-shape-note{margin:8px 0 0;font-size:.8rem;color:var(--ink2)}
 #root .pv3-val .pv3-mk-dim{stroke:#8a857c;fill:none;stroke-width:1.2}
 #root .pv3-draft{font-size:1.1rem;font-weight:800;letter-spacing:.02em}

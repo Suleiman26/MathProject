@@ -54,3 +54,11 @@ test('the ways to prove a parallelogram', () => {
   assert.ok(J('pgram-by-adjacent', PG, [v('DAB', a), v('ABC', 180 - a), v('BCD', a), v('CDA', 180 - a)]));
   assert.ok(!J('pgram-by-adjacent', PG, [v('DAB', a), v('ABC', 180 - a)]), 'all four angles are needed');
 });
+
+test('pgram-diags: AC = BD from a half of one known equal to a half of the other (check 3 g9d #8)', () => {
+  assert.ok(J('pgram-diags', eq('AC', 'BD'), [PG, eq('AO', 'DO')]), 'AO = DO → AC = 2·AO = 2·DO = BD');
+  assert.ok(J('pgram-diags', eq('BD', 'AC'), [PG, eq('OB', 'OC')]));
+  assert.ok(!J('pgram-diags', eq('AC', 'BD'), [PG]), 'nothing known about the halves');
+  assert.ok(!J('pgram-diags', eq('AC', 'BD'), [PG, eq('AO', 'OC')]), 'two halves of ONE diagonal say nothing about the other');
+  assert.ok(!J('pgram-diags', eq('AC', 'BD'), [eq('AO', 'DO')]), 'the parallelogram line is not written yet');
+});

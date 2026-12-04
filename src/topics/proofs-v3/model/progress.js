@@ -109,7 +109,8 @@ export function recordMaster(state, ch, { hints }, now = new Date().toISOString(
   const C = { ...before, masterAt: now, masterTries: (before.masterTries || 0) + 1 };
   const open = masterOpen(state, ch, now);
   if (!hints && open && !masterWaits(state, ch, now)) C.masterClean = true;
-  if (hints && open) C.masterHintAt = now;
+  // a student already at level 3 who practises with a hint keeps level 3 and never waits (check 3 g9d #4)
+  if (hints && open && !before.masterClean) C.masterHintAt = now;
   return { ...state, chapters: { ...state.chapters, [ch]: C } };
 }
 /** After a try with a hint, the master question counts again only from the next day. */

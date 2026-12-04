@@ -79,6 +79,37 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
   }, [open, solved]);
   const tool = toolOfCalc(q);
 
+  // the site keypad opens over the bottom of the screen: bring the drawing up under the top bar, so the numbers and the
+  // "?" stay in view while typing (check 3 g9b #14, g9c U7). Instant on purpose (iPhone Safari and animated scrolls).
+  const boardRef = useRef(null);
+  useEffect(() => {
+    if (typeof MutationObserver === 'undefined') return undefined;
+    const root = document.documentElement;
+    let was = root.classList.contains('kp-open'), t = 0;
+    const lift = () => {
+      const b = boardRef.current; if (!b) return;
+      const st = b.querySelector('.pv3-stage'), th = b.querySelector('.pv3-thumb'), top = document.querySelector('.pv3-top');
+      if (!st || !th) return;
+      const r = st.getBoundingClientRect(), tt = top ? top.getBoundingClientRect().bottom : 0;
+      if (r.bottom > th.getBoundingClientRect().top - 4 || r.top < tt) window.scrollBy(0, r.top - tt - 6);
+    };
+    const mo = new MutationObserver(() => {
+      const now = root.classList.contains('kp-open');
+      if (now && !was) { clearTimeout(t); t = setTimeout(lift, 120); }
+      was = now;
+    });
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return () => { mo.disconnect(); clearTimeout(t); };
+  }, []);
+  // a tap in the answer box puts the caret at the END of the number (check 3 g9c B2: the caret landed before "110",
+  // ⌫ did nothing and new digits went in front → "1100"); a selected number (after a wrong answer) stays selected
+  const caretEnd = () => {
+    const el = inputRef.current;
+    setTimeout(() => {
+      try { if (el && el.selectionStart === el.selectionEnd && el.selectionEnd !== el.value.length) el.setSelectionRange(el.value.length, el.value.length); } catch { /* old */ }
+    }, 0);
+  };
+
   // the site's phone keypad (src/components/Keypad.jsx) learns the verdict from the "mp:fb" event: wrong → it stays
   // open with the number selected; right → the field goes away and it closes
   const tell = (kind) => { try { window.dispatchEvent(new CustomEvent('mp:fb', { detail: { kind, el: inputRef.current } })); } catch { /* old */ } };
@@ -131,7 +162,7 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
   const canHint = !solved && (hint < 2 || open < steps.length);
 
   return (
-    <div className="pv3-board pv3-calc">
+    <div className="pv3-board pv3-calc" ref={boardRef}>
       {label && <p className="pv3-pill-label">{label}</p>}
       <section className="pv3-given" aria-label="נתון ומה מחשבים">
         <p className="pv3-given-t"><span className="pv3-tag is-given">נתון</span><MathText s={q.given} /></p>
@@ -170,7 +201,8 @@ export default function Calc({ q, R, label = null, mode = 'practice', before = [
             <label htmlFor={fieldId} className="pv3-answer-l">{q.of ? <MathText s={`${termText(q.of)} =`} /> : 'התשובה:'}</label>
             <span className="pv3-answer-box" dir="ltr">
               <input ref={inputRef} id={fieldId} className="pv3-answer-in" type="text" inputMode="decimal" enterKeyHint="done" autoComplete="off" autoCorrect="off" spellCheck={false}
-                value={val} onChange={(e) => { setVal(e.target.value); if (fb && fb.tone === 'warn') setFb(null); }} placeholder="?" />
+                value={val} onChange={(e) => { setVal(e.target.value); if (fb && fb.tone === 'warn') setFb(null); }} placeholder="?"
+                onPointerUp={caretEnd} onClick={caretEnd} onFocus={caretEnd} />
               {q.unit && <span className="pv3-answer-u" aria-hidden="true">{q.unit}</span>}
             </span>
           </form>

@@ -9,7 +9,8 @@
    pgram-sides        מקבילית → a pair of opposite sides equal (AB = DC), or a side's length from its opposite side
    pgram-angles       מקבילית → a pair of opposite angles equal (∢A = ∢C), or an angle's value from its opposite angle
    pgram-adjacent     מקבילית → ∢x = v° when the angle next to it (same side) is known: v = 180° − that angle
-   pgram-diags        מקבילית, the diagonals meet at O → AO = OC, BO = OD (or O אמצע AC / BD)
+   pgram-diags        מקבילית, the diagonals meet at O → AO = OC, BO = OD (or O אמצע AC / BD); and AC = BD once a half
+                      of one is known equal to a half of the other (AO = DO → AC = 2·AO = 2·DO = BD)
    pgram-by-sides     משפט הפוך: both pairs of opposite sides known equal → מקבילית
    pgram-by-pair      משפט הפוך: one pair of opposite sides known equal AND known parallel → מקבילית
    pgram-by-diags     משפט הפוך: the diagonals meet at O, and O is known to be the middle of both → מקבילית
@@ -74,7 +75,14 @@ export default {
   },
   'pgram-diags': (c, known, fig, facts, h) => pgrams(known, fig).some((q) => {
     const O = meetOf(fig, q);
-    return !!O && [q[0] + q[2], q[1] + q[3]].some((s) => halvesClaim(c, fig, O, s, h));
+    if (!O) return false;
+    if ([q[0] + q[2], q[1] + q[3]].some((s) => halvesClaim(c, fig, O, s, h))) return true;
+    // the diagonals cut each other in half, so a half of one known equal to a half of the other gives AC = BD
+    // (AO = DO → AC = 2·AO = 2·DO = BD; check 3 g9d #8 — the line a teacher wants before "מקבילית … היא מלבן")
+    if (!h.same(c, segEq(q[0] + q[2], q[1] + q[3]), fig)) return false;
+    const H1 = [segKey(q[0] + O), segKey(O + q[2])], H2 = [segKey(q[1] + O), segKey(O + q[3])];
+    return known.some((k) => k.k === 'eq' && k.x.t === 'seg' && k.y.t === 'seg'
+      && ((H1.includes(segKey(k.x.p)) && H2.includes(segKey(k.y.p))) || (H2.includes(segKey(k.x.p)) && H1.includes(segKey(k.y.p)))));
   }),
 
   'pgram-by-sides': (c, known, fig, facts, h) => {

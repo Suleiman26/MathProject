@@ -4,7 +4,8 @@
    calculations), no proof of the area theorem.
      1 מיחס הדמיון ליחס השטחים · 2 מיחס השטחים ליחס הדמיון · 3 דמיון בתוך משולש: שטח הטרפז
    "כמו במבחן" is the usual school question: part א proves the similarity with ז.ז (grade 8 ch.5, a real proof the
-   student can do), part ב calculates an area. The master question does the same on a new drawing (the "bow tie").
+   student can do), part ב calculates an area. The master question is a new setting (check 3 U2: not the bow tie of
+   lesson 3 again): the altitude to the hypotenuse of a right triangle, △ACD ∼ △ABC, then the area of the other part.
    Cards: reuses grade 8 ch.5 (content/g8/similarity.js: sim-def, aa, sim-ratio) and adds ONE card, sim-area = N3 [ת]
    word for word ("היחס בין שטחם של שני משולשים דומים הוא ריבועו של יחס הדמיון ביניהם.") — official, not unofficial.
 
@@ -16,7 +17,7 @@
    1 unit = 1). Answers that are sides keep `of` (checked by the shared test too).
    No "²", no decimals, no parentheses inside maths in the texts (the RTL maths islands would split them): "3 · 3 = 9". */
 import { figure, turned } from '../../model/figure.js';
-import { eq, ang, seg, sim, ratio, par, on, val, area } from '../../model/claims.js';
+import { eq, ang, seg, sim, ratio, par, perp, on, val, area } from '../../model/claims.js';
 
 /* ── drawing helpers (maths coordinates, y up) ────────────────────────── */
 const DEG = Math.PI / 180;
@@ -137,7 +138,7 @@ const L2 = {
         { text: 'EF = 4 · 5/2 = 10', claim: val(seg('EF'), 10) },
       ],
       look: ['BC', 'EF'], lookAsk: 'קודם מקצרים את 75/12. איזה מספר כפול עצמו נותן את המונה, ואיזה את המכנה?', tool: 'sim-area',
-      wrong: { 25: 'כפלתם ביחס השטחים. לצלעות צריך את יחס הדמיון: 5/2.', 6.25: 'כפלתם ביחס השטחים. לצלעות צריך את יחס הדמיון: 5/2.' } },
+      wrong: { 25: 'כפלתם ביחס השטחים. לצלעות צריך את יחס הדמיון: 5/2.', 6.25: 'זה יחס השטחים עצמו. לצלעות צריך את יחס הדמיון 5/2: EF = 4 · 5/2.' } },
     { kind: 'num', id: 'o-k2', fig: V2, given: '△KLM ∼ △PQR. השטח של △KLM הוא 18, השטח של △PQR הוא 8, ו־KL = 9.',
       facts: [sim('KLM', 'PQR'), val(seg('KL'), 9), val(area('KLM'), 18), val(area('PQR'), 8)], areas: { given: { KLM: 18, PQR: 8 } },
       ask: 'חשבו את PQ.', of: seg('PQ'), answer: 6, unit: '',
@@ -269,45 +270,45 @@ const EXAM = {
       wrong: { 75: 'זה השטח של כל △ABC. הטרפז הוא בלי △ADE.', 18: 'יחס הדמיון הוא AB/AD = 10/4, לא DB/AD.', 30: 'כפלתם רק ביחס הדמיון. בשטח: 5/2 · 5/2.' } },
   ],
 };
-// master: the bow tie. OA = 4, ∢AOB = 110°, OB · sin 110° = 6 (S△AOB = 12); the far side 5/2 times bigger (S△DOC = 75)
-/** Part ב with other numbers: AO = ao, OD = od (a whole number k times AO), S△AOB = s → S△DOC = s·k². */
-const masterCalc = (ao, od, s) => {
-  const k = od / ao;
+// master: a right triangle (∢ACB = 90°) and the altitude CD to the hypotenuse. Lengths true (1 unit = 1): legs ac, bc,
+// AB = ab, so AD = ac · ac / ab and CD = ac · bc / ab. △ACD ∼ △ABC (∢A common, two right angles); part ב: S△BCD.
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+/** The drawing for legs AC = ac, BC = bc (hypotenuse ab). */
+const rightFig = (ac, bc, ab) => {
+  const ad = (ac * ac) / ab, cd = (ac * bc) / ab;
+  return figure({ points: { A: [0, 0], D: [ad, 0], B: [ab, 0], C: [ad, cd] }, draw: ['ADB', 'AC', 'CB', 'CD'], tris: ['ACD', 'ABC'], long: ['AB'] });
+};
+/** Part ב with these numbers: S△ABC = ac · bc / 2, the ratio AC/AB = p/q → S△ACD = S · p·p / q·q, S△BCD = the rest. */
+const masterCalc = (ac, bc, ab) => {
+  const S = (ac * bc) / 2, g = gcd(ac, ab), p = ac / g, q = ab / g, small = (S * p * p) / (q * q), ans = S - small, once = (S * p) / q;
   return {
-    given: `AO = ${ao}, OD = ${od}, והשטח של △AOB הוא ${s}.`, facts: [val(seg('AO'), ao), val(seg('OD'), od), val(area('AOB'), s)],
-    areas: { given: { AOB: s }, answer: ['DOC'] }, answer: s * k * k,
-    wrong: { [s * k]: `כפלתם רק ביחס הדמיון. בשטח: ${k} · ${k}.`, [s + od - ao]: 'במשולשים דומים לא מוסיפים — כופלים ביחס השטחים.' },
+    given: `AC = ${ac}, AB = ${ab}, והשטח של △ABC הוא ${S}.`, facts: [val(seg('AC'), ac), val(seg('AB'), ab), val(area('ABC'), S)],
+    areas: { given: { ABC: S }, answer: ['ABC', '-ACD'] }, answer: ans,
+    wrong: { [small]: 'זה השטח של △ACD. △BCD הוא מה שנשאר מ־△ABC.', [once]: `כפלתם רק ביחס הדמיון. בשטח: ${p}/${q} · ${p}/${q}.`, [S - once]: `יחס השטחים הוא ${p}/${q} · ${p}/${q}, לא ${p}/${q}.` },
     steps: [
-      { text: 'לפי סעיף א: △AOB ∼ △DOC', claim: sim('AOB', 'DOC'), reason: 'aa' },
-      { text: `AO ו־DO צלעות מתאימות: יחס הדמיון ${od}/${ao} = ${k}`, claim: ratio([['DO', 'AO'], ['CO', 'BO']]), reason: 'sim-ratio' },
-      { text: `יחס השטחים: ${k} · ${k} = ${k * k}`, reason: 'sim-area' },
-      { text: `S△DOC = ${s} · ${k * k} = ${s * k * k}`, claim: val(area('DOC'), s * k * k) },
+      { text: 'לפי סעיף א: △ACD ∼ △ABC', claim: sim('ACD', 'ABC'), reason: 'aa' },
+      { text: `AC ו־AB צלעות מתאימות: יחס הדמיון AC/AB = ${ac}/${ab} = ${p}/${q}`, claim: ratio([['AC', 'AB'], ['CD', 'BC']]), reason: 'sim-ratio' },
+      { text: `יחס השטחים: ${p}/${q} · ${p}/${q} = ${p * p}/${q * q}`, reason: 'sim-area' },
+      { text: `S△ACD = ${S} · ${p * p}/${q * q} = ${small}`, claim: val(area('ACD'), small) },
+      { text: `S△BCD = ${S} − ${small} = ${ans}` },
     ],
   };
 };
 const MASTER = {
-  id: 'master', theorem: 'aa', fig: bow(4, 6 / Math.sin(110 * DEG), 2.5, 200, 90),
-  variants: [{ fig: bow(3, 8 / Math.sin(110 * DEG), 2, 200, 90), parts: { ב: masterCalc(3, 6, 12) } }, { fig: bow(5, 4 / Math.sin(110 * DEG), 3, 200, 90), parts: { ב: masterCalc(5, 15, 10) } }],
-  given: 'AB ∥ CD. הקטעים AD ו־BC נחתכים בנקודה O.',
-  facts: [par('AB', 'CD'), on('O', 'AD'), on('O', 'BC')], plan: 'זוויות קדקודיות + זוויות מתחלפות ← ז.ז ← יחס השטחים',
+  id: 'master', theorem: 'aa', fig: rightFig(15, 20, 25),
+  variants: [{ fig: rightFig(20, 15, 25), parts: { ב: masterCalc(20, 15, 25) } }, { fig: rightFig(30, 40, 50), parts: { ב: masterCalc(30, 40, 50) } }],
+  given: 'במשולש ABC: ∢ACB = 90°. CD ⊥ AB (D על AB).',
+  facts: [perp('AC', 'BC'), perp('CD', 'AB'), on('D', 'AB')], plan: 'זווית משותפת + שתי זוויות ישרות ← ז.ז ← יחס השטחים ← מה שנשאר',
   parts: [
-    { label: 'א', goal: sim('AOB', 'DOC'), rows: [
-      { claim: eq(ang('AOB'), ang('DOC')), reason: 'vertical' },
-      { claim: eq(ang('BAO'), ang('CDO')), reason: 'alternate', why: 'AB ∥ CD, ו־AD חותך את שניהם: ∢BAD ו־∢CDA מתחלפות.' },
-      { claim: sim('AOB', 'DOC'), reason: 'aa', reasonChips: ['aa', 'sim-def', 'given'], why: 'שני זוגות של זוויות שוות — ז.ז. A מתאים ל־D, ו־B ל־C.',
-        claimChips: [sim('AOB', 'DOC'), sim('AOB', 'COD'), sim('AOB', 'ODC')] },
+    { label: 'א', goal: sim('ACD', 'ABC'), rows: [
+      { claim: eq(ang('CAD'), ang('BAC')), reason: 'common-angle', why: '∢A היא זווית בשני המשולשים: ACD ו־ABC (D על AB).' },
+      { claim: eq(ang('ADC'), ang('ACB'), 90), reason: 'perp-def', why: 'CD ⊥ AB ו־AC ⊥ BC: שתי הזוויות ישרות.' },
+      { claim: sim('ACD', 'ABC'), reason: 'aa', reasonChips: ['aa', 'sim-def', 'given'], why: 'שני זוגות של זוויות שוות — ז.ז. C מתאים ל־B, ו־D ל־C.',
+        claimChips: [sim('ACD', 'ABC'), sim('ACD', 'ACB'), sim('ACD', 'BAC')] },
     ] },
-    { label: 'ב', kind: 'num', given: 'AO = 4, OD = 10, והשטח של △AOB הוא 12.', facts: [val(seg('AO'), 4), val(seg('OD'), 10), val(area('AOB'), 12)],
-      areas: { given: { AOB: 12 }, answer: ['DOC'] },
-      ask: 'חשבו את השטח של △DOC.', of: area('DOC'), answer: 75, unit: '',
-      steps: [
-        { text: 'לפי סעיף א: △AOB ∼ △DOC', claim: sim('AOB', 'DOC'), reason: 'aa' },
-        { text: 'AO ו־DO צלעות מתאימות: יחס הדמיון 10/4 = 5/2', claim: ratio([['DO', 'AO'], ['CO', 'BO']]), reason: 'sim-ratio' },
-        { text: 'יחס השטחים: 5/2 · 5/2 = 25/4', reason: 'sim-area' },
-        { text: 'S△DOC = 12 · 25/4 = 75' },
-      ],
-      look: ['AO', 'OD'], lookAsk: 'איזו צלע של △DOC מתאימה ל־AO? מה יחס הדמיון?', tool: 'sim-area',
-      wrong: { 30: 'כפלתם רק ביחס הדמיון. בשטח: 5/2 · 5/2.', 18: 'במשולשים דומים לא מוסיפים — כופלים ביחס השטחים.' } },
+    { label: 'ב', kind: 'num', ...masterCalc(15, 20, 25),
+      ask: 'חשבו את השטח של △BCD.', of: area('BCD'), unit: '',
+      look: ['AC', 'AB'], lookAsk: 'קודם: מה יחס הדמיון בין △ACD ל־△ABC, ומה השטח של △ACD? ואז: איזה חלק של △ABC נשאר?', tool: 'sim-area' },
   ],
 };
 
@@ -320,13 +321,13 @@ const MEMORY = [
     why: 'ריבוע = המספר כפול עצמו. יחס דמיון 2 ← יחס שטחים 4.' },
   { id: 'm-area-3', theorem: 'sim-area', kind: 'follows', q: 'יחס השטחים של שני משולשים דומים הוא 25. מה יחס הדמיון?', choices: ['5', '25', '50'], answer: 0,
     why: '5 · 5 = 25.' },
-  { id: 'm-area-4', theorem: 'sim-area', kind: 'enough', q: 'צלע אחת במשולש ארוכה פי 3 מצלע במשולש אחר, ולא ידוע שהמשולשים דומים. האם השטח בטוח גדול פי 9?', choices: ['לא בהכרח', 'כן'], answer: 0,
+  { id: 'm-area-4', theorem: 'sim-area', kind: 'enough', q: 'צלע אחת במשולש ארוכה פי 3 מצלע במשולש אחר, ולא ידוע שהמשולשים דומים. האם השטח בטוח גדול פי 9?', choices: ['כן', 'לא בהכרח'], answer: 1,
     why: 'המשפט רק על משולשים דומים. בלי דמיון — אי אפשר לדעת.' },
 ];
 
 export default {
   id: 'g9-area-ratio', grade: 9, n: 11, name: 'דמיון: יחס שטחים', when: 'מאי', months: [5],
-  reasons: ['given', 'common-angle', 'vertical', 'alternate', 'corresponding', 'aa', 'sim-def', 'sim-ratio', 'sim-area'],
+  reasons: ['given', 'common-angle', 'vertical', 'alternate', 'corresponding', 'perp-def', 'aa', 'sim-def', 'sim-ratio', 'sim-area'],
   cards: ['sim-area', 'sim-ratio', 'aa', 'sim-def'],
   theorems: CARDS,
   lessons: [L1, L2, L3],
