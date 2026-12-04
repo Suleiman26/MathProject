@@ -4,6 +4,7 @@
    `node --test src/topics/proofs-v3/content/content.test.mjs`. */
 import intro from './g8/intro.js';
 import congruence from './g8/congruence.js';
+import exterior from './g8/exterior.js';
 import isosceles from './g8/isosceles.js';
 import { reasonIndex } from '../model/reasons.js';
 
@@ -15,7 +16,7 @@ export const GRADES = {
     chapters: [
       intro,
       congruence,
-      soon(8, 3, 'זווית חיצונית למשולש', 'מרץ', [3]),
+      exterior,
       isosceles,
       soon(8, 5, 'דמיון משולשים', 'מרץ–אפריל', [3, 4]),
     ],
