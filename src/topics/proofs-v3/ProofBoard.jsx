@@ -555,7 +555,12 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
                     const r = all[i], rid = chosen[i] || r.reason, c = R[rid];
                     // the work behind a one-line theorem (two sums for "זווית חיצונית"): what a teacher wants to see
                     const work = rid === r.reason ? r.work : r.by && r.by[rid] && r.by[rid].work;
-                    return <tr key={i} className={autoLines.includes(i) ? 'is-carry' : undefined}><td><Claim c={r.claim} />{work && <span className="pv3-note-work"><MathText s={work} /></span>}</td><td><b>{c.short}</b>{c.group !== 'written' && <span className="pv3-note-full"><MathText s={reasonFull(rid, r.claim, R)} /></span>}</td></tr>;
+                    return (
+                      <React.Fragment key={i}>
+                        <tr className={`${autoLines.includes(i) ? 'is-carry' : ''}${work ? ' has-work' : ''}`.trim() || undefined}><td><Claim c={r.claim} /></td><td><b>{c.short}</b>{c.group !== 'written' && <span className="pv3-note-full"><MathText s={reasonFull(rid, r.claim, R)} /></span>}</td></tr>
+                        {work && <tr className="is-work"><td colSpan={2}><span className="pv3-note-work"><MathText s={work} /></span></td></tr>}
+                      </React.Fragment>
+                    );
                   })}
                 </tbody>
               </table>

@@ -387,6 +387,10 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-row.is-carry .pv3-rchip{background:#ece6dc;color:var(--ink2)}
 #root .pv3-note-tb tr.is-carry td{color:var(--ink2);font-style:normal;background:#faf7f2}
 #root .pv3-note-work{display:block;margin-top:3px;font-size:.8rem;font-weight:500;color:var(--ink2);line-height:1.45}
+/* the work line is a row of its own across both columns (check 3 re-check: the chain
+   "∢KNM = ∢KLN + ∢LKN = 30° + 45° = 75°" in the claim cell squeezed the reasons to one word per line) */
+#root .pv3-note-tb tr.is-work td{padding-top:0;border-bottom:1px solid #f1ebe2}
+#root .pv3-note-tb tr.has-work td{border-bottom:0}
 #root .pv3-shape-note{margin:8px 0 0;font-size:.8rem;color:var(--ink2)}
 #root .pv3-val .pv3-mk-dim{stroke:#8a857c;fill:none;stroke-width:1.2}
 #root .pv3-draft{font-size:1.1rem;font-weight:800;letter-spacing:.02em}
