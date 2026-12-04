@@ -17,7 +17,7 @@ import { GRADES, BUILT, R } from './index.js';
 import { text, same, key, KINDS } from '../model/claims.js';
 import { holds, lookalikes, crowded } from '../model/geo-check.js';
 import { justifies, congConditions } from '../model/logic.js';
-import { stagesOf, rowsOf, finalGoal, whyOf, claimChipsOf, reasonChipsOf, askOf, planOf, marksFor, knownFor } from '../model/problem.js';
+import { stagesOf, rowsOf, finalGoal, whyOf, claimChipsOf, reasonChipsOf, askOf, planOf, marksFor, knownFor, tryOf } from '../model/problem.js';
 import { angKey, segKey } from '../../proofs/core.js';
 import { measure } from '../model/geo-check.js';
 import { isCalc, examParts, UNITS, TOL, valuesOfCalc } from '../model/calc.js';
@@ -37,7 +37,7 @@ function checkClaim(F, where, c, fig) {
   if (!F.need(c && KINDS.includes(c.k), where, `not a claim (${JSON.stringify(c)})`)) return false;
   const t = safe(() => text(c));
   if (!F.need(typeof t === 'string', where, `its text cannot be built: ${t && t.message}`)) return false;
-  const letters = new Set(t.replace(/[^A-Z]/g, ''));
+  const letters = new Set(t.replace(/S(?=△)/g, '').replace(/[^A-Z]/g, ''));   // "S△ABC" = an area: S is not a point
   for (const q of letters) if (!F.need(fig.points[q], where, `"${t}" names the point ${q}, which is not in the drawing`)) return false;
   const k = safe(() => key(c, fig));
   return F.need(typeof k === 'string', where, `"${t}": ${k && k.message}`);
@@ -171,7 +171,7 @@ function checkCalc(F, where, q, RR = R) {
     if (checkClaim(F, w, m, fig)) F.need(truthOf(fig, m), w, `the mark "${text(m)}" is NOT true on the drawing`);
   }
   if (q.of) {
-    const t = q.of.t === 'seg' ? q.of.p : `∢${q.of.p}`;
+    const t = q.of.t === 'seg' ? q.of.p : q.of.t === 'area' ? `S${q.of.p}` : `∢${q.of.p}`;
     const m = safe(() => measure(fig, q.of));
     if (F.need(typeof m === 'number', where, `cannot measure ${t} on the drawing: ${m && m.message}`)) {
       F.need(Math.abs(m - q.answer) < 1e-6 * Math.max(1, Math.abs(q.answer)), where, `the answer ${q.answer} is not ${t} on the drawing (it measures ${+m.toFixed(4)}${fig.scale ? '' : ' — give figure() a `scale` when lengths are numbers'})`);
@@ -298,6 +298,23 @@ for (const ch of BUILT) {
       } else {
         checkProblem(F, `${W} › ${name}`, p, ch, { tap: true, step: name });
         F.need(stagesOf(p).length === 2, `${W} › ${name}`, 'כמו במבחן has two parts (stages: סעיף א, סעיף ב — or parts)');
+      }
+    }
+    // every later try (fix round 2): a new drawing, and the author's other numbers (`variants`) — all of it true
+    for (const [name, p] of noExam ? [] : [['exam', ch.exam], ['master', ch.master]]) {
+      if (!p) continue;
+      const n = Math.max(2, (p.variants || []).length);
+      for (let k = 1; k <= n; k++) {
+        const v = safe(() => tryOf(p, k), null);
+        if (!F.need(v && v.fig, `${W} › ${name} try ${k}`, 'the new drawing cannot be built')) continue;
+        for (const sg of safe(() => examParts(v), [])) {
+          if (sg.kind === 'proof') checkProblem(F, `${W} › ${name} try ${k}`, sg.problem, ch, { tap: true, step: name });
+          else checkCalc(F, `${W} › ${name} try ${k} › ${sg.label}`, sg.q);
+        }
+        if (p.variants && k <= p.variants.length) {
+          const a = examParts(p).find((x) => x.kind === 'num'), b = examParts(v).find((x) => x.kind === 'num');
+          if (a && b) F.need(a.q.answer !== b.q.answer, `${W} › ${name} try ${k}`, 'the other numbers give the same answer — pick numbers with a new answer');
+        }
       }
     }
     if (!noExam) F.need(ch.exam !== null && ch.master !== null, W, 'exam and master go together: both, or both null');

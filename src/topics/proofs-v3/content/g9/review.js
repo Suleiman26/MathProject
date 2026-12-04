@@ -247,7 +247,7 @@ const L2 = {
 // exam: isosceles ABC, AD the median to the base, E on AD (two triangles only: ABE and ACE)
 const EXAM = {
   id: 'exam', dir: 'use',
-  fig: figure({ points: { A: [0, 7.5], B: [-4.2, 0], C: [4.2, 0], D: [0, 0], E: [0, 1.5] }, draw: ['AB', 'AC', 'BDC', 'AED', 'BE', 'CE'], tris: ['ABE', 'ACE'], long: ['AD'] }),
+  fig: figure({ points: { A: [0, 7.5], B: [-4.2, 0], C: [4.2, 0], D: [0, 0], E: [0, 3] }, draw: ['AB', 'AC', 'BDC', 'AED', 'BE', 'CE'], tris: ['ABE', 'ACE'], long: ['AD'] }),
   given: '△ABC שווה שוקיים (AB = AC). AD תיכון לבסיס BC, ו־E נקודה על AD.',
   facts: [ISO('ABC', 'A'), eq('AB', 'AC'), median('AD', 'ABC'), on('E', 'AD')],
   goal: ISO('EBC', 'E'),

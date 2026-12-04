@@ -176,7 +176,7 @@ const L2 = {
   example: {
     whyRow: 1, whyChoices: ['iso-apex', 'bisector'],
     problem: {
-      id: 'h-ex', fig: APEX(6.5, 4), given: 'AB = AC. D על BC, ו־AD חוצה את ∢BAC.',
+      id: 'h-ex', theorem: 'iso-apex', fig: APEX(6.5, 4), given: 'AB = AC. D על BC, ו־AD חוצה את ∢BAC.',
       facts: [eq('AB', 'AC'), bis('AD', 'BAC'), on('D', 'BC')], goal: eq(ang('ADB'), ang('ADC'), 90),
       plan: 'שווה שוקיים + חוצה זווית הראש ← AD גם גובה ← זוויות ישרות',
       rows: [
@@ -194,14 +194,14 @@ const L2 = {
       counter: { fig: ONE(SA, SB, SC, SB_D), marks: [bis('AD', 'BAC')], note: 'AD חוצה את ∢A, אבל AB ≠ AC — ו־BD יוצא קצר בהרבה מ־DC: AD לא תיכון.' } },
   ],
   complete: [
-    { id: 'h-c1', fig: APEX(7, 3.5), given: 'AB = AC ו־AD תיכון לצלע BC.', facts: [eq('AB', 'AC'), median('AD', 'ABC')], goal: eq(ang('BAD'), ang('CAD')),
+    { id: 'h-c1', theorem: 'iso-apex', fig: APEX(7, 3.5), given: 'AB = AC ו־AD תיכון לצלע BC.', facts: [eq('AB', 'AC'), median('AD', 'ABC')], goal: eq(ang('BAD'), ang('CAD')),
       plan: 'שווה שוקיים + תיכון לבסיס ← AD גם חוצה זווית ← שתי זוויות שוות',
       rows: [
         { claim: eq('AB', 'AC'), reason: 'given' },
         { claim: bis('AD', 'BAC'), reason: 'iso-apex', reasonChips: ['iso-apex', 'median', 'given'], why: 'AB = AC ו־AD תיכון לבסיס. במשולש שווה שוקיים התיכון לבסיס הוא גם חוצה זווית הראש.', ask: 'המשולש שווה שוקיים, ו־AD תיכון לבסיס. מה עוד הוא?' },
         { claim: eq(ang('BAD'), ang('CAD')), reason: 'bisector', reasonChips: ['bisector', 'iso-apex', 'median'], why: 'AD חוצה את ∢BAC, ולכן שתי הזוויות שוות.', ask: 'מה כבר הוכחנו על AD?' },
       ] },
-    { id: 'h-c2', fig: APEX(6, 4.5), given: 'AB = AC ו־AD גובה לצלע BC.', facts: [eq('AB', 'AC'), alt('AD', 'ABC')], goal: eq('BD', 'DC'),
+    { id: 'h-c2', theorem: 'iso-apex', fig: APEX(6, 4.5), given: 'AB = AC ו־AD גובה לצלע BC.', facts: [eq('AB', 'AC'), alt('AD', 'ABC')], goal: eq('BD', 'DC'),
       plan: 'שווה שוקיים + גובה לבסיס ← AD גם תיכון ← BD = DC',
       rows: [
         { claim: eq('AB', 'AC'), reason: 'given' },
@@ -211,21 +211,21 @@ const L2 = {
       ] },
   ],
   alone: [
-    { id: 'h-a1', fig: figure({ points: { K: [-6, 0], L: [0, 4], M: [0, -4], N: [0, 0] }, draw: ['KL', 'KM', 'LNM', 'KN'], tris: ['KLN', 'KMN'] }),
+    { id: 'h-a1', theorem: 'iso-apex', fig: figure({ points: { K: [-6, 0], L: [0, 4], M: [0, -4], N: [0, 0] }, draw: ['KL', 'KM', 'LNM', 'KN'], tris: ['KLN', 'KMN'] }),
       given: 'KL = KM. N על LM, ו־KN חוצה את ∢LKM.', facts: [eq('KL', 'KM'), bis('KN', 'LKM'), on('N', 'LM')], goal: eq('LN', 'NM'),
       rows: [
         { claim: median('KN', 'KLM'), reason: 'iso-apex', why: 'KL = KM, ו־KN חוצה את זווית הראש: במשולש שווה שוקיים הוא גם התיכון לבסיס.', ask: 'KL = KM ו־KN חוצה את זווית הראש. מה עוד הוא KN?',
           claimChips: [median('KN', 'KLM'), eq('LN', 'NM'), eq('KN', 'LM')] },
         { claim: eq('LN', 'NM'), reason: 'median', why: 'KN תיכון, ולכן N אמצע LM: LN = NM.', ask: 'מה כבר הוכחנו על KN?' },
       ] },
-    { id: 'h-a2', fig: turned(APEX(6.5, 4, 0, 'PRST'), 180), given: '△PRS שווה שוקיים (PR = PS), ו־PT גובה לצלע RS.',
+    { id: 'h-a2', theorem: 'iso-apex', fig: turned(APEX(6.5, 4, 0, 'PRST'), 180), given: '△PRS שווה שוקיים (PR = PS), ו־PT גובה לצלע RS.',
       facts: [ISO('PRS', 'P'), eq('PR', 'PS'), alt('PT', 'PRS')], goal: eq(ang('RPT'), ang('SPT')),
       rows: [
         { claim: bis('PT', 'RPS'), reason: 'iso-apex', why: 'במשולש שווה שוקיים הגובה לבסיס הוא גם חוצה זווית הראש.', ask: '△PRS שווה שוקיים ו־PT גובה לבסיס. מה עוד הוא PT?',
           claimChips: [bis('PT', 'RPS'), eq(ang('RPT'), ang('SPT')), eq('RT', 'PT')] },
         { claim: eq(ang('RPT'), ang('SPT')), reason: 'bisector', why: 'PT חוצה את ∢RPS, ולכן שתי הזוויות שוות.', ask: 'מה כבר הוכחנו על PT?' },
       ] },
-    { id: 'h-a3', fig: turned(APEX(7.5, 3, 0, 'ABCM'), -30), given: 'AB = AC ו־AM תיכון לצלע BC.', facts: [eq('AB', 'AC'), median('AM', 'ABC')], goal: eq(ang('AMB'), ang('AMC'), 90),
+    { id: 'h-a3', theorem: 'iso-apex', fig: turned(APEX(7.5, 3, 0, 'ABCM'), -30), given: 'AB = AC ו־AM תיכון לצלע BC.', facts: [eq('AB', 'AC'), median('AM', 'ABC')], goal: eq(ang('AMB'), ang('AMC'), 90),
       rows: [
         { claim: alt('AM', 'ABC'), reason: 'iso-apex', why: 'AB = AC ו־AM תיכון לבסיס: במשולש שווה שוקיים הוא גם הגובה לבסיס.', ask: 'AB = AC ו־AM תיכון לבסיס. מה עוד הוא AM?',
           claimChips: [alt('AM', 'ABC'), eq(ang('AMB'), ang('AMC'), 90), eq('AM', 'BC')] },
@@ -241,7 +241,7 @@ const L3 = {
   example: {
     whyRow: 1, whyChoices: ['iso-conv-angles', 'iso-base-angles'],
     problem: {
-      id: 'v-ex', fig: APEX(5.5, 4.5), given: '∢ABC = ∢ACB. D על BC, ו־AD חוצה את ∢BAC.', facts: [eq(ang('ABC'), ang('ACB')), bis('AD', 'BAC'), on('D', 'BC')], goal: eq('BD', 'DC'),
+      id: 'v-ex', theorem: 'iso-conv-angles', fig: APEX(5.5, 4.5), given: '∢ABC = ∢ACB. D על BC, ו־AD חוצה את ∢BAC.', facts: [eq(ang('ABC'), ang('ACB')), bis('AD', 'BAC'), on('D', 'BC')], goal: eq('BD', 'DC'),
       plan: 'שתי זוויות שוות ← שווה שוקיים ← חוצה זווית הראש הוא גם תיכון ← BD = DC',
       rows: [
         { claim: eq(ang('ABC'), ang('ACB')), reason: 'given', why: 'כתוב בנתון: שתי זוויות במשולש ABC שוות.' },
@@ -261,14 +261,14 @@ const L3 = {
       counter: { fig: ONE(SA, SB, SC, SM_D), marks: [median('AD', 'ABC')], note: 'BD = DC, אבל AB ו־AC שונות מאוד: המשולש לא שווה שוקיים.' } },
   ],
   complete: [
-    { id: 'v-c1', fig: APEX(5, 6), given: 'AD תיכון לצלע BC ו־AD גובה לצלע BC.', facts: [median('AD', 'ABC'), alt('AD', 'ABC')], goal: eq(ang('B'), ang('C')),
+    { id: 'v-c1', theorem: 'iso-conv-med-alt', fig: APEX(5, 6), given: 'AD תיכון לצלע BC ו־AD גובה לצלע BC.', facts: [median('AD', 'ABC'), alt('AD', 'ABC')], goal: eq(ang('B'), ang('C')),
       plan: 'תיכון + גובה ← שווה שוקיים ← זוויות הבסיס שוות',
       rows: [
         { claim: ISO('ABC', 'A'), reason: 'iso-conv-med-alt', reasonChips: ['iso-conv-med-alt', 'iso-conv-bis-alt', 'iso-apex'], look: ['AD'],
           why: 'AD הוא גם תיכון וגם גובה: משולש שבו תיכון מתלכד עם גובה הוא שווה שוקיים.', ask: 'מה ידוע על AD? הוא שני דברים יחד.' },
         { claim: eq(ang('B'), ang('C')), reason: 'iso-base-angles', reasonChips: ['iso-base-angles', 'iso-conv-angles', 'given'], why: '△ABC שווה שוקיים (הראש A), ולכן זוויות הבסיס ∢B ו־∢C שוות.' },
       ] },
-    { id: 'v-c2', fig: TWO(6, 6.5, 2.5), given: 'D ו־E על BC, כך ש־BD = CE, AD = AE ו־∢ADB = ∢AEC.',
+    { id: 'v-c2', theorem: 'iso-conv-angles', fig: TWO(6, 6.5, 2.5), given: 'D ו־E על BC, כך ש־BD = CE, AD = AE ו־∢ADB = ∢AEC.',
       facts: [on('D', 'BC'), on('E', 'BC'), eq('BD', 'CE'), eq('AD', 'AE'), eq(ang('ADB'), ang('AEC'))], goal: ISO('ABC', 'A'),
       plan: 'חפיפה (צ.ז.צ) ← זוויות מתאימות ← שתי זוויות שוות ← שווה שוקיים',
       rows: [
@@ -282,20 +282,20 @@ const L3 = {
       ] },
   ],
   alone: [
-    { id: 'v-a1', fig: turned(TRI([[0, 7], [-3, 0], [3, 0]], 'KLM'), 150), given: '∢KLM = ∢KML.', facts: [eq(ang('KLM'), ang('KML'))], goal: eq('KL', 'KM'),
+    { id: 'v-a1', theorem: 'iso-conv-angles', fig: turned(TRI([[0, 7], [-3, 0], [3, 0]], 'KLM'), 150), given: '∢KLM = ∢KML.', facts: [eq(ang('KLM'), ang('KML'))], goal: eq('KL', 'KM'),
       rows: [
         { claim: ISO('KLM', 'K'), reason: 'iso-conv-angles', why: 'שתי זוויות במשולש שוות, ולכן הוא שווה שוקיים. הזוויות השוות ליד LM, ולכן K הוא הראש.', look: ['∢KLM', '∢KML'],
           ask: 'מה כתוב בנתון על הזוויות של △KLM?', claimChips: [ISO('KLM', 'K'), eq('KL', 'KM'), eq('LM', 'KM')] },
         { claim: eq('KL', 'KM'), reason: 'iso-def', why: 'במשולש שווה שוקיים השוקיים שוות: KL = KM.', ask: 'מה אומרת ההגדרה של משולש שווה שוקיים? מהן השוקיים כאן?' },
       ] },
-    { id: 'v-a2', fig: figure({ points: { P: [0, 0], R: [-4, 6], S: [4, 6], T: [0, 6] }, draw: ['PR', 'PS', 'RTS', 'PT'], tris: ['PRT', 'PST'] }),
+    { id: 'v-a2', theorem: 'iso-conv-med-alt', fig: figure({ points: { P: [0, 0], R: [-4, 6], S: [4, 6], T: [0, 6] }, draw: ['PR', 'PS', 'RTS', 'PT'], tris: ['PRT', 'PST'] }),
       given: 'PT תיכון לצלע RS ו־PT גובה לצלע RS.', facts: [median('PT', 'PRS'), alt('PT', 'PRS')], goal: eq(ang('PRS'), ang('PSR')),
       rows: [
         { claim: ISO('PRS', 'P'), reason: 'iso-conv-med-alt', why: 'PT הוא גם תיכון וגם גובה: משולש שבו תיכון מתלכד עם גובה הוא שווה שוקיים.', look: ['PT'],
           ask: 'מה ידוע על PT? הוא שני דברים יחד.', claimChips: [ISO('PRS', 'P'), ISO('PRT', 'T'), eq('PR', 'RS')] },
         { claim: eq(ang('PRS'), ang('PSR')), reason: 'iso-base-angles', why: '△PRS שווה שוקיים (הראש P), ולכן זוויות הבסיס ∢PRS ו־∢PSR שוות.' },
       ] },
-    { id: 'v-a3', fig: figure({ points: { E: [7, 0], F: [0, 3.5], G: [0, -3.5], H: [0, 0] }, draw: ['EF', 'EG', 'FHG', 'EH'], tris: ['EFH', 'EGH'] }),
+    { id: 'v-a3', theorem: 'iso-conv-bis-alt', fig: figure({ points: { E: [7, 0], F: [0, 3.5], G: [0, -3.5], H: [0, 0] }, draw: ['EF', 'EG', 'FHG', 'EH'], tris: ['EFH', 'EGH'] }),
       given: 'EH חוצה את ∢FEG ו־EH גובה לצלע FG.', facts: [bis('EH', 'FEG'), alt('EH', 'EFG')], goal: eq('FH', 'HG'),
       rows: [
         { claim: ISO('EFG', 'E'), reason: 'iso-conv-bis-alt', why: 'EH הוא גם חוצה זווית וגם גובה: משולש שבו חוצה זווית מתלכד עם גובה הוא שווה שוקיים.', look: ['EH'],

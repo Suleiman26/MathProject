@@ -1,0 +1,82 @@
+shot after-A2-calc-start
+A2 keypad open: true
+shot after-A2-keypad-open
+A2 after ✓ (20): חיסרתם. זווית חיצונית שווה לסכום שתי הזוויות שאינן צמודות לה.
+A2 geometry (top,bottom): {"fb":[334,399],"field":[409,465],"check":[475,529],"hint":[476,528],"kpTop":541}
+shot after-A2-keypad-wrong
+A2 2nd wrong (3): עוד לא. בדקו שוב את החישוב — או בקשו רמז. | help strip: true
+shot after-A2-keypad-wrong2-help
+A11 help strip after steps: 0 | fb: זו כל הדרך. עכשיו כותבים את המספר.
+shot after-A11-steps-shown
+A7 plan chips: ["זווית חיצונית למשולש","זוויות צמודות","סכום זוויות במשולש"]
+A7 plan fb: נכון! גם זוויות צמודות מוכיח כאן את השורה החשובה.
+shot after-A7-plan-adjacent
+shot after-B4-course-master-open
+shot after-A10-master-start
+shot after-A10-master-part-b-board
+A9/A10 notebook: שאלת שולט נתון: D על AB ו־E על AC, כך ש־ ABE = ACD ו־BD = CE. הקטעים BE ו־CD נחתכים בנקודה O. סעיף א. צ״ל: BDO = CEO טענה נימוק ABE = ACD נתון BDO = CEO BDO = A + ACD, CEO = A + ABE — הסכומים שווים. זווית חיצונית למשולש זווית חיצונית למשולש שווה לסכום הזוויות הפנימיות שאינן צמודות לה. סעיף ב. צ״ל: △DBO ≅ △ECO טענה נימוק BDO = CEO סעיף א DBO = ECO נתון: ABE = ACD BD = CE נתון △DBO ≅ △ECO ז.צ.ז אם שתי זוויות במשולש אחד שוות לשתי זוויות במשולש אחר, וגם הצלעות הנמצאות בין הזוויות שוות זו לזו, אז המשולשים חופפים (זווית-צלע-זווית). ככה כותבים במחברת: טענה, ולידה הנימוק.
+shot after-A9-A10-master-notebook
+A4 result: סעיף א סעיף ב פתרתם את שאלת השולט עם רמז. מחר אפשר לנסות שוב, בציור חדש, בלי רמזים — ולהגיע לרמה 3.
+shot after-A4-master-result-hint
+B20 now: מה עושים עכשיו: הנה הדרך המלאה למטה. | fb: התשובה: DAC = 70°. הנה הדרך — קראו אותה שלב אחרי שלב.
+shot after-B20-calc-shown
+A22 result: סעיף א סעיף ב פתרתם את השאלה עם עזרה ("הראו לי"). נסו שוב בלי — בציור חדש — ותגיעו לרמה 2: מוכיחים לבד.
+shot after-A22-exam-resultB15 plan chips (ch4 L2): ["זוויות הבסיס במשולש שווה שוקיים","חוצה, גובה ותיכון מתלכדים","משולש שבו שתי זוויות שוות"] | pill: איזה משפט? בוחרים אותו עכשיו
+shot after-B15-ch4-l2-plan
+ERROR locator.scrollIntoViewIfNeeded: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByText('צלעות', { exact: true }).visible().first()
+
+    at tapEl (/private/tmp/claude-501/-Users-abedshalgam-MathProject/55d7e78f-fe67-49b4-8344-c1ef758d2577/scratchpad/pw/lib.mjs:52:11)
+    at tap (/private/tmp/claude-501/-Users-abedshalgam-MathProject/55d7e78f-fe67-49b4-8344-c1ef758d2577/scratchpad/pw/lib.mjs:64:10)
+    at async file:///private/tmp/claude-501/-Users-abedshalgam-MathProject/55d7e78f-fe67-49b4-8344-c1ef758d2577/scratchpad/pw/run3.mjs:34:3B15 plan chips (ch4 L2): ["זוויות הבסיס במשולש שווה שוקיים","חוצה, גובה ותיכון מתלכדים","משולש שבו שתי זוויות שוות"] | pill: איזה משפט? בוחרים אותו עכשיו
+shot after-B15-ch4-l2-plan
+B6 side chips: ["KN = KN\nבשני המשולשים","KN חוצה את \nLKM","KN תיכון לצלע LM","KN גובה לצלע LM"]
+shot after-B6-side-chips
+B16 pill (ch4 L3 לבד): איזה משפט? בוחרים אותו עכשיו
+plan chips: ["חוצה, גובה ותיכון מתלכדים","משולש שבו שתי זוויות שוות","חוצה זווית שהוא גם גובה","תיכון שהוא גם גובה"]
+plan fb נכון! משתמשים במשולש שבו שתי זוויות שוות.
+B12 after KL = KM: נכון: KL = KM. עכשיו הנימוק.
+shot after-B12-goal-shortcut
+B5 active row bottom / thumb top: [556,572] | pill: תיכון שהוא גם גובה הקטע מקודקוד הוא גם תיכון וגם גובה? המשולש שווה שוקיים.
+shot after-B5-B16-ch4-l3-q1
+B9 counter: 
+shot after-B9-not-equal
+B15 ch5 plan chips: ["ז.ז","צ.ז.צ","ז.צ.ז","ניצב ויתר"]
+ch5 given: נתון BAC = EDF ו־ ABC = DEF. | goal צריך להוכיח △ABC ∼ △DEF
+B1 draft: △___ ∼ △___
+shot after-B1-sim-draft
+B1 preview: △ABC ∼ △DEF
+shot after-B1-sim-six-taps
+B1 kinds: ["צלעות","זוויות","משולשים","יחס","מרשימה"]
+B1 ratio preview: NP/LM = __/__
+shot after-B1-ratio-taps
+B2 master try 2 given: נתוןL על HK, כך ש־ HLM = HMK = 90°. צריך להוכיח △HLM ∼ △HMK
+shot after-B2-master-try2
+B4 continue: ממשיכים · פרק 5 דמיון משולשים
+shot after-B4-continue-next-chaptershot after-26-course-g9
+shot after-26-course-g9-bottom
+shot after-B23-review-exam
+B7 kinds: ["צלעות","זוויות","משולשים","צורה","מרשימה"]
+B7 chips after 3 corners in "משולשים": 0
+shot after-B7-three-corners
+B7 "צורה" chips: ["△ABE שווה שוקיים (הראש A)","△ABE שווה שוקיים (הראש B)","△ABE שווה שוקיים (הראש E)"]
+shot after-B7-shape-chips
+B19 quiz button: 1
+shot after-B19-review-sheet
+shot after-B19-review-quiz
+B18 folded stages: 1
+shot after-B18-stage-folded
+shot after-B10-B11-kite-shape-card
+B10 header: אם זה דלתון, אז…
+shot after-B13-kite-side-angles-card
+shot after-B21-kite-master-try1
+shot after-B21-kite-master-try2
+#28 label: S△DEF =
+shot after-28-area-question
+#28 right: נכון! S△DEF = 45.
+shot after-28-area-solved
+shot after-27-right30-valuesshot after-desktop-course
+desktop ratio preview: KP/KM = NP/LM
+shot after-desktop-ratio
+shot after-desktop-exam

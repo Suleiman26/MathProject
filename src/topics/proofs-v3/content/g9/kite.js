@@ -42,9 +42,10 @@ const CARD_FIG = KO(10, 2.5, 3.5, 'ABCDO', 0, ['ABC', 'ADC']);
 const SIDE_FIG = KD(9, 3.5, 3);
 export const CARDS = [
   {
-    id: 'kite', kind: 'shape', short: 'דלתון', group: 'shape', src: 'G1–G4',
+    id: 'kite', kind: 'shape', short: 'דלתון', gender: 'm', group: 'shape', src: 'G1–G4',
     props: ['זוויות הצד שוות זו לזו', 'האלכסון הראשי חוצה את זוויות הראש', 'האלכסון הראשי חוצה את האלכסון המשני ומאונך לו', 'האלכסון הראשי מחלק את הדלתון לשני משולשים חופפים'],
-    suffices: ['שני זוגות זרים של צלעות סמוכות שוות (ההגדרה)', 'אין משפט אחר: את שני הזוגות מוכיחים, לרוב בעזרת חפיפה'],
+    suffices: ['שני זוגות זרים של צלעות סמוכות שוות (ההגדרה)'],
+    note: 'אין משפט אחר: את שני הזוגות מוכיחים, לרוב בעזרת חפיפה.',
     fig: CARD_FIG, marks: [eq('AB', 'AD'), eq('CB', 'CD')],
   },
   {
@@ -55,28 +56,28 @@ export const CARDS = [
     fig: SIDE_FIG, marks: [eq('AB', 'AD'), eq('CB', 'CD')], example: { claim: KITE('ABCD'), reason: 'kite-def' },
   },
   {
-    id: 'kite-side-angles', short: 'זוויות הצד בדלתון', name: 'משפט · דלתון', group: 'theorem', src: 'G2',
+    id: 'kite-side-angles', short: 'זוויות הצד בדלתון', name: 'משפט · דלתון', group: 'theorem', src: 'G2', oneColour: true,
     plain: 'בדלתון, שתי הזוויות שבקדקודים שאינם ראשיים (זוויות הצד) שוות.',
     if: 'זוויות הצד בדלתון', then: 'שוות זו לזו.',
     when: 'יודעים שהמרובע דלתון, וצריך זוויות שוות בשני הקדקודים שאינם ראשיים (ב־ABCD עם AB = AD: ∢B ו־∢D).',
     fig: SIDE_FIG, marks: [eq('AB', 'AD'), eq('CB', 'CD'), eq(ang('ABC'), ang('ADC'))], example: { claim: eq(ang('ABC'), ang('ADC')), reason: 'kite-side-angles' },
   },
   {
-    id: 'kite-main-diag', short: 'האלכסון הראשי בדלתון', name: 'משפט · דלתון', group: 'theorem', src: 'G3',
+    id: 'kite-main-diag', short: 'האלכסון הראשי בדלתון', name: 'משפט · דלתון', group: 'theorem', src: 'G3', oneColour: true,
     plain: 'האלכסון שמחבר את שני הקדקודים הראשיים חוצה את זוויות הראש, חוצה את האלכסון השני ומאונך לו.',
     if: 'האלכסון הראשי של הדלתון', then: 'חוצה את זוויות הראש, חוצה את האלכסון המשני ומאונך לו.',
     when: 'יודעים שהמרובע דלתון, ובשאלה יש אלכסון: זוויות ליד הקדקוד הראשי, אמצע האלכסון המשני או זווית ישרה.',
     fig: CARD_FIG, marks: [bis('AC', 'BAD'), mid('O', 'BD'), perp('AC', 'BD')], example: { claim: perp('AC', 'BD'), reason: 'kite-main-diag' },
   },
   {
-    id: 'kite-cong', short: 'האלכסון הראשי מחלק לשני משולשים חופפים', name: 'משפט · דלתון', group: 'theorem', src: 'G4',
+    id: 'kite-cong', short: 'האלכסון הראשי מחלק לשני משולשים חופפים', name: 'משפט · דלתון', group: 'theorem', src: 'G4', oneColour: true,
     plain: 'האלכסון הראשי חותך את הדלתון לשני משולשים חופפים.',
     if: 'האלכסון הראשי בדלתון', then: 'מחלק את הדלתון לשני משולשים חופפים.',
     when: 'יודעים שהמרובע דלתון, וצריך את שני המשולשים שמשני צדי האלכסון הראשי (או צלע / זווית מתאימה בהם).',
     fig: SIDE_FIG, marks: [cong('ABC', 'ADC')], example: { claim: cong('ABC', 'ADC'), reason: 'kite-cong' },
   },
   {
-    id: 'perp-def', short: 'ישרים מאונכים', name: 'הגדרה', group: 'definition', src: 'B1',
+    id: 'perp-def', short: 'ישרים מאונכים', name: 'הגדרה', group: 'definition', src: 'B1', oneColour: true,
     plain: 'שני ישרים מאונכים? בנקודה שבה הם נחתכים יש זוויות ישרות (90°).',
     if: 'ישר (או קטע) ניצב לישר (או קטע) אחר', then: 'אם הם נחתכים בזווית ישרה.',
     when: 'כתוב בנתון ⊥ — בנקודת החיתוך כותבים את הזוויות הישרות.',
@@ -118,7 +119,7 @@ const L1 = {
       why: 'צריך שני זוגות של צלעות סמוכות שוות. כאן יש רק זוג אחד.',
       counter: { fig: figure({ points: { A: [0, 0], B: [3, 4], C: [9, 1.5], D: [3, -4] }, draw: ['ABCDA'] }), marks: [eq('AB', 'AD')], note: 'AB = AD, אבל CB ו־CD שונות: זה לא דלתון.' } },
     { id: 'd-p3', kind: 'enough', title: 'מספיק או לא?', q: 'במרובע ABCD: AB = CD ו־BC = DA. האם ABCD בטוח דלתון?', choices: ['כן, יש שני זוגות שווים', 'לא בהכרח'], answer: 1,
-      why: 'אלה זוגות של צלעות נגדיות, לא סמוכות. מרובע כזה הוא מקבילית.',
+      why: 'אלה זוגות של צלעות נגדיות, לא סמוכות. מרובע כזה הוא מקבילית (תלמדו עליה בהמשך) — לא דלתון.',
       counter: { fig: figure({ points: { A: [0, 0], B: [6.5, 0], C: [8.5, 3.5], D: [2, 3.5] }, draw: ['ABCDA'] }), marks: [eq('AB', 'CD'), eq('BC', 'DA')], note: 'AB = CD ו־BC = DA, אבל זו מקבילית: אין בה זוג של צלעות סמוכות שוות.' } },
   ],
   complete: [
@@ -238,7 +239,7 @@ const L2 = {
   pick: [
     { id: 'g-p1', kind: 'which', q: 'ABCD דלתון (AB = AD, CB = CD). אילו זוויות בטוח שוות?', fig: turned(figure({ points: kp(9, 3.5, 3), draw: ['ABCDA'] }), 90), marks: [eq('AB', 'AD'), eq('CB', 'CD')],
       choices: ['∢ABC = ∢ADC', '∢BAD = ∢BCD', '∢ABC = ∢BAD'], answer: 0,
-      why: 'זוויות הצד: ב־B וב־D, שם נפגשות שתי צלעות שונות. זוויות הראש ∢A ו־∢C בדרך כלל שונות זו מזו.' },
+      why: 'זוויות הצד: ב־B וב־D, שם נפגשות שתי צלעות לא שוות. זוויות הראש ∢A ו־∢C בדרך כלל שונות זו מזו.' },
     { id: 'g-p2', kind: 'which', title: 'משתמשים או מוכיחים?', q: 'בשאלה כתוב: "ABCD דלתון (AB = AD, CB = CD) … הוכיחו: ∢ABC = ∢ADC". מה עושים?',
       choices: ['משתמשים בצורה: היא כתובה בנתון', 'מוכיחים את הצורה: היא מה שצריך להוכיח'], answer: 0,
       why: 'הדלתון כתוב בנתון. לכן משתמשים בתכונות שלו — כאן: זוויות הצד בדלתון שוות.' },
@@ -453,7 +454,8 @@ const EXAM = {
 };
 // master: a kite, E on AB and F on AD with AE = AF, K on the main diagonal AC
 const KM = kp(11, 4, 3.4);
-const KME = lerp(KM.A, KM.B, 0.3), KMF = lerp(KM.A, KM.D, 0.3), KMK = [4.5, 0];
+// E, F at 0.55 of AB, AD and K at the middle of AC: no slivers at the head corner (check 2, finding 21)
+const KME = lerp(KM.A, KM.B, 0.55), KMF = lerp(KM.A, KM.D, 0.55), KMK = [5.5, 0];
 const MASTER = {
   id: 'master', dir: 'use',
   fig: turned(figure({ points: { ...KM, E: KME, F: KMF, K: KMK }, draw: ['AEB', 'BC', 'CD', 'DFA', 'AKC', 'KE', 'KF', 'EF'], tris: ['AEK', 'AFK'] }), 180),

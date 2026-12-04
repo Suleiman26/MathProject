@@ -5,7 +5,7 @@
 import React from 'react';
 import { text } from './model/claims.js';
 
-const MATH = /[A-Z0-9∢△½−](?:[A-Z0-9∢△≅∼∥⊥°½=<>+/·\-− ]*[A-Z0-9°½])?/g;          // − (U+2212) too: "180° − 40°" stays one island
+import { MATH } from './model/mathtext.js';
 
 const AngSign = () => (
   <span className="pv3-ang" role="img" aria-label="∢"><svg viewBox="0 0 14 12" aria-hidden="true" focusable="false"><path d="M12.5 1.5L1.5 10.5H13" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /><path d="M6.4 6.6a4.6 4.6 0 0 1 1.1 3.9" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg></span>
@@ -28,6 +28,8 @@ function islands(s, keyBase) {
     const pre = before.match(PREFIX);
     const glue = pre ? pre[2] : '';
     if (glue) before = before.slice(0, before.length - glue.length);
+    // a one-letter island at the end of a sentence ("…נחתכים בנקודה O.") keeps the word before it on its line
+    else if (m[0].length === 1 && / $/.test(before) && /^[.,:;!?)]*\s*$/.test(s.slice(m.index + 1))) before = `${before.slice(0, -1)}\u00a0`;
     if (before) out.push(before);
     const k = `${keyBase}-${i++}`;
     // ∢ and ∥ are missing or thin in most fonts: drawn as small signs instead (screen readers still get the symbol)

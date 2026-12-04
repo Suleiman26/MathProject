@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import ch from './g9/area-ratio.js';
 import { isCalc } from '../model/calc.js';
+import { tryOf } from '../model/problem.js';
 
 const area = (fig, t) => {
   const [a, b, c] = [...t].map((q) => { const p = fig.points[q]; if (!p) throw new Error(`no point ${q}`); return p; });
@@ -19,7 +20,11 @@ const near = (x, y) => Math.abs(x - y) < 1e-6 * Math.max(1, Math.abs(y));
 function calcs() {
   const out = [];
   for (const l of ch.lessons) for (const q of [...(l.pick || []), ...(l.calc || []), ...(l.alone || [])]) if (isCalc(q)) out.push({ where: `${l.id} › ${q.id}`, q, fig: q.fig });
-  for (const [name, p] of [['exam', ch.exam], ['master', ch.master]]) for (const pt of (p && p.parts) || []) if (isCalc(pt)) out.push({ where: `${name} › ${pt.label}`, q: pt, fig: pt.fig || p.fig });
+  // the exam / master and every later try (a new drawing with other letters and other numbers: fix round 2)
+  for (const [name, p0] of [['exam', ch.exam], ['master', ch.master]]) for (let k = 0; k <= 3; k++) {
+    const p = tryOf(p0, k);
+    for (const pt of (p && p.parts) || []) if (isCalc(pt)) out.push({ where: `${name} try ${k} › ${pt.label}`, q: pt, fig: pt.fig || p.fig });
+  }
   return out;
 }
 

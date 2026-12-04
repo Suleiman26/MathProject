@@ -90,7 +90,8 @@ export const chapterOf = (state, ch) => state.chapters[ch] || {};
 /** "כמו במבחן" finished. `ready` = every lesson of the chapter is done (level 1): level 2 needs both, so a clean exam
     before the lessons waits (settleLevel gives level 2 when the last lesson is done). */
 export function recordExam(state, ch, { shown, ready = true }, now = new Date().toISOString()) {
-  const C = { ...chapterOf(state, ch), examAt: now };
+  const before = chapterOf(state, ch);
+  const C = { ...before, examAt: now, examTries: (before.examTries || 0) + 1 };
   if (!shown) { C.examClean = true; if (!C.l2At && ready) C.l2At = now; }
   return { ...state, chapters: { ...state.chapters, [ch]: C } };
 }
@@ -115,6 +116,8 @@ export function recordMaster(state, ch, { hints }, now = new Date().toISOString(
 export function masterWaits(state, ch, now) { const C = chapterOf(state, ch); return !!C.masterHintAt && !C.masterClean && daysBetween(C.masterHintAt, now) < 1; }
 /** Which drawing the next master try uses: 0 = the authored one, k = its k-th new drawing (turned, other letters). */
 export const masterDrawing = (state, ch) => chapterOf(state, ch).masterTries || 0;
+/** Which drawing the next "כמו במבחן" try uses: the authored one first, then a new drawing (and new numbers) each try. */
+export const examDrawing = (state, ch) => chapterOf(state, ch).examTries || 0;
 /** The first day the master question counts (level 2 + 2 days), or null before level 2. */
 export function masterFrom(state, ch) { const C = chapterOf(state, ch); return C.l2At ? addDays(C.l2At, MASTER_DAYS) : null; }
 export function masterOpen(state, ch, now) { const C = chapterOf(state, ch); return !!C.l2At && daysBetween(C.l2At, now) >= MASTER_DAYS; }
@@ -145,18 +148,23 @@ export function openChapterOf(state, built, inClass) {
 }
 /** "ממשיכים" for a chapter: its next lesson; when all are done its exam, then its master question; a chapter with no
     exam goes on to the next chapter that has a lesson to do. → { ch, screen:'lesson'|'exam'|'master', lesson? } | null */
-export function continueTarget(state, built, chId) {
+export function continueTarget(state, built, chId, now = new Date().toISOString()) {
   const cur = built.find((c) => c.id === chId);
   if (!cur) return null;
-  const nl = nextLesson(state, cur);
-  if (nl) return { ch: cur.id, screen: 'lesson', lesson: nl.id };
-  if (!cur.exam) {
-    for (const c of built.slice(built.indexOf(cur) + 1)) { const l = nextLesson(state, c); if (l) return { ch: c.id, screen: 'lesson', lesson: l.id }; }
+  // one chapter's next thing to do: a lesson, the exam, the master question when it is OPEN today (never a locked one)
+  const own = (c) => {
+    const nl = nextLesson(state, c);
+    if (nl) return { ch: c.id, screen: 'lesson', lesson: nl.id };
+    if (!c.exam) return null;
+    const lv = badgeOf(state, c);
+    if (lv < 2) return { ch: c.id, screen: 'exam' };
+    if (lv < 3 && masterOpen(state, c.id, now) && !masterWaits(state, c.id, now)) return { ch: c.id, screen: 'master' };
     return null;
-  }
-  const lv = badgeOf(state, cur);
-  if (lv < 2) return { ch: cur.id, screen: 'exam' };
-  if (lv < 3) return { ch: cur.id, screen: 'master' };
+  };
+  const here = own(cur);
+  if (here) return here;
+  // this chapter has nothing to do today (done, or its master waits for a later day): the next chapter's next lesson
+  for (const c of built.slice(built.indexOf(cur) + 1)) { const l = nextLesson(state, c); if (l) return { ch: c.id, screen: 'lesson', lesson: l.id }; }
   return null;
 }
 

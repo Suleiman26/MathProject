@@ -11,10 +11,10 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Lesson from './Lesson.jsx';
 import Exam from './Exam.jsx';
 import TheoremSheet from './TheoremSheet.jsx';
-import { GRADES, BUILT, R, olderChapters } from './content/index.js';
+import { GRADES, BUILT, R, olderChapters, memoryOf } from './content/index.js';
 import { useProgress, nowISO, nowOverridden } from './state.js';
 import { badgeOf, BADGES, doneCount, lessonDone, nextLesson, masterOpen, masterFrom, chapterOf, needsRefresh, recordMemory, openChapterOf, continueTarget } from './model/progress.js';
-import { IcBack, IcBook, IcCheck, IcNext, IcLock, IcDown, TriSign } from './ui.jsx';
+import { IcBack, IcBook, IcCheck, IcNext, IcLock, IcDown, TriSign, MathText } from './ui.jsx';
 
 const dateHe = (iso) => { try { return new Date(iso).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' }); } catch { return iso.slice(0, 10); } };
 
@@ -72,7 +72,13 @@ export default function Course({ grade }) {
     if (!cur) return [];
     return [cur, ...olderChapters(cur.grade, cur).reverse()];
   }, [ch, openCh, built]);
-  const memoryAll = useMemo(() => (sheetChapters[0] ? sheetChapters[0].memory || [] : []), [sheetChapters]);
+  // "בחנו את עצמכם": the chapter's own memory questions; a chapter with none (grade 9 "חזרה") uses those of its cards
+  const memoryAll = useMemo(() => {
+    const c = sheetChapters[0];
+    if (!c) return [];
+    if (c.memory && c.memory.length) return c.memory;
+    return [...new Set(c.cards || [])].flatMap((id) => memoryOf(id));
+  }, [sheetChapters]);
   const tools = (focus) => setSheet({ focus: focus || null });
   const sheetEl = sheet && sheetChapters.length > 0 && (
     <TheoremSheet chapters={sheetChapters} R={R} focusId={sheet.focus} memory={memoryAll}
@@ -103,7 +109,7 @@ export default function Course({ grade }) {
   // exam: the next chapter's lesson) — model/progress.js continueTarget
   const cur = built.find((c) => c.id === openCh) || inClass || built[0];
   const nl = cur && ready ? nextLesson(state, cur) : cur ? cur.lessons[0] : null;
-  const tgt = cur ? (ready ? continueTarget(state, built, cur.id) : { ch: cur.id, screen: 'lesson', lesson: cur.lessons[0] && cur.lessons[0].id }) : null;
+  const tgt = cur ? (ready ? continueTarget(state, built, cur.id, now) : { ch: cur.id, screen: 'lesson', lesson: cur.lessons[0] && cur.lessons[0].id }) : null;
   const tCh = tgt && built.find((c) => c.id === tgt.ch), tL = tgt && tgt.lesson && tCh ? tCh.lessons.find((l) => l.id === tgt.lesson) : null;
   const cont = !tgt || !tCh ? null
     : tgt.screen === 'lesson' && tL ? { label: tCh.id === cur.id ? `ממשיכים · שיעור ${tL.n}` : `ממשיכים · פרק ${tCh.n}`, sub: tCh.id === cur.id ? tL.name : tCh.name, go: () => { setOpenCh(tCh.id); open({ screen: 'lesson', ch: tCh.id, lesson: tL.id }); } }
@@ -131,7 +137,7 @@ export default function Course({ grade }) {
               <li key={c.id} className="pv3-ch is-soon" aria-disabled="true">
                 <div className="pv3-ch-h">
                   <span className="pv3-ch-n">{c.n}</span>
-                  <span className="pv3-ch-t"><b>{c.name}</b><span>{c.when}</span></span>
+                  <span className="pv3-ch-t"><b><MathText s={c.name} /></b><span>{c.when}</span></span>
                   <span className="pv3-soon">בקרוב</span>
                 </div>
               </li>
@@ -146,7 +152,7 @@ export default function Course({ grade }) {
               <button type="button" className="pv3-ch-h" aria-expanded={isOpen} onClick={() => setOpenCh(isOpen ? null : c.id)}>
                 <span className="pv3-ch-n">{c.n}</span>
                 <span className="pv3-ch-t">
-                  <b>{c.name}</b>
+                  <b><MathText s={c.name} /></b>
                   <span>{inClass && inClass.id === c.id ? <em className="pv3-nowtag">בכיתה עכשיו</em> : c.when}{` · ${dn}/${c.lessons.length} שיעורים`}</span>
                   {lv > 0 && c.exam && <span className={`pv3-badge is-l${lv}`}>רמה {lv} · {BADGES[lv].he}</span>}
                   {lv > 0 && !c.exam && <span className="pv3-badge is-done"><IcCheck />הושלם</span>}
@@ -162,7 +168,7 @@ export default function Course({ grade }) {
                     return (
                       <button key={l.id} type="button" className={`pv3-lesson${ok ? ' is-done' : ''}${nl && cur && cur.id === c.id && nl.id === l.id ? ' is-next' : ''}`} onClick={() => open({ screen: 'lesson', ch: c.id, lesson: l.id })}>
                         <span className="pv3-lesson-n" aria-hidden="true">{ok ? <IcCheck /> : l.n}</span>
-                        <span className="pv3-lesson-t">{l.name}</span>
+                        <span className="pv3-lesson-t"><MathText s={l.name} /></span>
                         {ok && <span className="pv3-sr">הושלם</span>}
                       </button>
                     );

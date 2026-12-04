@@ -44,6 +44,8 @@ const ISO = cevian([4, 6], [0, 0], [8, 0], 'mid');                             /
 const MKL = cevian([3.5, 6], [0, 0], [9, 0], 'mid', 'PKLM');                     // M the midpoint of KL, the segment PM
 const SEG = figure({ points: { A: [0, 0], O: [5, 1.5], B: [10, 3] }, draw: ['AOB'] });   // O the midpoint of AB
 const XO = cross({ A: [0, 4], B: [10, 0], O: [5, 2], C: [2.5, -1], D: [9, 6.8] });       // O the midpoint of AB only
+// question 6: CO = OD is drawn (and true on the drawing) but NOT given — only AO = OB is
+const XO6 = cross({ A: [0, 4], B: [10, 0], O: [5, 2], C: [2.8, -1.4], D: [7.2, 5.4] });
 const XE = cross({ C: [0, 3.5], D: [10, 0], E: [5, 1.75], F: [3, 6], G: [6.2, -0.8] }, 'CDFGE');   // E the midpoint of CD only
 const XV = figure({ points: { E: [0, 0], A: pol(5, 160), B: pol(5.5, -20), C: pol(4.5, 220), D: pol(5, 40) }, draw: ['AEB', 'CED'], angles: ['AEC', 'CEB', 'BED', 'DEA'] });
 const XV2 = figure({ points: { O: [0, 0], A: pol(5, 150), B: pol(5, -30), C: pol(4.5, 205), D: pol(5, 25) }, draw: ['AOB', 'COD'], angles: ['AOC', 'BOD'] });
@@ -60,6 +62,7 @@ const L1 = {
   pick: [
     { id: 'gg-p1', kind: 'given', title: 'מה נתון?', q: 'השאלה: "הקטעים AB ו־CD נחתכים בנקודה O, כך ש־AO = OB. הוכיחו: ∢AOC = ∢BOD." מה **נתון** כאן?', fig: XO,
       choices: ['∢AOC = ∢BOD', 'AO = OB', 'CO = OD'], answer: 1, marksAfter: [eq('AO', 'OB')],
+      wrongText: { 0: 'את זה עוד לא יודעים — זה בא אחרי "הוכיחו": זה מה שצריך להוכיח.', 2: 'זה לא כתוב בשאלה. מה כתוב לפני "הוכיחו"?' },
       why: 'זה כתוב אחרי "כך ש" — ולכן מסמנים אותו בציור. ∢AOC = ∢BOD בא אחרי "הוכיחו": זה הצ״ל.' },
     { id: 'gg-p2', kind: 'goal', title: 'מה צריך להוכיח?', q: 'ובאותה שאלה — מה **צריך להוכיח**?', fig: XO, marks: [eq('AO', 'OB')],
       choices: ['∢AOC = ∢BOD', 'AO = OB', 'O אמצע CD'], answer: 0,
@@ -72,8 +75,9 @@ const L1 = {
       why: 'גובה פוגש את הצלע בזווית ישרה — מסמנים ריבוע קטן ב־D.' },
     { id: 'gg-p5', kind: 'given', title: 'שני דברים נתונים', q: 'השאלה: "במשולש ABC, AB = AC ו־AD חוצה את ∢BAC. הוכיחו: BD = DC." מה נתון?', fig: ISO,
       choices: ['רק BD = DC', 'AB = AC, וגם AD חוצה את ∢BAC', 'רק AB = AC'], answer: 1, marksAfter: [eq('AB', 'AC'), bis('AD', 'BAC')],
+      wrongText: { 0: 'BD = DC בא אחרי "הוכיחו" — זה מה שצריך להוכיח, לא נתון.', 2: 'יש עוד משהו לפני "הוכיחו". קראו שוב את השאלה.' },
       why: 'שני דברים כתובים לפני "הוכיחו", ושניהם מסומנים. BD = DC הוא הצ״ל — אותו לא מסמנים.' },
-    { id: 'gg-p6', kind: 'trap', title: 'רואים בציור?', q: 'נתון: O אמצע AB. בציור נראה שגם CO ו־OD באותו אורך, אבל זה לא כתוב בנתון. מותר לכתוב CO = OD?',
+    { id: 'gg-p6', kind: 'trap', title: 'רואים בציור?', q: 'נתון: O אמצע AB. בציור הזה גם CO ו־OD נראים באותו אורך, אבל זה לא כתוב בנתון. מותר לכתוב CO = OD?', fig: XO6, marks: [mid('O', 'AB')],
       choices: ['כן — רואים את זה בציור', 'לא — מה שלא כתוב בנתון צריך להוכיח'], answer: 1,
       why: 'ציור יכול להטעות. בהוכחה משתמשים רק במה שכתוב בנתון ובמה שכבר הוכחנו.' },
   ],
@@ -129,7 +133,7 @@ const L2 = {
 /* ── lesson 3: נימוקים שכבר מכירים ───────────────────────────────────── */
 const PLAN3 = 'מעתיקים מהנתון ← מה שנובע ממנו';
 const L3 = {
-  id: 'reasons', n: 3, name: 'נימוקים שכבר מכירים: זוויות קדקודיות, צלע משותפת, אמצע קטע, חוצה זווית, תיכון, גובה', theorem: null,
+  id: 'reasons', n: 3, name: 'נימוקים שכבר מכירים', theorem: null,
   introduces: ['median', 'altitude', 'vertical', 'common-side'],
   intro: [
     { title: 'שישה נימוקים שכבר מכירים', text: '**אמצע קטע** ← שני קטעים שווים.\n**חוצה זווית** ← שתי זוויות שוות.\n**תיכון** ← הצלע שמולו נחצית: שני קטעים שווים.\n**גובה** ← זווית ישרה (90°).\n**זוויות קדקודיות** ← שוות.\n**צלע משותפת** ← שווה לעצמה.' },
