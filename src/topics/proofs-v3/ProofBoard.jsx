@@ -14,11 +14,12 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Figure, { marksOfClaims } from './Figure.jsx';
 import { MathText, Claim, IcBulb, IcNext, IcDown, IcCheck, IcClose, IcPen, TriSign } from './ui.jsx';
-import { text, same, eq, seg, ang, cong, sim, bis, median, alt, mid, shape, half, val, ratio, gt } from './model/claims.js';
+import { text, same, eq, seg, ang, cong, sim, bis, median, alt, mid, shape, half, val, ratio, gt, par, perp } from './model/claims.js';
+import { measure } from './model/geo-check.js';
 import { justifies } from './model/logic.js';
 import { classifyClaim, classifyReason, converseMix, AFTER, escalates, fillSent } from './model/mistakes.js';
 import { GROUPS, CONGRUENCE } from './model/reasons.js';
-import { stagesOf, rowsOf, eligible, knownFor, stageClosed, freeClaim, marksFor, lookOf, whyOf, askOf, planOf, claimChipsOf, reasonChipsOf, THEOREM_OF, planChoicesOf, planAccepts, keyTheorems, valueChipsOf, shuffled } from './model/problem.js';
+import { stagesOf, rowsOf, eligible, knownFor, stageClosed, freeClaim, marksFor, lookOf, whyOf, askOf, planOf, claimChipsOf, reasonChipsOf, THEOREM_OF, planChoicesOf, planAccepts, keyTheorems, valueChipsOf, shuffled, reasonFull, stripWords } from './model/problem.js';
 import { segKey, angKey } from '../proofs/core.js';
 import { valuesOfCalc } from './model/calc.js';
 
@@ -439,17 +440,31 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
   }, [kind, sel, partIndex, rows, shapeKinds]);
   // two triangles: congruent (≅) or similar (∼) — what this proof writes; both kinds → the student chooses
   const triRels = useMemo(() => ['cong', 'sim'].filter((k) => lineKinds.has(k)), [lineKinds]);
+  // two sides when the proof writes a ∥ or ⊥ line: "=", "∥", "⊥" as chips (check 3 g9c U6, g9d #3) — never a preview
+  // that can only say "="
+  const segRels = useMemo(() => ['par', 'perp'].filter((k) => lineKinds.has(k)), [lineKinds]);
+  const segBoth = useMemo(() => {
+    const ps = sel.map((id) => partIndex[id]).filter(Boolean);
+    if (kind !== 'seg' || ps.length !== 2 || !segRels.length) return [];
+    const [a, b] = [ps[0].name, ps[1].name];
+    return [eq(seg(a), seg(b)), ...(segRels.includes('par') ? [par(a, b)] : []), ...(segRels.includes('perp') ? [perp(a, b)] : [])];
+  }, [sel, kind, partIndex, segRels]);
   const preview = useMemo(() => {
     const ps = sel.map((id) => partIndex[id]).filter(Boolean);
-    if (kind === 'seg' && ps.length === 2) return eq(seg(ps[0].name), seg(ps[1].name));
-    if (kind === 'ang' && ps.length === 2) return eq(ang(ps[0].name), ang(ps[1].name));
+    if (kind === 'seg' && ps.length === 2 && !segRels.length) return eq(seg(ps[0].name), seg(ps[1].name));
+    if (kind === 'ang' && ps.length === 2) {
+      // two right angles keep "= 90°" (fix-list 43)
+      let right = false;
+      try { right = [0, 1].every((i) => Math.abs(measure(fig, ang(ps[i].name)) - 90) < 1e-6); } catch { right = false; }
+      return eq(ang(ps[0].name), ang(ps[1].name), right ? 90 : undefined);
+    }
     if (kind === 'tri' && ps.length === 6 && triRels.length < 2) {
       const a = ps.slice(0, 3).map((x) => x.name).join(''), b = ps.slice(3).map((x) => x.name).join('');
       return triRels[0] === 'sim' ? sim(a, b) : cong(a, b);
     }
     if (kind === 'ratio' && (ps.length === 4 || ps.length === 6)) { const pr = []; for (let i = 0; i < ps.length; i += 2) pr.push([ps[i].name, ps[i + 1].name]); return ratio(pr); }
     return null;
-  }, [sel, kind, partIndex, triRels]);
+  }, [sel, kind, partIndex, triRels, segRels, fig]);
   const triBoth = useMemo(() => {
     const ps = sel.map((id) => partIndex[id]).filter(Boolean);
     if (kind !== 'tri' || ps.length !== 6 || triRels.length < 2) return [];
@@ -540,7 +555,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
                     const r = all[i], rid = chosen[i] || r.reason, c = R[rid];
                     // the work behind a one-line theorem (two sums for "זווית חיצונית"): what a teacher wants to see
                     const work = rid === r.reason ? r.work : r.by && r.by[rid] && r.by[rid].work;
-                    return <tr key={i} className={autoLines.includes(i) ? 'is-carry' : undefined}><td><Claim c={r.claim} />{work && <span className="pv3-note-work"><MathText s={work} /></span>}</td><td><b>{c.short}</b>{c.group !== 'written' && <span className="pv3-note-full"><MathText s={c.full} /></span>}</td></tr>;
+                    return <tr key={i} className={autoLines.includes(i) ? 'is-carry' : undefined}><td><Claim c={r.claim} />{work && <span className="pv3-note-work"><MathText s={work} /></span>}</td><td><b>{c.short}</b>{c.group !== 'written' && <span className="pv3-note-full"><MathText s={reasonFull(rid, r.claim, R)} /></span>}</td></tr>;
                   })}
                 </tbody>
               </table>
@@ -658,7 +673,11 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
       {stripRow != null && done.includes(stripRow) && R[chosen[stripRow] || all[stripRow].reason] && (
         <div className="pv3-strip" aria-live="polite">
           <p className="pv3-strip-h"><b>{R[chosen[stripRow] || all[stripRow].reason].short}</b>{R[chosen[stripRow] || all[stripRow].reason].group === 'written' ? ' — כתוב בשאלה.' : ''}</p>
-          {R[chosen[stripRow] || all[stripRow].reason].group !== 'written' && <p className="pv3-strip-w"><Wording card={R[chosen[stripRow] || all[stripRow].reason]} /></p>}
+          {R[chosen[stripRow] || all[stripRow].reason].group !== 'written' && (() => {
+            const id = chosen[stripRow] || all[stripRow].reason, c = R[id], full = reasonFull(id, all[stripRow].claim, R);
+            // a halves line names both parts; a wording that only repeats the name shows the plain words instead
+            return <p className="pv3-strip-w">{full !== c.full ? <MathText s={full} /> : stripWords(c) !== c.full ? <MathText s={stripWords(c)} /> : <Wording card={c} />}</p>;
+          })()}
           {mode === 'example' && <p className="pv3-strip-why"><b>למה? </b><MathText s={whyOf(p, all[stripRow], R)} /></p>}
         </div>
       )}
@@ -717,7 +736,7 @@ export default function ProofBoard({ problem, mode, R, chapter, lesson = null, w
                 {/* the draft is maths: one left-to-right island ("△ABC ≅ △___" never flips) */}
                 <span className="pv3-preview-c">{preview ? <Claim c={preview} /> : draft && (kind !== 'shape' || sel.length) ? <bdi dir="ltr" className="pv3-m pv3-draft">{draft}</bdi> : sel.length === 1 ? <MathText s={`${kind === 'ang' ? '∢' : ''}${partIndex[sel[0]] ? partIndex[sel[0]].name : ''} = …`} /> : <span className="pv3-muted">{kind === 'seg' ? 'נוגעים בצלע' : kind === 'ang' ? 'נוגעים בזווית' : kind === 'ratio' ? 'נוגעים בצלע' : 'נוגעים בקודקוד'}</span>}</span>
                 {self && !preview && <button type="button" className="pv3-chip is-math is-self" onClick={() => tryClaim(self)}><Claim c={self} /><small>בשני המשולשים</small></button>}
-                {!preview && [...fromSide, ...fromCorners, ...triBoth].map((c) => <button key={text(c)} type="button" className="pv3-chip is-math is-self" onClick={() => tryClaim(c)}><Claim c={c} /></button>)}
+                {!preview && [...fromSide, ...fromCorners, ...triBoth, ...segBoth].map((c) => <button key={text(c)} type="button" className="pv3-chip is-math is-self" onClick={() => tryClaim(c)}><Claim c={c} /></button>)}
                 {extraChips.map((c) => <button key={text(c)} type="button" className="pv3-chip is-math is-self" onClick={() => tryClaim(c)}><Claim c={c} /></button>)}
                 {(sel.length > 0 || kind === 'list') && <button type="button" className="pv3-link" onClick={() => { setSel([]); setChooser(null); }}>לנקות</button>}
               </div>

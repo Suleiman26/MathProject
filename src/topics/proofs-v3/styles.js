@@ -151,6 +151,11 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-fold{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 10px;border:0;border-radius:14px;background:#f1f8f2;color:var(--ok);cursor:pointer;text-align:right}
 #root .pv3-fold b{color:var(--ok)}
 #root .pv3-fold .pv3-ic{width:16px;height:16px}
+#root .pv3-fold-sep{color:var(--ink3);font-weight:700}
+#root .pv3-fold .pv3-m{color:var(--ink2);font-weight:600}
+/* check 3 g9d #5, fix-list 32: a long claim / step wraps at its spaces instead of running under the reason chip */
+#root .pv3-claim .pv3-m{white-space:normal}
+#root .pv3-claim{overflow:visible}
 #root .pv3-row{scroll-margin-top:calc(var(--pv3-top,100px) + 56px);scroll-margin-bottom:calc(var(--pv3-thumb,140px) + 16px);display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:42px;padding:4px 8px;border-radius:14px}
 #root .pv3-row.is-active{background:#fff3e6}
 #root .pv3-row.is-strip:not(.is-active){background:#f8f5f0}

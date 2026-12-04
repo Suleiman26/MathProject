@@ -116,7 +116,7 @@ function checkProblem(F, where, p, chapter, { tap = false, step } = {}) {
           if (x.t === 'ang') F.need(tapAngs.has(safe(() => angKey(fig, x.p.length === 3 ? { v: x.p[1], r: [x.p[0], x.p[2]] } : angPart(fig, x.p)), '?')), w, `∢${x.p} cannot be tapped: add it to fig angles or make it a triangle corner`);
         }
       }
-      if (tap && r.claim.k === 'par') for (const sg of [r.claim.x, r.claim.y]) F.need(tapSegs.has(segKey(sg)), w, `${sg} cannot be tapped as one side (for "${t}"): add long:['${sg}'] to the drawing`);
+      if (tap && (r.claim.k === 'par' || r.claim.k === 'perp')) for (const sg of [r.claim.x, r.claim.y]) F.need(tapSegs.has(segKey(sg)), w, `${sg} cannot be tapped as one side (for "${t}"): add long:['${sg}'] to the drawing`);
       // a value line: its own value is among the chips of its tapped part (never cut off by the cap — check 3 g9b #1)
       if (tap && r.claim.k === 'val' && (r.claim.x.t === 'seg' || r.claim.x.t === 'ang')) {
         const chips = safe(() => valueChipsOf(p, r.claim.x, []), []);

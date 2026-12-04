@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { eq, ang, seg, cong, shape, mid, val, half, par, perp, text, bis, median, marksOf } from './claims.js';
 import { figure } from './figure.js';
 import { justifies } from './logic.js';
-import { rowsOf, stagesOf, freeClaim, planAccepts, planChoicesOf, valueChipsOf, marksFor, eligible, whyOf } from './problem.js';
+import { rowsOf, stagesOf, freeClaim, planAccepts, planChoicesOf, valueChipsOf, marksFor, eligible, whyOf, reasonFull, stripWords } from './problem.js';
 import { classifyClaim, classifyReason } from './mistakes.js';
 import { anglesAt } from './hit.js';
 import { mathRuns } from './mathtext.js';
@@ -176,6 +176,28 @@ test('fix-list 35: the definitions work backwards (equal halves → bisector / m
 
 test('fix-list 44: "²" stays inside its maths island', () => {
   assert.deepEqual(mathRuns('לפי פיתגורס: KM² + LM² = KL²'), ['KM² + LM² = KL²']);
+});
+
+test('fix-list 26 / d course: "30°, 60°, 90°" is one island (the ch.4 title never reverses); letter lists stay apart', () => {
+  assert.deepEqual(mathRuns('משולש ישר זווית 30°, 60°, 90°'), ['30°, 60°, 90°']);
+  assert.deepEqual(mathRuns('AB = 3, ו־AC = 4'), ['AB = 3', 'AC = 4']);
+  assert.deepEqual(mathRuns('הצלעות AB, AC'), ['AB', 'AC']);
+});
+
+test('d#7: a halves line by "האלכסונים במלבן" names both parts of the property', () => {
+  assert.match(reasonFull('rect-diags', eq('AO', 'BO'), R), /שווים.*חוצים/);
+  assert.equal(reasonFull('rect-diags', eq('AC', 'BD'), R), R['rect-diags'].full);
+  // a card whose wording only repeats its name shows its plain words in the strip (d#21)
+  for (const c of Object.values(R)) if (c.full && c.short && c.full.replace(/[.\s]/g, '') === c.short.replace(/[.\s]/g, '')) assert.ok(stripWords(c) !== c.full || !c.plain);
+});
+
+test('d#4: a student already at level 3 who practises with a hint keeps level 3 and never waits', async () => {
+  const P = await import('./progress.js');
+  const ch1 = ch('g9-rectangle');
+  let st = { chapters: { [ch1.id]: { l2At: '2026-12-01T10:00:00.000Z', masterClean: true } } };
+  st = P.recordMaster(st, ch1.id, { hints: 1 }, '2026-12-09T10:00:00.000Z');
+  assert.ok(!P.masterWaits(st, ch1.id, '2026-12-09T12:00:00.000Z'));
+  assert.ok(st.chapters[ch1.id].masterClean);
 });
 
 test('fix-list 43 / d#3: a ⊥ line and two right angles keep "= 90°"', () => {

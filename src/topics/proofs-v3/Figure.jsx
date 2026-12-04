@@ -33,7 +33,18 @@ function valuePlace(L, fig, v) {
   if (v.kind === 'area') {                               // an area: the number (or "?") in the middle of its shape
     const ps = v.part.map((q) => P[q]);
     if (ps.some((x) => !x)) return null;
-    return { x: ps.reduce((s, x) => s + x[0], 0) / ps.length, y: ps.reduce((s, x) => s + x[1], 0) / ps.length };
+    const c = [ps.reduce((s, x) => s + x[0], 0) / ps.length, ps.reduce((s, x) => s + x[1], 0) / ps.length];
+    // a shape too small for "S = 5" (its inner circle narrower than the text): the number outside, with a short
+    // leader from the middle (check 3 g9c P6)
+    let A2 = 0, per = 0;
+    for (let i = 0; i < ps.length; i++) { const a = ps[i], b = ps[(i + 1) % ps.length]; A2 += a[0] * b[1] - b[0] * a[1]; per += Math.hypot(b[0] - a[0], b[1] - a[1]); }
+    const inR = per ? Math.abs(A2) / per : 0, half = String(v.text || '').length * 3.6;
+    if (inR >= Math.max(11, half * 0.8)) return { x: c[0], y: c[1] };
+    const names = Object.keys(P), g = names.reduce((s, n) => [s[0] + P[n][0] / names.length, s[1] + P[n][1] / names.length], [0, 0]);
+    let d = un([c[0] - g[0], c[1] - g[1]]);
+    if (!Number.isFinite(d[0]) || Math.hypot(c[0] - g[0], c[1] - g[1]) < 1) d = [0, -1];
+    const far = inR + 16 + half * Math.abs(d[0]);
+    return { x: c[0] + d[0] * far, y: c[1] + d[1] * far, leader: [c[0], c[1], c[0] + d[0] * (far - 9 - half * Math.abs(d[0])), c[1] + d[1] * (far - 9)] };
   }
   if (v.kind === 'ang') {
     const o = P[v.part.v], a = P[v.part.r[0]], b = P[v.part.r[1]];
@@ -41,7 +52,8 @@ function valuePlace(L, fig, v) {
     const u1 = un([a[0] - o[0], a[1] - o[1]]), u2 = un([b[0] - o[0], b[1] - o[1]]);
     const bis = un([u1[0] + u2[0], u1[1] + u2[1]]), half = Math.acos(Math.max(-1, Math.min(1, u1[0] * u2[0] + u1[1] * u2[1]))) / 2;
     const at = L.angles.find((x) => angKey(fig, x.part) === angKey(fig, v.part));
-    const d = Math.min(64, Math.max((at ? at.r : 18) + 14, 13 / Math.max(Math.sin(half), 0.2)));
+    // a narrow angle's number stays near its corner (check 3 g9d #19: "25°" read like an angle at the next point)
+    const d = Math.min(46, Math.max((at ? at.r : 18) + 14, 13 / Math.max(Math.sin(half), 0.2)));
     return { x: o[0] + bis[0] * d, y: o[1] + bis[1] * d, arc: markGeom(L, v.part, { arcs: 1 }).arcs[0] };
   }
   const a = P[v.part[0]], b = P[v.part[1]];
@@ -99,6 +111,30 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
     return { off: [n[0] * 9, n[1] * 9], a, b, n };
   }
 
+  // a number on a whole side (AB over its midpoint M): beside the side, at the place along it farthest from every letter
+  // and point — never on M's letter (fix-list 18 / 45)
+  function clearOfLetters(ls) {
+    const spots = [0.5, 0.36, 0.64, 0.26, 0.74].flatMap((t) => [21, 28].map((k) => ({ x: ls.a[0] + (ls.b[0] - ls.a[0]) * t + ls.n[0] * k, y: ls.a[1] + (ls.b[1] - ls.a[1]) * t + ls.n[1] * k })));
+    const obst = [...L.labels.map((l) => [l.x, l.y]), ...Object.values(L.pts)];
+    const room = (s) => Math.min(...obst.map((q) => Math.hypot(q[0] - s.x, q[1] - s.y)));
+    return spots.find((s) => room(s) >= 16) || spots.reduce((m, s) => (room(s) > room(m) ? s : m));
+  }
+  // equal-ticks whose middle is a crossing (two diagonals that cut each other there, "KL = CM"): moved a fifth of the
+  // side along it, so two tick groups never meet in an asterisk (check 3 g9d #18)
+  function tickShift(part) {
+    const a = L.pts[part[0]], b = L.pts[part[1]];
+    if (!a || !b) return [0, 0];
+    const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const crossAt = (g) => {
+      const p = g.a, q = g.b, r = [b[0] - a[0], b[1] - a[1]], s = [q[0] - p[0], q[1] - p[1]], den = r[0] * s[1] - r[1] * s[0];
+      if (Math.abs(den) < 1e-9) return null;
+      const t = ((p[0] - a[0]) * s[1] - (p[1] - a[1]) * s[0]) / den, u = ((p[0] - a[0]) * r[1] - (p[1] - a[1]) * r[0]) / den;
+      return t > 0.02 && t < 0.98 && u > 0.02 && u < 0.98 ? [a[0] + r[0] * t, a[1] + r[1] * t] : null;
+    };
+    const hit = L.segs.some((g) => { const c = crossAt(g); return c && Math.hypot(c[0] - m[0], c[1] - m[1]) < 9; });
+    return hit ? [(b[0] - a[0]) / len * len * 0.2, (b[1] - a[1]) / len * len * 0.2] : [0, 0];
+  }
+
   return (
     <svg ref={svgRef} className={`pv3-fig${tap ? ' is-tap' : ''}${compact ? ' is-compact' : ''}`} viewBox={`0 0 ${W} ${H}`} role={tap ? 'group' : 'img'} aria-label={label} focusable="false">
       {tints.map((t) => <polygon key={t.key} className={`pv3-tint ${t.cls}`} points={pts(t.pts)} />)}
@@ -115,7 +151,7 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
         const k = `${m.type}:${m.type === 'seg' || m.type === 'par' ? segKey(m.part) : m.type === 'tri' ? triKey(m.part) : angKey(fig, m.part)}`;
         const cls = `pv3-mk${m.from === 'given' ? ' is-given' : ''}`;
         if (m.type === 'seg') {
-          const ls = longSide(m.part), o = ls ? ls.off : [0, 0];
+          const ls = longSide(m.part), sh = ls ? [0, 0] : tickShift(m.part), o = ls ? ls.off : sh;
           return (
             <g key={k} className={cls}>
               {ls && <path className="pv3-mk-dim" d={`M${r1(ls.a[0] + o[0] - ls.n[0] * 3)} ${r1(ls.a[1] + o[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}M${r1(ls.a[0] + o[0])} ${r1(ls.a[1] + o[1])}L${r1(ls.b[0] + o[0])} ${r1(ls.b[1] + o[1])}M${r1(ls.b[0] + o[0] - ls.n[0] * 3)} ${r1(ls.b[1] + o[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}`} />}
@@ -133,7 +169,12 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
           const n = [-d[1], d[0]], s = 5;
           // one arrow for the first parallel pair, two (">>") for the second
           const arrow = (c) => { const tip = [c[0] + d[0] * s, c[1] + d[1] * s]; return `M${r1(c[0] - d[0] * s + n[0] * s)} ${r1(c[1] - d[1] * s + n[1] * s)}L${r1(tip[0])} ${r1(tip[1])}L${r1(c[0] - d[0] * s - n[0] * s)} ${r1(c[1] - d[1] * s - n[1] * s)}`; };
-          const m0 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          // the arrows leave the side's middle when a point sits there (E, the midpoint where ED and EC start) or the
+          // side carries equal-ticks: at a third of the side instead (check 3 g9c P4, g9d #17)
+          let m0 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+          const busy = Object.entries(L.pts).some(([q, c]) => q !== m.part[0] && q !== m.part[1] && Math.hypot(c[0] - m0[0], c[1] - m0[1]) < 12)
+            || marks.some((x) => x.type === 'seg' && Object.values(L.pts).length && (() => { const p = L.pts[x.part[0]], q = L.pts[x.part[1]]; return p && q && Math.hypot((p[0] + q[0]) / 2 - m0[0], (p[1] + q[1]) / 2 - m0[1]) < 12; })());
+          if (busy) m0 = [a[0] + (b[0] - a[0]) * 0.32, a[1] + (b[1] - a[1]) * 0.32];
           const cs = (m.n || 1) > 1 ? [[m0[0] - d[0] * 3.5, m0[1] - d[1] * 3.5], [m0[0] + d[0] * 3.5, m0[1] + d[1] * 3.5]] : [m0];
           return <g key={k} className={cls}><path d={cs.map(arrow).join('')} /></g>;
         }
@@ -145,11 +186,12 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
         // a whole side with a point on it (AB over D): the number sits beside a thin line along the WHOLE side, so it
         // never reads as the length of the piece AD
         const ls = v.kind === 'seg' ? longSide(v.part) : null;
-        if (ls) at = { x: (ls.a[0] + ls.b[0]) / 2 + ls.n[0] * 21, y: (ls.a[1] + ls.b[1]) / 2 + ls.n[1] * 21 };
+        if (ls) at = clearOfLetters(ls);
         return (
           <g key={`v${i}`} className={`pv3-val${v.ask ? ' is-ask' : ''}`}>
             {ls && <path className="pv3-mk-dim" d={`M${r1(ls.a[0] + ls.off[0] - ls.n[0] * 3)} ${r1(ls.a[1] + ls.off[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}M${r1(ls.a[0] + ls.off[0])} ${r1(ls.a[1] + ls.off[1])}L${r1(ls.b[0] + ls.off[0])} ${r1(ls.b[1] + ls.off[1])}M${r1(ls.b[0] + ls.off[0] - ls.n[0] * 3)} ${r1(ls.b[1] + ls.off[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}`} />}
             {at.arc && <path className="pv3-val-arc" d={at.arc} />}
+            {at.leader && <line className="pv3-mk-dim" x1={r1(at.leader[0])} y1={r1(at.leader[1])} x2={r1(at.leader[2])} y2={r1(at.leader[3])} />}
             <text x={r1(at.x)} y={r1(at.y)} dy=".36em" direction="ltr">{v.text}</text>
           </g>
         );

@@ -27,7 +27,9 @@ export function TheoremCard({ card, R, noPlain = false }) {
         <div className="pv3-shape-cols">
           {/* `gender`: 'm' → "אם זה דלתון" (דלתון, טרפז, מלבן, ריבוע); 'f' or none → "אם זו מקבילית" */}
           <div className="pv3-shape-col is-if"><p className="pv3-shape-h">אם {card.this || (card.gender === 'm' ? 'זה' : 'זו')} {card.short}, אז…</p><ul>{card.props.map((x, i) => <li key={i}><MathText s={x} /></li>)}</ul></div>
-          <div className="pv3-shape-col is-then"><p className="pv3-shape-h">כדי להוכיח {card.short}, מספיק אחד מאלה:</p><ul>{card.suffices.map((x, i) => <li key={i}><MathText s={x} /></li>)}</ul>{card.note && <p className="pv3-shape-note"><MathText s={card.note} /></p>}</div>
+          {/* "כדי להוכיח שמרובע הוא מלבן, מספיק אחד מאלה" (check 3 g9d #22); `sufficesHead` when the list is not a set of
+              alternatives (a trapezoid needs one condition; check 3 g9c U1), and `notes` = how-to lines under it */}
+          <div className="pv3-shape-col is-then"><p className="pv3-shape-h">{card.sufficesHead || `כדי להוכיח ${card.short.startsWith('משולש ') ? `שמשולש הוא ${card.short.slice(6)}` : `שמרובע הוא ${card.short}`}, מספיק אחד מאלה:`}</p><ul>{card.suffices.map((x, i) => <li key={i}><MathText s={x} /></li>)}</ul>{card.note && <p className="pv3-shape-note"><MathText s={card.note} /></p>}{(card.notes || []).map((x, i) => <p key={`n${i}`} className="pv3-shape-note"><MathText s={x} /></p>)}</div>
         </div>
         {card.fig && <div className="pv3-stage is-small"><Figure fig={card.fig} marks={marksOfClaims(card.fig, card.marks || [])} values={valuesOfCalc({ marks: card.marks || [] }, card.fig)} label={card.short} compact /></div>}
       </div>

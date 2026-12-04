@@ -182,6 +182,19 @@ export function whyOf(p, row, R = {}, reasonId = null) {
   }
 }
 
+/** The reason's wording as the notebook and the strip print it for this line. "האלכסונים במלבן" used for two HALVES
+    (AO = BO) states both parts of the property — equal diagonals alone do not give equal halves (check 3 g9d #7). */
+export function reasonFull(id, claim, R = {}) {
+  const c = R[id];
+  if (!c) return '';
+  const halves = claim && claim.k === 'eq' && claim.x.t === 'seg' && claim.y.t === 'seg' && [...claim.x.p].some((q) => claim.y.p.includes(q));
+  if (id === 'rect-diags' && halves) return 'האלכסונים במלבן שווים זה לזה וחוצים זה את זה.';
+  return c.full;
+}
+/** The words under a reason's name in the strip: its full wording, or its plain words when the wording only repeats
+    the name ("מלבן הוא מקבילית — מלבן הוא מקבילית.", check 3 g9d #21). */
+export const stripWords = (c) => (c && c.full && c.short && c.full.replace(/[.\s]/g, '') === c.short.replace(/[.\s]/g, '') && c.plain ? c.plain : c && c.full);
+
 /* ── one more similar question ─────────────────────────────────────────── */
 const POOL = 'ABCDEFGHKLMNOPRST';
 /** The same problem on a new drawing: turned by `deg`, maybe mirrored, every letter renamed (k picks the letters).
