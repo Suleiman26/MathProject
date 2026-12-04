@@ -102,6 +102,7 @@ const L1 = {
     { id: 'a9-p2', kind: 'enough', title: 'מספיק או לא?', q: '△ABC שווה שוקיים (AB = AC), ו־BE חוצה את ∢ABC (E על AC). האם BE בטוח גם תיכון לצלע AC?',
       choices: ['כן, במשולש שווה שוקיים חוצה זווית הוא גם תיכון', 'לא בהכרח'], answer: 1,
       why: 'המשפט מדבר רק על הקטע שיוצא מהראש A אל הבסיס. BE יוצא מקודקוד הבסיס B.',
+      wrongText: 'המשפט מדבר רק על הקטע שיוצא מהראש. מאיזה קודקוד יוצא BE?',
       counter: { fig: figure({ points: { ...CB, E: bisFoot(CB.B, CB.A, CB.C) }, draw: ['AB', 'AEC', 'BC', 'BE'] }), marks: [eq('AB', 'AC'), bis('BE', 'ABC')],
         note: 'BE חוצה את ∢B, אבל E רחוקה מאמצע AC: AE ארוך בהרבה מ־EC.' } },
   ],
@@ -221,7 +222,7 @@ const L1 = {
 };
 
 /* ── lesson 2: the converse theorems — how to prove a triangle is isosceles ── */
-const SC = { A: [1, 6], B: [-4, 0], C: [7, 0] };                     // a scalene triangle for the counter-examples
+const SC = { A: [-1, 5.5], B: [-4, 0], C: [7, 0] };                  // a scalene triangle for the counter-examples: AB ≈ 6.3, AC ≈ 9.7
 const K4_W = 3.5, K4_H = 3.5 * Math.tan((62 * Math.PI) / 180);
 const L2 = {
   id: 'conv9', n: 2, name: 'משפטים הפוכים: איך מוכיחים שמשולש שווה שוקיים', theorem: 'iso-conv-med-bis', introduces: ['iso-conv-med-bis'],
@@ -258,7 +259,8 @@ const L2 = {
       why: 'AD תיכון (BD = DC) וגם חוצה זווית (∢BAD = ∢CAD). זה המשפט החדש של כיתה ט׳.' },
     { id: 'c9-p2', kind: 'enough', title: 'מספיק או לא?', q: 'ב־△ABC: AD גובה לצלע BC, ו־BE חוצה את ∢ABC. האם △ABC בטוח שווה שוקיים?', choices: ['כן', 'לא בהכרח'], answer: 1,
       why: '"מתלכדים" פירושו: אותו קטע. כאן הגובה והחוצה הם שני קטעים שונים, מקודקודים שונים.',
-      counter: { fig: figure({ points: { ...SC, D: [1, 0], E: bisFoot(SC.B, SC.A, SC.C) }, draw: ['AB', 'AEC', 'BDC', 'AD', 'BE'] }), marks: [alt('AD', 'ABC'), bis('BE', 'ABC')],
+      wrongText: 'במשפט כתוב "מתלכדים". מאיזה קודקוד יוצא הגובה, ומאיזה יוצא החוצה?',
+      counter: { fig: figure({ points: { ...SC, D: [-1, 0], E: bisFoot(SC.B, SC.A, SC.C) }, draw: ['AB', 'AEC', 'BDC', 'AD', 'BE'] }), marks: [alt('AD', 'ABC'), bis('BE', 'ABC')],
         note: 'AD גובה ו־BE חוצה זווית, אבל AB ו־AC שונות מאוד: המשולש לא שווה שוקיים.' } },
     { id: 'c9-p3', kind: 'enough', title: 'מספיק או לא?', q: 'ב־△ABC: AD תיכון לצלע BC, וגם AD חוצה את ∢BAC. האם △ABC בטוח שווה שוקיים?', choices: ['כן', 'לא בהכרח'], answer: 0,
       why: 'כן: אותו קטע הוא גם תיכון וגם חוצה זווית. משולש כזה הוא שווה שוקיים, והראש A.' },
@@ -416,10 +418,22 @@ const MASTER = {
   ],
 };
 
-/* ── memory questions for the new card (≥ 4: which · complete · follows · enough) ── */
+/* ── memory questions for the new cards (≥ 4 each: which · complete · follows · enough) ── */
 const CHOOSE4 = ['משולש שבו חוצה זווית מתלכד עם גובה', 'משולש שבו תיכון מתלכד עם גובה', 'משולש שבו תיכון מתלכד עם חוצה זווית'];
-const SM = { A: [1, 6], B: [-4, 0], C: [7, 0] };
+const SM = SC;                                                        // the same scalene triangle
 const MEMORY = [
+  // the shape card (lesson 1): use the shape, or prove it?
+  { id: 'm-iso9-1', theorem: 'iso-shape', kind: 'which', title: 'משתמשים או מוכיחים?', q: 'בשאלה כתוב: "AD תיכון לצלע BC וגם AD חוצה את ∢BAC. הוכיחו: △ABC שווה שוקיים". מה עושים?',
+    choices: ['מוכיחים את הצורה: מראים שמשהו מספיק', 'משתמשים בצורה: התכונות שלה כבר ידועות'], answer: 0,
+    why: 'המשולש שווה השוקיים הוא מה שצריך להוכיח, לא נתון. לכן מוכיחים את הצורה (כאן: תיכון שהוא גם חוצה זווית).' },
+  { id: 'm-iso9-2', theorem: 'iso-shape', kind: 'follows', q: '△ABC שווה שוקיים (AB = AC), ו־AD חוצה את זווית הראש (D על BC). מה נובע מזה?',
+    choices: ['AD גם הגובה לבסיס וגם התיכון לבסיס', 'AD = BC', 'AD = AB'], answer: 0,
+    why: 'משתמשים בצורה: במשולש שווה שוקיים חוצה זווית הראש, הגובה לבסיס והתיכון לבסיס מתלכדים.' },
+  { id: 'm-iso9-3', theorem: 'iso-shape', kind: 'complete', q: 'השלימו: כדי להוכיח שמשולש שווה שוקיים, מספיק להראות ש־___.',
+    choices: ['שתי זוויות בו שוות', 'יש בו זווית חדה', 'יש בו תיכון'], answer: 0,
+    why: 'משולש שבו שתי זוויות שוות הוא שווה שוקיים. (מספיקות גם שתי צלעות שוות, או קטע אחד שהוא שני דברים יחד.)' },
+  { id: 'm-iso9-4', theorem: 'iso-shape', kind: 'enough', q: 'ב־△ABC: AD גובה לצלע BC. האם זה מספיק כדי לדעת ש־△ABC שווה שוקיים?', choices: ['כן', 'לא בהכרח'], answer: 1,
+    why: 'גובה לבד לא מספיק. צריך שאותו קטע יהיה גם תיכון, או גם חוצה זווית.' },
   { id: 'm-cmb-1', theorem: 'iso-conv-med-bis', kind: 'which', q: 'מסומן: BD = DC, ו־AD חוצה את ∢A. לפי מה △ABC שווה שוקיים?', fig: turned(APEX(6, 4), 180),
     marks: [median('AD', 'ABC'), bis('AD', 'BAC')], choices: CHOOSE4, answer: 2, why: 'AD תיכון (BD = DC) וגם חוצה זווית.' },
   { id: 'm-cmb-2', theorem: 'iso-conv-med-bis', kind: 'complete', q: 'השלימו: משולש שבו תיכון מתלכד עם ___ הוא משולש שווה שוקיים. (המשפט של כיתה ט׳)',

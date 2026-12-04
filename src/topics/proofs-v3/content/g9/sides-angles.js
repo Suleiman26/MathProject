@@ -27,7 +27,7 @@ function onBase(t, d) {
 /** Rename the points of a point map: names 'ABCD' → the letters in that order. */
 const named = (pts, from, to) => Object.fromEntries([...from].map((q, i) => [to[i], pts[q]]));
 /** A triangle with one point D on BC and the segment AD (the usual drawing of this chapter). */
-const SPLIT = (P, names = 'ABCD') => { const [A, B, C, D] = [...names]; return figure({ points: named(P, 'ABCD', names), draw: [A + B, A + C, B + D + C, A + D], tris: [A + B + D, A + D + C] }); };
+const SPLIT = (P, names = 'ABCD', angles = []) => { const [A, B, C, D] = [...names]; return figure({ points: named(P, 'ABCD', names), draw: [A + B, A + C, B + D + C, A + D], tris: [A + B + D, A + D + C], angles }); };
 const TRI = (P, names = 'ABC') => { const [A, B, C] = [...names]; return figure({ points: named(P, 'ABC', names), draw: [A + B + C + A], tris: [A + B + C] }); };
 const ISO = (p, apex) => shape('isosceles', p, apex);
 const RC = ['side-angle', 'angle-side', 'given'];                   // the two theorems side by side + the given
@@ -61,7 +61,7 @@ const C2 = PG(7, 4, 70);                                                        
 const A1h = 4.8, A1n = Math.sqrt(36 - A1h ** 2);
 const A1 = { K: [0, A1h], N: [-A1n, 0], M: [A1n, 0], L: [-Math.sqrt(81 - A1h ** 2), 0] }; // KN = KM = 6, KL = 9
 const A2 = PG(8, 5, 60);
-const A3P = [10 + 6 * Math.cos(rad(80)), 6 * Math.sin(rad(80))];
+const A3P = [10 + 8 * Math.cos(rad(80)), 8 * Math.sin(rad(80))];                   // PR = 8, ∢PRT = 100°: ∢PTR ≈ 51°, ∢TPR ≈ 29°
 const L1 = {
   id: 'side', n: 1, name: 'מול הצלע הגדולה — הזווית הגדולה', theorem: 'side-angle', introduces: ['side-angle'],
   intro: [
@@ -93,6 +93,7 @@ const L1 = {
       choices: ['∢A', '∢B', '∢C'], answer: 0, why: 'הצלע הגדולה היא BC = 8, והזווית שמולה (שלא נוגעת בה) היא ∢A.' },
     { id: 'sa-p2', kind: 'enough', title: 'נכון או לא?', q: 'ב־△ABC: AB > AC. האם בטוח ש־∢B > ∢C?', choices: ['כן', 'לא: דווקא ∢C > ∢B'], answer: 1,
       why: 'מול AB נמצאת ∢C, ומול AC נמצאת ∢B. AB הגדולה — ולכן ∢C הגדולה.',
+      wrongText: 'איזו זווית נמצאת מול AB — זו שלא נוגעת בה?',
       counter: { fig: TRI(named(T578, 'ABC', 'ACB')), marks: [val(seg('AB'), 7), val(seg('AC'), 5)], note: 'AB = 7 גדולה מ־AC = 5, והזווית הגדולה היא ∢C — זו שמול AB.' } },
     { id: 'sa-p3', kind: 'follows', q: 'ב־△KLM: KL = 4, LM = 6, KM = 9. מהי הזווית הקטנה במשולש?', choices: ['∢M', '∢K', '∢L'], answer: 0,
       why: 'הצלע הקטנה KL = 4, ומולה ∢M. (מול הצלע הקטנה — הזווית הקטנה.)' },
@@ -127,7 +128,7 @@ const L1 = {
         ] },
         { title: 'שלב ב: משווים זוויות', goal: gt(ang('ADB'), ang('BAD')), rows: [
           { claim: gt(ang('ADB'), ang('BAD')), reason: 'side-angle', reasonChips: RC,
-            claimChips: [gt(ang('ADB'), ang('BAD')), gt(ang('BAD'), ang('ADB')), gt(ang('ABD'), ang('ADB'))],
+            claimChips: [gt(ang('ADB'), ang('BAD')), gt(ang('BAD'), ang('ADB')), gt(ang('ADB'), ang('ABD'))],
             why: 'ב־△ABD: מול ∢ADB נמצאת AB = 7, ומול ∢BAD נמצאת DB = AC = 4. לכן ∢ADB גדולה מ־∢BAD.' },
         ] },
       ] },
@@ -144,11 +145,11 @@ const L1 = {
         ] },
         { title: 'שלב ב: משווים זוויות', goal: gt(ang('KNL'), ang('KLN')), rows: [
           { claim: gt(ang('KNL'), ang('KLN')), reason: 'side-angle', reasonChips: RC, look: ['KL', 'KN'],
-            claimChips: [gt(ang('KNL'), ang('KLN')), gt(ang('KLN'), ang('KNL')), gt(ang('LKN'), ang('KNL'))],
+            claimChips: [gt(ang('KNL'), ang('KLN')), gt(ang('KLN'), ang('KNL')), gt(ang('LKN'), ang('KNL'))], work: 'ב־△KLN: KL = 9 > KN = KM = 6, ולכן ∢KNL > ∢L',
             why: 'ב־△KLN: מול ∢KNL נמצאת KL = 9, ומול ∢L נמצאת KN = 6. לכן ∢KNL גדולה מ־∢L.', ask: 'ב־△KLN: איזו צלע נמצאת מול כל אחת מהזוויות, וכמה היא?' },
         ] },
       ] },
-    { id: 'sa-a2', theorem: 'side-angle', fig: turned(figure({ points: named(A2, 'ABCDO', 'PQRSM'), draw: ['PMS', 'RMQ', 'PR', 'QS', 'PQ'], tris: ['PMR', 'SMQ'] }), 200),
+    { id: 'sa-a2', theorem: 'side-angle', fig: turned(figure({ points: named(A2, 'ABCDO', 'PQRSM'), draw: ['PMS', 'RMQ', 'PR', 'QS', 'PQ'], tris: ['PMR', 'SMQ'], angles: ['QPS'] }), 200),
       given: 'הקטעים PS ו־QR נחתכים בנקודה M, ו־M אמצע של שניהם. PQ = 8 ו־PR = 5.',
       facts: [mid('M', 'PS'), mid('M', 'QR'), val(seg('PQ'), 8), val(seg('PR'), 5)], goal: gt(ang('PSQ'), ang('QPS')),
       stages: [
@@ -161,19 +162,19 @@ const L1 = {
         ] },
         { title: 'שלב ב: משווים זוויות', goal: gt(ang('PSQ'), ang('QPS')), rows: [
           { claim: gt(ang('PSQ'), ang('QPS')), reason: 'side-angle', reasonChips: RC,
-            claimChips: [gt(ang('PSQ'), ang('QPS')), gt(ang('QPS'), ang('PSQ')), gt(ang('PQS'), ang('PSQ'))],
+            claimChips: [gt(ang('PSQ'), ang('QPS')), gt(ang('QPS'), ang('PSQ')), gt(ang('PSQ'), ang('PQS'))], work: 'ב־△PQS: PQ = 8 > SQ = PR = 5, ולכן ∢PSQ > ∢QPS',
             why: 'ב־△PQS: מול ∢PSQ נמצאת PQ = 8, ומול ∢QPS נמצאת SQ = PR = 5. לכן ∢PSQ גדולה מ־∢QPS.', ask: 'ב־△PQS: מה נמצא מול ∢PSQ, ומה מול ∢QPS?' },
         ] },
       ] },
     { id: 'sa-a3', theorem: 'side-angle', fig: figure({ points: { Q: [0, 0], R: [10, 0], T: [5, 0], P: A3P }, draw: ['PQ', 'QTR', 'PT', 'PR'], tris: ['PQT', 'PTR'] }),
-      given: 'ב־△PQR, T אמצע QR. QT = 5 ו־PR = 6.',
-      facts: [mid('T', 'QR'), val(seg('QT'), 5), val(seg('PR'), 6)], goal: gt(ang('PTR'), ang('TPR')),
-      plan: 'T אמצע ← TR = QT = 5 ← ב־△PTR מול PR = 6 נמצאת הזווית הגדולה',
+      given: 'ב־△PQR, T אמצע QR. QT = 5 ו־PR = 8.',
+      facts: [mid('T', 'QR'), val(seg('QT'), 5), val(seg('PR'), 8)], goal: gt(ang('PTR'), ang('TPR')),
+      plan: 'T אמצע ← TR = QT = 5 ← ב־△PTR מול PR = 8 נמצאת הזווית הגדולה',
       rows: [
         { claim: eq('QT', 'TR'), reason: 'midpoint' },
         { claim: gt(ang('PTR'), ang('TPR')), reason: 'side-angle', reasonChips: RC,
-          claimChips: [gt(ang('PTR'), ang('TPR')), gt(ang('TPR'), ang('PTR')), gt(ang('PRT'), ang('PTR'))],
-          why: 'ב־△PTR: מול ∢PTR נמצאת PR = 6, ומול ∢TPR נמצאת TR = QT = 5. לכן ∢PTR גדולה מ־∢TPR.', ask: 'ב־△PTR: מה נמצא מול ∢PTR, ומה מול ∢TPR?' },
+          claimChips: [gt(ang('PTR'), ang('TPR')), gt(ang('TPR'), ang('PTR')), gt(ang('PTR'), ang('PRT'))], work: 'ב־△PTR: PR = 8 > TR = QT = 5, ולכן ∢PTR > ∢TPR',
+          why: 'ב־△PTR: מול ∢PTR נמצאת PR = 8, ומול ∢TPR נמצאת TR = QT = 5. לכן ∢PTR גדולה מ־∢TPR.', ask: 'ב־△PTR: מה נמצא מול ∢PTR, ומה מול ∢TPR?' },
       ] },
   ],
 };
@@ -200,13 +201,13 @@ const L2 = {
       plan: 'שלב א: שווה שוקיים + זווית חיצונית ← ∢ADB = 60° · שלב ב: ב־△ABD מול ∢ADB נמצאת הצלע הגדולה',
       stages: [
         { title: 'שלב א: מחשבים את ∢ADB', goal: val(ang('ADB'), 60, '°'), rows: [
-          { claim: eq('AD', 'DC'), reason: 'given', why: 'כתוב בנתון: △ADC שווה שוקיים, הראש D.' },
+          { claim: eq('AD', 'DC'), reason: 'given', why: 'כתוב בנתון: AD = DC — כלומר △ADC שווה שוקיים, והראש D.' },
           { claim: eq(ang('DAC'), ang('DCA'), 30), reason: 'iso-base-angles', why: 'AD = DC, ולכן זוויות הבסיס של △ADC שוות: ∢DAC = ∢C = 30°.' },
           { claim: val(ang('ADB'), 60, '°'), reason: 'exterior', why: '∢ADB חיצונית ל־△ADC: היא שווה לסכום שתי הזוויות שאינן צמודות לה, 30° + 30° = 60°.' },
         ] },
         { title: 'שלב ב: משווים צלעות', goal: gt('AB', 'AD'), rows: [
           { claim: gt('AB', 'AD'), reason: 'angle-side', look: ['∢ADB', '∢ABD'], reasonChips: RCV,
-            claimChips: [gt('AB', 'AD'), gt('AD', 'AB'), gt('BD', 'AB')],
+            claimChips: [gt('AB', 'AD'), gt('AD', 'AB'), gt('AD', 'BD')],
             why: 'ב־△ABD: מול ∢ADB = 60° נמצאת AB, ומול ∢B = 45° נמצאת AD. ∢ADB הגדולה, ולכן AB > AD.' },
         ] },
       ],
@@ -217,6 +218,7 @@ const L2 = {
       choices: ['BC', 'AC', 'AB'], answer: 0, why: '∢C = 180° - 70° - 45° = 65°. הזווית הגדולה היא ∢A = 70°, ומולה BC.' },
     { id: 'as-p2', kind: 'enough', title: 'נכון או לא?', q: 'ב־△ABC: ∢B > ∢C. האם בטוח ש־AB > AC?', choices: ['כן', 'לא: דווקא AC > AB'], answer: 1,
       why: 'מול ∢B נמצאת AC, ומול ∢C נמצאת AB. ∢B הגדולה — ולכן AC הגדולה.',
+      wrongText: 'איזו צלע נמצאת מול ∢B — זו שלא נוגעת בה?',
       counter: { fig: TRI(T75), marks: [val(ang('ABC'), 75, '°'), val(ang('ACB'), 40, '°')], note: '∢B = 75° גדולה מ־∢C = 40°, והצלע הגדולה היא AC — זו שמול ∢B.' } },
     { id: 'as-p3', kind: 'follows', q: 'במשולש ישר זווית: איזו צלע היא הארוכה ביותר?', choices: ['היתר', 'הניצב הארוך', 'אי אפשר לדעת'], answer: 0,
       why: 'הזווית הישרה היא הגדולה במשולש (שתי האחרות יחד 90°), ומולה נמצא היתר.' },
@@ -269,8 +271,8 @@ const L2 = {
       facts: [on('N', 'LM'), val(ang('KLM'), 30, '°'), val(ang('LKN'), 45, '°'), val(ang('KML'), 50, '°')], goal: gt('KM', 'KN'),
       plan: 'זווית חיצונית ← ∢KNM = 75° ← ב־△KNM מול הזווית הגדולה נמצאת הצלע הגדולה',
       rows: [
-        { claim: val(ang('KNM'), 75, '°'), reason: 'exterior', ask: '∢KNM מחוץ ל־△KLN. אילו שתי זוויות שלו לא נוגעות בה?' },
-        { claim: gt('KM', 'KN'), reason: 'angle-side', reasonChips: RCV, claimChips: [gt('KM', 'KN'), gt('KN', 'KM'), gt('NM', 'KM')],
+        { claim: val(ang('KNM'), 75, '°'), reason: 'exterior', work: '∢KNM = ∢KLN + ∢LKN = 30° + 45° = 75°', ask: '∢KNM מחוץ ל־△KLN. אילו שתי זוויות שלו לא נוגעות בה?' },
+        { claim: gt('KM', 'KN'), reason: 'angle-side', reasonChips: RCV, claimChips: [gt('KM', 'KN'), gt('KN', 'KM'), gt('NM', 'KM')], work: 'ב־△KNM: ∢KNM = 75° > ∢M = 50°, ולכן KM > KN',
           why: 'ב־△KNM: מול ∢KNM = 75° נמצאת KM, ומול ∢M = 50° נמצאת KN. לכן KM > KN.', ask: 'ב־△KNM: מה נמצא מול ∢KNM, ומה מול ∢M?' },
       ] },
     { id: 'as-a2', dir: 'use', theorem: 'angle-side', fig: turned(SPLIT(B2, 'PRST'), 90),
@@ -279,8 +281,8 @@ const L2 = {
       plan: 'זוויות הבסיס ← ∢S = 55° · זווית חיצונית ← ∢PTS = 105° ← מול הזווית הגדולה נמצאת הצלע הגדולה',
       rows: [
         { claim: eq(ang('PRT'), ang('PST'), 55), reason: 'iso-base-angles', why: 'PR = PS, ולכן זוויות הבסיס שוות: ∢S = ∢R = 55°.', ask: 'PR = PS. אילו זוויות שוות בגלל זה?' },
-        { claim: val(ang('PTS'), 105, '°'), reason: 'exterior', ask: '∢PTS מחוץ ל־△PRT. אילו שתי זוויות שלו לא נוגעות בה?' },
-        { claim: gt('PS', 'PT'), reason: 'angle-side', reasonChips: RCV, claimChips: [gt('PS', 'PT'), gt('PT', 'PS'), gt('TS', 'PS')],
+        { claim: val(ang('PTS'), 105, '°'), reason: 'exterior', work: '∢PTS = ∢PRT + ∢RPT = 55° + 50° = 105°', ask: '∢PTS מחוץ ל־△PRT. אילו שתי זוויות שלו לא נוגעות בה?' },
+        { claim: gt('PS', 'PT'), reason: 'angle-side', reasonChips: RCV, claimChips: [gt('PS', 'PT'), gt('PT', 'PS'), gt('TS', 'PS')], work: 'ב־△PTS: ∢PTS = 105° > ∢S = 55°, ולכן PS > PT',
           why: 'ב־△PTS: מול ∢PTS = 105° נמצאת PS, ומול ∢S = 55° נמצאת PT. לכן PS > PT.', ask: 'ב־△PTS: מה נמצא מול ∢PTS, ומה מול ∢S?' },
       ] },
     { id: 'as-a3', theorem: 'angle-side', fig: turned(SPLIT(B3, 'EFGH'), 0, true),
@@ -288,53 +290,64 @@ const L2 = {
       facts: [on('H', 'FG'), val(ang('EHG'), 115, '°'), val(ang('EFG'), 35, '°')], goal: gt('EF', 'EH'),
       plan: 'זוויות צמודות ← ∢EHF = 65° ← ב־△EFH מול הזווית הגדולה נמצאת הצלע הגדולה',
       rows: [
-        { claim: val(ang('EHF'), 65, '°'), reason: 'adjacent', ask: '∢EHF ו־∢EHG על ישר אחד. כמה הן יחד?' },
-        { claim: gt('EF', 'EH'), reason: 'angle-side', reasonChips: RCV, claimChips: [gt('EF', 'EH'), gt('EH', 'EF'), gt('FH', 'EF')],
+        { claim: val(ang('EHF'), 65, '°'), reason: 'adjacent', work: '∢EHF = 180° − ∢EHG = 180° − 115° = 65°', ask: '∢EHF ו־∢EHG על ישר אחד. כמה הן יחד?' },
+        { claim: gt('EF', 'EH'), reason: 'angle-side', reasonChips: RCV, claimChips: [gt('EF', 'EH'), gt('EH', 'EF'), gt('EH', 'FH')], work: 'ב־△EFH: ∢EHF = 65° > ∢F = 35°, ולכן EF > EH',
           why: 'ב־△EFH: מול ∢EHF = 65° נמצאת EF, ומול ∢F = 35° נמצאת EH. לכן EF > EH.', ask: 'ב־△EFH: מה נמצא מול ∢EHF, ומה מול ∢F?' },
       ] },
   ],
 };
 
 /* ── "כמו במבחן" and the later-day master question ────────────────────── */
-// exam: AB = AC, ∢B = 40°, D on BC with ∢BAD = 30° → א AB > AD · ב DC > AD
-const XT = tri(10, 40, 40), X = { ...XT, D: onBase(XT, 30) };
-const EXAM = {
-  id: 'exam', dir: 'use', theorem: 'angle-side', fig: SPLIT(X),
-  given: '△ABC שווה שוקיים (AB = AC), ∢ABC = 40°. D על BC, כך ש־∢BAD = 30°.',
-  facts: [ISO('ABC', 'A'), eq('AB', 'AC'), val(ang('ABC'), 40, '°'), on('D', 'BC'), val(ang('BAD'), 30, '°')],
-  goal: gt('DC', 'AD'),
-  stages: [
-    { title: 'סעיף א', goal: gt('AB', 'AD'), rows: [
-      { claim: val(ang('ADB'), 110, '°'), reason: 'angle-sum' },
-      { claim: gt('AB', 'AD'), reason: 'angle-side', claimChips: [gt('AB', 'AD'), gt('AD', 'AB'), gt('BD', 'AB')] },
-    ] },
-    { title: 'סעיף ב', goal: gt('DC', 'AD'), rows: [
-      { claim: eq(ang('ABD'), ang('ACD'), 40), reason: 'iso-base-angles' },
-      { claim: val(ang('ADC'), 70, '°'), reason: 'adjacent' },
-      { claim: val(ang('DAC'), 70, '°'), reason: 'angle-sum' },
-      { claim: gt('DC', 'AD'), reason: 'angle-side', claimChips: [gt('DC', 'AD'), gt('AD', 'DC'), gt('AC', 'DC')] },
-    ] },
-  ],
-};
-// master: ∢L = 60°, ∢M = 40°, KN bisects ∢K → א KM > KL · ב KM > KN
-const MT = tri(10, 60, 40), M = { ...MT, D: onBase(MT, 40) };
-const MASTER = {
-  id: 'master', theorem: 'angle-side', fig: turned(SPLIT(M, 'KLMN'), 180, true),
-  given: 'ב־△KLM: ∢KLM = 60° ו־∢KML = 40°. KN חוצה את ∢LKM (N על LM).',
-  facts: [val(ang('KLM'), 60, '°'), val(ang('KML'), 40, '°'), on('N', 'LM'), bis('KN', 'LKM')],
-  goal: gt('KM', 'KN'),
-  stages: [
-    { title: 'סעיף א', goal: gt('KM', 'KL'), rows: [
-      { claim: gt('KM', 'KL'), reason: 'angle-side', claimChips: [gt('KM', 'KL'), gt('KL', 'KM'), gt('LM', 'KM')] },
-    ] },
-    { title: 'סעיף ב', goal: gt('KM', 'KN'), rows: [
-      { claim: val(ang('LKM'), 80, '°'), reason: 'angle-sum' },
-      { claim: eq(ang('LKN'), ang('NKM'), 40), reason: 'bisector' },
-      { claim: val(ang('KNM'), 100, '°'), reason: 'exterior' },
-      { claim: gt('KM', 'KN'), reason: 'angle-side', claimChips: [gt('KM', 'KN'), gt('KN', 'KM'), gt('NM', 'KM')] },
-    ] },
-  ],
-};
+// exam: AB = AC, ∢B = b°, D on BC with ∢BAD = d° → א AB > AD · ב DC > AD. A retry brings other numbers (`variants`):
+// ∢ADB = 180 − b − d > ∢B, ∢DAC = 180 − 2b − d > ∢C (each by ≥ 15°). `deg` turns a variant's drawing so that the
+// retry (which turns it again, model/problem.js tryOf) still fills the box.
+function examOf(b, d, deg = 0) {
+  const T = tri(10, b, b), adb = 180 - b - d, adc = b + d, dac = 180 - 2 * b - d;
+  return {
+    fig: turned(SPLIT({ ...T, D: onBase(T, d) }), deg),
+    given: `△ABC שווה שוקיים (AB = AC), ∢ABC = ${b}°. D על BC, כך ש־∢BAD = ${d}°.`,
+    facts: [ISO('ABC', 'A'), eq('AB', 'AC'), val(ang('ABC'), b, '°'), on('D', 'BC'), val(ang('BAD'), d, '°')],
+    stages: [
+      { title: 'סעיף א', goal: gt('AB', 'AD'), rows: [
+        { claim: val(ang('ADB'), adb, '°'), reason: 'angle-sum', work: `ב־△ABD: ∢ADB = 180° − ${b}° − ${d}° = ${adb}°`, ask: 'ב־△ABD ידועות שתי זוויות. כמה חסר עד 180°?' },
+        { claim: gt('AB', 'AD'), reason: 'angle-side', claimChips: [gt('AB', 'AD'), gt('AD', 'AB'), gt('BD', 'AB')],
+          work: `ב־△ABD: ∢ADB = ${adb}° > ∢B = ${b}°, ולכן AB > AD`, ask: 'ב־△ABD: מה נמצא מול ∢ADB, ומה מול ∢B?' },
+      ] },
+      { title: 'סעיף ב', goal: gt('DC', 'AD'), rows: [
+        { claim: eq(ang('ABD'), ang('ACD'), b), reason: 'iso-base-angles', ask: 'AB = AC. אילו זוויות שוות בגלל זה?' },
+        { claim: val(ang('ADC'), adc, '°'), reason: 'adjacent', work: `∢ADC = 180° − ∢ADB = 180° − ${adb}° = ${adc}°`, ask: '∢ADC ו־∢ADB על ישר אחד. כמה הן יחד?' },
+        { claim: val(ang('DAC'), dac, '°'), reason: 'angle-sum', work: `ב־△ADC: ∢DAC = 180° − ${b}° − ${adc}° = ${dac}°`, ask: 'ב־△ADC ידועות שתי זוויות. כמה חסר עד 180°?' },
+        { claim: gt('DC', 'AD'), reason: 'angle-side', claimChips: [gt('DC', 'AD'), gt('AD', 'DC'), gt('AC', 'DC')],
+          work: `ב־△ADC: ∢DAC = ${dac}° > ∢C = ${b}°, ולכן DC > AD`, ask: 'ב־△ADC: מה נמצא מול ∢DAC, ומה מול ∢C?' },
+      ] },
+    ],
+  };
+}
+const EXAM = { id: 'exam', dir: 'use', theorem: 'angle-side', ...examOf(40, 30), goal: gt('DC', 'AD'), variants: [examOf(35, 30, 45), examOf(45, 15, 40)] };
+// master: ∢L = l°, ∢M = m°, KN bisects ∢K → א KM > KL · ב KM > KN. Retries: other numbers (`variants`).
+function masterOf(l, m, deg = 180) {
+  const T = tri(10, l, m), k = 180 - l - m, h = k / 2, knm = l + h;
+  return {
+    // ∢LKM (the whole angle at K, split by KN) is tappable on its own: line 2 names it
+    fig: turned(SPLIT({ ...T, D: onBase(T, h) }, 'KLMN', ['LKM']), deg, true),
+    given: `ב־△KLM: ∢KLM = ${l}° ו־∢KML = ${m}°. KN חוצה את ∢LKM (N על LM).`,
+    facts: [val(ang('KLM'), l, '°'), val(ang('KML'), m, '°'), on('N', 'LM'), bis('KN', 'LKM')],
+    stages: [
+      { title: 'סעיף א', goal: gt('KM', 'KL'), rows: [
+        { claim: gt('KM', 'KL'), reason: 'angle-side', claimChips: [gt('KM', 'KL'), gt('KL', 'KM'), gt('KL', 'LM')],
+          work: `ב־△KLM: ∢L = ${l}° > ∢M = ${m}°, ולכן KM > KL`, ask: 'ב־△KLM: מה נמצא מול ∢L, ומה מול ∢M?' },
+      ] },
+      { title: 'סעיף ב', goal: gt('KM', 'KN'), rows: [
+        { claim: val(ang('LKM'), k, '°'), reason: 'angle-sum', work: `ב־△KLM: ∢LKM = 180° − ${l}° − ${m}° = ${k}°`, ask: 'ב־△KLM ידועות שתי זוויות. כמה חסר עד 180°?' },
+        { claim: eq(ang('LKN'), ang('NKM'), h), reason: 'bisector' },
+        { claim: val(ang('KNM'), knm, '°'), reason: 'exterior', work: `∢KNM = ∢KLN + ∢LKN = ${l}° + ${h}° = ${knm}°`, ask: '∢KNM מחוץ ל־△KLN. אילו שתי זוויות שלו לא נוגעות בה?' },
+        { claim: gt('KM', 'KN'), reason: 'angle-side', claimChips: [gt('KM', 'KN'), gt('KN', 'KM'), gt('NM', 'KM')],
+          work: `ב־△KNM: ∢KNM = ${knm}° > ∢M = ${m}°, ולכן KM > KN`, ask: 'ב־△KNM: מה נמצא מול ∢KNM, ומה מול ∢M?' },
+      ] },
+    ],
+  };
+}
+const MASTER = { id: 'master', theorem: 'angle-side', ...masterOf(60, 40), goal: gt('KM', 'KN'), variants: [masterOf(70, 30, 215), masterOf(75, 45)] };
 
 /* ── memory questions (≥ 4 per card: which · complete · follows · enough) ── */
 const MEMORY = [

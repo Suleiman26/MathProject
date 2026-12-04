@@ -91,7 +91,10 @@ const L1 = {
       why: 'הניצב שמול הזווית של 30°: מול ∢A נמצאת BC. הניצב AC יוצא מ־A, הוא לא מולה. AB הוא היתר עצמו.' },
     { id: 'r-p2', kind: 'enough', title: 'מספיק או לא?', q: 'במשולש ABC: ∢A = 30°, ולא ידוע שיש בו זווית ישרה. האם בטוח ש־BC = ½AB?', choices: ['כן', 'לא בהכרח'], answer: 1,
       why: 'המשפט מדבר רק על משולש ישר זווית. בלי זווית ישרה אין ניצב ויתר — ו־BC יכול להיות כל אורך.',
-      counter: { fig: figure({ points: { A: [0, 0], B: [8, 0], C: [1.5 * S3, 1.5] }, draw: ['ABCA'] }), marks: [], note: '∢A = 30° ו־AB = 8, אבל ∢C אינה ישרה — ו־BC ארוך מ־4.' } },
+      wrongText: 'המשפט מתחיל במילים "במשולש ישר זווית". מה ידוע כאן על זווית ישרה?',
+      // C on the 30° ray from A with BC = 5 (AC = 4√3 − 3): ∢C ≈ 127°, no right angle
+      counter: { fig: figure({ points: { A: [0, 0], B: [8, 0], C: [6 - 1.5 * S3, 2 * S3 - 1.5] }, draw: ['ABCA'] }),
+        marks: [A('BAC', 30), val(seg('AB'), 8), val(seg('BC'), 5)], note: '∢A = 30° ו־AB = 8, אבל אין במשולש זווית ישרה — ו־BC = 5, לא 4.' } },
   ],
   calc: [
     { kind: 'num', id: 'r-k1', fig: RT(12, 'ABC', 15), given: 'במשולש ABC: ∢ACB = 90°, ∢BAC = 30°, AB = 12.',
@@ -190,7 +193,9 @@ const L2 = {
       why: 'AC = 4 הוא חצי מהיתר AB = 8. הזווית של 30° נמצאת מול הניצב הזה: מול AC נמצאת ∢B.' },
     { id: 'v-p2', kind: 'enough', title: 'מספיק או לא?', q: 'במשולש ABC: BC = ½AB, ולא ידוע שיש בו זווית ישרה. האם בטוח ש־∢A = 30°?', choices: ['כן', 'לא בהכרח'], answer: 1,
       why: 'המשפט ההפוך מדבר רק על משולש ישר זווית. בלי זווית ישרה ∢A יכולה להיות קטנה (או גדולה) מ־30°.',
-      counter: { fig: figure({ points: { A: [0, 0], B: [8, 0], C: [10, 2 * S3] }, draw: ['ABCA'] }), marks: [], note: 'AB = 8 ו־BC = 4, אבל ∢C אינה ישרה — ו־∢A קטנה בהרבה מ־30°.' } },
+      wrongText: 'גם המשפט ההפוך מתחיל במילים "משולש ישר זווית". האם ידוע כאן שיש זווית ישרה?',
+      counter: { fig: figure({ points: { A: [0, 0], B: [8, 0], C: [10, 2 * S3] }, draw: ['ABCA'] }),
+        marks: [val(seg('AB'), 8), val(seg('BC'), 4), A('ABC', 120)], note: 'AB = 8 ו־BC = 4, אבל ∢B = 120° ואין במשולש זווית ישרה — ו־∢A קטנה בהרבה מ־30°.' } },
   ],
   calc: [
     { kind: 'num', id: 'v-k1', fig: RT(14, 'ABC', 40, true), given: 'במשולש ABC: ∢ACB = 90°, AB = 14, BC = 7.',
@@ -271,15 +276,15 @@ const examCalc = (h) => ({
   ],
 });
 const EXAM = {
-  id: 'exam', dir: 'use', theorem: 'r30', fig: ALT(16, 'ABCD', 0), variants: [{ fig: ALT(24, 'ABCD', 0), parts: { ב: examCalc(24) } }, { fig: ALT(12, 'ABCD', 0), parts: { ב: examCalc(12) } }],
+  id: 'exam', dir: 'use', theorem: 'r30', fig: ALT(16, 'ABCD', 0), variants: [{ fig: ALT(24, 'ABCD', 25), parts: { ב: examCalc(24) } }, { fig: ALT(12, 'ABCD', 5), parts: { ב: examCalc(12) } }],
   given: 'במשולש ABC: ∢ACB = 90°, ∢BAC = 30°. CD גובה ליתר AB.',
   facts: [R90('ACB'), A('BAC', 30), alt('CD', 'ABC')],
   plan: 'גובה ← זוויות ישרות ב־D ← סכום זוויות (פעמיים) ← ∢BCD = 30° ← הניצב מול 30°',
   parts: [
     { label: 'א', goal: H('BD', 'BC'), rows: [
       { claim: eq(ang('CDB'), ang('CDA'), 90), reason: 'altitude' },
-      { claim: A('ABC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢ABC = 180° − 90° − 30° = 60°.', claimChips: [A('ABC', 60), A('ABC', 30), A('BCD', 60)] },
-      { claim: A('BCD', 30), reason: 'angle-sum', why: 'במשולש BCD: ∢BCD = 180° − 90° − 60° = 30°.', claimChips: [A('BCD', 30), A('BCD', 60), A('ACD', 30)] },
+      { claim: A('ABC', 60), reason: 'angle-sum', why: 'במשולש ABC: ∢ABC = 180° − 90° − 30° = 60°.', work: 'ב־△ABC: ∢ABC = 180° − 90° − 30° = 60°', claimChips: [A('ABC', 60), A('ABC', 30), A('BCD', 60)] },
+      { claim: A('BCD', 30), reason: 'angle-sum', why: 'במשולש BCD: ∢BCD = 180° − 90° − 60° = 30°.', work: 'ב־△BCD: ∢BCD = 180° − 90° − 60° = 30°', claimChips: [A('BCD', 30), A('BCD', 60), A('ACD', 30)] },
       { claim: H('BD', 'BC'), reason: 'r30', why: 'במשולש BCD (ישר זווית ב־D) ∢BCD = 30°, והניצב שמולה הוא BD: BD = ½BC.',
         claimChips: [H('BD', 'BC'), H('CD', 'BC'), H('BD', 'AB')] },
     ] },
@@ -304,16 +309,16 @@ const masterCalc = (h) => ({
   ],
 });
 const MASTER = {
-  id: 'master', dir: 'prove', theorem: 'r30-conv', fig: ALT(20, 'LKMN', 200, true), variants: [{ fig: ALT(28, 'LKMN', 200, true), parts: { ב: masterCalc(28) } }, { fig: ALT(12, 'LKMN', 200, true), parts: { ב: masterCalc(12) } }],
+  id: 'master', dir: 'prove', theorem: 'r30-conv', fig: ALT(20, 'LKMN', 200, true), variants: [{ fig: ALT(28, 'LKMN', 250, true), parts: { ב: masterCalc(28) } }, { fig: ALT(12, 'LKMN', 230, true), parts: { ב: masterCalc(12) } }],
   given: 'במשולש KLM: ∢KML = 90°, KM = ½KL. MN גובה ליתר KL.',
   facts: [R90('KML'), H('KM', 'KL'), alt('MN', 'KLM')],
   plan: 'המשפט ההפוך ← ∢L = 30° ← סכום זוויות (פעמיים) ← ∢KMN = 30°',
   parts: [
     { label: 'א', goal: A('KMN', 30), rows: [
-      { claim: A('KLM', 30), reason: 'r30-conv', why: 'הניצב KM שווה לחצי היתר KL, ולכן הזווית שמולו — ∢L — בת 30°.', claimChips: [A('KLM', 30), A('LKM', 30), A('KLM', 60)] },
-      { claim: A('LKM', 60), reason: 'angle-sum', why: 'במשולש KLM: ∢LKM = 180° − 90° − 30° = 60°.', claimChips: [A('LKM', 60), A('LKM', 30), A('KMN', 60)] },
+      { claim: A('KLM', 30), reason: 'r30-conv', why: 'הניצב KM שווה לחצי היתר KL, ולכן הזווית שמולו — ∢L — בת 30°.', work: 'ב־△KLM: ∢M = 90°, KM = ½KL, ומול KM נמצאת ∢L', claimChips: [A('KLM', 30), A('LKM', 30), A('KLM', 60)] },
+      { claim: A('LKM', 60), reason: 'angle-sum', why: 'במשולש KLM: ∢LKM = 180° − 90° − 30° = 60°.', work: 'ב־△KLM: ∢LKM = 180° − 90° − 30° = 60°', claimChips: [A('LKM', 60), A('LKM', 30), A('KMN', 60)] },
       { claim: eq(ang('MNK'), ang('MNL'), 90), reason: 'altitude' },
-      { claim: A('KMN', 30), reason: 'angle-sum', why: 'במשולש KMN: ∢KMN = 180° − 90° − 60° = 30°.', claimChips: [A('KMN', 30), A('KMN', 60), A('LMN', 30)] },
+      { claim: A('KMN', 30), reason: 'angle-sum', why: 'במשולש KMN: ∢KMN = 180° − 90° − 60° = 30°.', work: 'ב־△KMN: ∢KMN = 180° − 90° − 60° = 30°', claimChips: [A('KMN', 30), A('KMN', 60), A('LMN', 30)] },
     ] },
     { label: 'ב', kind: 'num', given: 'KL = 20.', facts: [val(seg('KL'), 20)],
       ask: 'חשבו את KN.', of: seg('KN'), answer: 5, unit: '',
@@ -338,7 +343,7 @@ const MEMORY = [
     why: 'רק הניצב שמול ה־30°. הניצב השני ארוך יותר.' },
   { id: 'm-r30-3', theorem: 'r30', kind: 'follows', q: 'במשולש ישר זווית היתר 18, ואחת הזוויות 30°. מה אורך הניצב שמול הזווית של 30°?', choices: ['9', '36', '6'], answer: 0,
     why: 'חצי מהיתר: 18 / 2 = 9.' },
-  { id: 'm-r30-4', theorem: 'r30', kind: 'enough', q: 'במשולש ABC: ∢A = 30° ו־AB = 10, ואין בו זווית ישרה. האם בטוח ש־BC = 5?', choices: ['לא בהכרח', 'כן'], answer: 0,
+  { id: 'm-r30-4', theorem: 'r30', kind: 'enough', q: 'במשולש ABC: ∢A = 30° ו־AB = 10, ואין בו זווית ישרה. האם בטוח ש־BC = 5?', choices: ['כן', 'לא בהכרח'], answer: 1,
     why: 'המשפט מדבר רק על משולש ישר זווית.' },
   // המשפט ההפוך
   { id: 'm-r30c-1', theorem: 'r30-conv', kind: 'which', q: 'במשולש ABC: ∢C = 90° ו־BC = ½AB. לפי מה ∢A = 30°?', fig: MF, marks: [R90('ACB')],
