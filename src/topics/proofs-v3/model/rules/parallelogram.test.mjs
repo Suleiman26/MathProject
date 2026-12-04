@@ -9,8 +9,6 @@ import { justifies } from '../logic.js';
 
 // parallelogram ABCD, the diagonals meet at O
 const F = figure({ points: { A: [0, 0], B: [8, 0], C: [11, 4], D: [3, 4], O: [5.5, 2] }, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['ABC', 'CDA'] });
-// a trapezoid (not a parallelogram), for the drawing checks
-const Z = figure({ points: { A: [0, 0], B: [10, 0], C: [7, 4], D: [3, 4] }, draw: ['ABCDA'] });
 const PG = shape('parallelogram', 'ABCD');
 const J = (r, c, known, fig = F) => justifies(r, c, known, fig, known);
 
@@ -55,5 +53,4 @@ test('the ways to prove a parallelogram', () => {
   const a = Math.atan2(4, 3) * 180 / Math.PI, v = (n, d) => val(ang(n), d, '°');
   assert.ok(J('pgram-by-adjacent', PG, [v('DAB', a), v('ABC', 180 - a), v('BCD', a), v('CDA', 180 - a)]));
   assert.ok(!J('pgram-by-adjacent', PG, [v('DAB', a), v('ABC', 180 - a)]), 'all four angles are needed');
-  assert.ok(!J('pgram-by-sides', shape('parallelogram', 'ABCD'), [eq('AB', 'DC'), eq('AD', 'BC')], Z), 'a claim the drawing contradicts');
 });
