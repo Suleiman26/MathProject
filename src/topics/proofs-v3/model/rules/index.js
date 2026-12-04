@@ -4,5 +4,8 @@
    A rule must prove the claim from `known` (facts + earlier lines), never from the drawing alone: the drawing is only
    allowed to confirm what the theorem's conditions already guarantee (e.g. which angles are alternate).
    Add one import + one spread line per chapter below. */
+import isosceles from './isosceles.js';
+
 export const RULES = {
+  ...isosceles,
 };

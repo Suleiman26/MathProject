@@ -3,6 +3,7 @@
    Adding a chapter: write content/g<grade>/<name>.js (see g8/congruence.js), put it in its place below, run
    `node --test src/topics/proofs-v3/content/content.test.mjs`. */
 import congruence from './g8/congruence.js';
+import isosceles from './g8/isosceles.js';
 import { reasonIndex } from '../model/reasons.js';
 
 const soon = (grade, n, name, when, months) => ({ id: `g${grade}-soon-${n}`, grade, n, name, when, months, soon: true, lessons: [] });
@@ -14,7 +15,7 @@ export const GRADES = {
       soon(8, 1, 'מה זו הוכחה', 'ינואר', [1]),
       congruence,
       soon(8, 3, 'זווית חיצונית למשולש', 'מרץ', [3]),
-      soon(8, 4, 'משולש שווה שוקיים', 'מרץ', [3]),
+      isosceles,
       soon(8, 5, 'דמיון משולשים', 'מרץ–אפריל', [3, 4]),
     ],
   },
