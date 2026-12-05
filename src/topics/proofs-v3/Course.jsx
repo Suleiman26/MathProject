@@ -48,12 +48,12 @@ export default function Course({ grade }) {
   useEffect(() => { if (ready) setOpenCh(linked ? linked.id : openChapterOf(state, built, inClass)); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   // a chapter opened by a tap or by the link scrolls to the top of the screen (its lessons come into view); the
   // first paint of the page does not scroll
-  const scrollTo = React.useRef(!!linked);
+  const scrollTo = React.useRef(linked ? linked.id : null);   // the chapter id to scroll to once it is the open one
   useEffect(() => {
-    if (!ready || !openCh || !scrollTo.current) return;
-    scrollTo.current = false;
+    if (!ready || !openCh || scrollTo.current !== openCh) return;
+    scrollTo.current = null;
     const c = built.find((x) => x.id === openCh);
-    const t = setTimeout(() => { const el = c && document.querySelector(`[data-mp-key="${chapterKey(c)}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 250);
+    const t = setTimeout(() => { const el = c && document.querySelector(`[data-mp-key="${chapterKey(c)}"]`); if (el) el.scrollIntoView({ block: 'start' }); }, 250);
     return () => clearTimeout(t);
   }, [ready, openCh]); // eslint-disable-line react-hooks/exhaustive-deps
   const [view, setView] = useState({ screen: 'course' });         // { screen:'course'|'lesson'|'exam'|'master', ch, lesson }
@@ -166,7 +166,7 @@ export default function Course({ grade }) {
           const mOpen = masterOpen(state, c.id, now);
           return (
             <li key={c.id} className={`pv3-ch${isOpen ? ' is-open' : ''}${inClass && inClass.id === c.id ? ' is-now' : ''}`}>
-              <button type="button" className="pv3-ch-h" data-mp-key={chapterKey(c)} aria-expanded={isOpen} onClick={() => { scrollTo.current = !isOpen; setOpenCh(isOpen ? null : c.id); }}>
+              <button type="button" className="pv3-ch-h" data-mp-key={chapterKey(c)} aria-expanded={isOpen} onClick={() => { scrollTo.current = isOpen ? null : c.id; setOpenCh(isOpen ? null : c.id); }}>
                 <span className="pv3-ch-n">{c.n}</span>
                 <span className="pv3-ch-t">
                   <b><MathText s={c.name} /></b>
