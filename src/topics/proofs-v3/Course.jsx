@@ -13,6 +13,7 @@ import Exam from './Exam.jsx';
 import TheoremSheet from './TheoremSheet.jsx';
 import { GRADES, BUILT, R, olderChapters, memoryOf } from './content/index.js';
 import { useProgress, nowISO, nowOverridden } from './state.js';
+import { chapterKey } from './chapter-names.js';
 import { badgeOf, BADGES, doneCount, lessonDone, nextLesson, masterOpen, masterFrom, chapterOf, needsRefresh, recordMemory, openChapterOf, continueTarget } from './model/progress.js';
 import { IcBack, IcBook, IcCheck, IcNext, IcLock, IcDown, TriSign, MathText } from './ui.jsx';
 
@@ -37,8 +38,24 @@ export default function Course({ grade }) {
   const built = G.chapters.filter((c) => !c.soon);
   const inClass = G.chapters.find((c) => !c.soon && (c.months || []).includes(month)) || null;
   const [openCh, setOpenCh] = useState(() => (inClass || built[0] || {}).id || null);
-  // a returning student: the chapter they were in opens (and "ממשיכים" follows it), not this month's or the first
-  useEffect(() => { if (ready) setOpenCh(openChapterOf(state, built, inClass)); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a link with ?ch=<"n. name"> (the admin's בקרת תוכן) opens that chapter; else a returning student's chapter opens
+  // (and "ממשיכים" follows it), not this month's or the first
+  const linked = useMemo(() => {
+    if (typeof window === 'undefined') return null;
+    const q = new URLSearchParams(window.location.search).get('ch');
+    return (q && built.find((c) => chapterKey(c) === q.replace(/\s+/g, ' ').trim())) || null;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ready) setOpenCh(linked ? linked.id : openChapterOf(state, built, inClass)); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  // a chapter opened by a tap or by the link scrolls to the top of the screen (its lessons come into view); the
+  // first paint of the page does not scroll
+  const scrollTo = React.useRef(!!linked);
+  useEffect(() => {
+    if (!ready || !openCh || !scrollTo.current) return;
+    scrollTo.current = false;
+    const c = built.find((x) => x.id === openCh);
+    const t = setTimeout(() => { const el = c && document.querySelector(`[data-mp-key="${chapterKey(c)}"]`); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 250);
+    return () => clearTimeout(t);
+  }, [ready, openCh]); // eslint-disable-line react-hooks/exhaustive-deps
   const [view, setView] = useState({ screen: 'course' });         // { screen:'course'|'lesson'|'exam'|'master', ch, lesson }
   const [sheet, setSheet] = useState(null);                       // { focus }
 
@@ -149,7 +166,7 @@ export default function Course({ grade }) {
           const mOpen = masterOpen(state, c.id, now);
           return (
             <li key={c.id} className={`pv3-ch${isOpen ? ' is-open' : ''}${inClass && inClass.id === c.id ? ' is-now' : ''}`}>
-              <button type="button" className="pv3-ch-h" aria-expanded={isOpen} onClick={() => setOpenCh(isOpen ? null : c.id)}>
+              <button type="button" className="pv3-ch-h" data-mp-key={chapterKey(c)} aria-expanded={isOpen} onClick={() => { scrollTo.current = !isOpen; setOpenCh(isOpen ? null : c.id); }}>
                 <span className="pv3-ch-n">{c.n}</span>
                 <span className="pv3-ch-t">
                   <b><MathText s={c.name} /></b>

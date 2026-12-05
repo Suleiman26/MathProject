@@ -289,7 +289,7 @@ const keyText = (el) => (el && el.dataset && el.dataset.mpKey) || (el && el.text
 export function readPlace(doc) {
   const root = doc && doc.getElementById("root");
   if (!root) return { chapter: "", subs: [] };
-  const ch = root.querySelector(":is(.ch-btn, .nav-btn, .ph).active");
+  const ch = root.querySelector(":is(.ch-btn, .nav-btn, .ph).active, .pv3-ch-h[aria-expanded=\"true\"]"); // new proofs: the open chapter row
   const subs = [...root.querySelectorAll(":is(.sub-tab, .sub-tab-btn, .sub-btn, .tab).active")].map((b) => norm(keyText(b))).filter(Boolean);
   return { chapter: ch ? norm(keyText(ch)) : "", subs };
 }

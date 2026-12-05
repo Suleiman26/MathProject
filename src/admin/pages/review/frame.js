@@ -7,7 +7,7 @@ import { readPlace } from "@/admin/review/data";
 import { pickQuestion } from "@/admin/review/snapshot";
 import { keyText } from "@/lib/mp-key";
 
-const CH_SEL = "#root :is(.ch-btn, .nav-btn, .ph)";
+const CH_SEL = "#root :is(.ch-btn, .nav-btn, .ph, .pv3-ch-h)"; // .pv3-ch-h = a chapter row of the new proofs (open = aria-expanded)
 const SUB_SEL = "#root :is(.sub-tab, .sub-tab-btn, .sub-btn, .tab)";
 const NEW_Q = /תרגיל חדש|שאלה חדשה|עוד תרגיל|תרגיל נוסף/;
 const nrm = (t) => String(t || "").replace(/\s+/g, " ").trim();
@@ -106,7 +106,7 @@ export function useFrame(onPlace, onClick) {
     const d = doc(); if (!d) return false;
     const btn = [...d.querySelectorAll(CH_SEL)].find((b) => nrm(keyText(b)) === nrm(chapter)); // stored names (data-mp-key), as readPlace gives
     if (!btn) return false;
-    if (!btn.classList.contains("active")) btn.click();
+    if (!btn.classList.contains("active") && btn.getAttribute("aria-expanded") !== "true") btn.click();
     subs.forEach((s, i) => later(() => {
       const b = [...d.querySelectorAll(SUB_SEL)].find((x) => nrm(keyText(x)) === nrm(s));
       if (b && !b.classList.contains("active")) b.click();

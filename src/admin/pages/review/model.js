@@ -10,11 +10,13 @@
 import { TOPICS as REGISTRY } from "@/topics/registry";
 import { CHAPTERS, chapterTitle } from "@/home/chapters";
 import { GRADES as LOCAL_GRADES, TOPICS as LOCAL_TOPICS } from "@/home/catalog";
+import { CHAPTER_NAMES as PV3_CHAPTERS } from "@/topics/proofs-v3/chapter-names";
 
 /* the proofs level keys (src/topics/proofs/types: `button`), in key order. chapters.js lists only the LIVE ones (it wins
    while proofs is there); this list keeps every key, so the review panel reaches a level even when it is hidden again */
-const EXTRA_CHAPTERS = { proofs: ["1. קוראים את הנתון", "2. מחפיפה לשוויונות", "3. הוכחת חפיפה", "4. חפיפה ואז מסקנה", "5. חפיפה – כמו במבחן", "6. מדמיון לשוויונות ויחס", "7. מיחס לצלע חסרה", "8. הוכחת דמיון", "9. דמיון ואז חישוב", "10. דמיון – כמו במבחן"] };
-const NAME_OVERRIDE = { new: "חדש · מתוכנית הלימודים" };
+const EXTRA_CHAPTERS = { ...PV3_CHAPTERS, proofs: ["1. קוראים את הנתון", "2. מחפיפה לשוויונות", "3. הוכחת חפיפה", "4. חפיפה ואז מסקנה", "5. חפיפה – כמו במבחן", "6. מדמיון לשוויונות ויחס", "7. מיחס לצלע חסרה", "8. הוכחת דמיון", "9. דמיון ואז חישוב", "10. דמיון – כמו במבחן"] };
+/* the proofs: the new version (hidden pages proofs-8 / proofs-9, 2026-12-05) and the old one (rejected 24.11) side by side */
+const NAME_OVERRIDE = { new: "חדש · מתוכנית הלימודים", "proofs-8": "הוכחות · כיתה ח׳ · גרסה חדשה", "proofs-9": "הוכחות · כיתה ט׳ · גרסה חדשה", proofs: "הוכחות · גרסה ישנה (נדחתה 24.11)" };
 
 export const OPEN = new Set(["new", "working", "reopened"]);
 export const isOpen = (it) => OPEN.has(it.status);

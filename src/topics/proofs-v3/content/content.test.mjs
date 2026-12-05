@@ -446,3 +446,13 @@ test('an exam written with parts: a proof part, then a calculation part on the s
   checkCalc(F, 'exam ב', segs[1].q);
   assert.deepEqual(F.out, []);
 });
+
+/* the admin's chapter list (בקרת תוכן) must match the real chapters */
+import { CHAPTER_NAMES, chapterKey } from '../chapter-names.js';
+import { GRADES as ALL_GRADES } from './index.js';
+import { test as test2 } from 'node:test';
+import assert2 from 'node:assert/strict';
+test2('chapter-names.js matches content/index.js', () => {
+  assert2.deepEqual(CHAPTER_NAMES['proofs-8'], ALL_GRADES[8].chapters.map(chapterKey));
+  assert2.deepEqual(CHAPTER_NAMES['proofs-9'], ALL_GRADES[9].chapters.map(chapterKey));
+});
