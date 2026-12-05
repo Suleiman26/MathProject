@@ -1694,6 +1694,51 @@ html[data-page="triangles"] #root .tcg-done { color: #16a34a; font-weight: 700; 
 html[data-page="triangles"] #root .tcg-why { margin: 4px 0 0; text-align: center; font-size: .95rem; line-height: 1.6; color: var(--ink-2, #4f4d48); }
 html[data-page="triangles"] #root .tcg-next { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 14px; background: #f0fdf4; color: #166534; font-weight: 700; text-align: center; }
 html[data-page="triangles"] #root .tcg-count { margin-top: 10px; }
+
+/* Fixes board #133: "congruent" picked for a pair that is NOT: why not + what probably confused them,
+   and a soft highlighter on the pair the explanation talks about */
+html[data-page="triangles"] #root .tcg-hl-s { fill: none; stroke: rgba(250, 204, 21, .62); stroke-width: 11; stroke-linecap: round; }
+html[data-page="triangles"] #root .tcg-hl-a { fill: rgba(250, 204, 21, .5); stroke: none; }
+html[data-page="triangles"] #root .tcg-m { unicode-bidi: isolate; white-space: nowrap; font-weight: 700; }
+html[data-page="triangles"] #root .tcg-whyyes {
+  margin-top: 12px; padding: 12px 14px 10px; border-radius: 16px; text-align: start;
+  background: #fff7ed; border: 1.5px solid #fed7aa; color: var(--ink-2, #334155); line-height: 1.65;
+  animation: tcg-wy-in .32s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes tcg-wy-in { from { opacity: 0; transform: translateY(6px); } }
+html[data-page="triangles"] #root .tcg-wy-h { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #9a3412; font-size: 1.02rem; margin-bottom: 4px; }
+html[data-page="triangles"] #root .tcg-wy-ico { display: grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: #ea580c; color: #fff; font-size: 13px; }
+html[data-page="triangles"] #root .tcg-wy-r { margin: 0 0 8px; }
+html[data-page="triangles"] #root .tcg-wy-c { padding: 9px 12px; border-radius: 12px; background: #fff; font-size: .95rem; }
+html[data-page="triangles"] #root .tcg-wy-c b { color: #c2410c; }
+html[data-page="triangles"] #root .tcg-wy-go { margin: 8px 0 0; font-weight: 700; color: var(--a-800, #075985); font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { html[data-page="triangles"] #root .tcg-whyyes { animation: none; } }
+
+/* Fixes board #135/#136 (isosceles → the height to the base → the two angle practices):
+   an optional "כותבים משוואה" tool — a chip that opens the topic's own write-then-solve steps */
+html[data-page="triangles"] #root .tri-eq { display: flex; flex-direction: column; align-items: center; margin: 12px 0 8px; }
+html[data-page="triangles"] #root .tri-eq-chip {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 8px 6px 14px;
+  border-radius: 999px; border: 1.5px dashed var(--a-300, #7dd3fc); background: #fff; color: var(--a-800, #075985);
+  font: inherit; font-weight: 700; cursor: pointer; transition: background .2s, border-color .2s, box-shadow .2s;
+}
+html[data-page="triangles"] #root .tri-eq-x {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none;
+  background: var(--a-600, #0284c7); color: #fff; font: italic 700 19px/1 'Times New Roman', Georgia, serif; padding-bottom: 2px;
+}
+html[data-page="triangles"] #root .tri-eq-opt { font-size: .78rem; font-weight: 600; color: var(--ink-3, #64748b); padding: 2px 8px; border-radius: 999px; background: var(--a-50, #f0f9ff); }
+@media (hover: hover) { html[data-page="triangles"] #root .tri-eq-chip:hover { border-color: var(--a-500, #0ea5e9); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a-500, #0ea5e9) 14%, transparent); } }
+html[data-page="triangles"] #root .tri-eq.open .tri-eq-chip { border-style: solid; border-color: var(--a-500, #0ea5e9); background: var(--a-50, #f0f9ff); }
+html[data-page="triangles"] #root .tri-eq-pad { width: 100%; margin-top: 10px; animation: tcg-wy-in .3s cubic-bezier(.22,1,.36,1) both; }
+html[data-page="triangles"] #root .tri-eq-pad .step-card { margin-top: 8px; }
+html[data-page="triangles"] #root .tri-eq-pad .ans-row { justify-content: center; }
+html[data-page="triangles"] #root .tri-eq-in { width: 100% !important; max-width: 280px; min-width: 0; font-size: 18px; text-align: center; direction: ltr; }
+html[data-page="triangles"] #root .tri-eq-msg { text-align: center; line-height: 1.55; }
+html[data-page="triangles"] #root .tri-eq-hint { margin: 8px auto; max-width: 460px; padding: 9px 12px; border-radius: 12px; background: #fffbeb; color: #78350f; font-size: .93rem; line-height: 1.6; }
+html[data-page="triangles"] #root .tri-eq-done { color: #16a34a; font-weight: 700; gap: 8px; }
+html[data-page="triangles"] #root .tri-eq-done bdi { unicode-bidi: isolate; }
+html[data-page="triangles"] #root .tri-eq-next { margin: 4px 0 0; text-align: center; font-weight: 700; color: var(--a-800, #075985); }
+@media (prefers-reduced-motion: reduce) { html[data-page="triangles"] #root .tri-eq-pad { animation: none; } }
 }
 
 /* board #122 follow-up: in "הכל יחד" steps the check button gets its own line, so the answer boxes stay beside the fraction on phones */
