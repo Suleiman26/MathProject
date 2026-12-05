@@ -13,6 +13,8 @@ import { Root } from '@/components/Root';
 import { drawGraph, graphDpr, monoCheck, MonoRows, MonoError, MonoSummary, signCheck, SignRows, SignError, SignSummary, SIGN_EMPTY, QuadIntro } from './extras';
 // Chapter 2 (fixes board #84, Sulaiman 2026-11-21) comes from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/).
 import NewChapter from '../new/Mount';
+// Every chapter: 1 explanation → 2 worked example → 3 practice (fixes board #138): ./lessons.jsx
+import { Learn } from './lessons';
 import parabolaShifts from '../new/chapters/equations/parabola-shifts.js';
 // ===== BEGIN ORIGINAL =====
 
@@ -210,7 +212,7 @@ function Section1() {
     <div className="section">
       <div className="card">
         <div className="section-title">1 — השפעת המקדמים על הגרף</div>
-        <QuadIntro />
+        <Learn id="coef" explain={<QuadIntro />} />
         <div className="formula" dir="ltr">y = {r1(a)}x² {sgn(b)}x {sgn(c)}</div>
         <div style={{marginBottom: 8, color: '#555', fontSize: 14}}>קודקוד: <bdi dir="ltr">({r1(vx)}, {r1(vy)})</bdi></div>
         <Graph a={a} b={b} c={c} highlightVertex />
@@ -289,10 +291,7 @@ function Section2() {
     <div className="section">
       <div className="card">
         <div className="section-title">3 — ציר הסימטריה</div>
-        <div className="explanation">
-          ציר הסימטריה הוא הישר האנכי העובר דרך הקודקוד. הוא מחלק את הפרבולה לשני חצאים שווים.<br />
-          <strong>משוואתו: <bdi dir="ltr">x = <Fr n="−b" d="2a" /></bdi></strong>
-        </div>
+        <Learn id="axis" />
         <div className="formula">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>
         <div className="task-box">לחץ על ציר הסימטריה של הפרבולה (הישר האנכי שעובר דרך הקודקוד)</div>
         <Graph
@@ -335,10 +334,7 @@ function Section3() {
     <div className="section">
       <div className="card">
         <div className="section-title">4 — מציאת הקודקוד מגרף</div>
-        <div className="explanation">
-          <strong>הקודקוד</strong> הוא הנקודה שבה הפרבולה ״מסתובבת״: הנקודה הכי נמוכה כשהפרבולה פתוחה למעלה, או הכי גבוהה כשהיא פתוחה למטה. ציר הסימטריה עובר דרכו.<br/>
-          כדי לקרוא אותו מהגרף: יורדים ממנו לציר x (זה ה-x שלו) ופונים לציר y (זה ה-y שלו).
-        </div>
+        <Learn id="vertexGraph" />
         <div className="task-box">זהה את הקודקוד (הנקודה הכתומה) והזן את הקואורדינטות שלו</div>
         <Graph a={a} b={b} c={c} highlightVertex />
         <div className="input-row" style={{marginTop: 14, direction: 'ltr', justifyContent: 'flex-start'}}>
@@ -390,17 +386,7 @@ function Section4() {
     <div className="section">
       <div className="card">
         <div className="section-title">5 — מציאת הקודקוד מהמשוואה</div>
-        <div className="explanation pp-ex">
-          <div><strong>איך מוצאים את הקודקוד בלי גרף?</strong></div>
-          <div>1. ה-x של הקודקוד: <bdi dir="ltr">x = <Fr n="−b" d="2a" /></bdi></div>
-          <div>2. ה-y של הקודקוד: מציבים את ה-x הזה במשוואה.</div>
-          <div className="pp-ex-box">
-            <div><strong>דוגמה:</strong> <bdi dir="ltr">y = x² − 4x + 1</bdi> (כאן <bdi dir="ltr">a = 1 , b = −4</bdi>)</div>
-            <div>1. <bdi dir="ltr">x = <Fr n="−(−4)" d="2·1" /> = <Fr n="4" d="2" /> = 2</bdi></div>
-            <div>2. <bdi dir="ltr">y = 2² − 4·2 + 1 = 4 − 8 + 1 = −3</bdi></div>
-            <div>הקודקוד: <bdi dir="ltr">(2, −3)</bdi></div>
-          </div>
-        </div>
+        <Learn id="vertexEq" />
         <div className="formula">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>
 
         <div style={{marginTop: 12}}>
@@ -514,8 +500,9 @@ function Section5() {
     <div className="section">
       <div className="card">
         <div className="section-title">6 — שרטוט פרבולה דרך קודקוד ונקודה נוספת</div>
+        <Learn id="sketch" />
         <div className="task-box">שרטט את הפרבולה על ידי לחיצה ארוכה וגרירה לאורך עקומת הפרבולה</div>
-        <div style={{fontSize: 13, color: '#555', marginBottom: 8}}>קודקוד: ({vx}, {vy}) | נקודה נוספת: ({px2}, {py2 % 1 === 0 ? py2 : py2.toFixed(1)})</div>
+        <div style={{fontSize: 13, color: '#555', marginBottom: 8}}>קודקוד: <bdi dir="ltr">({vx}, {vy})</bdi> | נקודה נוספת: <bdi dir="ltr">({px2}, {py2 % 1 === 0 ? py2 : py2.toFixed(1)})</bdi></div>
         <Graph
           a={showTrue ? a : 0} b={b} c={c}
           extraPoints={points}
@@ -567,8 +554,8 @@ function Section6() {
     <div className="section">
       <div className="card">
         <div className="section-title">7 — חיתוך עם ציר y ושרטוט</div>
+        <Learn id="yInt" />
         <div className="formula">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>
-        <div className="explanation">נקודת החיתוך עם ציר y מתקבלת כאשר x=0, כלומר y=c</div>
 
         {step === 1 && (
           <>
@@ -589,7 +576,7 @@ function Section6() {
           <>
             <div className="task-box">שרטט את הפרבולה — שים לב לקודקוד ולנקודת החיתוך עם ציר y</div>
             <div style={{fontSize: 13, color: '#555', marginBottom: 8}}>
-              קודקוד: ({vx % 1 === 0 ? vx : vx.toFixed(2)}, {vy % 1 === 0 ? vy : vy.toFixed(2)}) | חיתוך ציר y: (0, {c})
+              קודקוד: <bdi dir="ltr">({vx % 1 === 0 ? vx : vx.toFixed(2)}, {vy % 1 === 0 ? vy : vy.toFixed(2)})</bdi> | חיתוך ציר y: <bdi dir="ltr">(0, {c})</bdi>
             </div>
             <Graph
               a={showTrue ? a : 0} b={b} c={c}
@@ -696,10 +683,7 @@ function Section7() {
     <div className="section">
       <div className="card">
         <div className="section-title">8 — חיתוך עם ציר x (שורשים)</div>
-        <div className="explanation">
-          נמצא את נקודות החיתוך עם ציר x על ידי פתרון <strong>ax²+bx+c=0</strong> בעזרת נוסחת השורשים:<br />
-          <bdi dir="ltr">x = <Fr n={<>−b ± <Root>b²−4ac</Root></>} d="2a" /></bdi>
-        </div>
+        <Learn id="roots" />
         <div className="formula">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>
         <div style={{marginTop: 14}}>
           <QuadSolver key={fn.a+'_'+fn.b+'_'+fn.c} a={a} b={b} c={c} onDone={(rs) => { setRoots(rs); setDone(true); }} />
@@ -776,6 +760,7 @@ function Section8() {
     <div className="section">
       <div className="card">
         <div className="section-title">9 — תחומי עלייה וירידה</div>
+        <Learn id="mono" />
         <div className="formula">y = {fn.a}x² {fn.b >= 0 ? '+' : ''}{fn.b}x {fn.c >= 0 ? '+' : ''}{fn.c}</div>
         <div className="task-box">
           לחץ על כפתור, ואז לחץ וגרור על הגרף כדי לסמן את התחום הרצוי
@@ -901,6 +886,7 @@ function Section9() {
     <div className="section">
       <div className="card">
         <div className="section-title">10 — תחומי חיוביות ושליליות</div>
+        <Learn id="sign" />
         <div className="formula">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>
         <div style={{fontSize: 14, color: '#555', marginBottom: 8}}>שורשים: x₁={lo}, x₂={hi}</div>
         <div className="task-box">
@@ -1011,6 +997,7 @@ function Section10() {
     <div className="section">
       <div className="card">
         <div className="section-title">11 — חקירה מלאה</div>
+        <Learn id="full" />
         <div className="formula">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>
         <div className="step-indicator">
           {stepLabels.map((l,i) => (

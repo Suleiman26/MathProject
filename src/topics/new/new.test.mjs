@@ -16,6 +16,8 @@ import frequency, { VARS, KINDS } from './chapters/data/frequency.js';
 import central, { PARTS, SUBS, MEAN_TABLES, MODE_QUANT, MODE_NOMINAL, PICS } from './chapters/data/central.js';
 import { PIC_KINDS, PIC_KIND_IDS, picCats, picName } from './pic-kinds.js';
 import { checkRoots, checkMark, checkWrite, expectedMark, shapeOf as qShape, SIGNS, writeStr } from './quad-work.js';
+import { checkDrag, dragMsg } from './drag-work.js';
+import parabolaShifts, { SUBS as SHIFT_SUBS } from './chapters/equations/parabola-shifts.js';
 import { seeded, makeR, validate, validateChapter, boxesOf, checkAll, checkBox, parseNum, num, fracStr, poly, sum, deck, choiceGroups, partGens } from './core.js';
 
 const RUNS = Number(process.env.RUNS || 3000);
@@ -43,6 +45,28 @@ function checkQuadSteps(q) {
   assert.equal(checkWrite(qd, { ...right, b: String(qd.r2 + 1) }, parseNum), 'numbers', J);
   assert.equal(checkWrite(qd, { ...right, s1: bad[0] }, parseNum), 'signs', J);
   assert.equal(checkWrite(qd, { ...right, s2: null }, parseNum), 'missing', J);
+}
+
+/* drag the parabola (board #139): only the target is right, the start says "move it", every other
+   place gets a message that names what is off (and never a wrong direction word) */
+function checkDragSteps(q) {
+  const dr = q.drag, J = JSON.stringify(q);
+  assert.equal(checkDrag(dr, dr.to).code, 'ok', J);
+  assert.equal(checkDrag(dr, dr.from).code, 'none', J);
+  assert.ok(dragMsg(dr, checkDrag(dr, dr.from)).warn, J);
+  const [h0, k0] = dr.from, [h1, k1] = dr.to;
+  for (let h = dr.x[0] + 1; h <= dr.x[1] - 1; h++) for (let k = dr.y[0] + 1; k <= dr.y[1] - 1; k++) {
+    if (dr.axis === 'y' && h !== h0) continue;
+    if (dr.axis === 'x' && k !== k0) continue;
+    const r = checkDrag(dr, [h, k]);
+    if ((h === h1 && k === k1) || (h === h0 && k === k0)) continue;
+    assert.equal(r.code, 'err', J);
+    const m = dragMsg(dr, r).err;
+    assert.ok(m && m.length > 10, J);
+    // moved the wrong way up / down: the message says so with both words
+    if (Math.sign(k - k0) === -Math.sign(k1 - k0) && k1 !== k0) assert.ok(m.includes(`הזזתם ${k > k0 ? 'למעלה' : 'למטה'} במקום ${k1 > k0 ? 'למעלה' : 'למטה'}`), `${m} ${J}`);
+    if (Math.sign(h - h0) === -Math.sign(h1 - h0) && h1 !== h0) assert.ok(m.includes(`הזזתם ${h > h0 ? 'ימינה' : 'שמאלה'} במקום ${h1 > h0 ? 'ימינה' : 'שמאלה'}`), `${m} ${J}`);
+  }
 }
 
 test('helpers', () => {
@@ -87,7 +111,8 @@ for (const ch of ALL) {
           assert.equal(checkAll(q, wrong).solved, false, `a wrong answer is accepted: ${JSON.stringify(q)}`);
         }
         if (q.quad) checkQuadSteps(q);
-        seen.add(q.text + JSON.stringify(q.rows || q.choices || q.quad) + JSON.stringify(q.fig || ''));
+        if (q.drag) checkDragSteps(q);
+        seen.add(q.text + JSON.stringify(q.rows || q.choices || q.quad || q.drag) + JSON.stringify(q.fig || ''));
       }
       assert.ok(seen.size >= Math.min(12, RUNS / 10), `only ${seen.size} different questions`);
     });
@@ -98,6 +123,28 @@ for (const ch of ALL) {
     assert.equal(got.size, ch.gens.length);
   });
 }
+
+/* board #139: the shifts chapter is shown as three sub-chapters (vertical, horizontal, combined); each one is a
+   whole chapter by itself, and together they are exactly the chapter's generators and lesson */
+test('parabola shifts: three sub-chapters, in order, that make the whole chapter', () => {
+  assert.deepEqual(SHIFT_SUBS.map((s) => s.name), ['הזזה אנכית', 'הזזה אופקית', 'הזזה משולבת']);
+  for (const sub of SHIFT_SUBS) {
+    assert.deepEqual(validateChapter(sub), [], sub.id);
+    assert.ok(sub.lesson.some((c) => c.items.some((it) => it && it.ex != null)), `${sub.id}: a worked example`);
+    assert.ok(sub.lesson.some((c) => c.items.some((it) => typeof it === 'string')), `${sub.id}: an explanation`);
+  }
+  assert.deepEqual(SHIFT_SUBS.flatMap((s) => s.gens.map((g) => g.id)).sort(), parabolaShifts.gens.map((g) => g.id).sort());
+  assert.equal(new Set(parabolaShifts.gens.map((g) => g.id)).size, parabolaShifts.gens.length);
+  // the first two practise one direction only, with a point question and a drag question each
+  const kinds = (sub, gen) => { const R = makeR(seeded(3)); const g = sub.gens.find((x) => x.id === gen); return Array.from({ length: 300 }, () => g.make(R)); };
+  for (const q of kinds(SHIFT_SUBS[0], 'v-drag')) assert.equal(q.drag.axis, 'y');
+  for (const q of kinds(SHIFT_SUBS[1], 'h-drag')) assert.equal(q.drag.axis, 'x');
+  for (const q of kinds(SHIFT_SUBS[2], 'c-drag')) assert.equal(q.drag.axis, 'both');
+  // the sign convention, on the real functions: (x − 3)² is the parabola moved RIGHT
+  const hq = kinds(SHIFT_SUBS[1], 'h-drag');
+  assert.ok(hq.some((q) => q.data.result.includes('(x - ') && q.drag.to[0] > 0) && hq.some((q) => q.data.result.includes('(x + ') && q.drag.to[0] < 0));
+  for (const q of hq) { const m = /\(x ([+-]) (\d+)\)/.exec(q.data.result); if (m) assert.equal(q.drag.to[0], (m[1] === '-' ? 1 : -1) * Number(m[2]), q.data.result); }
+});
 
 /* the word problems live in two topics (board #84): the two halves together are the whole chapter */
 test('word problems: the linear and the quadratic half make the whole chapter', () => {

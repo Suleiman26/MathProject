@@ -6,13 +6,15 @@
    untouched. Where each chapter lives: ./placed.js */
 import React from 'react';
 import Chapter from './Engine';
+import SubFlow from './SubFlow';
 import { MOUNT_CSS } from './engine-css.js';
 
 export default function NewChapter({ ch }) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: MOUNT_CSS }} />
-      <Chapter ch={ch} key={ch.id} />
+      {/* a chapter split into sub-chapters (board #139) shows them as tabs, each with explanation → example → practice */}
+      {ch.subs ? <SubFlow ch={ch} key={ch.id} /> : <Chapter ch={ch} key={ch.id} />}
     </>
   );
 }
