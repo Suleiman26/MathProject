@@ -3153,6 +3153,18 @@
       "old": "    {ch===1?<Ch1 key=\"c1\"/>:<Ch2 key=\"c2\"/>}\n",
       "new": "    {ch===1?<Ch1 key=\"c1\"/>:ch===2?<Ch2 key=\"c2\"/>:<NewChapter ch={twoParabolas}/>}\n",
       "count": 1
+    },
+    {
+      "why": "board #148: explanation + worked example (lessons.jsx) at the top of chapters 1 and 2",
+      "old": "      <div className=\"func-labels\">\n        <span className=\"func-label\" style={{background:'#dbeafe',color:'#2563eb'}}>{fmtLinear(ex.m1,ex.b1)}</span>\n",
+      "new": "      <Learn id=\"ll\" />\n      <div className=\"func-labels\">\n        <span className=\"func-label\" style={{background:'#dbeafe',color:'#2563eb'}}>{fmtLinear(ex.m1,ex.b1)}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "board #148: explanation + worked example (lessons.jsx) at the top of chapters 1 and 2",
+      "old": "      <div className=\"func-labels\">\n        <span className=\"func-label\" style={{background:'#dbeafe',color:'#2563eb'}}>{fmtQuad(ex.pa,ex.pb,ex.pc)}</span>\n",
+      "new": "      <Learn id=\"lp\" />\n      <div className=\"func-labels\">\n        <span className=\"func-label\" style={{background:'#dbeafe',color:'#2563eb'}}>{fmtQuad(ex.pa,ex.pb,ex.pc)}</span>\n",
+      "count": 1
     }
   ],
   "circle": [
