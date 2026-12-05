@@ -82,6 +82,41 @@ html[data-page="powers-roots"] .be-template sup input { height: 36px; font-size:
 /* 1/? answer: the fraction line spans the whole box */
 html[data-page="powers-roots"] .ans-row .frac { align-items: stretch; text-align: center; }
 
+/* division written as a fraction, numerator over denominator (board #122) */
+html[data-page="powers-roots"] .mxq { white-space: nowrap; }
+html[data-page="powers-roots"] .mxq .frac { vertical-align: middle; margin: 0 3px; font-family: inherit; align-items: stretch; text-align: center; }
+html[data-page="powers-roots"] .mxq :is(.frac-num, .frac-den) { font-size: 1em; padding: 1px 4px; line-height: 1.35; }
+html[data-page="powers-roots"] .mxq .frac-num { border-bottom: 2px solid currentColor; padding-bottom: 3px; }
+html[data-page="powers-roots"] .mxq .frac-den { padding-top: 3px; }
+html[data-page="powers-roots"] .mxq .frac-den:has(sup) { padding-top: .45em; }
+/* a finished step ("✓ x⁵"): the exponent is raised like everywhere else */
+html[data-page="powers-roots"] #root .step-card.done .ans-row sup { vertical-align: .9em; line-height: 1; }
+html[data-page="powers-roots"] #root .step-card.done .ans-row > sup { align-self: flex-start; margin-inline-start: -7px; margin-top: -2px; }
+html[data-page="powers-roots"] .mxq .frac-den .mp-rad-b:has(sup) { padding-top: .35em; }
+/* "everything together" steps: the part being simplified is as big as the answer next to it */
+html[data-page="powers-roots"] #root .ans-row > .mxq, html[data-page="powers-roots"] #root .ans-row > .mxq + span { font-size: 1.45rem; font-weight: 700; }
+html[data-page="powers-roots"] .pw-info .mxq .frac, html[data-page="powers-roots"] .proof .mxq .frac { font-size: .92em; }
+
+/* laws 1 and 2: the bases must be the same (board #119) */
+html[data-page="powers-roots"] .sb-note { margin-top: 10px; padding: 12px 14px; background: var(--surface, #fff); border: 1px solid var(--a-200, #ddd6fe); border-radius: 12px; text-align: start; font-size: 14.5px; line-height: 1.6; color: var(--ink-2, #44403c); }
+html[data-page="powers-roots"] .sb-head { font-weight: 700; color: var(--a-900, #4c1d95); margin-bottom: 8px; }
+html[data-page="powers-roots"] .sb-row { display: grid; grid-template-columns: 28px 1fr; align-items: center; column-gap: 8px; row-gap: 2px; padding: 8px 10px; border-radius: 10px; }
+html[data-page="powers-roots"] .sb-row + .sb-row { margin-top: 6px; }
+html[data-page="powers-roots"] .sb-ok { background: #f0fdf4; }
+html[data-page="powers-roots"] .sb-bad { background: #fef2f2; }
+html[data-page="powers-roots"] .sb-ic { grid-row: span 2; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-weight: 800; font-size: 16px; }
+html[data-page="powers-roots"] .sb-ok .sb-ic { background: #16a34a; color: #fff; }
+html[data-page="powers-roots"] .sb-bad .sb-ic { color: #dc2626; }
+html[data-page="powers-roots"] .sb-no { width: 28px; height: 28px; display: block; }
+html[data-page="powers-roots"] .sb-math { direction: ltr; justify-self: start; font-size: 18px; font-weight: 700; color: var(--ink, #1c1b19); white-space: nowrap; }
+html[data-page="powers-roots"] .sb-x { position: relative; display: inline-block; color: #dc2626; text-decoration: none; margin-inline-start: 4px; padding: 0 2px; }
+html[data-page="powers-roots"] .sb-x::after { content: ""; position: absolute; inset-inline: -3px; top: 50%; height: 2.5px; border-radius: 2px; background: #dc2626; transform: rotate(-14deg); }
+html[data-page="powers-roots"] .sb-why { font-size: 13px; font-weight: 600; }
+html[data-page="powers-roots"] .sb-ok .sb-why { color: #15803d; }
+html[data-page="powers-roots"] .sb-bad .sb-why { color: #b91c1c; }
+html[data-page="powers-roots"] .sb-do { margin-top: 8px; }
+html[data-page="powers-roots"] .sb-do .mxq { font-weight: 700; color: var(--ink, #1c1b19); }
+
 /* "Why is it true?" proof panel under each law */
 html[data-page="powers-roots"] .proof-open { display: block; margin: 10px auto 0; padding: 8px 14px; border: 1px solid var(--a-200, #ddd6fe); border-radius: 999px; background: var(--surface, #fff); color: var(--a-700, #6d28d9); font: 600 14px/1.2 var(--font, system-ui); cursor: pointer; transition: transform 120ms ease-out, background 120ms ease-out; }
 html[data-page="powers-roots"] .proof-open:active { transform: scale(.97); }
