@@ -1695,3 +1695,12 @@ html[data-page="triangles"] #root .tcg-why { margin: 4px 0 0; text-align: center
 html[data-page="triangles"] #root .tcg-next { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px; padding: 12px; border-radius: 14px; background: #f0fdf4; color: #166534; font-weight: 700; text-align: center; }
 html[data-page="triangles"] #root .tcg-count { margin-top: 10px; }
 }
+
+/* board #122 follow-up: in "הכל יחד" steps the check button gets its own line, so the answer boxes stay beside the fraction on phones */
+html[data-page="powers-roots"] .step-card .ans-row { column-gap: 6px; justify-content: center; }
+html[data-page="powers-roots"] .step-card .ans-row > .btn { flex: 1 1 100%; max-width: 360px; margin-inline: auto; }
+html[data-page="powers-roots"] .step-card .ans-row > span { white-space: nowrap; }
+html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq)::after { content: ''; flex-basis: 100%; height: 0; order: 1; }
+html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq) > .mxq + span ~ :not(.btn) { order: 2; }
+html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq) > .btn { order: 3; }
+html[data-page="powers-roots"] .step-card .ans-row > input { width: 78px !important; min-width: 0; padding-inline: 6px; }
