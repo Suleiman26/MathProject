@@ -1823,6 +1823,19 @@ html[data-page="parabola-practice"] #root .pp-step-m {
 html[data-page="parabola-practice"] #root .pp-step-ln { white-space: nowrap; }
 html[data-page="parabola-practice"] #root .pp-v { font-style: italic; }
 html[data-page="parabola-practice"] #root .pp-learn + * { margin-top: 10px; }
+/* board #141: a graph inside the explanation (the mirror of ch 3, the characters of ch 9) */
+html[data-page="parabola-practice"] #root .pp-explain .pp-mg { margin: 4px auto; width: 100%; }
+/* board #143: the one point the lesson is about breathes softly */
+html[data-page="parabola-practice"] #root .pp-ring { transform-box: fill-box; transform-origin: center; animation: pp-ring 2.4s ease-in-out infinite; }
+@keyframes pp-ring { 0%, 100% { transform: scale(.85); opacity: .55; } 50% { transform: scale(1.15); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html[data-page="parabola-practice"] #root .pp-ring { animation: none; } }
+/* board #145: the climber and the slider stand on the curve with a soft contact shadow of their own */
+html[data-page="parabola-practice"] #root .pp-fig { filter: drop-shadow(0 1.5px 1.5px rgb(30 27 75 / .22)); }
+/* board #146: chapter 11 in two sub-chapters; his practice (the rest of the card) waits while the explanation is open */
+html[data-page="parabola-practice"] #root .pp-split[data-tab="explain"] ~ * { display: none !important; }
+html[data-page="parabola-practice"] #root .pp-split .sc-tabs { margin-bottom: 18px; }
+html[data-page="parabola-practice"] #root .pp-split[data-tab="practice"] .sc-tabs { margin-bottom: 4px; }
+html[data-page="parabola-practice"] #root .pp-split { scroll-margin-top: 80px; }
 @media (min-width: 700px) {
   html[data-page="parabola-practice"] #root .pp-example { padding: 18px 22px 20px; }
 }
