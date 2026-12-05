@@ -7,6 +7,11 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // The root sign that covers everything under it (fixes board #65).
 import { Root } from '@/components/Root';
+// Fixes board #124-#126 (Sulaiman, 2026-12-04): the angle-sum simulation (ch 1), the 50-question
+// classification bank (ch 2) and the two-step congruence practice (ch 4) live in their own files.
+import AngleSumSim from './AngleSumSim';
+import { nextTypeQuestion, typeVerts } from './types-bank';
+import CongruencePractice from './Congruence';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useCallback,useRef,useMemo}=React;
@@ -600,6 +605,8 @@ function Ch1(){
       <p>סכום הזוויות במשולש הוא תמיד 180°.</p>
       <p>מסמנים את הזווית הלא-ידועה ב-x, כותבים משוואה, ופותרים אותה.</p>
       <div className="formula-box">α + β + γ = 180°</div>
+      <p style={{fontWeight:600,marginTop:4}}>נסו בעצמכם: גררו קודקוד של המשולש וראו איך הזוויות משתנות, והסכום נשאר 180°.</p>
+      <AngleSumSim/>
       <div className="center" style={{marginTop:6}}><button className="btn bp" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>
     </div>}
 
@@ -1943,28 +1950,9 @@ function TheoremExample({t}){
 }
 
 function Ch3(){
-  const [ex,setEx]=useState(()=>genCh3());
-  const [fb,setFb]=useState(null);
-  const [phase,setPhase]=useState(0);
-  const [a1,setA1]=useState('');
-  const [chosen,setChosen]=useState(null);
+  // board #126: the practice is only "are they congruent? by which theorem?" (Congruence.jsx)
   const [showInfo,setShowInfo]=useState(true);
   const [expandedTheorem,setExpandedTheorem]=useState(null);
-
-  const reset=()=>{setEx(genCh3());setFb(null);setPhase(0);setA1('');setChosen(null);};
-  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setChosen(null);};
-  const allDone=phase>=1;
-
-  const checkStep=()=>{
-    if(ex.sub==='identify'){
-      if(chosen===ex.theorem){setFb('ok');setTimeout(advance,600);}else setFb('err');
-    } else if(ex.sub==='complete'){
-      const opt=ex.options.find(o=>o.text===chosen);
-      if(opt&&opt.correct){setFb('ok');setTimeout(advance,600);}else setFb('err');
-    } else {
-      if(parseInt(a1)===ex.corrSide){setFb('ok');setTimeout(advance,600);}else setFb('err');
-    }
-  };
 
   return <div className="content">
     {showInfo&&<div className="info-box">
@@ -1981,45 +1969,7 @@ function Ch3(){
       <div className="center" style={{marginTop:6}}><button className="btn bp" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>
     </div>}
 
-    <div className="card">
-      <div className="card-t">{ex.sub==='identify'?'זיהוי משפט חפיפה':ex.sub==='complete'?'השלמת נתונים':'חישוב מחפיפה'}</div>
-      <div className="graph-wrap">
-        <DualTriSVG marks1={ex.sub==='identify'?ex.marks:ex.given} marks2={ex.sub==='identify'?ex.marks:ex.given} angles={ex.angles}/>
-      </div>
-
-      {ex.sub==='identify'&&<>
-        <p className="hint">הסימונים מראים אלמנטים שווים. על פי איזה משפט המשולשים חופפים?</p>
-        {!allDone&&<div className="choice-row">
-          {theorems.map(t=><button key={t} className={`choice-btn ${chosen===t?'active':''}`}
-            onClick={()=>{setChosen(t);setFb(null);}}>{t}</button>)}
-        </div>}
-        {allDone&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.theorem} — {theoremNames[ex.theorem]}</div></div>}
-      </>}
-
-      {ex.sub==='complete'&&<>
-        <p className="hint">כדי להוכיח חפיפה לפי {ex.theorem}, מה עוד צריך לדעת?</p>
-        {!allDone&&<div className="choice-row">
-          {ex.options.map((o,i)=><button key={i} className={`choice-btn ${chosen===o.text?'active':''}`}
-            onClick={()=>{setChosen(o.text);setFb(null);}}>{o.text}</button>)}
-        </div>}
-        {allDone&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.missing}</div></div>}
-      </>}
-
-      {ex.sub==='calculate'&&<>
-        <p className="hint">המשולשים חופפים. AB = {ex.corrSide}. מצא את DE.</p>
-        {!allDone&&<div className="ans-row">
-          <span style={{fontWeight:600}}>DE =</span>
-          <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}}
-            onKeyDown={e=>e.key==='Enter'&&checkStep()}/>
-        </div>}
-        {allDone&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ DE = {ex.corrSide}</div></div>}
-      </>}
-
-      {!allDone&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={checkStep}>✓ בדוק</button></div>}
-      <Fb fb={fb}/>
-    </div>
-    {allDone?<div className="banner">✅ כל הכבוד!<div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>
-      :<div className="center"><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
+    <CongruencePractice/>
   </div>;
 }
 
@@ -2054,34 +2004,12 @@ function classifyBySides(sides){
 }
 
 function genCh4(){
-  const sub=pick(['classify','build']);
+  // board #125: mostly classification, from a bank of 50 real triangles (types-bank.js),
+  // now and then the "build a triangle" drag exercise
+  const sub=Math.random()<0.8?'classify':'build';
   if(sub==='classify'){
-    // angles, sides and drawing always describe ONE real triangle: pick a side
-    // type and an angle type that can exist together, build the angles, then
-    // take the sides from the angles (law of sines) so they are in proportion
-    for(let tries=0;tries<400;tries++){
-      const sideType=pick(['equilateral','isosceles','scalene']);
-      const kind=pick(['acute','right','obtuse']);
-      let angles;
-      if(sideType==='equilateral') angles=[60,60,60];
-      else if(sideType==='isosceles'){
-        const apex=kind==='right'?90:kind==='obtuse'?randInt(48,70)*2:randInt(15,43)*2;
-        if(apex===60) continue;
-        angles=[apex,(180-apex)/2,(180-apex)/2];
-      } else if(kind==='right'){const a=randInt(25,65);angles=[90,a,90-a];}
-      else if(kind==='obtuse'){const big=randInt(95,140);const a=randInt(15,165-big);angles=[big,a,180-big-a];}
-      else {const a=randInt(45,80),b=randInt(45,80);angles=[a,b,180-a-b];}
-      if(angles.some(x=>x<15)) continue;
-      if(sideType==='scalene'&&new Set(angles).size<3) continue;
-      if(sideType!=='equilateral'&&kind==='acute'&&angles.some(x=>x>=90)) continue;
-      // side opposite each angle: BC↔A, AC↔B, AB↔C; TriSVG order is [AB, BC, AC]
-      const big=randInt(9,16), maxSin=Math.max(...angles.map(a=>Math.sin(deg2rad(a))));
-      const opp=angles.map(a=>Math.max(2,Math.round(big*Math.sin(deg2rad(a))/maxSin)));
-      const sides=[opp[2],opp[0],opp[1]];
-      if(classifyBySides(sides)!==({equilateral:'שווה צלעות',isosceles:'שווה שוקיים',scalene:'שונה צלעות'})[sideType]) continue;
-      return{sub,angles,sides,byAngles:classifyByAngles(angles),bySides:classifyBySides(sides)};
-    }
-    return{sub,angles:[60,60,60],sides:[7,7,7],byAngles:'חד זווית',bySides:'שווה צלעות'};
+    const q=nextTypeQuestion();
+    return{sub,q,angles:q.a,sides:q.s,byAngles:classifyByAngles(q.a),bySides:classifyBySides(q.s.map(x=>x==null?Infinity:x))};
   }
   // build: target condition
   const targets=[
@@ -2195,11 +2123,13 @@ function Ch4(){
       <div className="card-t">{ex.sub==='classify'?'סיווג משולש':'בנה משולש לפי תנאים'}</div>
 
       {ex.sub==='classify'&&(()=>{
-        const verts=vertsFromAngles(ex.angles);
+        const q=ex.q;
+        const verts=typeVerts(q);
         return <>
           <div className="graph-wrap">
-            <TriSVG verts={verts} angleVals={ex.angles.map(a=>a+'°')} sideVals={ex.sides}/>
+            <TriSVG key={q.id} verts={verts} labels={q.L.split('')} angleVals={q.a.map((a,i)=>i===q.hide?'?':a+'°')} sideVals={q.s}/>
           </div>
+          {q.hide>=0&&<p className="hint">זווית אחת מסומנת ב-?, חשבו אותה קודם: סכום הזוויות במשולש הוא 180°.</p>}
           <p className="hint">סווג את המשולש:</p>
           <div style={{marginBottom:10}}>
             <p className="hint" style={{fontWeight:600}}>לפי זוויות:</p>
