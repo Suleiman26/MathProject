@@ -8,6 +8,8 @@ import ReactDOM from 'react-dom';
 // Chapter 3 (fixes board #84, Sulaiman 2026-11-21) comes from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/).
 import NewChapter from '../new/Mount';
 import twoParabolas from '../new/chapters/equations/two-parabolas.js';
+// Chapters 1–2: 1 explanation → 2 worked example → 3 practice (fixes board #148): ./lessons.jsx
+import { Learn } from './lessons';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useRef,useEffect,useCallback}=React;
@@ -488,6 +490,7 @@ function Ch1(){
   return <div className="content">
     <div className="card">
       <div className="card-t">חיתוך בין שני ישרים</div>
+      <Learn id="ll" />
       <div className="func-labels">
         <span className="func-label" style={{background:'#dbeafe',color:'#2563eb'}}>{fmtLinear(ex.m1,ex.b1)}</span>
         <span className="func-label" style={{background:'#fee2e2',color:'#dc2626'}}>{fmtLinear(ex.m2,ex.b2)}</span>
@@ -761,6 +764,7 @@ function Ch2(){
   return <div className="content">
     <div className="card">
       <div className="card-t">חיתוך בין ישר לפרבולה</div>
+      <Learn id="lp" />
       <div className="func-labels">
         <span className="func-label" style={{background:'#dbeafe',color:'#2563eb'}}>{fmtQuad(ex.pa,ex.pb,ex.pc)}</span>
         <span className="func-label" style={{background:'#fee2e2',color:'#dc2626'}}>{fmtLinear(ex.m,ex.n)}</span>

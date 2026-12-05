@@ -19,7 +19,20 @@ const m = (v) => (v < 0 ? '−' + Math.abs(v) : String(v));
 
 /* ── a small, still graph for the examples (same look as the topic's graph: accent parabola, light grid) ── */
 const GREEN = '#16a34a', RED = '#dc2626', VTX = '#f97316', INK = '#1e293b', NUM = '#64748b', GRID = '#e8ebf3';
-export function MiniGraph({ a, b, c, x = [-5, 5], y = [-5, 5], points = [], lines = [], bands = [], alt }) {
+const YINT = '#9c27b0';
+/* The two characters of chapter 9 (board #145): photoreal-styled 3D renders (gpt-image-2, cut out, ~20 KB webp).
+   c1/c2 = the two places that touch the slope (back foot and front foot; seat and heels), as fractions of the
+   picture: c1 is put on the curve at x = at, and the picture turns so that c2 lands on the curve too, but never
+   more than max degrees (a climber that turns too far would lean backwards). Sources: design/board/145/. */
+const FIG = {
+  climber: { src: '/topics/parabola/climber.webp', w: 292, h: 360, c1: [0.18, 0.99], c2: [0.64, 0.79], max: 26, alt: 'מטפס מזיע עם מקל הליכה' },
+  slider: { src: '/topics/parabola/slider.webp', w: 333, h: 300, c1: [0.41, 0.80], c2: [0.91, 0.99], max: 60, alt: 'גולש במורד' },
+};
+/* points = [{ x, y, label, color, ring }] (ring: a soft halo that marks THE point of the lesson);
+   pairs = [{ y, x1, x2, color }]: two matching points with a dotted line and the two equal distances to the mirror;
+   mirror = x of the symmetry axis drawn as a mirror; yAxis = colour that highlights the y-axis;
+   figures = [{ k: 'climber' | 'slider', at: x on the curve, size: height in units }]; tags = [{ x, y, t, color }] */
+export function MiniGraph({ a, b, c, x = [-5, 5], y = [-5, 5], points = [], lines = [], bands = [], pairs = [], mirror, yAxis: yHi, figures = [], tags = [], alt }) {
   const u = Math.min(32, 300 / (x[1] - x[0])), pad = 16;
   const W = (x[1] - x[0]) * u + pad * 2, H = (y[1] - y[0]) * u + pad * 2;
   const X = (v) => pad + (v - x[0]) * u, Y = (v) => pad + (y[1] - v) * u;
@@ -37,14 +50,32 @@ export function MiniGraph({ a, b, c, x = [-5, 5], y = [-5, 5], points = [], line
   for (let v = x[0]; v <= x[1]; v++) xs.push(v);
   for (let v = y[0]; v <= y[1]; v++) ys.push(v);
   const yAxis = x[0] <= 0 && x[1] >= 0, xAxis = y[0] <= 0 && y[1] >= 0;
+  const gid = 'ppm' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const fmt = (v) => String(+v.toFixed(2)).replace('-', '−');
   return (
     <figure className="pp-mg">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt}>
+        {mirror != null && (
+          <defs>
+            <linearGradient id={gid} x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="#c7d2fe" stopOpacity="0" />
+              <stop offset=".38" stopColor="#c7d2fe" stopOpacity=".55" />
+              <stop offset=".5" stopColor="#ffffff" stopOpacity=".95" />
+              <stop offset=".62" stopColor="#a5b4fc" stopOpacity=".5" />
+              <stop offset="1" stopColor="#a5b4fc" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+        )}
         {bands.map((bd, i) => <rect key={'b' + i} x={X(bd.from)} y={Y(y[1])} width={X(bd.to) - X(bd.from)} height={Y(y[0]) - Y(y[1])} fill={bd.color === 'green' ? GREEN : RED} fillOpacity=".09" />)}
         {xs.map((v) => <line key={'gx' + v} x1={X(v)} x2={X(v)} y1={Y(y[0])} y2={Y(y[1])} stroke={GRID} />)}
         {ys.map((v) => <line key={'gy' + v} x1={X(x[0])} x2={X(x[1])} y1={Y(v)} y2={Y(v)} stroke={GRID} />)}
         {xAxis && <line x1={X(x[0])} x2={X(x[1])} y1={Y(0)} y2={Y(0)} stroke={INK} strokeWidth="1.4" />}
         {yAxis && <line x1={X(0)} x2={X(0)} y1={Y(y[0])} y2={Y(y[1])} stroke={INK} strokeWidth="1.4" />}
+        {yAxis && yHi && <line x1={X(0)} x2={X(0)} y1={Y(y[0])} y2={Y(y[1])} stroke={yHi} strokeWidth="3.2" strokeOpacity=".55" strokeLinecap="round" />}
+        {mirror != null && <>
+          <rect x={X(mirror) - 9} y={Y(y[1])} width="18" height={Y(y[0]) - Y(y[1])} fill={`url(#${gid})`} />
+          <line x1={X(mirror)} x2={X(mirror)} y1={Y(y[0])} y2={Y(y[1])} stroke="#6366f1" strokeWidth="1.6" strokeDasharray="5 4" />
+        </>}
         {xAxis && xs.filter((v) => v !== 0).map((v) => <text key={'nx' + v} x={X(v)} y={Y(0) + 12} textAnchor="middle" fontSize="9.5" fill={NUM}>{m(v)}</text>)}
         {yAxis && ys.filter((v) => v !== 0).map((v) => <text key={'ny' + v} x={X(0) - 4} y={Y(v) + 3.5} textAnchor="end" fontSize="9.5" fill={NUM}>{m(v)}</text>)}
         {yAxis && <text x={X(0) + 6} y={Y(y[1]) + 9} fontSize="11" fontStyle="italic" fill={INK}>y</text>}
@@ -53,12 +84,36 @@ export function MiniGraph({ a, b, c, x = [-5, 5], y = [-5, 5], points = [], line
         <path d={path(x[0], x[1])} fill="none" stroke="var(--a-600, #4f46e5)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         {bands.map((bd, i) => <path key={'s' + i} d={path(bd.from, bd.to)} fill="none" stroke={bd.color === 'green' ? GREEN : RED} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />)}
         {lines.filter((ln) => ln.label).map((ln, i) => <text key={'lt' + i} x={X(ln.to[0]) + 5} y={Y(y[1]) + 11} fontSize="11" fontWeight="700" fill={ln.color || '#16a34a'} stroke="#fff" strokeWidth="3" paintOrder="stroke" direction="ltr">{ln.label}</text>)}
+        {pairs.map((pr, i) => {
+          const ym = Y(pr.y) - 7, col = pr.color || VTX;
+          return (
+            <g key={'pr' + i}>
+              <line x1={X(pr.x1)} x2={X(pr.x2)} y1={Y(pr.y)} y2={Y(pr.y)} stroke={col} strokeWidth="1.7" strokeDasharray="2 4" strokeLinecap="round" />
+              {mirror != null && [pr.x1, pr.x2].map((xx, k) => (
+                <text key={k} x={(X(xx) + X(mirror)) / 2} y={ym} textAnchor="middle" fontSize="10.5" fontWeight="800" fill={col} stroke="#fff" strokeWidth="3" paintOrder="stroke" direction="ltr">{fmt(Math.abs(xx - mirror))}</text>
+              ))}
+              {[pr.x1, pr.x2].map((xx, k) => <circle key={'c' + k} cx={X(xx)} cy={Y(pr.y)} r="4.4" fill={col} stroke="#fff" strokeWidth="1.6" />)}
+            </g>
+          );
+        })}
+        {figures.map((fg, i) => {
+          const F = FIG[fg.k], hh = (fg.size || 2) * u, ww = (hh * F.w) / F.h;
+          const ax = X(fg.at), ay = Y(f(fg.at));
+          const dx = (F.c2[0] - F.c1[0]) * ww, dy = (F.c2[1] - F.c1[1]) * hh, d = Math.hypot(dx, dy);
+          let t = fg.at;
+          while (t < x[1] + 3 && Math.hypot(X(t) - ax, Y(f(t)) - ay) < d) t += 0.005;   // where c2 meets the curve
+          const deg = (r) => (r * 180) / Math.PI;
+          const rot = Math.max(-F.max, Math.min(F.max, deg(Math.atan2(Y(f(t)) - ay, X(t) - ax)) - deg(Math.atan2(dy, dx))));
+          return <image key={'f' + i} className="pp-fig" href={F.src} x={ax - F.c1[0] * ww} y={ay - F.c1[1] * hh} width={ww} height={hh} transform={`rotate(${rot.toFixed(1)} ${ax.toFixed(1)} ${ay.toFixed(1)})`} preserveAspectRatio="xMidYMid meet"><title>{F.alt}</title></image>;
+        })}
+        {tags.map((tg, i) => <text key={'t' + i} x={X(tg.x)} y={Y(tg.y)} textAnchor="middle" fontSize="11.5" fontWeight="800" fill={tg.color || INK} stroke="#fff" strokeWidth="3.4" paintOrder="stroke" direction="rtl">{tg.t}</text>)}
         {points.map((p, i) => {
           const dx = p.dx != null ? p.dx : 7, dy = p.dy != null ? p.dy : -7;
           return (
             <g key={'p' + i}>
-              <circle cx={X(p.x)} cy={Y(p.y)} r="4.6" fill={p.color || VTX} stroke="#fff" strokeWidth="1.6" />
-              {p.label && <text x={X(p.x) + dx} y={Y(p.y) + dy} fontSize="11.5" fontWeight="700" fill={INK} stroke="#fff" strokeWidth="3.2" paintOrder="stroke" textAnchor={dx < 0 ? 'end' : dx === 0 ? 'middle' : 'start'} direction="ltr">{p.label}</text>}
+              {p.ring && <circle className="pp-ring" cx={X(p.x)} cy={Y(p.y)} r="12" fill={p.color || VTX} fillOpacity=".14" stroke={p.color || VTX} strokeOpacity=".5" strokeWidth="1.5" />}
+              <circle cx={X(p.x)} cy={Y(p.y)} r={p.ring ? 5.6 : 4.6} fill={p.color || VTX} stroke="#fff" strokeWidth="1.6" />
+              {p.label && <text x={X(p.x) + dx} y={Y(p.y) + dy} fontSize={p.ring ? 13 : 11.5} fontWeight={p.ring ? 800 : 700} fill={p.ring ? (p.color || INK) : INK} stroke="#fff" strokeWidth="3.2" paintOrder="stroke" textAnchor={dx < 0 ? 'end' : dx === 0 ? 'middle' : 'start'} direction="ltr">{p.label}</text>}
             </g>
           );
         })}
@@ -68,31 +123,70 @@ export function MiniGraph({ a, b, c, x = [-5, 5], y = [-5, 5], points = [], line
 }
 
 /* ── the frame: 1 explanation, 2 worked example, and the heading of 3 (the practice under it is his) ── */
+function Teach({ l, explain }) {
+  return <>
+    <section className="sc-sec">
+      <h3 className="sc-h"><span className="sc-n">1</span>הסבר</h3>
+      <div className="sc-explain pp-explain">{explain || l.explain}</div>
+    </section>
+    <section className="sc-sec">
+      <h3 className="sc-h"><span className="sc-n">2</span>דוגמה פתורה</h3>
+      <div className="pp-example">
+        <p className="pp-ex-q">{l.example.q}</p>
+        {l.example.graph}
+        <ol className="pp-steps">
+          {l.example.steps.map((s, i) => (
+            <li key={i}>
+              <div className="pp-step-t">{s.t}</div>
+              {/* a long calculation is given as lines (an array): each line stays whole */}
+              {s.m && <div className="pp-step-m" dir="ltr">{(Array.isArray(s.m) ? s.m : [s.m]).map((ln, k) => <div className="pp-step-ln" key={k}>{ln}</div>)}</div>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </>;
+}
+
+/* A chapter split into two sub-chapters "הסבר" / "תרגול" (board #146, chapter 11: "split the full investigation into
+   explanation and practice; at the end of the explanation a pointer to the practice; the practice is what exists now").
+   Tabs look like the other sub-chapter tabs (.sub-tabs.sc-tabs); &sub=הסבר / &sub=תרגול open each (TopicView clicks
+   the .sub-tab with that text). His practice is the rest of the card, right after this block: while the explanation
+   is open it is only hidden (CSS ".pp-split[data-tab=explain] ~ *"), so a half-done investigation keeps its answers. */
+const SPLIT = [{ k: 'explain', t: 'הסבר' }, { k: 'practice', t: 'תרגול' }];
+function Split({ id, l, explain }) {
+  const key = 'mp-pp-tab-' + id;
+  const [tab, setTab] = React.useState(() => { try { return localStorage.getItem(key) === 'practice' ? 'practice' : 'explain'; } catch (e) { return 'explain'; } });
+  const top = React.useRef(null);
+  const go = (k, scroll) => {
+    setTab(k);
+    try { localStorage.setItem(key, k); } catch (e) {}
+    if (scroll) { try { top.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }
+  };
+  return (
+    <div className="pp-learn pp-split" data-tab={tab} ref={top}>
+      <div className="sub-tabs sc-tabs" role="tablist" aria-label="תת-פרקים">
+        {SPLIT.map((s) => (
+          <button key={s.k} type="button" role="tab" aria-selected={tab === s.k} className={`sub-tab ${tab === s.k ? 'active' : ''}`} onClick={() => go(s.k, false)}>{s.t}</button>
+        ))}
+      </div>
+      {tab === 'explain' && (
+        <div className="sc-body">
+          <Teach l={l} explain={explain} />
+          <div className="sc-next"><button type="button" className="sc-next-btn" onClick={() => go('practice', true)}>לתרגול ←</button></div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Learn({ id, explain }) {
   const l = LESSONS[id];
   if (!l) return null;
+  if (l.split) return <Split id={id} l={l} explain={explain} />;
   return (
     <div className="pp-learn">
-      <section className="sc-sec">
-        <h3 className="sc-h"><span className="sc-n">1</span>הסבר</h3>
-        <div className="sc-explain pp-explain">{explain || l.explain}</div>
-      </section>
-      <section className="sc-sec">
-        <h3 className="sc-h"><span className="sc-n">2</span>דוגמה פתורה</h3>
-        <div className="pp-example">
-          <p className="pp-ex-q">{l.example.q}</p>
-          {l.example.graph}
-          <ol className="pp-steps">
-            {l.example.steps.map((s, i) => (
-              <li key={i}>
-                <div className="pp-step-t">{s.t}</div>
-                {/* a long calculation is given as lines (an array): each line stays whole */}
-                {s.m && <div className="pp-step-m" dir="ltr">{(Array.isArray(s.m) ? s.m : [s.m]).map((ln, k) => <div className="pp-step-ln" key={k}>{ln}</div>)}</div>}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Teach l={l} explain={explain} />
       <section className="sc-sec pp-practice-sec">
         <h3 className="sc-h"><span className="sc-n">3</span>{l.practice || 'עכשיו תורכם — תרגול'}</h3>
       </section>
@@ -122,21 +216,37 @@ export const LESSONS = {
     practice: 'עכשיו תורכם — גלו בעצמכם',
   },
 
-  /* 3. ציר סימטריה — y = x² − 6x + 5: x = 6/2 = 3; roots 1 and 5 (1 − 6 + 5 = 0, 25 − 30 + 5 = 0), vertex (3, −4) */
+  /* 3. ציר סימטריה (board #141, Sulaiman: no calculation here, it moved to ch 5 "קודקוד ממשוואה" where the formula
+     is used; here: the vertex sits on the axis and the axis works like a mirror).
+     Explanation graph y = x² − 4x + 1: vertex (2, −3); pairs (1, −2)/(3, −2), (0, 1)/(4, 1), (−1, 6)/(5, 6)
+     (1 − 4 + 1 = −2, 9 − 12 + 1 = −2; 0 − 0 + 1 = 1, 16 − 16 + 1 = 1; 1 + 4 + 1 = 6, 25 − 20 + 1 = 6).
+     Example y = x² − 6x + 5: (1, 0), (5, 0) (1 − 6 + 5 = 0, 25 − 30 + 5 = 0), vertex (3, −4) (9 − 18 + 5 = −4),
+     check pair (0, 5)/(6, 5) (36 − 36 + 5 = 5). */
   axis: {
     explain: <>
-      <p>ציר הסימטריה הוא הישר האנכי העובר דרך הקודקוד. הוא מחלק את הפרבולה לשני חצאים שווים.</p>
-      <FX>x = <Fr n="−b" d="2a" /></FX>
-      <p>כל שתי נקודות של הפרבולה שנמצאות <b>באותו גובה</b> נמצאות באותו מרחק מהציר, אחת מכל צד שלו.</p>
+      <p><b>ציר הסימטריה</b> הוא הישר האנכי שעובר דרך הקודקוד. הקודקוד תמיד יושב עליו.</p>
+      <p>הציר עובד כמו <b>מראה</b>: מה שיש בצד אחד שלו משתקף בדיוק בצד השני. אם מקפלים את הדף לאורך הציר, שני חצאי הפרבולה נופלים זה על זה.</p>
+      <MiniGraph a={1} b={-4} c={1} x={[-2, 6]} y={[-4, 7]} mirror={2}
+        pairs={[{ y: -2, x1: 1, x2: 3, color: '#0ea5e9' }, { y: 1, x1: 0, x2: 4, color: '#e91e63' }, { y: 6, x1: -1, x2: 5, color: '#16a34a' }]}
+        points={[{ x: 2, y: -3, label: 'קודקוד', dx: 9, dy: 13 }]}
+        alt="פרבולה וציר הסימטריה שלה כמו מראה: כל זוג נקודות באותו גובה נמצא באותו מרחק משני צדי הציר" />
+      <ul className="pp-list">
+        <li>לכל נקודה על הפרבולה יש <b>נקודה תאומה</b> בצד השני של הציר.</li>
+        <li>שתי התאומות נמצאות <b>באותו גובה</b>, ו<b>באותו מרחק</b> מהציר.</li>
+        <li>לכן הציר עובר בדיוק <b>באמצע</b> בין כל שתי תאומות.</li>
+      </ul>
     </>,
     example: {
-      q: <>מהו ציר הסימטריה של הפרבולה <L>y = x² − 6x + 5</L>?</>,
-      graph: <MiniGraph a={1} b={-6} c={5} x={[-1, 7]} y={[-5, 5]} lines={[{ from: [3, -5], to: [3, 5], label: 'x = 3' }]} points={[{ x: 1, y: 0, label: '(1, 0)', dx: -7, dy: -7 }, { x: 5, y: 0, label: '(5, 0)', dy: -7 }, { x: 3, y: -4, label: '(3, −4)', dx: 8, dy: 4 }]} alt="פרבולה עם ציר סימטריה x = 3" />,
+      q: <>הפרבולה שבגרף עוברת דרך הנקודות <L>(1, 0)</L> ו-<L>(5, 0)</L>. איפה ציר הסימטריה שלה?</>,
+      graph: <MiniGraph a={1} b={-6} c={5} x={[-1, 7]} y={[-5, 6]} mirror={3} lines={[{ from: [3, -5], to: [3, 6], color: '#6366f1', label: 'x = 3' }]}
+        pairs={[{ y: 0, x1: 1, x2: 5, color: '#e91e63' }, { y: 5, x1: 0, x2: 6, color: '#0ea5e9' }]}
+        points={[{ x: 1, y: 0, color: '#e91e63', label: '(1, 0)', dx: 0, dy: 27 }, { x: 5, y: 0, color: '#e91e63', label: '(5, 0)', dx: 0, dy: 27 }, { x: 3, y: -4, label: '(3, −4)', dx: 9, dy: 4 }]}
+        alt="פרבולה שעוברת דרך (1, 0) ו-(5, 0), וציר הסימטריה שלה x = 3 באמצע ביניהן" />,
       steps: [
-        { t: <>מזהים: <L>a = 1</L>, <L>b = −6</L>.</> },
-        { t: <>מציבים בנוסחה:</>, m: <>x = <Fr n="−(−6)" d="2·1" /> = <Fr n="6" d="2" /> = 3</> },
-        { t: <>ציר הסימטריה הוא הישר <L>x = 3</L>.</> },
-        { t: <>בדיקה: הנקודות <L>(1, 0)</L> ו-<L>(5, 0)</L> על הפרבולה, ושתיהן במרחק <L>2</L> מהישר <L>x = 3</L>.</> },
+        { t: <>שתי הנקודות נמצאות <b>באותו גובה</b> (<L>y = 0</L>), לכן הן תאומות: כל אחת היא ההשתקפות של השנייה.</> },
+        { t: <>המראה נמצאת בדיוק באמצע ביניהן. המרחק מ-<L>1</L> עד <L>5</L> הוא <L>4</L>, וחצי ממנו <L>2</L>:</>, m: <>1 + 2 = 3</> },
+        { t: <>ציר הסימטריה הוא הישר <L>x = 3</L>, והקודקוד <L>(3, −4)</L> יושב עליו.</> },
+        { t: <>בדיקה: גם <L>(0, 5)</L> ו-<L>(6, 5)</L> על הפרבולה, באותו גובה, ושתיהן במרחק <L>3</L> מהישר <L>x = 3</L>.</> },
       ],
     },
   },
@@ -159,20 +269,25 @@ export const LESSONS = {
     },
   },
 
-  /* 5. קודקוד ממשוואה — his own example, unchanged: y = x² − 4x + 1 → (2, −3) */
+  /* 5. קודקוד ממשוואה — his own example, unchanged: y = x² − 4x + 1 → (2, −3).
+     Board #141: the calculation of the symmetry axis moved here from ch 3 (this is the chapter that uses the formula):
+     the vertex sits on the axis, so x = −b/2a is also the axis' equation. */
   vertexEq: {
     explain: <>
       <p><b>איך מוצאים את הקודקוד בלי גרף?</b></p>
       <p>1. ה-<L>x</L> של הקודקוד: <L>x = <Fr n="−b" d="2a" /></L></p>
       <p>2. ה-<L>y</L> של הקודקוד: מציבים את ה-<L>x</L> הזה במשוואה.</p>
+      <p>הקודקוד יושב על ציר הסימטריה, ולכן אותו חישוב נותן גם את <b>משוואת ציר הסימטריה</b>:</p>
+      <FX>x = <Fr n="−b" d="2a" /></FX>
     </>,
     example: {
       q: <>מהו הקודקוד של <L>y = x² − 4x + 1</L>? (כאן <L>a = 1 , b = −4</L>)</>,
-      graph: <MiniGraph a={1} b={-4} c={1} x={[-2, 6]} y={[-4, 4]} points={[{ x: 2, y: -3, label: '(2, −3)', dx: 8, dy: 4 }]} alt="פרבולה עם קודקוד בנקודה (2, −3)" />,
+      graph: <MiniGraph a={1} b={-4} c={1} x={[-2, 6]} y={[-4, 4]} lines={[{ from: [2, -4], to: [2, 4], color: '#94a3b8', label: 'x = 2' }]} points={[{ x: 2, y: -3, label: '(2, −3)', dx: 8, dy: 4 }]} alt="פרבולה עם קודקוד בנקודה (2, −3) וציר סימטריה x = 2" />,
       steps: [
         { t: <>ה-<L>x</L> של הקודקוד:</>, m: <>x = <Fr n="−(−4)" d="2·1" /> = <Fr n="4" d="2" /> = 2</> },
         { t: <>מציבים <L>x = 2</L> במשוואה:</>, m: <>y = 2² − 4·2 + 1 = 4 − 8 + 1 = −3</> },
         { t: <>הקודקוד:</>, m: <>(2, −3)</> },
+        { t: <>ציר הסימטריה עובר דרך הקודקוד: הישר <L>x = 2</L>.</> },
       ],
     },
   },
@@ -199,20 +314,21 @@ export const LESSONS = {
     },
   },
 
-  /* 7. חיתוך ציר y — y = x² − 4x + 3: y(0) = 3; vertex x = 4/2 = 2, y = 4 − 8 + 3 = −1; mirror of (0, 3) over x = 2 is (4, 3) */
+  /* 7. חיתוך ציר y — y = x² − 4x + 3: y(0) = 3. Board #143: the drawing shows only the y-intercept (no vertex,
+     no reflection, no axis of symmetry), highlighted on the y-axis; the text no longer leans on the reflection. */
   yInt: {
     explain: <>
       <p>נקודת החיתוך עם ציר <L>y</L> מתקבלת כאשר <L>x = 0</L>, כלומר <L>y = c</L>.</p>
       <FX>(0, c)</FX>
-      <p>עם הקודקוד ונקודת החיתוך אפשר כבר לשרטט: השיקוף של נקודת החיתוך מעבר לציר הסימטריה נותן נקודה שלישית.</p>
+      <p>למה? כל נקודה על ציר <L>y</L> היא עם <L>x = 0</L>. כשמציבים <L>x = 0</L>, האיברים <L>ax²</L> ו-<L>bx</L> מתאפסים, ונשאר רק <L>c</L>, המספר החופשי.</p>
     </>,
     example: {
       q: <>מהי נקודת החיתוך של <L>y = x² − 4x + 3</L> עם ציר <L>y</L>?</>,
-      graph: <MiniGraph a={1} b={-4} c={3} x={[-1, 5]} y={[-2, 5]} lines={[{ from: [2, -2], to: [2, 5], color: '#94a3b8' }]} points={[{ x: 0, y: 3, color: '#9c27b0', label: '(0, 3)', dx: 7, dy: 4 }, { x: 2, y: -1, label: '(2, −1)', dx: 8, dy: 4 }, { x: 4, y: 3, color: '#9c27b0', label: '(4, 3)', dx: -7, dy: 4 }]} alt="פרבולה שחותכת את ציר y בנקודה (0, 3)" />,
+      graph: <MiniGraph a={1} b={-4} c={3} x={[-2, 5]} y={[-2, 6]} yAxis={YINT} points={[{ x: 0, y: 3, color: YINT, ring: true, label: '(0, 3)', dx: 15, dy: 4 }]} alt="פרבולה שחותכת את ציר y בנקודה (0, 3), מודגשת על ציר y" />,
       steps: [
         { t: <>מציבים <L>x = 0</L>:</>, m: <>y = 0² − 4·0 + 3 = 3</> },
         { t: <>נקודת החיתוך עם ציר <L>y</L> היא <L>(0, 3)</L>: בדיוק <L>c</L>, המספר החופשי.</> },
-        { t: <>לשרטוט: הקודקוד הוא <L>(2, −1)</L>, והשיקוף של <L>(0, 3)</L> מעבר לישר <L>x = 2</L> הוא <L>(4, 3)</L>.</> },
+        { t: <>בגרף: הפרבולה פוגשת את ציר <L>y</L> בגובה <L>3</L>.</> },
       ],
     },
   },
@@ -246,6 +362,10 @@ export const LESSONS = {
   mono: {
     explain: <>
       <p>קוראים את הגרף <b>משמאל לימין</b>, כמו שקוראים מספרים על ציר <L>x</L>. הפונקציה <b>עולה</b> כשהגרף עולה, ו<b>יורדת</b> כשהגרף יורד.</p>
+      <MiniGraph a={0.5} b={-2} c={3} x={[-1, 5]} y={[0, 6]} bands={[{ from: -1, to: 2, color: 'red' }, { from: 2, to: 5, color: 'green' }]}
+        figures={[{ k: 'slider', at: 0.45 }, { k: 'climber', at: 2.6 }]}
+        tags={[{ x: -0.2, y: 0.55, t: 'יורדת', color: RED }, { x: 4.25, y: 0.55, t: 'עולה', color: GREEN }]}
+        alt="פרבולה פתוחה למעלה: משמאל לקודקוד היא יורדת, ומישהו גולש עליה במורד; מימין לקודקוד היא עולה, ומטפס מזיע עולה בה עם מקל הליכה" />
       <p>בפרבולה הכיוון מתחלף בקודקוד, ולכן הגבול בין עלייה לירידה הוא ה-<L>x</L> של הקודקוד:</p>
       <ul className="pp-list">
         <li>פתוחה למעלה (∪, <L>a &gt; 0</L>): יורדת משמאל לקודקוד, עולה מימינו.</li>
@@ -255,7 +375,9 @@ export const LESSONS = {
     </>,
     example: {
       q: <>מהם תחומי העלייה והירידה של <L>y = −x² + 4x</L>?</>,
-      graph: <MiniGraph a={-1} b={4} c={0} x={[-1, 5]} y={[-2, 5]} bands={[{ from: -1, to: 2, color: 'green' }, { from: 2, to: 5, color: 'red' }]} lines={[{ from: [2, -2], to: [2, 5], color: '#94a3b8' }]} points={[{ x: 2, y: 4, label: '(2, 4)', dy: -9, dx: 0 }]} alt="פרבולה הפוכה: עולה משמאל ל-x = 2 ויורדת מימינו" />,
+      graph: <MiniGraph a={-1} b={4} c={0} x={[-1, 5]} y={[-2, 6]} bands={[{ from: -1, to: 2, color: 'green' }, { from: 2, to: 5, color: 'red' }]} lines={[{ from: [2, -2], to: [2, 6], color: '#94a3b8' }]}
+        figures={[{ k: 'climber', at: 0.85, size: 1.8 }, { k: 'slider', at: 2.75, size: 1.8 }]} points={[{ x: 2, y: 4, label: '(2, 4)', dy: -10, dx: 0 }]}
+        alt="פרבולה הפוכה: עולה משמאל ל-x = 2, ומטפס מזיע עולה בה עם מקל הליכה; יורדת מימינו, ומישהו גולש עליה במורד" />,
       steps: [
         { t: <>ה-<L>x</L> של הקודקוד:</>, m: <>x = <Fr n="−4" d="2·(−1)" /> = 2</> },
         { t: <><L>a = −1</L> שלילי, לכן הפרבולה פתוחה כלפי מטה (∩).</> },
@@ -290,6 +412,7 @@ export const LESSONS = {
   /* 11. חקירה מלאה — y = −x² + 2x + 3: y(0) = 3; Δ = 4 + 12 = 16, x = (−2 ± 4)/(−2) → −1, 3;
      vertex x = −2/(−2) = 1, y = −1 + 2 + 3 = 4; ∩ → positive −1 < x < 3, rises x < 1 */
   full: {
+    split: true,             // board #146: two sub-chapters, הסבר and תרגול
     explain: <>
       <p>בחקירה מלאה עוברים על כל מה שלמדנו, לפי הסדר, על פונקציה אחת. כל שלב נשען על השלבים שלפניו:</p>
       <ol className="pp-olist">
