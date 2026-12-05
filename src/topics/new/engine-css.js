@@ -73,6 +73,15 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-part.on .nw-part-n.done{background:var(--ok-600);color:#fff}
 @media (hover:hover) and (pointer:fine){#root .nw-part:not(.on):hover{background:rgb(255 255 255 / .6)}}
 @media (max-width:400px){#root .nw-part{flex-direction:column;gap:3px;min-height:56px;font-size:.88rem}}
+/* sub-chapters (board #132): the same track, on top of the chapter; its buttons are also .sub-tab (for ?sub=
+   links and the answer tracker), so the site's pill look of .sub-tab is switched off here */
+#root .nw-subs .nw-part.sub-tab{border:0;box-shadow:none;border-radius:14px;padding:6px;min-width:0}
+#root .nw-subs .nw-part.sub-tab:not(.on){background:transparent;color:var(--a-800);font-weight:600}
+#root .nw-subs .nw-part.sub-tab.on{background:#fff;color:var(--a-900);font-weight:700;box-shadow:0 1px 2px rgb(28 27 25 / .06),0 4px 12px rgb(28 27 25 / .07)}
+@media (hover:hover) and (pointer:fine){#root .nw-subs .nw-part.sub-tab:not(.on):hover{background:rgb(255 255 255 / .6);color:var(--a-800)}}
+#root .nw-subs{margin-bottom:12px}
+#root .nw-subs .nw-part-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#root .nw-mode{margin-bottom:14px}
 #root .nw-topart-row{display:flex;justify-content:flex-end;margin-top:16px}
 #root .nw-topart{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--r-pill);border:1.5px solid var(--a-200);background:#fff;color:var(--a-800);font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 140ms ease-out,border-color 140ms ease-out,transform 100ms ease-out}
 #root .nw-topart:active{transform:scale(.97)}

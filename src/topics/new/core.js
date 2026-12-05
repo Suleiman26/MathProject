@@ -16,6 +16,9 @@
    part above the question and the deck draws only from that part's generators. Every generator is in
    exactly one part. A lesson card may say { t, part: 'mode', items } to end with a "practise this"
    button that opens that part. Without parts the practice draws from all the generators.
+   subs (board #132, optional, needs parts): the chapter is split into sub-chapters instead of the two tabs
+   "הסבר ודוגמאות" / "תרגול": subs: [ { id, name, lesson: [cards of chapter.lesson], part?: 'mode' }, … ].
+   A sub-chapter with a part has its own explanation + practice; one without (an introduction) only explains.
    Lesson items:  'rich paragraph'  |  { f: 'math' }  (a centred formula)
      | { list: ['rich', …] }  |  { note: 'rich' }  |  { fig: {…} }
      | { ex: 'rich question', sol: ['rich step', …] }   (a worked example)
@@ -261,6 +264,22 @@ export function validateChapter(ch) {
   (ch.lesson || []).forEach((card, ci) => {
     if (card.part != null && !(ch.parts || []).some((p) => p.id === card.part)) errs.push(`lesson[${ci}].part: no part "${card.part}"`);
   });
+  if (ch.subs != null) {
+    // sub-chapters (board #132): every lesson card in exactly one of them, every practice part in exactly one
+    const subs = Array.isArray(ch.subs) ? ch.subs : [];
+    if (subs.length < 2) errs.push('subs: at least two, or none');
+    const cards = subs.flatMap((s) => (s && Array.isArray(s.lesson) ? s.lesson : []));
+    subs.forEach((s, si) => {
+      if (!s || typeof s.id !== 'string' || !s.id || typeof s.name !== 'string' || !s.name.trim()) errs.push(`subs[${si}]: needs id and name`);
+      if (!s || !Array.isArray(s.lesson) || !s.lesson.length || s.lesson.some((c) => !c || !(ch.lesson || []).includes(c))) errs.push(`subs[${si}]: its lesson cards must be cards of chapter.lesson`);
+      if (s && s.part != null && !(ch.parts || []).some((p) => p.id === s.part)) errs.push(`subs[${si}].part: no part "${s.part}"`);
+    });
+    if (new Set(subs.map((s) => s && s.id)).size !== subs.length || new Set(subs.map((s) => s && s.name)).size !== subs.length) errs.push('subs: repeated id or name');
+    if (cards.length !== new Set(cards).size || (ch.lesson || []).some((c) => !cards.includes(c))) errs.push('subs: every lesson card belongs to exactly one sub-chapter');
+    const parts = subs.map((s) => s && s.part).filter((p) => p != null);
+    if (parts.length !== new Set(parts).size || (ch.parts || []).some((p) => !parts.includes(p.id))) errs.push('subs: every practice part belongs to exactly one sub-chapter');
+    if ((ch.lesson || []).some((c) => c.part != null)) errs.push('subs: the practice opens from the sub-chapter, not from a lesson card');
+  }
   if (!Array.isArray(ch.gens) || !ch.gens.length) errs.push('needs a generator');   // (a chapter split in two topics may keep one, board #84)
   (ch.gens || []).forEach((g) => { if (!g.id || typeof g.make !== 'function' || typeof g.verify !== 'function') errs.push(`generator ${g.id || '?'}: needs id, make, verify`); });
   return errs;

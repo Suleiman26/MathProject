@@ -504,23 +504,21 @@ export const PARTS = [
   { id: 'range', name: 'טווח', gens: ['mode-range'] },
 ];
 
-export default {
-  id: 'central',
-  name: 'מדדים סטטיסטיים',
-  grade: 'ח׳',
-  about: 'ארבעה מדדים שמתארים קבוצת נתונים: השכיח, הממוצע (גם מטבלת שכיחויות), החציון, והטווח שמראה כמה הנתונים מפוזרים',
-  place: 'נושא חדש בתחום "מספרים": "סטטיסטיקה והסתברות" ← פרק שני, אחרי "שכיחות ושכיחות יחסית"',
-  /* lesson order (fixes board #105, Sulaiman 2026-11-28: the chapter holds four measures, שכיח, ממוצע, חציון,
-     טווח, with the mode condensed from chapter 1 and a new card on the mean of a frequency table). Earlier:
-     #99 moved the intro to statistical measures to chapter 1; #95 asked for an example for each measure and
-     one example that finds all of them, with the meaning of every final answer */
-  lesson: [
-    { t: 'ארבעה מדדים סטטיסטיים', items: [
+/* lesson cards (fixes board #105, Sulaiman 2026-11-28: the chapter holds four measures, שכיח, ממוצע, חציון,
+   טווח, with the mode condensed from chapter 1 and a new card on the mean of a frequency table). Earlier:
+   #99 moved the intro to statistical measures to chapter 1; #95 asked for an example for each measure and
+   one example that finds all of them, with the meaning of every final answer.
+   Board #132 (Sulaiman 2026-12-05): instead of "הסבר ודוגמאות" + "תרגול", five sub-chapters (SUBS below): an
+   introduction to the four measures, then each measure with its explanation, examples and practice. The texts
+   are the same cards, split differently. */
+const INTRO = { t: 'ארבעה מדדים סטטיסטיים', items: [
       'בפרק הקודם הכרנו את השכיח. בפרק הזה נלמד ארבעה מדדים סטטיסטיים, כל אחד בתורו:',
       { list: ['שכיח: הנתון שמופיע הכי הרבה פעמים.', 'ממוצע: אם נחלק את הסכום שווה בשווה, כמה יקבל כל אחד.', 'חציון: הנתון שנמצא בדיוק באמצע.', 'טווח: כמה הנתונים מפוזרים, מהקטן ביותר עד הגדול ביותר.'] },
-      { note: 'גם התרגול מחולק לארבעה חלקים, לפי הסדר: שכיח, ממוצע, חציון וטווח.' },
-    ] },
-    { t: 'שכיח', part: 'mode', items: [
+      { note: 'לכל מדד יש תת-פרק משלו, לפי הסדר: שכיח, ממוצע, חציון וטווח. בכל תת-פרק יש הסבר, דוגמאות ותרגול.' },
+    ] };
+const LESSON = [
+    INTRO,
+    { t: 'שכיח', items: [
       'השכיח הוא הנתון שמופיע הכי הרבה פעמים.',
       { ex: 'מספר האחים של [[9]] תלמידים: [[1, 2, 0, 2, 3, 2, 1, 4, 2]]. מהו השכיח?', sol: ['סופרים כמה פעמים מופיע כל נתון: [[0]] פעם אחת, [[1]] פעמיים, [[2]] ארבע פעמים, [[3]] ו-[[4]] פעם אחת.', 'הנתון [[2]] מופיע הכי הרבה פעמים, ולכן השכיח הוא [[2]].', 'כלומר, הכי הרבה תלמידים בכיתה הם עם שני אחים.'] },
       { list: [
@@ -535,7 +533,7 @@ export default {
       'הממוצע הוא סכום כל הנתונים חלקי מספר הנתונים.',
       { ex: 'הציונים של גיל: [[70, 85, 90, 75]]. מהו הממוצע?', sol: ['סכום הנתונים: [[70 + 85 + 90 + 75 = 320]]', 'מספר הנתונים: [[4]]', 'הממוצע: [[320 : 4 = 80]]', 'כלומר, אם כל ארבעת הציונים היו שווים, כל ציון היה [[80]].'] },
     ] },
-    { t: 'ממוצע מטבלת שכיחויות', part: 'mean', items: [
+    { t: 'ממוצע מטבלת שכיחויות', items: [
       'כשהנתונים רשומים בטבלת שכיחויות, כל ערך מופיע כמה פעמים. במקום לחבר את הנתונים אחד אחד, כופלים.',
       { list: [
         'כופלים כל ערך בשכיחות שלו.',
@@ -552,13 +550,13 @@ export default {
       ] },
       { note: 'טעות נפוצה: לחלק במספר השורות בטבלה ([[3]]). מחלקים במספר כל הנתונים: כאן [[25]] עובדים.' },
     ] },
-    { t: 'חציון', part: 'median', items: [
+    { t: 'חציון', items: [
       'החציון הוא הנתון האמצעי, אחרי שמסדרים את הנתונים מהקטן לגדול.',
       { ex: 'מהו החציון של [[12, 5, 9, 3, 8]]?', sol: ['מסדרים מהקטן לגדול: [[3, 5, 8, 9, 12]]', 'יש [[5]] נתונים, והנתון השלישי נמצא בדיוק באמצע. החציון הוא [[8]].', 'כלומר, שני נתונים קטנים מ-[[8]] ושני נתונים גדולים ממנו.'] },
       { list: ['מספר אי-זוגי של נתונים: יש נתון אחד באמצע, והוא החציון.', 'מספר זוגי של נתונים: [[3, 5, 8, 10]]. החציון הוא הממוצע של שני האמצעיים: [[(5 + 8) : 2 = 6.5]].'] },
       { note: 'טעות נפוצה: לקחת את הנתון האמצעי בלי לסדר קודם. תמיד מסדרים את הנתונים לפני שמחפשים את החציון.' },
     ] },
-    { t: 'טווח', part: 'range', items: [
+    { t: 'טווח', items: [
       'הטווח הוא ההפרש בין הנתון הגדול ביותר לנתון הקטן ביותר. הוא מראה כמה הנתונים מפוזרים.',
       { ex: 'מהו הטווח של [[4, 7, 4, 9, 2, 4, 7]]?', sol: ['הגדול ביותר הוא [[9]] והקטן ביותר הוא [[2]].', 'הטווח: [[9 - 2 = 7]]', 'כלומר, המרחק בין הנתון הקטן לגדול הוא [[7]].'] },
     ] },
@@ -572,7 +570,26 @@ export default {
       ] },
       { note: 'שלושת המדדים יצאו שונים: [[6]], [[4]] ו-[[4.5]]. כל אחד מהם מתאר את אותם נתונים מזווית אחרת.' },
     ] },
-  ],
+];
+const card = (t) => LESSON.find((c) => c.t === t);
+/* the five sub-chapters (board #132): name = the sub-chapter button (also its stored name and the admin link
+   "&sub=<name>"); part = its practice (PARTS); the summary example closes the last measure, when all four are known */
+export const SUBS = [
+  { id: 'intro', name: 'הקדמה', lesson: [INTRO] },
+  { id: 'mode', name: 'שכיח', part: 'mode', lesson: [card('שכיח')] },
+  { id: 'mean', name: 'ממוצע', part: 'mean', lesson: [card('ממוצע'), card('ממוצע מטבלת שכיחויות')] },
+  { id: 'median', name: 'חציון', part: 'median', lesson: [card('חציון')] },
+  { id: 'range', name: 'טווח', part: 'range', lesson: [card('טווח'), card('דוגמה מסכמת: כל המדדים יחד')] },
+];
+
+export default {
+  id: 'central',
+  name: 'מדדים סטטיסטיים',
+  grade: 'ח׳',
+  about: 'ארבעה מדדים שמתארים קבוצת נתונים: השכיח, הממוצע (גם מטבלת שכיחויות), החציון, והטווח שמראה כמה הנתונים מפוזרים',
+  place: 'נושא חדש בתחום "מספרים": "סטטיסטיקה והסתברות" ← פרק שני, אחרי "שכיחות ושכיחות יחסית"',
+  lesson: LESSON,
   gens: [modeTable, modeBars, modePicture, modeList, mean, meanTable, missingValue, median, modeRange],
   parts: PARTS,
+  subs: SUBS,
 };
