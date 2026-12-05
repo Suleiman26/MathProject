@@ -1752,3 +1752,23 @@ html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq)::after { content:
 html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq) > .mxq + span ~ :not(.btn) { order: 2; }
 html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq) > .btn { order: 3; }
 html[data-page="powers-roots"] .step-card .ans-row > input { width: 78px !important; min-width: 0; padding-inline: 6px; }
+
+/* board #130–#131: "a big number stays a power" note (chapter 2) and the parametric law cards with a worked example (chapter 3) */
+html[data-page="powers-roots"] .pr-big { margin: 6px 0 0; text-align: center; font-size: 13.5px; font-weight: 600; color: var(--a-800, #5b21b6); }
+html[data-page="powers-roots"] .pr-law { text-align: start; }
+html[data-page="powers-roots"] .pr-law .law-title { text-align: center; font-size: 15px; }
+html[data-page="powers-roots"] .pr-say { margin: 8px 2px 0; font-size: 14.5px; line-height: 1.75; color: var(--ink, #1c1b19); }
+html[data-page="powers-roots"] .pr-warn { font-weight: 600; color: var(--a-900, #4c1d95); }
+html[data-page="powers-roots"] .pr-say .mxq .frac { font-size: .92em; }
+html[data-page="powers-roots"] .pr-ex { margin-top: 12px; padding: 12px 14px 6px; background: var(--surface, #fff); border: 1px solid var(--a-200, #ddd6fe); border-radius: 12px; counter-reset: prex; }
+html[data-page="powers-roots"] .pr-ex-h { font-weight: 700; font-size: 13.5px; color: var(--a-800, #5b21b6); margin-bottom: 6px; }
+html[data-page="powers-roots"] .pr-ex-q { direction: ltr; text-align: center; font-size: 19px; font-weight: 700; color: var(--ink, #1c1b19); padding: 4px 0 10px; border-bottom: 1px dashed var(--line, #e7e5e4); margin-bottom: 4px; }
+html[data-page="powers-roots"] .pr-ex-row { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 0 8px; padding-inline-start: 34px; counter-increment: prex; }
+html[data-page="powers-roots"] .pr-ex-row + .pr-ex-row { border-top: 1px solid var(--a-50, #f5f3ff); }
+html[data-page="powers-roots"] .pr-ex-row::before { content: counter(prex); position: absolute; inset-inline-start: 0; top: 9px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--a-100, #ede9fe); color: var(--a-700, #6d28d9); font: 800 12.5px/1 var(--font, system-ui); }
+html[data-page="powers-roots"] .pr-ex-m { direction: ltr; font-size: 18px; font-weight: 700; color: var(--ink, #1c1b19); }
+html[data-page="powers-roots"] .pr-ex-why { font-size: 12.5px; font-weight: 600; color: var(--ink-3, #78716c); }
+html[data-page="powers-roots"] .pr-m { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; direction: ltr; margin: 8px 0 2px; font-size: 18px; font-weight: 700; color: var(--ink, #1c1b19); }
+/* board #131: on wide screens the check button also gets its own line under the answer boxes (its 360px cap let it sit beside them; chapter 5 too) */
+html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq):has(> .btn)::before { content: ''; flex-basis: 100%; height: 0; order: 3; }
+html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq) > .btn { order: 4; }
