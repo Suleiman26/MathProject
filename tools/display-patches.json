@@ -2821,6 +2821,72 @@
       "old": "        <div className=\"section-title\">10 — חקירה מלאה</div>\n",
       "new": "        <div className=\"section-title\">11 — חקירה מלאה</div>\n",
       "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <QuadIntro />\n",
+      "new": "        <Learn id=\"coef\" explain={<QuadIntro />} />\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <div className=\"explanation\">\n          ציר הסימטריה הוא הישר האנכי העובר דרך הקודקוד. הוא מחלק את הפרבולה לשני חצאים שווים.<br />\n          <strong>משוואתו: <bdi dir=\"ltr\">x = <Fr n=\"−b\" d=\"2a\" /></bdi></strong>\n        </div>\n",
+      "new": "        <Learn id=\"axis\" />\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <div className=\"explanation\">\n          <strong>הקודקוד</strong> הוא הנקודה שבה הפרבולה ״מסתובבת״: הנקודה הכי נמוכה כשהפרבולה פתוחה למעלה, או הכי גבוהה כשהיא פתוחה למטה. ציר הסימטריה עובר דרכו.<br/>\n          כדי לקרוא אותו מהגרף: יורדים ממנו לציר x (זה ה-x שלו) ופונים לציר y (זה ה-y שלו).\n        </div>\n",
+      "new": "        <Learn id=\"vertexGraph\" />\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <div className=\"explanation pp-ex\">\n          <div><strong>איך מוצאים את הקודקוד בלי גרף?</strong></div>\n          <div>1. ה-x של הקודקוד: <bdi dir=\"ltr\">x = <Fr n=\"−b\" d=\"2a\" /></bdi></div>\n          <div>2. ה-y של הקודקוד: מציבים את ה-x הזה במשוואה.</div>\n          <div className=\"pp-ex-box\">\n            <div><strong>דוגמה:</strong> <bdi dir=\"ltr\">y = x² − 4x + 1</bdi> (כאן <bdi dir=\"ltr\">a = 1 , b = −4</bdi>)</div>\n            <div>1. <bdi dir=\"ltr\">x = <Fr n=\"−(−4)\" d=\"2·1\" /> = <Fr n=\"4\" d=\"2\" /> = 2</bdi></div>\n            <div>2. <bdi dir=\"ltr\">y = 2² − 4·2 + 1 = 4 − 8 + 1 = −3</bdi></div>\n            <div>הקודקוד: <bdi dir=\"ltr\">(2, −3)</bdi></div>\n          </div>\n        </div>\n",
+      "new": "        <Learn id=\"vertexEq\" />\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <div className=\"task-box\">שרטט את הפרבולה על ידי לחיצה ארוכה וגרירה לאורך עקומת הפרבולה</div>\n        <div style={{fontSize: 13, color: '#555', marginBottom: 8}}>קודקוד: ({vx}, {vy}) | נקודה נוספת: ({px2}, {py2 % 1 === 0 ? py2 : py2.toFixed(1)})</div>\n",
+      "new": "        <Learn id=\"sketch\" />\n        <div className=\"task-box\">שרטט את הפרבולה על ידי לחיצה ארוכה וגרירה לאורך עקומת הפרבולה</div>\n        <div style={{fontSize: 13, color: '#555', marginBottom: 8}}>קודקוד: <bdi dir=\"ltr\">({vx}, {vy})</bdi> | נקודה נוספת: <bdi dir=\"ltr\">({px2}, {py2 % 1 === 0 ? py2 : py2.toFixed(1)})</bdi></div>\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n        <div className=\"explanation\">נקודת החיתוך עם ציר y מתקבלת כאשר x=0, כלומר y=c</div>\n",
+      "new": "        <Learn id=\"yInt\" />\n        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "              קודקוד: ({vx % 1 === 0 ? vx : vx.toFixed(2)}, {vy % 1 === 0 ? vy : vy.toFixed(2)}) | חיתוך ציר y: (0, {c})\n",
+      "new": "              קודקוד: <bdi dir=\"ltr\">({vx % 1 === 0 ? vx : vx.toFixed(2)}, {vy % 1 === 0 ? vy : vy.toFixed(2)})</bdi> | חיתוך ציר y: <bdi dir=\"ltr\">(0, {c})</bdi>\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <div className=\"explanation\">\n          נמצא את נקודות החיתוך עם ציר x על ידי פתרון <strong>ax²+bx+c=0</strong> בעזרת נוסחת השורשים:<br />\n          <bdi dir=\"ltr\">x = <Fr n={<>−b ± <Root>b²−4ac</Root></>} d=\"2a\" /></bdi>\n        </div>\n",
+      "new": "        <Learn id=\"roots\" />\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <div className=\"formula\">y = {fn.a}x² {fn.b >= 0 ? '+' : ''}{fn.b}x {fn.c >= 0 ? '+' : ''}{fn.c}</div>\n",
+      "new": "        <Learn id=\"mono\" />\n        <div className=\"formula\">y = {fn.a}x² {fn.b >= 0 ? '+' : ''}{fn.b}x {fn.c >= 0 ? '+' : ''}{fn.c}</div>\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n        <div style={{fontSize: 14, color: '#555', marginBottom: 8}}>שורשים: x₁={lo}, x₂={hi}</div>\n",
+      "new": "        <Learn id=\"sign\" />\n        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n        <div style={{fontSize: 14, color: '#555', marginBottom: 8}}>שורשים: x₁={lo}, x₂={hi}</div>\n",
+      "count": 1
+    },
+    {
+      "why": "board #138: every chapter gets 1 explanation, 2 worked example, 3 practice (lessons.jsx); his explanations moved into it word for word; vertex/point lines kept left-to-right",
+      "old": "        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n        <div className=\"step-indicator\">\n",
+      "new": "        <Learn id=\"full\" />\n        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n        <div className=\"step-indicator\">\n",
+      "count": 1
     }
   ],
   "intersection": [

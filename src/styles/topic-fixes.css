@@ -1704,3 +1704,62 @@ html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq)::after { content:
 html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq) > .mxq + span ~ :not(.btn) { order: 2; }
 html[data-page="powers-roots"] .step-card .ans-row:has(> .mxq) > .btn { order: 3; }
 html[data-page="powers-roots"] .step-card .ans-row > input { width: 78px !important; min-width: 0; padding-inline: 6px; }
+
+/* Fixes board #138 — parabola lessons (src/topics/parabola-practice/lessons.jsx): every chapter
+   1 explanation → 2 worked example (with a still graph) → 3 practice, in the solids (#129) layout:
+   numbered section heads (.sc-sec/.sc-h above), tinted explanation, white example card. */
+html[data-page="parabola-practice"] #root .pp-learn { margin: 6px 0 4px; }
+html[data-page="parabola-practice"] #root .pp-learn .sc-sec + .sc-sec { margin-top: 26px; }
+html[data-page="parabola-practice"] #root .pp-learn .sc-h { font-size: 1.05rem; }
+html[data-page="parabola-practice"] #root .pp-practice-sec .sc-h { margin-bottom: 4px; }
+html[data-page="parabola-practice"] #root .pp-explain { display: grid; gap: 10px; }
+html[data-page="parabola-practice"] #root .pp-explain p { margin: 0; }
+html[data-page="parabola-practice"] #root .pp-explain .pp-intro { margin: 0; padding: 0; background: none; border: 0; font-size: 1rem; }
+html[data-page="parabola-practice"] #root .pp-explain .pp-intro-ex,
+html[data-page="parabola-practice"] #root .pp-explain .pp-intro-f { box-shadow: inset 0 0 0 1px var(--a-100, #e0e7ff); }
+html[data-page="parabola-practice"] #root .pp-fx {
+  justify-self: center; width: fit-content; max-width: 100%; margin: 2px auto; padding: 10px 22px; border-radius: 14px;
+  background: #fff; box-shadow: inset 0 0 0 1px var(--a-100, #e0e7ff); direction: ltr; unicode-bidi: isolate;
+  font-size: clamp(1.15rem, 4.8vw, 1.4rem); font-weight: 800; color: var(--a-900, #1e1b4b); text-align: center; overflow-x: auto;
+}
+html[data-page="parabola-practice"] #root .pp-list,
+html[data-page="parabola-practice"] #root .pp-olist { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+html[data-page="parabola-practice"] #root .pp-list li { position: relative; padding-inline-start: 18px; line-height: 1.7; }
+html[data-page="parabola-practice"] #root .pp-list li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .7em; width: 7px; height: 7px; border-radius: 50%; background: var(--a-500, #6366f1); }
+html[data-page="parabola-practice"] #root .pp-olist { counter-reset: ppo; }
+html[data-page="parabola-practice"] #root .pp-olist li { counter-increment: ppo; position: relative; padding-inline-start: 34px; line-height: 1.7; min-height: 26px; }
+html[data-page="parabola-practice"] #root .pp-olist li::before {
+  content: counter(ppo); position: absolute; inset-inline-start: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: var(--a-700, #4338ca); font-size: .82rem; font-weight: 800;
+  box-shadow: inset 0 0 0 1.5px var(--a-200, #c7d2fe);
+}
+html[data-page="parabola-practice"] #root .pp-example {
+  padding: 16px 16px 18px; border-radius: var(--r-lg, 16px); background: var(--surface, #fff);
+  box-shadow: inset 0 0 0 1px var(--line, #e7e5e0); text-align: start;
+}
+html[data-page="parabola-practice"] #root .pp-ex-q { margin: 0 0 4px; font-size: 1.02rem; font-weight: 700; line-height: 1.75; color: var(--ink, #1c1b19); }
+html[data-page="parabola-practice"] #root .pp-mg { margin: 10px auto 6px; max-width: 340px; }
+html[data-page="parabola-practice"] #root .pp-mg svg { display: block; width: 100%; height: auto; max-width: none !important; direction: ltr; }
+html[data-page="parabola-practice"] #root .pp-steps { list-style: none; counter-reset: pps; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+html[data-page="parabola-practice"] #root .pp-steps li { counter-increment: pps; position: relative; padding-inline-start: 36px; min-height: 26px; }
+html[data-page="parabola-practice"] #root .pp-steps li::before {
+  content: counter(pps); position: absolute; inset-inline-start: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--a-100, #e0e7ff); color: var(--a-800, #3730a3); font-size: .85rem; font-weight: 700;
+}
+html[data-page="parabola-practice"] #root .pp-step-t { font-size: .98rem; font-weight: 500; line-height: 1.75; color: var(--ink-2, #4f4d48); }
+html[data-page="parabola-practice"] #root .pp-step-m {
+  margin-top: 6px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--a-50, #eef2ff) 70%, #fff);
+  direction: ltr; unicode-bidi: isolate; text-align: center; font-size: clamp(1.02rem, 4.4vw, 1.18rem); font-weight: 700;
+  color: var(--a-900, #1e1b4b); line-height: 2; overflow-x: auto; font-variant-numeric: tabular-nums;
+}
+html[data-page="parabola-practice"] #root .pp-step-ln { white-space: nowrap; }
+html[data-page="parabola-practice"] #root .pp-v { font-style: italic; }
+html[data-page="parabola-practice"] #root .pp-learn + * { margin-top: 10px; }
+@media (min-width: 700px) {
+  html[data-page="parabola-practice"] #root .pp-example { padding: 18px 22px 20px; }
+}
+@media (max-width: 420px) {
+  html[data-page="parabola-practice"] #root .pp-steps li { padding-inline-start: 0; padding-top: 32px; }
+  html[data-page="parabola-practice"] #root .pp-example { padding: 14px 12px 16px; }
+  html[data-page="parabola-practice"] #root .pp-step-m { padding: 8px 6px; }
+}
