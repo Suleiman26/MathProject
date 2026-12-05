@@ -151,7 +151,7 @@ export default function DragWork({ drag, locked, reveal, onWin, onMiss }) {
             {!touched && !done && <circle r="20" className="nw-dg-pulse" fill={BLUE} />}
             <circle r="7.5" fill={won ? OK : VTX} stroke="#fff" strokeWidth="2.5" />
             {!done && <circle r="24" className="nw-dg-hit nw-dg-handle" fill="#000" fillOpacity="0" onPointerDown={down}
-              tabIndex={0} role="slider" aria-label={`קודקוד הפרבולה ${ptText(at)}. החצים מזיזים אותו`} aria-valuetext={ptText(at)} onKeyDown={key} />}
+              tabIndex={0} role="slider" aria-label={`הנקודה הכתומה על הפרבולה ${ptText(at)}. החצים מזיזים את הפרבולה`} aria-valuetext={ptText(at)} onKeyDown={key} />}
           </g>
           <g className="nw-dg-tag" style={{ transform: `translate(${X(Math.max(x0 + 1.4, Math.min(x1 - 1.4, pos[0])))}px, ${lblY(pos[1])}px)` }}>
             <rect x="-30" y="-14" width="60" height="21" rx="10.5" fill="#fff" stroke={won ? OK : VTX} strokeWidth="1.5" />

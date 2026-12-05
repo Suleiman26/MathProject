@@ -144,6 +144,31 @@ test('parabola shifts: three sub-chapters, in order, that make the whole chapter
   const hq = kinds(SHIFT_SUBS[1], 'h-drag');
   assert.ok(hq.some((q) => q.data.result.includes('(x - ') && q.drag.to[0] > 0) && hq.some((q) => q.data.result.includes('(x + ') && q.drag.to[0] < 0));
   for (const q of hq) { const m = /\(x ([+-]) (\d+)\)/.exec(q.data.result); if (m) assert.equal(q.drag.to[0], (m[1] === '-' ? 1 : -1) * Number(m[2]), q.data.result); }
+  // board #140: every sub-chapter's drag also starts with the turning point OFF the y-axis (e.g. y = (x − 2)² + 1)
+  for (const [sub, gen] of [[SHIFT_SUBS[0], 'v-drag'], [SHIFT_SUBS[1], 'h-drag'], [SHIFT_SUBS[2], 'c-drag']]) {
+    const qs = kinds(sub, gen), off = qs.filter((q) => q.drag.from[0] !== 0);
+    assert.ok(off.length > qs.length / 2 && off.length < qs.length, `${gen}: ${off.length} of ${qs.length} start off the y-axis`);
+    assert.ok(off.some((q) => q.drag.from[1] !== 0), `${gen}: some start off both axes`);
+  }
+});
+
+/* board #140 (Sulaiman): the vertex is taught only in chapters 4–5, so nothing a student reads in this chapter
+   (explanations, worked examples, questions, hints, solutions, options, the drag feedback) says "קודקוד" */
+test('parabola shifts: no "vertex" word anywhere a student reads', () => {
+  const words = (v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(words) : v && typeof v === 'object' ? Object.values(v).flatMap(words) : []);
+  const all = [parabolaShifts.about, ...SHIFT_SUBS.flatMap((s) => [s.name, s.about, ...s.parts.map((p) => p.name)]), ...words(parabolaShifts.lesson)];
+  const R = makeR(seeded(140));
+  for (const g of parabolaShifts.gens) for (let i = 0; i < 400; i++) {
+    const q = g.make(R);
+    all.push(...words({ tag: q.tag, text: q.text, hint: q.hint, steps: q.steps, rows: q.rows, choices: q.choices, fig: q.fig }));
+    if (q.drag) {
+      all.push(dragMsg(q.drag, checkDrag(q.drag, q.drag.from)).warn);
+      const [h, k] = q.drag.from, r = checkDrag(q.drag, [h + (q.drag.axis === 'y' ? 0 : 1), k + (q.drag.axis === 'x' ? 0 : 1)]);
+      if (r.code === 'err') all.push(dragMsg(q.drag, r).err);
+    }
+  }
+  const bad = all.filter((s) => /קודקוד/.test(s));
+  assert.deepEqual(bad.slice(0, 3), []);
 });
 
 /* the word problems live in two topics (board #84): the two halves together are the whole chapter */
