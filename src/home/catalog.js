@@ -37,7 +37,7 @@ export const TOPICS = [
   // board #84 (2026-11-21): new topic from the "חדש" module (suggested in the area of numbers)
   { cat: "num", slug: "statistics", name: "סטטיסטיקה והסתברות", grades: "כיתה ח׳", g: ["8"], icon: "chart", color: "orange" },
   { cat: "geo", slug: "angles-parallel", name: "זוויות ומקבילים", grades: "כיתה ז׳", g: ["7"], icon: "parallel", color: "teal" },
-  { cat: "geo", slug: "triangles", name: "משולשים", grades: "כיתה ז׳–ח׳", g: ["7", "8"], icon: "triangle", color: "sky" },
+  { cat: "geo", slug: "triangles", name: "משולשים", grades: "כיתה ח׳", g: ["8"], icon: "triangle", color: "sky" },
   // proofs section: hidden again 2026-11-24 (Abed: "not clear, messy") until it is rebuilt; still at /topics/proofs, not listed
   { cat: "geo", slug: "quadrilaterals", name: "מרובעים", grades: "כיתה ח׳", g: ["8"], icon: "quad", color: "cyan" },
   { cat: "geo", slug: "pythagoras", name: "פיתגורס", grades: "כיתה ח׳", g: ["8"], icon: "right", color: "indigo" },

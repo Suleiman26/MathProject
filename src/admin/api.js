@@ -34,7 +34,7 @@ const DEFAULT_CATALOG = (() => {
     ["חזקות ושורשים", "powers-roots.html", ["g8", "g9"], "root", "violet", "c3"],
     ["סטטיסטיקה והסתברות", "statistics.html", ["g8"], "chart", "orange", "c3"],
     ["זוויות ומקבילים", "angles-parallel.html", ["g7"], "parallel", "teal", "c2"],
-    ["משולשים", "triangles.html", ["g7", "g8"], "triangle", "sky", "c2"],
+    ["משולשים", "triangles.html", ["g8"], "triangle", "sky", "c2"],
     ["מרובעים", "quadrilaterals.html", ["g8"], "quad", "cyan", "c2"],
     ["פיתגורס", "pythagoras.html", ["g8"], "right", "indigo", "c2"],
     ["דמיון משולשים", "similar-triangles.html", ["g9"], "similar", "orange", "c2"],
