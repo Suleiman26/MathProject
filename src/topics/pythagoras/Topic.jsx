@@ -80,11 +80,44 @@ function buildShape(sp) {
   return { ...sp, vals, dashName: segName(sp.dash[0], sp.dash[1]) };
 }
 
-/* board #123: what the 3 chosen vertices are, when they are not an accepted triangle — a triangle drawn in the
-   shape (every side a drawn line, also through a point on it) that has a right angle, and whether it holds the
-   dashed segment. Used only for a truthful message. */
-function quadTriKind(quad, verts) {
-  const { P, outline, lines, dash } = quad;
+/* board #123 (Sulaiman, reopened): ANY right triangle drawn in the figure from which x can be found is accepted —
+   the ones that hold the dashed segment, and the ones that hold a segment equal to it by a property of the shape
+   (PY_EQS). The chosen triangle is then solved with its own sides, and a short line says which sides are equal and
+   why. A right triangle that cannot give x gets the reason, never just "try again". */
+const PY_EQS = {
+  square:    [{ segs: ['AB', 'BC', 'CD', 'AD'], why: 'בריבוע כל הצלעות שוות' }],
+  rectangle: [{ segs: ['AB', 'CD'], why: 'במלבן צלעות נגדיות שוות' }, { segs: ['AD', 'BC'], why: 'במלבן צלעות נגדיות שוות' }],
+  recttri:   [{ segs: ['AD', 'BC'], why: 'במלבן צלעות נגדיות שוות' }],
+  isosceles: [{ segs: ['AB', 'AC'], why: 'במשולש שווה-שוקיים השוקיים שוות' },
+              { segs: ['BD', 'CD'], why: 'במשולש שווה-שוקיים הגובה לבסיס חוצה את הבסיס' }],
+  kite:      [{ segs: ['AB', 'AD'], why: 'בדלתון יש שני זוגות של צלעות סמוכות שוות' },
+              { segs: ['BC', 'CD'], why: 'בדלתון יש שני זוגות של צלעות סמוכות שוות' },
+              { segs: ['BM', 'DM'], why: 'בדלתון האלכסון הראשי חוצה את האלכסון השני' }],
+  rhombus:   [{ segs: ['AB', 'BC', 'CD', 'AD'], why: 'במעוין כל הצלעות שוות' },
+              { segs: ['AM', 'CM'], why: 'במעוין האלכסונים חוצים זה את זה' },
+              { segs: ['BM', 'DM'], why: 'במעוין האלכסונים חוצים זה את זה' }],
+};
+
+/* a side of the figure: a number (labelled, or equal to a labelled side), 'x' (the dashed side, or equal to it)
+   or null (not given). `via` = the side it equals, `why` = the property that says so */
+function pySeg(quad, n) {
+  if (n === quad.dashName) return { v: 'x' };
+  if (n in quad.vals) return { v: quad.vals[n] };
+  for (const g of PY_EQS[quad.type] || []) if (g.segs.includes(n)) {
+    if (g.segs.includes(quad.dashName)) return { v: 'x', via: quad.dashName, why: g.why };
+    const L = g.segs.find(s => s in quad.vals);
+    if (L) return { v: quad.vals[L], via: L, why: g.why };
+  }
+  return { v: null };
+}
+
+/* the answer line names the dashed side too when the triangle had a side equal to it: "BC = AD = 3" */
+const pyAsked = (quad, tri) => tri.missingName === quad.dashName ? tri.missingName : quad.dashName + ' = ' + tri.missingName;
+
+/* the 3 chosen vertices: { tri } when x can be found in that right triangle, otherwise { msg } with the reason.
+   A side counts as drawn when it is a line of the figure, also through a point on it (B–D–C). */
+function pyCheckTri(quad, verts) {
+  const { P, outline, lines, dash, dashName } = quad;
   const segs = [...outline.map((v, i) => [v, outline[(i + 1) % outline.length]]), ...lines, dash];
   const direct = (a, b) => segs.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
   const col = (a, b, c) => Math.abs((P[b][0] - P[a][0]) * (P[c][1] - P[a][1]) - (P[b][1] - P[a][1]) * (P[c][0] - P[a][0])) < 1e-9;
@@ -96,11 +129,33 @@ function quadTriKind(quad, verts) {
     const chain = [a, ...mids, b];
     return mids.length > 0 && chain.every((c, i) => i === 0 || direct(chain[i - 1], c));
   };
-  const [a, b, c] = verts;
-  if (col(a, b, c) || !drawn(a, b) || !drawn(b, c) || !drawn(a, c)) return 'none';
-  const rightAt = r => { const [p, q] = verts.filter(x => x !== r); return Math.abs((P[p][0] - P[r][0]) * (P[q][0] - P[r][0]) + (P[p][1] - P[r][1]) * (P[q][1] - P[r][1])) < 1e-9; };
-  if (!verts.some(rightAt)) return 'none';
-  return verts.includes(dash[0]) && verts.includes(dash[1]) ? 'right-dash' : 'right';
+  const T = [...verts].sort().join('');
+  const list = ns => ns.map((n, i) => <span key={n}>{i > 0 && ', '}<PyM>{n}</PyM></span>);
+  if (col(...verts)) return { msg: <>הנקודות <PyM>{T}</PyM> נמצאות על קו ישר אחד, ולכן הן לא יוצרות משולש. בחר 3 קודקודים אחרים.</> };
+  const pairs = [[verts[0], verts[1]], [verts[1], verts[2]], [verts[0], verts[2]]];
+  const notDrawn = pairs.filter(([a, b]) => !drawn(a, b)).map(([a, b]) => segName(a, b));
+  if (notDrawn.length) return { msg: <>{notDrawn.length > 1 ? 'הצלעות' : 'הצלע'} {list(notDrawn)} של המשולש <PyM>{T}</PyM> {notDrawn.length > 1 ? 'לא מסורטטות' : 'לא מסורטטת'} בציור. בחר 3 קודקודים שכל שניים מהם מחוברים בקו.</> };
+  const r = verts.find(v => { const [p, q] = verts.filter(x => x !== v); return Math.abs((P[p][0] - P[v][0]) * (P[q][0] - P[v][0]) + (P[p][1] - P[v][1]) * (P[q][1] - P[v][1])) < 1e-9; });
+  if (!r) return { msg: <>המשולש <PyM>{T}</PyM> אינו ישר-זווית (אין בו זווית של 90°), ולכן אי אפשר להשתמש בו במשפט פיתגורס. בחר משולש ישר-זווית.</> };
+  const [a, b] = verts.filter(v => v !== r);
+  const hyp = segName(a, b), sideNames = [segName(r, a), segName(r, b), hyp].sort();
+  const sd = {}; sideNames.forEach(n => { sd[n] = pySeg(quad, n); });
+  const xs = sideNames.filter(n => sd[n].v === 'x'), kn = sideNames.filter(n => typeof sd[n].v === 'number'), un = sideNames.filter(n => sd[n].v === null);
+  if (!xs.length) return { msg: <>המשולש <PyM>{T}</PyM> ישר-זווית, אבל אין בו את הקו המקווקו <PyM>{dashName}</PyM>, ואף צלע בו לא ידוע שהיא שווה ל-<PyM>{dashName}</PyM>. ממנו אי אפשר למצוא את x. בחר משולש ישר-זווית אחר.</> };
+  if (xs.length !== 1 || kn.length !== 2) {
+    const has = xs.map((n, i) => <span key={n}>{i > 0 && ' ואת '}{n === dashName ? <>הקו המקווקו <PyM>{n}</PyM></> : <>הצלע <PyM>{n}</PyM> ששווה ל-<PyM>{dashName}</PyM></>}</span>);
+    return { msg: <>במשולש <PyM>{T}</PyM> יש את {has}, אבל {kn.length ? <>ידועה בו רק צלע אחת, <PyM>{kn[0]} = {sd[kn[0]].v}</PyM></> : 'אף צלע אחרת בו לא ידועה'}.{un.length > 0 && <> {un.length > 1 ? 'הצלעות' : 'הצלע'} {list(un)} {un.length > 1 ? 'לא נתונות' : 'לא נתונה'} בציור, ולכן חסר בו נתון כדי לחשב את x.</>} בחר משולש ישר-זווית שבו ידועות שתי צלעות.</> };
+  }
+  const missingName = xs[0], known = {};
+  kn.forEach(n => { known[n] = sd[n].v; });
+  const legs = sideNames.filter(n => n !== hyp);
+  const missingVal = missingName === hyp ? Math.sqrt(known[legs[0]] ** 2 + known[legs[1]] ** 2)
+    : Math.sqrt(known[hyp] ** 2 - known[legs.find(n => n !== missingName)] ** 2);
+  const same = sideNames.filter(n => sd[n].via).map(n => [n, sd[n].via, sd[n].why]);
+  /* sides with no number in the drawing get one (in another colour) while this triangle is chosen,
+     on the side away from the triangle's third vertex */
+  const extraLabels = sideNames.filter(n => !(n in quad.vals) && n !== dashName).map(n => [n[0], n[1], verts.find(v => !n.includes(v))]);
+  return { tri: { verts: new Set(verts), rightAt: r, sideNames, hyp, missingName, missingVal, known, same, extraLabels } };
 }
 
 /* very flat shapes squeeze the labels together: draw a new one */
@@ -211,7 +266,8 @@ function makeQuadOnce() {
       ra: [['M','A','B']], validTriangles: [mkRT(P, 'A', 'M', 'B', 'AB')] });
     if (v === 1) return buildShape({ ...base, dash: ['B','C'], labels: [['A','M', 'B'], ['B','M', 'A'], ['C','M', 'D']],
       ra: [['M','B','C']], validTriangles: [mkRT(P, 'B', 'M', 'C', 'BC')] });
-    return buildShape({ ...base, dash: ['B','M'], labels: [['A','B'], ['A','M', 'B'], ['C','M', 'D']],
+    /* board #123: the dashed BM label sits under BM, clear of the AB label (as in the rhombus) */
+    return buildShape({ ...base, dash: ['B','M'], labels: [['A','B'], ['A','M', 'B'], ['C','M', 'D'], ['B','M', 'A']],
       ra: [['M','A','B']], validTriangles: [mkRT(P, 'A', 'M', 'B', 'BM')] });
   }
 
@@ -223,13 +279,11 @@ function makeQuadOnce() {
     const P = { A: [0, a], B: [-b, 0], C: [0, -a], D: [b, 0], M: [0, 0] };
     const base = { type: 'rhombus', label: 'מעוין', P, outline: ['A','B','C','D'],
       lines: [['A','M'], ['M','C'], ['B','M'], ['M','D']], vdir: { M: [1, -1] }, ra: [['M','A','B']] };
-    /* board #123 (Sulaiman): BM sits in two right triangles, ABM and CBM. Both are accepted; in CBM the
-       sides come from the rhombus (all sides equal, the diagonals halve each other): BC = AB, CM = AM.
+    /* board #123: the other right triangles (CBM, ADM, CDM) are accepted through the rhombus's equal sides (PY_EQS).
        The dashed BM label sits under BM (it used to sit on the AB label in flat rhombi). */
-    const viaC = { ...mkRT(P, 'C', 'M', 'B', 'BM'), same: [['BC', 'AB'], ['CM', 'AM']], why: 'במעוין כל הצלעות שוות, והאלכסונים חוצים זה את זה', extraLabels: [['B','C', 'A', 40], ['C','M', 'B', 32]] };
     return findSide
       ? buildShape({ ...base, dash: ['A','B'], labels: [['A','M', 'B'], ['B','M', 'A']], validTriangles: [mkRT(P, 'A', 'M', 'B', 'AB')] })
-      : buildShape({ ...base, dash: ['B','M'], labels: [['A','B'], ['A','M', 'B'], ['B','M', 'A']], validTriangles: [mkRT(P, 'A', 'M', 'B', 'BM'), viaC] });
+      : buildShape({ ...base, dash: ['B','M'], labels: [['A','B'], ['A','M', 'B'], ['B','M', 'A']], validTriangles: [mkRT(P, 'A', 'M', 'B', 'BM')] });
   }
 
   /* kind 7 — triangle inside a rectangle: E on side DC */
@@ -344,6 +398,43 @@ function QuadSVG({ quad, selected, onClickVertex, clickMode, activeTri, showAns 
   const triPoly = activeTri ? [...activeTri.verts].map(v => `${pts[v].x},${pts[v].y}`).join(' ') : null;
   const diagVal = showAns && activeTri ? fmtVal(activeTri.missingVal) : 'x';
 
+  /* board #123: a free spot for an extra side label of the chosen triangle: next to its side, clear of the other
+     numbers, the letters and the lines (flat rhombi and kites are crowded around M). A label is a box around its
+     anchor (name above, number below); a letter is a small box. Gap = free pixels to the nearest thing. */
+  const LB = { w: 30, up: 19, down: 13 }, VB = { w: 16, up: 13, down: 3 };
+  const boxes = [...labels.filter(([p, q]) => !isDash(p, q)).map(([p, q, away]) => labelAt(p, q, away)), dl].map(c => ({ c, b: LB }))
+    .concat(names.map(v => ({ c: vlPos(v), b: VB })), names.map(v => ({ c: { x: pts[v].x, y: pts[v].y + 5 }, b: { w: 12, up: 11, down: -1 } })));
+  const drawnSegs = [...edges, ...lines, dash];
+  const gapBox = (c, o) => Math.max(Math.abs(c.x - o.c.x) - (LB.w + o.b.w) / 2,
+    c.y > o.c.y ? (c.y - LB.up) - (o.c.y + o.b.down) : (o.c.y - o.b.up) - (c.y + LB.down));
+  const gapSeg = (c, [p, q]) => {
+    const a = pts[p], b = pts[q], n = Math.max(2, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 4));
+    let g = Infinity;
+    for (let i = 0; i <= n; i++) {
+      const x = a.x + (b.x - a.x) * i / n, y = a.y + (b.y - a.y) * i / n;
+      g = Math.min(g, Math.max(Math.abs(x - c.x) - LB.w / 2, y > c.y ? y - (c.y + LB.down) : (c.y - LB.up) - y));
+    }
+    return g;
+  };
+  const spotFor = (p, q, away) => {
+    const a = pts[p], b = pts[q], dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len, def = labelAt(p, q, away, 28);
+    const sgn = Math.sign((def.x - (a.x + b.x) / 2) * nx + (def.y - (a.y + b.y) / 2) * ny) || 1;
+    /* close to the side first; then ON the side, on a small white card (crowded spots; the card may just touch
+       another line); then further out */
+    const cands = [], ts = [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8];
+    for (const d of [26, 34]) for (const side of [sgn, -sgn]) for (const t of ts) cands.push({ x: a.x + dx * t + nx * side * d, y: a.y + dy * t + ny * side * d });
+    for (const t of ts.slice(0, 5)) cands.push({ x: a.x + dx * t, y: a.y + dy * t + 3, card: true });
+    for (const side of [sgn, -sgn]) for (const t of ts) cands.push({ x: a.x + dx * t + nx * side * 44, y: a.y + dy * t + ny * side * 44 });
+    const own = sg => segName(sg[0], sg[1]) === segName(p, q);
+    const gap = c => (c.x < LB.w / 2 + 2 || c.x > svgW - LB.w / 2 - 2 || c.y < LB.up + 2 || c.y > svgH - LB.down - 2) ? -99
+      : Math.min(...boxes.map(o => gapBox(c, o)), ...drawnSegs.filter(sg => !(c.card && own(sg))).map(sg => gapSeg(c, sg) + (c.card ? 8 : 0)));
+    let best = cands[0], bg = -Infinity;
+    for (const c of cands) { const g = gap(c); if (g >= 2) { best = c; break; } if (g > bg) { bg = g; best = c; } }
+    boxes.push({ c: best, b: LB });
+    return best;
+  };
+
   return (
     <svg viewBox={`0 0 ${svgW} ${svgH}`} style={{ maxWidth: '100%', height: 'auto', direction: 'ltr' }}>
       <polygon points={polyStr} fill="#eef2ff" stroke="none" />
@@ -380,13 +471,17 @@ function QuadSVG({ quad, selected, onClickVertex, clickMode, activeTri, showAns 
         );
       })}
 
-      {/* board #123: a triangle whose sides come from equal sides of the shape shows them, in another colour */}
-      {activeTri && (activeTri.extraLabels || []).map(([p, q, away, dist]) => {
-        const s = labelAt(p, q, away, dist), n = segName(p, q);
+      {/* board #123: the chosen triangle's right angle, and its sides that have no number in the drawing
+          (they come from equal sides of the shape), in another colour; its unknown side shows x */}
+      {activeTri && <polyline points={raMark(activeTri.rightAt, ...[...activeTri.verts].filter(v => v !== activeTri.rightAt))}
+        fill="none" stroke="#6366f1" strokeWidth="1.8" />}
+      {activeTri && (activeTri.extraLabels || []).map(([p, q, away]) => {
+        const s = spotFor(p, q, away), n = segName(p, q), isX = n === activeTri.missingName;
         return (
           <g key={'x' + n}>
+            {s.card && <rect x={s.x - 15} y={s.y - 19} width="30" height="32" rx="7" fill="#fff" fillOpacity="0.94" stroke="#99d5cc" strokeWidth="1" />}
             <text x={s.x} y={s.y - 7} textAnchor="middle" fontSize="11" fill="#0f766e">{n}</text>
-            <text x={s.x} y={s.y + 9} textAnchor="middle" fontSize="15" fontWeight="bold" fill="#0f766e">{activeTri.known[n]}</text>
+            <text x={s.x} y={s.y + 9} textAnchor="middle" fontSize="15" fontWeight="bold" fill={isX ? '#dc2626' : '#0f766e'}>{isX ? diagVal : activeTri.known[n]}</text>
           </g>
         );
       })}
@@ -900,15 +995,10 @@ function Chapter2() {
       for (const v of selVerts) if (!t.verts.has(v)) return false;
       return true;
     });
-    if (!match) {
-      /* board #123: a right triangle that holds the dashed segment is never called wrong; it only lacks a known side */
-      const kind = quadTriKind(quad, [...selVerts]);
-      if (kind === 'right-dash') { setS1fb('זה אכן משולש ישר-זווית שכולל את הקו המקווקו, אבל ידועה בו רק צלע אחת, ואי אפשר לחשב בו. בחר משולש ישר-זווית שבו ידועות שתי צלעות.'); return; }
-      if (kind === 'right') { setS1fb('זה משולש ישר-זווית, אבל הקו המקווקו אינו אחת מצלעותיו. בחר משולש ישר-זווית שהקו המקווקו הוא אחת מצלעותיו.'); return; }
-      setS1fb('\u05D4\u05E7\u05D5\u05D3\u05E7\u05D5\u05D3\u05D9\u05DD \u05E9\u05E0\u05D1\u05D7\u05E8\u05D5 \u05DC\u05D0 \u05D9\u05D5\u05E6\u05E8\u05D9\u05DD \u05DE\u05E9\u05D5\u05DC\u05E9 \u05D9\u05E9\u05E8-\u05D6\u05D5\u05D5\u05D9\u05EA \u05E9\u05DB\u05D5\u05DC\u05DC \u05D0\u05EA \u05D4\u05E7\u05D5 \u05D4\u05DE\u05E7\u05D5\u05D5\u05E7\u05D5. \u05E0\u05E1\u05D4 \u05E9\u05D5\u05D1.');
-      return;
-    }
-    setActiveTri(match); setS1fb(''); setPhase(1);
+    /* board #123 (reopened): any right triangle that can give x is accepted; otherwise the reason is shown */
+    const res = match ? { tri: match } : pyCheckTri(quad, [...selVerts]);
+    if (!res.tri) { setS1fb(res.msg); return; }
+    setActiveTri(res.tri); setS1fb(''); setPhase(1);
   };
 
   const chk2 = () => {
@@ -977,11 +1067,12 @@ function Chapter2() {
           </>) : (
             <>
               <p style={{ color: '#16a34a' }}>{'\u2713'} {'\u25B3'}{[...activeTri.verts].sort().join('')}</p>
-              {activeTri.same && (
-                <p className="py-same">{activeTri.why}:{' '}
-                  {activeTri.same.map(([n, eq], i) => <span key={n}>{i > 0 && ', '}<PyM>{n} = {eq} = {activeTri.known[n]}</PyM></span>)}
+              {/* board #123: one line per property, e.g. "במלבן צלעות נגדיות שוות: AD = BC = x" */}
+              {[...new Set((activeTri.same || []).map(s => s[2]))].map(w => (
+                <p key={w} className="py-same">{w}:{' '}
+                  {activeTri.same.filter(s => s[2] === w).map(([n, eq], i) => <span key={n}>{i > 0 && ', '}<PyM>{n} = {eq} = {n === activeTri.missingName ? 'x' : activeTri.known[n]}</PyM></span>)}
                 </p>
-              )}
+              ))}
             </>
           )}
         </div>
@@ -1081,7 +1172,7 @@ function Chapter2() {
               onDone={v => { setSolVal(v); setPhase(5); }} />
             {phase > 4 && (
               <p className="eq" style={{ color: '#16a34a' }}>
-                {'\u2713'} {activeTri.missingName} = {solVal}
+                {'\u2713'} {pyAsked(quad, activeTri)} = {solVal}
               </p>
             )}
           </div>
@@ -1090,7 +1181,7 @@ function Chapter2() {
         {/* Success banner */}
         {phase === 5 && (
           <div className="banner">
-            {'\u2705'} {'\u05DB\u05DC \u05D4\u05DB\u05D1\u05D5\u05D3!'} &nbsp; {activeTri.missingName} = {solVal}
+            {'\u2705'} {'\u05DB\u05DC \u05D4\u05DB\u05D1\u05D5\u05D3!'} &nbsp; {pyAsked(quad, activeTri)} = {solVal}
             <div style={{ marginTop: 12 }}>
               <button className="btn" style={{ background: '#fff', color: '#16a34a', fontSize: 17 }}
                 onClick={reset}>{'\u05EA\u05E8\u05D2\u05D9\u05DC \u05D7\u05D3\u05E9 \u21BA'}</button>
