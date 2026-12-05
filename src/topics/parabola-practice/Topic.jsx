@@ -16,6 +16,10 @@ import NewChapter from '../new/Mount';
 // Every chapter: 1 explanation → 2 worked example → 3 practice (fixes board #138): ./lessons.jsx
 import { Learn } from './lessons';
 import parabolaShifts from '../new/chapters/equations/parabola-shifts.js';
+// Chapters 5, 6, 8 practice (fixes board #147, #142, #144): logic ./practice.js (node-tested), pieces ./practice-ui.jsx
+import { fmtQ, vertexYCheck, pointCheck, rootsFunction, yIntFunction } from './practice';
+import { VertexYError, PointError, RootsAnswer, RootsResult } from './practice-ui';
+import ShapeFit from './ShapeFit';
 // ===== BEGIN ORIGINAL =====
 
 const { useState, useEffect, useRef, useCallback } = React;
@@ -356,16 +360,17 @@ function Section3() {
 // ── Section 4 ─────────────────────────────────────────────────────────────────
 function Section4() {
   const [fn, setFn] = useState(() => makeFunction(false, true, true));
-  const [step, setStep] = useState(1);
   const [inB, setInB] = useState('');
   const [inA, setInA] = useState('');
   const [inY, setInY] = useState('');
+  const [pt, setPt] = useState({ x: '', y: '' });
   const [vxFound, setVxFound] = useState(null);
   const [result1, setResult1] = useState(null);
   const [result2, setResult2] = useState(null);
+  const [result3, setResult3] = useState(null);
   const { a, b, c, vx, vy } = fn;
 
-  const newFn = () => { setFn(makeFunction(false, true, true)); setStep(1); setInB(''); setInA(''); setInY(''); setVxFound(null); setResult1(null); setResult2(null); };
+  const newFn = () => { setFn(makeFunction(false, true, true)); setInB(''); setInA(''); setInY(''); setPt({ x: '', y: '' }); setVxFound(null); setResult1(null); setResult2(null); setResult3(null); };
 
   const checkStep1 = () => {
     const nb = parseFloat(inB), na = parseFloat(inA);
@@ -375,19 +380,19 @@ function Section4() {
     else setResult1('err');
   };
 
-  const checkStep2 = () => {
-    const y = parseFloat(inY);
-    if (isNaN(y)) { setResult2('invalid'); return; }
-    if (Math.abs(y - vy) < 0.1) setResult2('ok');
-    else setResult2('err');
-  };
+  // board #147 (Sulaiman): the student substitutes x of the vertex alone (the site no longer writes the
+  // substituted equation for him), then writes the vertex as a point
+  const checkStep2 = () => setResult2(vertexYCheck(a, b, c, vx, inY));
+  const checkStep3 = () => setResult3(pointCheck(vx, vy, pt.x, pt.y));
+  const ok2 = !!result2 && result2.code === 'ok', ok3 = !!result3 && result3.code === 'ok';
+  const sx = (v) => String(v).replace('-', '−');
 
   return (
     <div className="section">
       <div className="card">
         <div className="section-title">5 — מציאת הקודקוד מהמשוואה</div>
         <Learn id="vertexEq" />
-        <div className="formula">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>
+        <div className="formula" dir="ltr">{fmtQ(a, b, c)}</div>
 
         <div style={{marginTop: 12}}>
           <strong>שלב א׳ — x קודקוד:</strong>
@@ -405,25 +410,38 @@ function Section4() {
             </div>
           </div>
           {result1 !== 'ok' && <button className="btn" onClick={checkStep1}>בדוק</button>}
-          {result1 === 'ok' && <div className="msg-success">נכון! x קודקוד = {vxFound}</div>}
+          {result1 === 'ok' && <div className="msg-success">נכון! x קודקוד = <bdi dir="ltr">{sx(vxFound)}</bdi></div>}
           {result1 === 'err' && <div className="msg-error">לא נכון — הצב את ערכי b ו-a מהמשוואה</div>}
           {result1 === 'invalid' && <div className="msg-error">יש להזין מספרים</div>}
         </div>
 
         {result1 === 'ok' && (
-          <div style={{marginTop: 16}}>
+          <div className="pp-step">
             <strong>שלב ב׳ — y קודקוד:</strong>
-            <div style={{fontSize: 15, margin: '8px 0'}}>
-              y = {a}·({vxFound})² {b >= 0 ? '+' : ''}{b}·({vxFound}) {c >= 0 ? '+' : ''}{c}
+            <div className="pp-say">הציבו את x של הקודקוד במשוואה כדי למצוא את y.</div>
+            <div className="input-row pp-yrow">
+              <label dir="ltr">y =</label>
+              <input value={inY} disabled={ok2} aria-label="y של הקודקוד" onChange={e => { setInY(e.target.value); setResult2(null); }} onKeyDown={e => e.key === 'Enter' && checkStep2()} placeholder="?" />
+              {!ok2 && <button className="btn" onClick={checkStep2}>בדוק</button>}
             </div>
-            <div className="input-row">
-              <label>y =</label>
-              <input value={inY} onChange={e => { setInY(e.target.value); setResult2(null); }} placeholder="?" />
-              <button className="btn" onClick={checkStep2}>בדוק</button>
+            {ok2 && <div className="msg-success">נכון! y קודקוד = <bdi dir="ltr">{sx(vy)}</bdi></div>}
+            <VertexYError res={result2} x={vx} a={a} b={b} c={c} />
+          </div>
+        )}
+
+        {ok2 && (
+          <div className="pp-step">
+            <strong>שלב ג׳ — כתבו את הקודקוד:</strong>
+            <div className="pp-pt" dir="ltr">
+              <span className="pp-pt-p" aria-hidden="true">(</span>
+              <input aria-label="x של הקודקוד" value={pt.x} disabled={ok3} onChange={e => { setPt(p => ({ ...p, x: e.target.value })); setResult3(null); }} placeholder="x" />
+              <span className="pp-pt-c" aria-hidden="true">,</span>
+              <input aria-label="y של הקודקוד" value={pt.y} disabled={ok3} onChange={e => { setPt(p => ({ ...p, y: e.target.value })); setResult3(null); }} onKeyDown={e => e.key === 'Enter' && checkStep3()} placeholder="y" />
+              <span className="pp-pt-p" aria-hidden="true">)</span>
             </div>
-            {result2 === 'ok' && <div className="msg-success">מצוין! הקודקוד הוא <span dir="ltr">({vx}, {vy})</span></div>}
-            {result2 === 'err' && <div className="msg-error">לא נכון — הצב את x קודקוד במשוואה</div>}
-            {result2 === 'invalid' && <div className="msg-error">יש להזין מספר</div>}
+            {!ok3 && <button className="btn" onClick={checkStep3}>בדוק</button>}
+            {ok3 && <div className="msg-success">מצוין! הקודקוד הוא <bdi dir="ltr">({sx(vx)}, {sx(vy)})</bdi></div>}
+            <PointError res={result3} />
           </div>
         )}
         <button className="btn orange" style={{marginTop: 16}} onClick={newFn}>פונקציה חדשה</button>
@@ -474,88 +492,46 @@ function useDrawing(a, b, c) {
 }
 
 // ── Section 5 ─────────────────────────────────────────────────────────────────
+// board #142 (Sulaiman): no free drawing. The student picks a ∪ / ∩ shape, drags it onto the vertex and
+// widens / narrows it until it passes through the point (./ShapeFit.jsx; whole-number data from ./practice.js)
 function Section5() {
-  const [fn, setFn] = useState(() => makeFunction());
-  const { a, b, c, vx, vy } = fn;
-  const { userPath, drawResult, showTrue, startDraw, continueDraw, endDraw, reset } = useDrawing(a, b, c);
-
-  // second point: x = vx + 2
-  const px2 = vx + 2, py2 = evalY(a, b, c, px2);
-  const points = [
-    { x: vx, y: vy, color: '#ff6f00', label: 'קודקוד' },
-    { x: px2, y: py2, color: '#e91e63', label: 'נקודה' },
-  ];
-
-  const truePath = showTrue ? (() => {
-    const pts = [];
-    for (let wx = -RANGE; wx <= RANGE; wx += 0.1) {
-      pts.push({ x: wx, y: evalY(a, b, c, wx) });
-    }
-    return pts;
-  })() : [];
-
-  const newFn = () => { setFn(makeFunction()); reset(); };
-
   return (
     <div className="section">
       <div className="card">
         <div className="section-title">6 — שרטוט פרבולה דרך קודקוד ונקודה נוספת</div>
         <Learn id="sketch" />
-        <div className="task-box">שרטט את הפרבולה על ידי לחיצה ארוכה וגרירה לאורך עקומת הפרבולה</div>
-        <div style={{fontSize: 13, color: '#555', marginBottom: 8}}>קודקוד: <bdi dir="ltr">({vx}, {vy})</bdi> | נקודה נוספת: <bdi dir="ltr">({px2}, {py2 % 1 === 0 ? py2 : py2.toFixed(1)})</bdi></div>
-        <Graph
-          a={showTrue ? a : 0} b={b} c={c}
-          extraPoints={points}
-          drawPath={truePath}
-          userPath={userPath}
-          onMouseDown={startDraw}
-          onMouseMove={continueDraw}
-          onMouseUp={endDraw}
-          onMouseLeave={endDraw}
-        />
-        {drawResult === 'ok' && <div className="msg-success">מצוין! הפרבולה מדויקת — הפרבולה האמיתית מוצגת בירוק</div>}
-        {drawResult === 'err' && <div className="msg-error">נסה שוב — הפרבולה צריכה לעבור דרך שתי הנקודות בדיוק</div>}
-        {drawResult === 'vertex' && <div className="msg-error">נסה שוב — הקו צריך לעבור דרך הקודקוד (הנקודה הכתומה)</div>}
-        {drawResult === 'sides' && <div className="msg-error">נסה שוב — שרטט את שני הענפים, משני צידי הקודקוד</div>}
-        <div style={{display:'flex', gap: 8, marginTop: 12}}>
-          <button className="btn" onClick={reset}>נקה ונסה שוב</button>
-          <button className="btn orange" onClick={newFn}>פרבולה חדשה</button>
-        </div>
+        <ShapeFit />
       </div>
     </div>
   );
 }
 
 // ── Section 6 ─────────────────────────────────────────────────────────────────
+// board #143 (Sulaiman, reopened): the sketch step uses the same ∪ / ∩ shape as chapter 6 (./ShapeFit.jsx),
+// so the data comes from yIntFunction (./practice.js): whole-number vertex, y-intercept and its mirror on the grid
 function Section6() {
-  const [fn, setFn] = useState(() => makeFunction());
+  const [fn, setFn] = useState(() => yIntFunction());
   const [inC, setInC] = useState('');
   const [step, setStep] = useState(1);
   const [result1, setResult1] = useState(null);
+  const [round, setRound] = useState(0);
   const { a, b, c, vx, vy } = fn;
-  const { userPath, drawResult, showTrue, startDraw, continueDraw, endDraw, reset } = useDrawing(a, b, c);
 
-  const newFn = () => { setFn(makeFunction()); setInC(''); setStep(1); setResult1(null); reset(); };
+  const newFn = () => { setFn(yIntFunction()); setInC(''); setStep(1); setResult1(null); setRound(r => r + 1); };
 
   const checkPart1 = () => {
-    const val = parseFloat(inC);
+    const val = parseFloat(inC.replace('−', '-'));
     if (isNaN(val)) { setResult1('invalid'); return; }
     if (Math.abs(val - c) < 0.1) { setResult1('ok'); setStep(2); }
     else setResult1('err');
   };
-
-  const truePath = showTrue ? (() => {
-    const pts = [];
-    for (let wx = -RANGE; wx <= RANGE; wx += 0.1) pts.push({ x: wx, y: evalY(a, b, c, wx) });
-    return pts;
-  })() : [];
 
   return (
     <div className="section">
       <div className="card">
         <div className="section-title">7 — חיתוך עם ציר y ושרטוט</div>
         <Learn id="yInt" />
-        <div className="formula">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>
+        <div className="formula" dir="ltr">{fmtQ(a, b, c)}</div>
 
         {step === 1 && (
           <>
@@ -574,28 +550,8 @@ function Section6() {
 
         {step === 2 && (
           <>
-            <div className="task-box">שרטט את הפרבולה — שים לב לקודקוד ולנקודת החיתוך עם ציר y</div>
-            <div style={{fontSize: 13, color: '#555', marginBottom: 8}}>
-              קודקוד: <bdi dir="ltr">({vx % 1 === 0 ? vx : vx.toFixed(2)}, {vy % 1 === 0 ? vy : vy.toFixed(2)})</bdi> | חיתוך ציר y: <bdi dir="ltr">(0, {c})</bdi>
-            </div>
-            <Graph
-              a={showTrue ? a : 0} b={b} c={c}
-              extraPoints={[
-                { x: vx, y: vy, color: '#ff6f00', label: 'קודקוד' },
-                { x: 0, y: c, color: '#9c27b0', label: 'חיתוך y' },
-              ]}
-              drawPath={truePath}
-              userPath={userPath}
-              onMouseDown={startDraw}
-              onMouseMove={continueDraw}
-              onMouseUp={endDraw}
-              onMouseLeave={endDraw}
-            />
-            {drawResult === 'ok' && <div className="msg-success">מצוין!</div>}
-            {drawResult === 'err' && <div className="msg-error">נסה שוב — הפרבולה צריכה לעבור דרך שתי הנקודות</div>}
-            <div style={{display:'flex', gap: 8, marginTop: 12}}>
-              <button className="btn" onClick={reset}>נקה ונסה שוב</button>
-            </div>
+            <div className="msg-success">נכון! נקודת החיתוך עם ציר y היא <bdi dir="ltr">(0, {String(c).replace('-', '−')})</bdi></div>
+            <ShapeFit key={round} task={fn.fit} pointName="נקודת החיתוך עם ציר y" />
           </>
         )}
         <button className="btn orange" style={{marginTop: 12}} onClick={newFn}>פונקציה חדשה</button>
@@ -616,7 +572,6 @@ function QuadSolver({ a, b, c, onDone }) {
   const r1 = disc >= 0 ? (-b + Math.sqrt(disc)) / (2 * a) : null;
   const r2 = disc >= 0 ? (-b - Math.sqrt(disc)) / (2 * a) : null;
   const num = v => parseFloat(String(v).replace('−', '-'));
-  const f2 = v => (v % 1 === 0 ? v : v.toFixed(2));
   const p = v => (v < 0 ? `(${v})` : `${v}`);
 
   const checkCo = () => {
@@ -644,7 +599,7 @@ function QuadSolver({ a, b, c, onDone }) {
       {coErr && <div className="msg-error">{coErr}</div>}
 
       {stage >= 1 && <>
-        <div style={{margin: '14px 0 4px', fontWeight: 'bold', color: '#1a237e'}}>שלב 2: הציבו בנוסחת השורשים (החישוב על המחשב)</div>
+        <div style={{margin: '14px 0 4px', fontWeight: 'bold', color: '#1a237e'}}>שלב 2: הציבו בנוסחת השורשים</div>
         <div className="pp-template" dir="ltr">
           <span className="pp-x">x₁,₂ =</span>
           <span className="pp-frac">
@@ -656,44 +611,34 @@ function QuadSolver({ a, b, c, onDone }) {
         {slotErr && <div className="msg-error">{slotErr}</div>}
       </>}
 
-      {stage === 2 && <div className="pp-calc" dir="ltr">
-        <div>Δ = {p(b)}² − 4·{p(a)}·{p(c)} = {b * b} {4 * a * c >= 0 ? '−' : '+'} {Math.abs(4 * a * c)} = <b>{disc}</b></div>
-        {disc < 0 && <div className="pp-calc-he" dir="rtl">Δ שלילי ← <b>אין חיתוך עם ציר x</b> (הפרבולה כולה מעל או מתחת לציר).</div>}
-        {disc === 0 && <div>x = <Fr n={-b} d={2 * a} /> = <b>{f2(r1)}</b> <span dir="rtl">(Δ = 0 ← נקודת חיתוך אחת)</span></div>}
-        {disc > 0 && <>
-          <div><Root>Δ</Root> = <Root>{disc}</Root> = {f2(Math.sqrt(disc))}</div>
-          <div>x₁ = <Fr n={<>{-b} + {f2(Math.sqrt(disc))}</>} d={2 * a} /> = <b>{f2(r1)}</b></div>
-          <div>x₂ = <Fr n={<>{-b} − {f2(Math.sqrt(disc))}</>} d={2 * a} /> = <b>{f2(r2)}</b></div>
-        </>}
-        <button className="btn green" style={{marginTop: 10}} onClick={() => onDone && onDone(roots)}>סיום</button>
-      </div>}
+      {/* board #144 (Sulaiman): the site shows only the immediate simplification; the student completes the
+          calculation (with the calculator) and finds the roots, or says there is none */}
+      {stage === 2 && <RootsAnswer a={a} b={b} c={c} p={p} onDone={() => onDone && onDone(roots)} />}
     </div>
   );
 }
 
 function Section7() {
-  const [fn, setFn] = useState(() => makeFunction());
+  // board #144: sometimes one root (Δ = 0) or none (Δ < 0), so all three cases of the explanation come up
+  const [fn, setFn] = useState(() => rootsFunction(makeFunction));
   const [done, setDone] = useState(false);
   const [roots, setRoots] = useState([]);
   const { a, b, c } = fn;
 
-  const newFn = () => { setFn(makeFunction()); setDone(false); setRoots([]); };
+  const newFn = () => { setFn(rootsFunction(makeFunction)); setDone(false); setRoots([]); };
 
   return (
     <div className="section">
       <div className="card">
         <div className="section-title">8 — חיתוך עם ציר x (שורשים)</div>
         <Learn id="roots" />
-        <div className="formula">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>
+        <div className="formula" dir="ltr">{fmtQ(a, b, c)}</div>
         <div style={{marginTop: 14}}>
           <QuadSolver key={fn.a+'_'+fn.b+'_'+fn.c} a={a} b={b} c={c} onDone={(rs) => { setRoots(rs); setDone(true); }} />
         </div>
         {done && (
           <>
-            {roots.length === 0
-              ? <div className="msg-info">אין חיתוך עם ציר x</div>
-              : <div className="msg-success">נקודות החיתוך עם ציר x: {roots.map((r,i) => `x${i+1}=${r%1===0?r:r.toFixed(2)}`).join(', ')}</div>
-            }
+            <RootsResult roots={roots} />
             <Graph a={a} b={b} c={c} roots={roots} />
           </>
         )}
