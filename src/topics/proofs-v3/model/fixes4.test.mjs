@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { eq, ang, par, text } from './claims.js';
 import { figure } from './figure.js';
 import { justifies } from './logic.js';
-import { rowsOf, stagesOf, freeClaim } from './problem.js';
+import { rowsOf, freeClaim, planChoicesOf, planAccepts } from './problem.js';
 import { classifyReason } from './mistakes.js';
 import { examParts } from './calc.js';
 import { BUILT, R } from '../content/index.js';
@@ -135,4 +135,16 @@ test('B1: every authored "מתחלפות" / "מתאימות" line is a real pair
   assert.ok(n > 10, `${n} authored lines`);
 });
 
-void stagesOf;
+test('g9 S3: "איזה משפט?" shows exactly one right choice (ch.4 offered 2 of 3)', () => {
+  let n = 0;
+  for (const c of BUILT) for (const l of c.lessons) for (const p of l.alone || []) {
+    if (!p.rows && !p.stages) continue;
+    const pc = planChoicesOf(p, c, l, R);
+    if (!pc.length) continue;
+    n++;
+    const right = pc.filter((id) => planAccepts(p).has(id));
+    assert.equal(right.length, 1, `${c.id} ${p.id}: ${pc.join(', ')}`);
+    assert.ok(pc.length >= 3, `${c.id} ${p.id}: a real choice`);
+  }
+  assert.ok(n > 50);
+});
