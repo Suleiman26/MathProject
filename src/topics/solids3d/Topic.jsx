@@ -123,6 +123,86 @@ function MultiStep({steps, doneMsg}){
   </div>;
 }
 
+/* ================= one formula at a time (fixes board #129) =================
+   Each formula is followed right away by a worked example and practice on it:
+   1 formula → 2 worked example → 3 practice, then the next formula.
+   After the last one: all the formulas together, then the combined question. */
+function NW({children}){ return <span className="s3-nw">{children}</span>; }
+function WorkedExample({given,visual,steps}){
+  return <div className="sc-example ex-card">
+    {visual && <div className="svg-wrap">{visual}</div>}
+    {given && <div className="given-box">{given}</div>}
+    <ol className="ex-steps">
+      {steps.map((st,i)=><li key={i} className="ex-step">
+        <div className="ex-text">{rootTxt(st.text)}</div>
+        {st.math && <div className="formula-box ex-math"><span className="s3-m">{st.math}</span></div>}
+      </li>)}
+    </ol>
+  </div>;
+}
+function FormulaFlow({items,summary,onFinish}){
+  const [cur,setCur]=useState(0);
+  const top=useRef(null);
+  const n=items.length;
+  function go(i){
+    setCur(i);
+    if(top.current && top.current.scrollIntoView) top.current.scrollIntoView({block:'start',behavior:'smooth'});
+  }
+  const it=items[cur];
+  const finishBtn = onFinish && <div className="sc-next"><button className="sc-next-btn" onClick={onFinish}>הבא: שאלה משולבת ←</button></div>;
+  return <div className="sc-flow" ref={top}>
+    <div className="sub-tabs sc-tabs">
+      {items.map((x,i)=><button key={i} className={`sub-tab ${cur===i?'active':''}`} onClick={()=>setCur(i)}>{x.tab}</button>)}
+      <button className={`sub-tab sc-tab-poster ${cur===n?'active':''}`} onClick={()=>setCur(n)}>כל הנוסחאות</button>
+    </div>
+    {it ? <div className="sc-body" key={cur}>
+      <div className="sc-sec">
+        <div className="sc-h"><span className="sc-n">1</span>הנוסחה</div>
+        {it.formula}
+      </div>
+      <div className="sc-sec">
+        <div className="sc-h"><span className="sc-n">2</span>דוגמה פתורה</div>
+        <WorkedExample {...it.example}/>
+      </div>
+      <div className="sc-sec">
+        <div className="sc-h"><span className="sc-n">3</span>עכשיו תורכם — תרגול</div>
+        {it.practice}
+      </div>
+      <div className="sc-next">
+        <button className="sc-next-btn" onClick={()=>go(cur+1)}>{cur<n-1 ? <>הבא: {items[cur+1].tab} ←</> : <>לכל הנוסחאות יחד ←</>}</button>
+      </div>
+    </div> : <div className="sc-body" key="all">
+      <div className="sc-sec">
+        <div className="sc-h">כל הנוסחאות של הפרק</div>
+        {summary}
+      </div>
+      {finishBtn}
+    </div>}
+  </div>;
+}
+/* the chapter frame: א. the shape, ב. formula by formula, ג. the combined question */
+function SolidChapter({title,visual,flow,final}){
+  const [tab,setTab]=useState('a');
+  const top=useRef(null);
+  function toFinal(){
+    setTab('c');
+    if(top.current && top.current.scrollIntoView) top.current.scrollIntoView({block:'start',behavior:'smooth'});
+  }
+  return <div className="content">
+    <div className="card sc-flow" ref={top}>
+      <div className="card-t">{title}</div>
+      <div className="tabs">
+        <button className={`tab ${tab==='a'?'active':''}`} onClick={()=>setTab('a')}>א. הצגה ויזואלית</button>
+        <button className={`tab ${tab==='b'?'active':''}`} onClick={()=>setTab('b')}>ב. נוסחאות ותרגול</button>
+        {final && <button className={`tab ${tab==='c'?'active':''}`} onClick={()=>setTab('c')}>ג. שאלה משולבת</button>}
+      </div>
+      {tab==='a' && visual}
+      {tab==='b' && flow(final ? toFinal : null)}
+      {tab==='c' && final}
+    </div>
+  </div>;
+}
+
 /* ================= isometric projection helper ================= */
 const ISO_COS=Math.sqrt(3)/2, ISO_SIN=0.5;
 function isoP(x,y,z){ return {X:(x-y)*ISO_COS, Y:(x+y)*ISO_SIN - z}; }
@@ -196,11 +276,14 @@ function Ch1PartA(){
     <div className="def-box">{part ? rootTxt(part.def) : 'לחצו על מרכיב כדי לראות הגדרה קצרה'}</div>
   </div>;
 }
+const C1_FV=<div className="formula-box">V = a³<small>נפח הקובייה = צלע בחזקת שלוש (הצלע מוכפלת בעצמה 3 פעמים)</small></div>;
+const C1_FS=<div className="formula-box">S = 6a²<small>שטח הפנים = סכום שטחי 6 הפאות הריבועיות החופפות</small></div>;
+const C1_FD=<div className="formula-box"><NW>d<sub>בסיס</sub> = a<Root>2</Root></NW> &nbsp;,&nbsp; <NW>d = a<Root>3</Root></NW><small>אלכסון פאה מתקבל מפיתגורס במישור; האלכסון המרחבי מתקבל מהפעלה נוספת של פיתגורס בין אלכסון הבסיס לגובה</small></div>;
 function Ch1PartB(){
   return <div className="step-card">
-    <div className="formula-box">V = a³<small>נפח הקובייה = צלע בחזקת שלוש (הצלע מוכפלת בעצמה 3 פעמים)</small></div>
-    <div className="formula-box">S = 6a²<small>שטח הפנים = סכום שטחי 6 הפאות הריבועיות החופפות</small></div>
-    <div className="formula-box">d<sub>בסיס</sub> = a<Root>2</Root> &nbsp;,&nbsp; d = a<Root>3</Root><small>אלכסון פאה מתקבל מפיתגורס במישור; האלכסון המרחבי מתקבל מהפעלה נוספת של פיתגורס בין אלכסון הבסיס לגובה</small></div>
+    {C1_FV}
+    {C1_FS}
+    {C1_FD}
   </div>;
 }
 function Ch1Q1(){ // volume
@@ -258,36 +341,28 @@ function Ch1Q4(){ // combined: given space diagonal (as a√3), find V and S
     {done && <div className="banner">✅ כל הכבוד!<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
   </div>;
 }
-function Ch1PartC(){
-  const [sub,setSub]=useState('v');
-  return <div>
-    <div className="sub-tabs">
-      <button className={`sub-tab ${sub==='v'?'active':''}`} onClick={()=>setSub('v')}>נפח</button>
-      <button className={`sub-tab ${sub==='s'?'active':''}`} onClick={()=>setSub('s')}>שטח פנים</button>
-      <button className={`sub-tab ${sub==='m'?'active':''}`} onClick={()=>setSub('m')}>אלכסון מרחבי</button>
-      <button className={`sub-tab ${sub==='c'?'active':''}`} onClick={()=>setSub('c')}>שאלה משולבת</button>
-    </div>
-    {sub==='v' && <Ch1Q1 key="v"/>}
-    {sub==='s' && <Ch1Q2 key="s"/>}
-    {sub==='m' && <Ch1Q3 key="m"/>}
-    {sub==='c' && <Ch1Q4 key="c"/>}
-  </div>;
-}
 function Chapter1(){
-  const [tab,setTab]=useState('a');
-  return <div className="content">
-    <div className="card">
-      <div className="card-t">קובייה</div>
-      <div className="tabs">
-        <button className={`tab ${tab==='a'?'active':''}`} onClick={()=>setTab('a')}>א. הצגה ויזואלית</button>
-        <button className={`tab ${tab==='b'?'active':''}`} onClick={()=>setTab('b')}>ב. נוסחאות</button>
-        <button className={`tab ${tab==='c'?'active':''}`} onClick={()=>setTab('c')}>ג. תרגול</button>
-      </div>
-      {tab==='a' && <Ch1PartA/>}
-      {tab==='b' && <Ch1PartB/>}
-      {tab==='c' && <Ch1PartC/>}
-    </div>
-  </div>;
+  return <SolidChapter title="קובייה" visual={<Ch1PartA/>} final={<Ch1Q4/>} flow={(fin)=><FormulaFlow onFinish={fin} summary={<Ch1PartB/>} items={[
+    {tab:'נפח', formula:C1_FV, practice:<Ch1Q1/>, example:{
+      given:<>צלע הקובייה: a = 4</>, visual:<CubeSVG a={4}/>, steps:[
+      {text:'מציבים את אורך הצלע בנוסחה:', math:<>V = a³ = 4³</>},
+      {text:'כופלים את הצלע בעצמה 3 פעמים:', math:<>V = 4 × 4 × 4 = 64</>},
+      {text:'נפח הקובייה הוא 64 יחידות נפח.'},
+    ]}},
+    {tab:'שטח פנים', formula:C1_FS, practice:<Ch1Q2/>, example:{
+      given:<>צלע הקובייה: a = 4</>, visual:<CubeSVG a={4}/>, steps:[
+      {text:'כל פאה היא ריבוע שצלעו a. שטח פאה אחת:', math:<>a² = 4² = 16</>},
+      {text:'לקובייה 6 פאות חופפות, לכן כופלים ב-6:', math:<>S = 6 × 16 = 96</>},
+      {text:'שטח הפנים של הקובייה הוא 96 יחידות שטח.'},
+    ]}},
+    {tab:'אלכסון מרחבי', formula:C1_FD, practice:<Ch1Q3/>, example:{
+      given:<>צלע הקובייה: a = 4</>, visual:<CubeSVG a={4} showBaseDiag={true} showSpaceDiag={true}/>, steps:[
+      {text:'אלכסון הבסיס: פיתגורס במשולש שניצביו שתי צלעות של הבסיס.', math:<>d<sub><bdi>בסיס</bdi></sub>² = 4² + 4² = 32</>},
+      {text:'מוציאים שורש ומפשטים, וקיבלנו a√2:', math:<>d<sub><bdi>בסיס</bdi></sub> = <Root>32</Root> = 4<Root>2</Root></>},
+      {text:'האלכסון המרחבי: פיתגורס פעם נוספת, בין אלכסון הבסיס לבין הצלע האנכית.', math:<>d² = 32 + 4² = 48</>},
+      {text:'מוציאים שורש ומפשטים, וקיבלנו a√3, כמו בנוסחה:', math:<>d = <Root>48</Root> = 4<Root>3</Root></>},
+    ]}},
+  ]}/>}/>;
 }
 
 /* ================= Chapter 2: Box (rectangular prism) ================= */
@@ -335,11 +410,14 @@ function Ch2PartA(){
     <div className="def-box">{part ? rootTxt(part.def) : 'לחצו על מרכיב כדי לראות הגדרה קצרה'}</div>
   </div>;
 }
+const C2_FV=<div className="formula-box">V = l·w·h<small>נפח התיבה = מכפלת שלושת המידות: אורך, רוחב וגובה</small></div>;
+const C2_FS=<div className="formula-box">S = 2(lw+lh+wh)<small>שטח הפנים = סכום שטחי 3 הזוגות של פאות חופפות, כפול 2</small></div>;
+const C2_FD=<div className="formula-box">d = <Root>l²+w²+h²</Root><small>האלכסון המרחבי מתקבל מהפעלת פיתגורס במרחב על שלוש המידות יחד</small></div>;
 function Ch2PartB(){
   return <div className="step-card">
-    <div className="formula-box">V = l·w·h<small>נפח התיבה = מכפלת שלושת המידות: אורך, רוחב וגובה</small></div>
-    <div className="formula-box">S = 2(lw+lh+wh)<small>שטח הפנים = סכום שטחי 3 הזוגות של פאות חופפות, כפול 2</small></div>
-    <div className="formula-box">d = <Root>l²+w²+h²</Root><small>האלכסון המרחבי מתקבל מהפעלת פיתגורס במרחב על שלוש המידות יחד</small></div>
+    {C2_FV}
+    {C2_FS}
+    {C2_FD}
   </div>;
 }
 function Ch2Q1(){
@@ -406,36 +484,27 @@ function Ch2Q4(){
     {done && <div className="banner">✅ כל הכבוד!<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
   </div>;
 }
-function Ch2PartC(){
-  const [sub,setSub]=useState('v');
-  return <div>
-    <div className="sub-tabs">
-      <button className={`sub-tab ${sub==='v'?'active':''}`} onClick={()=>setSub('v')}>נפח</button>
-      <button className={`sub-tab ${sub==='s'?'active':''}`} onClick={()=>setSub('s')}>שטח פנים</button>
-      <button className={`sub-tab ${sub==='m'?'active':''}`} onClick={()=>setSub('m')}>אלכסון מרחבי</button>
-      <button className={`sub-tab ${sub==='c'?'active':''}`} onClick={()=>setSub('c')}>שאלה משולבת</button>
-    </div>
-    {sub==='v' && <Ch2Q1 key="v"/>}
-    {sub==='s' && <Ch2Q2 key="s"/>}
-    {sub==='m' && <Ch2Q3 key="m"/>}
-    {sub==='c' && <Ch2Q4 key="c"/>}
-  </div>;
-}
 function Chapter2(){
-  const [tab,setTab]=useState('a');
-  return <div className="content">
-    <div className="card">
-      <div className="card-t">תיבה (מלבנית)</div>
-      <div className="tabs">
-        <button className={`tab ${tab==='a'?'active':''}`} onClick={()=>setTab('a')}>א. הצגה ויזואלית</button>
-        <button className={`tab ${tab==='b'?'active':''}`} onClick={()=>setTab('b')}>ב. נוסחאות</button>
-        <button className={`tab ${tab==='c'?'active':''}`} onClick={()=>setTab('c')}>ג. תרגול</button>
-      </div>
-      {tab==='a' && <Ch2PartA/>}
-      {tab==='b' && <Ch2PartB/>}
-      {tab==='c' && <Ch2PartC/>}
-    </div>
-  </div>;
+  const given=<>l = 2, w = 3, h = 6</>;
+  return <SolidChapter title="תיבה (מלבנית)" visual={<Ch2PartA/>} final={<Ch2Q4/>} flow={(fin)=><FormulaFlow onFinish={fin} summary={<Ch2PartB/>} items={[
+    {tab:'נפח', formula:C2_FV, practice:<Ch2Q1/>, example:{
+      given, visual:<BoxSVG l={2} w={3} h={6}/>, steps:[
+      {text:'מציבים את שלוש המידות בנוסחה:', math:<>V = l·w·h = 2 × 3 × 6</>},
+      {text:'מכפילים:', math:<>V = 36</>},
+      {text:'נפח התיבה הוא 36 יחידות נפח.'},
+    ]}},
+    {tab:'שטח פנים', formula:C2_FS, practice:<Ch2Q2/>, example:{
+      given, visual:<BoxSVG l={2} w={3} h={6}/>, steps:[
+      {text:'לתיבה 3 זוגות של פאות חופפות. מחשבים את שטח הפאה מכל זוג:', math:<><NW>lw = 2 × 3 = 6</NW><NW>lh = 2 × 6 = 12</NW><NW>wh = 3 × 6 = 18</NW></>},
+      {text:'כל פאה מופיעה פעמיים, לכן מכפילים את הסכום ב-2:', math:<><NW>S = 2 × (6 + 12 + 18)</NW><NW>= 2 × 36 = 72</NW></>},
+      {text:'שטח הפנים של התיבה הוא 72 יחידות שטח.'},
+    ]}},
+    {tab:'אלכסון מרחבי', formula:C2_FD, practice:<Ch2Q3/>, example:{
+      given, visual:<BoxSVG l={2} w={3} h={6} showDiag={true}/>, steps:[
+      {text:'מעלים כל מידה בריבוע ומחברים:', math:<><NW>l² + w² + h² = 2² + 3² + 6²</NW><NW>= 4 + 9 + 36 = 49</NW></>},
+      {text:'מוציאים שורש, וזה האלכסון המרחבי:', math:<>d = <Root>49</Root> = 7</>},
+    ]}},
+  ]}/>}/>;
 }
 
 /* ================= shared: circular-solid ellipse helpers ================= */
@@ -505,10 +574,14 @@ function Ch3PartA(){
     <div className="def-box">{part ? rootTxt(part.def) : 'לחצו על מרכיב כדי לראות הגדרה קצרה'}</div>
   </div>;
 }
+const C3_FV=<div className="formula-box">V = πr²h<small>נפח הגליל = שטח הבסיס העגול (πr²) כפול הגובה</small></div>;
+const C3_FS=<div className="formula-box">S = 2πr² + 2πrh<small>שטח הפנים = שני הבסיסים העגולים (2πr²) בתוספת המעטפת הפרושה (2πrh)</small></div>;
+const C3_FH=<div className="formula-box">h = <Frac num="V" den="πr²"/><small>כשנתונים הנפח והרדיוס: מבודדים את h מתוך V = πr²h, כלומר מחלקים את הנפח בשטח הבסיס</small></div>;
 function Ch3PartB(){
   return <div className="step-card">
-    <div className="formula-box">V = πr²h<small>נפח הגליל = שטח הבסיס העגול (πr²) כפול הגובה</small></div>
-    <div className="formula-box">S = 2πr² + 2πrh<small>שטח הפנים = שני הבסיסים העגולים (2πr²) בתוספת המעטפת הפרושה (2πrh)</small></div>
+    {C3_FV}
+    {C3_FS}
+    {C3_FH}
   </div>;
 }
 function Ch3Q1(){
@@ -573,36 +646,28 @@ function Ch3Q4(){
     {done && <div className="banner">✅ כל הכבוד!<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
   </div>;
 }
-function Ch3PartC(){
-  const [sub,setSub]=useState('v');
-  return <div>
-    <div className="sub-tabs">
-      <button className={`sub-tab ${sub==='v'?'active':''}`} onClick={()=>setSub('v')}>נפח</button>
-      <button className={`sub-tab ${sub==='s'?'active':''}`} onClick={()=>setSub('s')}>שטח פנים</button>
-      <button className={`sub-tab ${sub==='m'?'active':''}`} onClick={()=>setSub('m')}>מציאת גובה</button>
-      <button className={`sub-tab ${sub==='c'?'active':''}`} onClick={()=>setSub('c')}>שאלה משולבת</button>
-    </div>
-    {sub==='v' && <Ch3Q1 key="v"/>}
-    {sub==='s' && <Ch3Q2 key="s"/>}
-    {sub==='m' && <Ch3Q3 key="m"/>}
-    {sub==='c' && <Ch3Q4 key="c"/>}
-  </div>;
-}
 function Chapter3(){
-  const [tab,setTab]=useState('a');
-  return <div className="content">
-    <div className="card">
-      <div className="card-t">גליל</div>
-      <div className="tabs">
-        <button className={`tab ${tab==='a'?'active':''}`} onClick={()=>setTab('a')}>א. הצגה ויזואלית</button>
-        <button className={`tab ${tab==='b'?'active':''}`} onClick={()=>setTab('b')}>ב. נוסחאות</button>
-        <button className={`tab ${tab==='c'?'active':''}`} onClick={()=>setTab('c')}>ג. תרגול</button>
-      </div>
-      {tab==='a' && <Ch3PartA/>}
-      {tab==='b' && <Ch3PartB/>}
-      {tab==='c' && <Ch3PartC/>}
-    </div>
-  </div>;
+  const given=<>r = 3, h = 5</>;
+  return <SolidChapter title="גליל" visual={<Ch3PartA/>} final={<Ch3Q4/>} flow={(fin)=><FormulaFlow onFinish={fin} summary={<Ch3PartB/>} items={[
+    {tab:'נפח', formula:C3_FV, practice:<Ch3Q1/>, example:{
+      given, visual:<CylinderSVG r={3} h={5}/>, steps:[
+      {text:'שטח הבסיס העגול:', math:<>πr² = π × 3² = 9π</>},
+      {text:'כופלים בגובה:', math:<>V = 9π × 5 = 45π</>},
+      {text:'אפשר להשאיר את התשובה עם π, או לחשב אותה במחשבון:', math:<>V = 45π ≈ 141.4</>},
+    ]}},
+    {tab:'שטח פנים', formula:C3_FS, practice:<Ch3Q2/>, example:{
+      given, visual:<CylinderSVG r={3} h={5}/>, steps:[
+      {text:'שני הבסיסים העגולים:', math:<>2πr² = 2 × π × 3² = 18π</>},
+      {text:'המעטפת הפרושה היא מלבן: אורכו היקף הבסיס (2πr) ורוחבו הגובה.', math:<>2πrh = 2 × π × 3 × 5 = 30π</>},
+      {text:'מחברים את שני החלקים:', math:<>S = 18π + 30π = 48π ≈ 150.8</>},
+    ]}},
+    {tab:'מציאת גובה', formula:C3_FH, practice:<Ch3Q3/>, example:{
+      given:<>נפח הגליל V = 36π, ורדיוס הבסיס r = 3</>, steps:[
+      {text:'מחשבים את r²:', math:<>r² = 3² = 9</>},
+      {text:'מחלקים את הנפח בשטח הבסיס (9π). ה-π מצטמצם:', math:<>h = <Frac num="36π" den="9π"/> = <Frac num="36" den="9"/> = 4</>},
+      {text:'גובה הגליל הוא 4.'},
+    ]}},
+  ]}/>}/>;
 }
 
 /* ================= Chapter 4: Cone ================= */
@@ -652,11 +717,14 @@ function Ch4PartA(){
     <div className="def-box">{part ? rootTxt(part.def) : 'לחצו על מרכיב כדי לראות הגדרה קצרה'}</div>
   </div>;
 }
+const C4_FV=<div className="formula-box">V = <Frac num="1" den="3"/> πr²h<small>נפח החרוט = שליש מנפח הגליל בעל אותו בסיס וגובה</small></div>;
+const C4_FL=<div className="formula-box">l = <Root>r²+h²</Root><small>גובה אלכסוני מתקבל מפיתגורס במשולש שצלעותיו r, h ו-l</small></div>;
+const C4_FS=<div className="formula-box">S = πr² + πrl<small>שטח הפנים = שטח הבסיס העגול (πr²) בתוספת שטח המעטפת החרוטית הפרושה (πrl)</small></div>;
 function Ch4PartB(){
   return <div>
-    <div className="formula-box">V = <Frac num="1" den="3"/> πr²h<small>נפח החרוט = שליש מנפח הגליל בעל אותו בסיס וגובה</small></div>
-    <div className="formula-box">l = <Root>r²+h²</Root><small>גובה אלכסוני מתקבל מפיתגורס במשולש שצלעותיו r, h ו-l</small></div>
-    <div className="formula-box">S = πr² + πrl<small>שטח הפנים = שטח הבסיס העגול (πr²) בתוספת שטח המעטפת החרוטית הפרושה (πrl)</small></div>
+    {C4_FV}
+    {C4_FL}
+    {C4_FS}
   </div>;
 }
 function Ch4Q1(){
@@ -720,36 +788,26 @@ function Ch4Q4(){
     {done && <div className="banner">✅ כל הכבוד!<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
   </div>;
 }
-function Ch4PartC(){
-  const [sub,setSub]=useState('v');
-  return <div>
-    <div className="sub-tabs">
-      <button className={`sub-tab ${sub==='v'?'active':''}`} onClick={()=>setSub('v')}>נפח</button>
-      <button className={`sub-tab ${sub==='s'?'active':''}`} onClick={()=>setSub('s')}>שטח פנים</button>
-      <button className={`sub-tab ${sub==='m'?'active':''}`} onClick={()=>setSub('m')}>גובה אלכסוני</button>
-      <button className={`sub-tab ${sub==='c'?'active':''}`} onClick={()=>setSub('c')}>שאלה משולבת</button>
-    </div>
-    {sub==='v' && <Ch4Q1 key="v"/>}
-    {sub==='s' && <Ch4Q2 key="s"/>}
-    {sub==='m' && <Ch4Q3 key="m"/>}
-    {sub==='c' && <Ch4Q4 key="c"/>}
-  </div>;
-}
 function Chapter4(){
-  const [tab,setTab]=useState('a');
-  return <div className="content">
-    <div className="card">
-      <div className="card-t">קונוס</div>
-      <div className="tabs">
-        <button className={`tab ${tab==='a'?'active':''}`} onClick={()=>setTab('a')}>א. הצגה ויזואלית</button>
-        <button className={`tab ${tab==='b'?'active':''}`} onClick={()=>setTab('b')}>ב. נוסחאות</button>
-        <button className={`tab ${tab==='c'?'active':''}`} onClick={()=>setTab('c')}>ג. תרגול</button>
-      </div>
-      {tab==='a' && <Ch4PartA/>}
-      {tab==='b' && <Ch4PartB/>}
-      {tab==='c' && <Ch4PartC/>}
-    </div>
-  </div>;
+  return <SolidChapter title="קונוס" visual={<Ch4PartA/>} final={<Ch4Q4/>} flow={(fin)=><FormulaFlow onFinish={fin} summary={<Ch4PartB/>} items={[
+    {tab:'נפח', formula:C4_FV, practice:<Ch4Q1/>, example:{
+      given:<>r = 3, h = 4</>, visual:<ConeSVG r={3} h={4}/>, steps:[
+      {text:'שטח הבסיס העגול:', math:<>πr² = π × 3² = 9π</>},
+      {text:'כופלים בגובה ומחלקים ב-3:', math:<>V = <Frac num="1" den="3"/> × 9π × 4 = 12π</>},
+      {text:'אפשר להשאיר את התשובה עם π, או לחשב אותה במחשבון:', math:<>V = 12π ≈ 37.7</>},
+    ]}},
+    {tab:'גובה אלכסוני', formula:C4_FL, practice:<Ch4Q3/>, example:{
+      given:<>r = 3, h = 4</>, visual:<ConeSVG r={3} h={4} activePart="slant"/>, steps:[
+      {text:'הרדיוס, הגובה והגובה האלכסוני יוצרים משולש ישר-זווית. מחשבים לפי פיתגורס:', math:<><NW>r² + h² = 3² + 4²</NW><NW>= 9 + 16 = 25</NW></>},
+      {text:'מוציאים שורש, וזה הגובה האלכסוני:', math:<>l = <Root>25</Root> = 5</>},
+    ]}},
+    {tab:'שטח פנים', formula:C4_FS, practice:<Ch4Q2/>, example:{
+      given:<>r = 3, l = 5</>, visual:<ConeSVG r={3} h={4}/>, steps:[
+      {text:'שטח הבסיס העגול:', math:<>πr² = π × 3² = 9π</>},
+      {text:'שטח המעטפת:', math:<>πrl = π × 3 × 5 = 15π</>},
+      {text:'מחברים את שני החלקים:', math:<>S = 9π + 15π = 24π ≈ 75.4</>},
+    ]}},
+  ]}/>}/>;
 }
 
 /* ================= Chapter 5: Pyramid (square / triangular base) ================= */
@@ -834,11 +892,14 @@ function Ch5PartA(){
     <div className="def-box">{part ? rootTxt(part.def) : 'לחצו על מרכיב כדי לראות הגדרה קצרה'}</div>
   </div>;
 }
+const C5_FV=<div className="formula-box">V = <Frac num="1" den="3"/> · שטח_בסיס · h<small>נפח הפירמידה = שליש משטח הבסיס כפול הגובה</small></div>;
+const C5_FM=<div className="formula-box">m = <Root>h² + (חצי-צלע)²</Root><small>אפותם (גובה הפאה הצדדית) מתקבל מפיתגורס בין הגובה לחצי צלע הבסיס</small></div>;
+const C5_FS=<div className="formula-box">S = שטח_בסיס + סכום שטחי הפאות הצדדיות<small>כל פאה צדדית היא משולש ששטחו (1/2)·צלע·m</small></div>;
 function Ch5PartB(){
   return <div>
-    <div className="formula-box">V = <Frac num="1" den="3"/> · שטח_בסיס · h<small>נפח הפירמידה = שליש משטח הבסיס כפול הגובה</small></div>
-    <div className="formula-box">m = <Root>h² + (חצי-צלע)²</Root><small>אפותם (גובה הפאה הצדדית) מתקבל מפיתגורס בין הגובה לחצי צלע הבסיס</small></div>
-    <div className="formula-box">S = שטח_בסיס + סכום שטחי הפאות הצדדיות<small>כל פאה צדדית היא משולש ששטחו (1/2)·צלע·m</small></div>
+    {C5_FV}
+    {C5_FM}
+    {C5_FS}
   </div>;
 }
 function Ch5Q1Sq(){
@@ -951,45 +1012,48 @@ function Ch5Q4Tri(){
     {done && <div className="banner">✅ כל הכבוד!<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
   </div>;
 }
-function Ch5PartC(){
-  const [variant,setVariant]=useState('sq');
-  const [sub,setSub]=useState('v');
-  return <div>
-    <div className="sub-tabs">
-      <button className={`sub-tab ${variant==='sq'?'active':''}`} onClick={()=>setVariant('sq')}>בסיס מרובע</button>
-      <button className={`sub-tab ${variant==='tri'?'active':''}`} onClick={()=>setVariant('tri')}>בסיס משולשי</button>
-    </div>
-    <div className="sub-tabs">
-      <button className={`sub-tab ${sub==='v'?'active':''}`} onClick={()=>setSub('v')}>נפח</button>
-      <button className={`sub-tab ${sub==='s'?'active':''}`} onClick={()=>setSub('s')}>שטח פנים</button>
-      <button className={`sub-tab ${sub==='m'?'active':''}`} onClick={()=>setSub('m')}>אפותם</button>
-      <button className={`sub-tab ${sub==='c'?'active':''}`} onClick={()=>setSub('c')}>שאלה משולבת</button>
-    </div>
-    {variant==='sq' && sub==='v' && <Ch5Q1Sq key="sqv"/>}
-    {variant==='sq' && sub==='s' && <Ch5Q2Sq key="sqs"/>}
-    {variant==='sq' && sub==='m' && <Ch5Q3 key="sqm"/>}
-    {variant==='sq' && sub==='c' && <Ch5Q4Sq key="sqc"/>}
-    {variant==='tri' && sub==='v' && <Ch5Q1Tri key="triv"/>}
-    {variant==='tri' && sub==='s' && <Ch5Q2Tri key="tris"/>}
-    {variant==='tri' && sub==='m' && <Ch5Q3 key="trim"/>}
-    {variant==='tri' && sub==='c' && <Ch5Q4Tri key="tric"/>}
-  </div>;
-}
 function Chapter5(){
-  const [tab,setTab]=useState('a');
-  return <div className="content">
-    <div className="card">
-      <div className="card-t">פירמידה</div>
-      <div className="tabs">
-        <button className={`tab ${tab==='a'?'active':''}`} onClick={()=>setTab('a')}>א. הצגה ויזואלית</button>
-        <button className={`tab ${tab==='b'?'active':''}`} onClick={()=>setTab('b')}>ב. נוסחאות</button>
-        <button className={`tab ${tab==='c'?'active':''}`} onClick={()=>setTab('c')}>ג. תרגול</button>
-      </div>
-      {tab==='a' && <Ch5PartA/>}
-      {tab==='b' && <Ch5PartB/>}
-      {tab==='c' && <Ch5PartC/>}
-    </div>
+  const [variant,setVariant]=useState('sq');
+  const sq = variant==='sq';
+  const variantRow = <div className="sub-tabs s3-variant">
+    <button className={`sub-tab ${sq?'active':''}`} onClick={()=>setVariant('sq')}>בסיס מרובע</button>
+    <button className={`sub-tab ${!sq?'active':''}`} onClick={()=>setVariant('tri')}>בסיס משולשי</button>
   </div>;
+  const shape = (p)=> sq ? <PyramidSquareSVG b={6} h={4} {...p}/> : <PyramidTriSVG b={6} h={4} {...p}/>;
+  const exV = sq ? {
+    given:<>בסיס מרובע: b = 6, גובה h = 4</>, visual:shape({}), steps:[
+    {text:'שטח הבסיס (ריבוע):', math:<>b² = 6² = 36</>},
+    {text:'כופלים בגובה ומחלקים ב-3:', math:<>V = <Frac num="1" den="3"/> × 36 × 4 = 48</>},
+  ]} : {
+    given:<>בסיס משולש שווה-צלעות: b = 6, גובה הפירמידה h = 4</>, visual:shape({}), steps:[
+    {text:'שטח הבסיס (משולש שווה-צלעות):', math:<><Frac num={<Root>3</Root>} den="4"/>b² = <Frac num={<Root>3</Root>} den="4"/> × 36 = 9<Root>3</Root></>},
+    {text:'כופלים בגובה ומחלקים ב-3:', math:<>V = <Frac num="1" den="3"/> × 9<Root>3</Root> × 4 = 12<Root>3</Root></>},
+  ]};
+  const exM = {
+    given:<>פירמידה שבסיסה ריבוע: b = 6, גובה h = 4</>, visual:<PyramidSquareSVG b={6} h={4} activePart="apothem"/>, steps:[
+    {text:'חצי צלע הבסיס:', math:<>6 ÷ 2 = 3</>},
+    {text:'האפותם הוא היתר במשולש ישר-זווית שניצביו הגובה וחצי הצלע. פיתגורס:', math:<><NW>m² = 4² + 3²</NW><NW>= 16 + 9 = 25</NW></>},
+    {text:'מוציאים שורש:', math:<>m = <Root>25</Root> = 5</>},
+  ]};
+  const exS = sq ? {
+    given:<>בסיס מרובע: b = 6, אפותם m = 5</>, visual:shape({activePart:'apothem'}), steps:[
+    {text:'שטח הבסיס (ריבוע):', math:<>6² = 36</>},
+    {text:'כל פאה צדדית היא משולש: חצי צלע הבסיס כפול האפותם.', math:<><Frac num="1" den="2"/> × 6 × 5 = 15</>},
+    {text:'בפירמידה מרובעת יש 4 פאות צדדיות:', math:<>4 × 15 = 60</>},
+    {text:'מחברים את הבסיס ואת הפאות:', math:<>S = 36 + 60 = 96</>},
+  ]} : {
+    given:<>בסיס משולש שווה-צלעות: b = 6, אפותם m = 5 (שטח הבסיס = <span className="mp-mx" dir="ltr">9<Root>3</Root></span>)</>, visual:shape({activePart:'apothem'}), steps:[
+    {text:'כל פאה צדדית היא משולש: חצי צלע הבסיס כפול האפותם.', math:<><Frac num="1" den="2"/> × 6 × 5 = 15</>},
+    {text:'בפירמידה משולשת יש 3 פאות צדדיות:', math:<>3 × 15 = 45</>},
+    {text:'מוסיפים את שטח הבסיס:', math:<>S = 45 + 9<Root>3</Root></>},
+  ]};
+  return <SolidChapter title="פירמידה" visual={<Ch5PartA/>}
+    final={<div>{variantRow}{sq ? <Ch5Q4Sq key="sqc"/> : <Ch5Q4Tri key="tric"/>}</div>}
+    flow={(fin)=><div>{variantRow}<FormulaFlow onFinish={fin} summary={<Ch5PartB/>} items={[
+      {tab:'נפח', formula:C5_FV, example:exV, practice: sq ? <Ch5Q1Sq key="sqv"/> : <Ch5Q1Tri key="triv"/>},
+      {tab:'אפותם', formula:C5_FM, example:exM, practice: <Ch5Q3 key={variant+'m'}/>},
+      {tab:'שטח פנים', formula:C5_FS, example:exS, practice: sq ? <Ch5Q2Sq key="sqs"/> : <Ch5Q2Tri key="tris"/>},
+    ]}/></div>}/>;
 }
 
 /* ================= Chapter 6: Sphere ================= */
@@ -1026,10 +1090,14 @@ function Ch6PartA(){
     <div className="def-box">{part ? rootTxt(part.def) : 'לחצו על מרכיב כדי לראות הגדרה קצרה'}</div>
   </div>;
 }
+const C6_FV=<div className="formula-box">V = <Frac num="4" den="3"/> πr³<small>נפח הכדור מתקבל מנוסחה זו — קצת פחות מנפח הגליל החוסם אותו</small></div>;
+const C6_FS=<div className="formula-box">S = 4πr²<small>שטח פני הכדור שווה לארבע פעמים שטח מעגל גדול (חתך מרכזי) של הכדור</small></div>;
+const C6_FR=<div className="formula-box">r² = <Frac num="S" den="4π"/><small>כשנתון שטח הפנים: מוצאים קודם את הרדיוס מתוך S = 4πr², ואז מציבים אותו בנוסחת הנפח</small></div>;
 function Ch6PartB(){
   return <div>
-    <div className="formula-box">V = <Frac num="4" den="3"/> πr³<small>נפח הכדור מתקבל מנוסחה זו — קצת פחות מנפח הגליל החוסם אותו</small></div>
-    <div className="formula-box">S = 4πr²<small>שטח פני הכדור שווה לארבע פעמים שטח מעגל גדול (חתך מרכזי) של הכדור</small></div>
+    {C6_FV}
+    {C6_FS}
+    {C6_FR}
   </div>;
 }
 function Ch6Q1(){
@@ -1098,36 +1166,27 @@ function Ch6Q4(){
     {done && <div className="banner">✅ כל הכבוד!<button className="btn bg" onClick={reset}>תרגיל חדש ↺</button></div>}
   </div>;
 }
-function Ch6PartC(){
-  const [sub,setSub]=useState('v');
-  return <div>
-    <div className="sub-tabs">
-      <button className={`sub-tab ${sub==='v'?'active':''}`} onClick={()=>setSub('v')}>נפח</button>
-      <button className={`sub-tab ${sub==='s'?'active':''}`} onClick={()=>setSub('s')}>שטח פנים</button>
-      <button className={`sub-tab ${sub==='m'?'active':''}`} onClick={()=>setSub('m')}>משטח לנפח</button>
-      <button className={`sub-tab ${sub==='c'?'active':''}`} onClick={()=>setSub('c')}>שאלה משולבת</button>
-    </div>
-    {sub==='v' && <Ch6Q1 key="v"/>}
-    {sub==='s' && <Ch6Q2 key="s"/>}
-    {sub==='m' && <Ch6Q3 key="m"/>}
-    {sub==='c' && <Ch6Q4 key="c"/>}
-  </div>;
-}
 function Chapter6(){
-  const [tab,setTab]=useState('a');
-  return <div className="content">
-    <div className="card">
-      <div className="card-t">כדור</div>
-      <div className="tabs">
-        <button className={`tab ${tab==='a'?'active':''}`} onClick={()=>setTab('a')}>א. הצגה ויזואלית</button>
-        <button className={`tab ${tab==='b'?'active':''}`} onClick={()=>setTab('b')}>ב. נוסחאות</button>
-        <button className={`tab ${tab==='c'?'active':''}`} onClick={()=>setTab('c')}>ג. תרגול</button>
-      </div>
-      {tab==='a' && <Ch6PartA/>}
-      {tab==='b' && <Ch6PartB/>}
-      {tab==='c' && <Ch6PartC/>}
-    </div>
-  </div>;
+  return <SolidChapter title="כדור" visual={<Ch6PartA/>} final={<Ch6Q4/>} flow={(fin)=><FormulaFlow onFinish={fin} summary={<Ch6PartB/>} items={[
+    {tab:'נפח', formula:C6_FV, practice:<Ch6Q1/>, example:{
+      given:<>r = 6</>, visual:<SphereSVG r={6}/>, steps:[
+      {text:'מעלים את הרדיוס בחזקת 3:', math:<>r³ = 6³ = 216</>},
+      {text:'מציבים בנוסחה:', math:<>V = <Frac num="4" den="3"/> × π × 216 = 288π</>},
+      {text:'אפשר להשאיר את התשובה עם π, או לחשב אותה במחשבון:', math:<>V = 288π ≈ 904.8</>},
+    ]}},
+    {tab:'שטח פנים', formula:C6_FS, practice:<Ch6Q2/>, example:{
+      given:<>r = 6</>, visual:<SphereSVG r={6}/>, steps:[
+      {text:'מעלים את הרדיוס בריבוע:', math:<>r² = 6² = 36</>},
+      {text:'כופלים ב-4π:', math:<>S = 4 × π × 36 = 144π</>},
+      {text:'אפשר להשאיר את התשובה עם π, או לחשב אותה במחשבון:', math:<>S = 144π ≈ 452.4</>},
+    ]}},
+    {tab:'משטח לנפח', formula:C6_FR, practice:<Ch6Q3/>, example:{
+      given:<>שטח הפנים של הכדור: S = 36π</>, steps:[
+      {text:'מוצאים את r²: מחלקים את שטח הפנים ב-4π.', math:<>r² = <Frac num="36π" den="4π"/> = 9</>},
+      {text:'מוציאים שורש:', math:<>r = <Root>9</Root> = 3</>},
+      {text:'מציבים את הרדיוס בנוסחת הנפח:', math:<><NW>V = <Frac num="4" den="3"/> × π × 3³</NW><NW>= <Frac num="4" den="3"/> × 27π = 36π</NW></>},
+    ]}},
+  ]}/>}/>;
 }
 
 /* ================= Chapter 7: Combined questions ================= */
@@ -1176,12 +1235,18 @@ function Ch7PartA(){
     <div className="def-box">{part ? part.def : 'לחצו על מרכיב כדי לראות הגדרה קצרה — גליל וחרוט המחוברים על אותו בסיס'}</div>
   </div>;
 }
+const C7_FV=<div className="formula-box">V<sub>מורכב</sub> = V₁ + V₂<small>נפח גוף מורכב משני גופים המחוברים = סכום נפחיהם</small></div>;
+const C7_FS=<div className="formula-box">S<sub>מורכב</sub> = סכום השטחים החיצוניים בלבד<small>פני השטח המשותפים לשני הגופים (פנימיים) אינם נכללים בשטח הפנים הכולל</small></div>;
+const C7_FR=<div className="formula-box">V<sub>נותר</sub> = V<sub>חיצוני</sub> - V<sub>פנימי</sub><small>גוף חסום בתוך גוף אחר — הנפח הנותר הוא ההפרש</small></div>;
+const C7_FK=<div className="formula-box">יחס צלעות k &nbsp;⟹&nbsp; יחס שטחים k² &nbsp;⟹&nbsp; יחס נפחים k³<small>בגופים דומים, יחס הנפחים שווה לחזקה השלישית של יחס האורכים</small></div>;
+const C7_FP=<div className="formula-box">h² = d² - l² - w²<small>כשהאלכסון המרחבי ידוע וחסרה מידה אחת: מבודדים אותה מתוך נוסחת האלכסון <span className="mp-mx" dir="ltr">d = <Root>l²+w²+h²</Root></span></small></div>;
 function Ch7PartB(){
   return <div>
-    <div className="formula-box">V<sub>מורכב</sub> = V₁ + V₂<small>נפח גוף מורכב משני גופים המחוברים = סכום נפחיהם</small></div>
-    <div className="formula-box">S<sub>מורכב</sub> = סכום השטחים החיצוניים בלבד<small>פני השטח המשותפים לשני הגופים (פנימיים) אינם נכללים בשטח הפנים הכולל</small></div>
-    <div className="formula-box">V<sub>נותר</sub> = V<sub>חיצוני</sub> - V<sub>פנימי</sub><small>גוף חסום בתוך גוף אחר — הנפח הנותר הוא ההפרש</small></div>
-    <div className="formula-box">יחס צלעות k &nbsp;⟹&nbsp; יחס שטחים k² &nbsp;⟹&nbsp; יחס נפחים k³<small>בגופים דומים, יחס הנפחים שווה לחזקה השלישית של יחס האורכים</small></div>
+    {C7_FV}
+    {C7_FS}
+    {C7_FR}
+    {C7_FP}
+    {C7_FK}
   </div>;
 }
 function Ch7Q1(){ // composite cylinder+cone
@@ -1251,36 +1316,37 @@ function Ch7Q4(){ // similarity ratio -> volume ratio k^3
     {done && <div className="banner">✅ כל הכבוד! יחס הנפחים הוא {p**3} : {q**3}<button className="btn bg" onClick={reset}>שאלה חדשה ↺</button></div>}
   </div>;
 }
-function Ch7PartC(){
-  const [sub,setSub]=useState('a');
-  return <div>
-    <div className="sub-tabs">
-      <button className={`sub-tab ${sub==='a'?'active':''}`} onClick={()=>setSub('a')}>גוף מורכב</button>
-      <button className={`sub-tab ${sub==='b'?'active':''}`} onClick={()=>setSub('b')}>גוף בתוך גוף</button>
-      <button className={`sub-tab ${sub==='c'?'active':''}`} onClick={()=>setSub('c')}>פיתגורס תחילה</button>
-      <button className={`sub-tab ${sub==='d'?'active':''}`} onClick={()=>setSub('d')}>יחס דמיון</button>
-    </div>
-    {sub==='a' && <Ch7Q1 key="a"/>}
-    {sub==='b' && <Ch7Q2 key="b"/>}
-    {sub==='c' && <Ch7Q3 key="c"/>}
-    {sub==='d' && <Ch7Q4 key="d"/>}
-  </div>;
-}
 function Chapter7(){
-  const [tab,setTab]=useState('a');
-  return <div className="content">
-    <div className="card">
-      <div className="card-t">שאלות משולבות</div>
-      <div className="tabs">
-        <button className={`tab ${tab==='a'?'active':''}`} onClick={()=>setTab('a')}>א. הצגה ויזואלית</button>
-        <button className={`tab ${tab==='b'?'active':''}`} onClick={()=>setTab('b')}>ב. נוסחאות</button>
-        <button className={`tab ${tab==='c'?'active':''}`} onClick={()=>setTab('c')}>ג. תרגול</button>
-      </div>
-      {tab==='a' && <Ch7PartA/>}
-      {tab==='b' && <Ch7PartB/>}
-      {tab==='c' && <Ch7PartC/>}
-    </div>
-  </div>;
+  return <SolidChapter title="שאלות משולבות" visual={<Ch7PartA/>} final={null} flow={()=><FormulaFlow summary={<Ch7PartB/>} items={[
+    {tab:'גוף מורכב', formula:<>{C7_FV}{C7_FS}</>, practice:<Ch7Q1/>, example:{
+      given:<>גליל וחרוט על אותו בסיס: r = 3, גובה הגליל h₁ = 5, גובה החרוט h₂ = 4 (גובה אלכסוני החרוט l = 5)</>,
+      visual:<CompositeSVG r={3} h1={5} h2={4}/>, steps:[
+      {text:'נפח הגליל:', math:<>V₁ = π × 3² × 5 = 45π</>},
+      {text:'נפח החרוט:', math:<>V₂ = <Frac num="1" den="3"/> × π × 3² × 4 = 12π</>},
+      {text:'הנפח הכולל הוא סכום שני הנפחים:', math:<>V = 45π + 12π = 57π ≈ 179.1</>},
+      {text:'שטח הפנים: רק החלקים החיצוניים. מעטפת הגליל:', math:<>2 × π × 3 × 5 = 30π</>},
+      {text:'מעטפת החרוט:', math:<>π × 3 × 5 = 15π</>},
+      {text:'בסיס הגליל התחתון. העיגול שבין הגליל לחרוט נמצא בפנים, ולכן לא נספר:', math:<>π × 3² = 9π</>},
+      {text:'שטח הפנים הכולל:', math:<>S = 30π + 15π + 9π = 54π ≈ 169.6</>},
+    ]}},
+    {tab:'גוף בתוך גוף', formula:C7_FR, practice:<Ch7Q2/>, example:{
+      given:<>גליל שרדיוסו r = 3 וגובהו h = 4, ובתוכו חרוט באותו בסיס ובאותו גובה</>, steps:[
+      {text:'נפח הגליל (הגוף החיצוני):', math:<>π × 3² × 4 = 36π</>},
+      {text:'נפח החרוט (הגוף הפנימי) הוא שליש מנפח הגליל:', math:<><Frac num="1" den="3"/> × 36π = 12π</>},
+      {text:'הנפח הנותר הוא ההפרש:', math:<>V<sub><bdi>נותר</bdi></sub> = 36π - 12π = 24π</>},
+    ]}},
+    {tab:'פיתגורס תחילה', formula:C7_FP, practice:<Ch7Q3/>, example:{
+      given:<>תיבה: l = 2, w = 3, אלכסון מרחבי d = 7</>, steps:[
+      {text:'מבודדים את h² מתוך נוסחת האלכסון:', math:<><NW>h² = 7² - 2² - 3²</NW><NW>= 49 - 4 - 9 = 36</NW></>},
+      {text:'מוציאים שורש, וזה הגובה החסר:', math:<>h = <Root>36</Root> = 6</>},
+      {text:'עכשיו מחשבים את נפח התיבה:', math:<>V = 2 × 3 × 6 = 36</>},
+    ]}},
+    {tab:'יחס דמיון', formula:C7_FK, practice:<Ch7Q4/>, example:{
+      given:<>שני גופים דומים; היחס בין אורכי הצלעות המתאימות הוא <span className="mp-mx" dir="ltr">2 : 3</span></>, steps:[
+      {text:'יחס השטחים הוא יחס האורכים בריבוע:', math:<>2² : 3² = 4 : 9</>},
+      {text:'יחס הנפחים הוא יחס האורכים בחזקת 3:', math:<>2³ : 3³ = 8 : 27</>},
+    ]}},
+  ]}/>}/>;
 }
 
 /* ================= App (chapters 3-7 appended below) ================= */
