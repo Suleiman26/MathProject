@@ -2,7 +2,7 @@
 // node --test src/topics/triangles/congruence-bank.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CONG_BANK, THEOREMS, WHY_NOT, pairVerts, nextCongQuestion } from './congruence-bank.js';
+import { CONG_BANK, THEOREMS, WHY_NOT, pairVerts, nextCongQuestion, whyNot } from './congruence-bank.js';
 
 const close = (x, y, e = 1e-6) => Math.abs(x - y) < e;
 const verts = { s01: [0, 1], s12: [1, 2], s02: [0, 2] };
@@ -111,4 +111,26 @@ test('the deal gives all 60, mixed, before repeating', () => {
   const ids = [];
   for (let k = 0; k < 60; k++) ids.push(nextCongQuestion().id);
   assert.equal(new Set(ids).size, 60);
+});
+
+// board #133: the "why not" said when a student calls a non-congruent pair congruent
+test('every non-congruent pair has its own explanation, true to the drawing', () => {
+  const name = (L, el) => el[0] === 's' ? verts[el].map((i) => L[i]).join('') : '∢' + L[angleV[el]];
+  for (const q of CONG_BANK) {
+    const w = whyNot(q);
+    if (q.congruent) { assert.equal(w, null); continue; }
+    const tag = `#${q.id} ${q.why}`;
+    assert.ok(w.reason.length > 30 && w.confusion.length > 30, tag);
+    // only this pair's own letters are used
+    const letters = new Set((w.reason + w.confusion).match(/\[\[(.*?)\]\]/g).join('').match(/[A-Z]/g));
+    for (const c of letters) assert.ok(q.L1.includes(c) || q.L2.includes(c), `${tag} letter ${c}`);
+    // every given pair is named in the reason with its real letters
+    // (AAA with numbers says "the three angles are equal" and names only the side pair)
+    for (const p of q.given) if (!(q.why === 'AAA' && w.hot.length && p.el1[0] === 'a')) assert.ok(w.reason.includes(name(q.L1, p.el1)), `${tag} ${p.el1}`);
+    for (const i of w.hot) assert.ok(i >= 0 && i < q.given.length, tag);
+    // a pair said to differ really differs, with the numbers the drawing shows
+    if (q.why === 'DIFF') { const p = q.given[w.hot[0]]; assert.notEqual(p.v1, p.v2, tag); assert.ok(w.reason.includes(String(p.v1)) && w.reason.includes(String(p.v2)), tag); }
+    // SSA: the angle faces the SHORTER of the two sides
+    if (q.why === 'SSA') assert.ok(q.t1[q.given[1].el1] < q.t1[q.given[0].el1], tag);
+  }
 });

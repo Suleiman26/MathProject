@@ -12,6 +12,8 @@ import { Root } from '@/components/Root';
 import AngleSumSim from './AngleSumSim';
 import { nextTypeQuestion, typeVerts } from './types-bank';
 import CongruencePractice from './Congruence';
+// Fixes board #135/#136 (Sulaiman, 2026-12-05): the optional "כותבים משוואה" tool's equation check.
+import { checkAngleEquation, equationTerms } from './eq-tool';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useCallback,useRef,useMemo}=React;
@@ -379,6 +381,9 @@ function TriSVG({verts,labels=['A','B','C'],angleVals,sideVals,equalSides,equalA
       <path d={rightAngleMark(heightLine.to,heightLine.from,
         {x:heightLine.to.x+(heightLine.to.x>heightLine.from.x?15:-15),y:heightLine.to.y},10*scl)}
         fill="none" stroke="#dc2626" strokeWidth="1"/>
+      {/* board #134: the foot of the height is named in the question (AM, BM…), so it is labelled */}
+      {heightLine.label&&<text x={heightLine.to.x} y={heightLine.to.y+18*scl} textAnchor="middle" dominantBaseline="middle"
+        fontSize={fs(14,9)} fontWeight="700" fill="#1e3a5f">{heightLine.label}</text>}
     </>}
 
     {/* Exterior angle */}
@@ -1422,6 +1427,97 @@ function IsoHeightIntro(){
   </>;
 }
 
+// Fixes board #135/#136 (Sulaiman): an optional equation, in the style taught in ch 1 and in
+// "זווית חסרה": x = the angle asked for, write an equation (checked by value, eq-tool.js), solve it
+// with the operation boxes, then write the answer in the usual box below. The direct answer still works.
+function AngleEqTool({open,onToggle,answer,given,fallback,hint,locked}){
+  const [eqText,setEqText]=useState('');
+  const [msg,setMsg]=useState(null);
+  const [showHint,setShowHint]=useState(false);
+  const [phase,setPhase]=useState(0); // 0 write, 1 solve, 2 solved
+  const [written,setWritten]=useState('');
+  const [cur,setCur]=useState(null);
+  const [opType,setOpType]=useState('+');
+  const [opVal,setOpVal]=useState('');
+  const [opIsX,setOpIsX]=useState(false);
+  const [opErr,setOpErr]=useState('');
+  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);
+  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;
+  useEffect(()=>{if(phase===1&&solved!==null)setPhase(2);},[solved,phase]);
+
+  const checkEq=()=>{
+    const r=checkAngleEquation(eqText,{answer,given});
+    if(!r.ok){setMsg({ok:false,t:r.msg});if(r.hint)setShowHint(true);return;}
+    const t=equationTerms(eqText);
+    const mk=side=>side.map(q=>slvMkTerm(q.type,q.num));
+    setCur(t?{left:mk(t.left),right:mk(t.right)}:fallback());
+    setWritten(eqText.replace(/\s+/g,'').replace(/([+=−-])/g,' $1 ').replace(/^ - /,'-').trim());
+    setMsg(null);setPhase(1);
+  };
+  const setOpValClean=v=>{setOpVal(v);setOpErr('');};
+  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};
+  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};
+  const applyOp=()=>{
+    const v=opVal.trim();
+    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
+    const k=parseInt(v,10);
+    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
+    const isX=opIsX&&(opType==='+'||opType==='−');
+    setCur(c=>slvDoOperate(c,opType,k,isX));
+    setOpVal('');setOpErr('');setOpIsX(false);
+  };
+  const handleSimplify=()=>{
+    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));
+  };
+
+  if(locked&&!open)return null;
+  return <div className={`tri-eq ${open?'open':''}`}>
+    <button type="button" className="tri-eq-chip" aria-expanded={open} onClick={onToggle}>
+      <i className="tri-eq-x" aria-hidden="true">x</i>
+      <span>כותבים משוואה</span>
+      <span className="tri-eq-opt">{open?'סגירה':'לא חובה'}</span>
+    </button>
+    {open&&<div className="tri-eq-pad">
+      <div className={`step-card ${phase>0?'done':''}`} data-kp-scope="">
+        <div className="step-label">שלב 1 — כתבו משוואה. x היא הזווית המבוקשת (מסומנת x באיור)</div>
+        {phase===0?<>
+          <div className="ans-row">
+            <input className="tri-eq-in" value={eqText} dir="ltr" placeholder="x + … = …" disabled={locked}
+              autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} enterKeyHint="done"
+              onChange={e=>{setEqText(e.target.value);setMsg(null);}} onKeyDown={e=>e.key==='Enter'&&checkEq()}/>
+          </div>
+          {msg&&<div className="fb err tri-eq-msg">{msg.t}</div>}
+          {showHint&&<p className="tri-eq-hint"><b>רמז:</b> {hint}</p>}
+          <div className="center"><button type="button" className="btn bg" data-kp-ok="" disabled={locked||!eqText.trim()} onClick={checkEq}>✓ בודקים את המשוואה</button></div>
+        </>:<div className="ans-row tri-eq-done"><span>✓</span><bdi dir="ltr">{written}</bdi></div>}
+      </div>
+
+      {phase>=1&&<div className={`step-card ${phase>1?'done':''}`} data-kp-scope="">
+        <div className="step-label">שלב 2 — פתרו את המשוואה: בוחרים פעולה ומספר, והיא נעשית בשני האגפים</div>
+        <div className="slv-grid">
+          {phase===1&&<>
+            <div className="slv-left"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
+            <div></div>
+            <div className="slv-right"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
+          </>}
+          <div className="slv-left slv-zone">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
+          <span className="slv-eqsign">=</span>
+          <div className="slv-right slv-zone">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
+        </div>
+        {opErr&&<div className="fb err">{opErr}</div>}
+        {phase===1?
+          <div className="center" style={{display:'flex',gap:8,justifyContent:'center'}}>
+            <button type="button" className="btn bg" data-kp-ok="" onClick={applyOp}>✓ אישור</button>
+            <button type="button" className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
+          </div>
+        :<div className="tri-eq-solved">
+          <p className="tri-eq-next">{locked?'✓ פתרתם את המשוואה.':'✓ פתרתם את המשוואה. עכשיו כתבו את הזווית בתשובה למטה ↓'}</p>
+        </div>}
+      </div>}
+    </div>}
+  </div>;
+}
+
 function IsoHeightExercise({forceSub}){
   const [ex,setEx]=useState(()=>genIsoHeight(forceSub));
   const [fb,setFb]=useState(null);
@@ -1429,8 +1525,11 @@ function IsoHeightExercise({forceSub}){
   const [a1,setA1]=useState('');
   const [chosen,setChosen]=useState(null);
   const [showInfo,setShowInfo]=useState(true);
+  // board #135/#136: the optional equation tool (angle practices only); exN re-mounts it per question
+  const [eqOpen,setEqOpen]=useState(false);
+  const [exN,setExN]=useState(0);
 
-  const reset=()=>{setEx(genIsoHeight(forceSub));setFb(null);setPhase(0);setA1('');setChosen(null);};
+  const reset=()=>{setEx(genIsoHeight(forceSub));setFb(null);setPhase(0);setA1('');setChosen(null);setEqOpen(false);setExN(n=>n+1);};
   const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setChosen(null);};
   const totalSteps=1;
   const allDone=phase>=totalSteps;
@@ -1457,7 +1556,7 @@ function IsoHeightExercise({forceSub}){
         {(()=>{
           const A={x:170,y:60},B={x:90,y:220},C={x:250,y:220},M={x:170,y:220};
           return <>
-            <TriSVG verts={[A,B,C]} equalSides={[1,0,1]} heightLine={{from:A,to:M}}/>
+            <TriSVG verts={[A,B,C]} equalSides={[1,0,1]} heightLine={{from:A,to:M,label:'M'}}/>
             <SvgOverlay>
               {tickMarks(B,M,2).map((t,i)=><line key={'m1'+i} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke="#dc2626" strokeWidth="2"/>)}
               {tickMarks(M,C,2).map((t,i)=><line key={'m2'+i} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke="#dc2626" strokeWidth="2"/>)}
@@ -1491,6 +1590,8 @@ function IsoHeightExercise({forceSub}){
             <TriSVG verts={verts}/>
             <SvgOverlay>
               <line x1={A.x} y1={A.y} x2={D.x} y2={D.y} stroke="#334155" strokeWidth="2"/>
+              {/* board #134: the question asks about AD, so the foot D is labelled */}
+              <text x={D.x} y={D.y+18} textAnchor="middle" dominantBaseline="middle" fontSize="14" fontWeight="700" fill="#1e3a5f">D</text>
               {ex.markType==='height'&&<path d={rightAngleMark(D,A,C,14)} fill="none" stroke="#7c3aed" strokeWidth="1.5"/>}
               {ex.markType==='median'&&[...tickMarks(B,D,1),...tickMarks(D,C,1)].map((t,i)=>
                 <line key={'tm'+i} x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke="#2563eb" strokeWidth="2"/>)}
@@ -1522,14 +1623,18 @@ function IsoHeightExercise({forceSub}){
         return <>
           <div className="graph-wrap">
             <div style={{position:'relative',width:'100%',maxWidth:640}}>
-            <TriSVG verts={verts} angleVals={[null,ex.baseAngle+'°',ex.baseAngle+'°']} equalSides={[1,0,1]} heightLine={{from:A,to:M}}/>
+            <TriSVG verts={verts} angleVals={[null,ex.baseAngle+'°',ex.baseAngle+'°']} equalSides={[1,0,1]} heightLine={{from:A,to:M,label:'M'}}/>
             <SvgOverlay>
               <path d={arc.path} fill="none" stroke="#dc2626" strokeWidth="1.8"/>
-              <text x={labelX} y={labelY} textAnchor="middle" dominantBaseline="middle" fontSize="13" fontWeight="700" fill="#dc2626">?</text>
+              <text x={labelX} y={labelY} textAnchor="middle" dominantBaseline="middle" fontSize="13" fontWeight="700" fill="#dc2626">{allDone?ex.answer+'°':eqOpen?'x':'?'}</text>
             </SvgOverlay>
             </div>
           </div>
-          <p className="hint">זווית הבסיס = {ex.baseAngle}°. AM הוא הגובה לבסיס. מצאו את הזווית בין הגובה AM לשוק AB (מסומנת ? באיור, בצבע אדום).</p>
+          <p className="hint">זווית הבסיס = {ex.baseAngle}°. AM הוא הגובה לבסיס. מצאו את הזווית בין הגובה AM לשוק AB (מסומנת {eqOpen?'x':'?'} באיור, בצבע אדום).</p>
+          <AngleEqTool key={exN} open={eqOpen} onToggle={()=>setEqOpen(o=>!o)} locked={allDone}
+            answer={ex.answer} given={ex.baseAngle}
+            fallback={()=>({left:[slvMkTerm('x',1),slvMkTerm('const',ex.baseAngle),slvMkTerm('const',90)],right:[slvMkTerm('const',180)]})}
+            hint={<>במשולש <bdi dir="ltr">ABM</bdi>: זווית הבסיס היא {ex.baseAngle}°, הזווית ליד M ישרה (90°, כי AM גובה), והזווית המבוקשת היא x. סכום הזוויות במשולש הוא 180°.</>}/>
           <div className="ans-row">
             <span style={{fontWeight:600}}>הזווית =</span>
             <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} disabled={allDone} style={{width:55}}
@@ -1549,7 +1654,7 @@ function IsoHeightExercise({forceSub}){
         return <>
           <div className="graph-wrap">
             <div style={{position:'relative',width:'100%',maxWidth:640}}>
-            <TriSVG verts={verts} angleVals={[null,'?','?']} equalSides={[1,0,1]} equalAngles={[0,1,1]} heightLine={{from:A,to:M}}/>
+            <TriSVG verts={verts} angleVals={allDone?[null,ex.answer+'°',ex.answer+'°']:[null,eqOpen?'x':'?',eqOpen?'x':'?']} equalSides={[1,0,1]} equalAngles={[0,1,1]} heightLine={{from:A,to:M,label:'M'}}/>
             <SvgOverlay>
               <path d={arc.path} fill="none" stroke="#dc2626" strokeWidth="1.8"/>
               <text x={labelX} y={labelY} textAnchor="middle" dominantBaseline="middle" fontSize="12" fontWeight="700" fill="#dc2626">{ex.half}°</text>
@@ -1557,6 +1662,10 @@ function IsoHeightExercise({forceSub}){
             </div>
           </div>
           <p className="hint">AM הוא הגובה לבסיס, וחוצה את זווית הראש. מחצית זווית הראש (מסומנת באדום) = {ex.half}°. מצאו את זווית הבסיס.</p>
+          <AngleEqTool key={exN} open={eqOpen} onToggle={()=>setEqOpen(o=>!o)} locked={allDone}
+            answer={ex.answer} given={ex.half}
+            fallback={()=>({left:[slvMkTerm('x',1),slvMkTerm('const',ex.half),slvMkTerm('const',90)],right:[slvMkTerm('const',180)]})}
+            hint={<>במשולש <bdi dir="ltr">ABM</bdi>: מחצית זווית הראש היא {ex.half}°, הזווית ליד M ישרה (90°, כי AM גובה), וזווית הבסיס היא x. סכום הזוויות במשולש הוא 180°.</>}/>
           <div className="ans-row">
             <span style={{fontWeight:600}}>זווית הבסיס =</span>
             <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} disabled={allDone} style={{width:55}}
@@ -1571,18 +1680,19 @@ function IsoHeightExercise({forceSub}){
         const verts=buildIsoVerts(ex.leg,ex.base);
         const[A,B,C]=verts;
         const M={x:(B.x+C.x)/2,y:B.y};
-        const centroid={x:(A.x+B.x+C.x)/3,y:(A.y+B.y+C.y)/3};
-        const halfLabelPos=sideLabel(B,M,16,centroid);
+        // board #134: M is labelled under the foot, so the given length moves to a dimension line
+        // under the base (B→C for the whole base, B→M for the half) instead of sitting on M's spot
+        const dimEnd=ex.dir==='fullToHalf'?C:M, dimY=B.y+36, dimX=(B.x+dimEnd.x)/2;
         return <>
           <div className="graph-wrap">
             <div style={{position:'relative',width:'100%',maxWidth:640}}>
-            <TriSVG verts={verts} equalSides={[1,0,1]}
-              sideVals={ex.dir==='fullToHalf'?[null,ex.base,null]:null}
-              heightLine={{from:A,to:M}}/>
-            {ex.dir==='halfToFull'&&<SvgOverlay>
-              <text x={halfLabelPos.x} y={halfLabelPos.y} textAnchor={halfLabelPos.anchor} dominantBaseline={halfLabelPos.baseline}
-                fontSize="13" fontWeight="600" fill="#334155">{ex.half}</text>
-            </SvgOverlay>}
+            <TriSVG verts={verts} equalSides={[1,0,1]} heightLine={{from:A,to:M,label:'M'}}/>
+            <SvgOverlay>
+              <line x1={B.x} y1={dimY} x2={dimEnd.x} y2={dimY} stroke="#64748b" strokeWidth="1.2"/>
+              {[B,dimEnd].map((q,i)=><line key={'dt'+i} x1={q.x} y1={dimY-5} x2={q.x} y2={dimY+5} stroke="#64748b" strokeWidth="1.2"/>)}
+              <text x={dimX} y={dimY} textAnchor="middle" dominantBaseline="middle" fontSize="13" fontWeight="700" fill="#334155"
+                stroke="#fff" strokeWidth="6" paintOrder="stroke" strokeLinejoin="round">{ex.dir==='fullToHalf'?ex.base:ex.half}</text>
+            </SvgOverlay>
             </div>
           </div>
           {ex.dir==='halfToFull'?<>

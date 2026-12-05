@@ -151,6 +151,83 @@ export const WHY_NOT = {
   TWO: 'רק שני זוגות שווים — זה לא מספיק לחפיפה, והמשולשים כאן שונים.',
 };
 
+// ---------- board #133: why NOT, said about THIS pair (with its letters and numbers) ----------
+// Sulaiman (2026-12-05): "when a student picks 'congruent' and they are NOT, explain why they aren't
+// and what may be the source of confusion". → { reason, confusion, hot }
+//   reason    — what the drawing really shows (also shown after a correct "not congruent")
+//   confusion — the theorem the student probably had in mind, and why it does not fit here
+//   hot       — indexes of q.given to highlight in the drawing
+// Math inside the Hebrew is written [[…]] (drawn left-to-right by the page).
+const VI = { s01: [0, 1], s12: [1, 2], s02: [0, 2], a0: [0], a1: [1], a2: [2] };
+const nameOf = (L, el) => el[0] === 's' ? VI[el].map((i) => L[i]).join('') : '∢' + L[VI[el][0]];
+const eqPair = (q, p) => `[[${nameOf(q.L1, p.el1)} = ${nameOf(q.L2, p.el2)}]]`;
+const withVal = (L, el, v) => `[[${nameOf(L, el)} = ${v}${el[0] === 'a' ? '°' : ''}]]`;
+const joinHe = (xs) => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' ו-' + xs[xs.length - 1];
+
+export function whyNot(q) {
+  if (q.congruent) return null;
+  const G = q.given;
+  const T1 = `[[△${q.L1}]]`, T2 = `[[△${q.L2}]]`;
+  const differs = (p) => p.mode === 'num' && p.v1 !== p.v2;
+  const bad = G.map((p, i) => (differs(p) ? i : -1)).filter((i) => i >= 0);
+  if (q.why === 'AAA') {
+    const angles = G.filter((p) => p.el1[0] === 'a');
+    if (bad.length) {
+      const p = G[bad[0]];
+      return {
+        reason: `שלוש הזוויות שוות, אבל הצלעות לא: ${withVal(q.L1, p.el1, p.v1)} ו-${withVal(q.L2, p.el2, p.v2)}. למשולשים אותה צורה, אבל גודל שונה.`,
+        confusion: 'שלוש זוויות שוות (ז.ז.ז) הן לא משפט חפיפה. אחד המשולשים הוא פשוט הגדלה של השני, ולכן צריך גם צלע שווה.',
+        hot: bad,
+      };
+    }
+    return {
+      reason: `יש כאן רק זוויות שוות: ${joinHe(angles.map((p) => eqPair(q, p)))}. אין אף צלע שנתון שהיא שווה, ובאיור רואים שהמשולשים בגודל שונה.`,
+      confusion: 'אולי חשבתם על ז.ז.צ? שלוש זוויות שוות (ז.ז.ז) הן לא משפט חפיפה: אותה צורה, אבל אחד המשולשים יכול להיות גדול יותר. בכל משפט חפיפה יש לפחות צלע אחת.',
+      hot: [],
+    };
+  }
+  if (q.why === 'SSA') {
+    const [sLong, sShort, ang] = G; // s01 (the longer side), s12 (opposite the angle), a0
+    const nums = sLong.mode === 'num';
+    const shortTxt = nums ? `${withVal(q.L1, sShort.el1, sShort.v1)}, הקטנה מ-${withVal(q.L1, sLong.el1, sLong.v1)}` : `[[${nameOf(q.L1, sShort.el1)}]], הקטנה מבין שתי הצלעות`;
+    return {
+      reason: `נתונות שתי צלעות וזווית: ${eqPair(q, sLong)}, ${eqPair(q, sShort)} ו-${eqPair(q, ang)}. אבל הזווית [[${nameOf(q.L1, ang.el1)}]] נמצאת מול הצלע ${shortTxt}. עם נתונים כאלה אפשר לבנות שני משולשים שונים, כמו באיור.`,
+      confusion: 'זה נראה כמו צ.צ.ז, אבל צ.צ.ז מתקיים רק כשהזווית נמצאת מול הצלע הגדולה מבין השתיים. וזה גם לא צ.ז.צ, כי הזווית לא נמצאת בין שתי הצלעות.',
+      hot: [1, 2],
+    };
+  }
+  if (q.why === 'DIFF') {
+    const p = G[bad[0]];
+    const same = G.filter((_, i) => i !== bad[0]);
+    const isAngle = p.el1[0] === 'a';
+    const allSides = G.every((x) => x.el1[0] === 's');
+    const th = allSides ? 'צ.צ.צ' : isAngle ? 'צ.ז.צ' : 'ז.צ.ז';
+    const head = allSides ? 'שתי צלעות שוות' : isAngle ? 'הצלעות שוות' : 'הזוויות שוות';
+    const where = allSides ? 'הצלע השלישית' : isAngle ? 'הזווית שביניהן' : 'הצלע שביניהן';
+    const sameTxt = joinHe(same.map((x) => eqPair(q, x)));
+    return {
+      reason: `${head}: ${sameTxt}. אבל ${where} לא: ${withVal(q.L1, p.el1, p.v1)} ו-${withVal(q.L2, p.el2, p.v2)}.`,
+      confusion: `אולי חשבתם על ${th}, כי הנתונים נמצאים בדיוק במקומות של ${th}? אבל כדי לחפוף, כל שלושת הזוגות צריכים להיות שווים, וכאן זוג אחד שונה. תמיד משווים את המספרים של כל זוג.`,
+      hot: bad,
+    };
+  }
+  if (q.why === 'NONCORR') {
+    const [a, b, side] = G; // a0 = a0, a1 = a1, side s12 (triangle 1) vs s02 (triangle 2)
+    const opp1 = `∢${q.L1[0]}`, opp2 = `∢${q.L2[1]}`;
+    return {
+      reason: `שתי זוויות שוות: ${eqPair(q, a)} ו-${eqPair(q, b)}. גם הצלעות [[${nameOf(q.L1, side.el1)}]] ו-[[${nameOf(q.L2, side.el2)}]] שוות, אבל הן לא מתאימות: ב-${T1} הצלע נמצאת מול [[${opp1}]], וב-${T2} מול [[${opp2}]], זווית אחרת.`,
+      confusion: `זה נראה כמו ז.ז.צ, אבל בז.ז.צ הצלע השווה צריכה להיות מול זוויות שוות בשני המשולשים. כאן [[${opp1}]] שווה ל-[[∢${q.L2[0]}]], ולא ל-[[${opp2}]].`,
+      hot: [2],
+    };
+  }
+  // TWO
+  return {
+    reason: `נתונים רק שני זוגות שווים: ${joinHe(G.map((p) => eqPair(q, p)))}. על הצלעות והזוויות האחרות לא נאמר כלום, ובאיור רואים שהן שונות.`,
+    confusion: 'בכל משפט חפיפה יש שלושה זוגות שווים. עם שני זוגות בלבד אפשר לבנות משולשים שונים, כמו כאן.',
+    hot: [],
+  };
+}
+
 // ---------- drawing ----------
 // both triangles turned (the second maybe mirrored), drawn at ONE common scale, each centred in its half
 export function pairVerts(q, W = 400, H = 240, pad = 34) {

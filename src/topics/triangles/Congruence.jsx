@@ -3,7 +3,7 @@
 // Only "identify the theorem" questions, in two steps: are the triangles congruent? if yes, by which
 // theorem? 60 questions (congruence-bank.js), mixed; a solved question is followed by a new one.
 import React, { useEffect, useRef, useState } from 'react';
-import { THEOREMS, WHY_NOT, nextCongQuestion, pairVerts } from './congruence-bank';
+import { THEOREMS, nextCongQuestion, pairVerts, whyNot } from './congruence-bank';
 
 const SIDE_V = { s01: [0, 1], s12: [1, 2], s02: [0, 2] };
 const ANG_V = { a0: 0, a1: 1, a2: 2 };
@@ -14,6 +14,18 @@ function arc(v, p1, p2, r) {
   let d = (a2 - a1 + 2 * Math.PI) % (2 * Math.PI);
   if (d > Math.PI) { const t = a1; a1 = a2; a2 = t; d = 2 * Math.PI - d; }
   return `M${v.x + r * Math.cos(a1)},${v.y + r * Math.sin(a1)}A${r},${r} 0 0 1 ${v.x + r * Math.cos(a1 + d)},${v.y + r * Math.sin(a1 + d)}`;
+}
+
+// board #133: a soft highlighter under the pair the explanation talks about
+function hlPath(P, el) {
+  if (el[0] === 's') { const [i, j] = SIDE_V[el]; return `M${P[i].x},${P[i].y}L${P[j].x},${P[j].y}`; }
+  const i = ANG_V[el], v = P[i], p1 = P[(i + 1) % 3], p2 = P[(i + 2) % 3];
+  return arc(v, p1, p2, 26).replace(/^M/, `M${v.x},${v.y}L`) + 'Z';
+}
+
+// [[...]] inside the Hebrew = math, drawn left-to-right
+function Rich({ t }) {
+  return String(t).split(/\[\[(.*?)\]\]/g).map((x, i) => i % 2 ? <bdi key={i} dir="ltr" className="tcg-m">{x}</bdi> : x);
 }
 
 function OneTri({ P, letters, marks }) {
@@ -59,6 +71,7 @@ function OneTri({ P, letters, marks }) {
     }
   });
   return <g>
+    {marks.filter((m) => m.hot).map((m, k) => <path key={'hl' + k} className={m.el[0] === 's' ? 'tcg-hl-s' : 'tcg-hl-a'} d={hlPath(P, m.el)} />)}
     <polygon className="tcg-tri" points={P.map((p) => `${p.x},${p.y}`).join(' ')} />
     {items}
     {P.map((p, i) => {
@@ -68,10 +81,10 @@ function OneTri({ P, letters, marks }) {
   </g>;
 }
 
-export function CongPairSVG({ q }) {
+export function CongPairSVG({ q, hot = [] }) {
   const [P1, P2] = pairVerts(q, W, H);
-  const m1 = q.given.map((p) => ({ el: p.el1, mode: p.mode, mark: p.mark, v: p.v1 }));
-  const m2 = q.given.map((p) => ({ el: p.el2, mode: p.mode, mark: p.mark, v: p.v2 }));
+  const m1 = q.given.map((p, i) => ({ el: p.el1, mode: p.mode, mark: p.mark, v: p.v1, hot: hot.includes(i) }));
+  const m2 = q.given.map((p, i) => ({ el: p.el2, mode: p.mode, mark: p.mark, v: p.v2, hot: hot.includes(i) }));
   return <svg className="tcg-svg" viewBox={`0 0 ${W} ${H}`} role="img"
     aria-label={`משולש ${q.L1} ומשולש ${q.L2}`}>
     <OneTri P={P1} letters={q.L1} marks={m1} />
@@ -86,12 +99,15 @@ export default function CongruencePractice() {
   const [th, setTh] = useState(null);
   const [fb, setFb] = useState(null);
   const [solved, setSolved] = useState(0);
+  const [wrongYes, setWrongYes] = useState(false); // board #133: "congruent" picked for a pair that is not
+  const why = q.congruent ? null : whyNot(q);
+  const showWhy = !!why && (wrongYes || step === 3);
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const next = () => {
     clearTimeout(timer.current);
-    setQ(nextCongQuestion()); setStep(1); setYn(null); setTh(null); setFb(null);
+    setQ(nextCongQuestion()); setStep(1); setYn(null); setTh(null); setFb(null); setWrongYes(false);
   };
   const finish = (delay) => {
     setStep(3); setFb(null); setSolved((n) => n + 1);
@@ -100,7 +116,10 @@ export default function CongruencePractice() {
   const check = () => {
     if (step === 1) {
       if (yn == null) return;
-      if (yn !== q.congruent) { setFb('err'); return; }
+      if (yn !== q.congruent) {
+        if (yn && !q.congruent) { setWrongYes(true); setFb(null); setYn(null); return; }
+        setFb('err'); return;
+      }
       if (q.congruent) { setFb('ok'); timer.current = setTimeout(() => { setStep(2); setFb(null); }, 500); }
       else finish(4500);
     } else if (step === 2) {
@@ -112,7 +131,7 @@ export default function CongruencePractice() {
 
   return <div className="card tcg">
     <div className="card-t">זיהוי משפט חפיפה</div>
-    <div className="graph-wrap"><CongPairSVG q={q} /></div>
+    <div className="graph-wrap"><CongPairSVG q={q} hot={showWhy ? why.hot : []} /></div>
     <p className="hint">סימנים זהים מראים צלעות או זוויות שוות; מספר מראה אורך צלע או גודל זווית.</p>
 
     <div className={`step-card ${step > 1 ? 'done' : ''}`}>
@@ -121,7 +140,13 @@ export default function CongruencePractice() {
         {[[true, 'כן, חופפים'], [false, 'לא חופפים']].map(([v, t]) =>
           <button key={t} className={`choice-btn ${yn === v ? 'active' : ''}`} onClick={() => { setYn(v); setFb(null); }}>{t}</button>)}
       </div> : <div className="ans-row tcg-done">✓ {q.congruent ? 'כן, המשולשים חופפים' : 'לא, המשולשים לא חופפים'}</div>}
-      {step === 3 && !q.congruent && <p className="tcg-why">{WHY_NOT[q.why]}</p>}
+      {wrongYes && step === 1 && <div className="tcg-whyyes" role="status">
+        <div className="tcg-wy-h"><span className="tcg-wy-ico" aria-hidden="true">✗</span>המשולשים האלה לא חופפים</div>
+        <p className="tcg-wy-r"><Rich t={why.reason} /></p>
+        <div className="tcg-wy-c"><b>מה כנראה בלבל?</b> <Rich t={why.confusion} /></div>
+        <p className="tcg-wy-go">עכשיו בחרו ״לא חופפים״ ובדקו.</p>
+      </div>}
+      {step === 3 && !q.congruent && <p className="tcg-why"><Rich t={why.reason} /></p>}
     </div>
 
     {q.congruent && step >= 2 && <div className={`step-card ${step > 2 ? 'done' : ''}`}>
