@@ -136,7 +136,7 @@ export default function AngleSumSim() {
     </svg>
     <div className="tsim-side">
       <div className="tsim-rows" dir="ltr">
-        {deg.map((d, i) => <div key={i} className="tsim-row"><span style={{ color: COLORS[i] }}>∠{NAMES[i]}</span><b style={{ color: COLORS[i] }}>{d}°</b></div>)}
+        {deg.map((d, i) => <div key={i} className="tsim-row"><bdi dir="ltr" style={{ color: COLORS[i] }}>∢{NAMES[i]}</bdi><b style={{ color: COLORS[i] }}>{d}°</b></div>)}
         <div className="tsim-row tsim-total"><span>סכום</span><b>180°</b></div>
       </div>
       <svg className="tsim-semi" viewBox="0 0 120 64" aria-hidden="true">{semi}<line x1="6" y1="56" x2="114" y2="56" stroke="#1e3a5f" strokeWidth="1.5" /></svg>
