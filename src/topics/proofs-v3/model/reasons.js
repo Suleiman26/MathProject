@@ -14,7 +14,7 @@ import { eq, seg, ang } from './claims.js';
 export const GROUPS = [
   { id: 'written', he: 'כתוב בשאלה' },
   { id: 'definition', he: 'הגדרות' },
-  { id: 'seen', he: 'רואים בציור' },
+  { id: 'seen', he: 'משותף לשני המשולשים' },
   { id: 'parallel', he: 'ישרים מקבילים' },
   { id: 'angles', he: 'זוויות' },
   { id: 'theorem', he: 'משפטים' },
@@ -63,7 +63,7 @@ export const REASONS = {
     marks: [eq(ang('ADB'), ang('ADC'), 90)], example: { claim: eq(ang('ADB'), ang('ADC'), 90), reason: 'altitude' },
   }),
   'common-side': card({
-    id: 'common-side', short: 'צלע משותפת', name: 'רואים בציור', group: 'seen', unofficial: true, src: '2O',
+    id: 'common-side', short: 'צלע משותפת', name: 'משותף לשני המשולשים', group: 'seen', unofficial: true, src: '2O',
     plain: 'אותה צלע בשני המשולשים — שווה לעצמה.',
     if: 'צלע משותפת לשני משולשים', then: 'שווה לעצמה.',
     when: 'שני משולשים "נוגעים" זה בזה לאורך צלע אחת.',
@@ -71,7 +71,7 @@ export const REASONS = {
     marks: [eq('AC', 'AC')], example: { claim: eq('AC', 'AC'), reason: 'common-side' },
   }),
   'common-angle': card({
-    id: 'common-angle', short: 'זווית משותפת', name: 'רואים בציור', group: 'seen', unofficial: true, src: '2O',
+    id: 'common-angle', short: 'זווית משותפת', name: 'משותף לשני המשולשים', group: 'seen', unofficial: true, src: '2O',
     plain: 'אותה זווית בשני המשולשים — שווה לעצמה.',
     if: 'זווית משותפת לשני משולשים', then: 'שווה לעצמה.',
     when: 'שני משולשים שיוצאים מאותו קודקוד, על אותן שתי קרניים.',

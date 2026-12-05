@@ -67,7 +67,10 @@ export function freeClaim(p, reasons, doneIdx, extras, claim) {
   if (si < 0) return null;
   const st = stages[si], goalRow = st.rows[st.rows.length - 1];
   const all = [...facts, ...base.map((i) => rows[i].claim), ...more];
-  if (same(goalRow.claim, claim, fig) && reasons.some((id) => id !== 'given' && justifies(id, claim, all, fig, facts))) {
+  // never for a congruence / similarity: naming its pairs IS the skill (final check g8 S1) — the given pairs are the
+  // student's own lines, so the goal waits for them (below: knownFor counts a given pair only once it is written)
+  const triGoal = goalRow.claim.k === 'cong' || goalRow.claim.k === 'sim';
+  if (!triGoal && same(goalRow.claim, claim, fig) && reasons.some((id) => id !== 'given' && justifies(id, claim, all, fig, facts))) {
     return { row: goalRow, auto: st.rows.filter((r) => r.reason === 'given' && !doneIdx.includes(r.i) && r.i !== goalRow.i).map((r) => r.i) };
   }
   const written = [...base.map((i) => rows[i].claim), ...more];

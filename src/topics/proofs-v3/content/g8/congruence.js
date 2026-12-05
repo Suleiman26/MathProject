@@ -125,8 +125,8 @@ const L1 = {
     },
   },
   pick: [
-    { id: 'o-p1', kind: 'order', q: '△ABC ≅ △DEF. איזו צלע מתאימה ל־AC?', choices: ['DF', 'DE', 'EF'], answer: 0, why: 'A מתאים ל־D ו־C מתאים ל־F, ולכן AC מתאימה ל־DF.' },
-    { id: 'o-p2', kind: 'order', q: '△KLM ≅ △RTS. איזו זווית מתאימה ל־∢L?', choices: ['∢R', '∢T', '∢S'], answer: 1, why: 'L היא האות השנייה, ו־T היא האות השנייה: ∢L מתאימה ל־∢T.' },
+    { id: 'o-p1', wrongText: { 1: "DE מתאימה ל־AB. לפי סדר האותיות A מתאים ל־D, ו־C מתאים ל־F — איזו צלע זו?", 2: "EF מתאימה ל־BC. לפי סדר האותיות A מתאים ל־D, ו־C מתאים ל־F — איזו צלע זו?" }, kind: 'order', q: '△ABC ≅ △DEF. איזו צלע מתאימה ל־AC?', choices: ['DF', 'DE', 'EF'], answer: 0, why: 'A מתאים ל־D ו־C מתאים ל־F, ולכן AC מתאימה ל־DF.' },
+    { id: 'o-p2', wrongText: { 0: "∢R מתאימה ל־∢K: שתיהן ראשונות. L היא האות **השנייה** ב־△KLM — מה האות השנייה ב־△RTS?", 2: "∢S מתאימה ל־∢M: שתיהן שלישיות. L היא האות **השנייה** ב־△KLM — מה האות השנייה ב־△RTS?" }, kind: 'order', q: '△KLM ≅ △RTS. איזו זווית מתאימה ל־∢L?', choices: ['∢R', '∢T', '∢S'], answer: 1, why: 'L היא האות השנייה, ו־T היא האות השנייה: ∢L מתאימה ל־∢T.' },
   ],
   complete: [
     { id: 'o-c1', fig: pair('KLM', 'PRS', T6, 150, false, [13, 5]), given: '△KLM ≅ △PRS.', facts: [cong('KLM', 'PRS')], goal: eq(ang('KLM'), ang('PRS')),
@@ -384,10 +384,10 @@ const L6 = {
     },
   },
   pick: [
-    { id: 'w-p1', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 0, false, [11, 0]), marks: [eq('AB', 'DE'), eq(ang('ABC'), ang('DEF')), eq('BC', 'EF')], choices: WHICH, answer: 0, check: { cong: cong('ABC', 'DEF'), by: 'sas' }, why: 'שתי צלעות שוות, והזווית השווה נמצאת ביניהן.' },
-    { id: 'w-p2', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T6, 0, true, [16, 0]), marks: [eq(ang('CAB'), ang('FDE')), eq('AB', 'DE'), eq(ang('ABC'), ang('DEF'))], choices: WHICH, answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'asa' }, why: 'שתי זוויות שוות, והצלע השווה מחברת אותן.' },
-    { id: 'w-p3', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 180, false, [16, 4]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq('CA', 'FD')], choices: WHICH, answer: 2, check: { cong: cong('ABC', 'DEF'), by: 'sss' }, why: 'שלוש הצלעות שוות.' },
-    { id: 'w-p4', kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. איזה משפט מתאים?', fig: ssa('ABC', 'DEF', 6, 35, 4, [10, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))], choices: WHICH, answer: 3, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'הזווית לא נמצאת בין שתי הצלעות, ולכן הנתונים לא מספיקים: יש שני משולשים שונים עם אותם סימונים, כמו בציור.' },
+    { id: 'w-p1', wrongText: { 1: "לז.צ.ז צריך **שתי זוויות** שוות. כאן מסומנת רק זווית אחת.", 2: "לצ.צ.צ צריך **שלוש** צלעות שוות. כאן מסומנות שתיים.", 3: "אפשר לדעת: הזווית השווה נמצאת **בין** שתי הצלעות השוות. איזה משפט זה?" }, kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 0, false, [11, 0]), marks: [eq('AB', 'DE'), eq(ang('ABC'), ang('DEF')), eq('BC', 'EF')], choices: WHICH, answer: 0, check: { cong: cong('ABC', 'DEF'), by: 'sas' }, why: 'שתי צלעות שוות, והזווית השווה נמצאת ביניהן.' },
+    { id: 'w-p2', wrongText: { 0: "לצ.ז.צ צריך **שתי צלעות** שוות. כאן מסומנת רק צלע אחת.", 2: "לצ.צ.צ צריך **שלוש** צלעות שוות. כאן מסומנת רק אחת.", 3: "אפשר לדעת: הצלע השווה נמצאת **בין** שתי הזוויות השוות. איזה משפט זה?" }, kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T6, 0, true, [16, 0]), marks: [eq(ang('CAB'), ang('FDE')), eq('AB', 'DE'), eq(ang('ABC'), ang('DEF'))], choices: WHICH, answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'asa' }, why: 'שתי זוויות שוות, והצלע השווה מחברת אותן.' },
+    { id: 'w-p3', wrongText: { 0: "לצ.ז.צ צריך זווית שווה — כאן לא מסומנת אף זווית. מה כן מסומן?", 1: "לז.צ.ז צריך שתי זוויות שוות — כאן לא מסומנת אף זווית. מה כן מסומן?", 3: "אפשר לדעת: כל שלוש הצלעות מסומנות שוות. איזה משפט זה?" }, kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', T7, 180, false, [16, 4]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq('CA', 'FD')], choices: WHICH, answer: 2, check: { cong: cong('ABC', 'DEF'), by: 'sss' }, why: 'שלוש הצלעות שוות.' },
+    { id: 'w-p4', wrongText: { 0: "לצ.ז.צ הזווית צריכה להיות **בין** שתי הצלעות השוות. כאן היא לא ביניהן.", 1: "לז.צ.ז צריך **שתי זוויות** שוות. כאן מסומנת רק אחת.", 2: "לצ.צ.צ צריך **שלוש** צלעות שוות. כאן מסומנות שתיים." }, kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. איזה משפט מתאים?', fig: ssa('ABC', 'DEF', 6, 35, 4, [10, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))], choices: WHICH, answer: 3, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'הזווית לא נמצאת בין שתי הצלעות, ולכן הנתונים לא מספיקים: יש שני משולשים שונים עם אותם סימונים, כמו בציור.' },
   ],
   complete: [
     { id: 'w-c1', fig: ISO([3.5, 6], [0, 0], [7, 0], [3.5, 0]), given: 'AB = AC ו־BD = CD.', facts: [eq('AB', 'AC'), eq('BD', 'CD')], goal: cong('ABD', 'ACD'),

@@ -135,6 +135,31 @@ test('B1: every authored "מתחלפות" / "מתאימות" line is a real pair
   assert.ok(n > 10, `${n} authored lines`);
 });
 
+test('g8 S1: a congruence / similarity goal never auto-writes its given pairs — the student names every pair', () => {
+  for (const pid of ['s-a3', 'a-a2', 'c-a2', 'h-a3']) {
+    const p = problem('g8-congruence', pid), rows = rowsOf(p), rs = reasons('g8-congruence');
+    const ci = rows.findIndex((r) => r.claim.k === 'cong');
+    assert.ok(ci > 0, pid);
+    assert.equal(freeClaim(p, rs, [], [], rows[ci].claim), null, `${pid}: the congruence first is refused`);
+    const got = freeClaim(p, rs, rows.slice(0, ci).map((r) => r.i), [], rows[ci].claim);
+    assert.ok(got && got.row.i === ci && !got.auto, `${pid}: after the pairs it is the line itself`);
+  }
+  // the shortcut stays where the goal is not a congruence (ch.2 g9 exam: AB = AC → the isosceles definition)
+  const p = examParts(ch('g9-isosceles').exam)[0].problem, rows = rowsOf(p);
+  const goal = rows[rows.length - 1];
+  assert.notEqual(goal.claim.k, 'cong');
+});
+
+test('g8 S2 + S3: no "רואים בציור" group; every wrong choice of a grade 8 short question has its own sentence', () => {
+  for (const id of ['common-side', 'common-angle']) assert.ok(!/רואים בציור/.test(R[id].name), id);
+  for (const c of BUILT.filter((x) => x.grade === 8)) for (const l of c.lessons) for (const q of [...(l.pick || []), ...(l.picks || [])].filter((x) => x && Array.isArray(x.choices))) {
+    const wt = q.wrongText;
+    q.choices.forEach((_, i) => { if (i !== q.answer) assert.ok(typeof wt === 'string' || (wt && wt[i]), `${c.id} ${q.id} choice ${i}`); });
+  }
+  const p6 = ch('g8-intro').lessons[0].pick.find((q) => q.id === 'gg-p6');
+  assert.match(p6.wrongText[0], /לא נימוק/);
+});
+
 test('g9 S3: "איזה משפט?" shows exactly one right choice (ch.4 offered 2 of 3)', () => {
   let n = 0;
   for (const c of BUILT) for (const l of c.lessons) for (const p of l.alone || []) {
