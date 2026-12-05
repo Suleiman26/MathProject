@@ -1,8 +1,12 @@
 /* אי-שוויון ריבועי (כיתה ט׳) — board #84
    Method of the curriculum: find the roots, sketch the parabola (smiling / frowning), read
    where it is above / below the x-axis.
-   Answers are written with the textbook forms only:  a < x < b   |   x < a או x > b. */
+   Answers are written with the textbook forms only:  a < x < b   |   x < a או x > b.
+   Board #118 (Sulaiman): before writing the solution the student marks it on the graph. Each question
+   is solved step by step on one card (../../QuadWork.jsx, logic ../../quad-work.js): the roots, the
+   parabola's shape, marking the range on the sketch, then writing it (a drawn graph: mark, then write). */
 import { num, poly, factor } from '../../core.js';
+import { expectedMark } from '../../quad-work.js';
 
 /* a solution set: in = between lo and hi, out = outside them, lt = left of lo, gt = right of hi */
 const setStr = ({ shape, lo, hi, strict }) => {
@@ -32,20 +36,14 @@ const smile = (A) => (A > 0
   ? 'המקדם של [[x^2]] חיובי, לכן הפרבולה ישרה (מחייכת): בין השורשים היא מתחת לציר ה-[[x]], ומשני הצדדים היא מעליו.'
   : 'המקדם של [[x^2]] שלילי, לכן הפרבולה הפוכה (עצובה): בין השורשים היא מעל ציר ה-[[x]], ומשני הצדדים היא מתחתיו.');
 
-/* the shared multiple-choice question: right shape + right roots against wrong shape / wrong signs of the roots */
-function choiceQ(R, { A, r1, r2, op, tag, text, rootStep, hint }) {
+/* the shared step-by-step question (board #118; it was a multiple choice): roots → shape → mark → write */
+function quadQ({ A, r1, r2, op, tag, text, rootStep, hint, expr }) {
   const strict = op.length === 1, shape = shapeOf(A, op);
   const good = { shape, lo: r1, hi: r2, strict };
-  const opts = R.shuffle([
-    good,
-    { shape: shape === 'in' ? 'out' : 'in', lo: r1, hi: r2, strict },
-    { shape: 'in', lo: -r2, hi: -r1, strict },
-    { shape: 'out', lo: -r2, hi: -r1, strict },
-  ]);
   const coefs = [A, -A * (r1 + r2), A * r1 * r2];
   return {
     tag, text,
-    choices: { options: opts.map(setStr), correct: opts.indexOf(good) },
+    quad: { mode: 'algebra', A, r1, r2, op, expr },
     hint,
     steps: [
       rootStep,
@@ -53,18 +51,24 @@ function choiceQ(R, { A, r1, r2, op, tag, text, rootStep, hint }) {
       `מחפשים איפה הביטוי ${SIGN[op]}: ${shape === 'in' ? 'בין השורשים' : 'משני צדי השורשים'}.${strict ? '' : ' השורשים עצמם כלולים בפתרון, כי שם הביטוי שווה ל-[[0]].'}`,
       `הפתרון: ${setStr(good)}`,
     ],
-    data: { coefs, op, opts },
+    data: { coefs, op, good },
   };
 }
-function verifyChoice(q) {
-  const { coefs, op, opts } = q.data;
-  if (opts.length !== q.choices.options.length) return 'options mismatch';
-  for (let i = 0; i < opts.length; i++) {
-    if (setStr(opts[i]) !== q.choices.options[i]) return 'option text differs from its data';
-    const same = SAMPLES.every((x) => truth(coefs, op, x) === inSet(opts[i], x));
-    if (i === q.choices.correct && !same) return 'the marked option is not the solution set';
-    if (i !== q.choices.correct && same) return 'another option is also right';
-  }
+/* the marking that the screen asks for must be exactly the solution set, and the roots must be the roots */
+const markedSet = (q) => {
+  const { r1, r2 } = q.quad, m = expectedMark(q.quad);
+  return (x) => (x === r1 || x === r2 ? m.filled : m.parts.includes(x < r1 ? 'left' : x > r2 ? 'right' : 'mid'));
+};
+function verifyQuad(q) {
+  const { coefs, op, good } = q.data, { A, r1, r2 } = q.quad;
+  if (!(r1 < r2)) return 'roots not in order';
+  if (value(coefs, r1) !== 0 || value(coefs, r2) !== 0) return 'r1 / r2 are not the roots';
+  if (coefs[0] !== A || q.quad.op !== op) return 'quad data differs from the question';
+  const inMark = markedSet(q);
+  const xs = [...SAMPLES, r1, r2, (r1 + r2) / 2, r1 - 0.25, r2 + 0.25];
+  if (!xs.every((x) => truth(coefs, op, x) === inSet(good, x))) return 'the solution line is not the solution set';
+  if (!xs.every((x) => truth(coefs, op, x) === inMark(x))) return 'the marking asked for is not the solution set';
+  if (!q.steps[q.steps.length - 1].includes(setStr(good))) return 'the last step is not the solution';
   return true;
 }
 const twoRoots = (R, lo, hi, nonZero) => { let a, b; do { a = R.int(lo, hi); b = R.int(lo, hi); } while (a >= b || a + b === 0 || (nonZero && a * b === 0) || b - a > 9); return [a, b]; };
@@ -77,13 +81,13 @@ const factored = {
     const [r1, r2] = twoRoots(R, -7, 8, false), op = R.pick(['<', '>', '<', '>', '<=', '>=']);
     const fs = R.shuffle([factor(-r1), factor(-r2)]);
     const expr = fs[0] === 'x' || fs[1] !== 'x' ? fs.join('') : fs[1] + fs[0];
-    return choiceQ(R, {
-      A: 1, r1, r2, op, tag: 'אי-שוויון ריבועי בצורת מכפלה', hint: HINT,
+    return quadQ({
+      A: 1, r1, r2, op, tag: 'אי-שוויון ריבועי בצורת מכפלה', hint: HINT, expr,
       text: `פתרו את אי-השוויון:\n[[${expr} ${op} 0]]`,
       rootStep: `מכפלה שווה ל-[[0]] כשאחד הגורמים שווה ל-[[0]]. השורשים: [[x_1 = ${num(r1)}]], [[x_2 = ${num(r2)}]]`,
     });
   },
-  verify: verifyChoice,
+  verify: verifyQuad,
 };
 
 /* 2. x² + bx + c < 0 */
@@ -92,13 +96,13 @@ const standard = {
   make(R) {
     const [r1, r2] = twoRoots(R, -7, 8, true), op = R.pick(['<', '>', '<', '>', '<=', '>=']);
     const p = poly([1, -(r1 + r2), r1 * r2]);
-    return choiceQ(R, {
-      A: 1, r1, r2, op, tag: 'אי-שוויון ריבועי', hint: HINT,
+    return quadQ({
+      A: 1, r1, r2, op, tag: 'אי-שוויון ריבועי', hint: HINT, expr: p,
       text: `פתרו את אי-השוויון:\n[[${p} ${op} 0]]`,
       rootStep: `פותרים את המשוואה [[${p} = 0]]. השורשים: [[x_1 = ${num(r1)}]], [[x_2 = ${num(r2)}]]`,
     });
   },
-  verify: verifyChoice,
+  verify: verifyQuad,
 };
 
 /* 3. −x² + bx + c > 0: the parabola frowns */
@@ -107,14 +111,14 @@ const negative = {
   make(R) {
     const [r1, r2] = twoRoots(R, -6, 7, true), op = R.pick(['<', '>', '<', '>', '<=', '>=']), A = R.pick([-1, -1, -2]);
     const p = poly([A, -A * (r1 + r2), A * r1 * r2]);
-    return choiceQ(R, {
-      A, r1, r2, op, tag: 'אי-שוויון ריבועי עם מקדם שלילי',
+    return quadQ({
+      A, r1, r2, op, tag: 'אי-שוויון ריבועי עם מקדם שלילי', expr: p,
       hint: 'מצאו את השורשים, ושימו לב למקדם של [[x^2]]: הוא שלילי, ולכן הפרבולה הפוכה (עצובה). איפה היא מעל ציר ה-[[x]]?',
       text: `פתרו את אי-השוויון:\n[[${p} ${op} 0]]`,
       rootStep: `פותרים את המשוואה [[${p} = 0]]. השורשים: [[x_1 = ${num(r1)}]], [[x_2 = ${num(r2)}]]`,
     });
   },
-  verify: verifyChoice,
+  verify: verifyQuad,
 };
 
 /* 4. read the solution from a drawn parabola */
@@ -132,12 +136,11 @@ const fromGraph = {
     for (let i = 0; i <= (x1 - x0) * 20; i++) { const x = x0 + i / 20, y = f(x); if (y >= y0 && y <= y1) pts.push([Math.round(x * 100) / 100, Math.round(y * 1000) / 1000]); }
     const shape = shapeOf(A, op);
     const good = { shape, lo: r1, hi: r2, strict: true };
-    const opts = R.shuffle([good, { shape: shape === 'in' ? 'out' : 'in', lo: r1, hi: r2, strict: true }, { shape: 'lt', lo: r1, hi: r2, strict: true }, { shape: 'gt', lo: r1, hi: r2, strict: true }]);
     return {
       tag: 'קריאת פתרון מגרף',
       text: `בשרטוט הגרף של פונקציה ריבועית [[f(x)]].\nלפי הגרף, עבור אילו ערכים של [[x]] מתקיים [[f(x) ${op} 0]]?`,
-      fig: { type: 'grid', x: [x0, x1], y: [y0, y1], curves: [{ pts, color: 'blue' }], points: [{ x: r1, y: 0, color: 'orange' }, { x: r2, y: 0, color: 'orange' }], alt: 'פרבולה במערכת צירים' },
-      choices: { options: opts.map(setStr), correct: opts.indexOf(good) },
+      // board #118: the graph is drawn by the step-by-step screen, where the student marks the range on it
+      quad: { mode: 'graph', A, r1, r2, op, x: [x0, x1], y: [y0, y1], pts },
       hint: `[[f(x) ${op} 0]] פירושו שהגרף נמצא ${op === '>' ? 'מעל ציר' : 'מתחת לציר'} ה-[[x]]. מצאו בשרטוט את נקודות החיתוך עם הציר, ובדקו בין אילו ערכים של [[x]] זה קורה.`,
       steps: [
         `הגרף חותך את ציר ה-[[x]] בנקודות [[x = ${num(r1)}]] ו-[[x = ${num(r2)}]].`,
@@ -145,22 +148,21 @@ const fromGraph = {
         `בשרטוט רואים שזה קורה ${shape === 'in' ? 'בין שתי נקודות החיתוך' : 'משמאל לנקודת החיתוך השמאלית ומימין לנקודת החיתוך הימנית'}.`,
         `הפתרון: ${setStr(good)}`,
       ],
-      data: { coefs: [A, -A * (r1 + r2), A * r1 * r2], op, opts },
+      data: { coefs: [A, -A * (r1 + r2), A * r1 * r2], op, good },
     };
   },
   verify(q) {
-    const base = verifyChoice(q); if (base !== true) return base;
-    const { coefs, op, opts } = q.data; const good = opts[q.choices.correct];
-    const pts = q.fig.curves[0].pts;
+    const base = verifyQuad(q); if (base !== true) return base;
+    const { coefs, op, good } = q.data, { pts, x, y } = q.quad;
     if (pts.length < 40) return 'the curve is too short';
-    for (const [x, y] of pts) {
-      if (Math.abs(y - value(coefs, x)) > 0.01) return 'the drawn curve is not the function';
-      if (Math.abs(y) > 0.05 && (op === '>' ? y > 0 : y < 0) !== inSet(good, x)) return 'the drawing disagrees with the answer';
-      if (x < q.fig.x[0] || x > q.fig.x[1] || y < q.fig.y[0] || y > q.fig.y[1]) return 'curve leaves the grid';
+    for (const [px, py] of pts) {
+      if (Math.abs(py - value(coefs, px)) > 0.01) return 'the drawn curve is not the function';
+      if (Math.abs(py) > 0.05 && (op === '>' ? py > 0 : py < 0) !== inSet(good, px)) return 'the drawing disagrees with the answer';
+      if (px < x[0] || px > x[1] || py < y[0] || py > y[1]) return 'curve leaves the grid';
     }
-    // both signs are visible, and the marked points are the roots
-    if (!pts.some(([, y]) => y > 0.5) || !pts.some(([, y]) => y < -0.5)) return 'one side of the axis is not visible';
-    return q.fig.points.every((p) => p.y === 0 && value(coefs, p.x) === 0) && q.fig.points.length === 2 ? true : 'marked points are not the roots';
+    // both signs are visible, and the roots are inside the grid
+    if (!pts.some(([, v]) => v > 0.5) || !pts.some(([, v]) => v < -0.5)) return 'one side of the axis is not visible';
+    return q.quad.r1 > x[0] && q.quad.r2 < x[1] && y[0] < 0 && y[1] > 0 ? true : 'the roots are not inside the grid';
   },
 };
 
@@ -179,7 +181,7 @@ export default {
       { list: [
         'מוצאים את השורשים: פותרים את המשוואה שבה הביטוי שווה ל-[[0]].',
         'משרטטים סקיצה: מקדם חיובי של [[x^2]] נותן פרבולה ישרה (מחייכת), שהיא פרבולת מינימום. מקדם שלילי נותן פרבולה הפוכה (עצובה), שהיא פרבולת מקסימום.',
-        'קוראים מהסקיצה את התחום המתאים.',
+        'מסמנים על הסקיצה את התחום המתאים (איפה הפרבולה מעל ציר ה-[[x]] או מתחתיו), ורק אחר כך כותבים אותו.',
       ] },
       { fig: { type: 'grid', x: [-1, 7], y: [-3, 5], curves: [{ color: 'blue', pts: Array.from({ length: 121 }, (_, i) => { const x = 0.5 + i * 0.05; return [Math.round(x * 100) / 100, Math.round((x * x - 7 * x + 10) * 1000) / 1000]; }).filter(([, y]) => y <= 5) }], points: [{ x: 2, y: 0, color: 'orange' }, { x: 5, y: 0, color: 'orange' }], caption: 'הפרבולה [[y = x^2 - 7x + 10]]: מתחת לציר בין [[2]] ל-[[5]], ומעליו משני הצדדים' } },
       'בפרבולה ישרה יש שתי צורות של תשובה:',

@@ -181,6 +181,39 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-wk-cell{width:100%;min-width:0;height:44px;padding:0 4px;text-align:center;direction:ltr;font:inherit;font-weight:700;font-size:1.05rem;color:var(--ink);background:#fff;border:1.5px solid var(--line-strong);border-radius:10px;outline:0}
 #root .nw-wk-cell:focus{border-color:var(--a-500);box-shadow:var(--ring)}
 #root .nw-final-t{margin:22px 0 -4px;font-size:.92rem;font-weight:700;color:var(--a-900)}
+/* quadratic inequality step by step (board #118): roots → shape → mark on the graph → write */
+#root .nw-qi{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+#root .nw-qi-step{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:14px;border-radius:14px;border:1.5px solid var(--a-200);background:color-mix(in srgb,var(--a-50) 40%,#fff);animation:nw-wk-in 220ms cubic-bezier(.2,.8,.2,1)}
+#root .nw-qi-step.is-past{border-color:var(--line);background:#fff}
+#root .nw-qi-t{display:flex;gap:10px;align-items:flex-start;font-weight:700;line-height:1.6;color:var(--ink)}
+#root .nw-qi-tt{flex:1 1 auto;min-width:0}
+#root .nw-qi-num{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--a-600);color:#fff;font-size:.85rem;font-weight:800}
+#root .nw-qi-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;direction:ltr}
+#root .nw-qi-root{display:inline-flex;align-items:center;gap:6px;font-size:1.15rem}
+#root .nw-qi-done{display:flex;gap:8px;align-items:baseline;padding:8px 14px;border-radius:12px;background:var(--ok-50);color:var(--ok-800);border:1px solid var(--ok-200);font-weight:700;line-height:1.6}
+#root .nw-qi-done :is(.nw-m,.nw-v){color:inherit}
+#root .nw-qi-shape{display:inline-flex;align-items:center;gap:8px}
+#root .nw-qi-ico{width:28px;height:20px;flex:none}
+#root .nw-qi-graph{max-width:400px;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#root .nw-qi-hit{fill:#000;fill-opacity:0;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+#root .nw-qi-hit:focus-visible{stroke:var(--a-500);stroke-width:2;stroke-dasharray:4 3}
+#root .nw-qi-help{margin:-2px 0 0;font-size:.88rem;line-height:1.6;color:var(--ink-3);text-align:center}
+#root .nw-qi-act{display:flex;justify-content:center}
+#root .nw-qi-go{min-height:46px;min-width:120px}
+#root .nw-qi-modes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#root .nw-qi-mode{font-size:1rem}
+#root .nw-qi-mode.on :is(.nw-m,.nw-v){color:#fff}
+#root .nw-qi-ans{gap:6px;flex-wrap:nowrap}
+#root .nw-qi-n{width:60px;min-width:0;padding:0 2px}
+#root .nw-qi-signs{flex:none;display:grid;gap:4px}
+#root .nw-qi-s{width:40px;height:34px;min-width:0;min-height:0;padding:0;border-radius:10px;border:1.5px solid var(--a-200);background:#fff;color:var(--a-800);font:inherit;font-size:19px;font-weight:700;line-height:1;cursor:pointer;transition:transform 100ms ease-out,background-color 120ms ease-out;-webkit-tap-highlight-color:transparent}
+#root .nw-qi-s:active{transform:scale(.94)}
+#root .nw-qi-s.on{background:var(--a-600);border-color:var(--a-600);color:#fff}
+#root .nw-qi-x{flex:none;width:22px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:700;font-style:italic;color:var(--a-800)}
+#root .nw-qi-or{display:grid;justify-items:center;gap:6px}
+#root .nw-qi-orw{font-weight:800;color:var(--a-900)}
+@media (min-width:560px){#root .nw-qi-or{display:flex;align-items:center;justify-content:center;gap:12px}}
+@media (prefers-reduced-motion:reduce){#root .nw-qi-step{animation:none}}
 @media (max-width:480px){
   #root .nw-wk{padding:12px 10px}
   #root .nw-wk-pick{width:100%}

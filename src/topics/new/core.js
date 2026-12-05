@@ -30,6 +30,7 @@
      choices: { options: ['rich', …], correct: 0 },
        // OR several multiple-choice questions on one card (board #102), answered in any order:
      choices: [ { ask: 'rich', options: ['rich', …], correct: 0, hint?: 'rich' }, … ],
+       // OR a quadratic inequality solved step by step (board #118): quad: {…}, see ./quad-work.js
      swap: [ [ [0], [1] ] ],     // optional: answer boxes (numbered in reading order) whose
                                  // order does not matter; [[ [0,1], [2,3] ]] swaps pairs
      hint: 'rich',               // optional, shown with a wrong answer
@@ -188,7 +189,16 @@ export function validate(q) {
   richOk(q.tag, 'tag', errs); richOk(q.text, 'text', errs);
   if (!Array.isArray(q.steps) || !q.steps.length) errs.push('steps missing'); else q.steps.forEach((s, i) => richOk(s, `steps[${i}]`, errs));
   if (q.hint != null) richOk(q.hint, 'hint', errs);
-  if (!!q.rows === !!q.choices) errs.push('needs exactly one of rows / choices');
+  // quad: a quadratic inequality solved step by step on its own screen (board #118, ./QuadWork.jsx)
+  if ([q.rows, q.choices, q.quad].filter(Boolean).length !== 1) errs.push('needs exactly one of rows / choices / quad');
+  if (q.quad) {
+    const { mode, A, r1, r2, op, expr } = q.quad;
+    if (!['algebra', 'graph'].includes(mode)) errs.push('quad: unknown mode');
+    if (![A, r1, r2].every((v) => typeof v === 'number' && Number.isFinite(v)) || !A) errs.push('quad: bad numbers');
+    if (!['<', '<=', '>', '>='].includes(op)) errs.push('quad: bad sign');
+    if (mode === 'algebra' && (typeof expr !== 'string' || BAD.test(expr) || !expr.trim())) errs.push('quad: expression missing');
+    if (mode === 'graph' && !(Array.isArray(q.quad.pts) && q.quad.x && q.quad.y)) errs.push('quad: graph missing');
+  }
   if (q.choices) {
     const groups = choiceGroups(q);
     if (!groups.length) errs.push('choices: no group');

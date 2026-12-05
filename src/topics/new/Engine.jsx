@@ -7,6 +7,7 @@ import { boxesOf, emptyValue, isEmpty, checkAll, deck, choiceGroups } from './co
 import { M, Rich } from './rich';
 import { Fig } from './figs';
 import WordWork from './WordWork';
+import QuadWork from './QuadWork';
 
 /* ── Explanation ──────────────────────────────────────────────────────────── */
 function LessonItem({ it }) {
@@ -150,6 +151,9 @@ function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextPart = n
         {/* word problems (board #93): the student's own equation / helper table, then the final answer */}
         {q.work && <WordWork work={q.work} locked={over} key={q.key} />}
         {q.work && q.rows && <div className="nw-final-t">התשובה הסופית</div>}
+        {/* a quadratic inequality, step by step: mark the range on the graph, then write it (board #118) */}
+        {q.quad && <QuadWork quad={q.quad} locked={over} key={q.key}
+          onWin={() => { setWon(true); setMsg(null); onWin(); }} onMiss={() => setTries((n) => n + 1)} />}
 
         {q.rows && (
           <div className={`nw-rows${q.tableHead ? ' nw-rows--table' : ''}`}>
