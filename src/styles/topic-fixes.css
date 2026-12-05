@@ -1010,6 +1010,9 @@ html[data-page="pythagoras"] #root .py-solve .fb { margin-top: 12px; line-height
    figure's teal */
 html[data-page="pythagoras"] #root .py-same { margin-top: 6px; color: #0f766e; font-size: .95rem; line-height: 1.6; }
 html[data-page="pythagoras"] #root .py-same .qs-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 700; white-space: nowrap; }
+/* board #123 (reopened): the reason a chosen triangle cannot give x names sides ("CM = 15"); keep each one whole
+   and left-to-right inside the Hebrew line */
+html[data-page="pythagoras"] #root .fb .qs-ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-weight: 800; }
 
 /* ── quadratic equations ────────────────────────────────────────────────── */
 html[data-page="quadratic-solver"] #root .card-title { font-size: 1.15rem; font-weight: 700; color: var(--ink); line-height: 1.35; margin-bottom: 10px; }
