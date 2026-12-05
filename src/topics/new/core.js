@@ -31,6 +31,7 @@
        // OR several multiple-choice questions on one card (board #102), answered in any order:
      choices: [ { ask: 'rich', options: ['rich', …], correct: 0, hint?: 'rich' }, … ],
        // OR a quadratic inequality solved step by step (board #118): quad: {…}, see ./quad-work.js
+       // OR drag the parabola to its place (board #139): drag: { a, from, to, axis, x, y }, see ./drag-work.js
      swap: [ [ [0], [1] ] ],     // optional: answer boxes (numbered in reading order) whose
                                  // order does not matter; [[ [0,1], [2,3] ]] swaps pairs
      hint: 'rich',               // optional, shown with a wrong answer
@@ -190,7 +191,21 @@ export function validate(q) {
   if (!Array.isArray(q.steps) || !q.steps.length) errs.push('steps missing'); else q.steps.forEach((s, i) => richOk(s, `steps[${i}]`, errs));
   if (q.hint != null) richOk(q.hint, 'hint', errs);
   // quad: a quadratic inequality solved step by step on its own screen (board #118, ./QuadWork.jsx)
-  if ([q.rows, q.choices, q.quad].filter(Boolean).length !== 1) errs.push('needs exactly one of rows / choices / quad');
+  // drag: drag the parabola to its place on a grid (board #139, ./DragWork.jsx, ./drag-work.js)
+  if ([q.rows, q.choices, q.quad, q.drag].filter(Boolean).length !== 1) errs.push('needs exactly one of rows / choices / quad / drag');
+  if (q.drag) {
+    const { a, from, to, axis, x, y } = q.drag;
+    const whole = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isInteger);
+    if (typeof a !== 'number' || !Number.isFinite(a) || !a) errs.push('drag: bad a');
+    if (!whole(from) || !whole(to) || !whole(x) || !whole(y)) errs.push('drag: positions must be whole numbers');
+    else {
+      if (from[0] === to[0] && from[1] === to[1]) errs.push('drag: nothing to move');
+      if (![from, to].every(([h, k]) => h >= x[0] + 1 && h <= x[1] - 1 && k >= y[0] + 1 && k <= y[1] - 1)) errs.push('drag: a vertex is off the grid');
+      if (axis === 'y' && from[0] !== to[0]) errs.push('drag: axis y but the target is sideways');
+      if (axis === 'x' && from[1] !== to[1]) errs.push('drag: axis x but the target is up / down');
+    }
+    if (!['x', 'y', 'both'].includes(axis)) errs.push('drag: bad axis');
+  }
   if (q.quad) {
     const { mode, A, r1, r2, op, expr } = q.quad;
     if (!['algebra', 'graph'].includes(mode)) errs.push('quad: unknown mode');

@@ -8,9 +8,10 @@ import { M, Rich } from './rich';
 import { Fig } from './figs';
 import WordWork from './WordWork';
 import QuadWork from './QuadWork';
+import DragWork from './DragWork';
 
 /* ── Explanation ──────────────────────────────────────────────────────────── */
-function LessonItem({ it }) {
+export function LessonItem({ it }) {
   if (typeof it === 'string') return <p className="nw-p"><Rich text={it} /></p>;
   if (it.f != null) return <div className="nw-formula"><M s={it.f} /></div>;
   if (it.list) return <ul className="nw-list">{it.list.map((s, i) => <li key={i}><Rich text={s} /></li>)}</ul>;
@@ -72,7 +73,7 @@ function Steps({ q }) {
 /* the practice parts of a chapter (board #105): one step each, the open one stands out, a part with
    solved exercises gets a ✓. It sits above the question card (not inside it), so the admin snapshot of a
    question leaves it out */
-function Parts({ parts, part, counts, onPick }) {
+export function Parts({ parts, part, counts, onPick }) {
   return (
     <nav className="nw-parts" aria-label="חלקי התרגול">
       {parts.map((p, i) => (
@@ -85,8 +86,11 @@ function Parts({ parts, part, counts, onPick }) {
   );
 }
 
-function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextPart = null, nextName = '' }) {
+/* cardScroll: a new exercise brings its own card into view (a chapter whose explanation sits above the
+   practice on the same page, board #139) instead of going to the top of the page */
+export function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextPart = null, nextName = '', cardScroll = false }) {
   const next = useRef(null);
+  const cardRef = useRef(null);
   if (!next.current) next.current = deck(ch, Math.random, part);
   const [q, setQ] = useState(() => next.current());
   const boxes = boxesOf(q);
@@ -104,7 +108,10 @@ function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextPart = n
     const n = next.current(); const bs = boxesOf(n);
     setQ(n); setVals(bs.map(emptyValue)); setOk(bs.map(() => false)); setPicked([]); setGotIt([]);
     setWon(false); setMsg(null); setTries(0); setShown(false);
-    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    try {
+      if (cardScroll && cardRef.current) { if (cardRef.current.getBoundingClientRect().top < 0) cardRef.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (e) {}
   }
   function type(i, v, part) {
     setVals((vs) => vs.map((old, k) => (k !== i ? old : part == null ? v : old.map((o, p) => (p === part ? v : o)))));
@@ -141,7 +148,7 @@ function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextPart = n
   const onKey = (e) => { if (e.key === 'Enter') { e.preventDefault(); verify(); } };
   return (
     <>
-      <div className="card nw-card" key={q.key}>
+      <div className="card nw-card" key={q.key} ref={cardRef}>
         <div className="nw-top">
           <span className="card-t nw-tag">{q.tag}</span>
           {count > 0 && <span className="nw-count">{count === 1 ? 'פתרתם תרגיל אחד' : `פתרתם ${count} תרגילים`}</span>}
@@ -153,6 +160,9 @@ function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextPart = n
         {q.work && q.rows && <div className="nw-final-t">התשובה הסופית</div>}
         {/* a quadratic inequality, step by step: mark the range on the graph, then write it (board #118) */}
         {q.quad && <QuadWork quad={q.quad} locked={over} key={q.key}
+          onWin={() => { setWon(true); setMsg(null); onWin(); }} onMiss={() => setTries((n) => n + 1)} />}
+        {/* drag the parabola to its place (board #139) */}
+        {q.drag && <DragWork drag={q.drag} locked={over} reveal={shown} key={q.key}
           onWin={() => { setWon(true); setMsg(null); onWin(); }} onMiss={() => setTries((n) => n + 1)} />}
 
         {q.rows && (

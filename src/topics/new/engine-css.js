@@ -278,6 +278,53 @@ export const NW_CSS = `/* ── math ── */
 @media (prefers-reduced-motion:reduce){#root .nw-coin-res{animation:none}#root .nw-coin-fill{transition:none}}
 @media (max-width:480px){#root .nw-coin{padding:12px 10px}#root .nw-coin-side>.nw-m{font-size:1.25rem}#root .nw-coin-hist :is(th,td){padding:6px 6px;font-size:.85rem}}
 
+/* ── sub-chapters (board #139, ./SubFlow.jsx): the solids layout (sc-tabs, sc-sec, sc-next in topic-fixes.css) ── */
+#root .nw-subflow>.sc-flow{padding:22px 18px 26px}
+#root .nw-sub-title{margin-bottom:14px}
+#root .nw-subflow .sc-tabs{margin-bottom:14px}
+#root .nw-jump-row{display:flex;justify-content:flex-end;margin:-6px 0 8px}
+#root .nw-jump{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:0;border-radius:999px;background:transparent;color:var(--a-700);font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 160ms ease-out}
+#root .nw-jump:active{background:var(--a-50)}
+@media (hover:hover) and (pointer:fine){#root .nw-jump:hover{background:var(--a-50)}}
+#root .nw-explain{display:grid;gap:12px}
+#root .nw-explain-part{display:grid;gap:12px}
+#root .nw-explain-part+.nw-explain-part{margin-top:8px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--a-200) 70%,transparent)}
+#root .nw-explain-t{font-weight:800;font-size:1.02rem;color:var(--a-900)}
+#root .nw-explain .nw-p{font-size:1.02rem;line-height:1.8;color:var(--ink-2);margin:0}
+#root .nw-explain .nw-formula{background:#fff;box-shadow:inset 0 0 0 1px var(--a-100)}
+#root .nw-explain .nw-figbox{background:#fff;border-radius:14px;padding:8px 6px 10px}
+#root .nw-exs{display:grid;gap:14px}
+#root .nw-subflow .nw-ex{background:var(--surface,#fff);box-shadow:inset 0 0 0 1px var(--line);padding:14px 14px 16px;border-radius:16px}
+#root .nw-subflow .nw-ex .nw-figbox{margin:10px 0 2px}
+#root .nw-subflow .nw-practice-sec{scroll-margin-top:84px}
+#root .nw-subflow .nw-practice-sec .nw-card{scroll-margin-top:84px;box-shadow:inset 0 0 0 1.5px var(--a-200);border-radius:18px;padding:18px 14px 16px;margin-bottom:12px}
+#root .nw-subflow .nw-practice-sec .nw-parts{margin-bottom:12px}
+@media (min-width:700px){#root .nw-subflow .nw-exs,#root .nw-subflow .nw-explain{max-width:none}}
+@media (max-width:480px){#root .nw-subflow>.sc-flow{padding:18px 12px 22px}#root .nw-subflow .nw-practice-sec .nw-card{padding:16px 10px 14px}}
+
+/* ── drag the parabola (board #139, ./DragWork.jsx) ── */
+#root .nw-dg{display:grid;gap:12px;margin-top:14px}
+#root .nw-dg-stage{width:100%;max-width:440px;margin-inline:auto;padding:6px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow 160ms ease-out}
+#root .nw-dg-stage.is-drag{box-shadow:inset 0 0 0 2px var(--a-300),0 10px 24px -18px var(--a-700)}
+#root .nw-dg-svg{display:block;width:100%;height:auto;max-width:none;margin:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#root .nw-dg-hit{cursor:grab;touch-action:none;pointer-events:stroke}
+#root .nw-dg-handle{pointer-events:all;outline:none}
+#root .nw-dg-handle:focus-visible{stroke:var(--a-500);stroke-width:2;stroke-opacity:1;stroke-dasharray:4 3}
+#root .nw-dg-stage.is-drag .nw-dg-hit{cursor:grabbing}
+#root .nw-dg-stage:not(.is-drag) .nw-dg-move,#root .nw-dg-stage:not(.is-drag) .nw-dg-tag{transition:transform 240ms cubic-bezier(.2,.9,.25,1.15)}
+#root .nw-dg-curve{transition:stroke-width 120ms ease-out,stroke 220ms ease-out}
+#root .nw-dg-rail{stroke:var(--a-300);stroke-width:2.5;stroke-dasharray:1 7;stroke-linecap:round}
+#root .nw-dg-pulse{transform-box:fill-box;transform-origin:center;animation:nw-dg-pulse 1.7s ease-out infinite;pointer-events:none}
+@keyframes nw-dg-pulse{0%{transform:scale(.45);opacity:.32}100%{transform:scale(1.5);opacity:0}}
+#root .nw-dg-help{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px 0 0;font-size:.9rem;line-height:1.5;color:var(--ink-3);text-align:center}
+#root .nw-dg-ico{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a-50);color:var(--a-700);font-size:.95rem;font-weight:700;flex:none}
+#root .nw-dg-tag{pointer-events:none}
+#root .nw-dg-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#root .nw-dg-go{min-height:48px;min-width:132px}
+#root .nw-dg-reset{min-height:48px}
+#root .nw-dg-reset:disabled{opacity:.45}
+@media (prefers-reduced-motion:reduce){#root .nw-dg-pulse{animation:none}#root .nw-dg-stage .nw-dg-move,#root .nw-dg-stage .nw-dg-tag{transition:none!important}}
+
 @media (max-width:480px){
   #root .nw-choices{grid-template-columns:1fr}
   #root .nw-table :is(th,td){padding:7px 9px;font-size:.95rem}
