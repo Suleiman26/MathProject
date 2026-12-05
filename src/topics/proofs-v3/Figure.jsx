@@ -25,6 +25,18 @@ export function idOf(fig, kind, part) {
 /** The drawing marks of a list of claims (a question's drawing). */
 export const marksOfClaims = (fig, claims) => marksFor({ fig, facts: claims, rows: [] }, []);
 
+/** Does the polygon `outer` (corner names) hold every corner of `inner` (on its sides or inside) — or the point `pt`? Layout pixels. */
+function holds(L, outer, inner, pt = null) {
+  const O = outer.map((q) => L.pts[q]);
+  if (O.some((x) => !x) || outer.length < 3) return false;
+  const inPoly = (p) => {
+    let s = 0;
+    for (let i = 0; i < O.length; i++) { const a = O[i], b = O[(i + 1) % O.length], c = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]); if (Math.abs(c) < 1e-6 * (1 + Math.hypot(b[0] - a[0], b[1] - a[1]) ** 2)) continue; if (s && Math.sign(c) !== s) return false; s = Math.sign(c); }
+    return true;
+  };
+  if (pt) return inPoly(pt);
+  return inner.length >= 3 && inner.every((q) => L.pts[q] && inPoly(L.pts[q])) && [...inner].sort().join('') !== [...outer].sort().join('');
+}
 /** Where a number sits: inside its angle (further out when the angle is narrow), or beside its side (away from the
     drawing's middle). → { x, y, arc? } in the layout's pixels. */
 function valuePlace(L, fig, v) {
@@ -119,6 +131,29 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
     const room = (s) => Math.min(...obst.map((q) => Math.hypot(q[0] - s.x, q[1] - s.y)));
     return spots.find((s) => room(s) >= 16) || spots.reduce((m, s) => (room(s) > room(m) ? s : m));
   }
+  // a free spot for a label of half-width hw outside the polygon `part`: away from every letter, point, side and the other
+  // numbers (their own places), as near the polygon as that allows
+  function freeSpot(part, hw, others) {
+    const obst = [...L.labels.map((l) => [l.x, l.y]), ...Object.values(L.pts)];
+    for (const g of L.segs) { const n = Math.ceil(Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]) / 4); for (let k = 0; k <= n; k++) obst.push([g.a[0] + (g.b[0] - g.a[0]) * k / n, g.a[1] + (g.b[1] - g.a[1]) * k / n]); }
+    for (const w of others) {
+      let q = valuePlace(L, fig, w);
+      const ls = w.kind === 'seg' ? longSide(w.part) : null;
+      if (ls) q = clearOfLetters(ls);
+      if (q) { const h = String(w.text || '').length * 3.7; for (let dx = -h; dx <= h; dx += 4) obst.push([q.x + dx, q.y]); }
+    }
+    const P = part.map((q) => L.pts[q]), c = [P.reduce((a, x) => a + x[0] / P.length, 0), P.reduce((a, x) => a + x[1] / P.length, 0)];
+    const room = (x, y) => Math.min(...obst.map((o) => Math.hypot(Math.max(0, Math.abs(o[0] - x) - hw), Math.max(0, Math.abs(o[1] - y) - 7))));
+    let best = null;
+    for (let x = hw + 6; x <= W - hw - 6; x += 6) for (let y = 12; y <= H - 10; y += 6) {
+      if (holds(L, part, null, [x, y])) continue;
+      const r = room(x, y);
+      const score = Math.min(r, 16) * 10 - Math.hypot(x - c[0], y - c[1]) * 0.15;
+      if (!best || score > best.score) best = { x, y, score };
+    }
+    return best ? { x: best.x, y: best.y } : { x: c[0], y: c[1] };
+  }
+
   // equal-ticks whose middle is a crossing (two diagonals that cut each other there, "KL = CM"): moved a fifth of the
   // side along it, so two tick groups never meet in an asterisk (check 3 g9d #18)
   function tickShift(part) {
@@ -183,6 +218,12 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
       {values.map((v, i) => {
         let at = valuePlace(L, fig, v);
         if (!at) return null;
+        // an area that holds another area of the question (S△ABC = 150 around the "?" of △BCD): its middle is inside the
+        // smaller shape, so its number goes outside the shape, with the shape's name, in the clearest free spot near it
+        // (final check g9 S4)
+        const big = v.kind === 'area' && values.some((w) => w !== v && w.kind === 'area' && holds(L, v.part, w.part));
+        const shown = big ? `S△${v.part.join('')} = ${String(v.text).replace(/^S = /, '')}` : v.text;
+        if (big) at = freeSpot(v.part, shown.length * 3.7, values.filter((w) => w !== v));
         // a whole side with a point on it (AB over D): the number sits beside a thin line along the WHOLE side, so it
         // never reads as the length of the piece AD
         const ls = v.kind === 'seg' ? longSide(v.part) : null;
@@ -192,7 +233,7 @@ export default function Figure({ fig, marks = [], focus = [], tap = null, select
             {ls && <path className="pv3-mk-dim" d={`M${r1(ls.a[0] + ls.off[0] - ls.n[0] * 3)} ${r1(ls.a[1] + ls.off[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}M${r1(ls.a[0] + ls.off[0])} ${r1(ls.a[1] + ls.off[1])}L${r1(ls.b[0] + ls.off[0])} ${r1(ls.b[1] + ls.off[1])}M${r1(ls.b[0] + ls.off[0] - ls.n[0] * 3)} ${r1(ls.b[1] + ls.off[1] - ls.n[1] * 3)}l${r1(ls.n[0] * 6)} ${r1(ls.n[1] * 6)}`} />}
             {at.arc && <path className="pv3-val-arc" d={at.arc} />}
             {at.leader && <line className="pv3-mk-dim" x1={r1(at.leader[0])} y1={r1(at.leader[1])} x2={r1(at.leader[2])} y2={r1(at.leader[3])} />}
-            <text x={r1(at.x)} y={r1(at.y)} dy=".36em" direction="ltr">{v.text}</text>
+            <text x={r1(at.x)} y={r1(at.y)} dy=".36em" direction="ltr">{shown}</text>
           </g>
         );
       })}

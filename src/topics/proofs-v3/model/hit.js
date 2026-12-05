@@ -61,6 +61,11 @@ export function segsAt(L, p) {
   if (!c.length) return [];
   c.sort((x, y) => x.d - y.d || x.l - y.l);
   const close = c.filter((x) => x.d <= c[0].d + SEG_CLEAR).sort((x, y) => x.d - y.d || x.l - y.l);
+  // a crossing (the diagonals cut each other at their middles): every whole segment through the tap first, then the
+  // pieces — the tapped diagonal is never left out (final check g9 S1: "AO / AC / OD" had no BD)
+  const inside = (x, y) => y !== x && y.l > x.l + 1 && distSeg(x.g.a, y.g.a, y.g.b).d < 1 && distSeg(x.g.b, y.g.a, y.g.b).d < 1;
+  const wholes = close.filter((x) => !close.some((y) => inside(x, y)));
+  if (wholes.some((x) => !close.slice(0, 3).includes(x))) return [...wholes, ...close.filter((x) => !wholes.includes(x))].slice(0, 6).map((x) => ({ kind: 'seg', seg: x.g }));
   return close.slice(0, 3).map((x) => ({ kind: 'seg', seg: x.g }));
 }
 

@@ -9,6 +9,7 @@ import { justifies } from './logic.js';
 import { rowsOf, freeClaim, planChoicesOf, planAccepts } from './problem.js';
 import { classifyReason } from './mistakes.js';
 import { examParts } from './calc.js';
+import { segsAt } from './hit.js';
 import { BUILT, R } from '../content/index.js';
 
 const ch = (id) => BUILT.find((c) => c.id === id);
@@ -158,6 +159,18 @@ test('g8 S2 + S3: no "רואים בציור" group; every wrong choice of a grad
   }
   const p6 = ch('g8-intro').lessons[0].pick.find((q) => q.id === 'gg-p6');
   assert.match(p6.wrongText[0], /לא נימוק/);
+});
+
+test('g9 S1: a tap at the diagonals\' crossing offers both whole diagonals (and the halves)', () => {
+  const P = { A: [0, 100], C: [200, 100], B: [100, 0], D: [100, 200], O: [100, 100] };
+  const S = (n) => ({ n, id: n, a: P[n[0]], b: P[n[1]] });
+  const L = { segs: ['AB', 'BC', 'CD', 'DA', 'AO', 'OC', 'BO', 'OD', 'AC', 'BD'].map(S) };
+  const got = segsAt(L, [101, 100]).map((x) => x.seg.n);
+  assert.ok(got.includes('AC') && got.includes('BD'), got.join(' / '));
+  assert.ok(got.length <= 6);
+  // a plain side with a point on it keeps the short list (piece first, then the whole)
+  const L2 = { segs: [S('AO'), S('OC'), S('AC'), S('AB')] };
+  assert.deepEqual(segsAt(L2, [50, 101]).map((x) => x.seg.n), ['AO', 'AC']);
 });
 
 test('g9 S3: "איזה משפט?" shows exactly one right choice (ch.4 offered 2 of 3)', () => {
