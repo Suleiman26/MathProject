@@ -1244,6 +1244,31 @@ html[data-page="quadrilaterals"] #root .sc-pfacts li::before {
   html[data-page="quadrilaterals"] #root .sc-poster { padding: 26px 28px 24px; max-width: 560px; margin-inline: auto; }
   html[data-page="quadrilaterals"] #root .sc-example, html[data-page="quadrilaterals"] #root .sc-sec > .step-card { max-width: 560px; margin-inline: auto; }
 }
+/* chapter 0 "מהו מרובע" (fixes board #127): what a quadrilateral is → angle sum → the special ones */
+html[data-page="quadrilaterals"] #root .qi-card .quad-wrap { margin: 12px 0 0; }
+html[data-page="quadrilaterals"] #root .qi-note { margin: 8px 0 0; text-align: start; font-size: .95rem; line-height: 1.7; color: var(--ink-2, #4f4d48); }
+html[data-page="quadrilaterals"] #root .qi-note b { color: var(--a-800); }
+html[data-page="quadrilaterals"] #root .qi-sub { margin: 20px 0 10px; text-align: start; font-size: .95rem; font-weight: 700; color: var(--a-800); }
+html[data-page="quadrilaterals"] #root .qi-card .ex-math { direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-size: clamp(.85rem, 4.1vw, 1.15rem); }
+html[data-page="quadrilaterals"] #root .qi-list { display: grid; gap: 2px; margin: 12px 0 0; }
+html[data-page="quadrilaterals"] #root .qi-item {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 10px;
+  border: 0; border-radius: 16px; background: transparent; cursor: pointer; font: inherit; text-align: start; color: inherit;
+  transition: background-color .2s ease, transform .15s ease;
+}
+html[data-page="quadrilaterals"] #root .qi-item { position: relative; }
+html[data-page="quadrilaterals"] #root .qi-item + .qi-item::before { content: ""; position: absolute; top: -1px; inset-inline: 12px; height: 1px; background: var(--line, #e7e5e0); }
+html[data-page="quadrilaterals"] #root .qi-item:active { transform: scale(.985); background: var(--a-50); }
+@media (hover: hover) and (pointer: fine) { html[data-page="quadrilaterals"] #root .qi-item:hover { background: var(--a-50); } }
+html[data-page="quadrilaterals"] #root .qi-mini { width: 52px; height: 44px; flex: none; overflow: visible; }
+html[data-page="quadrilaterals"] #root .qi-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+html[data-page="quadrilaterals"] #root .qi-name { font-size: 1.02rem; font-weight: 700; color: var(--ink, #1c1b19); }
+html[data-page="quadrilaterals"] #root .qi-what { font-size: .9rem; line-height: 1.45; color: var(--ink-3, #7a776f); }
+html[data-page="quadrilaterals"] #root .qi-go { flex: none; font-size: 1.1rem; font-weight: 700; color: var(--a-600); }
+@media (min-width: 700px) {
+  html[data-page="quadrilaterals"] #root .qi-card .sc-explain, html[data-page="quadrilaterals"] #root .qi-note,
+  html[data-page="quadrilaterals"] #root .qi-sub, html[data-page="quadrilaterals"] #root .qi-list { max-width: 560px; margin-inline: auto; }
+}
 
 /* ── ratio & percent ────────────────────────────────────────────────────── */
 html[data-page="ratio-percent"] #root .ans-row .frac input { min-width: 64px; width: 64px !important; height: 48px; font-size: 1.2rem !important; font-weight: 700; }

@@ -1321,11 +1321,42 @@ function Ch5Trapezoid(){
   </div>;
 }
 
+/* ═══════════════════ Shapes built from their angles (fixes board #127, #128) ═══════════════════
+   The drawing is computed from the numbers, so the angles you see are the angles you read. */
+// fit the points into the 300×270 drawing (same shape, scaled and centred)
+function fitVerts(raw, boxW, boxH, cx=150, cy=135){
+  const ks=Object.keys(raw);
+  const xs=ks.map(k=>raw[k].x), ys=ks.map(k=>raw[k].y);
+  const x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+  const s=Math.min(boxW/((x1-x0)||1), boxH/((y1-y0)||1));
+  const out={}; ks.forEach(k=>{out[k]={x:Math.round((cx+(raw[k].x-(x0+x1)/2)*s)*10)/10, y:Math.round((cy+(raw[k].y-(y0+y1)/2)*s)*10)/10};});
+  return out;
+}
+// kite T-R-B-L, main diagonal TB upright: angle T at the top, B at the bottom, R = L = (360° − T − B) / 2
+function kiteVerts(T,B){
+  const r=Math.PI/180, cT=1/Math.tan(T*r/2), cB=1/Math.tan(B*r/2);
+  const w=1/(cT+cB), y=w*cT;
+  return fitVerts({T:{x:0,y:0},R:{x:w,y},B:{x:0,y:1},L:{x:-w,y}},190,190);
+}
+// quadrilateral A-B-C-D (clockwise on screen) with the angles ang=[A,B,C,D]; AB and BC have the lengths
+// l1 and l2, CD and DA are whatever closes the shape (null when it can't close)
+function quadVerts(ang, l1, l2, tilt=0){
+  const r=Math.PI/180; let th=90+tilt;
+  const dirs=[th]; for(let i=1;i<4;i++){th+=180-ang[i];dirs.push(th);}
+  const u=dirs.map(d=>({x:Math.cos(d*r),y:Math.sin(d*r)}));
+  const px=-(l1*u[0].x+l2*u[1].x), py=-(l1*u[0].y+l2*u[1].y);
+  const det=u[2].x*u[3].y-u[2].y*u[3].x; if(Math.abs(det)<1e-9) return null;
+  const l3=(px*u[3].y-py*u[3].x)/det, l4=(u[2].x*py-u[2].y*px)/det;
+  if(!(l3>0&&l4>0)) return null;
+  const A={x:0,y:0}, B={x:l1*u[0].x,y:l1*u[0].y}, C={x:B.x+l2*u[1].x,y:B.y+l2*u[1].y}, D={x:C.x+l3*u[2].x,y:C.y+l3*u[2].y};
+  return {verts:fitVerts({A,B,C,D},210,180), sides:[l1,l2,l3,l4]};
+}
+
 /* ═══════════════════ KITE ═══════════════════ */
 const KT_VERTS={T:{x:150,y:40},R:{x:210,y:120},B:{x:150,y:230},L:{x:90,y:120}};
 const KT_ORDER=['T','R','B','L'];
-function KiteShape({highlight,onPart,angleLabels={},sideLabels={},noDiag=false,extra}){
-  return <QuadBase verts={KT_VERTS} order={KT_ORDER} highlight={highlight} onPart={onPart}
+function KiteShape({highlight,onPart,angleLabels={},sideLabels={},noDiag=false,extra,verts=KT_VERTS}){
+  return <QuadBase verts={verts} order={KT_ORDER} highlight={highlight} onPart={onPart}
     sideLabels={sideLabels} angleLabels={angleLabels}
     ticks={{TR:1,LT:1,RB:2,BL:2}} parallelArrows={{}} rightAngleAt={[]}
     diagonals={noDiag?[]:[['T','B'],['L','R']]} letterOut extra={extra}/>;
@@ -1357,17 +1388,26 @@ function genKiteSide(){
     given:`שטח S = ${S}, אלכסון d₁ = ${d1}`,
     visual:<KiteShape/>};
 }
+// fixes board #128: the angles always belong to a real kite (R = L, the angles between the
+// unequal sides) and the kite is drawn from them, so every question has its own shape
 function genKiteAngle(){
-  let a1,a2,a3,a4;
-  for(let i=0;i<200;i++){
-    a1=pick(ANGLES); a2=pick(ANGLES); a3=pick(ANGLES);
-    a4=360-a1-a2-a3;
-    if(a4>10&&a4<170) break;
+  let T=90,B=50,x=110;
+  for(let i=0;i<500;i++){
+    const t=5*randInt(8,30), b=5*randInt(7,30), y=(360-t-b)/2;   // T 40°…150°, B 35°…150°
+    if(y%5!==0 || y<55 || y>140 || Math.abs(t-b)<20) continue;
+    // a readable kite: R and L not squeezed against T or B, not a needle and not a flat strip
+    const cT=1/Math.tan(t*Math.PI/360), cB=1/Math.tan(b*Math.PI/360), w=1/(cT+cB), yR=w*cT;
+    if(yR<0.22||yR>0.78||2*w<0.45||2*w>1.7) continue;
+    T=t;B=b;x=y;break;
   }
-  return {answer:a4,
-    given:`שלוש זוויות: ${a1}°, ${a2}°, ${a3}°`,
-    formula:'סכום זוויות מרובע = 360°', askLabel:'הזווית הרביעית =',
-    visual:<KiteShape noDiag angleLabels={{T:a1+'°',R:a2+'°',B:a3+'°',L:'?'}}/>};
+  const ang={T,R:x,B,L:x};
+  const hid=pick(KT_ORDER);
+  const shown=KT_ORDER.filter(k=>k!==hid);
+  const labels={}; KT_ORDER.forEach(k=>{labels[k]=k===hid?'?':ang[k]+'°';});
+  return {answer:ang[hid],
+    given:<>{shown.map((k,i)=><React.Fragment key={k}>{i>0&&', '}זווית <bdi>{k} = {ang[k]}°</bdi></React.Fragment>)}</>,
+    formula:'סכום זוויות מרובע = 360°', askLabel:`זווית ${hid} =`,
+    visual:<KiteShape noDiag verts={kiteVerts(T,B)} onPart={()=>{}} angleLabels={labels}/>};
 }
 function KiteAreaSVG(){
   const {T,R,B,L}=KT_VERTS; const M={x:T.x,y:R.y};
@@ -1405,11 +1445,12 @@ const KITE_SUBS=[
   {tab:'זווית',
     explain:<>סכום הזוויות בכל מרובע הוא <b>360°</b>, וגם בדלתון. כשנתונות שלוש זוויות, מחברים אותן ומחסרים את הסכום מ-360°.</>,
     formula:<>T + R + B + L = 360°</>,
-    example:{visual:<KiteShape noDiag angleLabels={{T:'90°',R:'110°',B:'50°',L:'?'}}/>,
+    example:{visual:<KiteShape noDiag verts={kiteVerts(90,50)} angleLabels={{T:'90°',R:'110°',B:'50°',L:'?'}}/>,
       given:<>נתון דלתון שבו שלוש זוויות: 90°, 110° ו-50°. נמצא את הזווית הרביעית.</>,
       steps:[
         {text:<>מחברים את שלוש הזוויות הנתונות.</>, math:<>90° + 110° + 50° = 250°</>},
         {text:<>מחסרים את הסכום מ-360°.</>, math:<>L = 360° − 250° = 110°</>},
+        {text:<>בודקים: בדלתון הזוויות R ו-L (שבין הצלעות הלא-שוות) שוות זו לזו — ואכן שתיהן 110°.</>, math:<>L = R = 110° ✓</>},
       ]},
     practice:<NumericQuestion title="זווית (הרביעית)" genFn={genKiteAngle}/>},
   {tab:'שטח',
@@ -1466,19 +1507,124 @@ function Ch6Kite(){
   </div>;
 }
 
+/* ═══════════════════ INTRO: what is a quadrilateral (fixes board #127) ═══════════════════ */
+const GQ_ORDER=['A','B','C','D'];
+const GQ_ANG=[70,135,100,55];
+const GQ=quadVerts(GQ_ANG,1.15,1,-6).verts;
+const GQ_LABELS={A:'70°',B:'135°',C:'100°',D:'55°'};
+function GeneralQuad({angleLabels={},diag=false}){
+  return <QuadBase verts={GQ} order={GQ_ORDER} onPart={()=>{}} angleLabels={angleLabels} letterOut
+    diagonals={diag?[['B','D']]:[]}
+    extra={diag?<><Tri pts={[GQ.A,GQ.B,GQ.D]}/><Tri pts={[GQ.B,GQ.C,GQ.D]} fill="#ffedd5"/>
+      <line x1={GQ.B.x} y1={GQ.B.y} x2={GQ.D.x} y2={GQ.D.y} stroke="#7c3aed" strokeWidth={2.5} strokeDasharray="6,4"/></>:null}/>;
+}
+// a general quadrilateral for practice: no right angle, no parallel sides, no equal opposite angles
+function genQuadAngle(){
+  let g=GQ_ANG, verts=GQ;
+  for(let t=0;t<800;t++){
+    const a=[5*randInt(10,30),5*randInt(10,30),5*randInt(10,30)];   // 50°…150°
+    const d=360-a[0]-a[1]-a[2]; const c=[...a,d];
+    if(d<50||d>150) continue;
+    let ok=Math.abs(c[0]-c[2])>=10&&Math.abs(c[1]-c[3])>=10;
+    for(let i=0;i<4;i++){ if(Math.abs(c[i]+c[(i+1)%4]-180)<15||Math.abs(c[i]-90)<10) ok=false; }
+    if(!ok) continue;
+    const q=quadVerts(c,0.8+Math.random()*0.5,0.8+Math.random()*0.5,randInt(-12,12));
+    if(!q||Math.max(...q.sides)/Math.min(...q.sides)>2.2) continue;
+    // not a thin sliver: the angle numbers need room inside
+    const vs=Object.values(q.verts), bw=Math.max(...vs.map(v=>v.x))-Math.min(...vs.map(v=>v.x)), bh=Math.max(...vs.map(v=>v.y))-Math.min(...vs.map(v=>v.y));
+    if(bw/bh<0.75||bw/bh>1.6) continue;
+    g=c; verts=q.verts; break;
+  }
+  const hid=randInt(0,3), K=GQ_ORDER;
+  const labels={}; K.forEach((k,i)=>{labels[k]=i===hid?'?':g[i]+'°';});
+  const shown=K.filter((_,i)=>i!==hid);
+  return {answer:g[hid],
+    given:<>{shown.map((k,i)=><React.Fragment key={k}>{i>0&&', '}זווית <bdi>{k} = {g[K.indexOf(k)]}°</bdi></React.Fragment>)}</>,
+    formula:'סכום זוויות מרובע = 360°', askLabel:`זווית ${K[hid]} =`,
+    visual:<QuadBase verts={verts} order={K} onPart={()=>{}} angleLabels={labels} letterOut/>};
+}
+function MiniQuad({verts,order}){
+  const pts=order.map(k=>verts[k]);
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+  const x0=Math.min(...xs)-4, y0=Math.min(...ys)-4, w=Math.max(...xs)-x0+4, h=Math.max(...ys)-y0+4;
+  return <svg className="qi-mini" viewBox={`${x0} ${y0} ${w} ${h}`} aria-hidden="true">
+    <polygon points={pts.map(p=>`${p.x},${p.y}`).join(' ')} fill="#eef2ff" stroke="#334155" strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
+  </svg>;
+}
+const SPECIAL_QUADS=[
+  {ch:1, name:'ריבוע', verts:SQ_VERTS, order:SQ_ORDER, what:'4 צלעות שוות ו-4 זוויות ישרות'},
+  {ch:2, name:'מלבן', verts:RC_VERTS, order:RC_ORDER, what:'4 זוויות ישרות, וצלעות נגדיות שוות'},
+  {ch:3, name:'מעוין', verts:RH_VERTS, order:RH_ORDER, what:'4 צלעות שוות'},
+  {ch:4, name:'מקבילית', verts:PG_VERTS, order:PG_ORDER, what:'שני זוגות של צלעות נגדיות מקבילות'},
+  {ch:5, name:'טרפז', verts:TG_VERTS, order:T_ORDER, what:'זוג אחד של צלעות מקבילות'},
+  {ch:6, name:'דלתון', verts:KT_VERTS, order:KT_ORDER, what:'שני זוגות של צלעות סמוכות שוות'},
+];
+function Ch0Intro({go}){
+  return <div className="content">
+    <div className="card sc-card qi-card">
+      <div className="card-t">מהו מרובע?</div>
+      <div className="sc-sec">
+        <div className="sc-h"><span className="sc-n">1</span>מצולע עם 4 צלעות</div>
+        <div className="sc-explain"><b>מרובע</b> הוא מצולע שיש לו <b>4 צלעות</b>. לכן יש לו גם 4 קודקודים ו-4 זוויות. קוראים למרובע לפי הקודקודים שלו, לפי הסדר — למשל המרובע ABCD.</div>
+        <div className="quad-wrap"><GeneralQuad/></div>
+        <p className="qi-note">זהו מרובע <b>כללי</b>: הצלעות שלו לא שוות זו לזו, אין בו צלעות מקבילות ואין בו זווית ישרה. אין לו שום תכונה מיוחדת — ובכל זאת הוא מרובע.</p>
+      </div>
+      <div className="sc-sec">
+        <div className="sc-h"><span className="sc-n">2</span>סכום הזוויות במרובע</div>
+        <div className="sc-explain">בכל מרובע, מיוחד או כללי, <b>סכום ארבע הזוויות הוא 360°</b>. למה? אלכסון מחלק את המרובע לשני משולשים, ובכל משולש סכום הזוויות הוא 180°.</div>
+        <div className="formula-box"><span dir="ltr" className="sc-ltr">A + B + C + D = 360°</span></div>
+        <div className="qi-sub">דוגמה פתורה</div>
+        <div className="sc-example ex-card">
+          <div className="quad-wrap"><GeneralQuad diag angleLabels={GQ_LABELS}/></div>
+          <ol className="ex-steps">
+            <li className="ex-step"><div className="ex-text">האלכסון BD מחלק את המרובע לשני משולשים: ABD ו-BCD. בכל אחד מהם סכום הזוויות הוא 180°.</div>
+              <div className="formula-box ex-math">180° + 180° = 360°</div></li>
+            <li className="ex-step"><div className="ex-text">בודקים במרובע שלנו: מחברים את ארבע הזוויות.</div>
+              <div className="formula-box ex-math">70° + 135° + 100° + 55° = 360° ✓</div></li>
+          </ol>
+        </div>
+        <div className="qi-sub">עכשיו תורך — תרגול</div>
+        <NumericQuestion title="זווית (הרביעית)" genFn={genQuadAngle}/>
+      </div>
+      <div className="sc-sec">
+        <div className="sc-h"><span className="sc-n">3</span>מרובעים מיוחדים</div>
+        <div className="sc-explain">יש מרובעים שיש להם <b>תכונות מיוחדות</b>: צלעות שוות, צלעות מקבילות או זוויות ישרות. בזכות התכונות האלה קל יותר למצוא בהם זוויות, היקף ושטח. בכל פרק נכיר מרובע מיוחד אחד:</div>
+        <div className="qi-list">
+          {SPECIAL_QUADS.map(q=>(
+            <button key={q.ch} className="qi-item" onClick={()=>go(q.ch)}>
+              <MiniQuad verts={q.verts} order={q.order}/>
+              <span className="qi-txt"><span className="qi-name">{q.ch}. {q.name}</span><span className="qi-what">{q.what}</span></span>
+              <span className="qi-go" aria-hidden="true">←</span>
+            </button>
+          ))}
+        </div>
+        <div className="sc-next"><button className="sc-next-btn" onClick={()=>go(1)}>מתחילים: 1. ריבוע ←</button></div>
+      </div>
+    </div>
+  </div>;
+}
+
 /* ═══════════════════ App root ═══════════════════ */
 function App(){
-  const [ch,setCh]=useState(1);
-  const labels=['ריבוע','מלבן','מעוין','מקבילית','טרפז','דלתון'];
+  const [ch,setCh]=useState(0);
+  const labels=['מהו מרובע','ריבוע','מלבן','מעוין','מקבילית','טרפז','דלתון'];
+  // open a chapter from the intro the same way its button does, then go to the top
+  const go=(n)=>{
+    const b=document.querySelectorAll('.ch-btns .ch-btn')[n];
+    if(b) b.click(); else setCh(n);
+    // after the button's own "keep me in view" scroll, so Safari doesn't stop halfway
+    setTimeout(()=>window.scrollTo(0,0),80);
+  };
   return (
     <div>
       <div className="hdr">
         <div className="hdr-title">📐 מרובעים — כיתות ז׳-ח׳</div>
         <div className="ch-btns">
-          {labels.map((l,i)=><button key={i} className={`ch-btn ${ch===i+1?'active':''}`} onClick={()=>setCh(i+1)}>{i+1}. {l}</button>)}
+          {labels.map((l,i)=><button key={i} className={`ch-btn ${ch===i?'active':''}`} onClick={()=>setCh(i)}>{i}. {l}</button>)}
         </div>
       </div>
-      {ch===1?<Ch1Square key="c1"/>
+      {ch===0?<Ch0Intro key="c0" go={go}/>
+        :ch===1?<Ch1Square key="c1"/>
         :ch===2?<Ch2Rectangle key="c2"/>
         :ch===3?<Ch3Rhombus key="c3"/>
         :ch===4?<Ch4Parallelogram key="c4"/>
