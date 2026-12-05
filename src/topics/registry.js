@@ -26,7 +26,7 @@ export const TOPICS = {
   "solids3d": {"title": "גיאומטריה מרחבית", "topic": "teal", "file": "solids3d.html"},
   "statistics": {"title": "סטטיסטיקה והסתברות", "topic": "orange", "file": "statistics.html"},
   "systems": {"title": "מערכת משוואות", "topic": "indigo", "file": "systems.html"},
-  "triangles": {"title": "משולשים — כיתות ז׳-ח׳", "topic": "sky", "file": "triangles.html"}
+  "triangles": {"title": "משולשים — כיתה ח׳", "topic": "sky", "file": "triangles.html"}
 };
 
 export const LOADERS = {
