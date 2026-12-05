@@ -15,9 +15,35 @@ import wordProblems, { wordsLinear, wordsQuadratic } from './chapters/equations/
 import frequency, { VARS, KINDS } from './chapters/data/frequency.js';
 import central, { PARTS, MEAN_TABLES, MODE_QUANT, MODE_NOMINAL, PICS } from './chapters/data/central.js';
 import { PIC_KINDS, PIC_KIND_IDS, picCats, picName } from './pic-kinds.js';
+import { checkRoots, checkMark, checkWrite, expectedMark, shapeOf as qShape, SIGNS, writeStr } from './quad-work.js';
 import { seeded, makeR, validate, validateChapter, boxesOf, checkAll, checkBox, parseNum, num, fracStr, poly, sum, deck, choiceGroups, partGens } from './core.js';
 
 const RUNS = Number(process.env.RUNS || 3000);
+
+/* a quadratic inequality step by step (board #118): each step accepts exactly the right answer */
+function checkQuadSteps(q) {
+  const qd = q.quad, J = JSON.stringify(q);
+  assert.equal(checkRoots(qd, String(qd.r2), String(qd.r1), parseNum), 'ok', `roots in any order: ${J}`);
+  assert.equal(checkRoots(qd, String(qd.r1), String(qd.r2 + 1), parseNum), 'err', J);
+  assert.equal(checkRoots(qd, String(-qd.r1), String(-qd.r2), parseNum), qd.r1 === -qd.r2 ? 'ok' : 'err', J);
+  const m = expectedMark(qd), f = { r1: m.filled, r2: m.filled };
+  assert.equal(checkMark(qd, { parts: m.parts, filled: f }), 'ok', J);
+  assert.equal(checkMark(qd, { parts: [], filled: f }), 'empty', J);
+  const other = m.parts.length === 1 ? ['left', 'right'] : ['mid'];
+  assert.equal(checkMark(qd, { parts: other, filled: f }), 'parts', J);
+  assert.equal(checkMark(qd, { parts: [...m.parts, ...other], filled: f }), 'parts', J);
+  assert.equal(checkMark(qd, { parts: m.parts, filled: { r1: !m.filled, r2: m.filled } }), 'filled', J);
+  const shape = qShape(qd.A, qd.op), strict = qd.op.length === 1;
+  const sg = SIGNS[shape].map((opts) => opts[strict ? 0 : 1]), bad = SIGNS[shape].map((opts) => opts[strict ? 1 : 0]);
+  const right = { shape, a: String(qd.r1), b: String(qd.r2), s1: sg[0], s2: sg[1] };
+  assert.equal(checkWrite(qd, right, parseNum), 'ok', J);
+  assert.ok(q.steps[q.steps.length - 1].includes(writeStr({ ...right, s1: sg[0], s2: sg[1] }).replace(/ או /, ']] או [[')), `the solution step shows the accepted answer: ${J}`);
+  assert.equal(checkWrite(qd, { ...right, shape: shape === 'in' ? 'out' : 'in' }, parseNum), 'shape', J);
+  assert.equal(checkWrite(qd, { ...right, a: right.b, b: right.a }, parseNum), 'order', J);
+  assert.equal(checkWrite(qd, { ...right, b: String(qd.r2 + 1) }, parseNum), 'numbers', J);
+  assert.equal(checkWrite(qd, { ...right, s1: bad[0] }, parseNum), 'signs', J);
+  assert.equal(checkWrite(qd, { ...right, s2: null }, parseNum), 'missing', J);
+}
 
 test('helpers', () => {
   assert.equal(num(-3), '-3'); assert.equal(num(0.1 + 0.2), '0.3');
@@ -60,7 +86,8 @@ for (const ch of ALL) {
           const wrong = boxes.map((b) => ('frac' in b ? [String(b.frac[0] + b.frac[1]), String(b.frac[1])] : String(b.ans + 1 + (b.tol || 0) * 3)));
           assert.equal(checkAll(q, wrong).solved, false, `a wrong answer is accepted: ${JSON.stringify(q)}`);
         }
-        seen.add(q.text + JSON.stringify(q.rows || q.choices) + JSON.stringify(q.fig || ''));
+        if (q.quad) checkQuadSteps(q);
+        seen.add(q.text + JSON.stringify(q.rows || q.choices || q.quad) + JSON.stringify(q.fig || ''));
       }
       assert.ok(seen.size >= Math.min(12, RUNS / 10), `only ${seen.size} different questions`);
     });

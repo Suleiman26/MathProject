@@ -80,6 +80,29 @@ function buildShape(sp) {
   return { ...sp, vals, dashName: segName(sp.dash[0], sp.dash[1]) };
 }
 
+/* board #123: what the 3 chosen vertices are, when they are not an accepted triangle — a triangle drawn in the
+   shape (every side a drawn line, also through a point on it) that has a right angle, and whether it holds the
+   dashed segment. Used only for a truthful message. */
+function quadTriKind(quad, verts) {
+  const { P, outline, lines, dash } = quad;
+  const segs = [...outline.map((v, i) => [v, outline[(i + 1) % outline.length]]), ...lines, dash];
+  const direct = (a, b) => segs.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+  const col = (a, b, c) => Math.abs((P[b][0] - P[a][0]) * (P[c][1] - P[a][1]) - (P[b][1] - P[a][1]) * (P[c][0] - P[a][0])) < 1e-9;
+  const inside = (m, a, b) => col(a, b, m) && (P[m][0] - P[a][0]) * (P[m][0] - P[b][0]) + (P[m][1] - P[a][1]) * (P[m][1] - P[b][1]) < 0;
+  const drawn = (a, b) => {
+    if (direct(a, b)) return true;
+    const d = m => Math.hypot(P[m][0] - P[a][0], P[m][1] - P[a][1]);
+    const mids = Object.keys(P).filter(m => m !== a && m !== b && inside(m, a, b)).sort((m1, m2) => d(m1) - d(m2));
+    const chain = [a, ...mids, b];
+    return mids.length > 0 && chain.every((c, i) => i === 0 || direct(chain[i - 1], c));
+  };
+  const [a, b, c] = verts;
+  if (col(a, b, c) || !drawn(a, b) || !drawn(b, c) || !drawn(a, c)) return 'none';
+  const rightAt = r => { const [p, q] = verts.filter(x => x !== r); return Math.abs((P[p][0] - P[r][0]) * (P[q][0] - P[r][0]) + (P[p][1] - P[r][1]) * (P[q][1] - P[r][1])) < 1e-9; };
+  if (!verts.some(rightAt)) return 'none';
+  return verts.includes(dash[0]) && verts.includes(dash[1]) ? 'right-dash' : 'right';
+}
+
 /* very flat shapes squeeze the labels together: draw a new one */
 function makeQuad() {
   for (let i = 0; i < 200; i++) {
@@ -200,9 +223,13 @@ function makeQuadOnce() {
     const P = { A: [0, a], B: [-b, 0], C: [0, -a], D: [b, 0], M: [0, 0] };
     const base = { type: 'rhombus', label: 'מעוין', P, outline: ['A','B','C','D'],
       lines: [['A','M'], ['M','C'], ['B','M'], ['M','D']], vdir: { M: [1, -1] }, ra: [['M','A','B']] };
+    /* board #123 (Sulaiman): BM sits in two right triangles, ABM and CBM. Both are accepted; in CBM the
+       sides come from the rhombus (all sides equal, the diagonals halve each other): BC = AB, CM = AM.
+       The dashed BM label sits under BM (it used to sit on the AB label in flat rhombi). */
+    const viaC = { ...mkRT(P, 'C', 'M', 'B', 'BM'), same: [['BC', 'AB'], ['CM', 'AM']], why: 'במעוין כל הצלעות שוות, והאלכסונים חוצים זה את זה', extraLabels: [['B','C', 'A', 40], ['C','M', 'B', 32]] };
     return findSide
       ? buildShape({ ...base, dash: ['A','B'], labels: [['A','M', 'B'], ['B','M', 'A']], validTriangles: [mkRT(P, 'A', 'M', 'B', 'AB')] })
-      : buildShape({ ...base, dash: ['B','M'], labels: [['A','B'], ['A','M', 'B']], validTriangles: [mkRT(P, 'A', 'M', 'B', 'BM')] });
+      : buildShape({ ...base, dash: ['B','M'], labels: [['A','B'], ['A','M', 'B'], ['B','M', 'A']], validTriangles: [mkRT(P, 'A', 'M', 'B', 'BM'), viaC] });
   }
 
   /* kind 7 — triangle inside a rectangle: E on side DC */
@@ -349,6 +376,17 @@ function QuadSVG({ quad, selected, onClickVertex, clickMode, activeTri, showAns 
           <g key={'t' + n}>
             <text x={s.x} y={s.y - 7} textAnchor="middle" fontSize="11" fill="#6b7280">{n}</text>
             <text x={s.x} y={s.y + 9} textAnchor="middle" fontSize="15" fontWeight="bold" fill="#1e293b">{vals[n]}</text>
+          </g>
+        );
+      })}
+
+      {/* board #123: a triangle whose sides come from equal sides of the shape shows them, in another colour */}
+      {activeTri && (activeTri.extraLabels || []).map(([p, q, away, dist]) => {
+        const s = labelAt(p, q, away, dist), n = segName(p, q);
+        return (
+          <g key={'x' + n}>
+            <text x={s.x} y={s.y - 7} textAnchor="middle" fontSize="11" fill="#0f766e">{n}</text>
+            <text x={s.x} y={s.y + 9} textAnchor="middle" fontSize="15" fontWeight="bold" fill="#0f766e">{activeTri.known[n]}</text>
           </g>
         );
       })}
@@ -845,10 +883,11 @@ function Chapter2() {
 
   const onClickVertex = v => {
     if (phase !== 0) return;
+    /* board #123: with 3 vertices chosen, a new tap replaces the oldest one, so the student can move to
+       another triangle without un-tapping first (the 4th tap used to do nothing) */
     setSelVerts(prev => {
-      const next = new Set(prev);
-      if (next.has(v)) next.delete(v); else if (next.size < 3) next.add(v);
-      return next;
+      if (prev.has(v)) { const next = new Set(prev); next.delete(v); return next; }
+      return new Set([...prev, v].slice(-3));
     });
     setS1fb('');
   };
@@ -862,6 +901,10 @@ function Chapter2() {
       return true;
     });
     if (!match) {
+      /* board #123: a right triangle that holds the dashed segment is never called wrong; it only lacks a known side */
+      const kind = quadTriKind(quad, [...selVerts]);
+      if (kind === 'right-dash') { setS1fb('זה אכן משולש ישר-זווית שכולל את הקו המקווקו, אבל ידועה בו רק צלע אחת, ואי אפשר לחשב בו. בחר משולש ישר-זווית שבו ידועות שתי צלעות.'); return; }
+      if (kind === 'right') { setS1fb('זה משולש ישר-זווית, אבל הקו המקווקו אינו אחת מצלעותיו. בחר משולש ישר-זווית שהקו המקווקו הוא אחת מצלעותיו.'); return; }
       setS1fb('\u05D4\u05E7\u05D5\u05D3\u05E7\u05D5\u05D3\u05D9\u05DD \u05E9\u05E0\u05D1\u05D7\u05E8\u05D5 \u05DC\u05D0 \u05D9\u05D5\u05E6\u05E8\u05D9\u05DD \u05DE\u05E9\u05D5\u05DC\u05E9 \u05D9\u05E9\u05E8-\u05D6\u05D5\u05D5\u05D9\u05EA \u05E9\u05DB\u05D5\u05DC\u05DC \u05D0\u05EA \u05D4\u05E7\u05D5 \u05D4\u05DE\u05E7\u05D5\u05D5\u05E7\u05D5. \u05E0\u05E1\u05D4 \u05E9\u05D5\u05D1.');
       return;
     }
@@ -932,7 +975,14 @@ function Chapter2() {
             </div>
             {s1fb && <div className="fb err">{s1fb}</div>}
           </>) : (
-            <p style={{ color: '#16a34a' }}>{'\u2713'} {'\u25B3'}{[...activeTri.verts].sort().join('')}</p>
+            <>
+              <p style={{ color: '#16a34a' }}>{'\u2713'} {'\u25B3'}{[...activeTri.verts].sort().join('')}</p>
+              {activeTri.same && (
+                <p className="py-same">{activeTri.why}:{' '}
+                  {activeTri.same.map(([n, eq], i) => <span key={n}>{i > 0 && ', '}<PyM>{n} = {eq} = {activeTri.known[n]}</PyM></span>)}
+                </p>
+              )}
+            </>
           )}
         </div>
 
