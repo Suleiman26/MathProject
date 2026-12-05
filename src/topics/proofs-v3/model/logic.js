@@ -7,6 +7,7 @@ import { angKey, segKey } from '../../proofs/core.js';
 import { holds, measure as holdsAngle } from './geo-check.js';
 import { sub, dot } from '../../new/chapters/geometry/geo.js';
 import { RULES } from './rules/index.js';
+import { pairKind } from './rules/trapezoid.js';
 
 const angNameOf = (a) => `${a.r[0]}${a.v}${a.r[1]}`;
 const isKnown = (known, c, fig) => known.some((k) => same(k, c, fig));
@@ -80,8 +81,17 @@ export function justifies(reason, claim, known, fig, facts) {
       const [p1, p2] = a.r, [q1, q2] = b.r;
       return (opposite(fig, a.v, p1, q1) && opposite(fig, a.v, p2, q2)) || (opposite(fig, a.v, p1, q2) && opposite(fig, a.v, p2, q1));
     }
-    case 'alternate': case 'corresponding':
-      return c.k === 'eq' && c.x.t === 'ang' && known.some((k) => k.k === 'par') && holds(fig, c);
+    case 'alternate': case 'corresponding': {
+      // a real Z / F pair on two lines already KNOWN parallel (final-check B1): the vertices on the two parallels, one
+      // arm of each angle along the transversal through both vertices, the other along its parallel; alternate = the
+      // transversal arms point toward each other and the angles lie on opposite sides (Z), corresponding = both pairs
+      // of arms point the same way (F). Arms may be named by any point further along the same line.
+      if (c.k !== 'eq' || c.x.t !== 'ang' || c.y.t !== 'ang') return false;
+      let a, b;
+      try { a = angPart(fig, c.x.p); b = angPart(fig, c.y.p); } catch { return false; }
+      const pairOn = (k) => k.k === 'par' && (pairKind(fig, a, b, k.x, k.y) === reason || pairKind(fig, b, a, k.x, k.y) === reason);
+      return known.some(pairOn) && holds(fig, c);
+    }
     case 'sas': case 'asa': case 'sss': case 'hl': return c.k === 'cong' && congConditions(c, known, fig)[reason];
     case 'cp-sides': return c.k === 'eq' && c.x.t === 'seg' && known.some((g) => corresponds(g, c, fig));
     case 'cp-angles': return c.k === 'eq' && c.x.t === 'ang' && known.some((g) => corresponds(g, c, fig));

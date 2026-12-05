@@ -67,7 +67,10 @@ export function freeClaim(p, reasons, doneIdx, extras, claim) {
   if (si < 0) return null;
   const st = stages[si], goalRow = st.rows[st.rows.length - 1];
   const all = [...facts, ...base.map((i) => rows[i].claim), ...more];
-  if (same(goalRow.claim, claim, fig) && reasons.some((id) => id !== 'given' && justifies(id, claim, all, fig, facts))) {
+  // never for a congruence / similarity: naming its pairs IS the skill (final check g8 S1) — the given pairs are the
+  // student's own lines, so the goal waits for them (below: knownFor counts a given pair only once it is written)
+  const triGoal = goalRow.claim.k === 'cong' || goalRow.claim.k === 'sim';
+  if (!triGoal && same(goalRow.claim, claim, fig) && reasons.some((id) => id !== 'given' && justifies(id, claim, all, fig, facts))) {
     return { row: goalRow, auto: st.rows.filter((r) => r.reason === 'given' && !doneIdx.includes(r.i) && r.i !== goalRow.i).map((r) => r.i) };
   }
   const written = [...base.map((i) => rows[i].claim), ...more];
@@ -322,9 +325,20 @@ export function planChoicesOf(p, chapter, lesson, R = null) {
   const others = pool.filter((id) => id !== th);
   const wrong = others.filter((id) => !ok.has(id));
   if (!others.length || !wrong.length) return [];
-  const pick = others.length > 3 ? [...shuffled(wrong, `${p.id}:plan`).slice(0, 2), ...shuffled(others.filter((id) => !wrong.slice(0, 2).includes(id)), `${p.id}:plan2`)].slice(0, 3) : others;
+  let pick = others.length > 3 ? [...shuffled(wrong, `${p.id}:plan`).slice(0, 2), ...shuffled(others.filter((id) => !wrong.slice(0, 2).includes(id)), `${p.id}:plan2`)].slice(0, 3) : others;
+  // exactly ONE right choice (final check g9 S3: ch.4 offered 2 of 3 right): another accepted card in the list is
+  // swapped for a wrong one — the pool's unused wrong cards first, then the chapter's other met angle / parallel /
+  // theorem cards; with no wrong card left it is dropped
+  let order = pool;
+  if (pick.some((id) => ok.has(id))) {
+    const spare = [...(chapter.theorems || []).map((c) => c.id), ...(chapter.cards || []), ...(chapter.reasons || [])]
+      .filter((id, i, a) => a.indexOf(id) === i && !pool.includes(id) && !ok.has(id) && met(id) && R && R[id] && ['angles', 'parallel', 'theorem'].includes(R[id].group));
+    const free = [...wrong.filter((id) => !pick.includes(id)), ...shuffled(spare, `${p.id}:plan-spare`)];
+    pick = pick.map((id) => (ok.has(id) ? free.shift() : id)).filter(Boolean);
+    order = [...pool, ...spare];
+  }
   // the chapter's own order, the answer at its own place in it (an answer from another chapter: a stable shuffle)
-  if (pool.includes(th)) return pool.filter((id) => id === th || pick.includes(id));
+  if (order.includes(th)) return order.filter((id) => id === th || pick.includes(id));
   return shuffled([th, ...pick], `${p.id}:plan-order`);
 }
 /** The answers "איזה משפט?" accepts for a problem: its key theorem, every reason a line of the proof uses (the

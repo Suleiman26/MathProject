@@ -155,6 +155,7 @@ html.pv3-sheet-open body{overflow:hidden}
 #root .pv3-fold .pv3-m{color:var(--ink2);font-weight:600}
 /* check 3 g9d #5, fix-list 32: a long claim / step wraps at its spaces instead of running under the reason chip */
 #root .pv3-claim .pv3-m{white-space:normal}
+#root .pv3-tok{white-space:nowrap}
 #root .pv3-claim{overflow:visible}
 #root .pv3-row{scroll-margin-top:calc(var(--pv3-top,100px) + 56px);scroll-margin-bottom:calc(var(--pv3-thumb,140px) + 16px);display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:42px;padding:4px 8px;border-radius:14px}
 #root .pv3-row.is-active{background:#fff3e6}

@@ -1,6 +1,6 @@
 'use client';
 /* Proofs v3: "המשפטים" — a sheet that slides up over the lesson (✕ closes it, the lesson stays behind). One group per
-   kind — the chapter's theorems first (משפטים, נובע מהמשפט, then הגדרות, רואים בציור…), a theorem and its converse
+   kind — the chapter's theorems first (משפטים, נובע מהמשפט, then הגדרות, משותף לשני המשולשים…), a theorem and its converse
    side by side — the current chapter first; older chapters (grade 9: "מכיתה ח׳")
    in a closed group. Each entry opens the 4-part card: the wording with אם / אז in two colours · a drawing with only
    that pattern marked · "מתי משתמשים" · one example row. A grade-9 shape card has two columns: properties |

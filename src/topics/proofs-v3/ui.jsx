@@ -33,8 +33,11 @@ function islands(s, keyBase) {
     if (before) out.push(before);
     const k = `${keyBase}-${i++}`;
     // ∢ and ∥ are missing or thin in most fonts: drawn as small signs instead (screen readers still get the symbol)
-    const bits = m[0].split(/([∢∥])/);
-    const inner = bits.map((b, j) => (b === '∢' ? <AngSign key={j} /> : b === '∥' ? <ParSign key={j} /> : b));
+    const sign = (t) => t.split(/([∢∥])/).map((b, j) => (b === '∢' ? <AngSign key={j} /> : b === '∥' ? <ParSign key={j} /> : b));
+    // a long claim may wrap (.pv3-claim) — but only at its spaces ("∢AEB =" / "∢CFD"): each term is one unbreakable
+    // piece, so "∢" never ends a line without its letters (final check g9 S2)
+    const words = m[0].split(/( )/);
+    const inner = words.length === 1 ? sign(m[0]) : words.map((w, j) => (w === ' ' || !w ? w : <span key={j} className="pv3-tok">{sign(w)}</span>));
     last = m.index + m[0].length;
     const post = s.slice(last).match(PUNCT);
     const tail = post ? post[0] : '';

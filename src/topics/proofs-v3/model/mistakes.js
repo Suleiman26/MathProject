@@ -25,6 +25,9 @@ export const SENT = {
   'missing.hl': 'לניצב ויתר צריך שני משולשים **ישרי זווית**, יתר שווה וניצב שווה. זה לא מה שיש כאן.',
   // the near misses (a reason of the right family, the wrong kind) — name the mix-up
   'mix.parallel': '{r} — רק כשיש בנתון **ישרים מקבילים**. כאן השוויון בא ממקום אחר.',
+  // final check B1: a ∥ is known, but these two angles are not a Z / F pair on it (vertical, common, base angles…)
+  'mix.notAlternate': 'אלה לא זוויות מתחלפות: מתחלפות יושבות על שני הישרים המקבילים, משני צדי החותך, בצורת **Z**. מאיפה עוד השוויון?',
+  'mix.notCorresponding': 'אלה לא זוויות מתאימות בין מקבילים: מתאימות יושבות על שני הישרים המקבילים, באותו צד של החותך ובאותו כיוון, בצורת **F**. מאיפה עוד השוויון?',
   'mix.cpForParallel': '{r} — רק כשיש בנתון ישרים מקבילים. כאן השוויון בא **מהחפיפה**: זוויות מתאימות במשולשים חופפים.',
   'mix.sideNotAngle': 'זו **צלע**, לא זווית: צלעות מתאימות במשולשים חופפים.',
   'mix.angleNotSide': 'זו **זווית**, לא צלע: זוויות מתאימות במשולשים חופפים.',
@@ -130,6 +133,7 @@ export function classifyReason(reasonId, claim, ctx) {
   if ((reasonId === 'corresponding' || reasonId === 'alternate') && !parKnown) {
     return { kind: 'reason', text: fillSent(congKnown && isAng ? 'mix.cpForParallel' : 'mix.parallel', { r: name(reasonId) }) };
   }
+  if ((reasonId === 'corresponding' || reasonId === 'alternate') && isAng) return { kind: 'reason', text: fillSent(reasonId === 'alternate' ? 'mix.notAlternate' : 'mix.notCorresponding') };
   if (reasonId === 'cp-angles' && isSeg) return { kind: 'reason', text: fillSent(congKnown ? 'mix.sideNotAngle' : 'mix.noCong') };
   if (reasonId === 'cp-sides' && isAng) return { kind: 'reason', text: fillSent(congKnown ? 'mix.angleNotSide' : 'mix.noCong') };
   if ((reasonId === 'cp-angles' || reasonId === 'cp-sides') && !known.some((k) => k.k === 'cong')) return { kind: 'reason', text: fillSent('mix.noCong') };
