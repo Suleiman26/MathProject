@@ -28,11 +28,11 @@ function LessonItem({ it }) {
   }
   return null;
 }
-function Lesson({ ch, onStart }) {
+function Lesson({ ch, onStart, cards = ch.lesson, cta = 'הבנתי, לתרגול' }) {
   const parts = ch.parts || [];
   return (
     <>
-      {ch.lesson.map((card, i) => {
+      {cards.map((card, i) => {
         const pi = card.part != null ? parts.findIndex((p) => p.id === card.part) : -1;
         return (
           <div className="card nw-lesson" key={i}>
@@ -43,7 +43,7 @@ function Lesson({ ch, onStart }) {
           </div>
         );
       })}
-      <div className="center nw-go"><button className="btn bp nw-start" onClick={() => onStart()}>הבנתי, לתרגול</button></div>
+      <div className="center nw-go"><button className="btn bp nw-start" onClick={() => onStart()}>{cta}</button></div>
     </>
   );
 }
@@ -249,9 +249,85 @@ function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextPart = n
   );
 }
 
+function StaffNote({ ch }) {
+  return (
+    <div className="nw-place">
+      <span className="nw-place-t">הערה לצוות · כיתה {ch.grade}</span>
+      <span className="nw-place-b"><b>המלצה למיקום:</b> {ch.place}</span>
+    </div>
+  );
+}
+
+/* A chapter split into sub-chapters (board #132, Sulaiman: "instead of 'explanation and examples' + 'practice',
+   an introduction and then each measure with explanation + example + practice"). On top, a numbered track of the
+   sub-chapters (they are .sub-tab buttons with their stored name, so ?ch=…&sub=<name> opens one and the answer
+   tracker records "chapter › sub-chapter"). A sub-chapter with practice has its own two tabs; an introduction
+   only explains and leads into the first measure. */
+function SubsChapter({ ch, staff }) {
+  const subs = ch.subs, parts = ch.parts || [];
+  const subKey = `mp-new-sub-${ch.id}`, seenKey = (x) => `mp-new-seen-${ch.id}-${x.id}`;
+  const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const partOf = (x) => (x && x.part != null ? parts.findIndex((p) => p.id === x.part) : -1);
+  // a sub-chapter whose practice the student already opened comes back on its practice, like a chapter
+  const tabOf = (i) => (partOf(subs[i]) >= 0 && read(seenKey(subs[i])) ? 'practice' : 'learn');
+  const [sub, setSub] = useState(() => {
+    const raw = read(subKey), v = Number(raw);
+    if (raw != null && Number.isInteger(v) && v >= 0 && v < subs.length) return v;
+    // before board #132 the chapter remembered its open practice part: a returning student starts at that measure
+    const old = Number(read(`mp-new-part-${ch.id}`));
+    if (read(`mp-new-seen-${ch.id}`) && Number.isInteger(old) && parts[old]) {
+      const i = subs.findIndex((x) => x.part === parts[old].id);
+      if (i >= 0) return i;
+    }
+    return 0;
+  });
+  const [tab, setTab] = useState(() => tabOf(sub));
+  const [counts, setCounts] = useState(() => parts.map(() => 0));   // exercises solved in each part, this visit
+  const top = () => { try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (e) {} };
+  function open(i, t = tabOf(i)) {
+    setSub(i); write(subKey, String(i));
+    setTab(t); if (t === 'practice') write(seenKey(subs[i]), '1');
+    top();
+  }
+  const x = subs[sub], pi = partOf(x), next = sub < subs.length - 1 ? sub + 1 : -1;
+  const solved = (s) => partOf(s) >= 0 && counts[partOf(s)] > 0;
+  const win = () => setCounts((c) => c.map((n, i) => (i === pi ? n + 1 : n)));
+  return (
+    <div className="content nw">
+      {staff && <StaffNote ch={ch} />}
+      <nav className="nw-parts nw-subs" aria-label="תת-פרקים">
+        {subs.map((s, i) => (
+          <button key={s.id} className={`nw-part sub-tab${i === sub ? ' on active' : ''}`} data-mp-key={s.name}
+            aria-current={i === sub ? 'step' : undefined} onClick={() => open(i)}>
+            <span className={`nw-part-n${solved(s) ? ' done' : ''}`} aria-hidden="true">{solved(s) ? '✓' : i + 1}</span>
+            <span className="nw-part-t">{s.name}</span>
+          </button>
+        ))}
+      </nav>
+      {pi >= 0 && (
+        <div className="sub-tabs nw-mode">
+          <button className={`sub-tab ${tab === 'learn' ? 'active' : ''}`} onClick={() => open(sub, 'learn')}>הסבר ודוגמאות</button>
+          <button className={`sub-tab ${tab === 'practice' ? 'active' : ''}`} onClick={() => open(sub, 'practice')}>תרגול</button>
+        </div>
+      )}
+      {pi < 0 || tab === 'learn'
+        ? <Lesson ch={ch} cards={x.lesson} key={x.id}
+            onStart={() => (pi >= 0 ? open(sub, 'practice') : next >= 0 ? open(next) : top())}
+            cta={pi >= 0 ? 'הבנתי, לתרגול' : next >= 0 ? `מתחילים: ${subs[next].name}` : 'הבנתי'} />
+        : <Practice ch={ch} part={pi} count={counts[pi]} onWin={win} key={x.id}
+            onNextPart={next >= 0 ? () => open(next) : null} nextName={next >= 0 ? subs[next].name : ''} />}
+    </div>
+  );
+}
+
 /* staff: the "חדש" module shows the team where the chapter is recommended to live; a chapter
    that already lives in its topic (board #84, 2026-11-21) does not */
 export default function Chapter({ ch, staff = false }) {
+  return ch.subs ? <SubsChapter ch={ch} staff={staff} /> : <TabsChapter ch={ch} staff={staff} />;
+}
+
+function TabsChapter({ ch, staff = false }) {
   const seenKey = `mp-new-seen-${ch.id}`, partKey = `mp-new-part-${ch.id}`;
   const parts = ch.parts || null;
   const [tab, setTab] = useState(() => { try { return localStorage.getItem(seenKey) ? 'practice' : 'learn'; } catch (e) { return 'learn'; } });
@@ -276,12 +352,7 @@ export default function Chapter({ ch, staff = false }) {
   }
   return (
     <div className="content nw">
-      {staff && (
-        <div className="nw-place">
-          <span className="nw-place-t">הערה לצוות · כיתה {ch.grade}</span>
-          <span className="nw-place-b"><b>המלצה למיקום:</b> {ch.place}</span>
-        </div>
-      )}
+      {staff && <StaffNote ch={ch} />}
       <div className="sub-tabs">
         <button className={`sub-tab ${tab === 'learn' ? 'active' : ''}`} onClick={() => go('learn')}>הסבר ודוגמאות</button>
         <button className={`sub-tab ${tab === 'practice' ? 'active' : ''}`} onClick={() => go('practice')}>תרגול</button>

@@ -13,7 +13,7 @@ import STATISTICS from '../statistics/chapters.js';
 import SYSTEMS from '../systems/chapters.js';
 import wordProblems, { wordsLinear, wordsQuadratic } from './chapters/equations/word-problems.js';
 import frequency, { VARS, KINDS } from './chapters/data/frequency.js';
-import central, { PARTS, MEAN_TABLES, MODE_QUANT, MODE_NOMINAL, PICS } from './chapters/data/central.js';
+import central, { PARTS, SUBS, MEAN_TABLES, MODE_QUANT, MODE_NOMINAL, PICS } from './chapters/data/central.js';
 import { PIC_KINDS, PIC_KIND_IDS, picCats, picName } from './pic-kinds.js';
 import { checkRoots, checkMark, checkWrite, expectedMark, shapeOf as qShape, SIGNS, writeStr } from './quad-work.js';
 import { seeded, makeR, validate, validateChapter, boxesOf, checkAll, checkBox, parseNum, num, fracStr, poly, sum, deck, choiceGroups, partGens } from './core.js';
@@ -200,8 +200,24 @@ test('parseNum: a thousands separator ("12,000") is a whole number, "2,5" and "0
 test('practice parts: the chapter contract checks them, and the deck draws only from the open part', () => {
   assert.deepEqual(central.parts.map((p) => [p.id, p.name]), [['mode', 'שכיח'], ['mean', 'ממוצע'], ['median', 'חציון'], ['range', 'טווח']]);
   assert.equal(central.parts, PARTS);
-  // the lesson goes in the same order: every part has its card, in the order of the parts
-  assert.deepEqual(central.lesson.filter((c) => c.part).map((c) => c.part), ['mode', 'mean', 'median', 'range']);
+  // board #132: five sub-chapters, an introduction then each measure with its own explanation and practice,
+  // in the order of the parts
+  assert.deepEqual(central.subs.map((s) => [s.name, s.part || null]),
+    [['הקדמה', null], ['שכיח', 'mode'], ['ממוצע', 'mean'], ['חציון', 'median'], ['טווח', 'range']]);
+  assert.equal(central.subs, SUBS);
+  assert.deepEqual(validateChapter(central), []);
+  // the explanations are the same cards, split differently: every card once, in the lesson order
+  assert.deepEqual(central.subs.flatMap((s) => s.lesson), central.lesson);
+  assert.deepEqual(central.subs.map((s) => s.lesson.map((c) => c.t)), [['ארבעה מדדים סטטיסטיים'], ['שכיח'],
+    ['ממוצע', 'ממוצע מטבלת שכיחויות'], ['חציון'], ['טווח', 'דוגמה מסכמת: כל המדדים יחד']]);
+  // the mean sub-chapter teaches and practises the mean of a frequency table
+  const meanSub = central.subs.find((s) => s.id === 'mean');
+  assert.ok(meanSub.lesson.some((c) => c.items.some((it) => it.ex && it.fig2 && it.fig2.type === 'table')));
+  assert.ok(PARTS.find((p) => p.id === 'mean').gens.includes('mean-from-table'));
+  const badSubs = (subs) => validateChapter({ ...central, subs });
+  assert.ok(badSubs(SUBS.slice(0, 4)).some((e) => e.includes('exactly one sub-chapter')), 'a card and a part left out');
+  assert.ok(badSubs([...SUBS, { id: 'x', name: 'x', part: 'nope', lesson: [SUBS[0].lesson[0]] }]).length >= 2, 'unknown part, a card twice');
+  assert.ok(badSubs([...SUBS.slice(0, 4), { ...SUBS[4], lesson: [{ t: 'ת', items: ['א'] }] }]).some((e) => e.includes('cards of chapter.lesson')));
   central.parts.forEach((p, i) => {
     const next = deck(central, seeded(i + 1), i), got = new Set();
     for (let k = 0; k < 60; k++) got.add(next().gen);
