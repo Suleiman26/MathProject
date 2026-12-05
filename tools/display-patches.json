@@ -3055,6 +3055,132 @@
       "old": "        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n        <div className=\"step-indicator\">\n",
       "new": "        <Learn id=\"full\" />\n        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n        <div className=\"step-indicator\">\n",
       "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "  const [step, setStep] = useState(1);\n  const [inB, setInB] = useState('');\n",
+      "new": "  const [inB, setInB] = useState('');\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "  const [vxFound, setVxFound] = useState(null);\n",
+      "new": "  const [pt, setPt] = useState({ x: '', y: '' });\n  const [vxFound, setVxFound] = useState(null);\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "  const { a, b, c, vx, vy } = fn;\n\n  const newFn = () => { setFn(makeFunction(false, true, true)); setStep(1); setInB(''); setInA(''); setInY(''); setVxFound(null); setResult1(null); setResult2(null); };\n",
+      "new": "  const [result3, setResult3] = useState(null);\n  const { a, b, c, vx, vy } = fn;\n\n  const newFn = () => { setFn(makeFunction(false, true, true)); setInB(''); setInA(''); setInY(''); setPt({ x: '', y: '' }); setVxFound(null); setResult1(null); setResult2(null); setResult3(null); };\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "  const checkStep2 = () => {\n    const y = parseFloat(inY);\n    if (isNaN(y)) { setResult2('invalid'); return; }\n    if (Math.abs(y - vy) < 0.1) setResult2('ok');\n    else setResult2('err');\n  };\n",
+      "new": "  // board #147 (Sulaiman): the student substitutes x of the vertex alone (the site no longer writes the\n  // substituted equation for him), then writes the vertex as a point\n  const checkStep2 = () => setResult2(vertexYCheck(a, b, c, vx, inY));\n  const checkStep3 = () => setResult3(pointCheck(vx, vy, pt.x, pt.y));\n  const ok2 = !!result2 && result2.code === 'ok', ok3 = !!result3 && result3.code === 'ok';\n  const sx = (v) => String(v).replace('-', '−');\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n\n        <div style={{marginTop: 12}}>\n",
+      "new": "        <div className=\"formula\" dir=\"ltr\">{fmtQ(a, b, c)}</div>\n\n        <div style={{marginTop: 12}}>\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "          {result1 === 'ok' && <div className=\"msg-success\">נכון! x קודקוד = {vxFound}</div>}\n",
+      "new": "          {result1 === 'ok' && <div className=\"msg-success\">נכון! x קודקוד = <bdi dir=\"ltr\">{sx(vxFound)}</bdi></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "          <div style={{marginTop: 16}}>\n            <strong>שלב ב׳ — y קודקוד:</strong>\n            <div style={{fontSize: 15, margin: '8px 0'}}>\n              y = {a}·({vxFound})² {b >= 0 ? '+' : ''}{b}·({vxFound}) {c >= 0 ? '+' : ''}{c}\n            </div>\n            <div className=\"input-row\">\n              <label>y =</label>\n              <input value={inY} onChange={e => { setInY(e.target.value); setResult2(null); }} placeholder=\"?\" />\n              <button className=\"btn\" onClick={checkStep2}>בדוק</button>\n            </div>\n            {result2 === 'ok' && <div className=\"msg-success\">מצוין! הקודקוד הוא <span dir=\"ltr\">({vx}, {vy})</span></div>}\n            {result2 === 'err' && <div className=\"msg-error\">לא נכון — הצב את x קודקוד במשוואה</div>}\n            {result2 === 'invalid' && <div className=\"msg-error\">יש להזין מספר</div>}\n",
+      "new": "          <div className=\"pp-step\">\n            <strong>שלב ב׳ — y קודקוד:</strong>\n            <div className=\"pp-say\">הציבו את x של הקודקוד במשוואה כדי למצוא את y.</div>\n            <div className=\"input-row pp-yrow\">\n              <label dir=\"ltr\">y =</label>\n              <input value={inY} disabled={ok2} aria-label=\"y של הקודקוד\" onChange={e => { setInY(e.target.value); setResult2(null); }} onKeyDown={e => e.key === 'Enter' && checkStep2()} placeholder=\"?\" />\n              {!ok2 && <button className=\"btn\" onClick={checkStep2}>בדוק</button>}\n            </div>\n            {ok2 && <div className=\"msg-success\">נכון! y קודקוד = <bdi dir=\"ltr\">{sx(vy)}</bdi></div>}\n            <VertexYError res={result2} x={vx} a={a} b={b} c={c} />\n          </div>\n        )}\n\n        {ok2 && (\n          <div className=\"pp-step\">\n            <strong>שלב ג׳ — כתבו את הקודקוד:</strong>\n            <div className=\"pp-pt\" dir=\"ltr\">\n              <span className=\"pp-pt-p\" aria-hidden=\"true\">(</span>\n              <input aria-label=\"x של הקודקוד\" value={pt.x} disabled={ok3} onChange={e => { setPt(p => ({ ...p, x: e.target.value })); setResult3(null); }} placeholder=\"x\" />\n              <span className=\"pp-pt-c\" aria-hidden=\"true\">,</span>\n              <input aria-label=\"y של הקודקוד\" value={pt.y} disabled={ok3} onChange={e => { setPt(p => ({ ...p, y: e.target.value })); setResult3(null); }} onKeyDown={e => e.key === 'Enter' && checkStep3()} placeholder=\"y\" />\n              <span className=\"pp-pt-p\" aria-hidden=\"true\">)</span>\n            </div>\n            {!ok3 && <button className=\"btn\" onClick={checkStep3}>בדוק</button>}\n            {ok3 && <div className=\"msg-success\">מצוין! הקודקוד הוא <bdi dir=\"ltr\">({sx(vx)}, {sx(vy)})</bdi></div>}\n            <PointError res={result3} />\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "function Section5() {\n  const [fn, setFn] = useState(() => makeFunction());\n  const { a, b, c, vx, vy } = fn;\n  const { userPath, drawResult, showTrue, startDraw, continueDraw, endDraw, reset } = useDrawing(a, b, c);\n\n  // second point: x = vx + 2\n  const px2 = vx + 2, py2 = evalY(a, b, c, px2);\n  const points = [\n    { x: vx, y: vy, color: '#ff6f00', label: 'קודקוד' },\n    { x: px2, y: py2, color: '#e91e63', label: 'נקודה' },\n  ];\n\n  const truePath = showTrue ? (() => {\n    const pts = [];\n    for (let wx = -RANGE; wx <= RANGE; wx += 0.1) {\n      pts.push({ x: wx, y: evalY(a, b, c, wx) });\n    }\n    return pts;\n  })() : [];\n\n  const newFn = () => { setFn(makeFunction()); reset(); };\n\n",
+      "new": "// board #142 (Sulaiman): no free drawing. The student picks a ∪ / ∩ shape, drags it onto the vertex and\n// widens / narrows it until it passes through the point (./ShapeFit.jsx; whole-number data from ./practice.js)\nfunction Section5() {\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "        <div className=\"task-box\">שרטט את הפרבולה על ידי לחיצה ארוכה וגרירה לאורך עקומת הפרבולה</div>\n        <div style={{fontSize: 13, color: '#555', marginBottom: 8}}>קודקוד: <bdi dir=\"ltr\">({vx}, {vy})</bdi> | נקודה נוספת: <bdi dir=\"ltr\">({px2}, {py2 % 1 === 0 ? py2 : py2.toFixed(1)})</bdi></div>\n        <Graph\n          a={showTrue ? a : 0} b={b} c={c}\n          extraPoints={points}\n          drawPath={truePath}\n          userPath={userPath}\n          onMouseDown={startDraw}\n          onMouseMove={continueDraw}\n          onMouseUp={endDraw}\n          onMouseLeave={endDraw}\n        />\n        {drawResult === 'ok' && <div className=\"msg-success\">מצוין! הפרבולה מדויקת — הפרבולה האמיתית מוצגת בירוק</div>}\n        {drawResult === 'err' && <div className=\"msg-error\">נסה שוב — הפרבולה צריכה לעבור דרך שתי הנקודות בדיוק</div>}\n        {drawResult === 'vertex' && <div className=\"msg-error\">נסה שוב — הקו צריך לעבור דרך הקודקוד (הנקודה הכתומה)</div>}\n        {drawResult === 'sides' && <div className=\"msg-error\">נסה שוב — שרטט את שני הענפים, משני צידי הקודקוד</div>}\n        <div style={{display:'flex', gap: 8, marginTop: 12}}>\n          <button className=\"btn\" onClick={reset}>נקה ונסה שוב</button>\n          <button className=\"btn orange\" onClick={newFn}>פרבולה חדשה</button>\n        </div>\n",
+      "new": "        <ShapeFit />\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "function Section6() {\n  const [fn, setFn] = useState(() => makeFunction());\n",
+      "new": "// board #143 (Sulaiman, reopened): the sketch step uses the same ∪ / ∩ shape as chapter 6 (./ShapeFit.jsx),\n// so the data comes from yIntFunction (./practice.js): whole-number vertex, y-intercept and its mirror on the grid\nfunction Section6() {\n  const [fn, setFn] = useState(() => yIntFunction());\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "  const { a, b, c, vx, vy } = fn;\n  const { userPath, drawResult, showTrue, startDraw, continueDraw, endDraw, reset } = useDrawing(a, b, c);\n\n  const newFn = () => { setFn(makeFunction()); setInC(''); setStep(1); setResult1(null); reset(); };\n\n  const checkPart1 = () => {\n    const val = parseFloat(inC);\n",
+      "new": "  const [round, setRound] = useState(0);\n  const { a, b, c, vx, vy } = fn;\n\n  const newFn = () => { setFn(yIntFunction()); setInC(''); setStep(1); setResult1(null); setRound(r => r + 1); };\n\n  const checkPart1 = () => {\n    const val = parseFloat(inC.replace('−', '-'));\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "\n  const truePath = showTrue ? (() => {\n    const pts = [];\n    for (let wx = -RANGE; wx <= RANGE; wx += 0.1) pts.push({ x: wx, y: evalY(a, b, c, wx) });\n    return pts;\n  })() : [];\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n\n",
+      "new": "        <div className=\"formula\" dir=\"ltr\">{fmtQ(a, b, c)}</div>\n\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "            <div className=\"task-box\">שרטט את הפרבולה — שים לב לקודקוד ולנקודת החיתוך עם ציר y</div>\n            <div style={{fontSize: 13, color: '#555', marginBottom: 8}}>\n              קודקוד: <bdi dir=\"ltr\">({vx % 1 === 0 ? vx : vx.toFixed(2)}, {vy % 1 === 0 ? vy : vy.toFixed(2)})</bdi> | חיתוך ציר y: <bdi dir=\"ltr\">(0, {c})</bdi>\n            </div>\n            <Graph\n              a={showTrue ? a : 0} b={b} c={c}\n              extraPoints={[\n                { x: vx, y: vy, color: '#ff6f00', label: 'קודקוד' },\n                { x: 0, y: c, color: '#9c27b0', label: 'חיתוך y' },\n              ]}\n              drawPath={truePath}\n              userPath={userPath}\n              onMouseDown={startDraw}\n              onMouseMove={continueDraw}\n              onMouseUp={endDraw}\n              onMouseLeave={endDraw}\n            />\n            {drawResult === 'ok' && <div className=\"msg-success\">מצוין!</div>}\n            {drawResult === 'err' && <div className=\"msg-error\">נסה שוב — הפרבולה צריכה לעבור דרך שתי הנקודות</div>}\n            <div style={{display:'flex', gap: 8, marginTop: 12}}>\n              <button className=\"btn\" onClick={reset}>נקה ונסה שוב</button>\n            </div>\n",
+      "new": "            <div className=\"msg-success\">נכון! נקודת החיתוך עם ציר y היא <bdi dir=\"ltr\">(0, {String(c).replace('-', '−')})</bdi></div>\n            <ShapeFit key={round} task={fn.fit} pointName=\"נקודת החיתוך עם ציר y\" />\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "  const f2 = v => (v % 1 === 0 ? v : v.toFixed(2));\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "        <div style={{margin: '14px 0 4px', fontWeight: 'bold', color: '#1a237e'}}>שלב 2: הציבו בנוסחת השורשים (החישוב על המחשב)</div>\n",
+      "new": "        <div style={{margin: '14px 0 4px', fontWeight: 'bold', color: '#1a237e'}}>שלב 2: הציבו בנוסחת השורשים</div>\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "      {stage === 2 && <div className=\"pp-calc\" dir=\"ltr\">\n        <div>Δ = {p(b)}² − 4·{p(a)}·{p(c)} = {b * b} {4 * a * c >= 0 ? '−' : '+'} {Math.abs(4 * a * c)} = <b>{disc}</b></div>\n        {disc < 0 && <div className=\"pp-calc-he\" dir=\"rtl\">Δ שלילי ← <b>אין חיתוך עם ציר x</b> (הפרבולה כולה מעל או מתחת לציר).</div>}\n        {disc === 0 && <div>x = <Fr n={-b} d={2 * a} /> = <b>{f2(r1)}</b> <span dir=\"rtl\">(Δ = 0 ← נקודת חיתוך אחת)</span></div>}\n        {disc > 0 && <>\n          <div><Root>Δ</Root> = <Root>{disc}</Root> = {f2(Math.sqrt(disc))}</div>\n          <div>x₁ = <Fr n={<>{-b} + {f2(Math.sqrt(disc))}</>} d={2 * a} /> = <b>{f2(r1)}</b></div>\n          <div>x₂ = <Fr n={<>{-b} − {f2(Math.sqrt(disc))}</>} d={2 * a} /> = <b>{f2(r2)}</b></div>\n        </>}\n        <button className=\"btn green\" style={{marginTop: 10}} onClick={() => onDone && onDone(roots)}>סיום</button>\n      </div>}\n",
+      "new": "      {/* board #144 (Sulaiman): the site shows only the immediate simplification; the student completes the\n          calculation (with the calculator) and finds the roots, or says there is none */}\n      {stage === 2 && <RootsAnswer a={a} b={b} c={c} p={p} onDone={() => onDone && onDone(roots)} />}\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "  const [fn, setFn] = useState(() => makeFunction());\n  const [done, setDone] = useState(false);\n",
+      "new": "  // board #144: sometimes one root (Δ = 0) or none (Δ < 0), so all three cases of the explanation come up\n  const [fn, setFn] = useState(() => rootsFunction(makeFunction));\n  const [done, setDone] = useState(false);\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "  const newFn = () => { setFn(makeFunction()); setDone(false); setRoots([]); };\n",
+      "new": "  const newFn = () => { setFn(rootsFunction(makeFunction)); setDone(false); setRoots([]); };\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "        <div className=\"formula\">y = {a}x² {b >= 0 ? '+' : ''}{b}x {c >= 0 ? '+' : ''}{c}</div>\n        <div style={{marginTop: 14}}>\n",
+      "new": "        <div className=\"formula\" dir=\"ltr\">{fmtQ(a, b, c)}</div>\n        <div style={{marginTop: 14}}>\n",
+      "count": 1
+    },
+    {
+      "why": "board #147 #142 #143 #144 (Sulaiman 2026-12-05): ch5 the student substitutes x of the vertex alone (no substituted equation shown) and then writes the vertex as a point; ch6 and ch7 sketch with a ∪/∩ shape the student places and widens/narrows (ShapeFit) instead of free drawing, grid-friendly data; ch8 after the formula only the immediate simplification is shown and the student computes x1, x2 or says there is no solution (one-root and no-root cases added)",
+      "old": "            {roots.length === 0\n              ? <div className=\"msg-info\">אין חיתוך עם ציר x</div>\n              : <div className=\"msg-success\">נקודות החיתוך עם ציר x: {roots.map((r,i) => `x${i+1}=${r%1===0?r:r.toFixed(2)}`).join(', ')}</div>\n            }\n",
+      "new": "            <RootsResult roots={roots} />\n",
+      "count": 1
     }
   ],
   "intersection": [

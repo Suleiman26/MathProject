@@ -46,7 +46,7 @@ const CalcIcon = () => (
 const sqrtText = (d) => { const s = Math.sqrt(d); return Number.isInteger(s) ? String(s) : '≈ ' + (+s.toFixed(2)); };
 
 function slipSay(slip, a, b, d) {
-  const den = m(2 * a);
+  const den = 2 * a < 0 ? `(${m(2 * a)})` : m(2 * a);
   return {
     'no-div': <>שכחתם לחלק: את כל המונה מחלקים ב-<L>{den}</L>.</>,
     'no-sqrt': <>מתחת לשורש יש <L>{d}</L>. צריך את השורש שלו, ולא את <L>{d}</L> עצמו.</>,
@@ -106,7 +106,7 @@ export function RootsAnswer({ a, b, c, onDone }) {
       <div className="pp-rs-or">
         <span aria-hidden="true">או</span>
         <button type="button" className={'pp-rs-none' + (none ? ' on' : '')} aria-pressed={none} disabled={ok}
-          onClick={() => { setNone((v) => !v); setRes(null); }}>
+          onClick={() => { if (!none) { setT1(''); setT2(''); } setNone((v) => !v); setRes(null); }}>
           <span className="pp-rs-tick" aria-hidden="true" />אין פתרון
         </button>
       </div>
@@ -131,5 +131,5 @@ export function RootsResult({ roots }) {
   const pt = (r) => <L>({m(r)}, 0)</L>;
   if (!rs.length) return <div className="msg-info">אין חיתוך עם ציר <L>x</L>: הפרבולה כולה מעל הציר או מתחתיו.</div>;
   if (rs.length === 1) return <div className="msg-success">נקודת חיתוך אחת עם ציר <L>x</L>: {pt(rs[0])}. הקודקוד נוגע בציר.</div>;
-  return <div className="msg-success">נקודות החיתוך עם ציר <L>x</L>: {pt(rs[0])} ו-{pt(rs[1])}</div>;
+  return <div className="msg-success">נקודות החיתוך עם ציר <L>x</L>: {pt(rs[0])} <span style={{ whiteSpace: 'nowrap' }}>ו-{pt(rs[1])}</span></div>;
 }
