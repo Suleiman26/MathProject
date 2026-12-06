@@ -1005,24 +1005,50 @@ html[data-page="parabola-practice"] #root .pp-rs-calc {
 html[data-page="parabola-practice"] #root .pp-rs-calc:hover { background: var(--a-50, #eef2ff); }
 html[data-page="parabola-practice"] #root .pp-rs-calc:active { transform: scale(.96); }
 html[data-page="parabola-practice"] #root .pp-rs-calc svg { width: 20px; height: 20px; }
-html[data-page="parabola-practice"] #root .pp-rs-xs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 22px; transition: opacity .2s; }
-html[data-page="parabola-practice"] #root .pp-rs-xs.is-off { opacity: .38; }
+html[data-page="parabola-practice"] #root .pp-rs-xs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 22px; }
 html[data-page="parabola-practice"] #root .pp-rs-x { display: inline-flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 700; color: var(--a-900, #1a237e); }
-html[data-page="parabola-practice"] #root .pp-rs-x input { width: 96px; min-width: 0; height: 52px; font-size: 1.2rem; text-align: center; }
-html[data-page="parabola-practice"] #root .pp-rs-or { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: .9rem; color: var(--ink-3, #78716c); }
-html[data-page="parabola-practice"] #root .pp-rs-none {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px 8px 16px; border-radius: 999px;
+html[data-page="parabola-practice"] #root .pp-rs-x input { width: 112px; min-width: 0; height: 52px; font-size: 1.2rem; text-align: center; }
+/* "how many solutions?" (board #144, 2026-12-06): three cards, each with a tiny ∪ that crosses / touches / misses the axis */
+html[data-page="parabola-practice"] #root .pp-cnt-q { margin-top: 6px; }
+html[data-page="parabola-practice"] #root .pp-cnt-q .pp-say { margin: 2px 0 0; font-size: .95rem; color: var(--ink-3, #78716c); }
+html[data-page="parabola-practice"] #root .pp-cnt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+html[data-page="parabola-practice"] #root .pp-cnt-o {
+  display: grid; justify-items: center; gap: 4px; min-height: 92px; padding: 10px 6px 11px; border-radius: 16px;
   border: 1.5px solid var(--line-strong, #d6d3d1); background: var(--surface, #fff); color: var(--ink-2, #44403c);
-  font: inherit; font-weight: 700; cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .12s;
+  font: inherit; font-size: .95rem; font-weight: 700; line-height: 1.25; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: border-color .2s, background .2s, color .2s, transform .12s, opacity .25s, box-shadow .2s;
 }
-html[data-page="parabola-practice"] #root .pp-rs-none:active { transform: scale(.97); }
-html[data-page="parabola-practice"] #root .pp-rs-none.on { border-color: var(--a-600, #3949ab); background: var(--a-50, #eef2ff); color: var(--a-800, #283593); }
-html[data-page="parabola-practice"] #root .pp-rs-tick { position: relative; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; transition: background .2s, box-shadow .2s; }
-html[data-page="parabola-practice"] #root .pp-rs-none.on .pp-rs-tick { background: var(--a-600, #3949ab); box-shadow: none; }
-html[data-page="parabola-practice"] #root .pp-rs-none.on .pp-rs-tick::after { content: ""; position: absolute; left: 6px; top: 3px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+html[data-page="parabola-practice"] #root .pp-cnt-o svg { width: 60px; height: 34px; overflow: hidden; }
+html[data-page="parabola-practice"] #root .pp-cnt-axis { stroke: currentColor; stroke-opacity: .45; stroke-width: 1.4; }
+html[data-page="parabola-practice"] #root .pp-cnt-curve { fill: none; stroke: var(--a-600, #4f46e5); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+html[data-page="parabola-practice"] #root .pp-cnt-dot { fill: #e11d63; stroke: #fff; stroke-width: 1.2; }
+@media (hover: hover) { html[data-page="parabola-practice"] #root .pp-cnt-o:not(:disabled):hover { border-color: var(--a-400, #818cf8); background: var(--a-50, #eef2ff); } }
+html[data-page="parabola-practice"] #root .pp-cnt-o:not(:disabled):active { transform: scale(.96); }
+html[data-page="parabola-practice"] #root .pp-cnt-o.is-bad { border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); color: var(--bad-800, #991b1b); animation: pp-nope .36s ease; }
+html[data-page="parabola-practice"] #root .pp-cnt-o.is-ok { border-color: var(--ok-600, #16a34a); background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); box-shadow: 0 0 0 3px rgba(22, 163, 74, .12); cursor: default; }
+html[data-page="parabola-practice"] #root .pp-cnt.is-done .pp-cnt-o:disabled { opacity: .38; cursor: default; }
+html[data-page="parabola-practice"] #root .pp-cnt-why { animation: pp-in .28s ease both; }
+/* the rule under a wrong choice: Δ > 0 · Δ = 0 · Δ < 0 */
+html[data-page="parabola-practice"] #root .pp-cnt-rule { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+html[data-page="parabola-practice"] #root .pp-cnt-rule > span { padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .75); font-size: .88rem; font-weight: 600; white-space: nowrap; }
+html[data-page="parabola-practice"] #root .pp-rs-go-in { display: grid; gap: 10px; animation: pp-in .32s ease both; }
+html[data-page="parabola-practice"] #root .pp-rs-round { margin-top: -4px; font-size: .92rem; color: var(--ink-3, #78716c); }
+@keyframes pp-nope { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 60% { transform: translateX(4px); } }
 html[data-page="parabola-practice"] #root .pp-rs-go { justify-self: center; min-width: 160px; }
 html[data-page="parabola-practice"] #root .pp-rs .pp-calc { animation: pp-in .32s ease both; }
 html[data-page="parabola-practice"] #root .pp-rs .pp-calc .pp-frac { vertical-align: middle; margin: 0 3px; }
+/* ch.8 graph fitted to the function (a, b, c up to 40) */
+html[data-page="parabola-practice"] #root .pp-rg { margin: 12px auto 0; max-width: 460px; }
+html[data-page="parabola-practice"] #root .pp-rg svg { direction: ltr; display: block; width: 100%; height: auto; background: #fff; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line, #e7e5e4); }
+html[data-page="parabola-practice"] #root .pp-rg-grid { stroke: #eceff6; stroke-width: 1; }
+html[data-page="parabola-practice"] #root .pp-rg-axis { stroke: #1e293b; stroke-width: 1.4; }
+html[data-page="parabola-practice"] #root .pp-rg-num { font-size: 10px; fill: #526077; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+html[data-page="parabola-practice"] #root .pp-rg-name { font-size: 12px; font-style: italic; fill: #1e293b; }
+html[data-page="parabola-practice"] #root .pp-rg-curve { fill: none; stroke: var(--a-600, #4f46e5); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+html[data-page="parabola-practice"] #root .pp-rg-vtx { fill: #f59e0b; stroke: #fff; stroke-width: 1.4; }
+html[data-page="parabola-practice"] #root .pp-rg-root { fill: #e11d63; stroke: #fff; stroke-width: 1.8; }
+html[data-page="parabola-practice"] #root .pp-rg-lab { font-size: 11.5px; font-weight: 800; fill: #be123c; paint-order: stroke; stroke: #fff; stroke-width: 3.4px; }
+html[data-page="parabola-practice"] #root .pp-rg figcaption { margin-top: 6px; text-align: center; font-size: .85rem; color: var(--ink-3, #78716c); }
 @keyframes pp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ch.6: pick ∪ / ∩, drag the vertex, pull an arm */
@@ -1067,7 +1093,7 @@ html[data-page="parabola-practice"] #root .pp-fit-show { display: block; margin:
 @keyframes pp-fit-pop { from { opacity: 0; transform: scale(.35); } to { opacity: 1; transform: none; } }
 @keyframes pp-fit-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); } 50% { box-shadow: 0 0 0 5px rgba(99, 102, 241, .14); } }
 @media (prefers-reduced-motion: reduce) {
-  html[data-page="parabola-practice"] #root :is(.pp-step, .pp-rs, .pp-fit-shape, .pp-fit-pulse, .pp-fit-curve-in, .pp-fit-in) { animation: none; }
+  html[data-page="parabola-practice"] #root :is(.pp-step, .pp-rs, .pp-rs-go-in, .pp-cnt-o, .pp-cnt-why, .pp-fit-shape, .pp-fit-pulse, .pp-fit-curve-in, .pp-fit-in) { animation: none; }
 }
 
 /* ── powers & roots ─────────────────────────────────────────────────────── */

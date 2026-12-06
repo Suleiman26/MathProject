@@ -18,7 +18,7 @@ import { Learn } from './lessons';
 import parabolaShifts from '../new/chapters/equations/parabola-shifts.js';
 // Chapters 5, 6, 8 practice (fixes board #147, #142, #144): logic ./practice.js (node-tested), pieces ./practice-ui.jsx
 import { fmtQ, vertexYCheck, pointCheck, rootsFunction, yIntFunction } from './practice';
-import { VertexYError, PointError, RootsAnswer, RootsResult } from './practice-ui';
+import { VertexYError, PointError, RootsAnswer, RootsResult, RootsGraph } from './practice-ui';
 import ShapeFit from './ShapeFit';
 // ===== BEGIN ORIGINAL =====
 
@@ -611,21 +611,21 @@ function QuadSolver({ a, b, c, onDone }) {
         {slotErr && <div className="msg-error">{slotErr}</div>}
       </>}
 
-      {/* board #144 (Sulaiman): the site shows only the immediate simplification; the student completes the
-          calculation (with the calculator) and finds the roots, or says there is none */}
+      {/* board #144 (Sulaiman): the site shows only the immediate simplification; the student says how many
+          solutions there are (from Δ), then completes the calculation (with the calculator) */}
       {stage === 2 && <RootsAnswer a={a} b={b} c={c} p={p} onDone={() => onDone && onDone(roots)} />}
     </div>
   );
 }
 
 function Section7() {
-  // board #144: sometimes one root (Δ = 0) or none (Δ < 0), so all three cases of the explanation come up
-  const [fn, setFn] = useState(() => rootsFunction(makeFunction));
+  // board #144: a, b, c drawn at random (1–40, either sign); two roots, one (Δ = 0) or none (Δ < 0)
+  const [fn, setFn] = useState(() => rootsFunction());
   const [done, setDone] = useState(false);
   const [roots, setRoots] = useState([]);
   const { a, b, c } = fn;
 
-  const newFn = () => { setFn(rootsFunction(makeFunction)); setDone(false); setRoots([]); };
+  const newFn = () => { setFn(rootsFunction()); setDone(false); setRoots([]); };
 
   return (
     <div className="section">
@@ -639,7 +639,7 @@ function Section7() {
         {done && (
           <>
             <RootsResult roots={roots} />
-            <Graph a={a} b={b} c={c} roots={roots} />
+            <RootsGraph a={a} b={b} c={c} roots={roots} />
           </>
         )}
         <button className="btn orange" style={{marginTop: 12}} onClick={newFn}>פונקציה חדשה</button>

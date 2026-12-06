@@ -3181,6 +3181,30 @@
       "old": "            {roots.length === 0\n              ? <div className=\"msg-info\">אין חיתוך עם ציר x</div>\n              : <div className=\"msg-success\">נקודות החיתוך עם ציר x: {roots.map((r,i) => `x${i+1}=${r%1===0?r:r.toFixed(2)}`).join(', ')}</div>\n            }\n",
       "new": "            <RootsResult roots={roots} />\n",
       "count": 1
+    },
+    {
+      "why": "board #144: random a, b, c (1-40) for the roots chapter, the student says how many solutions before computing them, graph fitted to the function",
+      "old": "      {/* board #144 (Sulaiman): the site shows only the immediate simplification; the student completes the\n          calculation (with the calculator) and finds the roots, or says there is none */}\n",
+      "new": "      {/* board #144 (Sulaiman): the site shows only the immediate simplification; the student says how many\n          solutions there are (from Δ), then completes the calculation (with the calculator) */}\n",
+      "count": 1
+    },
+    {
+      "why": "board #144: random a, b, c (1-40) for the roots chapter, the student says how many solutions before computing them, graph fitted to the function",
+      "old": "  // board #144: sometimes one root (Δ = 0) or none (Δ < 0), so all three cases of the explanation come up\n  const [fn, setFn] = useState(() => rootsFunction(makeFunction));\n",
+      "new": "  // board #144: a, b, c drawn at random (1–40, either sign); two roots, one (Δ = 0) or none (Δ < 0)\n  const [fn, setFn] = useState(() => rootsFunction());\n",
+      "count": 1
+    },
+    {
+      "why": "board #144: random a, b, c (1-40) for the roots chapter, the student says how many solutions before computing them, graph fitted to the function",
+      "old": "  const newFn = () => { setFn(rootsFunction(makeFunction)); setDone(false); setRoots([]); };\n",
+      "new": "  const newFn = () => { setFn(rootsFunction()); setDone(false); setRoots([]); };\n",
+      "count": 1
+    },
+    {
+      "why": "board #144: random a, b, c (1-40) for the roots chapter, the student says how many solutions before computing them, graph fitted to the function",
+      "old": "            <Graph a={a} b={b} c={c} roots={roots} />\n",
+      "new": "            <RootsGraph a={a} b={b} c={c} roots={roots} />\n",
+      "count": 1
     }
   ],
   "intersection": [
