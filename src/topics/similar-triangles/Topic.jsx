@@ -5,6 +5,9 @@
 // Removed: the old ReactDOM.createRoot(...).render(<App/>) line.
 import React from 'react';
 import ReactDOM from 'react-dom';
+// EqBox (2026-12-07): the written "?" proportion is then solved in the shared tool (SolveEqStep).
+import EqBox from '@/components/eqbox/EqBox';
+import { eqFromQ, EQX_HINT } from '@/lib/eq-from-q';
 // ===== BEGIN ORIGINAL =====
 
 const {useState} = React;
@@ -210,7 +213,7 @@ function EquationStep({answer,requiredNums,onDone,hint}){
   const [val,setVal]=useState('');
   const [fb,setFb]=useState(null);
   const check=()=>{
-    if(checkEquation(val,answer,requiredNums)){ setFb('ok'); setTimeout(onDone,500); }
+    if(checkEquation(val,answer,requiredNums)){ setFb('ok'); setTimeout(()=>onDone(val),500); }
     else setFb('err');
   };
   return <>
@@ -222,6 +225,13 @@ function EquationStep({answer,requiredNums,onDone,hint}){
     </div>
     <Fb fb={fb}/>
   </>;
+}
+
+/* the proportion the student wrote, solved in the shared EqBox (x in place of the ?) */
+function SolveEqStep({text,answer,fallback,onDone}){
+  const eq=eqFromQ(text,answer,fallback,{keep:true});
+  const solved=(r)=>{ if(r&&r.kind==='value'&&Math.abs(r.value-answer)<1e-6) setTimeout(onDone,500); };
+  return <EqBox key={eq} equation={eq} cross bare tone="topic" hint={EQX_HINT} onSolved={solved}/>;
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -474,7 +484,8 @@ function genCh2B(){
 function Ch2TypeB(){
   const [data,setData]=useState(()=>genCh2B());
   const [phase,setPhase]=useState(0);
-  const reset=()=>{setData(genCh2B());setPhase(0);};
+  const [eqText,setEqText]=useState('');
+  const reset=()=>{setData(genCh2B());setPhase(0);setEqText('');};
   const t1Labels={AB:data.s1[0],BC:data.s1[1],CA:data.s1[2]};
   const t2Labels={DE:data.s2[0],EF:data.s2[1],FD:'?'};
   return <div className="content">
@@ -495,12 +506,12 @@ function Ch2TypeB(){
         <div className="step-label">שלב 2 — כתוב פרופורציה למציאת FD</div>
         <EquationStep answer={data.s2[2]} requiredNums={[data.s1[0],data.s2[0],data.s1[2]]}
           hint={`השתמש בערכים AB=${data.s1[0]}, DE=${data.s2[0]}, CA=${data.s1[2]} וב-? במקום FD`}
-          onDone={()=>setPhase(2)}/>
+          onDone={(t)=>{setEqText(t);setPhase(2);}}/>
       </div>}
       {phase>=2&&<div className="step-card done"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ הפרופורציה נכתבה</div></div>}
-      {phase===2&&<div className="step-card">
+      {phase>=2&&<div className="step-card">
         <div className="step-label">שלב 3 — פתור ומצא את FD</div>
-        <NumAnswerStep label="FD =" answer={data.s2[2]} onDone={()=>setPhase(3)}/>
+        <SolveEqStep text={eqText} answer={data.s2[2]} fallback={`${data.s1[0]}/${data.s2[0]}=${data.s1[2]}/x`} onDone={()=>setPhase(3)}/>
       </div>}
       {phase>=3&&<div className="step-card done"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ FD = {data.s2[2]}</div></div>}
       <div className="center" style={{marginTop:10}}><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>
@@ -587,7 +598,8 @@ function Ch3CaseA(){
   const [selected,setSelected]=useState(new Set());
   const [fb,setFb]=useState(null);
   const [revealed,setRevealed]=useState(false);
-  const reset=()=>{setData(genCh3A());setPhase(0);setSelected(new Set());setFb(null);setRevealed(false);};
+  const [eqText,setEqText]=useState('');
+  const reset=()=>{setData(genCh3A());setPhase(0);setSelected(new Set());setFb(null);setRevealed(false);setEqText('');};
   const expected=new Set(['D','B','E','C']);
   const toggle=(id)=>{ if(phase!==0) return; setFb(null); setSelected(s=>{const n=new Set(s); n.has(id)?n.delete(id):n.add(id); return n;}); };
   const checkAngles=()=>{
@@ -619,12 +631,12 @@ function Ch3CaseA(){
         <div className="step-label">כתוב פרופורציה למציאת DE (נתון BC = {data.BC})</div>
         <EquationStep answer={data.DE} requiredNums={[data.AD,data.AB,data.BC]}
           hint={`השתמש ב-AD=${data.AD}, AB=${data.AB}, BC=${data.BC} וב-? במקום DE`}
-          onDone={()=>setPhase(4)}/>
+          onDone={(t)=>{setEqText(t);setPhase(4);}}/>
       </div>}
       {phase>=4&&<div className="step-card done"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ הפרופורציה נכתבה</div></div>}
-      {phase===4&&<div className="step-card">
+      {phase>=4&&<div className="step-card">
         <div className="step-label">פתור ומצא את DE</div>
-        <NumAnswerStep label="DE =" answer={data.DE} onDone={()=>setPhase(5)}/>
+        <SolveEqStep text={eqText} answer={data.DE} fallback={`${data.AD}/${data.AB}=x/${data.BC}`} onDone={()=>setPhase(5)}/>
       </div>}
       {phase>=5&&<div className="step-card done"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ DE = {data.DE}</div></div>}
       <div className="center" style={{marginTop:10}}><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>

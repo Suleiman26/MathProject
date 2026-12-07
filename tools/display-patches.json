@@ -4039,6 +4039,48 @@
       "old": "          {labels.map((l,i)=><button key={i} className={`ch-btn ${ch===i+1?'active':''}`} onClick={()=>setCh(i+1)}>{i+1}. {l}</button>)}\n        </div>\n      </div>\n      {ch===1?<Ch1Square key=\"c1\"/>\n",
       "new": "          {labels.map((l,i)=><button key={i} className={`ch-btn ${ch===i?'active':''}`} onClick={()=>setCh(i)}>{i}. {l}</button>)}\n        </div>\n      </div>\n      {ch===0?<Ch0Intro key=\"c0\" go={go}/>\n        :ch===1?<Ch1Square key=\"c1\"/>\n",
       "count": 1
+    },
+    {
+      "why": "eqbox: the written ? equation is then solved in EqBox (x for ?) instead of typing the answer",
+      "old": "  const [ansInp,setAnsInp]=useState('');\n  const [fb,setFb]=useState(null);\n  const reset=()=>{setData(genFn());setPhase(0);setEqText('');setAnsInp('');setFb(null);};\n  const checkEq=()=>{\n    if(checkEquation(eqText, data.answer, data.requiredNums)){\n",
+      "new": "  const [solveEq,setSolveEq]=useState('');\n  const [round,setRound]=useState(0);\n  const [fb,setFb]=useState(null);\n  const reset=()=>{setData(genFn());setPhase(0);setEqText('');setSolveEq('');setRound(r=>r+1);setFb(null);};\n  const checkEq=()=>{\n    if(checkEquation(eqText, data.answer, data.requiredNums)){\n      setSolveEq(eqFromQ(eqText, data.answer, data.eqx));\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? equation is then solved in EqBox (x for ?) instead of typing the answer",
+      "old": "  const checkAns=()=>{\n    const v=parseFloat(ansInp);\n    if(!isNaN(v)&&Math.abs(v-data.answer)<1e-6){setFb('ok');setPhase(2);}\n    else setFb('err');\n",
+      "new": "  const solved=(r)=>{\n    if(r&&r.kind==='value'&&Math.abs(r.value-data.answer)<1e-6) setPhase(2);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? equation is then solved in EqBox (x for ?) instead of typing the answer",
+      "old": "      {phase===1&&<>\n        <div className=\"step-card done\" style={{marginTop:0}}><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ המשוואה נכתבה</div></div>\n        <div className=\"ans-row\">\n          <span>{data.askLabel||'תשובה ='}</span>\n          <input value={ansInp} onChange={e=>{setAnsInp(e.target.value);setFb(null);}}\n            onKeyDown={e=>e.key==='Enter'&&checkAns()}/>\n          {data.unit&&<span>{data.unit}</span>}\n          <button className=\"btn bg\" onClick={checkAns}>✓ בדוק</button>\n        </div>\n        <Fb fb={fb}/>\n",
+      "new": "      {phase>=1&&<>\n        <div className=\"step-card done\" style={{marginTop:0}}><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ המשוואה נכתבה</div></div>\n        <EqBox key={round+'|'+solveEq} equation={solveEq} bare tone=\"topic\" hint={EQX_HINT} onSolved={solved}/>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? equation is then solved in EqBox (x for ?) instead of typing the answer",
+      "old": "  return {l,w, answer:w, requiredNums:[S,l], formula:'S = l·w', askLabel:'w =',\n",
+      "new": "  return {l,w, answer:w, requiredNums:[S,l], eqx:`${S}=${l}x`, formula:'S = l·w', askLabel:'w =',\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? equation is then solved in EqBox (x for ?) instead of typing the answer",
+      "old": "  return {b,h, answer:b, requiredNums:[S,h], formula:'S = b·h', askLabel:'b =',\n",
+      "new": "  return {b,h, answer:b, requiredNums:[S,h], eqx:`${S}=${h}x`, formula:'S = b·h', askLabel:'b =',\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? equation is then solved in EqBox (x for ?) instead of typing the answer",
+      "old": "  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], formula:F_TRAP, askLabel:'b₂ =',\n    given:`שטח S = ${S}, גובה h = ${h}, בסיס עליון b₁ = ${b1}`,\n",
+      "new": "  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], eqx:`${S}=(${b1}+x)*${h}/2`, formula:F_TRAP, askLabel:'b₂ =',\n    given:`שטח S = ${S}, גובה h = ${h}, בסיס עליון b₁ = ${b1}`,\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? equation is then solved in EqBox (x for ?) instead of typing the answer",
+      "old": "  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], formula:F_TRAP, askLabel:'b₂ =',\n",
+      "new": "  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], eqx:`${S}=(${b1}+x)*${h}/2`, formula:F_TRAP, askLabel:'b₂ =',\n",
+      "count": 1
     }
   ],
   "pythagoras": [
@@ -4300,6 +4342,42 @@
       "why": "Abed asked (2026-10-31): numbers and letters in drawings must never sit on a line. Labels are now placed by measuring them (inside the angle, clear of sides, arcs, diagonals and other labels). Display only: the math and the text are unchanged.",
       "old": "        const inX=v.x+32*Math.cos(bis), inY=v.y+32*Math.sin(bis)+4;\n",
       "new": "        // push the value far enough along the angle's middle that it clears both sides\n        const lblW=String(angleLabels[k]??'').length*7.2, halfA=Math.abs(Math.atan2(Math.sin(Math.atan2(prev.y-v.y,prev.x-v.x)-Math.atan2(next.y-v.y,next.x-v.x)),Math.cos(Math.atan2(prev.y-v.y,prev.x-v.x)-Math.atan2(next.y-v.y,next.x-v.x))))/2;\n        const inD=Math.max(32,(Math.max(lblW/2,7)+4)/Math.max(Math.sin(halfA),0.2));\n        const inX=v.x+inD*Math.cos(bis), inY=v.y+inD*Math.sin(bis)+4;\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? proportion is then solved in EqBox (x for ?, cross-multiplying) instead of typing the side",
+      "old": "    if(checkEquation(val,answer,requiredNums)){ setFb('ok'); setTimeout(onDone,500); }\n",
+      "new": "    if(checkEquation(val,answer,requiredNums)){ setFb('ok'); setTimeout(()=>onDone(val),500); }\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? proportion is then solved in EqBox (x for ?, cross-multiplying) instead of typing the side",
+      "old": "}\n\n/* ══════════════════════════════════════════════════════════════════\n   CHAPTER 1 — Identifying similarity\n",
+      "new": "}\n\n/* the proportion the student wrote, solved in the shared EqBox (x in place of the ?) */\nfunction SolveEqStep({text,answer,fallback,onDone}){\n  const eq=eqFromQ(text,answer,fallback,{keep:true});\n  const solved=(r)=>{ if(r&&r.kind==='value'&&Math.abs(r.value-answer)<1e-6) setTimeout(onDone,500); };\n  return <EqBox key={eq} equation={eq} cross bare tone=\"topic\" hint={EQX_HINT} onSolved={solved}/>;\n}\n\n/* ══════════════════════════════════════════════════════════════════\n   CHAPTER 1 — Identifying similarity\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? proportion is then solved in EqBox (x for ?, cross-multiplying) instead of typing the side",
+      "old": "  const reset=()=>{setData(genCh2B());setPhase(0);};\n",
+      "new": "  const [eqText,setEqText]=useState('');\n  const reset=()=>{setData(genCh2B());setPhase(0);setEqText('');};\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? proportion is then solved in EqBox (x for ?, cross-multiplying) instead of typing the side",
+      "old": "          onDone={()=>setPhase(2)}/>\n      </div>}\n      {phase>=2&&<div className=\"step-card done\"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ הפרופורציה נכתבה</div></div>}\n      {phase===2&&<div className=\"step-card\">\n        <div className=\"step-label\">שלב 3 — פתור ומצא את FD</div>\n        <NumAnswerStep label=\"FD =\" answer={data.s2[2]} onDone={()=>setPhase(3)}/>\n",
+      "new": "          onDone={(t)=>{setEqText(t);setPhase(2);}}/>\n      </div>}\n      {phase>=2&&<div className=\"step-card done\"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ הפרופורציה נכתבה</div></div>}\n      {phase>=2&&<div className=\"step-card\">\n        <div className=\"step-label\">שלב 3 — פתור ומצא את FD</div>\n        <SolveEqStep text={eqText} answer={data.s2[2]} fallback={`${data.s1[0]}/${data.s2[0]}=${data.s1[2]}/x`} onDone={()=>setPhase(3)}/>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? proportion is then solved in EqBox (x for ?, cross-multiplying) instead of typing the side",
+      "old": "  const reset=()=>{setData(genCh3A());setPhase(0);setSelected(new Set());setFb(null);setRevealed(false);};\n",
+      "new": "  const [eqText,setEqText]=useState('');\n  const reset=()=>{setData(genCh3A());setPhase(0);setSelected(new Set());setFb(null);setRevealed(false);setEqText('');};\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the written ? proportion is then solved in EqBox (x for ?, cross-multiplying) instead of typing the side",
+      "old": "          onDone={()=>setPhase(4)}/>\n      </div>}\n      {phase>=4&&<div className=\"step-card done\"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ הפרופורציה נכתבה</div></div>}\n      {phase===4&&<div className=\"step-card\">\n        <div className=\"step-label\">פתור ומצא את DE</div>\n        <NumAnswerStep label=\"DE =\" answer={data.DE} onDone={()=>setPhase(5)}/>\n",
+      "new": "          onDone={(t)=>{setEqText(t);setPhase(4);}}/>\n      </div>}\n      {phase>=4&&<div className=\"step-card done\"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ הפרופורציה נכתבה</div></div>}\n      {phase>=4&&<div className=\"step-card\">\n        <div className=\"step-label\">פתור ומצא את DE</div>\n        <SolveEqStep text={eqText} answer={data.DE} fallback={`${data.AD}/${data.AB}=x/${data.BC}`} onDone={()=>setPhase(5)}/>\n",
       "count": 1
     }
   ],
