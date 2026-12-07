@@ -77,15 +77,14 @@ function genEq(kind){
 // pick an operation and a number (or x, x²); it is done on both sides. Like terms on one side are
 // joined by tapping them and then "פשט". The goal is ax² + bx + c = 0.
 function M({children}){return <span dir="ltr" className="qs-ltr">{children}</span>}
-// EqBox's ax² + bx + c = 0 → the terms step 2 reads. Fraction coefficients (after ÷ or a 0.5) are
-// multiplied by their common denominator, so a, b and c stay whole numbers for step 2.
+// EqBox's ax² + bx + c = 0 → the terms step 2 reads. EqBox keeps whole numbers itself (its `whole` option
+// refuses 0.5 and a ÷ that would leave fractions, like this page's old tool), so a, b and c are whole.
 function stdOf(r){
-  const ex=r.exact,L=[ex.a.d,ex.b.d,ex.c.d].reduce((m,d)=>m/gcd(m,d)*d,1);
-  const t=[];
-  if(ex.a.n)t.push(mkTerm('x2',ex.a.n*L/ex.a.d));
-  if(ex.b.n)t.push(mkTerm('x',ex.b.n*L/ex.b.d));
-  if(ex.c.n)t.push(mkTerm('const',ex.c.n*L/ex.c.d));
-  return{terms:t,mul:L};
+  const ex=r.exact,t=[];
+  if(ex.a.n)t.push(mkTerm('x2',ex.a.n));
+  if(ex.b.n)t.push(mkTerm('x',ex.b.n));
+  if(ex.c.n)t.push(mkTerm('const',ex.c.n));
+  return{terms:t};
 }
 function Phase1({eqData,onNext}){
   const[sf,setSf]=useState(null);
@@ -94,9 +93,8 @@ function Phase1({eqData,onNext}){
     <div className="card qs-arr">
       <div className="card-title">שלב 1 — סדר את המשוואה</div>
       <div className="qs-goal">המטרה: להגיע לצורה <M>ax² + bx + c = 0</M>. כלומר, אחרי ה-= יישאר רק 0.</div>
-      <EqBox key={eqData.key} equation={eq0} goal="zero" chips={['x²','x']} bare tone="topic"
+      <EqBox key={eqData.key} equation={eq0} goal="zero" chips={['x²','x']} bare tone="topic" whole
         hint={false} showGoal={false} showDone={false} onSolved={r=>setSf(stdOf(r))}/>
-      {sf&&sf.mul>1&&<div className="qs-goal">כדי שהמקדמים יהיו מספרים שלמים, כופלים את שני האגפים ב-<M>{sf.mul}</M>: <M>{sideStr(sf.terms)} = 0</M></div>}
       {sf&&(
         <div className="std-banner">
           <span className="std-text">✓ המשוואה בצורה <M>ax² + bx + c = 0</M></span>

@@ -858,13 +858,6 @@ html[data-page="inequalities"] #root .iq-num { height: var(--ctl-h); width: 96px
 /* left side = right side: two boxes share the row (inline 110–130px each) */
 html[data-page="intersection"] #root .step-card .ans-row > input { flex: 1 1 0; width: 0 !important; min-width: 96px; max-width: 160px; }
 html[data-page="intersection"] #root .step-card .ans-row { justify-content: center; }
-/* board #57: tap like terms to select them, then "פשט" combines only those.
-   A selected term lifts and gets a dark ring (works on all three term colours). */
-html[data-page="intersection"] #root .term-chip { min-height: 44px; min-width: 44px; justify-content: center; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-html[data-page="intersection"] #root .term-chip.selected { border-color: var(--a-700, #1d4ed8); transform: translateY(-2px); box-shadow: 0 0 0 2px var(--a-700, #1d4ed8), 0 6px 14px rgba(29, 78, 216, .25); }
-html[data-page="intersection"] #root .step-card > .hint.sel-hint { font-size: .9rem !important; color: var(--ink-3, #64748b) !important; min-height: 1.5em; }
-html[data-page="intersection"] #root .simplify-row .btn { min-width: 132px; }
-html[data-page="intersection"] #root .sel-err { text-wrap: balance; }
 
 /* ── linear function ────────────────────────────────────────────────────── */
 /* answer rows written as a formula ("A: x = [ ] y = [ ]", "m = Δy / Δx"):

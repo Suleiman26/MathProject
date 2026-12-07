@@ -108,17 +108,6 @@ function App(){
   }
   function resetEq(){setApp(s=>({...s,val:null,run:s.run+1}))}
 
-  // phones: while the on-screen keypad is open, keep the equation and its buttons (and the message) in sight above it
-  function keepActionsVisible(){
-    const go=()=>{
-      const row=document.querySelector('.eqb-actions'),kp=document.querySelector('.kp:not(.kp-ghost)');
-      if(!row||!kp)return;
-      const over=row.getBoundingClientRect().bottom+12-kp.getBoundingClientRect().top;
-      if(over>0)window.scrollBy({top:over,behavior:'smooth'});
-    };
-    requestAnimationFrame(go);setTimeout(go,350);
-  }
-
   return(
     <div>
       <div className="hdr">
@@ -157,7 +146,7 @@ function App(){
           </div>
         )}
 
-        <div className="card" onFocus={keepActionsVisible} onClick={keepActionsVisible}>
+        <div className="card">
           {!app.intro&&v!=='x'&&<div className="var-line">הנעלם במשוואה הזו הוא <span dir="ltr" className="var-letter">{v}</span> — האות היא רק סימון, פותרים בדיוק כמו עם x</div>}
           <EqBox key={app.run} equation={eqText} bare showDone={false}
             hint={`בצעו את אותה פעולה על שני אגפי המשוואה — בחיבור/חיסור ניתן גם להוסיף כפולת ${v} (כפתור ${v})`}

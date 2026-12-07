@@ -471,7 +471,7 @@ function Ch2(){
       {pi>=1&&<div className={`step-card${pi>1?' done':''}`}>
         <div className="step-label">{pi>1?'שלב 2 — סידור':'שלב 2 — סדר את המשוואה לצורה ax² + bx + c = 0'}</div>
         <EqBox key={'lp_'+nth+'_'+ex.pa+'_'+ex.pb+'_'+ex.pc+'_'+ex.m+'_'+ex.n} equation={eqStr2} goal="zero" chips={['x²','x']}
-          bare tone="topic" showGoal={false} showDone={false} onSolved={onDragSolved2}/>
+          bare tone="topic" whole showGoal={false} showDone={false} onSolved={onDragSolved2}/>
       </div>}
 
       {/* Step 3: Identify coefficients */}

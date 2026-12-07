@@ -24,6 +24,13 @@
      π as a factor (circle): <EqBox equation="2πr=14π" pi />          (÷ 2π = number 2 + the π chip)
      proportion with the unknown in a denominator (similar-triangles):
        <EqBox equation="2/4 = 6/x" cross />                             (adds "הכפלה בהצלבה"; keeps 2/4 as written)
+     the unknown in a denominator (equations-advanced ch.4 level 3, ch.5, ch.7): "× the denominator" chips appear
+       under the number box (each denominator and the common one); tapping one picks × and that expression:
+       <EqBox equation="2/(x-1) + 3/(x+2) = 1" goal="zero" cross={false} domain="page" />
+       "(x+3)²/x = 16" with goal="clear" stops once no unknown is left in a denominator: (x + 3)² = 16x.
+       Products stay as written ((x + 3)², 2x(x + 1)) and open with a tap, like 2(x + 1).
+     whole-number coefficients (quadratic-solver step 1, intersection ch.2): <EqBox … whole /> refuses 0.5 in the
+       box and a ÷ that would leave fractions ("לא כל האיברים מתחלקים ב-2").
      no solution / infinitely many (intersection ch.1, equations-advanced): automatic. When the letters are
        gone and each side is one number, the student picks "אין פתרון" / "אינסוף פתרונות" (special="ask",
        default) or the tool just says it (special="tell"). onSolved gets {kind: 'none' | 'all'}.
@@ -32,9 +39,14 @@
      equation   string ("2x+3=5x-1", "(x+1)/3 + x/2 = 4", "2πr=14π", "2/4=6/x") or a model {left, right}.
                 A new string starts over; give a key too when the same string can come twice.
      goal       'value' (x = number, default) | 'square' (x² = number) | 'zero' (… = 0) | 'slope' (y = mx + b)
+                | 'clear' (no unknown left in a denominator; the page goes on)
      chips      term chips for + and −, e.g. ['x'], ['x²', 'x'], ['y', 'x'] (default: the letters in the equation)
      pi         show the π chip (default: when the equation has π)
-     cross      offer "הכפלה בהצלבה" and keep a lone fraction as written (default: a letter in a denominator)
+     cross      offer "הכפלה בהצלבה" and keep a lone fraction as written (default: a letter in a denominator).
+                cross={false}: never; a lone fraction with x in its denominator is cleared by × the denominator
+     whole      whole-number coefficients only (refuses a move that would leave fractions)
+     domain     'flag' (default: shows "x ≠ −3" and says when the result is that value) | 'page' (the page checks it;
+                the steps list still notes "x ≠ −3" at the × step)
      special    'ask' | 'tell' (no solution / infinitely many)
      numbers    'fraction' (default, stacked) | 'decimal' (2.5 instead of 5/2 when it ends)
      hint       the line above the tool (string), or false for none
@@ -43,11 +55,17 @@
      tone       'teal' (default, the circled tool's look) | 'topic' (the page's accent colour)
      onStep(step, steps)     every step: {eq, desc, kind: 'op'|'merge'|'expand'|'cross'|'swap'|'order'|'undo'|'reset'}
      onSolved(result, steps) once, at the goal. result:
-                {kind:'value'|'square', letter, value (number), exact {n,d}, pi, text: 'x = 4/3'}
+                {kind:'value'|'square', letter, value (number), exact {n,d}, pi, outside (x is excluded), text: 'x = 4/3'}
+                {kind:'clear', text: '(x + 3)² = 16x', eq}
                 {kind:'zero', a, b, c, text} · {kind:'slope', m, b, text} · {kind:'none'|'all', text}
                 steps = [{eq: '2x + 3 = 5x − 1', desc: 'המשוואה המקורית', kind}, …] (plain text)
    Phone keypad: the number box asks for number keys (data-kp-mode="num"); ✓ on the keypad presses
-   this tool's ✓ אישור (data-kp-scope / data-kp-ok). Keyboard: Enter applies, Esc clears the picked terms.
+   this tool's ✓ אישור (data-kp-scope / data-kp-ok). While the keypad is open, the tool keeps its equation and
+   its ✓ row in view above it (smooth scroll). π typed in the box counts as the π factor; "-" shows as "−".
+   Keyboard: Enter applies, Esc clears the picked terms. After a refused move the box's text is selected, so the
+   next digit replaces it.
+   Stats: a wrong move's message carries the shared "err" class (src/lib/mp-runtime.js counts it once, like the
+   old tools' .fb.err); "write a number" for an empty box is not counted. A solve is counted by the page.
    ═══════════════════════════════════════════════════════════════════════════ */
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as C from './eq-core';
@@ -58,7 +76,9 @@ const CANCEL_MS = 460;
 const MIN_FS = 20;   // below this the sides wrap instead of shrinking further
 
 const reduceMotion = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
-const parseChip = (s) => { const m = /^([a-zA-Z])(²|\^2)?$/.exec(String(s).trim()); return m ? { p: m[2] ? 2 : 1, v: m[1].toLowerCase(), key: `${m[1].toLowerCase()}${m[2] ? '²' : ''}` } : null; };
+const parseChip = (s) => { const m = /^([a-zA-Zα-ορ-ωΑ-ΟΡ-Ω])(²|\^2)?$/.exec(String(s).trim()); return m ? { p: m[2] ? 2 : 1, v: m[1].toLowerCase(), key: `${m[1].toLowerCase()}${m[2] ? '²' : ''}` } : null; };
+/* the number box shows a real minus sign (−); typed "-" (keyboard or the phone keypad) becomes − */
+const cleanNum = (v, pi) => v.replace(/[-–—]/g, '−').replace(pi ? /[^\d.−/π]/g : /[^\d.−/]/g, '').slice(0, 8);
 
 /* ── math pieces (shared by the live line and the notebook) ─────────────── */
 const Frac = ({ n, d }) => <span className="eqb-fr"><span className="eqb-fn">{n}</span><span className="eqb-fd">{d}</span></span>;
@@ -74,9 +94,32 @@ const Par = ({ c }) => <span className="eqb-par">{c}</span>;
 function Poly({ ts, nums }) {
   return ts.map((t, i) => <React.Fragment key={t.id}>{(i > 0 || t.c.n < 0) && <Sign neg={t.c.n < 0} />}<Mono t={t} nums={nums} /></React.Fragment>);
 }
-const negOf = (it) => (it.g ? it.mul.n < 0 : it.r ? false : it.c.n < 0);
+const negOf = (it) => (it.g ? it.mul.n < 0 : it.r ? false : it.q ? it.k.n < 0 : it.c.n < 0);
+/** factors: the letter part (x, x²) then the brackets, a repeated bracket as (…)². bare: one bracket alone in a
+    stacked fraction's numerator or denominator needs no brackets */
+function Factors({ fs, nums, bare }) {
+  const lf = fs.filter(C.isLetterFactor), polys = fs.filter((P) => !C.isLetterFactor(P));
+  if (bare && !lf.length && polys.length === 1) return <Poly ts={polys[0]} nums={nums} />;
+  const out = [];
+  if (lf.length) out.push(<React.Fragment key="l"><span className="eqb-v">{lf[0][0].v}</span>{lf.length === 2 && <sup className="eqb-sq">2</sup>}</React.Fragment>);
+  for (let i = 0; i < polys.length; i++) {
+    const sq = i + 1 < polys.length && C.sameFactor(polys[i], polys[i + 1]);
+    out.push(<React.Fragment key={i}><Par c="(" /><Poly ts={polys[i]} nums={nums} /><Par c=")" />{sq && <sup className="eqb-sq">2</sup>}</React.Fragment>);
+    if (sq) i++;
+  }
+  return out;
+}
+/** a product or an algebraic fraction: k · nf / df */
+function QBody({ it, nums }) {
+  const a = Math.abs(it.k.n), d = it.k.d, frac = it.df.length || d !== 1;
+  const coef = a !== 1 || !it.nf.length ? <span className="eqb-n">{a}</span> : null;
+  const top = <>{coef}<Factors fs={it.nf} nums={nums} bare={frac && !coef} /></>;
+  if (!frac) return top;
+  return <Frac n={top} d={<>{d !== 1 ? <span className="eqb-n">{d}</span> : null}<Factors fs={it.df} nums={nums} bare={d === 1} /></>} />;
+}
 function Body({ it, nums }) {
   if (it.r) return <Frac n={<Poly ts={it.num} nums={nums} />} d={<Poly ts={it.den} nums={nums} />} />;
+  if (it.q) return <QBody it={it} nums={nums} />;
   if (it.g) {
     const a = Math.abs(it.mul.n), d = it.mul.d;
     const coef = a !== 1 ? <span className="eqb-n">{a}</span> : null;
@@ -88,8 +131,15 @@ function Body({ it, nums }) {
 }
 /** one item with its sign (first item: only a minus) */
 const ItemInner = ({ it, first, nums }) => <>{(!first || negOf(it)) && <Sign neg={negOf(it)} />}<Body it={it} nums={nums} /></>;
-/** an operand as shown after · or ÷, in brackets when negative */
-const Operand = ({ k, nums }) => (k.c.n < 0 ? <><Par c="(" /><Sign neg /><Mono t={k} nums={nums} /><Par c=")" /></> : <Mono t={k} nums={nums} />);
+/** an operand as shown after · or ÷, in brackets when negative; × an expression: 2(x + 3), (x − 1)(x + 2), x */
+function Operand({ k, nums }) {
+  let body = <Mono t={k} nums={nums} />;
+  if (k.fs && k.fs.length) {
+    const a = { n: Math.abs(k.c.n), d: k.c.d };
+    body = <>{a.n === 1 && a.d === 1 ? null : <Mono t={{ c: a, p: 0, pi: 0 }} nums={nums} />}<Factors fs={k.fs} nums={nums} /></>;
+  }
+  return k.c.n < 0 ? <><Par c="(" /><Sign neg />{body}<Par c=")" /></> : body;
+}
 
 /** a whole equation, read-only (notebook lines, the result) */
 function StaticEq({ eq, nums }) {
@@ -118,13 +168,13 @@ const Ic = {
 /* ── the tool ───────────────────────────────────────────────────────────── */
 export default function EqBox({
   equation, goal = 'value', chips, pi, cross, special = 'ask', numbers = 'fraction', hint, showGoal = true,
-  showDone = true, bare = false, tone = 'teal', onStep, onSolved, className = '',
+  showDone = true, bare = false, tone = 'teal', whole = false, domain = 'flag', onStep, onSolved, className = '',
 }) {
   const eqKey = typeof equation === 'string' ? equation : null;
   const loaded = useMemo(() => {
     if (equation && typeof equation === 'object') return { ok: true, eq: equation };
-    const first = C.parseEquation(equation);
-    const wantKeep = cross === true || (first.ok && C.hasRatio(first.eq));
+    const first = C.parseEquation(equation, cross === false ? { noRatio: true } : {});
+    const wantKeep = cross === true || (cross !== false && first.ok && C.hasRatio(first.eq));
     return wantKeep ? C.parseEquation(equation, { keep: true }) : first;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eqKey ?? equation]);
@@ -142,15 +192,19 @@ export default function EqBox({
   const [pending, setPending] = useState(null);    // the cancelled pair fading out: {left, right, fade:Set}
   const [lineKey, setLineKey] = useState(0);
   const [answer, setAnswer] = useState(null);      // special: the student's pick
+  const [denPick, setDenPick] = useState(null);    // a "× the denominator" chip (its key) or null
   const doneRef = useRef(false);
   const timer = useRef(0);
+  const numRef = useRef(null), actRef = useRef(null), rootRef = useRef(null);
+  const selNext = useRef(false);                    // select the box's text on its next focus (after a refused move)
+  const caret = useRef(null);
 
   // a new equation string starts over
   const firstLoad = useRef(true);
   useEffect(() => {
     if (firstLoad.current) { firstLoad.current = false; return; }
     clearTimeout(timer.current);
-    setCur(eq0); setPrev(eq0); setHist([]); setOp('+'); setNum(''); setChip(null); setPiOn(false);
+    setCur(eq0); setPrev(eq0); setHist([]); setOp('+'); setNum(''); setChip(null); setPiOn(false); setDenPick(null);
     setSel(new Set()); setMsg(null); setPending(null); setAnswer(null); doneRef.current = false;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loaded]);
@@ -164,6 +218,10 @@ export default function EqBox({
   }, [loaded, chips && chips.join()]);
   const piChip = pi ?? C.hasPi(eq0);
   const crossOn = (cross ?? C.hasRatio(eq0)) && C.canCross(cur);
+  const dens = useMemo(() => C.denChoices(cur), [cur]);
+  const denSel = op === '×' ? dens.find((d) => d.key === denPick) || null : null;
+  const dom = useMemo(() => C.domainOf(eq0), [eq0]);
+  const piTyped = num.includes('π');
   const letter = C.letters(eq0)[0] || 'x';
   const gopt = useMemo(() => { const ls = C.letters(eq0); return { y: ls.includes('y') ? 'y' : undefined, x: ls.find((l) => l !== 'y') }; }, [eq0]);
 
@@ -175,12 +233,25 @@ export default function EqBox({
   useEffect(() => {
     if (!solved || doneRef.current) return;
     doneRef.current = true;
-    onSolved && onSolved(C.resultOf(g), steps);
+    onSolved && onSolved(C.resultOf(g, dom), steps);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [solved]);
 
   /* ── actions ── */
-  const err = (text) => setMsg((m) => ({ err: true, text, n: (m?.n || 0) + 1 }));
+  // count: a wrong move (the shared "err" class: mp-runtime counts it, the keypad selects the box); not for "write a number"
+  const err = (text, count = true) => setMsg((m) => ({ err: true, count, text, n: (m?.n || 0) + 1 }));
+  // a refused move: the box's text gets selected, so the next digit replaces it
+  function selectNum() {
+    const el = numRef.current;
+    if (!el) return;
+    selNext.current = true;
+    const go = () => { if (el.isConnected && document.activeElement === el) { try { el.setSelectionRange(0, el.value.length); } catch {} selNext.current = false; } };
+    let coarse = false;
+    try { coarse = window.matchMedia('(pointer: coarse)').matches; } catch {}
+    // a mouse / keyboard: back into the box at once; a phone: the keypad (or the next tap) gives it focus
+    if (!coarse && document.activeElement !== el && el.value) { try { el.focus({ preventScroll: true }); } catch {} }
+    requestAnimationFrame(go); setTimeout(go, 120);
+  }
   function commit(next, desc, kind, rekey) {
     const add = [{ eq: next, desc, kind }];
     const ng = C.checkGoal(next, goal, gopt);
@@ -203,11 +274,16 @@ export default function EqBox({
   function apply() {
     if (pending || solved) return;
     const famPick = chipList.find((c) => c.key === chip) || null;
-    const k = C.readOperand(op, num, famPick, piChip && piOn);
-    if (k.err) return err(k.msg);
-    const r = C.applyOp(cur, op, k);
-    if (r.err) return err(r.msg);
-    setNum(''); setChip(null); setPiOn(false);
+    const k = C.readOperand(op, num, famPick, piChip && piOn, { whole, den: denSel ? denSel.fs : null });
+    if (k.err === 'empty') {               // nothing typed: a nudge, not a mistake
+      err(k.msg, false);
+      try { numRef.current && numRef.current.focus({ preventScroll: true }); } catch {}
+      return;
+    }
+    if (k.err) { err(k.msg); selectNum(); return; }
+    const r = C.applyOp(cur, op, k, { whole });
+    if (r.err) { err(r.msg); selectNum(); return; }
+    setNum(''); setChip(null); setPiOn(false); setDenPick(null); selNext.current = false;
     const fades = r.cancelled && [r.cancelled.left, r.cancelled.right].filter(Boolean);
     if (fades && fades.length && !reduceMotion()) {
       // show the pair (e.g. +3 and −3) striking out together, then the new line
@@ -227,7 +303,7 @@ export default function EqBox({
   function simplify() {
     if (pending || solved) return;
     const r = C.simplifyPicked(cur, sel);
-    if (!r) return err(sel.size ? 'בחרו עוד איבר מאותה משפחה' : 'לחצו קודם על איברים מאותה משפחה באותו אגף');
+    if (!r) return err(sel.size ? 'בחרו עוד איבר מאותה משפחה' : 'לחצו קודם על איברים מאותה משפחה באותו אגף', false);
     if (r.err) return err(r.msg);
     commit(r.eq, r.desc, r.kind, false);
   }
@@ -250,7 +326,7 @@ export default function EqBox({
   function reset() {
     if (pending || !hist.length) return;
     setPrev(cur); setCur(eq0); setHist([]); setSel(new Set()); setMsg(null); setAnswer(null); setLineKey((k) => k + 1);
-    setNum(''); setChip(null); setPiOn(false); doneRef.current = false;
+    setNum(''); setChip(null); setPiOn(false); setDenPick(null); doneRef.current = false;
     onStep && onStep({ eq: C.eqText(eq0), desc: 'מתחילים מההתחלה', kind: 'reset' }, steps.slice(0, 1));
   }
   function pick(id) {
@@ -268,16 +344,16 @@ export default function EqBox({
   const kPreview = useMemo(() => {
     if (pending || solved || isSpecial) return null;
     const famPick = chipList.find((c) => c.key === chip) || null;
-    const k = C.readOperand(op, num, famPick, piChip && piOn);
+    const k = C.readOperand(op, num, famPick, piChip && piOn, { whole, den: denSel ? denSel.fs : null });
     if (k.err) return null;
     if (C.hasRatio(cur)) return null;
     return k;
-  }, [op, num, chip, piOn, piChip, chipList, cur, pending, solved, isSpecial]);
+  }, [op, num, chip, piOn, piChip, chipList, cur, pending, solved, isSpecial, whole, denSel]);
   const view = pending || cur;
   const prevIds = useMemo(() => { const s = new Set(); for (const it of [...prev.left, ...prev.right]) s.add(it.id); return s; }, [prev]);
 
   const pickedOne = sel.size === 1 ? [...cur.left, ...cur.right].find((it) => sel.has(it.id)) : null;
-  const opensBrackets = pickedOne && pickedOne.g && C.isInt(pickedOne.mul);
+  const opensBrackets = pickedOne && ((pickedOne.g && C.isInt(pickedOne.mul)) || (pickedOne.q && !pickedOne.df.length && C.isInt(pickedOne.k)));
   const simpReady = sel.size >= 2 || opensBrackets;
   const simpAny = C.canSimplify(cur);
   const swapHint = !solved && C.goalHint(cur, goal, gopt) === 'swap';
@@ -318,6 +394,40 @@ export default function EqBox({
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fit()).catch(() => {});
     return () => ro.disconnect();
   }, [fit]);
+
+  /* ── phones: while the keypad types into this tool, keep the op box, the equation and the ✓ row above it ── */
+  const keepUp = useCallback(() => {
+    const html = document.documentElement, el = numRef.current, act = actRef.current;
+    if (!el || !act || !html.classList.contains('kp-open')) return;
+    if (document.activeElement !== el && !el.classList.contains('kp-target')) return;
+    const kp = document.querySelector('.kp:not(.kp-ghost)');
+    const kpTop = kp ? kp.getBoundingClientRect().top : window.innerHeight - (parseFloat(getComputedStyle(html).getPropertyValue('--kp-h')) || 0);
+    const tb = document.querySelector('.mp-topbar');
+    const tbr = tb && tb.getBoundingClientRect();
+    const topLimit = (tbr && tbr.bottom > 0 && tbr.height ? tbr.bottom : 0) + 8;
+    const top = (opRef.current || el).getBoundingClientRect().top;
+    const bottom = act.getBoundingClientRect().bottom;
+    let delta = bottom - (kpTop - 10);
+    if (delta > 0) delta = Math.min(delta, Math.max(0, top - topLimit));   // never push the number box under the top bar
+    else if (top < topLimit) delta = top - topLimit;
+    else return;
+    if (Math.abs(delta) < 3) return;
+    window.scrollBy({ top: delta, left: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
+  }, []);
+  const keepSoon = useCallback(() => {
+    // after the keypad slid in (and its own scroll ran), then once more when the line settled
+    requestAnimationFrame(keepUp); setTimeout(keepUp, 90); setTimeout(keepUp, 380);
+  }, [keepUp]);
+  // a message, a new line, or the typed step's preview (÷ draws under the line) can push the ✓ row down
+  useEffect(() => { keepSoon(); }, [msg, hist.length, num, op, denPick, keepSoon]);
+  useEffect(() => {
+    // the keypad opens on this box (also when it jumps here after the page's previous step)
+    const html = document.documentElement;
+    if (typeof MutationObserver === 'undefined') return;
+    const mo = new MutationObserver(() => { if (html.classList.contains('kp-open')) keepSoon(); });
+    mo.observe(html, { attributes: true, attributeFilter: ['class'] });
+    return () => mo.disconnect();
+  }, [keepSoon]);
 
   if (!loaded.ok) {
     return <div className={`eqb eqb-card eqb-broken ${className}`} dir="rtl" data-tone={tone}>המשוואה לא נטענה: {loaded.msg}</div>;
@@ -363,20 +473,33 @@ export default function EqBox({
   if (!msg && !solved && !isSpecial && !pending) {
     if (sel.size === 1 && opensBrackets) tip = 'הסוגריים נבחרו — לחצו ״פתח סוגריים״';
     else if (pickedOne && pickedOne.g) tip = C.errMsg('fracFirst', pickedOne.mul.d);
+    else if (pickedOne && pickedOne.q && pickedOne.df.length) tip = C.errMsg('denFirst');
+    else if (pickedOne && pickedOne.q) tip = C.errMsg('fracFirst', pickedOne.k.d);
     else if (pickedOne && pickedOne.r) tip = C.errMsg('ratioFirst');
     else if (sel.size === 1) tip = 'איבר אחד נבחר — בחרו עוד איבר מאותה משפחה';
     else if (sel.size >= 2) tip = `${sel.size} איברים נבחרו — לחצו פשט לאיחוד`;
     else if (crossOn && C.hasRatio(cur)) tip = 'כשהנעלם במכנה, מתחילים בהכפלה בהצלבה';
+    else if (dens.length && !denSel) tip = 'הנעלם במכנה: בחרו מכנה ב״כפל במכנה״ ולחצו אישור';
     else if (swapHint) tip = 'כמעט! החליפו בין האגפים';
     else if (simpAny) tip = 'לפישוט: לחצו על איברים מאותה משפחה באותו אגף, ואז על פשט';
   }
-  const result = solved ? C.resultOf(g) : null;
+  const result = solved ? C.resultOf(g, dom) : null;
+  const flagOut = !!(result && result.outside && domain !== 'page');
   const doneText = !result ? '' : result.kind === 'none' ? 'למשוואה אין פתרון' : result.kind === 'all' ? 'כל מספר הוא פתרון של המשוואה'
+    : result.kind === 'clear' ? 'אין יותר נעלם במכנה'
+    : result.kind === 'square' ? <>בודדתם את <bdi dir="ltr" className="eqb-dm">{result.letter}²</bdi></>
+    : flagOut ? <>יצא <bdi dir="ltr" className="eqb-dm">{result.text}</bdi>, אבל הוא מחוץ לתחום ההגדרה: למשוואה אין פתרון</>
     : goal === 'zero' ? 'המשוואה בצורה הנדרשת' : goal === 'slope' ? 'המשוואה בצורה y = mx + b' : 'פתרתם את המשוואה';
 
   return (
-    <section className={`eqb${bare ? ' eqb-bare' : ' eqb-card'}${solved ? ' is-solved' : ''} ${className}`} dir="rtl" data-tone={tone} data-kp-scope="">
-      {showGoal && !solved && <div className="eqb-goal"><Desc parts={C.goalLabel(goal, goal === 'slope' ? 'y' : letter, gopt)} nums={numbers} /></div>}
+    <section ref={rootRef} className={`eqb${bare ? ' eqb-bare' : ' eqb-card'}${solved ? ' is-solved' : ''}${flagOut ? ' is-out' : ''} ${className}`} dir="rtl" data-tone={tone} data-kp-scope=""
+      data-eq={C.eqText(cur)} data-goal={goal}>
+      {((showGoal && !solved) || (dom.length > 0 && domain !== 'page' && !solved)) && (
+        <div className="eqb-top">
+          {showGoal && !solved && <div className="eqb-goal"><Desc parts={C.goalLabel(goal, goal === 'slope' ? 'y' : letter, gopt)} nums={numbers} /></div>}
+          {dom.length > 0 && domain !== 'page' && !solved && <div className="eqb-dom">תחום הגדרה: <bdi dir="ltr" className="eqb-dm">{C.domainText(dom, letter)}</bdi></div>}
+        </div>
+      )}
       {hintText && !solved && !isSpecial && <p className="eqb-hint">{hintText}</p>}
 
       <div className="eqb-stage" ref={stageRef}>
@@ -389,9 +512,19 @@ export default function EqBox({
               ))}
             </div>
             <div className="eqb-oprow" dir="ltr">
-              <input className="eqb-num" value={num} placeholder="מספר" inputMode="numeric" autoComplete="off" enterKeyHint="done"
-                aria-label="המספר" data-kp-mode="num" data-kp-extras="/"
-                onChange={(e) => { setNum(e.target.value.replace(/[^\d.\-−/]/g, '').slice(0, 8)); setMsg(null); }}
+              <input className="eqb-num" ref={numRef} value={num} placeholder="מספר" inputMode="numeric" autoComplete="off" enterKeyHint="done"
+                aria-label="המספר" data-kp-mode="num" data-kp-extras={whole ? '' : '/'}
+                onChange={(e) => {
+                  const el = e.target, raw = el.value, v = cleanNum(raw, piChip), pos = el.selectionStart;
+                  caret.current = pos == null ? null : Math.max(0, Math.min(v.length, pos - (raw.length - v.length)));
+                  setNum(v); setMsg(null); selNext.current = false;
+                }}
+                onFocus={(e) => {
+                  keepSoon();
+                  if (!selNext.current) return;
+                  const el = e.target;
+                  setTimeout(() => { if (document.activeElement === el) { try { el.setSelectionRange(0, el.value.length); } catch {} } selNext.current = false; }, 0);
+                }}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); apply(); } else if (e.key === 'Escape') setSel(new Set()); }} />
               {(chipList.length > 0 || piChip) && (
                 <span className="eqb-chips">
@@ -403,12 +536,26 @@ export default function EqBox({
                     </button>
                   ))}
                   {piChip && (
-                    <button type="button" className={`eqb-chip eqb-chip-pi${piOn ? ' is-on' : ''}`} aria-pressed={piOn} title="המספר כפול π"
-                      onClick={() => { setPiOn((v) => !v); setMsg(null); }}>π</button>
+                    <button type="button" className={`eqb-chip eqb-chip-pi${piOn || piTyped ? ' is-on' : ''}`} aria-pressed={piOn || piTyped} title="המספר כפול π"
+                      onClick={() => { if (piTyped) { setNum((v) => v.replace(/π/g, '')); setPiOn(false); } else setPiOn((v) => !v); setMsg(null); }}>π</button>
                   )}
                 </span>
               )}
             </div>
+            {dens.length > 0 && (
+              <div className="eqb-dens" role="group" aria-label="כפל במכנה">
+                <span className="eqb-dens-l">כפל במכנה</span>
+                <span className="eqb-dens-b" dir="ltr">
+                  {dens.map((d) => (
+                    <button type="button" key={d.key} className={`eqb-chip eqb-den${denSel && denSel.key === d.key ? ' is-on' : ''}${d.lcd ? ' is-lcd' : ''}`}
+                      aria-pressed={!!(denSel && denSel.key === d.key)} title={d.lcd ? 'המכנה המשותף' : 'המכנה'}
+                      onClick={() => { const on = denSel && denSel.key === d.key; setOp('×'); setDenPick(on ? null : d.key); setMsg(null); }}>
+                      <Factors fs={d.fs} nums={numbers} />
+                    </button>
+                  ))}
+                </span>
+              </div>
+            )}
           </div>
         )}
         {!solved && !isSpecial && (
@@ -433,12 +580,14 @@ export default function EqBox({
         </div>
       )}
 
-      <div className="eqb-msg" aria-live="polite">
-        {msg ? <span key={msg.n} className="eqb-err">{msg.text}</span> : tip ? <span className="eqb-tip">{tip}</span> : null}
-      </div>
+      {!solved && (
+        <div className="eqb-msg" aria-live="polite">
+          {msg ? <span key={msg.n} className={msg.count ? 'eqb-err err' : 'eqb-err is-soft'}>{msg.text}</span> : tip ? <span className="eqb-tip">{tip}</span> : null}
+        </div>
+      )}
 
       {!solved && !isSpecial && (
-        <div className="eqb-actions">
+        <div className="eqb-actions" ref={actRef}>
           <button type="button" className="eqb-btn eqb-main" data-kp-ok="" onClick={apply} disabled={!!pending}>
             <span className="eqb-ic">{Ic.check}</span>אישור
           </button>
@@ -462,8 +611,8 @@ export default function EqBox({
       )}
 
       {solved && showDone && (
-        <div className="eqb-done" role="status">
-          <span className="eqb-done-ic">{Ic.check}</span>
+        <div className={`eqb-done${flagOut ? ' is-out' : ''}`} role="status">
+          <span className="eqb-done-ic">{flagOut ? Ic.cross : Ic.check}</span>
           <span className="eqb-done-t">{doneText}</span>
           {result && (result.kind === 'value' || result.kind === 'square') && result.exact.d !== 1 && !result.pi && C.ratDecimal(result.exact) && numbers !== 'decimal' && (
             <span className="eqb-done-x" dir="ltr">{result.letter}{result.kind === 'square' ? '²' : ''} = {C.ratDecimal(result.exact).replace('-', '−')}</span>

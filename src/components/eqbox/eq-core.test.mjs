@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {
   rat, add, mul, div, parseNumber, ratDecimal, parseEquation, eqText, applyOp, readOperand, simplifyPicked,
   crossMultiply, canCross, checkGoal, goalHint, swapSides, canSimplify, families, letters, hasPi, resultOf, descText,
+  denChoices, domainOf, toNum,
 } from './eq-core.js';
 
 const P = (s, opt) => { const r = parseEquation(s, opt); assert.ok(r.ok, `${s}: ${r.msg}`); return r.eq; };
@@ -65,7 +66,7 @@ test('parser: more forms', () => {
   assert.equal(T(P('2(x+1) = 3x')), '2(x + 1) = 3x');
   assert.equal(T(P('-(x-2)/4 = 1')), '−(x − 2)/4 = 1');
   assert.equal(T(P('(x+1) = 3')), 'x + 1 = 3');
-  assert.equal(T(P('x(x+1) = 6')), 'x² + x = 6');
+  assert.equal(T(P('x(x+1) = 6')), 'x(x + 1) = 6');          // round 2: products stay as written
   assert.equal(T(P('2/3x = 4')), '2x/3 = 4');
   assert.equal(T(P('3·x − 4 × 2 = x')), '3x − 8 = x');
   assert.equal(T(P('0.5x = 2')), 'x/2 = 2');
@@ -81,7 +82,7 @@ test('parser: wrong input gives a Hebrew message, never throws', () => {
   const bad = {
     '': 'p_empty', '2x+3': 'p_eq', 'x=1=2': 'p_eqs', '=5': 'p_side', 'x+=5': 'p_syntax', 'x2=4': 'p_xnum',
     '(x+1=2': 'p_paren', 'x+1)=2': 'p_paren', 'x³=8': 'p_pow', 'x^3=8': 'p_pow', '2+3=5': 'p_noLetter',
-    'x$=1': 'p_char', '6/x + 1 = 2': 'p_letterDen', 'x/0=1': 'div0', 'x++1=2': 'p_syntax', '2x*=4': 'p_syntax',
+    'x$=1': 'p_char', '6/(x²+1) + 1 = 2': 'p_den', 'x/0=1': 'div0', 'x++1=2': 'p_syntax', '2x*=4': 'p_syntax',
     '((x+1)/2)=1': 'p_nested', 'x/=2': 'p_syntax',
   };
   for (const [s, code] of Object.entries(bad)) {
@@ -396,4 +397,214 @@ test('random sweep: + − × ÷ and simplify never change the solution', () => {
       assert.ok(Math.abs(val(e, root)) < 1e-9, `${T(e)} at x = ${root}`);
     }
   }
+});
+
+/* ═══ round 2 ═══════════════════════════════════════════════════════════ */
+/** the value of one side at x (exact items, as numbers) — to check that a step keeps the equation */
+function evalSide(items, x) {
+  const t = (m) => toNum(m.c) * (m.pi ? Math.PI : 1) * (m.p ? x ** m.p : 1);
+  const poly = (P) => P.reduce((s, m) => s + t(m), 0);
+  return items.reduce((s, it) => {
+    if (it.r) return s + poly(it.num) / poly(it.den);
+    if (it.g) return s + toNum(it.mul) * poly(it.inner);
+    if (it.q) return s + toNum(it.k) * it.nf.reduce((a, P) => a * poly(P), 1) / it.df.reduce((a, P) => a * poly(P), 1);
+    return s + t(it);
+  }, 0);
+}
+const gap = (eq, x) => evalSide(eq.left, x) - evalSide(eq.right, x);
+/** × a den chip: pick = index into denChoices (default: the last = the common one), n = the number in the box ('' = 1) */
+function opDen(eq, pick = -1, n = '') {
+  const ch = denChoices(eq);
+  const c = ch[pick < 0 ? ch.length + pick : pick];
+  const k = readOperand('×', n, null, false, { den: c.fs });
+  assert.ok(!k.err, k.msg);
+  const r = applyOp(eq, '×', k);
+  assert.ok(!r.err, `× ${c.text} on ${T(eq)}: ${r.msg}`);
+  return r;
+}
+/** tap one item (by its text) on a side and open it */
+function open(eq, side, text) {
+  const it = eq[side].find((x) => eqText({ left: [x], right: [] }).split(' = ')[0] === text);
+  assert.ok(it, `no "${text}" on the ${side} of ${T(eq)}`);
+  const r = simplifyPicked(eq, [it.id]);
+  assert.ok(r && !r.err, `open ${text} on ${T(eq)}: ${r && r.msg}`);
+  return r.eq;
+}
+
+test('item 5 — whole: only whole numbers in the box, and ÷ must leave whole coefficients', () => {
+  assert.equal(readOperand('÷', '0.5', null, false, { whole: true }).err, 'whole');
+  assert.equal(readOperand('×', '3/2', null, false, { whole: true }).err, 'whole');
+  assert.ok(!readOperand('×', '−3', null, false, { whole: true }).err);
+  const e = P('3x² + 4x = 2x² + 1');
+  const bad = applyOp(e, '÷', readOperand('÷', '2'), { whole: true });
+  assert.equal(bad.err, 'notWhole');
+  assert.match(bad.msg, /מתחלקים ב-2/);
+  // the same move without the option is fine (fractions are allowed elsewhere)
+  assert.ok(!applyOp(e, '÷', readOperand('÷', '2')).err);
+  // a ÷ that keeps whole numbers is fine
+  const ok = applyOp(P('2x² + 4x = 6'), '÷', readOperand('÷', '2'), { whole: true });
+  assert.equal(T(ok.eq), 'x² + 2x = 3');
+  // the quadratic step-1 equation, whole numbers only all the way
+  let q = P('3x²-6x-4=2x²-2x-4');
+  for (const [o, n, ch] of [['−', '', X2], ['+', '2', X], ['+', '4', null]]) {
+    const k = readOperand(o, n, ch, false, { whole: true });
+    const r = applyOp(q, o, k, { whole: true }); assert.ok(!r.err, r.msg); q = r.eq;
+  }
+  assert.equal(T(q), '3x² − 6x − x² + 2x = 2x² − x²');
+});
+
+test('item 7 — a/(x + p) + b = c: × the denominator, open the brackets, solve; the domain is kept', () => {
+  const e = P('6/(x+2) + 1 = 3');
+  assert.equal(T(e), '6/(x + 2) + 1 = 3');
+  assert.deepEqual(domainOf(e), [rat(-2)]);
+  assert.deepEqual(denChoices(e).map((c) => c.text), ['(x + 2)']);
+  const r = opDen(e);
+  assert.equal(T(r.eq), '6 + x + 2 = 3(x + 2)');
+  assert.match(descText(r.desc), /כופלים את שני האגפים ב-\(x \+ 2\), כאשר x ≠ −2/);
+  for (const x of [-5, 0.5, 7]) assert.ok(Math.abs(gap(r.eq, x) - (x + 2) * gap(e, x)) < 1e-9);
+  let q = open(r.eq, 'right', '3(x + 2)');
+  q = simp(q, 'left', ['6', '2']);
+  q = op(q, '−', '', X);
+  q = simp(q, 'right', ['3x', '−x']);
+  q = op(q, '−', '6');
+  q = simp(q, 'left', ['8', '−6']);
+  q = op(q, '÷', '2');
+  const g = checkGoal(q, 'value');
+  assert.equal(resultOf(g).text, 'x = 1');
+  assert.equal(resultOf(g, domainOf(e)).outside, false);
+});
+
+test('item 7 — (x + r)/(x + p) = s/(x + p) + b: the solution can be the excluded value (flagged)', () => {
+  const e = P('(x+1)/(x+3) = -2/(x+3) + 2', { noRatio: true });
+  assert.equal(T(e), '(x + 1)/(x + 3) = −2/(x + 3) + 2');
+  const r = opDen(e);
+  assert.equal(T(r.eq), 'x + 1 = −2 + 2(x + 3)');
+  let q = open(r.eq, 'right', '2(x + 3)');
+  q = simp(q, 'right', ['−2', '6']);
+  q = op(q, '−', '', X);
+  q = simp(q, 'right', ['2x', '−x']);
+  q = op(q, '−', '4');
+  q = simp(q, 'left', ['1', '−4']);
+  q = swapSides(q);
+  const g = checkGoal(q, 'value');
+  assert.equal(resultOf(g).text, 'x = −3');
+  assert.equal(resultOf(g, domainOf(e)).outside, true);
+  // without noRatio a lone fraction is a proportion (as before): no den chips there
+  assert.equal(denChoices(P('(x+1)/(x+3) = 5')).length, 0);
+});
+
+test('item 7 — ch.5: x + a/x = b, kx + a/(x + p) = b, a/(x − p) + b/(x − q) = c', () => {
+  const e1 = P('x + 6/x = 5');
+  assert.deepEqual(denChoices(e1).map((c) => c.text), ['x']);
+  const r1 = opDen(e1);
+  assert.equal(T(r1.eq), 'x² + 6 = 5x');
+  assert.deepEqual(domainOf(e1), [rat(0)]);
+  // × (x + 1): kx(x + 1) stays a product to open
+  const e2 = P('2x + 12/(x+1) = 10');
+  const r2 = opDen(e2);
+  assert.equal(T(r2.eq), '2x(x + 1) + 12 = 10(x + 1)');
+  let q = open(r2.eq, 'left', '2x(x + 1)');
+  q = open(q, 'right', '10(x + 1)');
+  assert.equal(T(q), '2x² + 2x + 12 = 10x + 10');
+  for (const x of [-3, 2.5, 4]) assert.ok(Math.abs(gap(q, x) - (x + 1) * gap(e2, x)) < 1e-9);
+  // two denominators: the chips are each one and the common one
+  const e3 = P('2/(x-1) + 3/(x+2) = 1');
+  assert.deepEqual(denChoices(e3).map((c) => c.text), ['(x − 1)', '(x + 2)', '(x − 1)(x + 2)']);
+  assert.deepEqual(domainOf(e3), [rat(1), rat(-2)]);
+  const r3 = opDen(e3);
+  assert.equal(T(r3.eq), '2(x + 2) + 3(x − 1) = (x − 1)(x + 2)');
+  assert.match(descText(r3.desc), /x ≠ 1, x ≠ −2/);
+  q = open(r3.eq, 'right', '(x − 1)(x + 2)');
+  assert.equal(T(q), '2(x + 2) + 3(x − 1) = x² + x − 2');
+  // one factor at a time works too, and stays exact
+  const half = opDen(e3, 0).eq;
+  assert.equal(T(half), '2 + 3(x − 1)/(x + 2) = x − 1');
+  const full = opDen(half, 0).eq;
+  for (const x of [-4, 0, 3.5]) assert.ok(Math.abs(gap(full, x) - (x - 1) * (x + 2) * gap(e3, x)) < 1e-9);
+});
+
+test('item 7 — squared brackets: (x + 3)²/x = 16 → × x → (x + 3)² = 16x (goal "clear"); opening (x + 3)²', () => {
+  const e = P('(x+3)²/x = 16', { noRatio: true });
+  assert.equal(T(e), '(x + 3)²/x = 16');
+  assert.equal(checkGoal(e, 'clear'), null);
+  const r = opDen(e);
+  assert.equal(T(r.eq), '(x + 3)² = 16x');
+  const g = checkGoal(r.eq, 'clear');
+  assert.equal(g.kind, 'clear');
+  assert.equal(resultOf(g).text, '(x + 3)² = 16x');
+  assert.equal(T(open(r.eq, 'left', '(x + 3)²')), 'x² + 6x + 9 = 16x');
+  assert.equal(T(opDen(P('(x+4)(x-4)/x = 6', { noRatio: true })).eq), '(x + 4)(x − 4) = 6x');
+  assert.equal(T(P('(x-2)² = x')), '(x − 2)² = x');
+  assert.equal(T(open(P('(x-2)² = x'), 'left', '(x − 2)²')), 'x² − 4x + 4 = x');
+  // a fraction of a product: × the number first, then open
+  const f = P('(x+2)²/4 - 1 = x');
+  assert.equal(T(f), '(x + 2)²/4 − 1 = x');
+  const it = f.left.find((x) => x.q);
+  assert.equal(simplifyPicked(f, [it.id]).err, 'fracFirst');
+  assert.equal(T(op(f, '×', '4')), '(x + 2)² − 4 = 4x');
+});
+
+test('item 7 — illegal: × an expression that is not a denominator, ÷ or + with it, tapping a fraction', () => {
+  const e = P('6/(x+2) + 1 = 3');
+  const other = readOperand('×', '', null, false, { den: [P('x+5=0').left] });
+  assert.equal(applyOp(e, '×', other).err, 'exprMul');
+  assert.equal(applyOp(e, '÷', { ...readOperand('÷', '2'), fs: denChoices(e)[0].fs }).err, 'exprOp');
+  // the den chip only counts with ×: with + it is just the number
+  assert.equal(readOperand('+', '2', null, false, { den: denChoices(e)[0].fs }).fs, null);
+  const fr = e.left.find((x) => x.q);
+  assert.equal(simplifyPicked(e, [fr.id]).err, 'denFirst');
+  // + and − still work around a fraction; numbers scale it
+  assert.equal(T(op(e, '−', '1')), '6/(x + 2) = 3 − 1');
+  assert.equal(T(op(e, '×', '2')), '12/(x + 2) + 2 = 6');
+  assert.equal(checkGoal(e, 'value'), null);
+});
+
+test('item 7 — random sweep: a/(x + p) + b = c and a/(x − p) + b/(x − q) = c stay exact after × the common denominator', () => {
+  let seed = 7;
+  const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + (seed % (b - a + 1)); };
+  const nz = (a, b) => { let v = 0; while (!v) v = rnd(a, b); return v; };
+  const sgn = (v) => (v < 0 ? `-${-v}` : `+${v}`);
+  for (let i = 0; i < 120; i++) {
+    const a = nz(-9, 9), b = rnd(-6, 6), c = rnd(-6, 6), p = nz(-6, 6), q = nz(-6, 6);
+    const s1 = `${a}/(x${sgn(p)})${b ? sgn(b) : ''}=${c}`;
+    const e1 = P(s1, { noRatio: true });
+    const r1 = opDen(e1).eq;
+    assert.ok(!checkGoal(e1, 'clear') && checkGoal(r1, 'clear'), s1);
+    for (const x of [-7.5, 0.25, 3, 11]) if (x !== -p) assert.ok(Math.abs(gap(r1, x) - (x + p) * gap(e1, x)) < 1e-6, s1);
+    if (p === q) continue;
+    const s2 = `${a}/(x${sgn(-p)})${sgn(b || 1)}/(x${sgn(-q)})=${c}`;
+    const e2 = P(s2);
+    const r2 = opDen(e2).eq;
+    for (const x of [-7.5, 0.25, 11.5]) assert.ok(Math.abs(gap(r2, x) - (x - p) * (x - q) * gap(e2, x)) < 1e-6, s2);
+  }
+});
+
+test('item 8 — Greek letters are unknowns (θ, α, β), π stays a number', () => {
+  const e = P('2θ + 10 = 70');
+  assert.deepEqual(letters(e), ['θ']);
+  let q = op(e, '−', '10');
+  q = simp(q, 'right', ['70', '−10']);
+  q = op(q, '÷', '2');
+  assert.equal(resultOf(checkGoal(q, 'value')).text, 'θ = 30');
+  assert.deepEqual(letters(P('3α = 12')), ['α']);
+  assert.deepEqual(letters(P('β/4 + 1 = 3')), ['β']);
+  assert.deepEqual(letters(P('πr² = 25π')), ['r']);
+  // the circle's arc formula as a string: 12πθ/360 = 3π  (read as πθ/30 = 3π) → ÷ π → × 30
+  let c = P('12πθ/360 = 3π');
+  c = op(c, '÷', '', null, true);
+  c = op(c, '×', '30');
+  assert.equal(resultOf(checkGoal(c, 'value')).text, 'θ = 90');
+});
+
+test('item 9 — π typed in the number box is the π factor (like the π chip)', () => {
+  assert.deepEqual(readOperand('÷', '2π'), { c: rat(2), p: 0, v: null, pi: 1, fs: null });
+  assert.deepEqual(readOperand('÷', 'π'), { c: rat(1), p: 0, v: null, pi: 1, fs: null });
+  assert.deepEqual(readOperand('÷', '−π').c, rat(-1));
+  assert.equal(readOperand('÷', '2ππ').err, 'num');
+  assert.equal(readOperand('÷', 'π2').pi, 1);
+  // typed π and the chip together are still one π
+  assert.equal(readOperand('÷', '2π', null, true).pi, 1);
+  const r = applyOp(P('2πr = 14π'), '÷', readOperand('÷', '2π'));
+  assert.ok(!r.err, r.msg);
+  assert.equal(resultOf(checkGoal(r.eq, 'value')).text, 'r = 7');
 });

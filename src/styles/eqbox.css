@@ -35,12 +35,20 @@
 .eqb button:focus-visible, .eqb input:focus-visible { outline: 2px solid var(--eqb-600); outline-offset: 2px; }
 
 /* ── goal + hint ── */
+.eqb-top { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin: 0 auto 8px; }
 .eqb-goal {
   display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center;
-  margin: 0 auto 8px; padding: 5px 14px; border-radius: 999px;
+  margin: 0; padding: 5px 14px; border-radius: 999px;
   background: var(--eqb-50); color: var(--eqb-800); font-size: .88rem; font-weight: 600; line-height: 1.5;
 }
 .eqb-goal .eqb-dm { font-weight: 800; }
+/* the domain: a quiet outlined pill next to the goal ("x ≠ −3") */
+.eqb-dom {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 999px;
+  font-size: .82rem; font-weight: 600; line-height: 1.5; color: var(--eqb-ink2);
+  box-shadow: inset 0 0 0 1px var(--eqb-line2); background: #fff;
+}
+.eqb-dom .eqb-dm { color: var(--eqb-900); }
 .eqb-hint { margin: 0 auto 12px; max-width: 34ch; font-size: .92rem; line-height: 1.55; color: var(--eqb-ink2); text-wrap: balance; }
 
 /* ── the stage: op box, its two links, the live line ── */
@@ -93,6 +101,20 @@
 .eqb-chip:disabled { opacity: .32; cursor: not-allowed; }
 .eqb-chip:not(:disabled):active { transform: scale(.94); }
 @media (hover: hover) and (pointer: fine) { .eqb-chip:not(.is-on):not(:disabled):hover { border-color: var(--eqb-300); background: var(--eqb-50); } }
+
+/* "× the denominator": the expressions to clear a denominator with (tapping one picks × too) */
+.eqb-dens {
+  display: flex; align-items: center; gap: 8px; padding: 4px 4px 1px; border-top: 1px dashed color-mix(in srgb, var(--eqb-300) 55%, var(--eqb-line));
+  animation: eqb-fade .22s ease-out;
+}
+.eqb-dens-l { flex: none; font-size: .78rem; font-weight: 600; color: var(--eqb-ink3); white-space: nowrap; }
+.eqb-dens-b { display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto; justify-content: flex-start; min-width: 0; }
+.eqb-chip.eqb-den { width: auto; min-width: 44px; height: 40px; padding: 0 10px; font-size: 1.02rem; font-weight: 700; white-space: nowrap; color: var(--eqb-800); }
+.eqb-chip.eqb-den .eqb-v { color: inherit; }
+.eqb-chip.eqb-den .eqb-par { color: inherit; font-weight: 400; }
+.eqb-chip.eqb-den .eqb-s { color: inherit; padding: 0 .12em; }
+.eqb-chip.eqb-den.is-lcd { border-style: dashed; }
+.eqb-chip.eqb-den.is-on .eqb-s, .eqb-chip.eqb-den.is-on .eqb-par { color: #fff; }
 
 /* two thin links: the op box reaches BOTH sides */
 .eqb-links { position: absolute; left: 0; pointer-events: none; overflow: visible; }
@@ -165,7 +187,9 @@
 /* ── messages ── */
 .eqb-msg { min-height: 26px; margin: 8px auto 0; max-width: 40ch; font-size: .9rem; line-height: 1.5; text-wrap: balance; }
 .eqb-tip { color: var(--eqb-ink3); animation: eqb-fade .2s ease-out; }
-.eqb-err { display: inline-block; color: var(--eqb-bad); font-weight: 600; background: var(--eqb-bad-50); border-radius: 12px; padding: 5px 12px; animation: eqb-shake .32s cubic-bezier(.36, .07, .19, .97); }
+.eqb-err { display: inline-block; margin: 0; font-size: inherit; color: var(--eqb-bad); font-weight: 600; background: var(--eqb-bad-50); border-radius: 12px; padding: 5px 12px; animation: eqb-shake .32s cubic-bezier(.36, .07, .19, .97); }
+/* "write a number first": a nudge, not a mistake (not counted) */
+.eqb-err.is-soft { color: var(--eqb-800); background: var(--eqb-50); font-weight: 500; animation: eqb-fade .2s ease-out; }
 
 /* ── buttons ── */
 .eqb-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
@@ -216,6 +240,13 @@
 .eqb-done-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .eqb-done-t { font-size: 1.02rem; font-weight: 700; color: var(--eqb-ok-800); }
 .eqb-done-x { font-size: .9rem; font-weight: 600; color: var(--eqb-ink3); background: var(--eqb-tray); border-radius: 999px; padding: 3px 10px; }
+.eqb-done-t .eqb-dm { color: inherit; }
+/* the value came out excluded by the domain: amber, not green */
+.eqb-done.is-out { max-width: 40ch; margin-inline: auto; }
+.eqb.is-out .eqb-linewrap.is-solved .eqb-line { background: #fffbeb; box-shadow: inset 0 0 0 1.5px #fde68a; color: #92400e; }
+.eqb.is-out .eqb-linewrap.is-solved .eqb-eq, .eqb.is-out .eqb-linewrap.is-solved .eqb-v { color: #b45309; }
+.eqb-done.is-out .eqb-done-ic { background: #d97706; }
+.eqb-done.is-out .eqb-done-t { color: #92400e; font-size: .95rem; line-height: 1.5; text-wrap: balance; }
 
 /* ── the notebook: every step, newest at the bottom ── */
 .eqb-nb { margin-top: 16px; padding-top: 12px; border-top: 1px solid #efede8; text-align: right; }

@@ -58,3 +58,21 @@ Replace only the solving tool; keep the rest of the exercise (its question, draw
   brackets" steps that are not an operation on both sides stay as they are.
 - quadratic-solver fill-in: only "בידוד x²" (SolveNoB) moves to EqBox; the common-factor boxes stay.
 - Sulaiman's ORIGINAL blocks: allowed for this request; run `python3 tools/record-patches.py <slug> "eqbox: …"`.
+
+## Round 2 (2026-12-07, after phase 2)
+- Phone keypad: EqBox itself keeps its op box, equation and ✓ row above the open keypad (smooth scroll), also when
+  the keypad jumps into its number box after a page's previous step. (equation-solver's own helper is gone.)
+- Stats: a wrong move's message has the shared `err` class, so mp-runtime counts it once (like the old `.fb.err`);
+  "write a number" for an empty box is a soft nudge, not counted. `.eqb` is a step scope in mp-runtime (only its
+  number box turns red). A solve is still counted by the page's own success line.
+- After a refused move the number box's text is selected: the next digit replaces it. "-" shows as "−".
+- `whole`: whole numbers only, and a ÷ that would leave fractions is refused ("לא כל האיברים מתחלקים ב-2…"),
+  like the old quadratic tool (quadratic-solver step 1, intersection ch.2).
+- goal `square` done line: "בודדתם את x²" (x is not found yet). goal `clear`: stops when no unknown is left in a
+  denominator (equations-advanced ch.7 level 2 step 1).
+- Unknown in a denominator: "כפל במכנה" chips (each denominator + the common one) multiply both sides by that
+  expression; a/(x + p), (x + r)/(x + p), (x + a)²/x, two denominators. Exact; the domain (x ≠ p) is kept from the
+  starting equation: a pill next to the goal, a note at the × step, and the result says when x is the excluded
+  value (`domain="page"`: the page checks it itself). Products stay as written (3x(x + 2), (x + 3)², c(x − p)(x − q))
+  and open with a tap. `cross={false}`: a lone x-denominator fraction is cleared by × too (no proportion).
+- Greek letters are unknowns (θ, α, β). π typed in the number box (the circle keypad's π key) is the π factor.

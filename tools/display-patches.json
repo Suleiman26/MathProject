@@ -817,6 +817,18 @@
       "old": "        <div className=\"card\">\n          {!app.intro&&v!=='x'&&<div className=\"var-line\">הנעלם במשוואה הזו הוא <span dir=\"ltr\" className=\"var-letter\">{v}</span> — האות היא רק סימון, פותרים בדיוק כמו עם x</div>}\n          {solved===null&&<div className=\"hint\">בצעו את אותה פעולה על שני אגפי המשוואה — בחיבור/חיסור ניתן גם להוסיף כפולת {v} (כפתור {v})</div>}\n\n          <div className=\"solve-grid\">\n            {solved===null&&<>\n              <div className=\"g-left\"><OpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX} v={v}/></div>\n              <div className=\"g-mid\"></div>\n              <div className=\"g-right\"><OpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX} v={v}/></div>\n            </>}\n\n            <div className=\"g-left side-zone\"><PreviewSide terms={cur.left} opType={opType} k={solved===null?pvK:null} isX={pvX} v={v} sel={sel} onPick={solved===null?togglePick:null}/></div>\n            <span className=\"g-mid eq-sign\">=</span>\n            <div className=\"g-right side-zone\"><PreviewSide terms={cur.right} opType={opType} k={solved===null?pvK:null} isX={pvX} v={v} sel={sel} onPick={solved===null?togglePick:null}/></div>\n          </div>\n\n          {solved===null&&(canSimpAny||selCount>0)&&(\n            <div className=\"hint simp-hint\">{selCount===0?'לפישוט: לחצו על איברים מאותה משפחה באותו אגף, ואז על פשט'\n              :selCount===1?'איבר אחד נבחר — בחרו עוד איבר מאותה משפחה'\n              :`${selCount} איברים נבחרו — לחצו פשט לאיחוד`}</div>\n          )}\n\n          {opErr&&<div className=\"fb err\">{opErr}</div>}\n\n          {solved===null&&(\n            <div className=\"action-row\">\n              <button className=\"btn bp\" onClick={applyOp}>✓ אישור</button>\n              <button className=\"btn\" disabled={selCount<2} onClick={handleSimplify}>פשט{selCount>=2?` (${selCount})`:' ≡'}</button>\n            </div>\n          )}\n        </div>\n\n        {hist.length>0&&(\n          <div className=\"card\">\n            <div className=\"hist-label\">שלבי הפתרון</div>\n            {[{eq:init,desc:'משוואה מקורית'},...hist].map((s,i)=>(\n              <div className=\"h-row\" key={i}>\n                <span className=\"h-num\">{i+1}</span>\n                <span className=\"h-eq\">{eqStr(s.eq,v)}</span>\n                <span className=\"h-desc\">{s.desc}</span>\n              </div>\n            ))}\n          </div>\n        )}\n",
       "new": "        <div className=\"card\" onFocus={keepActionsVisible} onClick={keepActionsVisible}>\n          {!app.intro&&v!=='x'&&<div className=\"var-line\">הנעלם במשוואה הזו הוא <span dir=\"ltr\" className=\"var-letter\">{v}</span> — האות היא רק סימון, פותרים בדיוק כמו עם x</div>}\n          <EqBox key={app.run} equation={eqText} bare showDone={false}\n            hint={`בצעו את אותה פעולה על שני אגפי המשוואה — בחיבור/חיסור ניתן גם להוסיף כפולת ${v} (כפתור ${v})`}\n            onSolved={r=>setApp(s=>({...s,val:r.value}))}/>\n        </div>\n",
       "count": 1
+    },
+    {
+      "why": "eqbox r2: the page's own keypad helper removed (EqBox keeps itself in view above the keypad)",
+      "old": "  // phones: while the on-screen keypad is open, keep the equation and its buttons (and the message) in sight above it\n  function keepActionsVisible(){\n    const go=()=>{\n      const row=document.querySelector('.eqb-actions'),kp=document.querySelector('.kp:not(.kp-ghost)');\n      if(!row||!kp)return;\n      const over=row.getBoundingClientRect().bottom+12-kp.getBoundingClientRect().top;\n      if(over>0)window.scrollBy({top:over,behavior:'smooth'});\n    };\n    requestAnimationFrame(go);setTimeout(go,350);\n  }\n\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the page's own keypad helper removed (EqBox keeps itself in view above the keypad)",
+      "old": "        <div className=\"card\" onFocus={keepActionsVisible} onClick={keepActionsVisible}>\n",
+      "new": "        <div className=\"card\">\n",
+      "count": 1
     }
   ],
   "triangles": [
@@ -2287,6 +2299,114 @@
       "old": "        {/* Phase 3+: linear drag & solve */}\n        {dragAndSolve}\n\n",
       "new": "",
       "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "  const [lhsExpr, setLhsExpr] = useState('');\n  const [rhsExpr, setRhsExpr] = useState('');\n  const [typedEq, setTypedEq] = useState('');   // level 3: the student's equation after × the common denominator\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "    setLhsExpr(''); setRhsExpr(''); setTypedEq(''); setFb('');\n",
+      "new": "    setFb('');\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "  }\n\n  function checkSimp() {\n    const lhs = parseExpr(lhsExpr);\n    const rhs = parseExpr(rhsExpr);\n    if(!lhs||!rhs){ setFb('✗ כתוב ביטוי בכל צד'); return; }\n    const expLhsX = (eq.lhsTerms||[]).filter(t=>t.power===1).reduce((s,t)=>s+t.coeff,0);\n    const expLhsC = (eq.lhsTerms||[]).filter(t=>t.power===0).reduce((s,t)=>s+t.coeff,0);\n    const expRhsX = (eq.rhsTerms||[]).filter(t=>t.power===1).reduce((s,t)=>s+t.coeff,0);\n    const expRhsC = (eq.rhsTerms||[]).filter(t=>t.power===0).reduce((s,t)=>s+t.coeff,0);\n    if(lhs.xC!==expLhsX || lhs.kC!==expLhsC){ setFb('✗ צד שמאל שגוי — נסה שוב'); return; }\n    if(rhs.xC!==expRhsX || rhs.kC!==expRhsC){ setFb('✗ צד ימין שגוי — נסה שוב'); return; }\n    // Load exactly what the student wrote — no pre-simplification\n    const lTerms = parseExprToTerms(lhsExpr) || eq.lhsTerms;\n    const rTerms = parseExprToTerms(rhsExpr) || eq.rhsTerms;\n    setTypedEq(`${termsEqStr(lTerms)}=${termsEqStr(rTerms)}`);\n    setPhase(2); setFb('');\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "  // levels 1–2 start EqBox from the fractions themselves: the student picks × the common denominator\n  const startEq = (()=>{\n    const {a,b,c,d}=display, bs=b?(b>0?'+':'')+b:'';\n    if(lv===1) return `x/${a}${bs}=${c}`;\n    if(lv===2) return b?`(${a===1?'':a}x${bs})/${d}=${c}`:`${a===1?'':a}x/${d}=${c}`;\n    return '';\n  })();\n\n  // level 3 only: the typed \"× the common denominator\" step\n  function MultDisplay() {\n    const {a,b,c,p}=display;\n    const pStr=p>=0?`x+${p}`:`x-${Math.abs(p)}`;\n    if(display.type==='xPlusR_over_xPlusP_eq_s_over_xPlusP_plus_b'){\n      const {r,s}=display;\n      const numStr=r===0?'x':r>0?`x+${r}`:`x-${Math.abs(r)}`;\n      return (\n        <div className=\"eq-row\" style={{fontSize:16,gap:8,direction:'ltr',flexWrap:'wrap',justifyContent:'center'}}>\n          <span style={{display:'inline-flex',alignItems:'center',gap:3}}>\n            <Frac num={numStr} den={pStr}/><span style={{color:'#aaa',fontSize:12}}>·({pStr})</span>\n          </span>\n          <span style={{color:'#c62828'}}>=</span>\n          <span style={{display:'inline-flex',alignItems:'center',gap:3}}>\n            <Frac num={String(s)} den={pStr}/><span style={{color:'#aaa',fontSize:12}}>·({pStr})</span>\n          </span>\n          <span style={{color:'#555'}}>{b>0?'+':'−'}</span><span style={{color:'#555'}}>{Math.abs(b)}·({pStr})</span>\n        </div>);\n    }\n    return (\n      <div className=\"eq-row\" style={{fontSize:16,gap:8,direction:'ltr',flexWrap:'wrap',justifyContent:'center'}}>\n        <span style={{display:'inline-flex',alignItems:'center',gap:3}}>\n          <Frac num={String(a)} den={pStr}/><span style={{color:'#aaa',fontSize:12}}>·({pStr})</span>\n        </span>\n        {b!==0&&<><span style={{color:'#555'}}>+</span><span style={{color:'#555'}}>{b}·({pStr})</span></>}\n        <span style={{color:'#c62828'}}>=</span>\n        <span style={{color:'#555'}}>{c}·({pStr})</span>\n      </div>);\n  }\n",
+      "new": "  // EqBox starts from the fractions themselves: the student picks × the common denominator\n  // (level 3: the \"× (x+p)\" chip of EqBox, round 2; the page keeps its own domain check)\n  const startEq = (()=>{\n    const {a,b,c,d,p}=display, bs=b?(b>0?'+':'')+b:'';\n    if(lv===1) return `x/${a}${bs}=${c}`;\n    if(lv===2) return b?`(${a===1?'':a}x${bs})/${d}=${c}`:`${a===1?'':a}x/${d}=${c}`;\n    const den=p===0?'x':`(x${p>0?'+':''}${p})`;\n    if(display.type==='xPlusR_over_xPlusP_eq_s_over_xPlusP_plus_b'){\n      const {r,s}=display;\n      return `(x${r?(r>0?'+':'')+r:''})/${den}=${s}/${den}${b>0?'+':''}${b}`;\n    }\n    return `${a}/${den}${bs}=${c}`;\n  })();\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "      {/* שלב 2 — כפל במ״מ ופתרון ב-EqBox (מכנה מספרי) */}\n      {lv!==3&&phase>=1&&(\n        <div className=\"eq-card\">\n          <div className=\"phase-title\">שלב 2 — כפול את שני האגפים במ״מ ופתור:</div>\n          <EqBox key={'s1-'+round} equation={startEq} bare tone=\"topic\" onSolved={onSolved}/>\n        </div>)}\n\n      {/* שלב 3 — כפל + כתיבת אגפים (נעלם במכנה: EqBox עוד לא כופל בביטוי עם x) */}\n      {lv===3&&phase>=1&&(\n        <div className=\"eq-card\" style={{opacity:phase>1?0.5:1,pointerEvents:phase>1?'none':'auto'}}>\n          <div className=\"phase-title\">שלב 3 — כפל כל איבר במ״מ:</div>\n          <MultDisplay/>\n          <div style={{height:14}}/>\n          <div className=\"phase-title\">כתוב את שני אגפי המשוואה לאחר הפישוט:</div>\n          <div style={{direction:'ltr',display:'flex',alignItems:'center',gap:10,justifyContent:'center',marginTop:10,flexWrap:'wrap'}}>\n            <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>\n              <span style={{fontSize:12,color:'#888',direction:'rtl'}}>צד שמאל</span>\n              <input\n                style={{width:160,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,\n                  fontSize:20,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',\n                  background:phase>1?'#f5f5f5':'#fff'}}\n                value={lhsExpr}\n                onChange={e=>setLhsExpr(e.target.value)}\n                placeholder=\"\"\n                disabled={phase>1}/>\n            </div>\n            <span style={{fontSize:28,fontWeight:'bold',color:'#c62828',paddingTop:18}}>=</span>\n            <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>\n              <span style={{fontSize:12,color:'#888',direction:'rtl'}}>צד ימין</span>\n              <input\n                style={{width:160,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,\n                  fontSize:20,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',\n                  background:phase>1?'#f5f5f5':'#fff'}}\n                value={rhsExpr}\n                onChange={e=>setRhsExpr(e.target.value)}\n                onKeyDown={e=>e.key==='Enter'&&phase===1&&checkSimp()}\n                placeholder=\"\"\n                disabled={phase>1}/>\n            </div>\n          </div>\n          {phase===1&&<div style={{textAlign:'center',marginTop:14}}>\n            <button className=\"btn btn-primary\" onClick={checkSimp}>✓ אשר</button>\n          </div>}\n          {fb&&phase===1&&<div className=\"feedback-err\" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n        </div>)}\n\n      {/* שלב 4 — פתרון ב-EqBox */}\n      {lv===3&&phase>=2&&typedEq&&(\n        <div className=\"eq-card\">\n          <div className=\"phase-title\">שלב 4 — פתור את המשוואה:</div>\n          <EqBox key={'s1t-'+round} equation={typedEq} bare tone=\"topic\" onSolved={onSolved}/>\n",
+      "new": "      {/* שלב 2 (רמה 3: שלב 3) — כפל במ״מ ופתרון ב-EqBox; נעלם במכנה: הכפתור \"כפל במכנה\" של EqBox */}\n      {phase>=1&&(\n        <div className=\"eq-card\">\n          <div className=\"phase-title\">{lv===3?'שלב 3':'שלב 2'} — כפול את שני האגפים במ״מ ופתור:</div>\n          <EqBox key={'s1-'+round} equation={startEq} cross={false} domain=\"page\" bare tone=\"topic\" onSolved={onSolved}/>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "          <div className=\"phase-title\">שלב 5 — בדיקה: האם <bdi dir=\"ltr\">x = {eq.solution}</bdi> בתחום ההגדרה (<bdi dir=\"ltr\">x ≠ {excluded}</bdi>)?</div>\n",
+      "new": "          <div className=\"phase-title\">שלב 4 — בדיקה: האם <bdi dir=\"ltr\">x = {eq.solution}</bdi> בתחום ההגדרה (<bdi dir=\"ltr\">x ≠ {excluded}</bdi>)?</div>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "  const [lhsExpr, setLhsExpr] = useState('');\n  const [rhsExpr, setRhsExpr] = useState('');\n  const [typedEq, setTypedEq] = useState('');   // the student's equation after × the common denominator (EqBox starts here)\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "    setLhsExpr(''); setRhsExpr(''); setTypedEq(''); setArranged(null);\n",
+      "new": "    setArranged(null);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "    if(ok){setPhase(lv===3?1:2);setFb('');}\n",
+      "new": "    if(ok){setPhase(lv===3?1:3);setFb('');}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "    if(av===a&&bv===b&&cv===c){setPhase(2);setFb('');}\n    else setFb('✗ אחד הערכים שגוי — נסה שוב');\n  }\n\n  function checkExpanded() {\n    const lhs=parseExpr2(lhsExpr), rhs=parseExpr2(rhsExpr);\n    if(!lhs||!rhs){setFb('✗ כתוב ביטוי בכל צד');return;}\n    const {lhsExp,rhsExp}=eq;\n    if(lhs.x2C!==lhsExp.x2C||lhs.xC!==lhsExp.xC||lhs.kC!==lhsExp.kC){setFb('✗ צד שמאל שגוי — נסה שוב');return;}\n    if(rhs.x2C!==rhsExp.x2C||rhs.xC!==rhsExp.xC||rhs.kC!==rhsExp.kC){setFb('✗ צד ימין שגוי — נסה שוב');return;}\n    const lTerms=parseExprToTerms2(lhsExpr)||eq.lhsTerms.map(t=>({...t}));\n    const rTerms=parseExprToTerms2(rhsExpr)||eq.rhsTerms.map(t=>({...t}));\n    setTypedEq(`${termsEqStr(lTerms)}=${termsEqStr(rTerms)}`);\n    setPhase(3); setFb('');\n",
+      "new": "    if(av===a&&bv===b&&cv===c){setPhase(3);setFb('');}\n    else setFb('✗ אחד הערכים שגוי — נסה שוב');\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "  function MultDisplay() {\n    if(lv===1){\n      const {a,b}=display;\n      return (\n        <div className=\"eq-row\" style={{fontSize:17,gap:10,direction:'ltr',flexWrap:'wrap',justifyContent:'center'}}>\n          <span style={{display:'inline-flex',alignItems:'center',gap:3}}>x<span style={{color:'#aaa',fontSize:12}}>·x</span></span>\n          {a!==0&&<><span style={{color:'#555'}}>+</span>\n          <span style={{display:'inline-flex',alignItems:'center',gap:3}}><Frac num={String(a)} den=\"x\"/><span style={{color:'#aaa',fontSize:12}}>·x</span></span></>}\n          <span style={{color:'#c62828'}}>=</span>\n          <span>{b}<span style={{color:'#aaa',fontSize:12}}>·x</span></span>\n        </div>);\n    }\n    if(lv===2){\n      const {k,a,p,b}=display;\n      const pStr=p>=0?`x+${p}`:`x-${Math.abs(p)}`;\n      const pParen=`(${pStr})`;\n      const aAbs=Math.abs(a), aSign=a>=0?'+':'−';\n      return (\n        <div className=\"eq-row\" style={{fontSize:17,gap:10,direction:'ltr',flexWrap:'wrap',justifyContent:'center'}}>\n          <span style={{display:'inline-flex',alignItems:'center',gap:3}}>\n            <span>{k}x</span><span style={{color:'#aaa',fontSize:12}}>·{pParen}</span>\n          </span>\n          <span style={{color:'#555'}}>{aSign}</span>\n          <span style={{display:'inline-flex',alignItems:'center',gap:3}}>\n            <Frac num={String(aAbs)} den={pStr}/><span style={{color:'#aaa',fontSize:12}}>·{pParen}</span>\n          </span>\n          <span style={{color:'#c62828'}}>=</span>\n          <span style={{display:'inline-flex',alignItems:'center',gap:3}}>\n            <span>{b}</span><span style={{color:'#aaa',fontSize:12}}>·{pParen}</span>\n          </span>\n        </div>);\n    }\n    const {a,b,p,q,c}=display;\n    const d1=p>=0?`x-${p}`:`x+${Math.abs(p)}`;\n    const d2=q>=0?`x-${q}`:`x+${Math.abs(q)}`;\n    const lcd=`(${d1})(${d2})`;\n    return (\n      <div className=\"eq-row\" style={{fontSize:15,gap:8,direction:'ltr',flexWrap:'wrap',justifyContent:'center'}}>\n        <span style={{display:'inline-flex',alignItems:'center',gap:3}}>\n          <Frac num={String(a)} den={d1}/><span style={{color:'#aaa',fontSize:11}}>·{lcd}</span>\n        </span>\n        <span style={{color:'#555'}}>{b>=0?'+':'-'}</span>\n        <span style={{display:'inline-flex',alignItems:'center',gap:3}}>\n          <Frac num={String(Math.abs(b))} den={d2}/><span style={{color:'#aaa',fontSize:11}}>·{lcd}</span>\n        </span>\n        <span style={{color:'#c62828'}}>=</span>\n        <span>{c}<span style={{color:'#aaa',fontSize:11}}>·{lcd}</span></span>\n      </div>);\n  }\n",
+      "new": "  // EqBox (round 2) starts from the fractions (levels 1–2: the student picks \"× x\" / \"× (x+p)\" in it), or for\n  // level 3 from the bracket form the student just filled in; then arranges to ax²+bx+c = 0.\n  const startEq=(()=>{\n    const sg=(v)=>(v>0?'+':'')+v, lin=(v)=>v>=0?`x-${v}`:`x+${-v}`;\n    if(lv===1) return `x${sg(display.a)}/x=${display.b}`;\n    if(lv===2){const {k,a,p,b}=display;return `${k}x${sg(a)}/(x${sg(p)})=${b}`;}\n    const {a,b,p,q,c}=display;\n    return `${a}(${lin(q)})${sg(b)}(${lin(p)})=${c}(${lin(p)})(${lin(q)})`;\n  })();\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "      {/* שלב 2/3 — כפל + פישוט */}\n      {phase>=2&&(\n        <div className=\"eq-card\" style={{opacity:phase>2?0.5:1,pointerEvents:phase>2?'none':'auto'}}>\n          <div className=\"phase-title\">{lv===3?'שלב 3':'שלב 2'} — כפל כל איבר במ״מ:</div>\n          <MultDisplay/>\n          <div style={{height:14}}/>\n          <div className=\"phase-title\">כתוב את שני אגפי המשוואה לאחר הפישוט:</div>\n          <div className=\"info-box\" style={{fontSize:12,marginBottom:10,direction:'rtl'}}>\n            ניתן להשתמש ב-x² או x^2 עבור ריבוע\n          </div>\n          <div style={{direction:'ltr',display:'flex',alignItems:'center',gap:10,justifyContent:'center',marginTop:10,flexWrap:'wrap'}}>\n            <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>\n              <span style={{fontSize:12,color:'#888',direction:'rtl'}}>צד שמאל</span>\n              <input style={{width:190,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,\n                fontSize:18,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',\n                background:phase>2?'#f5f5f5':'#fff'}}\n                value={lhsExpr} onChange={e=>setLhsExpr(e.target.value)}\n                disabled={phase>2}/>\n            </div>\n            <span style={{fontSize:28,fontWeight:'bold',color:'#c62828',paddingTop:18}}>=</span>\n            <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>\n              <span style={{fontSize:12,color:'#888',direction:'rtl'}}>צד ימין</span>\n              <input style={{width:190,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,\n                fontSize:18,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',\n                background:phase>2?'#f5f5f5':'#fff'}}\n                value={rhsExpr} onChange={e=>setRhsExpr(e.target.value)}\n                onKeyDown={e=>e.key==='Enter'&&phase===2&&checkExpanded()}\n                disabled={phase>2}/>\n            </div>\n          </div>\n          {phase===2&&<div style={{textAlign:'center',marginTop:14}}>\n            <button className=\"btn btn-primary\" onClick={checkExpanded}>✓ אשר</button>\n          </div>}\n          {fb&&phase===2&&<div className=\"feedback-err\" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n        </div>)}\n\n      {/* שלב 3/4 — EqBox לצורה ax²+bx+c=0 */}\n      {phase>=3&&typedEq&&(\n        <div className=\"eq-card\" style={{opacity:phase>3?0.5:1,pointerEvents:phase>3?'none':'auto'}}>\n          <div className=\"phase-title\">{lv===3?'שלב 4':'שלב 3'} — ארגן לצורה ax²+bx+c=0</div>\n          <EqBox key={'s2-'+round} equation={typedEq} goal=\"zero\" chips={['x²','x']} bare tone=\"topic\" onSolved={onArranged}/>\n",
+      "new": "      {/* שלב 2/3 — EqBox: כפל במ״מ (רמות 1–2), פתיחת סוגריים וארגון לצורה ax²+bx+c=0 */}\n      {phase>=3&&(\n        <div className=\"eq-card\" style={{opacity:phase>3?0.5:1,pointerEvents:phase>3?'none':'auto'}}>\n          <div className=\"phase-title\">{lv===3?'שלב 3':'שלב 2'} — {lv===3?'':'כפל כל איבר במ״מ ו'}ארגן לצורה ax²+bx+c=0</div>\n          <EqBox key={'s2-'+round} equation={startEq} goal=\"zero\" chips={['x²','x']} cross={false} domain=\"page\" bare tone=\"topic\" onSolved={onArranged}/>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "          <div className=\"phase-title\">{lv===3?'שלב 5':'שלב 4'} — זהה את המקדמים מהמשוואה שכתבת ax²+bx+c=0:</div>\n",
+      "new": "          <div className=\"phase-title\">{lv===3?'שלב 4':'שלב 3'} — זהה את המקדמים מהמשוואה שכתבת ax²+bx+c=0:</div>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "          <div className=\"phase-title\">{lv===3?'שלב 6':'שלב 5'} — מצא את הפתרונות של המשוואה:</div>\n",
+      "new": "          <div className=\"phase-title\">{lv===3?'שלב 5':'שלב 4'} — מצא את הפתרונות של המשוואה:</div>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "\n  const isLinear = ex.template === 'A';\n",
+      "new": "  const [round, setRound] = useState(0);   // a new EqBox for each new equation (even the same one again)\n\n  const isLinear = ex.template === 'A';\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "    setPhase(0); setLcmInp(''); setSteps([]); setStepInp(''); setFb('');\n",
+      "new": "    setPhase(0); setLcmInp(''); setSteps([]); setStepInp(''); setFb(''); setRound(r=>r+1);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "  }\n  // level 1: EqBox reached x = number\n",
+      "new": "  }\n  // level 2, step 1 (round 2): EqBox's \"× x\" cleared the denominator → it joins the steps list (like the typed step did)\n  function onCleared(r) {\n    if(r.kind!=='clear') return;\n    setSteps(prev=>[...prev,{text:r.text,clean:false}]);\n    setStepInp(''); setFb(''); setShowInput(false);\n    setPhase(1);\n  }\n  // level 1: EqBox reached x = number\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: the typed × common-denominator steps (ch.4 level 3, ch.5, ch.7 level 2 step 1) are EqBox operations (× the denominator chips); step numbers follow",
+      "old": "          {phase===0&&(<>\n            {inputBox(()=>submitLv2Step(0))}\n            {fb&&<div className=\"feedback-err\" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n          </>)}\n          {phase>0&&(\n            <div className=\"info-box\" style={{marginTop:6,direction:'ltr',textAlign:'center',fontSize:15}}>\n              <strong>{afterMultHint()}</strong>\n            </div>)}\n",
+      "new": "          {/* EqBox (round 2): \"× x\" clears the denominator; its solved line stays as the step's result */}\n          <EqBox key={'s5x-'+round} equation={template==='D'?`(x${a>=0?'+':''}${a})²/x=${ex.c}`:`(x+${Math.abs(a)})(x-${Math.abs(a)})/x=${ex.c}`}\n            goal=\"clear\" cross={false} hint={false} bare tone=\"topic\" onSolved={onCleared}/>\n",
+      "count": 1
     }
   ],
   "quadratic-solver": [
@@ -2564,6 +2684,18 @@
       "why": "eqbox: step 1 'סדר את המשוואה' and 'בידוד x²' use the shared EqBox",
       "old": "      <div className=\"p2-eq\" dir=\"ltr\">{polyStr(a,0,c)} = 0</div>\n      <div className=\"qs-sub\"><span className=\"qs-n\">1</span><span>מבודדים את x² בפעולות הפוכות: מבטלים את המספר בשני האגפים, ואז מחלקים במקדם של x². למה שווה x²?</span></div>\n      <div className=\"qs-line\" dir=\"ltr\">\n        <span>x² =</span>\n        <Slot id=\"s\" st={st} label=\"x בריבוע שווה\" lock={step>1} onEnter={check1}/>\n      </div>\n      {step===1&&<div className=\"qs-act\"><button className=\"btn-next\" onClick={check1}>בדוק ✓</button></div>}\n",
       "new": "      <div className=\"qs-sub\"><span className=\"qs-n\">1</span><span>מבודדים את x² בפעולות הפוכות: מבטלים את המספר בשני האגפים, ואז מחלקים במקדם של x². למה שווה x²?</span></div>\n      <EqBox equation={`${polyStr(a,0,c)} = 0`} goal=\"square\" chips={['x²']} bare tone=\"topic\" hint={false} showDone={false}\n        onSolved={res=>setStep(res.value<0?3:2)}/>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: step 1 uses EqBox's whole option; the extra 'כופלים ב-N' line and its scaling removed",
+      "old": "// EqBox's ax² + bx + c = 0 → the terms step 2 reads. Fraction coefficients (after ÷ or a 0.5) are\n// multiplied by their common denominator, so a, b and c stay whole numbers for step 2.\nfunction stdOf(r){\n  const ex=r.exact,L=[ex.a.d,ex.b.d,ex.c.d].reduce((m,d)=>m/gcd(m,d)*d,1);\n  const t=[];\n  if(ex.a.n)t.push(mkTerm('x2',ex.a.n*L/ex.a.d));\n  if(ex.b.n)t.push(mkTerm('x',ex.b.n*L/ex.b.d));\n  if(ex.c.n)t.push(mkTerm('const',ex.c.n*L/ex.c.d));\n  return{terms:t,mul:L};\n",
+      "new": "// EqBox's ax² + bx + c = 0 → the terms step 2 reads. EqBox keeps whole numbers itself (its `whole` option\n// refuses 0.5 and a ÷ that would leave fractions, like this page's old tool), so a, b and c are whole.\nfunction stdOf(r){\n  const ex=r.exact,t=[];\n  if(ex.a.n)t.push(mkTerm('x2',ex.a.n));\n  if(ex.b.n)t.push(mkTerm('x',ex.b.n));\n  if(ex.c.n)t.push(mkTerm('const',ex.c.n));\n  return{terms:t};\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: step 1 uses EqBox's whole option; the extra 'כופלים ב-N' line and its scaling removed",
+      "old": "      <EqBox key={eqData.key} equation={eq0} goal=\"zero\" chips={['x²','x']} bare tone=\"topic\"\n        hint={false} showGoal={false} showDone={false} onSolved={r=>setSf(stdOf(r))}/>\n      {sf&&sf.mul>1&&<div className=\"qs-goal\">כדי שהמקדמים יהיו מספרים שלמים, כופלים את שני האגפים ב-<M>{sf.mul}</M>: <M>{sideStr(sf.terms)} = 0</M></div>}\n",
+      "new": "      <EqBox key={eqData.key} equation={eq0} goal=\"zero\" chips={['x²','x']} bare tone=\"topic\" whole\n        hint={false} showGoal={false} showDone={false} onSolved={r=>setSf(stdOf(r))}/>\n",
       "count": 1
     }
   ],
@@ -3770,6 +3902,12 @@
       "why": "eqbox: step 2 of ch.1 (ישר–ישר) and ch.2 (ישר–פרבולה) uses the shared EqBox instead of the drag-across DragEqSolver",
       "old": "      {/* Step 2: Drag to arrange as ...=0 */}\n      {phase==='drag'&&<div className=\"step-card\">\n        <div className=\"step-label\">שלב 2 — סדר את המשוואה לצורה ax² + bx + c = 0</div>\n        <DragEqSolver key={'q_'+ex.pa+'_'+ex.m}\n          initLeft={initTerms2.l} initRight={initTerms2.r} onSolved={onDragSolved2} mode=\"quadratic\"/>\n      </div>}\n      {pi>1&&<div className=\"step-card done\"><div className=\"step-label\">שלב 2 — סידור</div>\n        <div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ <span dir=\"ltr\">{arrangedStr}</span></div>\n",
       "new": "      {/* Step 2: arrange as ...=0 with EqBox (same operation on both sides); stays open with its steps once done */}\n      {pi>=1&&<div className={`step-card${pi>1?' done':''}`}>\n        <div className=\"step-label\">{pi>1?'שלב 2 — סידור':'שלב 2 — סדר את המשוואה לצורה ax² + bx + c = 0'}</div>\n        <EqBox key={'lp_'+nth+'_'+ex.pa+'_'+ex.pb+'_'+ex.pc+'_'+ex.m+'_'+ex.n} equation={eqStr2} goal=\"zero\" chips={['x²','x']}\n          bare tone=\"topic\" showGoal={false} showDone={false} onSolved={onDragSolved2}/>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox r2: ch.2 arranges with EqBox's whole option (whole-number coefficients)",
+      "old": "          bare tone=\"topic\" showGoal={false} showDone={false} onSolved={onDragSolved2}/>\n",
+      "new": "          bare tone=\"topic\" whole showGoal={false} showDone={false} onSolved={onDragSolved2}/>\n",
       "count": 1
     }
   ],

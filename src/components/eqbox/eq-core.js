@@ -12,6 +12,11 @@
      brackets the student opens with a tap ("פתח סוגריים").
    - A ratio: {id, r:1, num, den}: a fraction kept as written, for proportions (2/4 = 6/x).
      The only operation on it is cross-multiplying.
+   - A product / algebraic fraction (round 2): {id, q:1, k, nf: [poly…], df: [poly…]}: k · nf₁·nf₂… / (df₁·df₂…).
+     Factors are kept as written: 3x(x + 2), (x + 3)², c(x − p)(x − q) (df empty, the student opens them with a
+     tap), a/(x + p), (x + 3)²/x (the unknown in a denominator: cleared by × the denominator, a "den chip").
+     A factor is a poly; a single-term factor is always the bare letter (its number went into k).
+     The domain (x ≠ p) comes from the denominators of the starting equation: domainOf(eq).
    - An equation: {left: item[], right: item[]}. Every operation returns a NEW equation; items that did not
      change keep their id (stable keys for the screen). */
 
@@ -90,6 +95,13 @@ const MSG = {
   fracFirst: (d) => `את השבר מבטלים קודם: כופלים את שני האגפים ב-${d}.`,
   power: 'החזקה יוצאת גדולה מ-2. נסו פעולה אחרת.',
   twoLetters: 'כאן כופלים רק במספר.',
+  // whole-number coefficients (option whole, like the old quadratic tool)
+  whole: 'כתבו מספר שלם, למשל 3 או −2.',
+  notWhole: (k) => (k ? `לא כל האיברים מתחלקים ב-${k}. נסו פעולה אחרת.` : 'כאן המקדמים נשארים מספרים שלמים. נסו פעולה אחרת.'),
+  // multiplying by an expression with the unknown (only to clear a denominator)
+  exprMul: 'כופלים בביטוי עם נעלם רק כדי לבטל מכנה: בחרו מכנה מהמשוואה.',
+  exprOp: 'בביטוי עם נעלם רק כופלים (כדי לבטל מכנה).',
+  denFirst: 'כשהנעלם במכנה, מתחילים בכפל שני האגפים במכנה המשותף.',
   // parser (a page that lets the student type an equation)
   p_empty: 'כתבו כאן משוואה',
   p_eq: 'במשוואה יש סימן = בין שני אגפים',
@@ -103,6 +115,8 @@ const MSG = {
   p_letterDen: 'נעלם במכנה אפשרי רק כשבכל אגף יש שבר אחד (פרופורציה)',
   p_noLetter: 'במשוואה צריך להופיע נעלם (אות)',
   p_nested: 'סוגריים בתוך סוגריים עוד לא נתמכים כאן',
+  p_den: 'במכנה אפשר רק גורמים כמו x או (x + 3)',
+  p_piDen: 'π עם נעלם במכנה עוד לא נתמך כאן',
 };
 export function errMsg(code, extra) { const m = MSG[code]; return typeof m === 'function' ? m(extra) : (m || MSG.p_syntax); }
 const fail = (code, extra) => ({ err: code, msg: errMsg(code, extra) });
@@ -119,7 +133,7 @@ export function term(c, { p = 0, v = null, pi = 0 } = {}) {
   return { id: nid(), c, p, v, pi: isZero(c) ? 0 : pi };
 }
 const zeroTerm = () => term(ZERO);
-export const isTerm = (it) => !it.g && !it.r;
+export const isTerm = (it) => !it.g && !it.r && !it.q;
 const isConst = (it) => isTerm(it) && !it.p;
 const isZeroTerm = (it) => isTerm(it) && isZero(it.c);
 const withId = (t) => ({ ...t, id: nid() });
@@ -143,6 +157,48 @@ function normGroup(g) {
   return [g];
 }
 
+/* ── factors (products and algebraic fractions) ───────────────────────── */
+/** a poly's fingerprint: equal factors have equal keys (order of terms does not matter) */
+export const polyKey = (P) => P.filter((t) => !isZero(t.c)).map((t) => `${fam(t)}${t.v || ''}:${t.c.n}/${t.c.d}`).sort().join('|');
+export const sameFactor = (a, b) => polyKey(a) === polyKey(b);
+/** the bare letter as a factor: [x] */
+export const isLetterFactor = (P) => P.length === 1 && P[0].p === 1 && same(P[0].c, ONE) && !P[0].pi;
+const letterFactors = (t) => Array.from({ length: t.p || 0 }, () => [term(ONE, { p: 1, v: t.v })]);
+const copyPoly = (P) => P.map(withId);
+/** like terms joined, zeros dropped, highest power first */
+function combine(ts) {
+  const by = new Map();
+  for (const t of ts) {
+    const f = fam(t) + (t.v || '');
+    by.set(f, by.has(f) ? { ...by.get(f), c: add(by.get(f).c, t.c) } : { ...t });
+  }
+  const out = [...by.values()].filter((t) => !isZero(t.c)).map(withId);
+  return out.length ? sortSide(out) : [zeroTerm()];
+}
+/** k · nf / df → the simplest item(s): a term, a group k(…), or a product/fraction item */
+function buildQ(k, nf, df) {
+  if (isZero(k)) return [zeroTerm()];
+  if (df.length) return [{ id: nid(), q: 1, k, nf, df }];
+  const lf = nf.filter(isLetterFactor), polys = nf.filter((P) => !isLetterFactor(P));
+  if (lf.length > 2) throw new EqError('power');
+  if (!polys.length) return [term(k, { p: lf.length, v: lf.length ? lf[0][0].v : null })];
+  if (polys.length === 1 && !lf.length) return normGroup({ id: nid(), g: 1, mul: k, inner: copyPoly(polys[0]) });
+  return [{ id: nid(), q: 1, k, nf, df: [] }];
+}
+/** a product item opened: all its factors multiplied out, like terms joined */
+function expandQ(it) {
+  let acc = [term(it.k)];
+  for (const P of it.nf) acc = polyMul(acc, P);
+  return combine(acc);
+}
+/** a linear factor's root (x + 3 → −3, x → 0, 2x − 1 → 1/2), or null */
+function rootOf(P) {
+  const a = P.find((t) => t.p === 1), b = P.find((t) => !t.p);
+  if (!a || P.some((t) => t.p > 1 || t.pi) || P.length > 2) return null;
+  return div(neg(b ? b.c : ZERO), a.c);
+}
+const isLinearFactor = (P) => P.some((t) => t.p === 1) && P.every((t) => t.p <= 1 && !t.pi) && new Set(P.filter((t) => t.p).map((t) => t.v)).size === 1;
+
 /* ── text (callbacks, steps, tests). The screen draws fractions stacked; this is the plain form. ── */
 const MINUS = '−';
 function monoBody(t) {
@@ -151,7 +207,26 @@ function monoBody(t) {
   const top = sym ? (a === 1 ? '' : String(a)) + sym : String(a);
   return d === 1 ? top : `${top}/${d}`;
 }
-const itemNeg = (it) => (it.g ? it.mul.n < 0 : it.r ? false : it.c.n < 0);
+const itemNeg = (it) => (it.g ? it.mul.n < 0 : it.r ? false : it.q ? it.k.n < 0 : it.c.n < 0);
+/** factors as text: the letter part (x, x²) then the brackets, a repeated bracket as (…)² */
+export function factorsText(fs) {
+  const lf = fs.filter(isLetterFactor), polys = fs.filter((P) => !isLetterFactor(P));
+  let out = lf.length ? lf[0][0].v + (lf.length === 2 ? '²' : '') : '';
+  for (let i = 0; i < polys.length; i++) {
+    const sq = i + 1 < polys.length && sameFactor(polys[i], polys[i + 1]);
+    out += `(${polyText(polys[i])})${sq ? '²' : ''}`;
+    if (sq) i++;
+  }
+  return out;
+}
+function qText(it) {
+  const a = Math.abs(it.k.n), d = it.k.d;
+  const top = (a === 1 && it.nf.length ? '' : String(a)) + factorsText(it.nf);
+  if (!it.df.length && d === 1) return top;
+  const pieces = (d !== 1 ? 1 : 0) + (it.df.some(isLetterFactor) ? 1 : 0) + it.df.filter((P) => !isLetterFactor(P)).length;
+  const bottom = (d !== 1 ? String(d) : '') + factorsText(it.df);
+  return `${top}/${pieces > 1 ? `(${bottom})` : bottom}`;
+}
 export function polyText(terms) {
   if (!terms.length) return '0';
   return terms.map((t, i) => (i === 0 ? (t.c.n < 0 ? MINUS : '') : t.c.n < 0 ? ` ${MINUS} ` : ' + ') + monoBody(t)).join('');
@@ -159,6 +234,7 @@ export function polyText(terms) {
 const wrap = (terms) => (terms.length > 1 ? `(${polyText(terms)})` : polyText(terms));
 function itemBody(it) {
   if (it.r) return `${wrap(it.num)}/${wrap(it.den)}`;
+  if (it.q) return qText(it);
   if (it.g) {
     const a = Math.abs(it.mul.n), d = it.mul.d;
     const top = (a === 1 ? '' : String(a)) + `(${polyText(it.inner)})`;
@@ -171,9 +247,9 @@ export function sideText(items) {
   return items.map((it, i) => (i === 0 ? (itemNeg(it) ? MINUS : '') : itemNeg(it) ? ` ${MINUS} ` : ' + ') + itemBody(it)).join('');
 }
 export const eqText = (eq) => `${sideText(eq.left)} = ${sideText(eq.right)}`;
-/** an operand as text: 3, 2x, x², 2π, (−3) when wrapped */
+/** an operand as text: 3, 2x, x², 2π, (−3) when wrapped; × an expression: (x + 3), 2(x − 1), (x − 2)(x + 1) */
 export function operandText(k, paren = true) {
-  const t = monoBody(k);
+  const t = k.fs && k.fs.length ? (same(k.c, ONE) || same(k.c, rat(-1)) ? '' : monoBody({ ...k, fs: null, p: 0, pi: 0 })) + factorsText(k.fs) : monoBody(k);
   return k.c.n < 0 ? (paren ? `(${MINUS}${t})` : `${MINUS}${t}`) : t;
 }
 /** a step description: parts [{t: Hebrew} | {m: math text, k?: operand, items?: items}]; the screen draws
@@ -185,7 +261,8 @@ const allItems = (eq) => [...eq.left, ...eq.right];
 export const hasRatio = (eq) => allItems(eq).some((it) => it.r);
 function eachTerm(eq, fn) {
   for (const it of allItems(eq)) {
-    if (it.r) { it.num.forEach(fn); it.den.forEach(fn); } else if (it.g) it.inner.forEach(fn); else fn(it);
+    if (it.r) { it.num.forEach(fn); it.den.forEach(fn); } else if (it.g) it.inner.forEach(fn);
+    else if (it.q) { it.nf.forEach((P) => P.forEach(fn)); it.df.forEach((P) => P.forEach(fn)); } else fn(it);
   }
 }
 /** families that appear (for chips and error text), highest power first, numbers last */
@@ -206,6 +283,7 @@ export function canSimplify(eq) {
     const seen = new Set();
     for (const it of eq[s]) {
       if (it.g && isInt(it.mul)) return true;
+      if (it.q && !it.df.length && isInt(it.k)) return true;
       if (!isTerm(it) || isZero(it.c)) continue;
       if (seen.has(fam(it))) return true;
       seen.add(fam(it));
@@ -214,31 +292,86 @@ export function canSimplify(eq) {
   });
 }
 
+/** an algebraic fraction (a letter in a denominator) on either side? */
+export const hasLetterDen = (eq) => allItems(eq).some((it) => it.q && it.df.length);
+/** the different denominator factors of the algebraic fractions now in the equation: [(x + 3)], [x, (x − 1)] */
+export function denFactors(eq) {
+  const out = [];
+  for (const it of allItems(eq)) if (it.q) for (const P of it.df) if (!out.some((Q) => sameFactor(P, Q))) out.push(P);
+  return out;
+}
+/** the common denominator: every factor as often as one fraction needs it ((x − 2)(x + 1), x²…) */
+export function lcdOf(eq) {
+  const need = [];
+  for (const it of allItems(eq)) {
+    if (!it.q) continue;
+    const here = [];
+    for (const P of it.df) { const e = here.find((h) => sameFactor(h.P, P)); if (e) e.n++; else here.push({ P, n: 1 }); }
+    for (const h of here) { const e = need.find((x) => sameFactor(x.P, h.P)); if (!e) need.push({ ...h }); else e.n = Math.max(e.n, h.n); }
+  }
+  return need.flatMap((x) => Array.from({ length: x.n }, () => x.P));
+}
+/** the den chips for "×": each denominator, and the common one when there are several factors */
+export function denChoices(eq) {
+  const fs = denFactors(eq);
+  const out = fs.map((P) => ({ key: polyKey(P), fs: [P], text: factorsText([P]) }));
+  const lcd = lcdOf(eq);
+  if (lcd.length > 1) out.push({ key: lcd.map(polyKey).join('·'), fs: lcd, text: factorsText(lcd), lcd: true });
+  return out;
+}
+/** the values the unknown may not take (a denominator would be 0), from the equation's algebraic fractions */
+export function domainOf(eq) {
+  const out = [];
+  const addRoot = (P) => { const r = rootOf(P); if (r && !out.some((x) => same(x, r))) out.push(r); };
+  for (const it of allItems(eq)) {
+    if (it.q) it.df.forEach(addRoot);
+    if (it.r && it.den.some((t) => t.p)) addRoot(it.den);
+  }
+  return out;
+}
+/** "x ≠ −3" (or "x ≠ 2, x ≠ −1") */
+export function domainText(dom, letter = 'x') {
+  return dom.map((r) => `${letter} ≠ ${sideText([term(r)])}`).join(', ');
+}
+
 /* ── operations on both sides ──────────────────────────────────────────── */
 const OPS = ['+', '−', '×', '÷'];
 export function opDesc(op, k) {
   const m = { m: operandText(k), k };
   if (op === '+') return [{ t: 'מוסיפים ' }, m, { t: ' לשני האגפים' }];
   if (op === '−') return [{ t: 'מחסרים ' }, m, { t: ' משני האגפים' }];
+  if (op === '×' && k.fs && k.fs.length) {
+    const dom = [];
+    for (const P of k.fs) { const r = rootOf(P); if (r && !dom.some((x) => same(x, r))) dom.push(r); }
+    const v = (k.fs.flat().find((t) => t.p) || {}).v || 'x';
+    return [{ t: 'כופלים את שני האגפים ב-' }, m, ...(dom.length ? [{ t: ', כאשר ' }, { m: domainText(dom, v) }] : [])];
+  }
   if (op === '×') return [{ t: 'כופלים את שני האגפים ב-' }, m];
   return [{ t: 'מחלקים את שני האגפים ב-' }, m];
 }
 
 /** Read the op box: number text + chosen family (null = number, or {p, v}) + π.
-    An empty number with a letter chip means 1 (subtract x). → operand {c, p, v, pi} | {err, msg} */
-export function readOperand(op, numText, famPick = null, piOn = false) {
-  const s = String(numText ?? '').trim();
+    An empty number with a letter chip means 1 (subtract x). π may be typed in the box too ("2π", "π").
+    opt.den: the picked den chip's factors (only with ×): the operand is the number times that expression.
+    opt.whole: only whole numbers. → operand {c, p, v, pi, fs} | {err, msg} */
+export function readOperand(op, numText, famPick = null, piOn = false, opt = {}) {
+  let s = String(numText ?? '').trim();
+  const nPi = (s.match(/π/g) || []).length;
+  if (nPi > 1) return fail('num');
+  if (nPi) { s = s.replace('π', '').trim(); piOn = true; }
   const letter = famPick && famPick.p && (op === '+' || op === '−');
+  const den = op === '×' && opt.den && opt.den.length ? opt.den : null;
   let c;
   if (s === '' || s === '-' || s === '−') {
-    if (!letter && !piOn) return fail('empty');
+    if (!letter && !piOn && !den) return fail('empty');
     c = s ? rat(-1) : ONE;
   } else {
     c = parseNumber(s);
     if (!c) return fail('num');
   }
+  if (opt.whole && !isInt(c)) return fail('whole');
   if (isZero(c)) return fail(op === '÷' ? 'div0' : op === '×' ? 'mul0' : 'add0');
-  return { c, p: letter ? famPick.p : 0, v: letter ? famPick.v : null, pi: piOn ? 1 : 0 };
+  return { c, p: letter ? famPick.p : 0, v: letter ? famPick.v : null, pi: piOn ? 1 : 0, fs: den ? den.map(copyPoly) : null };
 }
 
 function scaleSide(items, f, dpi) {
@@ -248,6 +381,11 @@ function scaleSide(items, f, dpi) {
     if (it.g) {
       if (dpi) throw new EqError('piGroup');
       out.push(...normGroup({ ...it, mul: mul(it.mul, f) }));
+      continue;
+    }
+    if (it.q) {
+      if (dpi) throw new EqError('piGroup');
+      out.push({ ...it, k: mul(it.k, f) });
       continue;
     }
     if (isZero(it.c)) { out.push(it); continue; }
@@ -263,9 +401,45 @@ function scaleSide(items, f, dpi) {
     + and −: where the new term meets its exact opposite on a side, the pair cancels at once (board #69);
     the other side is left for the student to simplify.
     → {eq, desc, ghosts: {left, right}, cancelled: {left: id|null, right: id|null}} | {err, msg} */
-export function applyOp(eq, op, k) {
+/** one item times the expression K (number K.c times the factors K.fs); a denominator met by its factor cancels */
+function mulExpr(it, K) {
+  let k, nf, df;
+  if (isTerm(it)) {
+    if (isZero(it.c)) return [it];
+    if (it.pi) throw new EqError('piGroup');
+    k = it.c; nf = letterFactors(it); df = [];
+  } else if (it.g) { k = it.mul; nf = [it.inner]; df = []; }
+  else { k = it.k; nf = [...it.nf]; df = [...it.df]; }
+  k = mul(k, K.c);
+  nf = [...nf, ...K.fs.map(copyPoly)];
+  for (let i = df.length - 1; i >= 0; i--) {
+    const j = nf.findIndex((P) => sameFactor(P, df[i]));
+    if (j >= 0) { nf.splice(j, 1); df.splice(i, 1); }
+  }
+  return buildQ(k, nf, df);
+}
+/** any coefficient that is not a whole number? */
+const hasFracCoef = (eq) => allItems(eq).some((it) => (it.q ? !isInt(it.k) : it.g ? !isInt(it.mul) || it.inner.some((t) => !isInt(t.c)) : it.r ? false : !isInt(it.c)));
+
+export function applyOp(eq, op, k, opt = {}) {
+  const r = applyOp0(eq, op, k);
+  if (!r.err && opt.whole && hasFracCoef(r.eq) && !hasFracCoef(eq)) {
+    return fail('notWhole', op === '÷' ? operandText(k, false) : null);
+  }
+  return r;
+}
+function applyOp0(eq, op, k) {
   return guard(() => {
     if (!OPS.includes(op)) throw new EqError('p_syntax');
+    if (k.fs && k.fs.length) {
+      if (op !== '×') throw new EqError('exprOp');
+      if (hasRatio(eq)) throw new EqError('ratioFirst');
+      if (isZero(k.c)) throw new EqError('mul0');
+      const dens = denFactors(eq);
+      if (!k.fs.every((P) => dens.some((D) => sameFactor(D, P)))) throw new EqError('exprMul');
+      const side = (items) => items.flatMap((it) => mulExpr(it, k));
+      return { eq: { left: side(eq.left), right: side(eq.right) }, desc: opDesc(op, k), ghosts: null, cancelled: null };
+    }
     if (hasRatio(eq)) throw new EqError('ratioFirst');
     if (isZero(k.c)) throw new EqError(op === '÷' ? 'div0' : op === '×' ? 'mul0' : 'add0');
     if (op === '+' || op === '−') {
@@ -310,6 +484,13 @@ export function simplifyPicked(eq, ids) {
     if (picked.length === 1) {
       const { it, side, idx } = picked[0];
       if (it.r) throw new EqError('ratioFirst');
+      if (it.q) {
+        if (it.df.length) throw new EqError('denFirst');
+        if (!isInt(it.k)) throw new EqError('fracFirst', it.k.d);
+        const opened = expandQ(it);
+        const items = [...eq[side].slice(0, idx), ...opened, ...eq[side].slice(idx + 1)];
+        return { eq: { ...eq, [side]: items }, desc: [{ t: 'פותחים סוגריים: ' }, { m: sideText([it]), items: [it] }], kind: 'expand' };
+      }
       if (!it.g) return null;
       if (!isInt(it.mul)) throw new EqError('fracFirst', it.mul.d);
       const opened = it.inner.map((t) => ({ ...scaleTerm(t, it.mul), id: nid() }));
@@ -320,8 +501,10 @@ export function simplifyPicked(eq, ids) {
     const odd = picked.find((p) => !isTerm(p.it));
     if (odd) {
       if (odd.it.r) throw new EqError('ratioFirst');
-      if (isInt(odd.it.mul)) throw new EqError('openFirst');
-      throw new EqError('fracFirst', odd.it.mul.d);
+      if (odd.it.q && odd.it.df.length) throw new EqError('denFirst');
+      const m = odd.it.q ? odd.it.k : odd.it.mul;
+      if (isInt(m)) throw new EqError('openFirst');
+      throw new EqError('fracFirst', m.d);
     }
     if (new Set(picked.map((p) => fam(p.it))).size > 1) throw new EqError('family', familyNames(eq));
     const { side } = picked[0];
@@ -348,6 +531,7 @@ export const swapSides = (eq) => ({ left: eq.right, right: eq.left });
 function asFraction(items) {
   if (items.length !== 1) return null;
   const it = items[0];
+  if (it.q) return null;
   if (it.r) return { k: ONE, num: it.num, den: it.den };
   if (it.g) return { k: rat(it.mul.n), num: it.inner, den: [term(rat(it.mul.d))] };
   return { k: ONE, num: [{ ...it, c: rat(it.c.n) }], den: [term(rat(it.c.d))] };
@@ -386,6 +570,7 @@ export function crossMultiply(eq) {
    goal 'square' x² = a number (the page then takes the ± root itself).
    goal 'zero'   ax² + bx + c = 0, 0 on the right; the left is put in order of powers by the tool.
    goal 'slope'  y = mx + b (two letters); the right side is put in order (mx before b).
+   goal 'clear'  no unknown left in a denominator (after × the common denominator; the page goes on).
    Whatever the goal: when the letters are gone and each side is one number, the equation has no solution
    (3 = 5) or infinitely many (3 = 3): kind 'none' / 'all'. */
 const bare = (it, p) => isTerm(it) && it.p === p && !it.pi && same(it.c, ONE);
@@ -394,6 +579,10 @@ const isZeroSide = (items) => items.length === 1 && isZeroTerm(items[0]);
 
 export function checkGoal(eq, goal = 'value', opt = {}) {
   const all = allItems(eq);
+  if (goal === 'clear') {   // no unknown left in a denominator (the page goes on from there)
+    if (all.some((it) => (it.q && it.df.length) || (it.r && it.den.some((t) => t.p)))) return null;
+    return { kind: 'clear', eq };
+  }
   if (all.every(isConst) && eq.left.length === 1 && eq.right.length === 1) {
     const [a, b] = [eq.left[0], eq.right[0]];
     const eqv = same(a.c, b.c) && (a.pi === b.pi || isZero(a.c));
@@ -446,6 +635,7 @@ export function goalLabel(goal, letter = 'x', opt = {}) {
   if (goal === 'square') return [{ t: 'המטרה: ' }, { m: `${letter}² = מספר` }];
   if (goal === 'zero') return [{ t: 'המטרה: ' }, { m: `a${letter}² + b${letter} + c = 0` }];
   if (goal === 'slope') return [{ t: 'המטרה: ' }, { m: `${opt.y || 'y'} = m${opt.x || 'x'} + b` }];
+  if (goal === 'clear') return [{ t: 'המטרה: משוואה בלי ' }, { m: letter }, { t: ' במכנה' }];
   return [{ t: 'המטרה: ' }, { m: `${letter} = מספר` }];
 }
 
@@ -453,7 +643,11 @@ export function goalLabel(goal, letter = 'x', opt = {}) {
 /* Reads "2x+3=5x-1", "y-2=3x-6", "3x²-6x-4=2x²-2x-4", "(x+1)/3 + x/2 = 4", "2πr=14π", "2/4=x/6".
    Multiplication may be implicit (2x, 2πr, 2(x+1)) or written (*, ·, ×). After "/" ONE factor is the
    denominator: "x/2" and "(x+1)/3"; "2/3x" is (2/3)·x. A letter in a denominator ("6/x") makes a
-   proportion side. opt.keep: keep a lone fraction on a side as written (2/4 stays 2/4, for proportions). */
+   proportion side. opt.keep: keep a lone fraction on a side as written (2/4 stays 2/4, for proportions).
+   Round 2: products stay as written (3x(x + 2), (x + 3)², 2(x − 1)(x + 4)) for the student to open; a letter in
+   a denominator next to other summands (a/(x + p) + b = c) is an algebraic fraction, cleared by × the denominator;
+   opt.noRatio: a lone one too (no proportion / cross-multiplying). Greek letters (θ, α, β…) are letters. */
+const LETTER = /[a-zA-Zα-ορ-ωΑ-ΟΡ-Ω]/;   // Latin and Greek, without π and Π (π is a number here)
 const SUP = { '²': 2, '³': 3, '¹': 1 };
 function tokenize(src) {
   const s = String(src).replace(/[‎‏‪-‮⁦-⁩]/g, '')
@@ -469,7 +663,7 @@ function tokenize(src) {
       out.push({ t: 'num', v: rat(parseInt(whole + frac, 10), 10 ** frac.length) });
       i += m[0].length; continue;
     }
-    if (/[a-zA-Z]/.test(ch)) { out.push({ t: 'let', v: ch.toLowerCase() }); i++; continue; }
+    if (LETTER.test(ch)) { out.push({ t: 'let', v: ch.toLowerCase() }); i++; continue; }
     if (ch === 'π') { out.push({ t: 'pi' }); i++; continue; }
     if (ch in SUP) { if (SUP[ch] === 3) throw new EqError('p_pow'); out.push({ t: 'pow', v: SUP[ch] }); i++; continue; }
     if ('+-*/()='.includes(ch)) { out.push({ t: ch }); i++; continue; }
@@ -502,20 +696,32 @@ function makeParser(toks, opt) {
       const items = side(')', false);
       if (!peek() || peek().t !== ')') throw new EqError('p_paren');
       i++;
-      if (peek() && peek().t === 'pow') throw new EqError('p_pow');
       if (items.some((it) => !isTerm(it))) throw new EqError('p_nested');
-      return { poly: items };
+      if (peek() && peek().t === 'pow') {         // (x + 3)² = (x + 3)(x + 3)
+        if (toks[i++].v !== 2) throw new EqError('p_pow');
+        return { polys: [items, copyPoly(items)] };
+      }
+      return { polys: [items] };
     }
     throw new EqError('p_syntax');
   }
-  /* numerator/denominator accumulators: a monomial times an optional polynomial */
-  const fresh = () => ({ mono: term(ONE), poly: null });
+  /* numerator/denominator accumulators: a monomial times the brackets, kept as written */
+  const fresh = () => ({ mono: term(ONE), polys: [] });
   function times(acc, f) {
-    if (f.mono) acc.mono = mulMono(acc.mono, f.mono);
-    else acc.poly = acc.poly ? polyMul(acc.poly, f.poly) : f.poly;
+    if (f.mono) { acc.mono = mulMono(acc.mono, f.mono); return; }
+    for (const P of f.polys) {
+      if (P.length === 1) acc.mono = mulMono(acc.mono, P[0]);   // (2x) is just 2x
+      else acc.polys.push(P);
+    }
   }
-  const hasLetter = (acc) => acc.mono.p || acc.mono.pi || acc.poly;
-  const asTerms = (acc) => (acc.poly ? (acc.mono.p || acc.mono.pi || !same(acc.mono.c, ONE) ? polyMul([acc.mono], acc.poly) : acc.poly) : [acc.mono]);
+  const hasLetter = (acc) => acc.mono.p || acc.mono.pi || acc.polys.length;
+  /** all multiplied out (the proportion form, as before round 2) */
+  const asTerms = (acc) => {
+    if (!acc.polys.length) return [acc.mono];
+    let out = acc.polys[0];
+    for (const P of acc.polys.slice(1)) out = polyMul(out, P);
+    return acc.mono.p || acc.mono.pi || !same(acc.mono.c, ONE) ? polyMul([acc.mono], out) : out;
+  };
 
   /* one summand (between + and −) → items */
   function summand(sign, alone) {
@@ -536,20 +742,28 @@ function makeParser(toks, opt) {
     if (!any) throw new EqError('p_syntax');
     if (sign < 0) num.mono = { ...num.mono, c: neg(num.mono.c) };
     if (den && isZero(den.mono.c)) throw new EqError('div0');
-    // a fraction kept as written (proportions), or a letter in the denominator
-    if (den && (hasLetter(den) || (opt.keep && alone()))) {
-      if (!alone()) throw new EqError('p_letterDen');
+    const letterDen = den && hasLetter(den);
+    // a fraction kept as written (proportions): a lone one with the unknown in its denominator, or any lone one (keep)
+    if (den && (letterDen || opt.keep) && alone() && (opt.keep || !opt.noRatio)) {
       return [{ id: nid(), r: 1, num: asTerms(num), den: asTerms(den) }];
     }
+    // an algebraic fraction: a/(x + p), (x + 3)²/x, 3/(x(x − 1))
+    if (letterDen) {
+      if (num.mono.pi || den.mono.pi) throw new EqError('p_piDen');
+      const df = [...letterFactors(den.mono), ...den.polys];
+      if (!df.every(isLinearFactor)) throw new EqError('p_den');
+      return [{ id: nid(), q: 1, k: div(num.mono.c, den.mono.c), nf: [...letterFactors(num.mono), ...num.polys], df }];
+    }
     const scale = den ? div(ONE, den.mono.c) : ONE;
-    if (num.poly) {
-      if (num.mono.p || num.mono.pi) return polyMul([num.mono], num.poly).map((t) => scaleTerm(t, scale));
-      const g = { id: nid(), g: 1, mul: mul(num.mono.c, scale), inner: num.poly };
-      if (g.inner.length === 1) return normGroup(g);
+    if (!num.polys.length) return [scaleTerm(num.mono, scale)];
+    if (num.mono.pi) return asTerms(num).map((t) => scaleTerm(t, scale));
+    if (num.polys.length === 1 && !num.mono.p) {
+      const g = { id: nid(), g: 1, mul: mul(num.mono.c, scale), inner: num.polys[0] };
       // "(x + 1)" alone is just x + 1; "−(x + 1)" and "2(x + 1)" keep their brackets
       return same(g.mul, ONE) ? g.inner : [g];
     }
-    return [scaleTerm(num.mono, scale)];
+    // a product kept as written: 3x(x + 2), (x + 3)², 2(x − 1)(x + 4)
+    return [{ id: nid(), q: 1, k: mul(num.mono.c, scale), nf: [...letterFactors(num.mono), ...num.polys], df: [] }];
   }
 
   function side(stop, top = true) {
@@ -612,13 +826,15 @@ export function parseEquation(src, opt = {}) {
   }
 }
 
-/** the result for onSolved, from checkGoal's answer */
-export function resultOf(g) {
+/** the result for onSolved, from checkGoal's answer. dom: the excluded values (domainOf) → outside: true */
+export function resultOf(g, dom = []) {
   if (!g) return null;
+  if (g.kind === 'clear') return { kind: 'clear', text: eqText(g.eq), eq: g.eq };
   if (g.kind === 'none' || g.kind === 'all') return { kind: g.kind, text: g.kind === 'none' ? 'אין פתרון' : 'אינסוף פתרונות' };
   if (g.kind === 'value' || g.kind === 'square') {
     const vt = sideText([term(g.value, { pi: g.pi })]);
-    return { kind: g.kind, letter: g.letter, value: toNum(g.value) * (g.pi ? Math.PI : 1), exact: g.value, pi: !!g.pi, text: `${g.letter}${g.kind === 'square' ? '²' : ''} = ${vt}` };
+    const outside = g.kind === 'value' && !g.pi && dom.some((x) => same(x, g.value));
+    return { kind: g.kind, letter: g.letter, value: toNum(g.value) * (g.pi ? Math.PI : 1), exact: g.value, pi: !!g.pi, outside, text: `${g.letter}${g.kind === 'square' ? '²' : ''} = ${vt}` };
   }
   if (g.kind === 'zero') return { kind: 'zero', letter: g.letter, a: toNum(g.a), b: toNum(g.b), c: toNum(g.c), exact: { a: g.a, b: g.b, c: g.c }, text: eqText(g.ordered) };
   if (g.kind === 'slope') return { kind: 'slope', m: toNum(g.m), b: toNum(g.b), exact: { m: g.m, b: g.b }, text: eqText(g.ordered) };
