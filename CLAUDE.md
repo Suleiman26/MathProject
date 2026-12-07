@@ -42,6 +42,7 @@ for this project on Abed's personal accounts.
 | Module "חדש" (Ministry-plan chapters the site lacked; board #84) | `src/topics/new/` (data-driven: `core.js`, `Engine.jsx`, `chapters/<pack>/`), test `node --test src/topics/new/new.test.mjs`. Hidden: only at `/topics/new` (not in the catalog) until Sulaiman places each chapter in a real topic. Its registry entry is hand-added (convert-topics.py would drop it) |
 | Square-root sign (bar over the whole radicand, everywhere) | `src/components/Root.jsx` (`<Root>`, `<RootText s="…">`), `src/styles/root.css`, parser `src/lib/root-core.js`; preview `/dev/roots` |
 | Equation-solver word stories (chapter "1. ביטוי אלגברי") | `src/topics/equation-solver/words.js` (stories, safe parser, value-based checking), `WordsChapter.jsx`, test `words.test.mjs` |
+| EqBox: the ONE shared "same operation on both sides" equation tool (2026-12-07, phase 1: built, no topic uses it yet) | `src/components/eqbox/EqBox.jsx` (props + usage at the top), model `eq-core.js` (`node --test src/components/eqbox/eq-core.test.mjs`), `src/styles/eqbox.css` (prefix `eqb-`, loaded on topic pages); spec `design/eq-tools/eqbox-spec.md`; preview `/dev/eqbox` |
 | Shared page frame, chapter ✓, empty-check nudge | `src/styles/mp.css` §11, `src/components/TopicView.jsx`, `src/lib/mp-runtime.js` |
 
 URLs: `/topics/<topic>` (`?ch=<chapter button text>` opens that chapter). Old `/<topic>.html` links redirect (next.config.ts).
