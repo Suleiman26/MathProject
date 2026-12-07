@@ -7,6 +7,8 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // The root sign that covers everything under it (fixes board #65).
 import { Root as MpRoot } from '@/components/Root';
+// EqBox (Abed + Sulaiman 2026-12-07, design/eq-tools/eqbox-spec.md): the site's one equation tool.
+import EqBox from '@/components/eqbox/EqBox';
 // Chapter 6 (fixes board #84, Sulaiman 2026-11-21) comes from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/).
 import NewChapter from '../new/Mount';
 import { wordsQuadratic } from '../new/chapters/equations/word-problems.js';
@@ -17,12 +19,10 @@ const { useState, useMemo, useRef, useEffect } = React;
 /* ── Math ─────────────────────────────────────────────────────────────────── */
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){let t=b;b=a%b;a=t;}return a||1}
 function simplify(num,den){if(num===0)return[0,1];if(den<0){num=-num;den=-den;}const g=gcd(Math.abs(num),den);return[num/g,den/g]}
-function addFracs(n1,d1,n2,d2){return simplify(n1*d2+n2*d1,d1*d2)}
 
 /* ── Terms ────────────────────────────────────────────────────────────────── */
 let _uid=0;const uid=()=>`t${++_uid}`;
 function mkTerm(type,num,den=1){const[n,d]=simplify(num,den);return{id:uid(),type,num:n,den:d}}
-function negTerm(t){return mkTerm(t.type,-t.num,t.den)}
 
 function sideStr(terms){
   if(!terms.length)return'0';
@@ -37,63 +37,6 @@ function sideStr(terms){
   }).join('');
 }
 function eqStr(eq){return`${sideStr(eq.left)} = ${sideStr(eq.right)}`}
-
-/* ── Operations ───────────────────────────────────────────────────────────── */
-function doMove(eq,fromSide,termId){
-  const from=[...eq[fromSide]];
-  // auto-strip placeholder zeros from target side
-  const rawTo=fromSide==='left'?eq.right:eq.left;
-  const to=rawTo.filter(t=>!(t.type==='const'&&t.num===0&&t.den===1));
-  const idx=from.findIndex(t=>t.id===termId);
-  if(idx===-1)return eq;
-  const[moved]=from.splice(idx,1);
-  to.push(negTerm(moved));
-  const ff=from.length?from:[mkTerm('const',0)];
-  const ft=to.length?to:[mkTerm('const',0)];
-  return fromSide==='left'?{left:ff,right:ft}:{left:ft,right:ff};
-}
-function doMultiply(eq,k){const f=t=>mkTerm(t.type,t.num*k,t.den);return{left:eq.left.map(f),right:eq.right.map(f)}}
-function doDivide(eq,k){
-  const f=t=>{const[n,d]=simplify(t.num,t.den*Math.abs(k));return mkTerm(t.type,k<0?-n:n,d)};
-  return{left:eq.left.map(f),right:eq.right.map(f)};
-}
-function simplifySide(terms){
-  let x2n=0,x2d=1,xn=0,xd=1,cn=0,cd=1;
-  for(const t of terms){
-    if(t.type==='x2')[x2n,x2d]=addFracs(x2n,x2d,t.num,t.den);
-    else if(t.type==='x')[xn,xd]=addFracs(xn,xd,t.num,t.den);
-    else[cn,cd]=addFracs(cn,cd,t.num,t.den);
-  }
-  const r=[];
-  if(x2n!==0)r.push(mkTerm('x2',x2n,x2d));
-  if(xn!==0)r.push(mkTerm('x',xn,xd));
-  if(cn!==0)r.push(mkTerm('const',cn,cd));
-  return r.length?r:[mkTerm('const',0)];
-}
-function canSimp(terms){
-  return terms.filter(t=>t.type==='x2').length>1
-      ||terms.filter(t=>t.type==='x').length>1
-      ||terms.filter(t=>t.type==='const').length>1;
-}
-
-/* ── Standard form detection ──────────────────────────────────────────────── */
-// Strict: checks the actual current state (student must have simplified manually)
-function checkStandard(eq){
-  const R=eq.right;
-  if(!(R.length===1&&R[0].type==='const'&&R[0].num===0&&R[0].den===1))return null;
-  const L=eq.left;
-  if(L.filter(t=>t.type==='x2').length!==1)return null;
-  if(L.filter(t=>t.type==='x').length>1)return null;
-  if(L.filter(t=>t.type==='const').length>1)return null;
-  return L;
-}
-// Near-standard: would be standard after simplification (hint trigger)
-function nearStandard(eq){
-  const R=simplifySide(eq.right);
-  if(!(R.length===1&&R[0].type==='const'&&R[0].num===0))return false;
-  const L=simplifySide(eq.left);
-  return L.some(t=>t.type==='x2');
-}
 
 /* ── Generation ───────────────────────────────────────────────────────────── */
 // kind (fixes board #61, one chapter per case): 'c0' = c=0, 'b0' = b=0, 'none' = no zero coefficient; else mixed
@@ -130,113 +73,37 @@ function genEq(kind){
 }
 
 /* ── Phase 1 (fixes board #64): arrange by doing the SAME operation on both sides ── */
-// Like the one-unknown equations chapter: pick an operation and a number (or x, x²); it is written on
-// both sides. Like terms on one side are joined by tapping them and then "פשט" (the simplify step is unchanged).
-const QS_OPS=['+','−','×','÷'];
-const QS_OP_NAME={'+':'חיבור','−':'חיסור','×':'כפל','÷':'חילוק'};
-const QS_FAM=[['const','מספר'],['x','x'],['x2','x²']];
+// Since 2026-12-07 (Abed + Sulaiman, design/eq-tools/eqbox-spec.md) this is the site's shared EqBox:
+// pick an operation and a number (or x, x²); it is done on both sides. Like terms on one side are
+// joined by tapping them and then "פשט". The goal is ax² + bx + c = 0.
 function M({children}){return <span dir="ltr" className="qs-ltr">{children}</span>}
-function termLabel(t,first){const s=sideStr([t]);if(first)return s;return t.num<0?'− '+s.slice(1):'+ '+s}
-const isZeroSide=side=>side.length===1&&side[0].type==='const'&&side[0].num===0;
+// EqBox's ax² + bx + c = 0 → the terms step 2 reads. Fraction coefficients (after ÷ or a 0.5) are
+// multiplied by their common denominator, so a, b and c stay whole numbers for step 2.
+function stdOf(r){
+  const ex=r.exact,L=[ex.a.d,ex.b.d,ex.c.d].reduce((m,d)=>m/gcd(m,d)*d,1);
+  const t=[];
+  if(ex.a.n)t.push(mkTerm('x2',ex.a.n*L/ex.a.d));
+  if(ex.b.n)t.push(mkTerm('x',ex.b.n*L/ex.b.d));
+  if(ex.c.n)t.push(mkTerm('const',ex.c.n*L/ex.c.d));
+  return{terms:t,mul:L};
+}
 function Phase1({eqData,onNext}){
-  const[cur,setCur]=useState({left:eqData.left,right:eqData.right});
-  const[hist,setHist]=useState([]); // [{eq: the line before this step, desc: what was done}]
-  const[sel,setSel]=useState(()=>new Set());
-  const[op,setOp]=useState('−');
-  const[val,setVal]=useState('');
-  const[fam,setFam]=useState('const');
-  const[err,setErr]=useState('');
-
-  const sf=useMemo(()=>checkStandard(cur),[cur]);
-  const near=useMemo(()=>!sf&&nearStandard(cur),[sf,cur]);
-  const like=canSimp(cur.left)||canSimp(cur.right);
-  const addSub=op==='+'||op==='−';
-
-  function push(next,desc){setHist(h=>[...h,{eq:cur,desc}]);setCur(next);setSel(new Set());setErr('')}
-  function applyOp(){
-    const k=num(val);
-    if(val.trim()===''){setErr('כתבו מספר בתיבה.');return}
-    if(!Number.isInteger(k)){setErr('כתבו מספר שלם, למשל 3 או −2.');return}
-    if(k===0){setErr(op==='÷'?'אי אפשר לחלק ב-0.':op==='×'?'כפל ב-0 מוחק את כל המשוואה. בחרו מספר אחר.':'הוספה או חיסור של 0 לא משנים כלום.');return}
-    let next,desc;
-    if(addSub){
-      const v=op==='+'?k:-k; // the term that is added to both sides
-      // board #75: where the added term cancels one (x² + 5 − 5), the computer does it; the student simplifies only the other side
-      const add=side=>{const s=side.filter(t=>!(t.type==='const'&&t.num===0));const i=s.findIndex(t=>t.type===fam&&t.den===1&&t.num===-v);if(i<0)return[...s,mkTerm(fam,v)];const r=s.filter((_,j)=>j!==i);return r.length?r:[mkTerm('const',0)]};
-      next={left:add(cur.left),right:add(cur.right)};
-      const q=sideStr([mkTerm(fam,Math.abs(v))]);
-      desc=v>0?<>מוסיפים <M>{q}</M> לשני האגפים</>:<>מחסרים <M>{q}</M> משני האגפים</>;
-    }else{
-      if(op==='÷'&&[...cur.left,...cur.right].some(t=>t.den!==1||t.num%k!==0)){setErr('לא כל האיברים מתחלקים ב-'+fmtN(k)+'. נסו פעולה אחרת.');return}
-      next=op==='×'?doMultiply(cur,k):doDivide(cur,k);
-      desc=<>{op==='×'?'כופלים':'מחלקים'} את שני האגפים ב-<M>{par(k)}</M></>;
-    }
-    push(next,desc);setVal('');
-  }
-  function simp(){
-    const picked=[];
-    for(const side of['left','right'])for(const t of cur[side])if(sel.has(t.id))picked.push({...t,side});
-    if(picked.length<2)return;
-    if(new Set(picked.map(t=>t.type)).size>1){setErr('לא ניתן לפשט איברים שאינם מאותה משפחה (x², x, מספרים)');return}
-    if(new Set(picked.map(t=>t.side)).size>1){setErr('ניתן לפשט רק איברים שנמצאים באותו צד');return}
-    const side=picked[0].side,type=picked[0].type;
-    let rn=0,rd=1;
-    for(const t of picked)[rn,rd]=addFracs(rn,rd,t.num,t.den);
-    const out=cur[side].filter(t=>!sel.has(t.id));
-    if(rn!==0)out.push(mkTerm(type,rn,rd));
-    out.sort((a,b)=>({x2:0,x:1,const:2}[a.type]-{x2:0,x:1,const:2}[b.type]));
-    push({...cur,[side]:out.length?out:[mkTerm('const',0)]},<>מפשטים: <M>{picked.map(t=>sideStr([t])).join(' , ')}</M></>);
-  }
-  function undo(){const h=hist[hist.length-1];if(!h)return;setHist(hist.slice(0,-1));setCur(h.eq);setSel(new Set());setErr('')}
-  function toggle(id){setSel(p=>{const s=new Set(p);s.has(id)?s.delete(id):s.add(id);return s});setErr('')}
-
-  const tap=terms=>terms.map((t,i)=>(
-    <button key={t.id} type="button" className={'qs-term'+(sel.has(t.id)?' sel':'')} aria-pressed={sel.has(t.id)}
-      disabled={!!sf} onClick={()=>toggle(t.id)}>{termLabel(t,i===0)}</button>
-  ));
-  const order=t=>({x2:0,x:1,const:2}[t.type]);
+  const[sf,setSf]=useState(null);
+  const eq0=useMemo(()=>eqStr(eqData),[eqData]);
   return(
     <div className="card qs-arr">
       <div className="card-title">שלב 1 — סדר את המשוואה</div>
       <div className="qs-goal">המטרה: להגיע לצורה <M>ax² + bx + c = 0</M>. כלומר, אחרי ה-= יישאר רק 0.</div>
-      <div className="qs-lines">
-        {hist.map((h,i)=><React.Fragment key={i}>
-          <div className="qs-lrow old" dir="ltr">{eqStr(h.eq)}</div>
-          <div className="qs-did"><span aria-hidden="true">↓</span> {h.desc}</div>
-        </React.Fragment>)}
-        <div className={'qs-lrow cur'+(sf?' std':'')} dir="ltr">{tap(cur.left)}<span className="qs-eqs">=</span>{tap(cur.right)}</div>
-      </div>
-      {hist.length>0&&!sf&&<div className="qs-tools">
-        <button type="button" className="act-btn" onClick={undo}>↶ צעד אחורה</button>
-        {isZeroSide(cur.left)&&!isZeroSide(cur.right)&&<button type="button" className="act-btn" onClick={()=>push({left:cur.right,right:cur.left},'מחליפים בין האגפים')}>⇄ החלפת אגפים</button>}
-      </div>}
+      <EqBox key={eqData.key} equation={eq0} goal="zero" chips={['x²','x']} bare tone="topic"
+        hint={false} showGoal={false} showDone={false} onSolved={r=>setSf(stdOf(r))}/>
+      {sf&&sf.mul>1&&<div className="qs-goal">כדי שהמקדמים יהיו מספרים שלמים, כופלים את שני האגפים ב-<M>{sf.mul}</M>: <M>{sideStr(sf.terms)} = 0</M></div>}
       {sf&&(
         <div className="std-banner">
           <span className="std-text">✓ המשוואה בצורה <M>ax² + bx + c = 0</M></span>
-          <button className="btn-next" onClick={()=>onNext([...sf].sort((a,b)=>order(a)-order(b)))}>המשך לשלב 2 →</button>
+          <button className="btn-next" onClick={()=>onNext(sf.terms)}>המשך לשלב 2 →</button>
         </div>
       )}
-      {!sf&&<>
-        {sel.size===0&&near&&<div className="near-hint">⚠ פשטו את האיברים הדומים כדי להמשיך לשלב 2</div>}
-        {sel.size===0&&like&&!near&&<div className="qs-like">לחצו על איברים מאותה משפחה באותו צד, ואז על ״פשט״</div>}
-        {sel.size>0&&<div className="qs-like">{sel.size===1?'איבר אחד נבחר. בחרו עוד איבר מאותה משפחה':sel.size+' איברים נבחרו. לחצו ״פשט״ לאיחוד'}</div>}
-        {sel.size>=2&&<div className="qs-act"><button type="button" className="btn-next" onClick={simp}>פשט ({sel.size})</button></div>}
-        {!like&&sel.size===0&&<div className="qs-op">
-          <div className="qs-op-t">איזו פעולה עושים על שני האגפים?</div>
-          <div className="qs-op-row" dir="ltr">
-            {QS_OPS.map(s=><button key={s} type="button" className={'qs-sym'+(op===s?' on':'')} aria-pressed={op===s} aria-label={QS_OP_NAME[s]}
-              onClick={()=>{setOp(s);setErr('');if(s==='×'||s==='÷')setFam('const')}}>{s==='×'?'·':s}</button>)}
-            <input className="qs-opnum" value={val} placeholder="מספר" inputMode="numeric" aria-label="המספר"
-              onChange={e=>{setVal(e.target.value);setErr('')}} onKeyDown={e=>e.key==='Enter'&&applyOp()}/>
-            {addSub&&<span className="qs-fam" role="group" aria-label="איזה איבר">
-              {QS_FAM.map(([k,l])=><button key={k} type="button" className={'qs-famb'+(fam===k?' on':'')} aria-pressed={fam===k} onClick={()=>{setFam(k);setErr('')}}>{l}</button>)}
-            </span>}
-          </div>
-          <div className="qs-act"><button type="button" className="btn-next" onClick={applyOp}>החל על שני האגפים</button></div>
-        </div>}
-        {err&&<div className="sel-err">{err}</div>}
-        <div className="hint">כמו בפרק פתרון משוואות: בוחרים פעולה ומספר (אפשר גם x או x²), והיא נעשית על שני האגפים. אחר כך מאחדים איברים דומים באותו צד.</div>
-      </>}
+      {!sf&&<div className="hint">כמו בפרק פתרון משוואות: בוחרים פעולה ומספר (אפשר גם x או x²), והיא נעשית על שני האגפים. אחר כך מאחדים איברים דומים באותו צד.</div>}
     </div>
   );
 }
@@ -540,16 +407,12 @@ function SolveCommonFactor({a,b,n=4}){
 }
 
 // b = 0: ax² + c = 0 → x² = −c/a → x = ±√
+// Step 1 (isolate x²) is the shared EqBox since 2026-12-07 (goal x² = number); step 2 is the page's own ± root.
 function SolveNoB({a,c,n=4}){
-  const st=useSlots({s:'',r:''});
+  const st=useSlots({r:''});
   const{v,marks,setMarks,err,setErr}=st;
   const[step,setStep]=useState(1);
   const sq=-c/a, r=sq>=0?Math.sqrt(sq):NaN;
-  function check1(){
-    if(v.s.trim()===''){setErr('כתבו למה שווה x².');return}
-    if(same(num(v.s),sq)){setMarks({...marks,s:'ok'});setStep(sq<0?3:2);setErr('')}
-    else{setMarks({...marks,s:'bad'});setErr(same(num(v.s),-sq)?'כמעט: בדקו את הסימן. איזו פעולה הפוכה מבטלת את המספר?':'בדקו שוב: מוסיפים או מחסרים את המספר משני האגפים, ואז מחלקים את שני האגפים במקדם של x².')}
-  }
   function check2(){
     if(v.r.trim()===''){setErr('כתבו את השורש.');return}
     if(same(Math.abs(num(v.r)),r)){setMarks({...marks,r:'ok'});setStep(3);setErr('')}
@@ -558,13 +421,9 @@ function SolveNoB({a,c,n=4}){
   return(
     <div className="card qs4">
       <div className="card-title">שלב {n} — בידוד x²</div>
-      <div className="p2-eq" dir="ltr">{polyStr(a,0,c)} = 0</div>
       <div className="qs-sub"><span className="qs-n">1</span><span>מבודדים את x² בפעולות הפוכות: מבטלים את המספר בשני האגפים, ואז מחלקים במקדם של x². למה שווה x²?</span></div>
-      <div className="qs-line" dir="ltr">
-        <span>x² =</span>
-        <Slot id="s" st={st} label="x בריבוע שווה" lock={step>1} onEnter={check1}/>
-      </div>
-      {step===1&&<div className="qs-act"><button className="btn-next" onClick={check1}>בדוק ✓</button></div>}
+      <EqBox equation={`${polyStr(a,0,c)} = 0`} goal="square" chips={['x²']} bare tone="topic" hint={false} showDone={false}
+        onSolved={res=>setStep(res.value<0?3:2)}/>
       {step>=2&&sq>=0&&<>
         <div className="qs-sub"><span className="qs-n">2</span><span>מוציאים שורש. יש שני פתרונות: חיובי ושלילי.</span></div>
         <div className="qs-line" dir="ltr">
