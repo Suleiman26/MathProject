@@ -14,6 +14,8 @@ import VerticalSpin from './VerticalSpin';
 import Fig from './Fig';
 import { NumericDeck, IdentifyDeck, FindAllDeck } from './Practice';
 import { eqWithFigure, drawable } from './figs';
+// EqBox phase 2 (2026-12-07): the "ג. משוואה" / "מציאת זווית עם נעלם" solving step is the shared equation tool.
+import EqBox from '@/components/eqbox/EqBox';
 // ===== BEGIN ORIGINAL =====
 
 const {useState} = React;
@@ -185,137 +187,22 @@ function ParallelLinesSVG({highlight,onClick,selected,showValues,labels,showPosi
   </svg>;
 }
 
-/* ═══════════════════ Equation solver: mirrored operation boxes ═══════════════════ */
-function eqGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){let t=b;b=a%b;a=t;}return a||1;}
-function eqSimplifyFrac(num,den){if(num===0)return[0,1];if(den<0){num=-num;den=-den;}const g=eqGcd(Math.abs(num),den);return[num/g,den/g];}
-function eqAddFracs(n1,d1,n2,d2){return eqSimplifyFrac(n1*d2+n2*d1,d1*d2);}
-let _eqUid=0;const eqUid=()=>`et${++_eqUid}`;
-function eqMkTerm(type,num,den=1){const[n,d]=eqSimplifyFrac(num,den);return{id:eqUid(),type,num:n,den:d};}
-function eqDoOperate(eq,opType,k,isX){
-  const type=isX?'x':'const';
-  function applySide(terms){
-    if(opType==='+')return[...terms,eqMkTerm(type,k)];
-    if(opType==='−')return[...terms,eqMkTerm(type,-k)];
-    if(opType==='×')return terms.map(t=>eqMkTerm(t.type,t.num*k,t.den));
-    if(opType==='÷')return terms.map(t=>{const[n,d]=eqSimplifyFrac(t.num,t.den*Math.abs(k));return eqMkTerm(t.type,k<0?-n:n,d);});
-    return terms;
-  }
-  return{left:applySide(eq.left),right:applySide(eq.right)};
+/* ═══════════════════ Equation solver: the site's one equation tool (EqBox) ═══════════════════ */
+/* Abed + Sulaiman 2026-12-07 (design/eq-tools/eqbox-spec.md): the solving step uses the shared EqBox
+   (same operation on both sides, tap like terms → פשט, undo, steps notebook). It starts from the same
+   equation the old op boxes started from: (a1x+b1) = (a2x+b2), or (a1x+b1) + (a2x+b2) = 180. */
+function buildEqText(rule,expr1,expr2){
+  const s=e=>fmtExpr(e).replace(/\s+/g,'');
+  return rule==='equal'?`${s(expr1)}=${s(expr2)}`:`${s(expr1)}+${s(expr2)}=180`;
 }
-function eqDoSimplify(terms){
-  let xn=0,xd=1,cn=0,cd=1;
-  for(const t of terms){if(t.type==='x')[xn,xd]=eqAddFracs(xn,xd,t.num,t.den);else[cn,cd]=eqAddFracs(cn,cd,t.num,t.den);}
-  const r=[];
-  if(xn!==0)r.push(eqMkTerm('x',xn,xd));
-  if(cn!==0)r.push(eqMkTerm('const',cn,cd));
-  return r.length?r:[eqMkTerm('const',0)];
-}
-function eqCanSimp(terms){return terms.filter(t=>t.type==='x').length>1||terms.filter(t=>t.type==='const').length>1;}
-function eqCheckSolved(eq){
-  const isX=t=>t.type==='x'&&t.num===1&&t.den===1;
-  const isC=t=>t.type==='const'&&t.den===1;
-  if(eq.left.length===1&&isX(eq.left[0])&&eq.right.length===1&&isC(eq.right[0]))return eq.right[0].num;
-  if(eq.right.length===1&&isX(eq.right[0])&&eq.left.length===1&&isC(eq.left[0]))return eq.left[0].num;
-  return null;
-}
-function EqTermPill({term,index}){
-  const{type,num,den}=term;
-  const isNeg=num<0;const abs=Math.abs(num);
-  const body=()=>{
-    if(type==='const'){
-      if(den===1)return<span className="eqs-tv">{abs}</span>;
-      return<span className="eqs-tf"><span className="eqs-fn">{abs}</span><span className="eqs-fd">{den}</span></span>;
-    }
-    const showC=!(abs===den);
-    const coef=showC?(den===1?<span className="eqs-tv">{abs}</span>:<span className="eqs-tf"><span className="eqs-fn">{abs}</span><span className="eqs-fd">{den}</span></span>):null;
-    return<>{coef}<span className="eqs-tvx">x</span></>;
-  };
-  return(
-    <span className="eqs-tp">
-      {index>0&&<span className="eqs-ts">{isNeg?'−':'+'}</span>}
-      {index===0&&isNeg&&<span className="eqs-ts">−</span>}
-      {body()}
-    </span>
-  );
-}
-const EQS_OPS=['+','−','×','÷'];
-function EqOpBox({opType,opVal,opIsX,onOpType,onOpVal,onToggleX}){
-  const allowX=opType==='+'||opType==='−';
-  return(
-    <div className="eqs-box">
-      <div className="eqs-btns">
-        {EQS_OPS.map(op=><button key={op} className={`eqs-op ${opType===op?'active':''}`} onClick={()=>onOpType(op)}>{op}</button>)}
-      </div>
-      <input className="eqs-val" value={opVal} onChange={e=>onOpVal(e.target.value)} placeholder="מס׳" inputMode="numeric"/>
-      {allowX&&<button className={`eqs-x ${opIsX?'active':''}`} onClick={onToggleX} title="הוספה/חיסור של כפולת x">x</button>}
-    </div>
-  );
-}
-function EqSolverBox({initial,onSolved}){
-  const[cur,setCur]=useState(initial);
-  const[opType,setOpType]=useState('+');
-  const[opVal,setOpVal]=useState('');
-  const[opIsX,setOpIsX]=useState(false);
-  const[opErr,setOpErr]=useState('');
-  const solved=eqCheckSolved(cur);
-  const canSimpAny=eqCanSimp(cur.left)||eqCanSimp(cur.right);
-  const notifiedRef=React.useRef(false);
-  React.useEffect(()=>{ if(solved!==null&&!notifiedRef.current){notifiedRef.current=true;setTimeout(()=>onSolved(solved),1500);} },[solved]);
-
-  function setOpTypeClean(t){setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}
-  function setOpValClean(v){setOpVal(v);setOpErr('');}
-  function toggleOpIsX(){setOpIsX(v=>!v);setOpErr('');}
-
-  function applyOp(){
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const isX=opIsX&&(opType==='+'||opType==='−');
-    setCur(c=>eqDoOperate(c,opType,k,isX));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  }
-  function handleSimplify(){
-    setCur(c=>({left:eqCanSimp(c.left)?eqDoSimplify(c.left):c.left,right:eqCanSimp(c.right)?eqDoSimplify(c.right):c.right}));
-  }
-  const renderTerms=terms=>terms.map((t,i)=><EqTermPill key={t.id} term={t} index={i}/>);
-
-  return(
-    <div>
-      {solved===null&&<div className="eqs-hint">בצעו את אותה פעולה על שני אגפי המשוואה — ניתן גם להוסיף/לחסר כפולת x</div>}
-      <div className="eqs-grid">
-        {solved===null&&<>
-          <div className="eqs-gl"><EqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-          <div className="eqs-gm"></div>
-          <div className="eqs-gr"><EqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-        </>}
-        <div className="eqs-gl eqs-side">{renderTerms(cur.left)}</div>
-        <span className="eqs-gm eqs-sign">=</span>
-        <div className="eqs-gr eqs-side">{renderTerms(cur.right)}</div>
-      </div>
-      {opErr&&<div className="fb err">{opErr}</div>}
-      {solved===null&&(
-        <div className="eqs-actions">
-          <button className="btn bp" onClick={applyOp}>✓ אישור</button>
-          <button className="btn" disabled={!canSimpAny} onClick={handleSimplify}>פשט ≡</button>
-        </div>
-      )}
-      {solved!==null&&<div className="step-done">✓ x = {solved}</div>}
-    </div>
-  );
-}
-function buildInitialEq(rule,expr1,expr2){
-  if(rule==='equal'){
-    return {
-      left:[eqMkTerm('x',expr1.a),...(expr1.b!==0?[eqMkTerm('const',expr1.b)]:[])],
-      right:[eqMkTerm('x',expr2.a),...(expr2.b!==0?[eqMkTerm('const',expr2.b)]:[])]
-    };
-  }
-  return {
-    left:[eqMkTerm('x',expr1.a),...(expr1.b!==0?[eqMkTerm('const',expr1.b)]:[]),
-          eqMkTerm('x',expr2.a),...(expr2.b!==0?[eqMkTerm('const',expr2.b)]:[])],
-    right:[eqMkTerm('const',180)]
-  };
+/* the solving step: stays open with its steps once solved; the page's next step (find the angles) follows */
+function EqSolveStep({run,rule,expr1,expr2,solved,onSolved}){
+  const eq=buildEqText(rule,expr1,expr2);
+  return <>
+    {!solved&&<div className="hint">פתרו את המשוואה</div>}
+    <EqBox key={run+'|'+eq} equation={eq} chips={['x']} bare tone="topic" showDone={false}
+      onSolved={r=>{if(r&&r.kind==='value')setTimeout(onSolved,600);}}/>
+  </>;
 }
 
 /* ═══════════════════ Relation config + generators ═══════════════════ */
@@ -427,11 +314,9 @@ function RelationEquation({config}){
       </div>
       <Fb fb={fb}/>
     </>}
-    {phase==='solve'&&<>
+    {phase!=='write'&&<>
       <div className="step-done">✓ המשוואה נכתבה נכון</div>
-      <div className="hint">פתרו את המשוואה</div>
-      <EqSolverBox key={`${data.expr1.a},${data.expr1.b},${data.expr2.a},${data.expr2.b},${config.rule}`}
-        initial={buildInitialEq(config.rule,data.expr1,data.expr2)}
+      <EqSolveStep run={n} rule={config.rule} expr1={data.expr1} expr2={data.expr2} solved={phase!=='solve'}
         onSolved={()=>setPhase('findAngles')}/>
     </>}
     {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} name={data.name} onDone={()=>setPhase('done')}/>}
@@ -497,11 +382,9 @@ function Ch6Equation(){
       </div>
       <Fb fb={fb}/>
     </>}
-    {phase==='solve'&&<>
+    {phase!=='write'&&<>
       <div className="step-done">✓ המשוואה נכתבה נכון</div>
-      <div className="hint">פתרו את המשוואה</div>
-      <EqSolverBox key={`${data.expr1.a},${data.expr1.b},${data.expr2.a},${data.expr2.b},${data.rule}`}
-        initial={buildInitialEq(data.rule,data.expr1,data.expr2)}
+      <EqSolveStep run={n} rule={data.rule} expr1={data.expr1} expr2={data.expr2} solved={phase!=='solve'}
         onSolved={()=>setPhase('findAngles')}/>
     </>}
     {phase==='findAngles'&&<FindAnglesStep pair={data.pair} expr1={data.expr1} expr2={data.expr2} x0={data.x0} name={data.name} onDone={()=>setPhase('done')}/>}
