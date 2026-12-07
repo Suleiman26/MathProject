@@ -169,13 +169,6 @@ html[data-page="equations-advanced"] .sm-ex ol { margin: 0; padding-inline-start
 html[data-page="equations-advanced"] .sm-ex li + li { margin-top: 4px; }
 html[data-page="equations-advanced"] .sm-ex li::marker { font-weight: 800; color: var(--a-600, #3f51b5); }
 html[data-page="equations-advanced"] .ab-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
-/* board #57: tap like terms to select them, then "פשט" combines only those */
-html[data-page="equations-advanced"] #root .ea-pick { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; min-height: 44px; min-width: 44px; justify-content: center; }
-html[data-page="equations-advanced"] #root .ea-pick.ea-sel { border-color: var(--a-700, #3949ab) !important; transform: translateY(-2px); box-shadow: 0 0 0 3px var(--a-700, #3949ab), 0 6px 14px rgba(57, 73, 171, .25); }
-html[data-page="equations-advanced"] #root .ea-simplify { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px; }
-html[data-page="equations-advanced"] #root .ea-simplify .btn { min-width: 132px; }
-html[data-page="equations-advanced"] #root .ea-simplify .feedback-err { text-wrap: balance; }
-html[data-page="equations-advanced"] #root .ea-sel-hint { font-size: 13.5px; color: var(--ink-3, #64748b); text-align: center; min-height: 1.5em; line-height: 1.5; }
 html[data-page="equations-advanced"] .ab-row label { display: inline-flex; align-items: center; gap: 6px; font-size: 20px; font-weight: 800; }
 @media (max-width: 640px) {
   html[data-page="equations-advanced"] .sm-examples { grid-template-columns: minmax(0, 1fr); }

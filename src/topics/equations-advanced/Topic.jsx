@@ -10,6 +10,10 @@ import NewChapter from '../new/Mount';
 import shortMult from '../new/chapters/algebra/short-mult.js';
 import factoring from '../new/chapters/algebra/factoring.js';
 import algFractions from '../new/chapters/algebra/alg-fractions.js';
+// EqBox (2026-12-07, design/eq-tools/eqbox-spec.md): the site's one "same operation on both sides" tool.
+// It replaced this topic's drag-across tools and the typed "solve / arrange" steps (ch. 4–7).
+import EqBox from '../../components/eqbox/EqBox';
+import { parseEquation as eqbParse } from '../../components/eqbox/eq-core';
 // ===== BEGIN ORIGINAL =====
 
 const { useState, useEffect, useRef } = React;
@@ -131,75 +135,20 @@ function checkLCDStr(inp, p) {
   return s===exp || (p===0 && s==='x');
 }
 
-function termTxt(coeff, power, isFirst) {
-  if(power===0){
-    if(isFirst) return String(coeff);
-    return coeff>0 ? `+${coeff}` : String(coeff);
-  }
-  const varStr = power===2 ? 'x²' : 'x';
-  const abs=Math.abs(coeff), cPart=abs===1?'':String(abs);
-  if(isFirst) return (coeff<0?'−':'')+cPart+varStr;
-  return (coeff>0?'+ ':'− ')+cPart+varStr;
+// ── EqBox helpers ──
+// terms [{coeff, power}] → "2x²-3x+4" (what EqBox reads); 0 when nothing is left
+function termsEqStr(terms) {
+  const live=(terms||[]).filter(t=>t.coeff!==0);
+  if(!live.length) return '0';
+  return live.map((t,i)=>{
+    const v=t.power===2?'x²':t.power===1?'x':'', abs=Math.abs(t.coeff);
+    return (t.coeff<0?'-':(i?'+':''))+(v&&abs===1?'':String(abs))+v;
+  }).join('');
 }
-
-function doCollect(terms) {
-  const x2Sum=terms.reduce((s,t)=>t.power===2?s+t.coeff:s, 0);
-  const xSum =terms.reduce((s,t)=>t.power===1?s+t.coeff:s, 0);
-  const cSum =terms.reduce((s,t)=>t.power===0?s+t.coeff:s, 0);
-  const res=[];
-  if(x2Sum!==0) res.push({coeff:x2Sum,power:2});
-  if(xSum !==0) res.push({coeff:xSum, power:1});
-  if(cSum !==0) res.push({coeff:cSum, power:0});
-  return res;
-}
-
-// Parse quadratic expression e.g. "x²+3x-5", "2x²-6x", "-7" → {x2C,xC,kC}
-// ── Simplifying by selection (fixes board #57) ──
-// The student taps terms; only terms of one family that sit on one side can be combined.
-// sel holds keys like "left:2" (side : index in that side's list).
-function combineSelected(left, right, sel, linear) {
-  const chosen = sel.map(k=>{ const [side,i]=k.split(':'); const t=(side==='left'?left:right)[+i]; return t?{...t,side,idx:+i}:null; }).filter(Boolean);
-  if(chosen.length<2) return null;
-  if(new Set(chosen.map(t=>t.power)).size>1) return {err:linear?'לא ניתן לפשט איברים שאינם מאותה משפחה (x, מספרים)':'לא ניתן לפשט איברים שאינם מאותה משפחה (x², x, מספרים)'};
-  if(new Set(chosen.map(t=>t.side)).size>1) return {err:'ניתן לפשט רק איברים שנמצאים באותו צד'};
-  const side=chosen[0].side, power=chosen[0].power;
-  const sum=chosen.reduce((s,t)=>s+t.coeff,0);
-  const idxs=chosen.map(t=>t.idx), first=Math.min(...idxs);
-  const terms=[];
-  (side==='left'?left:right).forEach((t,i)=>{
-    if(!idxs.includes(i)){ if(t.coeff!==0) terms.push(t); }
-    else if(i===first&&sum!==0) terms.push({coeff:sum,power}); // the result takes the first selected term's place
-  });
-  return {side, terms};
-}
-// two or more terms of one family still waiting on this side
-function hasLikeTerms(terms) {
-  const live=terms.filter(t=>t.coeff!==0);
-  return new Set(live.map(t=>t.power)).size<live.length;
-}
-// "ax = number" (or the mirror): x stands alone and the equation can be solved
-function isolatedX(left, right) {
-  const l=left.filter(t=>t.coeff!==0), r=right.filter(t=>t.coeff!==0);
-  const ok=(a,b)=>a.length===1&&a[0].power===1&&b.length<=1&&b.every(t=>t.power===0);
-  return ok(l,r)||ok(r,l);
-}
-// "ax²+bx+c = 0" (or the mirror): one side is 0, the other has x² and no like terms left
-function arrangedQuad(left, right) {
-  const l=left.filter(t=>t.coeff!==0), r=right.filter(t=>t.coeff!==0);
-  const ok=(a,b)=>b.length===0&&a.some(t=>t.power===2)&&!hasLikeTerms(a);
-  return ok(l,r)||ok(r,l);
-}
-function SimplifyBar({ count, err, like, idle, onSimplify }) {
-  const hint = count>=2 ? `${count} איברים נבחרו — לחץ פשט לאיחוד`
-    : count===1 ? 'איבר 1 נבחר — בחר עוד איבר מאותה משפחה באותו צד'
-    : like ? 'יש איברים דומים באותו צד — לחץ עליהם כדי לבחור, ואז לחץ פשט'
-    : (idle||'לחיצה על איבר = בחירה • גרירה = העברה לצד השני');
-  return (
-    <div className="ea-simplify">
-      <div className="ea-sel-hint">{hint}</div>
-      <button className="btn btn-hint" disabled={count<2} onClick={onSimplify}>פשט{count>=2?` (${count})`:' ≡'}</button>
-      {err&&<div className="feedback-err" style={{textAlign:'center'}}>✗ {err}</div>}
-    </div>);
+// the student's own equation when EqBox can read it, else the expected one
+function eqbStart(text, fallback) {
+  const s=String(text||'').replace(/−/g,'-');
+  return s&&eqbParse(s).ok ? s : fallback;
 }
 
 function parseExpr2(s) {
@@ -239,33 +188,6 @@ function checkLCDQuad(inp, p, q) {
   const fmt=(v)=>v>=0?`(x-${v})`:`(x+${Math.abs(v)})`;
   const d1=fmt(p),d2=fmt(q);
   return s===d1+d2||s===d2+d1;
-}
-
-function parseTerm(s) {
-  if (!s) return null;
-  const t = s.trim().replace(/\s/g,'');
-  if (!t) return null;
-  if (t==='x'||t==='+x') return {coeff:1,power:1};
-  if (t==='-x') return {coeff:-1,power:1};
-  const mx = t.match(/^([+-]?\d+)x$/);
-  if (mx) { const c=parseInt(mx[1]); return isNaN(c)?null:{coeff:c,power:1}; }
-  const mn = t.match(/^([+-]?\d+)$/);
-  if (mn) { const c=parseInt(mn[1]); return isNaN(c)?null:{coeff:c,power:0}; }
-  return null;
-}
-
-function TermChip({ coeff, power, isFirst, onMouseDown, dimmed, selected }) {
-  return (
-    <span onMouseDown={onMouseDown} title="גרור לצד השני" className={`ea-pick${selected?' ea-sel':''}`}
-      style={{display:'inline-flex',alignItems:'center',padding:'8px 18px',
-        fontSize:20,fontWeight:'bold',direction:'ltr',whiteSpace:'nowrap',
-        background:dimmed?'#f0f0f0':'#e8eaf6',
-        border:`2.5px solid ${dimmed?'#ccc':'#9fa8da'}`,
-        borderRadius:10,cursor:'grab',userSelect:'none',
-        WebkitUserSelect:'none',MozUserSelect:'none',
-        transition:'all 0.12s',opacity:dimmed?0.3:1}}>
-      {termTxt(coeff, power, isFirst)}
-    </span>);
 }
 
 function makeQuadEq(level) {
@@ -452,91 +374,21 @@ function parseExprToTerms(s) {
 function Section1() {
   const [level, setLevel] = useState(2);
   const [eq, setEq] = useState(() => makeLinearEq(2));
+  const [round, setRound] = useState(0);
   const [phase, setPhase] = useState(0);
   const [lcmInp, setLcmInp] = useState('');
   const [lhsExpr, setLhsExpr] = useState('');
   const [rhsExpr, setRhsExpr] = useState('');
-  const [left, setLeft] = useState([]);
-  const [right, setRight] = useState([]);
-  const [canSolve, setCanSolve] = useState(false);
-  const [sel, setSel] = useState([]);
-  const [selErr, setSelErr] = useState('');
-  const [solInp, setSolInp] = useState('');
+  const [typedEq, setTypedEq] = useState('');   // level 3: the student's equation after × the common denominator
   const [fb, setFb] = useState('');
-  const [ghost, setGhost] = useState(null);
-  const [overSide, setOverSide] = useState(null);
-  const [draggingInfo, setDraggingInfo] = useState(null);
   const [domInp, setDomInp] = useState('');
   const [domOk, setDomOk] = useState(false);
   const [domFb, setDomFb] = useState('');
-  const dragRef = useRef(null);
-  const leftRef = useRef([]);
-  const rightRef = useRef([]);
-  const leftZoneRef = useRef(null);
-  const rightZoneRef = useRef(null);
-  leftRef.current = left;
-  rightRef.current = right;
-
-  useEffect(() => {
-    function onMouseMove(e) {
-      const dr = dragRef.current;
-      if (!dr) return;
-      const dx = e.clientX - dr.startX, dy = e.clientY - dr.startY;
-      if (!dr.active && Math.sqrt(dx*dx+dy*dy) > 8) {
-        dr.active = true;
-        setDraggingInfo({side:dr.side, idx:dr.idx});
-        document.body.style.userSelect = 'none';
-        document.body.style.WebkitUserSelect = 'none';
-      }
-      if (!dr.active) return;
-      setGhost({x:e.clientX, y:e.clientY, coeff:dr.coeff, power:dr.power});
-      let over = null;
-      const lz=leftZoneRef.current, rz=rightZoneRef.current;
-      if(lz){const r=lz.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)over='left';}
-      if(rz&&!over){const r=rz.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)over='right';}
-      setOverSide(over);
-    }
-    function onMouseUp(e) {
-      const dr = dragRef.current;
-      if (!dr) return;
-      if (!dr.active) {
-        // a tap (no drag): select / unselect this term
-        const k = dr.side+':'+dr.idx;
-        setSel(p=>p.includes(k)?p.filter(x=>x!==k):[...p,k]); setSelErr('');
-      }
-      if (dr.active) {
-        const {side, idx} = dr;
-        const lz=leftZoneRef.current, rz=rightZoneRef.current;
-        let dropped = null;
-        if(lz){const r=lz.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)dropped='left';}
-        if(rz&&!dropped){const r=rz.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)dropped='right';}
-        if (dropped && dropped !== side) {
-          const terms = side==='left' ? leftRef.current : rightRef.current;
-          const t = terms[idx];
-          if (t) {
-            if(side==='left'){ setLeft(l=>l.filter((_,i)=>i!==idx)); setRight(r=>[...r,{coeff:-t.coeff,power:t.power}]); }
-            else { setRight(r=>r.filter((_,i)=>i!==idx)); setLeft(l=>[...l,{coeff:-t.coeff,power:t.power}]); }
-            setCanSolve(false); setSel([]); setSelErr('');
-          }
-        }
-      }
-      document.body.style.userSelect = '';
-      document.body.style.WebkitUserSelect = '';
-      dragRef.current = null;
-      setGhost(null); setOverSide(null); setDraggingInfo(null);
-    }
-    document.addEventListener('mousemove', onMouseMove);
-    document.addEventListener('mouseup', onMouseUp);
-    return () => { document.removeEventListener('mousemove', onMouseMove); document.removeEventListener('mouseup', onMouseUp); };
-  }, []);
 
   function reset(l) {
     const lv=l||level; const e=makeLinearEq(lv);
-    setEq(e); setPhase(0); setLcmInp(''); setDomInp(''); setDomOk(false); setDomFb('');
-    setLhsExpr(''); setRhsExpr('');
-    setLeft([]); setRight([]); setCanSolve(false); setSolInp(''); setFb('');
-    setSel([]); setSelErr('');
-    dragRef.current=null; setGhost(null); setOverSide(null); setDraggingInfo(null);
+    setEq(e); setRound(r=>r+1); setPhase(0); setLcmInp(''); setDomInp(''); setDomOk(false); setDomFb('');
+    setLhsExpr(''); setRhsExpr(''); setTypedEq(''); setFb('');
   }
 
   function checkLCD() {
@@ -561,24 +413,16 @@ function Section1() {
     if(lhs.xC!==expLhsX || lhs.kC!==expLhsC){ setFb('✗ צד שמאל שגוי — נסה שוב'); return; }
     if(rhs.xC!==expRhsX || rhs.kC!==expRhsC){ setFb('✗ צד ימין שגוי — נסה שוב'); return; }
     // Load exactly what the student wrote — no pre-simplification
-    const lTerms = parseExprToTerms(lhsExpr);
-    const rTerms = parseExprToTerms(rhsExpr);
-    setLeft(lTerms || (eq.lhsTerms||[]).map(t=>({...t})));
-    setRight(rTerms || (eq.rhsTerms||[]).map(t=>({...t})));
+    const lTerms = parseExprToTerms(lhsExpr) || eq.lhsTerms;
+    const rTerms = parseExprToTerms(rhsExpr) || eq.rhsTerms;
+    setTypedEq(`${termsEqStr(lTerms)}=${termsEqStr(rTerms)}`);
     setPhase(2); setFb('');
   }
 
-  function simplifySel() {
-    const res=combineSelected(left, right, sel, true);
-    if(!res) return;
-    if(res.err){ setSelErr(res.err); return; }
-    if(res.side==='left') setLeft(res.terms); else setRight(res.terms);
-    setSel([]); setSelErr(''); setFb('');
-  }
-
-  function checkSol() {
-    if(parseFloat(solInp)===eq.solution){ setPhase(eq.level===3?3:99); setFb(''); }
-    else setFb('✗ לא נכון — נסה שוב');
+  // EqBox reached x = number (the value is the solution: every step keeps the equation equivalent)
+  function onSolved(r) {
+    if(r.kind!=='value') return;
+    setPhase(eq.level===3?3:99); setFb('');
   }
 
   function checkDomain() {
@@ -593,31 +437,16 @@ function Section1() {
   const {display, level:lv} = eq;
   const excluded = lv===3 ? -display.p : null;
 
+  // levels 1–2 start EqBox from the fractions themselves: the student picks × the common denominator
+  const startEq = (()=>{
+    const {a,b,c,d}=display, bs=b?(b>0?'+':'')+b:'';
+    if(lv===1) return `x/${a}${bs}=${c}`;
+    if(lv===2) return b?`(${a===1?'':a}x${bs})/${d}=${c}`:`${a===1?'':a}x/${d}=${c}`;
+    return '';
+  })();
+
+  // level 3 only: the typed "× the common denominator" step
   function MultDisplay() {
-    if(lv===1){
-      const {a,b,c}=display;
-      return (
-        <div className="eq-row" style={{fontSize:17,gap:10,direction:'ltr',flexWrap:'wrap',justifyContent:'center'}}>
-          <span style={{display:'inline-flex',alignItems:'center',gap:4}}>
-            <Frac num="x" den={String(a)}/><span style={{color:'#aaa',fontSize:13}}>·{a}</span>
-          </span>
-          {b!==0&&<><span style={{color:'#555'}}>+</span><span style={{color:'#555'}}>{b}·{a}</span></>}
-          <span style={{color:'#c62828'}}>=</span>
-          <span style={{color:'#555'}}>{c}·{a}</span>
-        </div>);
-    }
-    if(lv===2){
-      const {a,b,d,c}=display;
-      const numEl=<span>{a===1?'':a}x {b>=0?'+ '+Math.abs(b):'− '+Math.abs(b)}</span>;
-      return (
-        <div className="eq-row" style={{fontSize:17,gap:10,direction:'ltr',flexWrap:'wrap',justifyContent:'center'}}>
-          <span style={{display:'inline-flex',alignItems:'center',gap:4}}>
-            <Frac num={numEl} den={String(d)}/><span style={{color:'#aaa',fontSize:13}}>·{d}</span>
-          </span>
-          <span style={{color:'#c62828'}}>=</span>
-          <span style={{color:'#555'}}>{c}·{d}</span>
-        </div>);
-    }
     const {a,b,c,p}=display;
     const pStr=p>=0?`x+${p}`:`x-${Math.abs(p)}`;
     if(display.type==='xPlusR_over_xPlusP_eq_s_over_xPlusP_plus_b'){
@@ -645,10 +474,6 @@ function Section1() {
         <span style={{color:'#555'}}>{c}·({pStr})</span>
       </div>);
   }
-
-  const leftVis  = left.filter(t=>t.coeff!==0);
-  const rightVis = right.filter(t=>t.coeff!==0);
-  const solvable = isolatedX(left, right);
 
   return (
     <div className="section-wrapper">
@@ -701,10 +526,17 @@ function Section1() {
         {fb&&phase===0&&<div className="feedback-err" style={{marginTop:6}}>{fb}</div>}
       </div>}
 
-      {/* שלב 2 — כפל + כתיבת אגפים */}
-      {phase>=1&&(
+      {/* שלב 2 — כפל במ״מ ופתרון ב-EqBox (מכנה מספרי) */}
+      {lv!==3&&phase>=1&&(
+        <div className="eq-card">
+          <div className="phase-title">שלב 2 — כפול את שני האגפים במ״מ ופתור:</div>
+          <EqBox key={'s1-'+round} equation={startEq} bare tone="topic" onSolved={onSolved}/>
+        </div>)}
+
+      {/* שלב 3 — כפל + כתיבת אגפים (נעלם במכנה: EqBox עוד לא כופל בביטוי עם x) */}
+      {lv===3&&phase>=1&&(
         <div className="eq-card" style={{opacity:phase>1?0.5:1,pointerEvents:phase>1?'none':'auto'}}>
-          <div className="phase-title">{lv===3?'שלב 3':'שלב 2'} — כפל כל איבר במ״מ:</div>
+          <div className="phase-title">שלב 3 — כפל כל איבר במ״מ:</div>
           <MultDisplay/>
           <div style={{height:14}}/>
           <div className="phase-title">כתוב את שני אגפי המשוואה לאחר הפישוט:</div>
@@ -740,61 +572,11 @@ function Section1() {
           {fb&&phase===1&&<div className="feedback-err" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}
         </div>)}
 
-      {/* שלב 3 — גרירה */}
-      {phase>=2&&(
+      {/* שלב 4 — פתרון ב-EqBox */}
+      {lv===3&&phase>=2&&typedEq&&(
         <div className="eq-card">
-          <div className="phase-title">{lv===3?'שלב 4':'שלב 3'} — פתור בהעברת אגפים</div>
-          <div className="info-box" style={{fontSize:13,marginBottom:10}}>
-            גרור כל איבר לצד השני של המשוואה — הסימן יתהפך אוטומטית.
-            כדי לפשט: לחץ על איברים דומים שנמצאים באותו צד, ואז על "פשט".
-          </div>
-          <div style={{display:'flex',alignItems:'stretch',justifyContent:'center',gap:0,direction:'ltr'}}>
-            <div ref={leftZoneRef}
-              style={{flex:1,display:'flex',gap:8,flexWrap:'wrap',alignItems:'center',justifyContent:'center',
-                minHeight:70,padding:'10px 8px',borderRadius:'12px 0 0 12px',
-                border:`2.5px dashed ${overSide==='left'?'#43a047':'#c5cae9'}`,
-                background:overSide==='left'?'#e8f5e9':'#fafafa',transition:'all 0.15s'}}>
-              {leftVis.length===0
-                ? <span style={{fontSize:20,color:'#bbb',fontWeight:'bold'}}>0</span>
-                : leftVis.map((t,i)=>{
-                    const realIdx=left.indexOf(t);
-                    return <TermChip key={i} coeff={t.coeff} power={t.power} isFirst={i===0}
-                      selected={sel.includes('left:'+realIdx)}
-                      dimmed={draggingInfo?.side==='left'&&draggingInfo?.idx===realIdx}
-                      onMouseDown={e=>{e.preventDefault();dragRef.current={side:'left',idx:realIdx,coeff:t.coeff,power:t.power,startX:e.clientX,startY:e.clientY,active:false};}}/>;
-                  })}
-            </div>
-            <span style={{fontSize:30,fontWeight:'bold',color:'#c62828',alignSelf:'center',padding:'0 10px'}}>=</span>
-            <div ref={rightZoneRef}
-              style={{flex:1,display:'flex',gap:8,flexWrap:'wrap',alignItems:'center',justifyContent:'center',
-                minHeight:70,padding:'10px 8px',borderRadius:'0 12px 12px 0',
-                border:`2.5px dashed ${overSide==='right'?'#43a047':'#c5cae9'}`,
-                background:overSide==='right'?'#e8f5e9':'#fafafa',transition:'all 0.15s'}}>
-              {rightVis.length===0
-                ? <span style={{fontSize:20,color:'#bbb',fontWeight:'bold'}}>0</span>
-                : rightVis.map((t,i)=>{
-                    const realIdx=right.indexOf(t);
-                    return <TermChip key={i} coeff={t.coeff} power={t.power} isFirst={i===0}
-                      selected={sel.includes('right:'+realIdx)}
-                      dimmed={draggingInfo?.side==='right'&&draggingInfo?.idx===realIdx}
-                      onMouseDown={e=>{e.preventDefault();dragRef.current={side:'right',idx:realIdx,coeff:t.coeff,power:t.power,startX:e.clientX,startY:e.clientY,active:false};}}/>;
-                  })}
-            </div>
-          </div>
-          {!solvable&&<SimplifyBar count={sel.length} err={selErr} onSimplify={simplifySel}
-            like={hasLikeTerms(left)||hasLikeTerms(right)}/>}
-          {solvable&&(
-            <div className="input-row" style={{marginTop:8,justifyContent:'center'}}>
-              <label style={{fontWeight:'bold',fontSize:16}}>x =</label>
-              <input className="math-input" value={solInp}
-                onChange={e=>setSolInp(e.target.value)}
-                onKeyDown={e=>e.key==='Enter'&&checkSol()}/>
-              <button className="btn btn-success" onClick={checkSol}>✓ בדוק</button>
-            </div>)}
-          {!solvable&&<div style={{fontSize:13,color:'#888',textAlign:'center',marginTop:8}}>
-            גרור איברים ופשט איברים דומים עד שנשאר x לבד
-          </div>}
-          {fb&&phase===2&&<div className="feedback-err" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}
+          <div className="phase-title">שלב 4 — פתור את המשוואה:</div>
+          <EqBox key={'s1t-'+round} equation={typedEq} bare tone="topic" onSolved={onSolved}/>
         </div>)}
 
       {phase===3&&(
@@ -813,16 +595,6 @@ function Section1() {
             <button className="btn btn-new" onClick={()=>reset()}>משוואה חדשה ↺</button>
           </div>
         </>)}
-
-      {ghost&&(
-        <div style={{position:'fixed',left:ghost.x+14,top:ghost.y-20,
-          background:'#3949ab',color:'#fff',padding:'8px 18px',
-          borderRadius:10,fontSize:18,fontWeight:'bold',
-          pointerEvents:'none',zIndex:9999,opacity:0.88,
-          direction:'ltr',whiteSpace:'nowrap',
-          boxShadow:'0 4px 16px rgba(0,0,0,0.25)'}}>
-          {termTxt(ghost.coeff, ghost.power, true)}
-        </div>)}
     </div>);
 }
 
@@ -836,14 +608,11 @@ function Section2() {
   const [aParenInp, setAParenInp] = useState('');
   const [bParenInp, setBParenInp] = useState('');
   const [cParenInp, setCParenInp] = useState('');
-  // phase 2: expanded expressions
   const [lhsExpr, setLhsExpr] = useState('');
   const [rhsExpr, setRhsExpr] = useState('');
-  const [left, setLeft] = useState([]);
-  const [right, setRight] = useState([]);
-  const [quadReady, setQuadReady] = useState(false);
-  const [sel, setSel] = useState([]);
-  const [selErr, setSelErr] = useState('');
+  const [typedEq, setTypedEq] = useState('');   // the student's equation after × the common denominator (EqBox starts here)
+  const [arranged, setArranged] = useState(null); // EqBox's ax²+bx+c = 0, as the student arranged it
+  const [round, setRound] = useState(0);
   const [aInp, setAInp] = useState('');
   const [bInp, setBInp] = useState('');
   const [cInp, setCInp] = useState('');
@@ -851,70 +620,14 @@ function Section2() {
   const [sol2, setSol2] = useState('');
   const [noSolInp, setNoSolInp] = useState(false);
   const [fb, setFb] = useState('');
-  const [ghost, setGhost] = useState(null);
-  const [overSide, setOverSide] = useState(null);
-  const [draggingInfo, setDraggingInfo] = useState(null);
-  const dragRef = useRef(null);
-  const leftRef = useRef([]);
-  const rightRef = useRef([]);
-  const leftZoneRef = useRef(null);
-  const rightZoneRef = useRef(null);
-  leftRef.current = left;
-  rightRef.current = right;
-
-  useEffect(() => {
-    function onMouseMove(e) {
-      const dr=dragRef.current; if(!dr) return;
-      const dx=e.clientX-dr.startX, dy=e.clientY-dr.startY;
-      if(!dr.active&&Math.sqrt(dx*dx+dy*dy)>8){dr.active=true;setDraggingInfo({side:dr.side,idx:dr.idx});document.body.style.userSelect='none';}
-      if(!dr.active) return;
-      setGhost({x:e.clientX,y:e.clientY,coeff:dr.coeff,power:dr.power});
-      let over=null;
-      const lz=leftZoneRef.current,rz=rightZoneRef.current;
-      if(lz){const r=lz.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)over='left';}
-      if(rz&&!over){const r=rz.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)over='right';}
-      setOverSide(over);
-    }
-    function onMouseUp(e) {
-      const dr=dragRef.current; if(!dr) return;
-      if(!dr.active){
-        // a tap (no drag): select / unselect this term
-        const k=dr.side+':'+dr.idx;
-        setSel(p=>p.includes(k)?p.filter(x=>x!==k):[...p,k]); setSelErr('');
-      }
-      if(dr.active){
-        const {side,idx}=dr;
-        const lz=leftZoneRef.current,rz=rightZoneRef.current;
-        let dropped=null;
-        if(lz){const r=lz.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)dropped='left';}
-        if(rz&&!dropped){const r=rz.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)dropped='right';}
-        if(dropped&&dropped!==side){
-          const terms=side==='left'?leftRef.current:rightRef.current;
-          const t=terms[idx];
-          if(t){
-            if(side==='left'){setLeft(l=>l.filter((_,i)=>i!==idx));setRight(r=>[...r,{coeff:-t.coeff,power:t.power}]);}
-            else{setRight(r=>r.filter((_,i)=>i!==idx));setLeft(l=>[...l,{coeff:-t.coeff,power:t.power}]);}
-            setQuadReady(false); setSel([]); setSelErr('');
-          }
-        }
-      }
-      document.body.style.userSelect='';
-      dragRef.current=null; setGhost(null); setOverSide(null); setDraggingInfo(null);
-    }
-    document.addEventListener('mousemove',onMouseMove);
-    document.addEventListener('mouseup',onMouseUp);
-    return()=>{document.removeEventListener('mousemove',onMouseMove);document.removeEventListener('mouseup',onMouseUp);};
-  },[]);
 
   function reset(l) {
     const lv=l||level; const e=makeQuadEq(lv);
-    setEq(e); setPhase(0); setLcmInp('');
+    setEq(e); setRound(r=>r+1); setPhase(0); setLcmInp('');
     setAParenInp(''); setBParenInp(''); setCParenInp('');
-    setLhsExpr(''); setRhsExpr('');
-    setLeft([]); setRight([]); setQuadReady(false); setSel([]); setSelErr('');
+    setLhsExpr(''); setRhsExpr(''); setTypedEq(''); setArranged(null);
     setAInp(''); setBInp(''); setCInp('');
     setSol1(''); setSol2(''); setNoSolInp(false); setFb('');
-    dragRef.current=null; setGhost(null); setOverSide(null); setDraggingInfo(null);
   }
 
   function checkLCD() {
@@ -947,26 +660,20 @@ function Section2() {
     if(rhs.x2C!==rhsExp.x2C||rhs.xC!==rhsExp.xC||rhs.kC!==rhsExp.kC){setFb('✗ צד ימין שגוי — נסה שוב');return;}
     const lTerms=parseExprToTerms2(lhsExpr)||eq.lhsTerms.map(t=>({...t}));
     const rTerms=parseExprToTerms2(rhsExpr)||eq.rhsTerms.map(t=>({...t}));
-    setLeft(lTerms); setRight(rTerms);
+    setTypedEq(`${termsEqStr(lTerms)}=${termsEqStr(rTerms)}`);
     setPhase(3); setFb('');
   }
 
-  function simplifySel() {
-    const res=combineSelected(left, right, sel);
-    if(!res) return;
-    if(res.err){ setSelErr(res.err); return; }
-    if(res.side==='left') setLeft(res.terms); else setRight(res.terms);
-    setSel([]); setSelErr(''); setFb('');
+  // EqBox reached ax²+bx+c = 0
+  function onArranged(r) {
+    if(r.kind!=='zero') return;
+    setArranged(r); setPhase(4); setFb('');
   }
 
   function checkCoeffs() {
     const av=parseInt(aInp), bv=parseInt(bInp), cv=parseInt(cInp);
-    // Read from whichever side the student put x² on
-    const lHasX2=left.some(t=>t.power===2&&t.coeff!==0);
-    const src=lHasX2?left:right;
-    const a2=src.reduce((s,t)=>t.power===2?s+t.coeff:s,0);
-    const b1=src.reduce((s,t)=>t.power===1?s+t.coeff:s,0);
-    const c0=src.reduce((s,t)=>t.power===0?s+t.coeff:s,0);
+    // the coefficients of the equation the student arranged in EqBox
+    const {a:a2,b:b1,c:c0}=arranged||{a:eq.quadA,b:eq.quadB,c:eq.quadC};
     if(av===a2&&bv===b1&&cv===c0){setPhase(5);setFb('');}
     else setFb('✗ אחד המקדמים שגוי — נסה שוב');
   }
@@ -984,9 +691,6 @@ function Section2() {
   }
 
   const {display,level:lv}=eq;
-  const leftVis=left.filter(t=>t.coeff!==0);
-  const rightVis=right.filter(t=>t.coeff!==0);
-  const arranged=arrangedQuad(left, right);
 
   function MultDisplay() {
     if(lv===1){
@@ -1135,55 +839,11 @@ function Section2() {
           {fb&&phase===2&&<div className="feedback-err" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}
         </div>)}
 
-      {/* שלב 3/4 — גרירה לצורה ax²+bx+c=0 */}
-      {phase>=3&&(
+      {/* שלב 3/4 — EqBox לצורה ax²+bx+c=0 */}
+      {phase>=3&&typedEq&&(
         <div className="eq-card" style={{opacity:phase>3?0.5:1,pointerEvents:phase>3?'none':'auto'}}>
-          <div className="phase-title">{lv===3?'שלב 4':'שלב 3'} — ארגן לצורה ax²+bx+c=0 (גרור איברים)</div>
-          <div className="info-box" style={{fontSize:13,marginBottom:10}}>
-            גרור כל איבר לצד השני — הסימן יתהפך. כדי לפשט: לחץ על איברים דומים שנמצאים באותו צד, ואז על "פשט". כשהצד הימין הוא 0 — ממשיכים.
-          </div>
-          <div style={{display:'flex',alignItems:'stretch',justifyContent:'center',gap:0,direction:'ltr'}}>
-            <div ref={leftZoneRef}
-              style={{flex:1,display:'flex',gap:8,flexWrap:'wrap',alignItems:'center',justifyContent:'center',
-                minHeight:70,padding:'10px 8px',borderRadius:'12px 0 0 12px',
-                border:`2.5px dashed ${overSide==='left'?'#43a047':'#c5cae9'}`,
-                background:overSide==='left'?'#e8f5e9':'#fafafa',transition:'all 0.15s'}}>
-              {leftVis.length===0
-                ? <span style={{fontSize:20,color:'#bbb',fontWeight:'bold'}}>0</span>
-                : leftVis.map((t,i)=>{
-                    const ri=left.indexOf(t);
-                    return <TermChip key={i} coeff={t.coeff} power={t.power} isFirst={i===0}
-                      selected={sel.includes('left:'+ri)}
-                      dimmed={draggingInfo?.side==='left'&&draggingInfo?.idx===ri}
-                      onMouseDown={e=>{e.preventDefault();dragRef.current={side:'left',idx:ri,coeff:t.coeff,power:t.power,startX:e.clientX,startY:e.clientY,active:false};}}/>;
-                  })}
-            </div>
-            <span style={{fontSize:30,fontWeight:'bold',color:'#c62828',alignSelf:'center',padding:'0 10px'}}>=</span>
-            <div ref={rightZoneRef}
-              style={{flex:1,display:'flex',gap:8,flexWrap:'wrap',alignItems:'center',justifyContent:'center',
-                minHeight:70,padding:'10px 8px',borderRadius:'0 12px 12px 0',
-                border:`2.5px dashed ${overSide==='right'?'#43a047':'#c5cae9'}`,
-                background:overSide==='right'?'#e8f5e9':'#fafafa',transition:'all 0.15s'}}>
-              {rightVis.length===0
-                ? <span style={{fontSize:20,color:'#bbb',fontWeight:'bold'}}>0</span>
-                : rightVis.map((t,i)=>{
-                    const ri=right.indexOf(t);
-                    return <TermChip key={i} coeff={t.coeff} power={t.power} isFirst={i===0}
-                      selected={sel.includes('right:'+ri)}
-                      dimmed={draggingInfo?.side==='right'&&draggingInfo?.idx===ri}
-                      onMouseDown={e=>{e.preventDefault();dragRef.current={side:'right',idx:ri,coeff:t.coeff,power:t.power,startX:e.clientX,startY:e.clientY,active:false};}}/>;
-                  })}
-            </div>
-          </div>
-          {!arranged&&<SimplifyBar count={sel.length} err={selErr} onSimplify={simplifySel}
-            like={hasLikeTerms(left)||hasLikeTerms(right)}/>}
-          {arranged&&phase===3&&<div style={{textAlign:'center',marginTop:12}}>
-            <button className="btn btn-primary" onClick={()=>{setPhase(4);setFb('');}}>המשך ←</button>
-          </div>}
-          {!arranged&&<div style={{fontSize:13,color:'#888',textAlign:'center',marginTop:8}}>
-            גרור ופשט עד שהצד הימין = 0 ויש x² בצד שמאל
-          </div>}
-          {fb&&phase===3&&<div className="feedback-err" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}
+          <div className="phase-title">{lv===3?'שלב 4':'שלב 3'} — ארגן לצורה ax²+bx+c=0</div>
+          <EqBox key={'s2-'+round} equation={typedEq} goal="zero" chips={['x²','x']} bare tone="topic" onSolved={onArranged}/>
         </div>)}
 
       {/* שלב 4/5 — מקדמים a,b,c */}
@@ -1246,14 +906,6 @@ function Section2() {
             <button className="btn btn-new" onClick={()=>reset()}>משוואה חדשה ↺</button>
           </div>
         </>)}
-
-      {ghost&&(
-        <div style={{position:'fixed',left:ghost.x+14,top:ghost.y-20,
-          background:'#3949ab',color:'#fff',padding:'8px 18px',borderRadius:10,
-          fontSize:18,fontWeight:'bold',pointerEvents:'none',zIndex:9999,opacity:0.88,
-          direction:'ltr',whiteSpace:'nowrap',boxShadow:'0 4px 16px rgba(0,0,0,0.25)'}}>
-          {termTxt(ghost.coeff,ghost.power,true)}
-        </div>)}
     </div>);
 }
 
@@ -1685,91 +1337,9 @@ function SimplifyStep({ xCoeff, constant, rhs, onDone }) {
     </div>);
 }
 
-// ── Drag Step: drag constant from left to right ──
-function DragStep({ xCoeff, constant, rhs, onDone }) {
-  const [moved, setMoved] = useState(false);
-  const [sel, setSel] = useState([]);       // tapped terms: 'x' (the x term), 'c' (the number that moves), 'r' (the number on the right)
-  const [selErr, setSelErr] = useState('');
-  const [merged, setMerged] = useState(false);
-  const dragRef = useRef(null);
-
-  function xLabel(c) {
-    if(c===1) return 'x'; if(c===-1) return '-x'; return `${c}x`;
-  }
-  function signedNum(v) { return v>=0 ? `+${v}` : String(v); }
-
-  const chipStyle = {fontWeight:'bold',fontSize:20,padding:'8px 16px',borderRadius:8,display:'inline-flex',alignItems:'center'};
-  const finalRhs = rhs - constant;
-
-  if(constant === 0) {
-    // Nothing to drag — skip automatically
-    React.useEffect(()=>{ onDone(); }, []);
-    return null;
-  }
-
-  // the two numbers on the right are combined only after the student selects both and presses "פשט"
-  const done = moved && (merged || rhs===0);
-  const toggle = k => { if(done) return; setSel(p=>p.includes(k)?p.filter(x=>x!==k):[...p,k]); setSelErr(''); };
-  const pick = k => ({ className:`ea-pick${sel.includes(k)?' ea-sel':''}`, onClick:()=>toggle(k) });
-  function simplifySel() {
-    if(sel.length<2) return;
-    if(sel.includes('x')) { setSelErr('לא ניתן לפשט איברים שאינם מאותה משפחה (x, מספרים)'); return; }
-    if(!moved) { setSelErr('ניתן לפשט רק איברים שנמצאים באותו צד'); return; }
-    setMerged(true); setSel([]); setSelErr('');
-  }
-
-  return (
-    <div>
-      <div style={{fontSize:13,color:'#888',textAlign:'center',marginBottom:14,direction:'rtl'}}>
-        גרור את האיבר <strong dir="ltr" style={{color:'#e65100',unicodeBidi:'isolate'}}>{signedNum(constant)}</strong> לצד ימין — הסימן יתהפך
-      </div>
-      <div style={{display:'flex',alignItems:'center',gap:16,justifyContent:'center',direction:'ltr',flexWrap:'wrap',minHeight:64}}>
-
-        {/* Left zone */}
-        <div
-          onDragOver={e=>e.preventDefault()}
-          onDrop={()=>{ if(dragRef.current==='right'){ setMoved(false); setSel([]); setSelErr(''); dragRef.current=null; }}}
-          style={{display:'flex',gap:8,alignItems:'center',padding:'10px 16px',
-            borderRadius:12,border:`2px dashed ${moved?'#a5d6a7':'#9fa8da'}`,
-            background:moved?'#f0fff0':'#f8f9ff',minWidth:100,minHeight:56,transition:'all 0.2s'}}>
-          <span {...pick('x')} style={{...chipStyle,background:'#e8eaf6'}}>{xLabel(xCoeff)}</span>
-          {!moved && (
-            <span draggable {...pick('c')}
-              onDragStart={e=>{ dragRef.current='left'; e.dataTransfer.effectAllowed='move'; }}
-              style={{...chipStyle,background:'#fff3e0',border:'2px solid #ff9800',cursor:'grab',userSelect:'none'}}>
-              {signedNum(constant)}
-            </span>)}
-        </div>
-
-        <span style={{fontWeight:'bold',fontSize:28,color:'#c62828'}}>=</span>
-
-        {/* Right zone */}
-        <div
-          onDragOver={e=>e.preventDefault()}
-          onDrop={()=>{ if(dragRef.current==='left'){ setMoved(true); setSel([]); setSelErr(''); dragRef.current=null; }}}
-          style={{display:'flex',gap:8,alignItems:'center',padding:'10px 16px',
-            borderRadius:12,border:`2px dashed ${moved?'#a5d6a7':'#9fa8da'}`,
-            background:moved?'#f0fff0':'#f8f9ff',minWidth:80,minHeight:56,transition:'all 0.2s'}}>
-          {done
-            ? <span style={{...chipStyle,background:'#e8f5e9',border:'2px solid #43a047'}}>{finalRhs}</span>
-            : <span {...pick('r')} style={{...chipStyle,background:'#e8eaf6'}}>{rhs}</span>}
-          {moved && !done && (
-            <span draggable {...pick('c')}
-              onDragStart={e=>{ dragRef.current='right'; e.dataTransfer.effectAllowed='move'; }}
-              style={{...chipStyle,background:'#e8f5e9',border:'2px solid #43a047',cursor:'grab',userSelect:'none'}}>
-              {signedNum(-constant)}
-            </span>)}
-        </div>
-      </div>
-
-      {!done && <SimplifyBar count={sel.length} err={selErr} onSimplify={simplifySel} like={moved}
-        idle="אחרי הגרירה: לחץ על שני המספרים שבצד ימין, ואז על פשט"/>}
-
-      {done && (
-        <div style={{textAlign:'center',marginTop:16}}>
-          <button className="btn btn-success" onClick={onDone}>✓ עכשיו פתור את x</button>
-        </div>)}
-    </div>);
+// the expanded linear equation "xCoeff·x + constant = c" (after SimplifyStep), solved in EqBox
+function linSMEq(ex) {
+  return `${ex.xCoeff}x${ex.constant?(ex.constant>0?'+':'')+ex.constant:''}=${ex.c}`;
 }
 
 // ══ ג — פתרון עם פירוק, קל (לינארי) ══════════
@@ -1781,10 +1351,9 @@ function SubSection3G_Linear() {
   const [wrongPick, setWrongPick] = useState(null);
   const [factInp, setFactInp] = useState('');
   const [factInp2, setFactInp2] = useState('');
-  const [solInp, setSolInp] = useState('');
   const [fb, setFb] = useState('');
 
-  function reset() { setEx(makeLinearSM()); setPhase(0); setChosen(null); setWrongPick(null); setFactInp(''); setFactInp2(''); setSolInp(''); setFb(''); }
+  function reset() { setEx(makeLinearSM()); setPhase(0); setChosen(null); setWrongPick(null); setFactInp(''); setFactInp2(''); setFb(''); }
 
   const smOpts=[{k:'sq_plus',label:'a² + 2ab + b²'},{k:'sq_minus',label:'a² − 2ab + b²'},{k:'diff_sq',label:'a² − b²'}];
 
@@ -1800,10 +1369,6 @@ function SubSection3G_Linear() {
   function checkFactored2() {
     if(checkGLinear(factInp2,ex.a,ex.b)){setPhase(3);setFb('');}
     else setFb('✗ לא נכון — פשט את הביטויים בתוך הסוגריים');
-  }
-  function checkSol() {
-    if(parseFloat(solInp)===ex.x){setPhase(6);setFb('');}
-    else setFb('✗ לא נכון — נסה שוב');
   }
 
   const e1Str=ex.a>=0?`(x + ${ex.a})²`:`(x − ${Math.abs(ex.a)})²`;
@@ -1865,20 +1430,9 @@ function SubSection3G_Linear() {
           <SimplifyStep xCoeff={ex.xCoeff} constant={ex.constant} rhs={ex.c} onDone={()=>setPhase(4)}/>
         </div>)}
       {phase>=4&&(
-        <div className="eq-card" style={{opacity:phase>4?0.5:1,pointerEvents:phase>4?'none':'auto'}}>
-          <div className="phase-title">שלב 5 — העבר אגפים בגרירה:</div>
-          <DragStep xCoeff={ex.xCoeff} constant={ex.constant} rhs={ex.c} onDone={()=>setPhase(5)}/>
-        </div>)}
-      {phase>=5&&(
         <div className="eq-card">
-          <div className="phase-title">שלב 6 — פתור ל-x:</div>
-          <div className="input-row" style={{justifyContent:'center',direction:'ltr'}}>
-            <label>x =</label>
-            <input className="math-input" value={solInp} onChange={e=>setSolInp(e.target.value)}
-              onKeyDown={e=>e.key==='Enter'&&checkSol()} disabled={phase>5}/>
-            {phase===5&&<button className="btn btn-success" onClick={checkSol}>✓ בדוק</button>}
-          </div>
-          {fb&&phase===5&&<div className="feedback-err" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}
+          <div className="phase-title">שלב 5 — פתור ל-x:</div>
+          <EqBox equation={linSMEq(ex)} bare tone="topic" onSolved={r=>{if(r.kind==='value'){setPhase(6);setFb('');}}}/>
         </div>)}
       {phase===6&&(<><div className="success-banner">✅ נכון! x = {ex.x}</div>
         <div style={{textAlign:'center',marginTop:14}}><button className="btn btn-new" onClick={reset}>תרגיל חדש ↺</button></div></>)}
@@ -1975,23 +1529,18 @@ function SubSection3E_Linear() {
   const [ch1, setCh1] = useState(null); const [wp1, setWp1] = useState(null);
   const [ch2, setCh2] = useState(null); const [wp2, setWp2] = useState(null);
   const [exprInp, setExprInp] = useState('');
-  const [solInp, setSolInp] = useState('');
   const [fb, setFb] = useState('');
 
   function reset() {
     setEx(makeLinearSM()); setPhase(0);
     setCh1(null); setWp1(null); setCh2(null); setWp2(null);
-    setExprInp(''); setSolInp(''); setFb('');
+    setExprInp(''); setFb('');
   }
   const et1=ex.a>=0?'sq_plus':'sq_minus', et2=ex.b>=0?'sq_plus':'sq_minus';
   function pickF1(f){ if(f===et1){setCh1(f);setWp1(null);setPhase(1);setFb('');}else{setWp1(f);setFb('✗ לא נכון');} }
   function pickF2(f){ if(f===et2){setCh2(f);setWp2(null);setPhase(2);setFb('');}else{setWp2(f);setFb('✗ לא נכון');} }
   function checkExpr() {
     if(checkELinear(exprInp,ex.a,ex.b)){setPhase(3);setFb('');}
-    else setFb('✗ לא נכון — נסה שוב');
-  }
-  function checkSol() {
-    if(parseFloat(solInp)===ex.x){setPhase(6);setFb('');}
     else setFb('✗ לא נכון — נסה שוב');
   }
 
@@ -2046,20 +1595,9 @@ function SubSection3E_Linear() {
           <SimplifyStep xCoeff={ex.xCoeff} constant={ex.constant} rhs={ex.c} onDone={()=>setPhase(4)}/>
         </div>)}
       {phase>=4&&(
-        <div className="eq-card" style={{opacity:phase>4?0.5:1,pointerEvents:phase>4?'none':'auto'}}>
-          <div className="phase-title">שלב 5 — העבר אגפים בגרירה:</div>
-          <DragStep xCoeff={ex.xCoeff} constant={ex.constant} rhs={ex.c} onDone={()=>setPhase(5)}/>
-        </div>)}
-      {phase>=5&&(
         <div className="eq-card">
-          <div className="phase-title">שלב 6 — פתור ל-x:</div>
-          <div className="input-row" style={{justifyContent:'center',direction:'ltr'}}>
-            <label>x =</label>
-            <input className="math-input" value={solInp} onChange={e=>setSolInp(e.target.value)}
-              onKeyDown={e=>e.key==='Enter'&&checkSol()} disabled={phase>5}/>
-            {phase===5&&<button className="btn btn-success" onClick={checkSol}>✓ בדוק</button>}
-          </div>
-          {fb&&phase===5&&<div className="feedback-err" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}
+          <div className="phase-title">שלב 5 — פתור ל-x:</div>
+          <EqBox equation={linSMEq(ex)} bare tone="topic" onSolved={r=>{if(r.kind==='value'){setPhase(6);setFb('');}}}/>
         </div>)}
       {phase===6&&(<><div className="success-banner">✅ נכון! x = {ex.x}</div>
         <div style={{textAlign:'center',marginTop:14}}><button className="btn btn-new" onClick={reset}>תרגיל חדש ↺</button></div></>)}
@@ -2389,167 +1927,6 @@ function makeCombinedEq(level) {
     lhsFormula:a>=0?'sq_plus':'sq_minus', qXCoeff:2*a+k*d };
 }
 
-// ── Term Drag Step: rearrange terms between sides (level 1, step 3) ──────────
-function TermDragStep2({ eqStr, onDone }) {
-  function parseSide(raw) {
-    const s = raw.replace(/\s/g,'').replace(/\^2/g,'\u00b2');
-    const str = /^[+\-]/.test(s) ? s : '+'+s;
-    const tokens = str.split(/(?=[+\-])/).filter(Boolean);
-    const terms = [];
-    let id = 0;
-    for(const tok of tokens) {
-      if(!tok || tok==='+' || tok==='-') continue;
-      const sign = tok[0]==='-' ? -1 : 1;
-      const body = tok.slice(1);
-      let coeff, power;
-      if(body.endsWith('\u00b2')) {
-        const withoutSq = body.slice(0,-1);
-        if(!withoutSq.endsWith('x')) continue;
-        const digits = withoutSq.slice(0,-1);
-        coeff = sign * (digits==='' ? 1 : parseInt(digits));
-        power = 2;
-      } else if(body.endsWith('x')) {
-        const digits = body.slice(0,-1);
-        coeff = sign * (digits==='' ? 1 : parseInt(digits));
-        power = 1;
-      } else if(body!=='' && /^\d+$/.test(body)) {
-        coeff = sign * parseInt(body);
-        power = 0;
-      } else { continue; }
-      if(!isNaN(coeff)) terms.push({id: id++, coeff, power});
-    }
-    return terms;
-  }
-
-  function parseEq(str) {
-    const ei = str.indexOf('=');
-    if(ei < 0) return {L:[], R:[]};
-    let id = 0;
-    const L = parseSide(str.slice(0,ei)).map(t=>({...t, id: id++}));
-    const R = parseSide(str.slice(ei+1)).map(t=>({...t, id: id++}));
-    return {L, R};
-  }
-
-  const init = React.useMemo(()=>parseEq(eqStr), [eqStr]);
-  const [L, setL] = useState(init.L);
-  const [R, setR] = useState(init.R);
-  const [overL, setOverL] = useState(false);
-  const [overR, setOverR] = useState(false);
-  const dragRef = React.useRef(null);
-  const nextId = React.useRef(init.L.length + init.R.length);
-
-  function chipLabel(t, isFirst) {
-    const showPlus = !isFirst && t.coeff > 0;
-    const sign = t.coeff < 0 ? '\u2212' : (showPlus ? '+' : '');
-    const abs = Math.abs(t.coeff);
-    const varPart = t.power===2 ? 'x\u00b2' : t.power===1 ? 'x' : '';
-    const numPart = t.power===0 ? String(abs) : (abs===1 ? '' : String(abs));
-    return sign + numPart + varPart;
-  }
-
-  function collectLike(terms) {
-    const s = {0:0, 1:0, 2:0};
-    for(const t of terms) s[t.power] += t.coeff;
-    let id = 0;
-    const result = [];
-    if(s[2]!==0) result.push({id:id++, coeff:s[2], power:2});
-    if(s[1]!==0) result.push({id:id++, coeff:s[1], power:1});
-    if(s[0]!==0) result.push({id:id++, coeff:s[0], power:0});
-    return result;
-  }
-
-  function rightIsZero() {
-    const s = {0:0, 1:0, 2:0};
-    for(const t of R) s[t.power] += t.coeff;
-    return s[0]===0 && s[1]===0 && s[2]===0;
-  }
-
-  function dropToSide(target) {
-    const d = dragRef.current;
-    if(!d || d.side===target) { dragRef.current=null; return; }
-    const newId = nextId.current++;
-    if(d.side==='L') {
-      const t = L.find(x=>x.id===d.id);
-      if(t) { setL(prev=>prev.filter(x=>x.id!==d.id)); setR(prev=>[...prev,{...t,id:newId,coeff:-t.coeff}]); }
-    } else {
-      const t = R.find(x=>x.id===d.id);
-      if(t) { setR(prev=>prev.filter(x=>x.id!==d.id)); setL(prev=>[...prev,{...t,id:newId,coeff:-t.coeff}]); }
-    }
-    dragRef.current = null;
-  }
-
-  const chipStyle = side => ({
-    fontWeight:'bold', fontSize:18, padding:'6px 14px', borderRadius:8,
-    background: side==='L' ? '#e3f2fd' : '#fce4ec',
-    border: `2px solid ${side==='L'?'#1e88e5':'#e53935'}`,
-    cursor:'grab', userSelect:'none', fontFamily:'monospace',
-    display:'inline-flex', alignItems:'center'
-  });
-
-  const zoneStyle = isOver => ({
-    display:'flex', gap:8, alignItems:'center', flexWrap:'wrap',
-    padding:'10px 16px', borderRadius:12,
-    border:`2px dashed ${isOver?'#f57f17':'#9fa8da'}`,
-    background: isOver ? '#fff8e1' : '#f8f9ff',
-    minWidth:120, minHeight:56, transition:'all 0.2s'
-  });
-
-  const done = rightIsZero();
-
-  function renderChips(terms, side) {
-    if(terms.length===0) return <span style={{color:'#bbb',fontSize:14,fontFamily:'monospace'}}>0</span>;
-    return terms.map((t,i)=>(
-      <span key={t.id} draggable
-        onDragStart={e=>{ dragRef.current={id:t.id,side}; e.dataTransfer.effectAllowed='move'; }}
-        style={chipStyle(side)}>
-        {chipLabel(t, i===0)}
-      </span>));
-  }
-
-  return (
-    <div>
-      <div style={{fontSize:13,color:'#555',direction:'rtl',textAlign:'center',marginBottom:14}}>
-        גרור איברים לצד השני — הסימן יתהפך. לחץ <strong>כנס</strong> לאיסוף איברים משותפים.
-      </div>
-      <div style={{display:'flex',alignItems:'center',gap:14,justifyContent:'center',
-        direction:'ltr',flexWrap:'wrap',minHeight:70}}>
-        <div onDragOver={e=>e.preventDefault()}
-          onDragEnter={()=>setOverL(true)} onDragLeave={()=>setOverL(false)}
-          onDrop={()=>{setOverL(false);dropToSide('L');}}
-          style={zoneStyle(overL)}>
-          {renderChips(L,'L')}
-        </div>
-        <span style={{fontWeight:'bold',fontSize:28,color:'#c62828'}}>=</span>
-        <div onDragOver={e=>e.preventDefault()}
-          onDragEnter={()=>setOverR(true)} onDragLeave={()=>setOverR(false)}
-          onDrop={()=>{setOverR(false);dropToSide('R');}}
-          style={zoneStyle(overR)}>
-          {done
-            ? <span style={{fontWeight:'bold',fontSize:20,fontFamily:'monospace'}}>0</span>
-            : renderChips(R,'R')}
-        </div>
-      </div>
-      <div style={{textAlign:'center',marginTop:14,display:'flex',gap:10,
-        justifyContent:'center',flexWrap:'wrap'}}>
-        {!done&&(
-          <button className="btn btn-primary"
-            onClick={()=>{setL(collectLike(L));setR(collectLike(R));}}>
-            כנס איברים משותפים ⊕
-          </button>)}
-        {done&&(
-          <button className="btn btn-success" onClick={()=>{
-            const collected = collectLike(L);
-            const lStr = collected.length===0 ? '0'
-              : collected.map((t,i)=>chipLabel(t,i===0)).join(' ');
-            onDone(lStr + ' = 0');
-          }}>
-            ממשיכים ✓
-          </button>)}
-      </div>
-    </div>
-  );
-}
-
 // ─── Section 5 component ─────────────────────────────────────────────────────
 //  Level 1: numeric LCD, 4-step structured flow
 //  Level 2: algebraic LCD (x), 5-step structured flow
@@ -2563,16 +1940,14 @@ function Section5() {
   const [steps, setSteps]     = useState([]);       // history of accepted steps
   const [stepInp, setStepInp] = useState('');       // shared free-text input
   const [fb, setFb]           = useState('');
-  const [dragParams, setDragParams] = useState(null);
+  const [arranged, setArranged] = useState(null);  // level 2: EqBox's ax²+bx+c = 0 (as the student arranged it)
   const [cA, setCA] = useState('');  // level 2 step 4: coefficient a
   const [cB, setCB] = useState('');  // level 2 step 4: coefficient b
   const [cC, setCC] = useState('');  // level 2 step 4: coefficient c
-  const [solInp,   setSolInp]   = useState('');
   const [gcfInp,   setGcfInp]   = useState('');
   const [brackInp, setBrackInp] = useState('');
   const [s1, setS1] = useState('');
   const [s2, setS2] = useState('');
-  const [step3Eq, setStep3Eq] = useState('');
   const [showHint, setShowHint] = useState(false);
   const [showInput, setShowInput] = useState(false);
 
@@ -2668,24 +2043,12 @@ function Section5() {
     return !/[()²/]/.test(inp.replace(/\s/g,''));
   }
 
-  function getLinearParams(inp) {
-    const s=inp.replace(/\s/g,'').replace(/\u2212/g,'-');
-    const ei=s.indexOf('=');
-    if(ei<0) return null;
-    const lp=parseExpr(s.slice(0,ei)), rp=parseExpr(s.slice(ei+1));
-    if(!lp||!rp) return null;
-    const nx=lp.xC-rp.xC;
-    if(nx>0) return {xCoeff:nx, constant:lp.kC, rhs:rp.kC};
-    if(nx<0) return {xCoeff:-nx, constant:-lp.kC, rhs:-rp.kC};
-    return {xCoeff:lp.xC, constant:lp.kC, rhs:rp.kC};
-  }
-
   // ─── Reset ───────────────────────────────────────────────────────────────
   function reset(l) {
     const lv=l||level; setEx(makeCombinedEq(lv));
     setPhase(0); setLcmInp(''); setSteps([]); setStepInp(''); setFb('');
-    setDragParams(null); setSolInp(''); setGcfInp(''); setBrackInp('');
-    setS1(''); setS2(''); setStep3Eq(''); setShowHint(false); setShowInput(false);
+    setArranged(null); setGcfInp(''); setBrackInp('');
+    setS1(''); setS2(''); setShowHint(false); setShowInput(false);
     setCA(''); setCB(''); setCC('');
   }
 
@@ -2714,13 +2077,7 @@ function Section5() {
     if(clean) {
       setSteps(prev=>[...prev,{text:inp,clean:true}]);
       setStepInp(''); setFb('');
-      if(isLinear) {
-        const p=getLinearParams(inp);
-        setDragParams(p||{xCoeff:ex.xCoeff,constant:0,rhs:ex.rhsVal});
-        setPhase(3);
-      } else {
-        setPhase(3);
-      }
+      setPhase(3);
     } else {
       setSteps(prev=>[...prev,{text:inp,clean:false}]);
       setStepInp('');
@@ -2745,15 +2102,16 @@ function Section5() {
     if((v1===q1&&v2===q2)||(v1===q2&&v2===q1)){setPhase(99);setFb('');}
     else setFb('✗ לא נכון — נסה שוב');
   }
-  function chkLinearSol() {
-    if(parseFloat(solInp)===ex.solution){
-      setPhase(level===1 ? 4 : 99); setFb('');
-    } else setFb('✗ לא נכון — נסה שוב');
+  // level 2: EqBox reached ax²+bx+c = 0 → it joins the steps list
+  function onArranged(r) {
+    if(r.kind!=='zero') return;
+    setArranged(r);
+    setSteps(prev=>[...prev,{text:r.text,clean:true}]);
+    setFb(''); setPhase(3);
   }
-  function chkFinalSol() {
-    const v = s1.trim().replace(/^x\s*=\s*/i,'');
-    if(parseFloat(v)===ex.solution){ setPhase(99); setFb(''); }
-    else setFb('✗ לא נכון — נסה שוב');
+  // level 1: EqBox reached x = number
+  function onLinearSolved(r) {
+    if(r.kind==='value'){ setPhase(99); setFb(''); }
   }
 
   // ─── Display helpers ─────────────────────────────────────────────────────
@@ -2833,7 +2191,9 @@ function Section5() {
   function chkLv2Coeffs() {
     const a2=parseInt(cA), b2=parseInt(cB), c2=parseInt(cC);
     if(isNaN(a2)||isNaN(b2)||isNaN(c2)) { setFb('✗ הכנס מספרים בכל השדות'); return; }
-    if(a2===ex.qA && b2===ex.qB && c2===ex.qC) { setPhase(4); setFb(''); }
+    // the expected coefficients, or those of the equation the student arranged in EqBox (e.g. −x² + 5x − 4 = 0)
+    const own = arranged && a2===arranged.a && b2===arranged.b && c2===arranged.c;
+    if((a2===ex.qA && b2===ex.qB && c2===ex.qC) || own) { setPhase(4); setFb(''); }
     else setFb('✗ לא נכון — בדוק את המקדמים');
   }
 
@@ -2887,28 +2247,6 @@ function Section5() {
             padding:'2px 8px',borderRadius:6,marginRight:'auto',direction:'rtl'}}>נקי ✓</span>}
         </div>))}
     </div>);
-
-  // Shared: drag + solve (linear)
-  const dragAndSolve = isLinear&&dragParams&&(<>
-    {phase>=3&&(
-      <div className="eq-card">
-        <div className="phase-title">{level===1?'שלב 3 — ':'שלב — '}הזזת איברים בגרירה</div>
-        <DragStep xCoeff={dragParams.xCoeff} constant={dragParams.constant}
-          rhs={dragParams.rhs} onDone={()=>{setPhase(4);setFb('');}}/>
-      </div>)}
-    {phase>=4&&(
-      <div className="eq-card">
-        <div className="phase-title">{level===1?'שלב 4 — ':'שלב — '}פתור עבור x</div>
-        <div className="input-row" style={{justifyContent:'center'}}>
-          <label>x =</label>
-          <input className="math-input" value={solInp}
-            onChange={e=>setSolInp(e.target.value)} disabled={phase>4}
-            onKeyDown={e=>e.key==='Enter'&&phase===4&&chkLinearSol()}/>
-          {phase===4&&<button className="btn btn-success" onClick={chkLinearSol}>✓ בדוק</button>}
-        </div>
-        {fb&&phase===4&&<div className="feedback-err" style={{textAlign:'center',marginTop:6}}>{fb}</div>}
-      </div>)}
-  </>);
 
   // Shared: GCF → brackets → two solutions (quadratic)
   const gcfPath = !isLinear&&(<>
@@ -3029,49 +2367,12 @@ function Section5() {
         {/* ── Steps history ── */}
         {stepsHistory}
 
-        {/* ── Step 3: Term drag rearrangement ── */}
-        {phase===2&&steps.length>0&&(
+        {/* ── Step 3: arrange and solve in EqBox ── */}
+        {phase>=2&&steps.length>0&&(
           <div className="eq-card">
             <div className="phase-title">שלב 3 — סדר את המשוואה</div>
-            <TermDragStep2 eqStr={steps[steps.length-1].text}
-              onDone={eq=>{setStep3Eq(eq);setPhase(3);setFb('');}}/>
-          </div>)}
-
-        {/* ── Step 4: Solve x ── */}
-        {phase>=3&&(
-          <div className="eq-card" style={{opacity:phase>3?0.5:1,pointerEvents:phase>3?'none':'auto'}}>
-            <div className="phase-title">שלב 4 — פתור עבור x</div>
-            <div className="input-row" style={{justifyContent:'center'}}>
-              <label>x =</label>
-              <input className="math-input" value={solInp}
-                onChange={e=>setSolInp(e.target.value)} disabled={phase>3}
-                onKeyDown={e=>e.key==='Enter'&&phase===3&&chkLinearSol()}/>
-              {phase===3&&<button className="btn btn-success" onClick={chkLinearSol}>✓ בדוק</button>}
-            </div>
-            {fb&&phase===3&&<div className="feedback-err" style={{textAlign:'center',marginTop:6}}>{fb}</div>}
-          </div>)}
-
-        {/* ── Step 5: Write the solution ── */}
-        {phase>=4&&(
-          <div className="eq-card">
-            <div className="phase-title">שלב 5 — כתוב את הפתרון</div>
-            {step3Eq&&(
-              <div style={{textAlign:'center',marginBottom:12,direction:'ltr'}}>
-                <span style={{fontWeight:'bold',fontSize:17,fontFamily:'monospace',
-                  color:'#1a237e',background:'#e8eaf6',padding:'6px 16px',
-                  borderRadius:8,border:'1.5px solid #9fa8da'}}>
-                  {step3Eq}
-                </span>
-              </div>)}
-            <div className="input-row" style={{justifyContent:'center'}}>
-              <label style={{fontWeight:'bold'}}>x =</label>
-              <input className="math-input" value={s1}
-                onChange={e=>setS1(e.target.value)} disabled={phase>4}
-                onKeyDown={e=>e.key==='Enter'&&phase===4&&chkFinalSol()}
-                placeholder="?"/>
-              {phase===4&&<button className="btn btn-success" onClick={chkFinalSol}>✓ בדוק</button>}
-            </div>
-            {fb&&phase===4&&<div className="feedback-err" style={{textAlign:'center',marginTop:6}}>{fb}</div>}
+            <EqBox equation={eqbStart(steps[steps.length-1].text, `${ex.xCoeff}x=${ex.rhsVal}`)}
+              bare tone="topic" onSolved={onLinearSolved}/>
           </div>)}
 
       </>)}
@@ -3110,23 +2411,12 @@ function Section5() {
             </>)}
           </div>)}
 
-        {/* Step 3: Rearrange to ax²+bx+c=0 */}
-        {phase>=2&&(
+        {/* Step 3: Rearrange to ax²+bx+c=0 in EqBox (starts from the expanded equation of step 2) */}
+        {phase>=2&&steps[1]&&(
           <div className="eq-card" style={{opacity:phase>2?0.5:1,pointerEvents:phase>2?'none':'auto'}}>
             <div className="phase-title">שלב 3 — סדר את המשוואה</div>
-            <div style={{display:'flex',alignItems:'center',gap:16,direction:'ltr',
-              justifyContent:'center',flexWrap:'wrap',padding:'6px 0'}}>
-              {!showInput&&phase===2&&(
-                <button className="btn btn-primary" onClick={()=>setShowInput(true)}>פשט ↓</button>)}
-              <span style={{fontWeight:'bold',fontSize:18,fontFamily:'monospace',color:'#2e7d32',
-                background:'#e8f5e9',padding:'8px 16px',borderRadius:8,border:'1.5px solid #a5d6a7'}}>
-                {steps[steps.length-1]?.text}
-              </span>
-            </div>
-            {showInput&&phase===2&&(<>
-              {inputBox(()=>submitLv2Step(2))}
-              {fb&&<div className="feedback-err" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}
-            </>)}
+            <EqBox equation={eqbStart(steps[1].text, template==='D'?`x²+${2*a}x+${a*a}=${ex.c}x`:`x²-${a*a}=${ex.c}x`)}
+              goal="zero" chips={['x²','x']} bare tone="topic" onSolved={onArranged}/>
           </div>)}
 
         {/* Steps history */}
@@ -3229,9 +2519,6 @@ function Section5() {
               {fb&&<div className="feedback-err" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}
             </>)}
           </div>)}
-
-        {/* Phase 3+: linear drag & solve */}
-        {dragAndSolve}
 
         {/* Phase 3+: quadratic GCF */}
         {gcfPath}
