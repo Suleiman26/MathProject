@@ -3635,6 +3635,126 @@
       "old": "          <div className=\"eq-row\"><span>r = √{ex.rSquared} =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/></div></div>}\n",
       "new": "          <div className=\"eq-row\"><span>r = <Root>{ex.rSquared}</Root> =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/></div></div>}\n",
       "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "function genCh2(){\n",
+      "new": "/* A solving step = the shared EqBox (same operation on both sides). spec is an equation string\n   (\"2πr=14π\", \"πr²=25π\") or {a,x,pow,q,rhs}: the one fraction aπ·x^pow / q = rhs·π, as the formula gives it:\n   (60/360)·2πr = 2π → {a:2,x:'r',pow:1,q:6,rhs:2};  (θ/360)·12π = 3π → {a:12,x:'θ',pow:1,q:360,rhs:3}. */\nfunction CircEq({spec,goal,hint,onDone}){\n  const eq=React.useMemo(()=>typeof spec==='string'?spec:{\n    left:[{id:'circ-q',g:1,mul:EQ.rat(1,spec.q),inner:[EQ.term(spec.a,{p:spec.pow,v:spec.x,pi:1})]}],\n    right:[EQ.term(spec.rhs,{pi:1})]},[typeof spec==='string'?spec:JSON.stringify(spec)]);   // same numbers = same equation\n  return <div className=\"circ-eq\"><EqBox equation={eq} goal={goal||'value'} hint={hint} bare tone=\"topic\" onSolved={onDone}/></div>;\n}\n// The fraction of a turn, reduced: 150° → {p:5,q:12}\nfunction turnPart(angle){const g=gcd(angle,360);return{p:angle/g,q:360/g};}\n\nfunction genCh2(){\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "\n  const reset=()=>{const e=genCh2();setEx(e);setFb(null);setPhase(0);setA1('');setA2('');};\n",
+      "new": "  const [round,setRound]=useState(0);\n\n  const reset=()=>{const e=genCh2();setEx(e);setFb(null);setPhase(0);setA1('');setA2('');setRound(n=>n+1);};\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "      if(phase===0){if(parseInt(a1)===ex.circCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else{if(parseInt(a1)===ex.r){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n",
+      "new": "      if(parseInt(a1)===ex.circCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "          <div className=\"ans-row\"><span>r =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/></div></div>}\n      </>}\n",
+      "new": "          <CircEq key={round} spec={`2πr=${ex.circCoeff}π`} onDone={()=>{setFb('ok');setTimeout(advance,900);}}/></div>}\n      </>}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "      {!allDone&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={checkStep}>✓ בדוק</button></div>}\n      <Fb fb={fb}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 3: Area ═══ */\n",
+      "new": "      {!allDone&&!(ex.sub==='findR'&&phase===1)&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={checkStep}>✓ בדוק</button></div>}\n      <Fb fb={fb}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 3: Area ═══ */\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "  const reset=()=>{setEx(genCh4());setFb(null);setPhase(0);setA1('');setA2('');};\n",
+      "new": "  const [round,setRound]=useState(0);\n  const reset=()=>{setEx(genCh4());setFb(null);setPhase(0);setA1('');setA2('');setRound(n=>n+1);};\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "      if(phase===0){if(v===ex.fullCircCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else{if(v===ex.angle){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n",
+      "new": "      if(v===ex.fullCircCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "          <div className=\"ans-row\"><span>θ =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/><span>°</span></div></div>}\n",
+      "new": "          <CircEq key={round} spec={{a:ex.fullCircCoeff,x:'θ',pow:1,q:360,rhs:ex.arcCoeff}} onDone={()=>{setFb('ok');setTimeout(advance,900);}}/></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "      {!allDone&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={phase===2&&ex.sub==='sectorPerim'?checkPerim:checkStep}>✓ בדוק</button></div>}\n",
+      "new": "      {!allDone&&!(ex.sub==='findAngle'&&phase===1)&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={phase===2&&ex.sub==='sectorPerim'?checkPerim:checkStep}>✓ בדוק</button></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "  const tipPi='מחלקים את שני האגפים ב-π, ונשאר רק המספר.';\n  if(sub==='rFromArea'||sub==='dFromArea'||sub==='circFromArea'){\n    const r=randInt(2,12),q=r*r;\n    const s1={label:'שלב 1 — חלק ב-π',hint:`πr² = ${q}π`,lhs:'r² =',ans:q,unit:'',done:`r² = ${q}`,tip:tipPi};\n",
+      "new": "  if(sub==='rFromArea'||sub==='dFromArea'||sub==='circFromArea'){\n    const r=randInt(2,12),q=r*r;\n    const s1={label:'שלב 1 — חלק ב-π',solve:`πr²=${q}π`,goal:'square',done:`r² = ${q}`};\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "      {label:'שלב 1 — מצא r מהשטח',hint:`πr² = ${q}π`,lhs:'r =',ans:r,unit:'',done:`πr² = ${q}π → r = ${r}`,tip:`אחרי שמחלקים ב-π נשאר {r² = ${q}}. איזה מספר כפול עצמו נותן ${q}?`},\n",
+      "new": "      {label:'שלב 1 — מצא r מהשטח',solve:`πr²=${q}π`,goal:'square',lhs:'r =',ans:r,unit:'',done:`πr² = ${q}π → r = ${r}`,tip:`אחרי שמחלקים ב-π נשאר {r² = ${q}}. איזה מספר כפול עצמו נותן ${q}?`},\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "    if(sub==='rFromCirc')return{sub,r,title:'מהיקף לרדיוס',formula:'C = 2πr',draw:{rVal:'?',outTag:`C = ${c}π`},ask:`היקף המעגל הוא {${c}π}. מצא את הרדיוס.`,steps:[\n      {label:'שלב 1 — חלק ב-π',hint:`2πr = ${c}π`,lhs:'2r =',ans:c,unit:'',done:`2r = ${c}`,tip:tipPi},\n      {label:'שלב 2 — חלק ב-2',lhs:`r = [${c}|2] =`,ans:r,unit:'',done:`r = [${c}|2] = ${r}`,tip:`כמה זה ${c} לחלק ל-2?`}]};\n    return{sub,r,title:'מהיקף לקוטר',formula:'C = 2πr',formula2:'d = 2r',draw:{rVal:'?',showDiam:true,dVal:'?',outTag:`C = ${c}π`},ask:`היקף המעגל הוא {${c}π}. מצא את הקוטר.`,steps:[\n      {label:'שלב 1 — מצא r מההיקף',hint:`2πr = ${c}π`,lhs:'r =',ans:r,unit:'',done:`2πr = ${c}π → r = ${r}`,tip:`מחלקים ב-π ואז ב-2: כמה זה ${c} לחלק ל-2?`},\n",
+      "new": "    const findR={label:'שלב 1 — מצא r מההיקף',solve:`2πr=${c}π`,done:`2πr = ${c}π → r = ${r}`};\n    if(sub==='rFromCirc')return{sub,r,title:'מהיקף לרדיוס',formula:'C = 2πr',draw:{rVal:'?',outTag:`C = ${c}π`},ask:`היקף המעגל הוא {${c}π}. מצא את הרדיוס.`,steps:[findR]};\n    return{sub,r,title:'מהיקף לקוטר',formula:'C = 2πr',formula2:'d = 2r',draw:{rVal:'?',showDiam:true,dVal:'?',outTag:`C = ${c}π`},ask:`היקף המעגל הוא {${c}π}. מצא את הקוטר.`,steps:[\n      findR,\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "      {label:'שלב 2 — מצא את הזווית',hint:`[θ|360] · ${c}π = ${pc(arc)}`,lhs:'θ =',ans:angle,unit:'°',done:`θ = [${arc}|${c}] · 360° = ${angle}°`,tip:`הקשת היא ${fr(arc,c)} מההיקף, לכן הזווית היא ${fr(arc,c)} מ-360°.`}]};\n    const mult=360/angle;\n    return{sub,r,angle,title:'רדיוס מקשת וזווית',formula:fArc,draw:{rVal:'?',angle,label:angle+'°',arc:true,arcTag:`L = ${pc(arc)}`},given:`L = ${pc(arc)} , θ = ${angle}°`,ask:'מצא את הרדיוס.',steps:[\n      {label:'שלב 1 — היקף המעגל כולו',hint:`[${angle}|360] · 2πr = ${pc(arc)}`,hint2:`הכפל ב-${mult}:`,lhs:'2πr =',ans:c,unit:'π',done:`2πr = ${mult} · ${pc(arc)} = ${c}π`,tip:`הקשת היא [1|${mult}] מההיקף, לכן ההיקף גדול ממנה פי ${mult}.`},\n      {label:'שלב 2 — חלק ב-2π',lhs:`r = [${c}|2] =`,ans:r,unit:'',done:`r = [${c}|2] = ${r}`,tip:`כמה זה ${c} לחלק ל-2?`}]};\n",
+      "new": "      {label:'שלב 2 — מצא את הזווית',hint:`[θ|360] · ${c}π = ${pc(arc)}`,solve:{a:c,x:'θ',pow:1,q:360,rhs:arc},done:`θ = [${arc}|${c}] · 360° = ${angle}°`}]};\n    const mult=360/angle;\n    return{sub,r,angle,title:'רדיוס מקשת וזווית',formula:fArc,draw:{rVal:'?',angle,label:angle+'°',arc:true,arcTag:`L = ${pc(arc)}`},given:`L = ${pc(arc)} , θ = ${angle}°`,ask:'מצא את הרדיוס.',steps:[\n      {label:'שלב 1 — פתור',hint:`[${angle}|360] · 2πr = ${pc(arc)}`,hint2:`הכפל ב-${mult}:`,solve:{a:2,x:'r',pow:1,q:mult,rhs:arc},done:`r = ${r}`}]};\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "    {label:'שלב 2 — מצא את הזווית',hint:`[θ|360] · ${q}π = ${pc(sa)}`,lhs:'θ =',ans:angle,unit:'°',done:`θ = [${sa}|${q}] · 360° = ${angle}°`,tip:`הגזרה היא ${fr(sa,q)} מהמעגל, לכן הזווית היא ${fr(sa,q)} מ-360°.`}]};\n",
+      "new": "    {label:'שלב 2 — מצא את הזווית',hint:`[θ|360] · ${q}π = ${pc(sa)}`,solve:{a:q,x:'θ',pow:1,q:360,rhs:sa},done:`θ = [${sa}|${q}] · 360° = ${angle}°`}]};\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "  const totalSteps=ex.steps?ex.steps.length:ex.sub==='circToArea'?2:3;\n  const allDone=phase>=totalSteps;\n  const reset=()=>{setEx(genCh5(ex.sub));setFb(null);setPhase(0);setA1('');setA2('');};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');};\n",
+      "new": "  const [round,setRound]=useState(0);\n  const [eqDone,setEqDone]=useState(false);   // the step's equation is solved; its last box is still open\n  const totalSteps=ex.steps?ex.steps.length:ex.sub==='annulus'?3:2;\n  const allDone=phase>=totalSteps;\n  const reset=()=>{setEx(genCh5(ex.sub));setFb(null);setPhase(0);setA1('');setA2('');setEqDone(false);setRound(n=>n+1);};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setEqDone(false);};\n  const solved=()=>{setFb('ok');setTimeout(advance,900);};\n  const cur=ex.steps&&ex.steps[phase];\n  const eqStep=ex.steps?!!(cur&&cur.solve&&!(cur.ans!=null&&eqDone)):(phase===0&&(ex.sub==='circToArea'||ex.sub==='sectorToR'));\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "      if(phase===0){if(v===ex.r){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else{if(v===ex.area){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n    } else if(ex.sub==='sectorToR'){\n      if(phase===0){if(v===ex.rSquared){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else if(phase===1){if(v===ex.rSquared){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else{if(v===ex.r){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n",
+      "new": "      if(v===ex.area){setFb('ok');setTimeout(advance,600);}else setFb('err');\n    } else if(ex.sub==='sectorToR'){\n      if(v===ex.r){setFb('ok');setTimeout(advance,600);}else setFb('err');\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "            {st.hint2&&<p className=\"hint\">{st.hint2}</p>}\n            <div className=\"eq-row\"><span><Fx t={st.lhs}/></span> <input value={a1} aria-label={st.label} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/>\n              {st.unit&&<span>{st.unit}</span>}\n              {st.ans2!=null&&<><span>{st.mid}</span> <input value={a2} aria-label=\"2r\" onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/></>}</div>\n            {fb==='err'&&<p className=\"hint ch5-tip\">💡 <Mx t={st.tip}/></p>}</div>\n",
+      "new": "            {st.hint2&&!st.solve&&<p className=\"hint\">{st.hint2}</p>}\n            {st.solve&&<CircEq key={round+'-'+i} spec={st.solve} goal={st.goal} hint={st.hint2} onDone={()=>st.ans!=null?setEqDone(true):solved()}/>}\n            {(!st.solve||eqDone)&&<div className=\"eq-row\"><span><Fx t={st.lhs}/></span> <input value={a1} aria-label={st.label} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/>\n              {st.unit&&<span>{st.unit}</span>}\n              {st.ans2!=null&&<><span>{st.mid}</span> <input value={a2} aria-label=\"2r\" onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/></>}</div>}\n            {fb==='err'&&st.tip&&<p className=\"hint ch5-tip\">💡 <Mx t={st.tip}/></p>}</div>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "          <p className=\"hint\" dir=\"ltr\">2πr = {ex.circCoeff}π</p>\n          <div className=\"ans-row\"><span>r =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/></div></div>}\n",
+      "new": "          <CircEq key={round} spec={`2πr=${ex.circCoeff}π`} onDone={solved}/></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "        {phase>0&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ πr² = {ex.rSquared}π</div></div>}\n        {phase===0&&<div className=\"step-card\"><div className=\"step-label\">שלב 1 — מצא πr²</div>\n          <p className=\"hint\" dir=\"ltr\">({ex.angle}/360)·πr² = {ex.sectorArea}π</p>\n          <p className=\"hint\">הכפל ב-{ex.mult}:</p>\n          <div className=\"eq-row\"><span>πr² =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}\n        {phase>1&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ r² = {ex.rSquared}</div></div>}\n        {phase===1&&<div className=\"step-card\"><div className=\"step-label\">שלב 2 — חלק ב-π</div>\n          <div className=\"eq-row\"><span>r² =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/></div></div>}\n        {phase>2&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ r = {ex.r}</div></div>}\n        {phase===2&&<div className=\"step-card\"><div className=\"step-label\">שלב 3 — הוצא שורש</div>\n",
+      "new": "        {phase>0&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ r² = {ex.rSquared}</div></div>}\n        {phase===0&&<div className=\"step-card\"><div className=\"step-label\">שלב 1 — פתור</div>\n          <p className=\"hint\" dir=\"ltr\">({ex.angle}/360)·πr² = {ex.sectorArea}π</p>\n          <CircEq key={round} spec={(({p,q})=>({a:p,x:'r',pow:2,q,rhs:ex.sectorArea}))(turnPart(ex.angle))} goal=\"square\" hint={`הכפל ב-${ex.mult}:`} onDone={solved}/></div>}\n        {phase>1&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ r = {ex.r}</div></div>}\n        {phase===1&&<div className=\"step-card\"><div className=\"step-label\">שלב 2 — הוצא שורש</div>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: solving steps (radius/angle from circumference, area, arc, sector) use the shared EqBox",
+      "old": "      {!allDone&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={checkStep}>✓ בדוק</button></div>}\n      <Fb fb={fb}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 6: Radians ═══ */\n",
+      "new": "      {!allDone&&!eqStep&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={checkStep}>✓ בדוק</button></div>}\n      <Fb fb={fb}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 6: Radians ═══ */\n",
+      "count": 1
     }
   ],
   "quadrilaterals": [
