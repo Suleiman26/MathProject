@@ -7,6 +7,8 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // Chapter 3 (fixes board #84, Sulaiman 2026-11-21) comes from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/).
 import NewChapter from '../new/Mount';
+// EqBox phase 2 (2026-12-07): chapters 9–10 isolate y with the shared equation tool (PointSlopeEditor).
+import EqBox from '@/components/eqbox/EqBox';
 import functionsIntro from '../new/chapters/data/functions-intro.js';
 // ===== BEGIN ORIGINAL =====
 
@@ -960,11 +962,12 @@ function Chapter3(){
   );
 }
 
-// ── PointSlopeEditor: substitute + drag to get y = mx + b ───────────────────
+// ── PointSlopeEditor: substitute, open brackets, then EqBox to y = mx + b ────
+// (EqBox phase 2, 2026-12-07: the old "drag the marked number" step is now the shared EqBox tool)
 function PointSlopeEditor({m, px, py, b, onSolved}){
   // Equation after expansion: y + leftC = m*x + rightC
   // leftC = -py,  rightC = -m*px
-  // Goal: drag leftC chip from left to right → y = m*x + (rightC - leftC) = y = m*x + b
+  // Goal (EqBox goal 'slope'): y = m*x + (rightC - leftC) = y = m*x + b
   const leftC=-py;
   const rightC=-(m*px);
   const newRightC=rightC-leftC; // = b
@@ -973,36 +976,9 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
   const [inp,setInp]=useState({y1:'',m:'',x1:''});
   const [subFb,setSubFb]=useState(null);
   const [moved,setMoved]=useState(false);
-  const [isDrag,setIsDrag]=useState(false);
-  const [ghostPos,setGhostPos]=useState({x:0,y:0});
-  const dropRef=useRef(null);
-  const R=useRef({dragging:false,cb:null});
+  const R=useRef({cb:null,t:null});
   R.current.cb=onSolved;
-
-  useEffect(()=>{
-    function onMove(e){
-      if(!R.current.dragging)return;
-      setGhostPos({x:e.clientX,y:e.clientY});
-    }
-    function onUp(e){
-      if(!R.current.dragging)return;
-      R.current.dragging=false;
-      setIsDrag(false);
-      if(!dropRef.current)return;
-      const rect=dropRef.current.getBoundingClientRect();
-      if(e.clientX>=rect.left&&e.clientX<=rect.right&&
-         e.clientY>=rect.top&&e.clientY<=rect.bottom){
-        setMoved(true);
-        R.current.cb&&R.current.cb();
-      }
-    }
-    window.addEventListener('pointermove',onMove);
-    window.addEventListener('pointerup',onUp);
-    return()=>{
-      window.removeEventListener('pointermove',onMove);
-      window.removeEventListener('pointerup',onUp);
-    };
-  },[]);
+  useEffect(()=>()=>clearTimeout(R.current.t),[]);
 
   function checkSub(){
     const nv=t=>t.trim().replace(/[−–]/g,'-').replace(',','.'); // a typed "−" counts as minus
@@ -1013,16 +989,13 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
     setSubFb({type:'ok',msg:'הצבה נכונה!'});
     setTimeout(()=>{
       if(leftC===0){setMoved(true);R.current.cb&&R.current.cb();}
-      else setPhase('drag');
+      else setPhase('solve');
     },700);
   }
-
-  function startDrag(e){
-    if(moved)return;
-    R.current.dragging=true;
-    setIsDrag(true);
-    setGhostPos({x:e.clientX,y:e.clientY});
-    e.currentTarget.setPointerCapture(e.pointerId);
+  // EqBox reached y = mx + b: show it a moment, then the page's next step
+  function solvedBox(){
+    setMoved(true);
+    R.current.t=setTimeout(()=>{R.current.cb&&R.current.cb();},900);
   }
 
   // display helpers (board #117: a real minus "−", and "x" / "−x" instead of "1x" / "-1x")
@@ -1030,8 +1003,10 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
     if(c===0)return '';
     return c>0?' + '+c:' − '+Math.abs(c);
   }
-  const chipLabel=leftC>0?'+ '+leftC:'− '+Math.abs(leftC);
   const mxTxt=mx(m);
+  // the expanded equation as EqBox input, e.g. "y-2=3x-6"
+  const sg=c=>c===0?'':c>0?'+'+c:'-'+Math.abs(c);
+  const eqStr=`y${sg(leftC)}=${m===1?'':m===-1?'-':m}x${sg(rightC)}`;
   function setIn(k,v){setInp(p=>({...p,[k]:v}));setSubFb(null);}
   function cell(k,lbl){
     return<span className="lf-cell">
@@ -1055,27 +1030,12 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
     </div>);
   }
 
-  // drag phase — expanded: y + leftC = m*x + rightC
-  return(<div className="lf-ps">
+  // solve phase — expanded: y + leftC = m*x + rightC, then EqBox until y = mx + b
+  return(<div className="lf-ps lf-ps-solve">
     <div className="lf-ps-say">פתחנו סוגריים:</div>
     <div className="lf-formula lf-ps-rule"><M>y{cs(leftC)} = {mxTxt}{cs(rightC)}</M></div>
-    <div className="lf-ps-say">גררו את האיבר המסומן אל הצד הירוק, כדי לבודד את <M>y</M>:</div>
-    {/* direction:ltr is critical — without it RTL reverses the sides */}
-    <div className="lf-ps-drag" dir="ltr">
-      <div className="lf-ps-left">
-        <span className="lf-ps-y">y</span>
-        {!moved&&
-          <span className={`lf-ps-chip${isDrag?' is-drag':''}`} onPointerDown={startDrag}>{chipLabel}</span>}
-      </div>
-      <span className="lf-ps-eq">=</span>
-      <div ref={dropRef} className={`lf-ps-drop${isDrag?' is-on':''}`}>
-        <span className="lf-ps-y">{mxTxt}{cs(moved?newRightC:rightC)}</span>
-        {moved&&<span className="lf-ps-ok">✓</span>}
-      </div>
-    </div>
-
-    {isDrag&&<div className="lf-ps-ghost" style={{left:ghostPos.x,top:ghostPos.y}}>{chipLabel}</div>}
-
+    <EqBox key={eqStr} equation={eqStr} goal="slope" chips={['y','x']} bare tone="topic"
+      showDone={false} onSolved={solvedBox}/>
     {moved&&<div className="feedback ok"><M>y = {mxTxt}{cs(newRightC)}</M> ✓</div>}
   </div>);
 }
