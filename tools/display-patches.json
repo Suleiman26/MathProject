@@ -503,6 +503,42 @@
       "old": "  return<span className=\"lf-m lf-eqbig\" dir=\"ltr\">y = {fmtN(m)}x{c}</span>;\n",
       "new": "  return<span className=\"lf-m lf-eqbig\" dir=\"ltr\">y = {mx(m)}{c}</span>;\n",
       "count": 1
+    },
+    {
+      "why": "eqbox: ch9-10 point-slope drag step replaced by EqBox goal slope",
+      "old": "// ── PointSlopeEditor: substitute + drag to get y = mx + b ───────────────────\n",
+      "new": "// ── PointSlopeEditor: substitute, open brackets, then EqBox to y = mx + b ────\n// (EqBox phase 2, 2026-12-07: the old \"drag the marked number\" step is now the shared EqBox tool)\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: ch9-10 point-slope drag step replaced by EqBox goal slope",
+      "old": "  // Goal: drag leftC chip from left to right → y = m*x + (rightC - leftC) = y = m*x + b\n",
+      "new": "  // Goal (EqBox goal 'slope'): y = m*x + (rightC - leftC) = y = m*x + b\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: ch9-10 point-slope drag step replaced by EqBox goal slope",
+      "old": "  const [isDrag,setIsDrag]=useState(false);\n  const [ghostPos,setGhostPos]=useState({x:0,y:0});\n  const dropRef=useRef(null);\n  const R=useRef({dragging:false,cb:null});\n  R.current.cb=onSolved;\n\n  useEffect(()=>{\n    function onMove(e){\n      if(!R.current.dragging)return;\n      setGhostPos({x:e.clientX,y:e.clientY});\n    }\n    function onUp(e){\n      if(!R.current.dragging)return;\n      R.current.dragging=false;\n      setIsDrag(false);\n      if(!dropRef.current)return;\n      const rect=dropRef.current.getBoundingClientRect();\n      if(e.clientX>=rect.left&&e.clientX<=rect.right&&\n         e.clientY>=rect.top&&e.clientY<=rect.bottom){\n        setMoved(true);\n        R.current.cb&&R.current.cb();\n      }\n    }\n    window.addEventListener('pointermove',onMove);\n    window.addEventListener('pointerup',onUp);\n    return()=>{\n      window.removeEventListener('pointermove',onMove);\n      window.removeEventListener('pointerup',onUp);\n    };\n  },[]);\n",
+      "new": "  const R=useRef({cb:null,t:null});\n  R.current.cb=onSolved;\n  useEffect(()=>()=>clearTimeout(R.current.t),[]);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: ch9-10 point-slope drag step replaced by EqBox goal slope",
+      "old": "      else setPhase('drag');\n    },700);\n  }\n\n  function startDrag(e){\n    if(moved)return;\n    R.current.dragging=true;\n    setIsDrag(true);\n    setGhostPos({x:e.clientX,y:e.clientY});\n    e.currentTarget.setPointerCapture(e.pointerId);\n",
+      "new": "      else setPhase('solve');\n    },700);\n  }\n  // EqBox reached y = mx + b: show it a moment, then the page's next step\n  function solvedBox(){\n    setMoved(true);\n    R.current.t=setTimeout(()=>{R.current.cb&&R.current.cb();},900);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: ch9-10 point-slope drag step replaced by EqBox goal slope",
+      "old": "  const chipLabel=leftC>0?'+ '+leftC:'− '+Math.abs(leftC);\n  const mxTxt=mx(m);\n",
+      "new": "  const mxTxt=mx(m);\n  // the expanded equation as EqBox input, e.g. \"y-2=3x-6\"\n  const sg=c=>c===0?'':c>0?'+'+c:'-'+Math.abs(c);\n  const eqStr=`y${sg(leftC)}=${m===1?'':m===-1?'-':m}x${sg(rightC)}`;\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: ch9-10 point-slope drag step replaced by EqBox goal slope",
+      "old": "  // drag phase — expanded: y + leftC = m*x + rightC\n  return(<div className=\"lf-ps\">\n    <div className=\"lf-ps-say\">פתחנו סוגריים:</div>\n    <div className=\"lf-formula lf-ps-rule\"><M>y{cs(leftC)} = {mxTxt}{cs(rightC)}</M></div>\n    <div className=\"lf-ps-say\">גררו את האיבר המסומן אל הצד הירוק, כדי לבודד את <M>y</M>:</div>\n    {/* direction:ltr is critical — without it RTL reverses the sides */}\n    <div className=\"lf-ps-drag\" dir=\"ltr\">\n      <div className=\"lf-ps-left\">\n        <span className=\"lf-ps-y\">y</span>\n        {!moved&&\n          <span className={`lf-ps-chip${isDrag?' is-drag':''}`} onPointerDown={startDrag}>{chipLabel}</span>}\n      </div>\n      <span className=\"lf-ps-eq\">=</span>\n      <div ref={dropRef} className={`lf-ps-drop${isDrag?' is-on':''}`}>\n        <span className=\"lf-ps-y\">{mxTxt}{cs(moved?newRightC:rightC)}</span>\n        {moved&&<span className=\"lf-ps-ok\">✓</span>}\n      </div>\n    </div>\n\n    {isDrag&&<div className=\"lf-ps-ghost\" style={{left:ghostPos.x,top:ghostPos.y}}>{chipLabel}</div>}\n\n",
+      "new": "  // solve phase — expanded: y + leftC = m*x + rightC, then EqBox until y = mx + b\n  return(<div className=\"lf-ps lf-ps-solve\">\n    <div className=\"lf-ps-say\">פתחנו סוגריים:</div>\n    <div className=\"lf-formula lf-ps-rule\"><M>y{cs(leftC)} = {mxTxt}{cs(rightC)}</M></div>\n    <EqBox key={eqStr} equation={eqStr} goal=\"slope\" chips={['y','x']} bare tone=\"topic\"\n      showDone={false} onSolved={solvedBox}/>\n",
+      "count": 1
     }
   ],
   "equation-solver": [
