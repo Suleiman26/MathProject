@@ -5,6 +5,7 @@
 // Removed: the old ReactDOM.createRoot(...).render(<App/>) line.
 import React from 'react';
 import ReactDOM from 'react-dom';
+import EqBox from '@/components/eqbox/EqBox';
 // ===== BEGIN ORIGINAL =====
 
 const {useState, useEffect, useRef, useCallback, useMemo} = React;
@@ -15,42 +16,9 @@ function pick(arr){return arr[randInt(0,arr.length-1)];}
 function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a;}
 function round2(n){return Math.round(n*100)/100;}
 
-/* ═══════ Equation solving (operation-box method, ported from
-   equation-solver.html) — used to solve the equation obtained by
-   cross-multiplying a proportion, to find x ═══════ */
-let _pqUid=0;const pqUid=()=>`pq${++_pqUid}`;
-function pqSimpFrac(num,den){if(num===0)return[0,1];if(den<0){num=-num;den=-den;}const g=gcd(Math.abs(num),den)||1;return[num/g,den/g];}
-function pqMkTerm(type,num,den=1){const[n,d]=pqSimpFrac(num,den);return{id:pqUid(),type,num:n,den:d};}
-function pqDoOperate(eq,opType,k,isX){
-  const type=isX?'x':'const';
-  function applySide(terms){
-    if(opType==='+')return[...terms,pqMkTerm(type,k)];
-    if(opType==='−')return[...terms,pqMkTerm(type,-k)];
-    if(opType==='×')return terms.map(t=>pqMkTerm(t.type,t.num*k,t.den));
-    if(opType==='÷')return terms.map(t=>{const[n,d]=pqSimpFrac(t.num,t.den*Math.abs(k));return pqMkTerm(t.type,k<0?-n:n,d);});
-    return terms;
-  }
-  return{left:applySide(eq.left),right:applySide(eq.right)};
-}
-function pqDoSimplify(terms){
-  let xn=0,xd=1,cn=0,cd=1;
-  for(const t of terms){
-    if(t.type==='x'){const[n,d]=pqSimpFrac(xn*t.den+t.num*xd,xd*t.den);xn=n;xd=d;}
-    else{const[n,d]=pqSimpFrac(cn*t.den+t.num*cd,cd*t.den);cn=n;cd=d;}
-  }
-  const r=[];
-  if(xn!==0)r.push(pqMkTerm('x',xn,xd));
-  if(cn!==0)r.push(pqMkTerm('const',cn,cd));
-  return r.length?r:[pqMkTerm('const',0)];
-}
-function pqCanSimp(terms){return terms.filter(t=>t.type==='x').length>1||terms.filter(t=>t.type==='const').length>1;}
-function pqCheckSolved(eq){
-  const isX1=t=>t.type==='x'&&t.num===1&&t.den===1;
-  const isC=t=>t.type==='const'&&t.den===1;
-  if(eq.left.length===1&&isX1(eq.left[0])&&eq.right.length===1&&isC(eq.right[0]))return eq.right[0].num;
-  if(eq.right.length===1&&isX1(eq.right[0])&&eq.left.length===1&&isC(eq.left[0]))return eq.left[0].num;
-  return null;
-}
+/* ═══════ Equation solving: the shared EqBox (Abed + Sulaiman 2026-12-07; it replaced this
+   page's own operation box). It solves the proportion the student wrote, starting with
+   "הכפלה בהצלבה", and the percent-change equation x · 1.15 = 230 (chapter 3). ═══════ */
 /* A proportion written in any correct order (Sulaiman, fixes board #87).
    The four boxes of  tl/bl = tr/br  are kept as [tl, bl, tr, br]. An answer is accepted only when
    exactly one box is x, the other three are the question's three numbers, and the equation is TRUE
@@ -70,13 +38,10 @@ function pqCheckProportion(vals,known,ans){
 }
 const pqXDown=s=>s[1]==='x'||s[3]==='x';
 const pqFlip=s=>[s[1],s[0],s[3],s[2]];   // both fractions upside down: still equal
-function pqCrossSide(p,q){return p==='x'?[pqMkTerm('x',q)]:q==='x'?[pqMkTerm('x',p)]:[pqMkTerm('const',p*q)];}
-function pqCross(s){return{left:pqCrossSide(s[0],s[3]),right:pqCrossSide(s[1],s[2])};}
 /* After flipping the fractions (Sulaiman, fixes board #92) x is in a numerator and the student goes
-   on with the inverse operation, never cross-multiplying: each fraction becomes one term of the
-   equation, kept as written (e.g. 12/3 = x/5), and is solved with the operation box (× 5). */
-function pqFracSide(n,d){return n==='x'?[{id:pqUid(),type:'x',num:1,den:d}]:[{id:pqUid(),type:'const',num:n,den:d}];}
-function pqAsFracs(s){return{left:pqFracSide(s[0],s[1]),right:pqFracSide(s[2],s[3])};}
+   on with the inverse operation, never cross-multiplying: EqBox gets the flipped equation without
+   "הכפלה בהצלבה" (e.g. 12/3 = x/5, solved with × 5). */
+const pqEqText=s=>`${s[0]}/${s[1]}=${s[2]}/${s[3]}`;
 const PQ_WHY={
   fill:'מלאו את כל ארבע המשבצות.',
   nox:'כתבו x באחת המשבצות, במקום הגודל שלא ידוע.',
@@ -85,47 +50,28 @@ const PQ_WHY={
   order:'✗ המשוואה הזאת לא נכונה. בשני השברים צריך לסדר את הגדלים באותו אופן.',
 };
 function PqFb({fb}){return PQ_WHY[fb]?<div className="fb err">{PQ_WHY[fb]}</div>:<Fb fb={fb}/>;}
-/* step 2 before cross-multiplying: the student's own proportion. If x is in a denominator,
-   explain (before the button) that both fractions may be turned upside down. */
-function PqStart({slots,onFlip,onCross}){
+/* step 2: the student's own proportion, solved in EqBox (it starts with "הכפלה בהצלבה").
+   If x is in a denominator, explain (before the tool is used) that both fractions may be turned
+   upside down; then EqBox starts again from the flipped proportion. onSolved(x) when x = number. */
+function PqSolve({slots,onSolved}){
+  const [flipped,setFlipped]=useState(false);
+  const [started,setStarted]=useState(false);
   const down=pqXDown(slots),f=pqFlip(slots);
+  const eqStr=pqEqText(flipped?f:slots);
   return<>
-    <div className="ans-row" style={{fontSize:22}}><Frac n={slots[0]} d={slots[1]}/>&nbsp;=&nbsp;<Frac n={slots[2]} d={slots[3]}/></div>
-    {down&&<div className="pq-flip">
+    {down&&!flipped&&!started&&<div className="pq-flip">
       <b>x נמצא במכנה.</b> אפשר להפוך את שני השברים: המונה יורד למטה והמכנה עולה למעלה.
       אם שני שברים שווים, גם השברים ההפוכים שלהם שווים, ולכן המשוואה נשארת נכונה, ו-x יעבור למונה:
       <div className="ans-row" style={{fontSize:18,marginTop:6}}><Frac n={f[0]} d={f[1]}/>&nbsp;=&nbsp;<Frac n={f[2]} d={f[3]}/></div>
       <div className="pq-flip-or">אפשר גם לבצע הכפלה בהצלבה בלי להפוך.</div>
+      <div className="center pq-start-btns" style={{marginTop:10}}>
+        <button className="btn bp" onClick={()=>setFlipped(true)}>⇅ הפוך את השברים</button>
+      </div>
     </div>}
-    <div className="center pq-start-btns" style={{marginTop:10}}>
-      {down&&<button className="btn bp" onClick={onFlip}>⇅ הפוך את השברים</button>}
-      <button className="btn bg" onClick={onCross}>✕ בצע הכפלה בהצלבה</button>
-    </div>
+    {flipped&&<div className="fb ok pq-flipped">✓ הפכנו את שני השברים, ועכשיו x במונה. המשיכו לפתור את המשוואה בפעולה הפוכה.</div>}
+    <EqBox key={eqStr} equation={eqStr} cross={!flipped} bare tone="topic" showDone={false}
+      onStep={(st,all)=>setStarted(all.length>1)} onSolved={r=>{if(r.kind==='value')onSolved(r.value);}}/>
   </>;
-}
-function PqTermPill({term,index}){
-  const{type,num,den}=term;
-  const isNeg=num<0;const abs=Math.abs(num);
-  const pillFracStyle={fontSize:16,fontWeight:700,color:'inherit',margin:'0 2px'};
-  const body=()=>{
-    if(type==='const'){
-      if(den===1)return<span className="tv">{abs}</span>;
-      return<Frac n={abs} d={den} style={{...pillFracStyle,color:'#134e4a'}}/>;
-    }
-    if(abs===1&&den>1)return<Frac n={<span className="tv-x" style={{fontSize:'inherit'}}>x</span>} d={den} style={{...pillFracStyle,color:'#134e4a'}}/>;   // x/5 after a flip (#92)
-    const showC=!(abs===den);
-    return<>{showC&&(den===1?<span className="tv">{abs}</span>:<Frac n={abs} d={den} style={{...pillFracStyle,color:'#134e4a'}}/>)}<span className="tv-x">x</span></>;
-  };
-  return<span className="tp">{index>0&&<span className="ts">{isNeg?'−':'+'}</span>}{index===0&&isNeg&&<span className="ts">−</span>}{body()}</span>;
-}
-const PQ_OPS=['+','−','×','÷'];
-function PqOpBox({opType,opVal,opIsX,onOpType,onOpVal,onToggleX}){
-  const allowX=opType==='+'||opType==='−';
-  return<div className="op-box">
-    <div className="op-btns">{PQ_OPS.map(op=><button key={op} className={`op-btn ${opType===op?'active':''}`} onClick={()=>onOpType(op)}>{op}</button>)}</div>
-    <input className="op-input" value={opVal} onChange={e=>onOpVal(e.target.value)} placeholder="מס׳" inputMode="numeric"/>
-    {allowX&&<button className={`op-x-btn ${opIsX?'active':''}`} onClick={onToggleX} title="הוספה/חיסור של כפולת x">x</button>}
-  </div>;
 }
 
 /* ═══════ Visualizations ═══════ */
@@ -794,63 +740,23 @@ function Ch2(){
   const [p3,setP3]=useState('');const [p4,setP4]=useState('');
   const [fb,setFb]=useState(null);
   const [eq,setEq]=useState(null);        // the proportion as the student wrote it (#87)
-  const [flipped,setFlipped]=useState(false);
-  const eqNow = eq?(flipped?pqFlip(eq):eq):null;
-
-  // step 2: equation-solving state (operation-box method)
-  const [crossed,setCrossed]=useState(false);
-  const [cur,setCur]=useState(null);
-  const [opType,setOpType]=useState('+');
-  const [opVal,setOpVal]=useState('');
-  const [opIsX,setOpIsX]=useState(false);
-  const [opErr,setOpErr]=useState('');
-
-  const solved = useMemo(()=>cur?pqCheckSolved(cur):null,[cur]);
-  const canSimpAny = cur?(pqCanSimp(cur.left)||pqCanSimp(cur.right)):false;
+  const [solved,setSolved]=useState(null);   // step 2: x, found in EqBox
 
   const check1=()=>{
     // any correct order is accepted, x in any box (#87): checked by pqCheckProportion
     const r=pqCheckProportion([p1,p2,p3,p4],[ex.a,ex.b,ex.c],ex.d);
     if(r.ok){
-      setFb('ok');setEq(r.slots);setFlipped(false);
+      setFb('ok');setEq(r.slots);setSolved(null);
       setTimeout(()=>{
         setStep(2);setFb(null);
       },600);
     } else setFb(r.why);
   };
-  const doCrossMultiply=()=>{
-    setCur(pqCross(eqNow));
-    setCrossed(true);
-  };
-  // flipping (#92): no cross-multiplication after it, the student solves x/… = … with the inverse operation
-  const doFlip=()=>{
-    setFlipped(true);
-    setCur(pqAsFracs(pqFlip(eq)));
-    setCrossed(true);
-  };
-  const setOpValClean=v=>{setOpVal(v);setOpErr('');};
-  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};
-  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};
-  const applyOp=()=>{
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const isX=opIsX&&(opType==='+'||opType==='−');
-    setCur(c=>pqDoOperate(c,opType,k,isX));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  };
-  const handleSimplify=()=>{
-    setCur(c=>({left:pqCanSimp(c.left)?pqDoSimplify(c.left):c.left,right:pqCanSimp(c.right)?pqDoSimplify(c.right):c.right}));
-  };
   const finish=()=>setStep(3);
   const reset=()=>{
     const e=genProportion();setEx(e);setStep(1);
-    setP1('');setP2('');setP3('');setP4('');setFb(null);setEq(null);setFlipped(false);
-    setCrossed(false);setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);
+    setP1('');setP2('');setP3('');setP4('');setFb(null);setEq(null);setSolved(null);
   };
-
-  const renderTerms=terms=>terms.map((t,i)=><PqTermPill key={t.id} term={t} index={i}/>);
 
   return <div className="content">
     <div className="info">
@@ -902,28 +808,10 @@ function Ch2(){
       {step>=2 && <div className={`step-card ${step>2?'done':''}`}>
         <div className="step-label">שלב ב׳ — פתרו את המשוואה כדי למצוא את x</div>
         {step===2?<>
-          {!crossed?<PqStart slots={eqNow} onFlip={doFlip} onCross={doCrossMultiply}/>:<>
-            {flipped&&<div className="fb ok pq-flipped">✓ הפכנו את שני השברים, ועכשיו x במונה. המשיכו לפתור את המשוואה בפעולה הפוכה.</div>}
-            <div className="solve-grid">
-              {solved===null&&<>
-                <div className="g-left"><PqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-                <div className="g-mid"></div>
-                <div className="g-right"><PqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-              </>}
-              <div className="g-left side-zone">{renderTerms(cur.left)}</div>
-              <span className="g-mid eq-sign">=</span>
-              <div className="g-right side-zone">{renderTerms(cur.right)}</div>
-            </div>
-            {opErr&&<div className="fb err">{opErr}</div>}
-            {solved===null?
-              <div className="ans-row">
-                <button className="btn bg" onClick={applyOp}>✓ אישור</button>
-                <button className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
-              </div>
-            :<>
-              <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
-              <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finish}>המשך ›</button></div>
-            </>}
+          <PqSolve slots={eq} onSolved={setSolved}/>
+          {solved!==null&&<>
+            <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
+            <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finish}>המשך ›</button></div>
           </>}
         </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {ex.d} {ex.ctx.unit2}</div>}
       </div>}
@@ -980,64 +868,25 @@ function Ch4(){
   const [p3,setP3]=useState('');const [p4,setP4]=useState('');
   const [fb,setFb]=useState(null);
 
-  // step 2: equation-solving state (operation-box method, same as Ch2)
-  const [crossed,setCrossed]=useState(false);
-  const [cur,setCur]=useState(null);
-  const [opType,setOpType]=useState('+');
-  const [opVal,setOpVal]=useState('');
-  const [opIsX,setOpIsX]=useState(false);
-  const [opErr,setOpErr]=useState('');
-
-  const solved = useMemo(()=>cur?pqCheckSolved(cur):null,[cur]);
-  const canSimpAny = cur?(pqCanSimp(cur.left)||pqCanSimp(cur.right)):false;
+  const [solved,setSolved]=useState(null);   // step 2: x, found in EqBox
 
   // the proportion as the student wrote it: any correct order, x in any box (#87)
   const [eq,setEq]=useState(null);
-  const [flipped,setFlipped]=useState(false);
-  const eqNow = eq?(flipped?pqFlip(eq):eq):null;
   // the three known numbers (part, whole, percent, 100 without the unknown one)
   const known = ex.type===0?[ex.whole,ex.pct,100]:ex.type===1?[ex.part,ex.whole,100]:[ex.part,ex.pct,100];
 
   const check1=()=>{
     const r=pqCheckProportion([p1,p2,p3,p4],known,ex.ans);
     if(r.ok){
-      setFb('ok');setEq(r.slots);setFlipped(false);
+      setFb('ok');setEq(r.slots);setSolved(null);
       setTimeout(()=>{setStep(2);setFb(null);},600);
     } else setFb(r.why);
-  };
-  const doCrossMultiply=()=>{
-    setCur(pqCross(eqNow));
-    setCrossed(true);
-  };
-  // flipping (#92): no cross-multiplication after it, the student solves x/… = … with the inverse operation
-  const doFlip=()=>{
-    setFlipped(true);
-    setCur(pqAsFracs(pqFlip(eq)));
-    setCrossed(true);
-  };
-  const setOpValClean=v=>{setOpVal(v);setOpErr('');};
-  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};
-  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};
-  const applyOp=()=>{
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const isX=opIsX&&(opType==='+'||opType==='−');
-    setCur(c=>pqDoOperate(c,opType,k,isX));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  };
-  const handleSimplify=()=>{
-    setCur(c=>({left:pqCanSimp(c.left)?pqDoSimplify(c.left):c.left,right:pqCanSimp(c.right)?pqDoSimplify(c.right):c.right}));
   };
   const finish=()=>setStep(3);
   const reset=()=>{
     const e=genPctCalc();setEx(e);setStep(1);
-    setP1('');setP2('');setP3('');setP4('');setFb(null);setEq(null);setFlipped(false);
-    setCrossed(false);setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);
+    setP1('');setP2('');setP3('');setP4('');setFb(null);setEq(null);setSolved(null);
   };
-
-  const renderTerms=terms=>terms.map((t,i)=><PqTermPill key={t.id} term={t} index={i}/>);
 
   return <div className="content">
     <div className="info">
@@ -1087,28 +936,10 @@ function Ch4(){
       {step>=2 && <div className={`step-card ${step>2?'done':''}`}>
         <div className="step-label">שלב ב׳ — פתרו את המשוואה כדי למצוא את x</div>
         {step===2?<>
-          {!crossed?<PqStart slots={eqNow} onFlip={doFlip} onCross={doCrossMultiply}/>:<>
-            {flipped&&<div className="fb ok pq-flipped">✓ הפכנו את שני השברים, ועכשיו x במונה. המשיכו לפתור את המשוואה בפעולה הפוכה.</div>}
-            <div className="solve-grid">
-              {solved===null&&<>
-                <div className="g-left"><PqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-                <div className="g-mid"></div>
-                <div className="g-right"><PqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-              </>}
-              <div className="g-left side-zone">{renderTerms(cur.left)}</div>
-              <span className="g-mid eq-sign">=</span>
-              <div className="g-right side-zone">{renderTerms(cur.right)}</div>
-            </div>
-            {opErr&&<div className="fb err">{opErr}</div>}
-            {solved===null?
-              <div className="ans-row">
-                <button className="btn bg" onClick={applyOp}>✓ אישור</button>
-                <button className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
-              </div>
-            :<>
-              <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
-              <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finish}>המשך ›</button></div>
-            </>}
+          <PqSolve slots={eq} onSolved={setSolved}/>
+          {solved!==null&&<>
+            <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
+            <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finish}>המשך ›</button></div>
           </>}
         </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {ex.ans}</div>}
       </div>}
@@ -1185,17 +1016,9 @@ function Ch5(){
   const [a1,setA1]=useState('');const [a2,setA2]=useState('');const [a3,setA3]=useState('');
   const [fb,setFb]=useState(null);
 
-  // type 3 only (find original): equation-solving state (operation-box
-  // method, same as Ch2/Ch4) — used after clearing the decimal multiplier
-  const [crossed,setCrossed]=useState(false);
-  const [cur,setCur]=useState(null);
-  const [opType,setOpType]=useState('+');
-  const [opVal,setOpVal]=useState('');
-  const [opIsX,setOpIsX]=useState(false);
-  const [opErr,setOpErr]=useState('');
-
-  const solved = useMemo(()=>cur?pqCheckSolved(cur):null,[cur]);
-  const canSimpAny = cur?(pqCanSimp(cur.left)||pqCanSimp(cur.right)):false;
+  // type 3 only (find original): x · mult = final is solved in EqBox (the student clears the
+  // decimal multiplier there with × 100, or divides by it); solved = x
+  const [solved,setSolved]=useState(null);
 
   const checkStep1=()=>{
     let correct = false;
@@ -1224,33 +1047,10 @@ function Ch5(){
     if(v===ans){setFb('ok');setStep(3);}
     else setFb('err');
   };
-  const clearDecimal=()=>{
-    const leftCoef = ex.isUp?100+ex.pct:100-ex.pct;
-    setCur({left:[pqMkTerm('x',leftCoef)],right:[pqMkTerm('const',ex.final*100)]});
-    setCrossed(true);
-  };
-  const setOpValClean=v=>{setOpVal(v);setOpErr('');};
-  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};
-  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};
-  const applyOp=()=>{
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const isX=opIsX&&(opType==='+'||opType==='−');
-    setCur(c=>pqDoOperate(c,opType,k,isX));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  };
-  const handleSimplify=()=>{
-    setCur(c=>({left:pqCanSimp(c.left)?pqDoSimplify(c.left):c.left,right:pqCanSimp(c.right)?pqDoSimplify(c.right):c.right}));
-  };
   const finish=()=>setStep(3);
   const reset=()=>{
-    const e=genPctChange();setEx(e);setStep(1);setA1('');setA2('');setA3('');setFb(null);
-    setCrossed(false);setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);
+    const e=genPctChange();setEx(e);setStep(1);setA1('');setA2('');setA3('');setFb(null);setSolved(null);
   };
-
-  const renderTerms=terms=>terms.map((t,i)=><PqTermPill key={t.id} term={t} index={i}/>);
 
   return <div className="content">
     <div className="info">
@@ -1334,40 +1134,16 @@ function Ch5(){
         </div>}
       </div>}
 
-      {/* type 3 only: solve x·mult=final via the operation-box mechanic,
-          after an explicit ×100 step to clear the decimal multiplier */}
+      {/* type 3 only: solve x·mult=final in EqBox (× 100 clears the decimal multiplier) */}
       {step>=2 && ex.type===3 && <div className={`step-card ${step>2?'done':''}`}>
         <div className="step-label">שלב ב׳ — פתרו את המשוואה כדי למצוא את x (המחיר המקורי)</div>
         {step===2?<>
-          {!crossed?<>
-            <div className="ans-row" style={{fontSize:20}}>x · {ex.mult} = {ex.final}</div>
-            <p style={{fontSize:13,color:'#64748b',textAlign:'center',margin:'6px 0'}}>
-              כדי להימנע ממספר עשרוני, מכפילים את שני האגפים ב-100:
-            </p>
-            <div className="center" style={{marginTop:6}}>
-              <button className="btn bg" onClick={clearDecimal}>✕ הכפילו ב-100</button>
-            </div>
-          </>:<>
-            <div className="solve-grid">
-              {solved===null&&<>
-                <div className="g-left"><PqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-                <div className="g-mid"></div>
-                <div className="g-right"><PqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-              </>}
-              <div className="g-left side-zone">{renderTerms(cur.left)}</div>
-              <span className="g-mid eq-sign">=</span>
-              <div className="g-right side-zone">{renderTerms(cur.right)}</div>
-            </div>
-            {opErr&&<div className="fb err">{opErr}</div>}
-            {solved===null?
-              <div className="ans-row">
-                <button className="btn bg" onClick={applyOp}>✓ אישור</button>
-                <button className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
-              </div>
-            :<>
-              <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
-              <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finish}>המשך ›</button></div>
-            </>}
+          <EqBox key={`${ex.mult}|${ex.final}`} equation={`x*${ex.mult}=${ex.final}`} numbers="decimal" bare tone="topic" showDone={false}
+            hint="כדי להימנע ממספר עשרוני, מכפילים את שני האגפים ב-100:"
+            onSolved={r=>{if(r.kind==='value')setSolved(r.value);}}/>
+          {solved!==null&&<>
+            <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
+            <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finish}>המשך ›</button></div>
           </>}
         </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {ex.original}₪</div>}
       </div>}
