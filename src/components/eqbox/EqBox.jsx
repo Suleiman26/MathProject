@@ -478,7 +478,7 @@ export default function EqBox({
     else if (pickedOne && pickedOne.r) tip = C.errMsg('ratioFirst');
     else if (sel.size === 1) tip = 'איבר אחד נבחר — בחרו עוד איבר מאותה משפחה';
     else if (sel.size >= 2) tip = `${sel.size} איברים נבחרו — לחצו פשט לאיחוד`;
-    else if (crossOn && C.hasRatio(cur)) tip = 'כשהנעלם במכנה, מתחילים בהכפלה בהצלבה';
+    else if (crossOn && C.hasRatio(cur)) tip = 'בפרופורציה מתחילים בהכפלה בהצלבה';
     else if (dens.length && !denSel) tip = 'הנעלם במכנה: בחרו מכנה ב״כפל במכנה״ ולחצו אישור';
     else if (swapHint) tip = 'כמעט! החליפו בין האגפים';
     else if (simpAny) tip = 'לפישוט: לחצו על איברים מאותה משפחה באותו אגף, ואז על פשט';
