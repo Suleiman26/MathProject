@@ -5,6 +5,9 @@
 // Removed: the old ReactDOM.createRoot(...).render(<App/>) line.
 import React from 'react';
 import ReactDOM from 'react-dom';
+// EqBox (2026-12-07): the written "?" equation is then solved in the shared tool (EquationSideQuestion).
+import EqBox from '@/components/eqbox/EqBox';
+import { eqFromQ, EQX_HINT } from '@/lib/eq-from-q';
 // ===== BEGIN ORIGINAL =====
 
 const {useState} = React;
@@ -484,18 +487,18 @@ function EquationSideQuestion({title, genFn}){
   const [data,setData]=useState(()=>genFn());
   const [phase,setPhase]=useState(0);
   const [eqText,setEqText]=useState('');
-  const [ansInp,setAnsInp]=useState('');
+  const [solveEq,setSolveEq]=useState('');
+  const [round,setRound]=useState(0);
   const [fb,setFb]=useState(null);
-  const reset=()=>{setData(genFn());setPhase(0);setEqText('');setAnsInp('');setFb(null);};
+  const reset=()=>{setData(genFn());setPhase(0);setEqText('');setSolveEq('');setRound(r=>r+1);setFb(null);};
   const checkEq=()=>{
     if(checkEquation(eqText, data.answer, data.requiredNums)){
+      setSolveEq(eqFromQ(eqText, data.answer, data.eqx));
       setFb('ok'); setTimeout(()=>{setPhase(1);setFb(null);},600);
     } else setFb('err');
   };
-  const checkAns=()=>{
-    const v=parseFloat(ansInp);
-    if(!isNaN(v)&&Math.abs(v-data.answer)<1e-6){setFb('ok');setPhase(2);}
-    else setFb('err');
+  const solved=(r)=>{
+    if(r&&r.kind==='value'&&Math.abs(r.value-data.answer)<1e-6) setPhase(2);
   };
   return (
     <div className="step-card">
@@ -512,16 +515,9 @@ function EquationSideQuestion({title, genFn}){
         </div>
         <Fb fb={fb}/>
       </>}
-      {phase===1&&<>
+      {phase>=1&&<>
         <div className="step-card done" style={{marginTop:0}}><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ המשוואה נכתבה</div></div>
-        <div className="ans-row">
-          <span>{data.askLabel||'תשובה ='}</span>
-          <input value={ansInp} onChange={e=>{setAnsInp(e.target.value);setFb(null);}}
-            onKeyDown={e=>e.key==='Enter'&&checkAns()}/>
-          {data.unit&&<span>{data.unit}</span>}
-          <button className="btn bg" onClick={checkAns}>✓ בדוק</button>
-        </div>
-        <Fb fb={fb}/>
+        <EqBox key={round+'|'+solveEq} equation={solveEq} bare tone="topic" hint={EQX_HINT} onSolved={solved}/>
       </>}
       {phase===2&&<div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ נכון!</div>}
       <div className="center" style={{marginTop:8}}><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>
@@ -696,7 +692,7 @@ function genRectPerimeter(){
 }
 function genRectSide(){
   const [l,w]=genRectPair(); const S=l*w;
-  return {l,w, answer:w, requiredNums:[S,l], formula:'S = l·w', askLabel:'w =',
+  return {l,w, answer:w, requiredNums:[S,l], eqx:`${S}=${l}x`, formula:'S = l·w', askLabel:'w =',
     given:`שטח S = ${S}, אורך l = ${l}`,
     visual:<RectShape sideLabels={{DA:l}}/>};
 }
@@ -891,7 +887,7 @@ function genParaPerimeter(){
 }
 function genParaSide(){
   const b=randInt(2,20), h=randInt(2,20); const S=b*h;
-  return {b,h, answer:b, requiredNums:[S,h], formula:'S = b·h', askLabel:'b =',
+  return {b,h, answer:b, requiredNums:[S,h], eqx:`${S}=${h}x`, formula:'S = b·h', askLabel:'b =',
     given:`שטח S = ${S}, גובה h = ${h}`,
     visual:<ParallelogramShape/>};
 }
@@ -1028,7 +1024,7 @@ function genTrapGenPerimeter(){
 function genTrapGenSide(){
   const [b1,b2]=genTrapGenBasesEven();
   const h=randInt(2,20); const S=((b1+b2)/2)*h;
-  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], formula:F_TRAP, askLabel:'b₂ =',
+  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], eqx:`${S}=(${b1}+x)*${h}/2`, formula:F_TRAP, askLabel:'b₂ =',
     given:`שטח S = ${S}, גובה h = ${h}, בסיס עליון b₁ = ${b1}`,
     visual:<TrapGeneralShape sideLabels={{DA:b1}}/>};
 }
@@ -1231,7 +1227,7 @@ function genTrapRightPerimeter(){
 function genTrapRightSide(){
   const {h,s,b1,b2}=genTrapRightBase();
   const S=((b1+b2)/2)*h;
-  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], formula:F_TRAP, askLabel:'b₂ =',
+  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], eqx:`${S}=(${b1}+x)*${h}/2`, formula:F_TRAP, askLabel:'b₂ =',
     given:`שטח S = ${S}, שוק ניצבה h = ${h}, בסיס עליון b₁ = ${b1}`,
     visual:<TrapRightShape sideLabels={{DA:b1,CD:h}}/>};
 }
