@@ -14,6 +14,8 @@ import { nextTypeQuestion, typeVerts } from './types-bank';
 import CongruencePractice from './Congruence';
 // Fixes board #135/#136 (Sulaiman, 2026-12-05): the optional "כותבים משוואה" tool's equation check.
 import { checkAngleEquation, equationTerms } from './eq-tool';
+// Every "solve the equation" step uses the site's one equation tool (EqBox, Abed + Sulaiman 2026-12-07).
+import EqBox from '@/components/eqbox/EqBox';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useCallback,useRef,useMemo}=React;
@@ -70,61 +72,16 @@ function checkLinearEquation(text,targetL,targetR){
   return Math.abs(dCoeff-tCoeff)<1e-9&&Math.abs(dC-tC)<1e-9;
 }
 
-/* ═══ Equation solving (operation-box method, ported from ratio-percent.html) ═══ */
-let _slvUid=0;const slvUid=()=>`sv${++_slvUid}`;
-function slvSimpFrac(num,den){if(num===0)return[0,1];if(den<0){num=-num;den=-den;}const g=gcd(Math.abs(num),den)||1;return[num/g,den/g];}
-function slvMkTerm(type,num,den=1){const[n,d]=slvSimpFrac(num,den);return{id:slvUid(),type,num:n,den:d};}
-function slvDoOperate(eq,opType,k,isX){
-  const type=isX?'x':'const';
-  function applySide(terms){
-    if(opType==='+')return[...terms,slvMkTerm(type,k)];
-    if(opType==='−')return[...terms,slvMkTerm(type,-k)];
-    if(opType==='×')return terms.map(t=>slvMkTerm(t.type,t.num*k,t.den));
-    if(opType==='÷')return terms.map(t=>{const[n,d]=slvSimpFrac(t.num,t.den*Math.abs(k));return slvMkTerm(t.type,k<0?-n:n,d);});
-    return terms;
-  }
-  return{left:applySide(eq.left),right:applySide(eq.right)};
+/* ═══ Equation solving: the shared EqBox (same operation on both sides) ═══ */
+// terms [{type:'x'|'const', num}] → one side of an equation string, e.g. "2x+30-5" (xs: 'x' or 'x²')
+function triSide(terms,xs='x'){
+  return terms.map((t,i)=>{const a=Math.abs(t.num),sg=t.num<0?'-':i?'+':'';return sg+(t.type==='x'?(a===1?'':a)+xs:a);}).join('');
 }
-function slvDoSimplify(terms){
-  let xn=0,xd=1,cn=0,cd=1;
-  for(const t of terms){
-    if(t.type==='x'){const[n,d]=slvSimpFrac(xn*t.den+t.num*xd,xd*t.den);xn=n;xd=d;}
-    else{const[n,d]=slvSimpFrac(cn*t.den+t.num*cd,cd*t.den);cn=n;cd=d;}
-  }
-  const r=[];
-  if(xn!==0)r.push(slvMkTerm('x',xn,xd));
-  if(cn!==0)r.push(slvMkTerm('const',cn,cd));
-  return r.length?r:[slvMkTerm('const',0)];
-}
-function slvCanSimp(terms){return terms.filter(t=>t.type==='x').length>1||terms.filter(t=>t.type==='const').length>1;}
-function slvCheckSolved(eq){
-  const isX1=t=>t.type==='x'&&t.num===1&&t.den===1;
-  const isC=t=>t.type==='const'&&t.den===1;
-  if(eq.left.length===1&&isX1(eq.left[0])&&eq.right.length===1&&isC(eq.right[0]))return eq.right[0].num;
-  if(eq.right.length===1&&isX1(eq.right[0])&&eq.left.length===1&&isC(eq.left[0]))return eq.left[0].num;
-  return null;
-}
-function SlvTermPill({term,index,xLabel='x'}){
-  const{type,num,den}=term;
-  const isNeg=num<0;const abs=Math.abs(num);
-  const body=()=>{
-    if(type==='const'){
-      if(den===1)return<span className="slv-tv">{abs}</span>;
-      return<Frac n={abs} d={den} style={{fontSize:16,fontWeight:700,margin:'0 2px'}}/>;
-    }
-    const showC=!(abs===den);
-    return<>{showC&&(den===1?<span className="slv-tv">{abs}</span>:<Frac n={abs} d={den} style={{fontSize:16,fontWeight:700,margin:'0 2px'}}/>)}<span className="slv-tv-x">{xLabel}</span></>;
-  };
-  return<span className="slv-tp">{index>0&&<span className="slv-ts">{isNeg?'−':'+'}</span>}{index===0&&isNeg&&<span className="slv-ts">−</span>}{body()}</span>;
-}
-const SLV_OPS=['+','−','×','÷'];
-function SlvOpBox({opType,opVal,opIsX,onOpType,onOpVal,onToggleX}){
-  const allowX=opType==='+'||opType==='−';
-  return<div className="slv-opbox">
-    <div className="slv-opbtns">{SLV_OPS.map(op=><button key={op} className={`slv-opbtn ${opType===op?'active':''}`} onClick={()=>onOpType(op)}>{op}</button>)}</div>
-    <input className="slv-opinput" value={opVal} onChange={e=>onOpVal(e.target.value)} placeholder="מס׳" inputMode="numeric"/>
-    {allowX&&<button className={`slv-opxbtn ${opIsX?'active':''}`} onClick={onToggleX} title="הוספה/חיסור של כפולת x">x</button>}
-  </div>;
+const triEq=(left,right,xs)=>triSide(left,xs)+'='+triSide(right,xs);
+const X=(num=1)=>({type:'x',num}),K=num=>({type:'const',num});
+// the solving step inside a page's step card, in the topic's colour; a new equation starts it over
+function TriEqBox({equation,goal,hint,onSolved}){
+  return <EqBox key={equation} equation={equation} goal={goal||'value'} hint={hint} bare tone="topic" onSolved={onSolved}/>;
 }
 
 /* ═══ SVG Helpers ═══ */
@@ -534,11 +491,11 @@ function fmtExpr(e){
 function ch1BuildEq(ex){
   if(ex.type==='numeric'){
     const known=ex.angles.filter((_,i)=>i!==ex.hidden);
-    return{left:[slvMkTerm('const',known[0]),slvMkTerm('const',known[1]),slvMkTerm('x',1)],right:[slvMkTerm('const',180)]};
+    return triEq([K(known[0]),K(known[1]),X()],[K(180)]);
   }
   const left=[];
-  ex.exprs.forEach(e=>{left.push(slvMkTerm('x',e.a));if(e.b!==0)left.push(slvMkTerm('const',e.b));});
-  return{left,right:[slvMkTerm('const',180)]};
+  ex.exprs.forEach(e=>{left.push(X(e.a));if(e.b!==0)left.push(K(e.b));});
+  return triEq(left,[K(180)]);
 }
 
 function Ch1(){
@@ -549,19 +506,13 @@ function Ch1(){
   const [showInfo,setShowInfo]=useState(true);
   const [eqText,setEqText]=useState('');
 
-  // step 2 (both variants): solve the written equation via operation boxes
-  const [cur,setCur]=useState(null);
-  const [opType,setOpType]=useState('+');
-  const [opVal,setOpVal]=useState('');
-  const [opIsX,setOpIsX]=useState(false);
-  const [opErr,setOpErr]=useState('');
-
-  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);
-  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;
+  // step 2 (both variants): solve the written equation in EqBox
+  const [cur,setCur]=useState(null);       // the equation to solve (string, EqBox)
+  const [solved,setSolved]=useState(null); // x, once EqBox reaches x = number
 
   const reset=()=>{
     setEx(genCh1());setFb(null);setPhase(0);setA1('');setEqText('');
-    setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);
+    setCur(null);setSolved(null);
   };
 
   const totalSteps=ex.type==='numeric'?2:3;
@@ -576,21 +527,6 @@ function Ch1(){
       setFb('ok');
       setTimeout(()=>{setCur(ch1BuildEq(ex));setPhase(1);setFb(null);},600);
     } else setFb('err');
-  };
-  const setOpValClean=v=>{setOpVal(v);setOpErr('');};
-  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};
-  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};
-  const applyOp=()=>{
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const isX=opIsX&&(opType==='+'||opType==='−');
-    setCur(c=>slvDoOperate(c,opType,k,isX));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  };
-  const handleSimplify=()=>{
-    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));
   };
   const finishSolve=()=>{setPhase(2);setA1('');setFb(null);};
   const checkSubstitute=()=>{
@@ -634,26 +570,8 @@ function Ch1(){
       {phase>=1&&<div className={`step-card ${phase>1?'done':''}`}>
         <div className="step-label">שלב 2 — פתרו את המשוואה כדי למצוא את x</div>
         {phase===1?<>
-          <div className="slv-grid">
-            {solved===null&&<>
-              <div className="slv-left"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-              <div></div>
-              <div className="slv-right"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-            </>}
-            <div className="slv-left slv-zone">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-            <span className="slv-eqsign">=</span>
-            <div className="slv-right slv-zone">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-          </div>
-          {opErr&&<div className="fb err">{opErr}</div>}
-          {solved===null?
-            <div className="center" style={{display:'flex',gap:8,justifyContent:'center'}}>
-              <button className="btn bg" onClick={applyOp}>✓ אישור</button>
-              <button className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
-            </div>
-          :<>
-            <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
-            <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finishSolve}>המשך ›</button></div>
-          </>}
+          <TriEqBox equation={cur} onSolved={r=>setSolved(r.value)}/>
+          {solved!==null&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finishSolve}>המשך ›</button></div>}
         </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ x = {xAnswer}</div>}
       </div>}
 
@@ -730,24 +648,19 @@ function ChRightExercise({forceSub}){
   const [n2,setN2]=useState('');
   const [n3,setN3]=useState('');
 
-  // equation-solving state (area/'equation' mode and pythagoras) — same
-  // operation-box mechanic as Ch1/ratio-percent.html
-  const [cur,setCur]=useState(null);
-  const [opType,setOpType]=useState('+');
-  const [opVal,setOpVal]=useState('');
-  const [opIsX,setOpIsX]=useState(false);
-  const [opErr,setOpErr]=useState('');
+  // equation-solving state (area/'equation' mode and pythagoras) — the
+  // shared EqBox, same as Ch1
+  const [cur,setCur]=useState(null);         // the equation to solve (string)
+  const [solvedVal,setSolvedVal]=useState(null); // area: x · pythagoras: x² (EqBox's goal)
   const [didSqrt,setDidSqrt]=useState(false);
-  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);
-  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;
-  // pythagoras only: once both sides are a single simplified term, the
-  // equation reads "x = (missing side)²" — √ is the only sensible next move
-  const readyForSqrt=cur&&cur.left.length===1&&cur.right.length===1&&!canSimpAny;
+  // pythagoras only: once EqBox reaches "x² = number", √ is the only sensible next move
+  const readyForSqrt=ex.sub==='pythagoras'&&solvedVal!==null;
+  const solved=ex.sub==='pythagoras'?(didSqrt?Math.round(Math.sqrt(solvedVal)):null):solvedVal;
 
   const reset=()=>{
     setEx(genChRight(forceSub));setFb(null);setPhase(0);setA1('');setChosen(null);
     setN1('');setN2('');setN3('');
-    setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);setDidSqrt(false);
+    setCur(null);setSolvedVal(null);setDidSqrt(false);
   };
   const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setChosen(null);};
 
@@ -762,23 +675,7 @@ function ChRightExercise({forceSub}){
   const pyMissingLabel=ex.unknown==='hyp'?'c':ex.unknown==='legA'?'a':'b';
   const pyAnswer=ex.sub==='pythagoras'?(ex.unknown==='hyp'?ex.hyp:ex.unknown==='legA'?ex.legA:ex.legB):null;
 
-  const applyOp=()=>{
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const isX=opIsX&&(opType==='+'||opType==='−');
-    setCur(c=>slvDoOperate(c,opType,k,isX));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  };
-  const handleSimplify=()=>{
-    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));
-  };
-  const applySqrt=()=>{
-    const sqrtTerm=t=>slvMkTerm(t.type,Math.round(Math.sqrt(Math.abs(t.num/t.den))));
-    setCur(c=>({left:[sqrtTerm(c.left[0])],right:[sqrtTerm(c.right[0])]}));
-    setDidSqrt(true);
-  };
+  const applySqrt=()=>setDidSqrt(true);
 
   const checkStep=()=>{
     if(ex.sub==='identify'){
@@ -807,23 +704,23 @@ function ChRightExercise({forceSub}){
     if(leftOk&&rightOk){setFb('ok');setTimeout(advance,600);}else setFb('err');
   };
   const clearFraction=()=>{
-    setCur({left:[slvMkTerm('x',ex.knownLeg)],right:[slvMkTerm('const',ex.doubleArea)]});
+    setCur(triEq([X(ex.knownLeg)],[K(ex.doubleArea)]));
     setPhase(2);
   };
   const finishEquation=()=>setPhase(3);
   const computeSquares=()=>{
     let left,right;
     if(ex.unknown==='hyp'){
-      left=[slvMkTerm('const',ex.legA*ex.legA),slvMkTerm('const',ex.legB*ex.legB)];
-      right=[slvMkTerm('x',1)];
+      left=[K(ex.legA*ex.legA),K(ex.legB*ex.legB)];
+      right=[X()];
     } else if(ex.unknown==='legA'){
-      left=[slvMkTerm('x',1),slvMkTerm('const',ex.legB*ex.legB)];
-      right=[slvMkTerm('const',ex.hyp*ex.hyp)];
+      left=[X(),K(ex.legB*ex.legB)];
+      right=[K(ex.hyp*ex.hyp)];
     } else {
-      left=[slvMkTerm('const',ex.legA*ex.legA),slvMkTerm('x',1)];
-      right=[slvMkTerm('const',ex.hyp*ex.hyp)];
+      left=[K(ex.legA*ex.legA),X()];
+      right=[K(ex.hyp*ex.hyp)];
     }
-    setCur({left,right});
+    setCur(triEq(left,right,'x²'));
     setPhase(2);
   };
   const finishPy=()=>setPhase(3);
@@ -940,26 +837,8 @@ function ChRightExercise({forceSub}){
           {phase>=2&&<div className={`step-card ${phase>2?'done':''}`}>
             <div className="step-label">שלב 3 — פתרו את המשוואה כדי למצוא את x</div>
             {phase===2?<>
-              <div className="slv-grid">
-                {solved===null&&<>
-                  <div className="slv-left"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}} onOpVal={v=>{setOpVal(v);setOpErr('');}} onToggleX={()=>{setOpIsX(v=>!v);setOpErr('');}}/></div>
-                  <div></div>
-                  <div className="slv-right"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}} onOpVal={v=>{setOpVal(v);setOpErr('');}} onToggleX={()=>{setOpIsX(v=>!v);setOpErr('');}}/></div>
-                </>}
-                <div className="slv-left slv-zone">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-                <span className="slv-eqsign">=</span>
-                <div className="slv-right slv-zone">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-              </div>
-              {opErr&&<div className="fb err">{opErr}</div>}
-              {solved===null?
-                <div className="center" style={{display:'flex',gap:8,justifyContent:'center'}}>
-                  <button className="btn bg" onClick={applyOp}>✓ אישור</button>
-                  <button className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
-                </div>
-              :<>
-                <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
-                <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finishEquation}>המשך ›</button></div>
-              </>}
+              <TriEqBox equation={cur} onSolved={r=>setSolvedVal(r.value)}/>
+              {solved!==null&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finishEquation}>המשך ›</button></div>}
             </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ x = {ex.missingLeg}</div>}
           </div>}
         </>;
@@ -997,27 +876,15 @@ function ChRightExercise({forceSub}){
         {phase>=2&&<div className={`step-card ${phase>2?'done':''}`}>
           <div className="step-label">שלב 3 — פתרו את המשוואה כדי למצוא את {pyMissingLabel}</div>
           {phase===2?<>
-            <div className="slv-grid">
-              {!didSqrt&&!readyForSqrt&&<>
-                <div className="slv-left"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}} onOpVal={v=>{setOpVal(v);setOpErr('');}} onToggleX={()=>{setOpIsX(v=>!v);setOpErr('');}}/></div>
-                <div></div>
-                <div className="slv-right"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}} onOpVal={v=>{setOpVal(v);setOpErr('');}} onToggleX={()=>{setOpIsX(v=>!v);setOpErr('');}}/></div>
-              </>}
-              <div className="slv-left slv-zone">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i} xLabel={didSqrt?'x':'x²'}/>)}</div>
-              <span className="slv-eqsign">=</span>
-              <div className="slv-right slv-zone">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i} xLabel={didSqrt?'x':'x²'}/>)}</div>
-            </div>
-            {opErr&&<div className="fb err">{opErr}</div>}
+            <TriEqBox equation={cur} goal="square" onSolved={r=>setSolvedVal(r.value)}/>
             {didSqrt?<>
+              <div className="ans-row tri-sqrt" dir="ltr" style={{fontWeight:700,fontSize:18}}>x = <Root>{solvedVal}</Root> = {solved}</div>
               <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ {pyMissingLabel} = {solved}</div>
               <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finishPy}>המשך ›</button></div>
             </>:readyForSqrt?<>
               <p className="hint" style={{marginBottom:6}}>המשוואה כעת בצורה {pyMissingLabel}² = מספר. הוציאו שורש משני האגפים כדי למצוא את {pyMissingLabel}:</p>
               <div className="center"><button className="btn bg" onClick={applySqrt}>√ הוציאו שורש</button></div>
-            </>:<div className="center" style={{display:'flex',gap:8,justifyContent:'center'}}>
-              <button className="btn bg" onClick={applyOp}>✓ אישור</button>
-              <button className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
-            </div>}
+            </>:null}
           </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {pyMissingLabel} = {pyAnswer}</div>}
         </div>}
       </>}
@@ -1128,8 +995,8 @@ function genIsoBasics(forceSub){
 // verified to have the right (coefficient, constant) shape
 function isoAngleBuildEq(ex){
   return ex.type==='fromVertex'
-    ?{left:[slvMkTerm('const',ex.vertexAngle),slvMkTerm('x',2)],right:[slvMkTerm('const',180)]}
-    :{left:[slvMkTerm('const',2*ex.baseAngle),slvMkTerm('x',1)],right:[slvMkTerm('const',180)]};
+    ?triEq([K(ex.vertexAngle),X(2)],[K(180)])
+    :triEq([K(2*ex.baseAngle),X()],[K(180)]);
 }
 
 function IsoBasicsExercise({forceSub}){
@@ -1142,38 +1009,18 @@ function IsoBasicsExercise({forceSub}){
 
   // missingAngle only: write-equation-then-solve, same mechanic as Ch1
   const [eqText,setEqText]=useState('');
-  const [cur,setCur]=useState(null);
-  const [opType,setOpType]=useState('+');
-  const [opVal,setOpVal]=useState('');
-  const [opIsX,setOpIsX]=useState(false);
-  const [opErr,setOpErr]=useState('');
-  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);
-  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;
+  const [cur,setCur]=useState(null);       // the equation to solve (string, EqBox)
+  const [solved,setSolved]=useState(null); // x, once EqBox reaches x = number
 
   const reset=()=>{
     setEx(genIsoBasics(forceSub));setFb(null);setPhase(0);setA1('');setChosen(null);
-    setEqText('');setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);
+    setEqText('');setCur(null);setSolved(null);
   };
   const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setChosen(null);};
 
   const totalSteps=ex.sub==='identify'?1:ex.sub==='missingAngle'?2:1;
   const allDone=phase>=totalSteps;
 
-  const setOpValClean=v=>{setOpVal(v);setOpErr('');};
-  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};
-  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};
-  const applyOp=()=>{
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const isX=opIsX&&(opType==='+'||opType==='−');
-    setCur(c=>slvDoOperate(c,opType,k,isX));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  };
-  const handleSimplify=()=>{
-    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));
-  };
   const finishSolve=()=>{setPhase(2);setFb(null);};
   const checkEq=()=>{
     const target=ex.type==='fromVertex'
@@ -1252,26 +1099,8 @@ function IsoBasicsExercise({forceSub}){
           {phase>=1&&<div className={`step-card ${phase>1?'done':''}`}>
             <div className="step-label">שלב 2 — פתרו את המשוואה כדי למצוא את x</div>
             {phase===1?<>
-              <div className="slv-grid">
-                {solved===null&&<>
-                  <div className="slv-left"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-                  <div></div>
-                  <div className="slv-right"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-                </>}
-                <div className="slv-left slv-zone">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-                <span className="slv-eqsign">=</span>
-                <div className="slv-right slv-zone">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-              </div>
-              {opErr&&<div className="fb err">{opErr}</div>}
-              {solved===null?
-                <div className="center" style={{display:'flex',gap:8,justifyContent:'center'}}>
-                  <button className="btn bg" onClick={applyOp}>✓ אישור</button>
-                  <button className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
-                </div>
-              :<>
-                <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
-                <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finishSolve}>המשך ›</button></div>
-              </>}
+              <TriEqBox equation={cur} onSolved={r=>setSolved(r.value)}/>
+              {solved!==null&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finishSolve}>המשך ›</button></div>}
             </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ x = {xAnswer}</div>}
           </div>}
 
@@ -1436,38 +1265,15 @@ function AngleEqTool({open,onToggle,answer,given,fallback,hint,locked}){
   const [showHint,setShowHint]=useState(false);
   const [phase,setPhase]=useState(0); // 0 write, 1 solve, 2 solved
   const [written,setWritten]=useState('');
-  const [cur,setCur]=useState(null);
-  const [opType,setOpType]=useState('+');
-  const [opVal,setOpVal]=useState('');
-  const [opIsX,setOpIsX]=useState(false);
-  const [opErr,setOpErr]=useState('');
-  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);
-  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;
-  useEffect(()=>{if(phase===1&&solved!==null)setPhase(2);},[solved,phase]);
+  const [cur,setCur]=useState(null); // the student's equation, solved in EqBox
 
   const checkEq=()=>{
     const r=checkAngleEquation(eqText,{answer,given});
     if(!r.ok){setMsg({ok:false,t:r.msg});if(r.hint)setShowHint(true);return;}
     const t=equationTerms(eqText);
-    const mk=side=>side.map(q=>slvMkTerm(q.type,q.num));
-    setCur(t?{left:mk(t.left),right:mk(t.right)}:fallback());
+    setCur(t?triEq(t.left,t.right):fallback());
     setWritten(eqText.replace(/\s+/g,'').replace(/([+=−-])/g,' $1 ').replace(/^ - /,'-').trim());
     setMsg(null);setPhase(1);
-  };
-  const setOpValClean=v=>{setOpVal(v);setOpErr('');};
-  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};
-  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};
-  const applyOp=()=>{
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const isX=opIsX&&(opType==='+'||opType==='−');
-    setCur(c=>slvDoOperate(c,opType,k,isX));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  };
-  const handleSimplify=()=>{
-    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));
   };
 
   if(locked&&!open)return null;
@@ -1492,25 +1298,10 @@ function AngleEqTool({open,onToggle,answer,given,fallback,hint,locked}){
         </>:<div className="ans-row tri-eq-done"><span>✓</span><bdi dir="ltr">{written}</bdi></div>}
       </div>
 
-      {phase>=1&&<div className={`step-card ${phase>1?'done':''}`} data-kp-scope="">
+      {phase>=1&&<div className={`step-card ${phase>1?'done':''}`}>
         <div className="step-label">שלב 2 — פתרו את המשוואה: בוחרים פעולה ומספר, והיא נעשית בשני האגפים</div>
-        <div className="slv-grid">
-          {phase===1&&<>
-            <div className="slv-left"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-            <div></div>
-            <div className="slv-right"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-          </>}
-          <div className="slv-left slv-zone">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-          <span className="slv-eqsign">=</span>
-          <div className="slv-right slv-zone">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-        </div>
-        {opErr&&<div className="fb err">{opErr}</div>}
-        {phase===1?
-          <div className="center" style={{display:'flex',gap:8,justifyContent:'center'}}>
-            <button type="button" className="btn bg" data-kp-ok="" onClick={applyOp}>✓ אישור</button>
-            <button type="button" className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
-          </div>
-        :<div className="tri-eq-solved">
+        <TriEqBox equation={cur} hint={false} onSolved={()=>setPhase(2)}/>
+        {phase===2&&<div className="tri-eq-solved">
           <p className="tri-eq-next">{locked?'✓ פתרתם את המשוואה.':'✓ פתרתם את המשוואה. עכשיו כתבו את הזווית בתשובה למטה ↓'}</p>
         </div>}
       </div>}
@@ -1633,7 +1424,7 @@ function IsoHeightExercise({forceSub}){
           <p className="hint">זווית הבסיס = {ex.baseAngle}°. AM הוא הגובה לבסיס. מצאו את הזווית בין הגובה AM לשוק AB (מסומנת {eqOpen?'x':'?'} באיור, בצבע אדום).</p>
           <AngleEqTool key={exN} open={eqOpen} onToggle={()=>setEqOpen(o=>!o)} locked={allDone}
             answer={ex.answer} given={ex.baseAngle}
-            fallback={()=>({left:[slvMkTerm('x',1),slvMkTerm('const',ex.baseAngle),slvMkTerm('const',90)],right:[slvMkTerm('const',180)]})}
+            fallback={()=>triEq([X(),K(ex.baseAngle),K(90)],[K(180)])}
             hint={<>במשולש <bdi dir="ltr">ABM</bdi>: זווית הבסיס היא {ex.baseAngle}°, הזווית ליד M ישרה (90°, כי AM גובה), והזווית המבוקשת היא x. סכום הזוויות במשולש הוא 180°.</>}/>
           <div className="ans-row">
             <span style={{fontWeight:600}}>הזווית =</span>
@@ -1664,7 +1455,7 @@ function IsoHeightExercise({forceSub}){
           <p className="hint">AM הוא הגובה לבסיס, וחוצה את זווית הראש. מחצית זווית הראש (מסומנת באדום) = {ex.half}°. מצאו את זווית הבסיס.</p>
           <AngleEqTool key={exN} open={eqOpen} onToggle={()=>setEqOpen(o=>!o)} locked={allDone}
             answer={ex.answer} given={ex.half}
-            fallback={()=>({left:[slvMkTerm('x',1),slvMkTerm('const',ex.half),slvMkTerm('const',90)],right:[slvMkTerm('const',180)]})}
+            fallback={()=>triEq([X(),K(ex.half),K(90)],[K(180)])}
             hint={<>במשולש <bdi dir="ltr">ABM</bdi>: מחצית זווית הראש היא {ex.half}°, הזווית ליד M ישרה (90°, כי AM גובה), וזווית הבסיס היא x. סכום הזוויות במשולש הוא 180°.</>}/>
           <div className="ans-row">
             <span style={{fontWeight:600}}>זווית הבסיס =</span>
@@ -1797,36 +1588,16 @@ function ChEquilateral(){
   const [phase,setPhase]=useState(0);
   const [showInfo,setShowInfo]=useState(true);
   const [eqText,setEqText]=useState('');
-  const [cur,setCur]=useState(null);
-  const [opType,setOpType]=useState('+');
-  const [opVal,setOpVal]=useState('');
-  const [opIsX,setOpIsX]=useState(false);
-  const [opErr,setOpErr]=useState('');
-  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);
-  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;
+  const [cur,setCur]=useState(null);       // the equation to solve (string, EqBox)
+  const [solved,setSolved]=useState(null); // x, once EqBox reaches x = number
 
   const reset=()=>{
     setEx(genChEquilateral());setFb(null);setPhase(0);setEqText('');
-    setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);
+    setCur(null);setSolved(null);
   };
   const totalSteps=2;
   const allDone=phase>=totalSteps;
 
-  const setOpValClean=v=>{setOpVal(v);setOpErr('');};
-  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};
-  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};
-  const applyOp=()=>{
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const isX=opIsX&&(opType==='+'||opType==='−');
-    setCur(c=>slvDoOperate(c,opType,k,isX));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  };
-  const handleSimplify=()=>{
-    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));
-  };
   const finishSolve=()=>{setPhase(2);setFb(null);};
   const targetConst=ex.quantity==='angle'?60:ex.knownSide;
   const checkEq=()=>{
@@ -1835,9 +1606,9 @@ function ChEquilateral(){
     if(ok){
       setFb('ok');
       setTimeout(()=>{
-        const left=[slvMkTerm('x',ex.a)];
-        if(ex.b!==0)left.push(slvMkTerm('const',ex.b));
-        setCur({left,right:[slvMkTerm('const',targetConst)]});
+        const left=[X(ex.a)];
+        if(ex.b!==0)left.push(K(ex.b));
+        setCur(triEq(left,[K(targetConst)]));
         setPhase(1);setFb(null);
       },600);
     } else setFb('err');
@@ -1882,26 +1653,8 @@ function ChEquilateral(){
       {phase>=1&&<div className={`step-card ${phase>1?'done':''}`}>
         <div className="step-label">שלב 2 — פתרו את המשוואה כדי למצוא את x</div>
         {phase===1?<>
-          <div className="slv-grid">
-            {solved===null&&<>
-              <div className="slv-left"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-              <div></div>
-              <div className="slv-right"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-            </>}
-            <div className="slv-left slv-zone">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-            <span className="slv-eqsign">=</span>
-            <div className="slv-right slv-zone">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>
-          </div>
-          {opErr&&<div className="fb err">{opErr}</div>}
-          {solved===null?
-            <div className="center" style={{display:'flex',gap:8,justifyContent:'center'}}>
-              <button className="btn bg" onClick={applyOp}>✓ אישור</button>
-              <button className="btn" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>
-            </div>
-          :<>
-            <div className="ans-row" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>
-            <div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finishSolve}>המשך ›</button></div>
-          </>}
+          <TriEqBox equation={cur} onSolved={r=>setSolved(r.value)}/>
+          {solved!==null&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={finishSolve}>המשך ›</button></div>}
         </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ x = {ex.x}</div>}
       </div>}
 

@@ -1131,6 +1131,180 @@
       "old": "            <TriSVG verts={verts} equalSides={[1,0,1]}\n              sideVals={ex.dir==='fullToHalf'?[null,ex.base,null]:null}\n              heightLine={{from:A,to:M}}/>\n            {ex.dir==='halfToFull'&&<SvgOverlay>\n              <text x={halfLabelPos.x} y={halfLabelPos.y} textAnchor={halfLabelPos.anchor} dominantBaseline={halfLabelPos.baseline}\n                fontSize=\"13\" fontWeight=\"600\" fill=\"#334155\">{ex.half}</text>\n            </SvgOverlay>}\n",
       "new": "            <TriSVG verts={verts} equalSides={[1,0,1]} heightLine={{from:A,to:M,label:'M'}}/>\n            <SvgOverlay>\n              <line x1={B.x} y1={dimY} x2={dimEnd.x} y2={dimY} stroke=\"#64748b\" strokeWidth=\"1.2\"/>\n              {[B,dimEnd].map((q,i)=><line key={'dt'+i} x1={q.x} y1={dimY-5} x2={q.x} y2={dimY+5} stroke=\"#64748b\" strokeWidth=\"1.2\"/>)}\n              <text x={dimX} y={dimY} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"13\" fontWeight=\"700\" fill=\"#334155\"\n                stroke=\"#fff\" strokeWidth=\"6\" paintOrder=\"stroke\" strokeLinejoin=\"round\">{ex.dir==='fullToHalf'?ex.base:ex.half}</text>\n            </SvgOverlay>\n",
       "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "/* ═══ Equation solving (operation-box method, ported from ratio-percent.html) ═══ */\nlet _slvUid=0;const slvUid=()=>`sv${++_slvUid}`;\nfunction slvSimpFrac(num,den){if(num===0)return[0,1];if(den<0){num=-num;den=-den;}const g=gcd(Math.abs(num),den)||1;return[num/g,den/g];}\nfunction slvMkTerm(type,num,den=1){const[n,d]=slvSimpFrac(num,den);return{id:slvUid(),type,num:n,den:d};}\nfunction slvDoOperate(eq,opType,k,isX){\n  const type=isX?'x':'const';\n  function applySide(terms){\n    if(opType==='+')return[...terms,slvMkTerm(type,k)];\n    if(opType==='−')return[...terms,slvMkTerm(type,-k)];\n    if(opType==='×')return terms.map(t=>slvMkTerm(t.type,t.num*k,t.den));\n    if(opType==='÷')return terms.map(t=>{const[n,d]=slvSimpFrac(t.num,t.den*Math.abs(k));return slvMkTerm(t.type,k<0?-n:n,d);});\n    return terms;\n  }\n  return{left:applySide(eq.left),right:applySide(eq.right)};\n}\nfunction slvDoSimplify(terms){\n  let xn=0,xd=1,cn=0,cd=1;\n  for(const t of terms){\n    if(t.type==='x'){const[n,d]=slvSimpFrac(xn*t.den+t.num*xd,xd*t.den);xn=n;xd=d;}\n    else{const[n,d]=slvSimpFrac(cn*t.den+t.num*cd,cd*t.den);cn=n;cd=d;}\n  }\n  const r=[];\n  if(xn!==0)r.push(slvMkTerm('x',xn,xd));\n  if(cn!==0)r.push(slvMkTerm('const',cn,cd));\n  return r.length?r:[slvMkTerm('const',0)];\n}\nfunction slvCanSimp(terms){return terms.filter(t=>t.type==='x').length>1||terms.filter(t=>t.type==='const').length>1;}\nfunction slvCheckSolved(eq){\n  const isX1=t=>t.type==='x'&&t.num===1&&t.den===1;\n  const isC=t=>t.type==='const'&&t.den===1;\n  if(eq.left.length===1&&isX1(eq.left[0])&&eq.right.length===1&&isC(eq.right[0]))return eq.right[0].num;\n  if(eq.right.length===1&&isX1(eq.right[0])&&eq.left.length===1&&isC(eq.left[0]))return eq.left[0].num;\n  return null;\n}\nfunction SlvTermPill({term,index,xLabel='x'}){\n  const{type,num,den}=term;\n  const isNeg=num<0;const abs=Math.abs(num);\n  const body=()=>{\n    if(type==='const'){\n      if(den===1)return<span className=\"slv-tv\">{abs}</span>;\n      return<Frac n={abs} d={den} style={{fontSize:16,fontWeight:700,margin:'0 2px'}}/>;\n    }\n    const showC=!(abs===den);\n    return<>{showC&&(den===1?<span className=\"slv-tv\">{abs}</span>:<Frac n={abs} d={den} style={{fontSize:16,fontWeight:700,margin:'0 2px'}}/>)}<span className=\"slv-tv-x\">{xLabel}</span></>;\n  };\n  return<span className=\"slv-tp\">{index>0&&<span className=\"slv-ts\">{isNeg?'−':'+'}</span>}{index===0&&isNeg&&<span className=\"slv-ts\">−</span>}{body()}</span>;\n}\nconst SLV_OPS=['+','−','×','÷'];\nfunction SlvOpBox({opType,opVal,opIsX,onOpType,onOpVal,onToggleX}){\n  const allowX=opType==='+'||opType==='−';\n  return<div className=\"slv-opbox\">\n    <div className=\"slv-opbtns\">{SLV_OPS.map(op=><button key={op} className={`slv-opbtn ${opType===op?'active':''}`} onClick={()=>onOpType(op)}>{op}</button>)}</div>\n    <input className=\"slv-opinput\" value={opVal} onChange={e=>onOpVal(e.target.value)} placeholder=\"מס׳\" inputMode=\"numeric\"/>\n    {allowX&&<button className={`slv-opxbtn ${opIsX?'active':''}`} onClick={onToggleX} title=\"הוספה/חיסור של כפולת x\">x</button>}\n  </div>;\n",
+      "new": "/* ═══ Equation solving: the shared EqBox (same operation on both sides) ═══ */\n// terms [{type:'x'|'const', num}] → one side of an equation string, e.g. \"2x+30-5\" (xs: 'x' or 'x²')\nfunction triSide(terms,xs='x'){\n  return terms.map((t,i)=>{const a=Math.abs(t.num),sg=t.num<0?'-':i?'+':'';return sg+(t.type==='x'?(a===1?'':a)+xs:a);}).join('');\n}\nconst triEq=(left,right,xs)=>triSide(left,xs)+'='+triSide(right,xs);\nconst X=(num=1)=>({type:'x',num}),K=num=>({type:'const',num});\n// the solving step inside a page's step card, in the topic's colour; a new equation starts it over\nfunction TriEqBox({equation,goal,hint,onSolved}){\n  return <EqBox key={equation} equation={equation} goal={goal||'value'} hint={hint} bare tone=\"topic\" onSolved={onSolved}/>;\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "    return{left:[slvMkTerm('const',known[0]),slvMkTerm('const',known[1]),slvMkTerm('x',1)],right:[slvMkTerm('const',180)]};\n  }\n  const left=[];\n  ex.exprs.forEach(e=>{left.push(slvMkTerm('x',e.a));if(e.b!==0)left.push(slvMkTerm('const',e.b));});\n  return{left,right:[slvMkTerm('const',180)]};\n",
+      "new": "    return triEq([K(known[0]),K(known[1]),X()],[K(180)]);\n  }\n  const left=[];\n  ex.exprs.forEach(e=>{left.push(X(e.a));if(e.b!==0)left.push(K(e.b));});\n  return triEq(left,[K(180)]);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "  // step 2 (both variants): solve the written equation via operation boxes\n  const [cur,setCur]=useState(null);\n  const [opType,setOpType]=useState('+');\n  const [opVal,setOpVal]=useState('');\n  const [opIsX,setOpIsX]=useState(false);\n  const [opErr,setOpErr]=useState('');\n\n  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);\n  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;\n",
+      "new": "  // step 2 (both variants): solve the written equation in EqBox\n  const [cur,setCur]=useState(null);       // the equation to solve (string, EqBox)\n  const [solved,setSolved]=useState(null); // x, once EqBox reaches x = number\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "    setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);\n  };\n\n",
+      "new": "    setCur(null);setSolved(null);\n  };\n\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "  };\n  const setOpValClean=v=>{setOpVal(v);setOpErr('');};\n  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};\n  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};\n  const applyOp=()=>{\n    const v=opVal.trim();\n    if(!/^-?\\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}\n    const k=parseInt(v,10);\n    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}\n    const isX=opIsX&&(opType==='+'||opType==='−');\n    setCur(c=>slvDoOperate(c,opType,k,isX));\n    setOpVal('');setOpErr('');setOpIsX(false);\n  };\n  const handleSimplify=()=>{\n    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));\n  };\n  const finishSolve=()=>{setPhase(2);setA1('');setFb(null);};\n",
+      "new": "  };\n  const finishSolve=()=>{setPhase(2);setA1('');setFb(null);};\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "          <div className=\"slv-grid\">\n            {solved===null&&<>\n              <div className=\"slv-left\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n              <div></div>\n              <div className=\"slv-right\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n            </>}\n            <div className=\"slv-left slv-zone\">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n            <span className=\"slv-eqsign\">=</span>\n            <div className=\"slv-right slv-zone\">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n          </div>\n          {opErr&&<div className=\"fb err\">{opErr}</div>}\n          {solved===null?\n            <div className=\"center\" style={{display:'flex',gap:8,justifyContent:'center'}}>\n              <button className=\"btn bg\" onClick={applyOp}>✓ אישור</button>\n              <button className=\"btn\" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>\n            </div>\n          :<>\n            <div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>\n            <div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishSolve}>המשך ›</button></div>\n          </>}\n        </>:<div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ x = {xAnswer}</div>}\n",
+      "new": "          <TriEqBox equation={cur} onSolved={r=>setSolved(r.value)}/>\n          {solved!==null&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishSolve}>המשך ›</button></div>}\n        </>:<div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ x = {xAnswer}</div>}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "  // equation-solving state (area/'equation' mode and pythagoras) — same\n  // operation-box mechanic as Ch1/ratio-percent.html\n  const [cur,setCur]=useState(null);\n  const [opType,setOpType]=useState('+');\n  const [opVal,setOpVal]=useState('');\n  const [opIsX,setOpIsX]=useState(false);\n  const [opErr,setOpErr]=useState('');\n  const [didSqrt,setDidSqrt]=useState(false);\n  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);\n  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;\n  // pythagoras only: once both sides are a single simplified term, the\n  // equation reads \"x = (missing side)²\" — √ is the only sensible next move\n  const readyForSqrt=cur&&cur.left.length===1&&cur.right.length===1&&!canSimpAny;\n",
+      "new": "  // equation-solving state (area/'equation' mode and pythagoras) — the\n  // shared EqBox, same as Ch1\n  const [cur,setCur]=useState(null);         // the equation to solve (string)\n  const [solvedVal,setSolvedVal]=useState(null); // area: x · pythagoras: x² (EqBox's goal)\n  const [didSqrt,setDidSqrt]=useState(false);\n  // pythagoras only: once EqBox reaches \"x² = number\", √ is the only sensible next move\n  const readyForSqrt=ex.sub==='pythagoras'&&solvedVal!==null;\n  const solved=ex.sub==='pythagoras'?(didSqrt?Math.round(Math.sqrt(solvedVal)):null):solvedVal;\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "    setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);setDidSqrt(false);\n",
+      "new": "    setCur(null);setSolvedVal(null);setDidSqrt(false);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "  const applyOp=()=>{\n    const v=opVal.trim();\n    if(!/^-?\\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}\n    const k=parseInt(v,10);\n    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}\n    const isX=opIsX&&(opType==='+'||opType==='−');\n    setCur(c=>slvDoOperate(c,opType,k,isX));\n    setOpVal('');setOpErr('');setOpIsX(false);\n  };\n  const handleSimplify=()=>{\n    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));\n  };\n  const applySqrt=()=>{\n    const sqrtTerm=t=>slvMkTerm(t.type,Math.round(Math.sqrt(Math.abs(t.num/t.den))));\n    setCur(c=>({left:[sqrtTerm(c.left[0])],right:[sqrtTerm(c.right[0])]}));\n    setDidSqrt(true);\n  };\n",
+      "new": "  const applySqrt=()=>setDidSqrt(true);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "    setCur({left:[slvMkTerm('x',ex.knownLeg)],right:[slvMkTerm('const',ex.doubleArea)]});\n",
+      "new": "    setCur(triEq([X(ex.knownLeg)],[K(ex.doubleArea)]));\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "      left=[slvMkTerm('const',ex.legA*ex.legA),slvMkTerm('const',ex.legB*ex.legB)];\n      right=[slvMkTerm('x',1)];\n    } else if(ex.unknown==='legA'){\n      left=[slvMkTerm('x',1),slvMkTerm('const',ex.legB*ex.legB)];\n      right=[slvMkTerm('const',ex.hyp*ex.hyp)];\n    } else {\n      left=[slvMkTerm('const',ex.legA*ex.legA),slvMkTerm('x',1)];\n      right=[slvMkTerm('const',ex.hyp*ex.hyp)];\n    }\n    setCur({left,right});\n",
+      "new": "      left=[K(ex.legA*ex.legA),K(ex.legB*ex.legB)];\n      right=[X()];\n    } else if(ex.unknown==='legA'){\n      left=[X(),K(ex.legB*ex.legB)];\n      right=[K(ex.hyp*ex.hyp)];\n    } else {\n      left=[K(ex.legA*ex.legA),X()];\n      right=[K(ex.hyp*ex.hyp)];\n    }\n    setCur(triEq(left,right,'x²'));\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "              <div className=\"slv-grid\">\n                {solved===null&&<>\n                  <div className=\"slv-left\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}} onOpVal={v=>{setOpVal(v);setOpErr('');}} onToggleX={()=>{setOpIsX(v=>!v);setOpErr('');}}/></div>\n                  <div></div>\n                  <div className=\"slv-right\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}} onOpVal={v=>{setOpVal(v);setOpErr('');}} onToggleX={()=>{setOpIsX(v=>!v);setOpErr('');}}/></div>\n                </>}\n                <div className=\"slv-left slv-zone\">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n                <span className=\"slv-eqsign\">=</span>\n                <div className=\"slv-right slv-zone\">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n              </div>\n              {opErr&&<div className=\"fb err\">{opErr}</div>}\n              {solved===null?\n                <div className=\"center\" style={{display:'flex',gap:8,justifyContent:'center'}}>\n                  <button className=\"btn bg\" onClick={applyOp}>✓ אישור</button>\n                  <button className=\"btn\" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>\n                </div>\n              :<>\n                <div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>\n                <div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishEquation}>המשך ›</button></div>\n              </>}\n",
+      "new": "              <TriEqBox equation={cur} onSolved={r=>setSolvedVal(r.value)}/>\n              {solved!==null&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishEquation}>המשך ›</button></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "            <div className=\"slv-grid\">\n              {!didSqrt&&!readyForSqrt&&<>\n                <div className=\"slv-left\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}} onOpVal={v=>{setOpVal(v);setOpErr('');}} onToggleX={()=>{setOpIsX(v=>!v);setOpErr('');}}/></div>\n                <div></div>\n                <div className=\"slv-right\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}} onOpVal={v=>{setOpVal(v);setOpErr('');}} onToggleX={()=>{setOpIsX(v=>!v);setOpErr('');}}/></div>\n              </>}\n              <div className=\"slv-left slv-zone\">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i} xLabel={didSqrt?'x':'x²'}/>)}</div>\n              <span className=\"slv-eqsign\">=</span>\n              <div className=\"slv-right slv-zone\">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i} xLabel={didSqrt?'x':'x²'}/>)}</div>\n            </div>\n            {opErr&&<div className=\"fb err\">{opErr}</div>}\n            {didSqrt?<>\n",
+      "new": "            <TriEqBox equation={cur} goal=\"square\" onSolved={r=>setSolvedVal(r.value)}/>\n            {didSqrt?<>\n              <div className=\"ans-row tri-sqrt\" dir=\"ltr\" style={{fontWeight:700,fontSize:18}}>x = <Root>{solvedVal}</Root> = {solved}</div>\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "            </>:<div className=\"center\" style={{display:'flex',gap:8,justifyContent:'center'}}>\n              <button className=\"btn bg\" onClick={applyOp}>✓ אישור</button>\n              <button className=\"btn\" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>\n            </div>}\n",
+      "new": "            </>:null}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "    ?{left:[slvMkTerm('const',ex.vertexAngle),slvMkTerm('x',2)],right:[slvMkTerm('const',180)]}\n    :{left:[slvMkTerm('const',2*ex.baseAngle),slvMkTerm('x',1)],right:[slvMkTerm('const',180)]};\n",
+      "new": "    ?triEq([K(ex.vertexAngle),X(2)],[K(180)])\n    :triEq([K(2*ex.baseAngle),X()],[K(180)]);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "  const [cur,setCur]=useState(null);\n  const [opType,setOpType]=useState('+');\n  const [opVal,setOpVal]=useState('');\n  const [opIsX,setOpIsX]=useState(false);\n  const [opErr,setOpErr]=useState('');\n  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);\n  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;\n\n  const reset=()=>{\n    setEx(genIsoBasics(forceSub));setFb(null);setPhase(0);setA1('');setChosen(null);\n",
+      "new": "  const [cur,setCur]=useState(null);       // the equation to solve (string, EqBox)\n  const [solved,setSolved]=useState(null); // x, once EqBox reaches x = number\n\n  const reset=()=>{\n    setEx(genIsoBasics(forceSub));setFb(null);setPhase(0);setA1('');setChosen(null);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "    setEqText('');setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);\n",
+      "new": "    setEqText('');setCur(null);setSolved(null);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "  const setOpValClean=v=>{setOpVal(v);setOpErr('');};\n  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};\n  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};\n  const applyOp=()=>{\n    const v=opVal.trim();\n    if(!/^-?\\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}\n    const k=parseInt(v,10);\n    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}\n    const isX=opIsX&&(opType==='+'||opType==='−');\n    setCur(c=>slvDoOperate(c,opType,k,isX));\n    setOpVal('');setOpErr('');setOpIsX(false);\n  };\n  const handleSimplify=()=>{\n    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));\n  };\n  const finishSolve=()=>{setPhase(2);setFb(null);};\n  const checkEq=()=>{\n",
+      "new": "  const finishSolve=()=>{setPhase(2);setFb(null);};\n  const checkEq=()=>{\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "              <div className=\"slv-grid\">\n                {solved===null&&<>\n                  <div className=\"slv-left\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n                  <div></div>\n                  <div className=\"slv-right\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n                </>}\n                <div className=\"slv-left slv-zone\">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n                <span className=\"slv-eqsign\">=</span>\n                <div className=\"slv-right slv-zone\">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n              </div>\n              {opErr&&<div className=\"fb err\">{opErr}</div>}\n              {solved===null?\n                <div className=\"center\" style={{display:'flex',gap:8,justifyContent:'center'}}>\n                  <button className=\"btn bg\" onClick={applyOp}>✓ אישור</button>\n                  <button className=\"btn\" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>\n                </div>\n              :<>\n                <div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>\n                <div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishSolve}>המשך ›</button></div>\n              </>}\n",
+      "new": "              <TriEqBox equation={cur} onSolved={r=>setSolved(r.value)}/>\n              {solved!==null&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishSolve}>המשך ›</button></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "  const [cur,setCur]=useState(null);\n  const [opType,setOpType]=useState('+');\n  const [opVal,setOpVal]=useState('');\n  const [opIsX,setOpIsX]=useState(false);\n  const [opErr,setOpErr]=useState('');\n  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);\n  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;\n  useEffect(()=>{if(phase===1&&solved!==null)setPhase(2);},[solved,phase]);\n",
+      "new": "  const [cur,setCur]=useState(null); // the student's equation, solved in EqBox\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "    const mk=side=>side.map(q=>slvMkTerm(q.type,q.num));\n    setCur(t?{left:mk(t.left),right:mk(t.right)}:fallback());\n    setWritten(eqText.replace(/\\s+/g,'').replace(/([+=−-])/g,' $1 ').replace(/^ - /,'-').trim());\n    setMsg(null);setPhase(1);\n  };\n  const setOpValClean=v=>{setOpVal(v);setOpErr('');};\n  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};\n  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};\n  const applyOp=()=>{\n    const v=opVal.trim();\n    if(!/^-?\\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}\n    const k=parseInt(v,10);\n    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}\n    const isX=opIsX&&(opType==='+'||opType==='−');\n    setCur(c=>slvDoOperate(c,opType,k,isX));\n    setOpVal('');setOpErr('');setOpIsX(false);\n  };\n  const handleSimplify=()=>{\n    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));\n",
+      "new": "    setCur(t?triEq(t.left,t.right):fallback());\n    setWritten(eqText.replace(/\\s+/g,'').replace(/([+=−-])/g,' $1 ').replace(/^ - /,'-').trim());\n    setMsg(null);setPhase(1);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "      {phase>=1&&<div className={`step-card ${phase>1?'done':''}`} data-kp-scope=\"\">\n        <div className=\"step-label\">שלב 2 — פתרו את המשוואה: בוחרים פעולה ומספר, והיא נעשית בשני האגפים</div>\n        <div className=\"slv-grid\">\n          {phase===1&&<>\n            <div className=\"slv-left\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n            <div></div>\n            <div className=\"slv-right\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n          </>}\n          <div className=\"slv-left slv-zone\">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n          <span className=\"slv-eqsign\">=</span>\n          <div className=\"slv-right slv-zone\">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n        </div>\n        {opErr&&<div className=\"fb err\">{opErr}</div>}\n        {phase===1?\n          <div className=\"center\" style={{display:'flex',gap:8,justifyContent:'center'}}>\n            <button type=\"button\" className=\"btn bg\" data-kp-ok=\"\" onClick={applyOp}>✓ אישור</button>\n            <button type=\"button\" className=\"btn\" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>\n          </div>\n        :<div className=\"tri-eq-solved\">\n",
+      "new": "      {phase>=1&&<div className={`step-card ${phase>1?'done':''}`}>\n        <div className=\"step-label\">שלב 2 — פתרו את המשוואה: בוחרים פעולה ומספר, והיא נעשית בשני האגפים</div>\n        <TriEqBox equation={cur} hint={false} onSolved={()=>setPhase(2)}/>\n        {phase===2&&<div className=\"tri-eq-solved\">\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "            fallback={()=>({left:[slvMkTerm('x',1),slvMkTerm('const',ex.baseAngle),slvMkTerm('const',90)],right:[slvMkTerm('const',180)]})}\n",
+      "new": "            fallback={()=>triEq([X(),K(ex.baseAngle),K(90)],[K(180)])}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "            fallback={()=>({left:[slvMkTerm('x',1),slvMkTerm('const',ex.half),slvMkTerm('const',90)],right:[slvMkTerm('const',180)]})}\n",
+      "new": "            fallback={()=>triEq([X(),K(ex.half),K(90)],[K(180)])}\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "  const [cur,setCur]=useState(null);\n  const [opType,setOpType]=useState('+');\n  const [opVal,setOpVal]=useState('');\n  const [opIsX,setOpIsX]=useState(false);\n  const [opErr,setOpErr]=useState('');\n  const solved=useMemo(()=>cur?slvCheckSolved(cur):null,[cur]);\n  const canSimpAny=cur?(slvCanSimp(cur.left)||slvCanSimp(cur.right)):false;\n",
+      "new": "  const [cur,setCur]=useState(null);       // the equation to solve (string, EqBox)\n  const [solved,setSolved]=useState(null); // x, once EqBox reaches x = number\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "    setCur(null);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);\n",
+      "new": "    setCur(null);setSolved(null);\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "  const setOpValClean=v=>{setOpVal(v);setOpErr('');};\n  const setOpTypeClean=t=>{setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);};\n  const toggleOpIsX=()=>{setOpIsX(v=>!v);setOpErr('');};\n  const applyOp=()=>{\n    const v=opVal.trim();\n    if(!/^-?\\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}\n    const k=parseInt(v,10);\n    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}\n    const isX=opIsX&&(opType==='+'||opType==='−');\n    setCur(c=>slvDoOperate(c,opType,k,isX));\n    setOpVal('');setOpErr('');setOpIsX(false);\n  };\n  const handleSimplify=()=>{\n    setCur(c=>({left:slvCanSimp(c.left)?slvDoSimplify(c.left):c.left,right:slvCanSimp(c.right)?slvDoSimplify(c.right):c.right}));\n  };\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "        const left=[slvMkTerm('x',ex.a)];\n        if(ex.b!==0)left.push(slvMkTerm('const',ex.b));\n        setCur({left,right:[slvMkTerm('const',targetConst)]});\n",
+      "new": "        const left=[X(ex.a)];\n        if(ex.b!==0)left.push(K(ex.b));\n        setCur(triEq(left,[K(targetConst)]));\n",
+      "count": 1
+    },
+    {
+      "why": "eqbox: the op-box solving steps (ch1, right-angle area + Pythagoras, isosceles missing angle, height-angle equation tool, equilateral) use the shared EqBox",
+      "old": "          <div className=\"slv-grid\">\n            {solved===null&&<>\n              <div className=\"slv-left\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n              <div></div>\n              <div className=\"slv-right\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n            </>}\n            <div className=\"slv-left slv-zone\">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n            <span className=\"slv-eqsign\">=</span>\n            <div className=\"slv-right slv-zone\">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n          </div>\n          {opErr&&<div className=\"fb err\">{opErr}</div>}\n          {solved===null?\n            <div className=\"center\" style={{display:'flex',gap:8,justifyContent:'center'}}>\n              <button className=\"btn bg\" onClick={applyOp}>✓ אישור</button>\n              <button className=\"btn\" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>\n            </div>\n          :<>\n            <div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>\n            <div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishSolve}>המשך ›</button></div>\n          </>}\n",
+      "new": "          <TriEqBox equation={cur} onSolved={r=>setSolved(r.value)}/>\n          {solved!==null&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishSolve}>המשך ›</button></div>}\n",
+      "count": 1
     }
   ],
   "powers-roots": [
