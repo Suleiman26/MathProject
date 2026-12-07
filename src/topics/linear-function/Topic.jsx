@@ -292,109 +292,19 @@ function parseSlopeInput(str){
   return NaN;
 }
 
-// ── Rearrange-equation mechanic (ported from equation-solver.html's operation-
-//    box method, generalized to 3 term types: y, x, const — apply the same
-//    op to both sides to isolate y) ─────────────────────────────────────────
+// ── Rearrange-equation terms (chapter 8's generator builds its equation from y, x, const terms; since
+//    EqBox phase 2, 2026-12-07, the solving itself is the shared EqBox tool, goal 'slope') ──────────────
 let _rqUid=0;const rqUid=()=>`rq${++_rqUid}`;
 function rqGcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){let t=b;b=a%b;a=t;}return a||1;}
 function rqSimpFrac(num,den){if(num===0)return[0,1];if(den<0){num=-num;den=-den;}const g=rqGcd(Math.abs(num),den);return[num/g,den/g];}
-function rqAddFracs(n1,d1,n2,d2){return rqSimpFrac(n1*d2+n2*d1,d1*d2);}
 function rqMkTerm(type,num,den=1){const[n,d]=rqSimpFrac(num,den);return{id:rqUid(),type,num:n,den:d};}
-function rqSideStr(terms){
-  if(!terms.length)return'0';
-  return terms.map((t,i)=>{
-    const abs=Math.abs(t.num);
-    const sign=t.num<0?(i===0?'−':' − '):(i===0?'':' + ');
-    const frac=t.den===1?`${abs}`:`${abs}/${t.den}`;
-    return t.type==='const'?`${sign}${frac}`:`${sign}${abs===t.den?'':frac}${t.type}`;
+// the generated equation as EqBox input, in the same order, e.g. "-3x+y=4", "2y=6x+8"
+function rqEqInput(eq){
+  const side=ts=>ts.map((t,i)=>{
+    const a=Math.abs(t.num),s=t.num<0?'-':(i?'+':'');
+    return t.type==='const'?`${s}${a}`:`${s}${a===1?'':a}${t.type}`;
   }).join('');
-}
-function rqEqStr(eq){return`${rqSideStr(eq.left)} = ${rqSideStr(eq.right)}`;}
-function rqDoOperate(eq,opType,k,addType){
-  /* Fixes board #75: the inverse operation cancels its term right away on the side where it
-     meets its opposite (y − 2x + 2x → y); only the other side is left for the student to simplify. */
-  function addTerm(terms,num){
-    const i=terms.findIndex(t=>t.type===addType&&t.den===1&&t.num===-num);
-    if(i<0)return[...terms,rqMkTerm(addType,num)];
-    const rest=terms.filter((_,j)=>j!==i);
-    return rest.length?rest:[rqMkTerm('const',0)];
-  }
-  function applySide(terms){
-    if(opType==='+')return addTerm(terms,k);
-    if(opType==='−')return addTerm(terms,-k);
-    if(opType==='×')return terms.map(t=>rqMkTerm(t.type,t.num*k,t.den));
-    if(opType==='÷')return terms.map(t=>{const[n,d]=rqSimpFrac(t.num,t.den*Math.abs(k));return rqMkTerm(t.type,k<0?-n:n,d);});
-    return terms;
-  }
-  return{left:applySide(eq.left),right:applySide(eq.right)};
-}
-function rqOpDesc(opType,k,addType){
-  const q=addType==='x'?`${k}x`:`${k}`;
-  const labels={'+':`הוספת ${q}`,'−':`חיסור ${q}`,'×':`כפל ב-${k}`,'÷':`חילוק ב-${k}`};
-  return `${labels[opType]} משני האגפים`;
-}
-function rqDoSimplify(terms){
-  let yn=0,yd=1,xn=0,xd=1,cn=0,cd=1;
-  for(const t of terms){
-    if(t.type==='y')[yn,yd]=rqAddFracs(yn,yd,t.num,t.den);
-    else if(t.type==='x')[xn,xd]=rqAddFracs(xn,xd,t.num,t.den);
-    else[cn,cd]=rqAddFracs(cn,cd,t.num,t.den);
-  }
-  const r=[];
-  if(yn!==0)r.push(rqMkTerm('y',yn,yd));
-  if(xn!==0)r.push(rqMkTerm('x',xn,xd));
-  if(cn!==0)r.push(rqMkTerm('const',cn,cd));
-  return r.length?r:[rqMkTerm('const',0)];
-}
-function rqCanSimp(terms){
-  return terms.filter(t=>t.type==='y').length>1||terms.filter(t=>t.type==='x').length>1||terms.filter(t=>t.type==='const').length>1;
-}
-function rqCheckSolved(eq){
-  function tryMB(lone,other){
-    if(lone.length!==1)return null;
-    const t=lone[0];
-    if(t.type!=='y'||t.num!==1||t.den!==1)return null;
-    if(other.some(o=>o.type==='y'))return null;
-    const xs=other.filter(o=>o.type==='x'), cs=other.filter(o=>o.type==='const');
-    if(xs.length>1||cs.length>1)return null;
-    const m=xs.length?xs[0].num/xs[0].den:0;
-    const b=cs.length?cs[0].num/cs[0].den:0;
-    return{m,b};
-  }
-  return tryMB(eq.left,eq.right)||tryMB(eq.right,eq.left);
-}
-function RqTermPill({term,index}){
-  const{type,num,den}=term;
-  const isNeg=num<0;const abs=Math.abs(num);
-  const body=()=>{
-    if(type==='const'){
-      if(den===1)return<span className="tv">{abs}</span>;
-      return<span className="tf"><span className="fn">{abs}</span><span className="fd">{den}</span></span>;
-    }
-    const showC=!(abs===den);
-    const coef=showC?(den===1?<span className="tv">{abs}</span>:<span className="tf"><span className="fn">{abs}</span><span className="fd">{den}</span></span>):null;
-    return<>{coef}<span className="tv-x">{type}</span></>;
-  };
-  return(
-    <span className="tp">
-      {index>0&&<span className="ts">{isNeg?'−':'+'}</span>}
-      {index===0&&isNeg&&<span className="ts">−</span>}
-      {body()}
-    </span>
-  );
-}
-const RQ_OPS=['+','−','×','÷'];
-function RqOpBox({opType,opVal,opIsX,onOpType,onOpVal,onToggleX}){
-  const allowX=opType==='+'||opType==='−';
-  return(
-    <div className="op-box">
-      <div className="op-btns">
-        {RQ_OPS.map(op=><button key={op} className={`op-btn ${opType===op?'active':''}`} onClick={()=>onOpType(op)}>{op}</button>)}
-      </div>
-      <input className="op-input" value={opVal} onChange={e=>onOpVal(e.target.value)} placeholder="מס׳" inputMode="numeric"/>
-      {allowX&&<button className={`op-x-btn ${opIsX?'active':''}`} onClick={onToggleX} title="הוספה/חיסור של כפולת x">x</button>}
-    </div>
-  );
+  return`${side(eq.left)}=${side(eq.right)}`;
 }
 
 // ── Quadrant helpers ──────────────────────────────────────────────────────────
@@ -1148,8 +1058,8 @@ function ChapterIdEq(){
   );
 }
 
-// ── Sub-chapter: Rearrange an unsorted equation (operation-box method, ported
-//    from equation-solver.html), then identify m and b ──────────────────────
+// ── Sub-chapter: Rearrange an unsorted equation (same operation on both sides, in the shared
+//    EqBox tool since phase 2, 2026-12-07), then identify m and b ────────────────────────────────
 function ChapterRearrangeIdEq(){
   function genQ(){
     const m=rndNonZero(-5,5);
@@ -1167,40 +1077,11 @@ function ChapterRearrangeIdEq(){
   }
 
   const [q,setQ]=useState(genQ);
-  const [cur,setCur]=useState(q.initial);
-  const [hist,setHist]=useState([]);
-  const [opType,setOpType]=useState('+');
-  const [opVal,setOpVal]=useState('');
-  const [opIsX,setOpIsX]=useState(false);
-  const [opErr,setOpErr]=useState('');
+  const [run,setRun]=useState(0);          // a new exercise starts EqBox over (the same equation can come twice)
+  const [solved,setSolved]=useState(false);
   const [vals,setVals]=useState({m:'',b:''});
   const [feedback,setFeedback]=useState(null);
-
-  const solved=useMemo(()=>rqCheckSolved(cur),[cur]);
-  const canSimpAny=rqCanSimp(cur.left)||rqCanSimp(cur.right);
-
-  function setOpValClean(v){setOpVal(v);setOpErr('');}
-  function setOpTypeClean(t){setOpType(t);setOpErr('');if(t==='×'||t==='÷')setOpIsX(false);}
-  function toggleOpIsX(){setOpIsX(v=>!v);setOpErr('');}
-
-  function applyOp(){
-    const v=opVal.trim();
-    if(!/^-?\d+$/.test(v)){setOpErr('הזינו מספר שלם');return;}
-    const k=parseInt(v,10);
-    if(k===0){setOpErr('בחרו מספר שאינו אפס');return;}
-    const addType=opIsX&&(opType==='+'||opType==='−')?'x':'const';
-    setHist(h=>[...h,{eq:cur,desc:rqOpDesc(opType,k,addType)}]);
-    setCur(c=>rqDoOperate(c,opType,k,addType));
-    setOpVal('');setOpErr('');setOpIsX(false);
-  }
-  function handleSimplify(){
-    setHist(h=>[...h,{eq:cur,desc:'פישוט'}]);
-    setCur(c=>({
-      left:rqCanSimp(c.left)?rqDoSimplify(c.left):c.left,
-      right:rqCanSimp(c.right)?rqDoSimplify(c.right):c.right,
-    }));
-  }
-  function resetEq(){setCur(q.initial);setHist([]);setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);}
+  const eqIn=useMemo(()=>rqEqInput(q.initial),[q]);
 
   function setV(k,v){setVals(p=>({...p,[k]:v}));setFeedback(null);}
   function check(){
@@ -1210,13 +1091,9 @@ function ChapterRearrangeIdEq(){
     setFeedback({type:'ok',msg:'מצוין! סידרת נכון וזיהית את השיפוע ונקודת החיתוך'});
   }
   function next(){
-    const nq=genQ();
-    setQ(nq);setCur(nq.initial);setHist([]);
-    setOpVal('');setOpErr('');setOpType('+');setOpIsX(false);
+    setQ(genQ());setRun(r=>r+1);setSolved(false);
     setVals({m:'',b:''});setFeedback(null);
   }
-
-  const renderTerms=(terms)=>terms.map((t,i)=><RqTermPill key={t.id} term={t} index={i}/>);
 
   return(
     <div className="card">
@@ -1225,41 +1102,10 @@ function ChapterRearrangeIdEq(){
         lbl="משימה" find={<span>בצעו את אותה פעולה על שני האגפים (בדיוק כמו בפתרון
         משוואות) עד שתגיעו לצורה הזו, ואז זהו את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y.</span>}/>
 
-      <div className="solve-grid">
-        {solved===null&&<>
-          <div className="g-left"><RqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-          <div className="g-mid"></div>
-          <div className="g-right"><RqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>
-        </>}
-        <div className="g-left side-zone">{renderTerms(cur.left)}</div>
-        <span className="g-mid eq-sign">=</span>
-        <div className="g-right side-zone">{renderTerms(cur.right)}</div>
-      </div>
+      <EqBox key={run} equation={eqIn} goal="slope" chips={['y','x']} bare tone="topic"
+        showDone={false} onSolved={()=>setSolved(true)}/>
 
-      {opErr&&<div className="feedback err">{opErr}</div>}
-
-      {solved===null&&
-        <div className="actions">
-          <button className="btn btn-primary" onClick={applyOp}>✓ אישור</button>
-          <button className="btn btn-outline" disabled={!canSimpAny} onClick={handleSimplify}>פשט ≡</button>
-          <button className="btn btn-outline" onClick={resetEq}>התחל מחדש ↺</button>
-        </div>
-      }
-
-      {hist.length>0&&
-        <div style={{marginTop:14}}>
-          <div className="hist-label">שלבי הסידור</div>
-          {[{eq:q.initial,desc:'משוואה מקורית'},...hist].map((s,i)=>(
-            <div className="h-row" key={i}>
-              <span className="h-num">{i+1}</span>
-              <span className="h-eq">{rqEqStr(s.eq)}</span>
-              <span className="h-desc">{s.desc}</span>
-            </div>
-          ))}
-        </div>
-      }
-
-      {solved!==null&&<>
+      {solved&&<>
         <div className="feedback ok" style={{marginBottom:6}}>המשוואה מסודרת! עכשיו זהו את השיפוע ואת נקודת החיתוך.</div>
         <MBFields vals={vals} setV={setV} disabled={feedback?.type==='ok'}/>
         {feedback&&<div className={`feedback ${feedback.type}`}>{feedback.msg}</div>}
