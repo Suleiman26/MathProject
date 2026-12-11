@@ -1,0 +1,83 @@
+/* "בסיס מוסתר" (qtypes pr-2-1-b): src/topics/powers-roots/HiddenBase.jsx.
+   Tab "תרגול נוסף" of chapter "2. חוקי חזקות". Prefix phb-. Display only, powers-roots page only.
+   The exercise big in its box; each step a row that reads like the math (8 = 2^□ with the exponent box
+   raised at the top of the base, 2⁸ = □ with a wide value box). The legacy CSS of this topic sets
+   input{width:70px} (55px under 500px) and mp.css gives card inputs a 96px minimum, so the boxes get
+   explicit widths and min-width: 0. Colours of the box only through .phb-in.bad (mp-runtime skips it). */
+@layer page {
+  /* math inside text (M from src/topics/new/rich.jsx; the engine CSS is not loaded here).
+     No colour of its own: it takes the colour of the line it sits in (white-on-green safe in the banner). */
+  html[data-page="powers-roots"] #root .phb .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .phb .nw-m sup { font-size: .68em; line-height: 0; vertical-align: .75em; margin-inline-start: 1px; }
+  /* a math piece with the "ב-" / "כ-" before it and the punctuation after it never splits across lines */
+  html[data-page="powers-roots"] #root .phb-glue { white-space: nowrap; }
+
+  /* the card */
+  html[data-page="powers-roots"] #root .phb-card { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .phb-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .phb-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .phb-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .phb-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2, #44423d); text-wrap: pretty; }
+
+  /* the exercise, big (Rubik, never the legacy Courier) */
+  html[data-page="powers-roots"] #root .phb-eq { margin: 0 0 4px; padding: 18px 8px; font-family: var(--font); font-size: clamp(1.75rem, 8.6vw, 2.6rem); line-height: 1.2; overflow: visible; overflow-wrap: normal; }
+  html[data-page="powers-roots"] #root .phb-x { font-weight: 700; letter-spacing: .01em; }
+  html[data-page="powers-roots"] #root .phb-x sup { font-size: .6em; vertical-align: .85em; }
+
+  /* the steps */
+  html[data-page="powers-roots"] #root .phb-step { margin-top: 12px; }
+  html[data-page="powers-roots"] #root .phb-step.is-new { animation: phb-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .phb-label { margin-bottom: 6px; }
+  html[data-page="powers-roots"] #root .phb-ask { display: flex; flex-direction: column; align-items: stretch; }
+
+  /* a step's row, left to right like the math: "8 = 2^□", "2⁵ · 2³ = 2^□", "2⁸ = □" */
+  html[data-page="powers-roots"] #root .phb-row { display: flex; direction: ltr; justify-content: center; align-items: center; gap: .32em; margin: 4px 0 0; font-size: clamp(1.3rem, 6.2vw, 1.7rem); line-height: 1.2; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .phb-row.is-raised { align-items: flex-end; padding-top: 4px; }
+  html[data-page="powers-roots"] #root .phb-head { line-height: 1.2; }
+  /* the power: the base big, the exponent box raised at its upper right (as the power is written) */
+  html[data-page="powers-roots"] #root .phb-pow { display: inline-flex; align-items: flex-start; direction: ltr; gap: 2px; }
+  html[data-page="powers-roots"] #root .phb-b { font-weight: 700; line-height: 1.2; padding-top: 30px; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .phb-in { min-width: 0; margin: 0; direction: ltr; text-align: center; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; border-radius: 10px; }
+  html[data-page="powers-roots"] #root .phb-in.phb-ex { width: 58px; height: 46px; min-height: 46px; padding: 0 6px; font-size: 1.2rem; }
+  html[data-page="powers-roots"] #root .phb-in.phb-val { width: 150px; height: 52px; min-height: 52px; padding: 0 8px; font-size: 1.3rem; border-radius: 12px; }
+  html[data-page="powers-roots"] #root .phb-in.bad { --mp-in-b: var(--bad-500, #ef4444); border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: phb-shake 300ms ease; }
+  @keyframes phb-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+
+  /* "בדיקה", and after three wrong tries "הצגת התשובה" beside it (one row: on a short phone with the keypad
+     open the box, both buttons and the message still fit above the keypad) */
+  html[data-page="powers-roots"] #root .phb-go { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
+  html[data-page="powers-roots"] #root .phb-check { min-width: 140px; min-height: 44px; }
+  html[data-page="powers-roots"] #root .phb-go.has-show .phb-check { min-width: 0; flex: 0 1 120px; }
+
+  /* the message of a wrong try / a format note, inside the step (the page's own boxes with their icons) */
+  html[data-page="powers-roots"] #root :is(.phb-fb, .phb-warn) { margin-top: 12px; font-size: 1rem; font-weight: 600; line-height: 1.75; text-align: center; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root :is(.phb-fb, .phb-warn) .nw-m { color: inherit; }
+  html[data-page="powers-roots"] #root .phb-show { flex: 0 1 auto; min-height: 44px; margin: 0; padding-inline: 14px; white-space: nowrap; background: transparent; border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); }
+
+  /* a solved step: ✓ and the solved line; a shown step: the same line without ✓, in ink (not solved) */
+  html[data-page="powers-roots"] #root :is(.phb-done, .phb-shown) { display: flex; justify-content: center; align-items: baseline; gap: .4em; margin: 6px 0 0; font-size: clamp(1.15rem, 5.4vw, 1.35rem); line-height: 1.6; animation: phb-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .phb-done { color: var(--ok-800, #166534); }
+  html[data-page="powers-roots"] #root .phb-shown { color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .phb-tick { font-weight: 800; flex: none; }
+  html[data-page="powers-roots"] #root .phb-chain { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .3em; direction: ltr; min-width: 0; }
+  html[data-page="powers-roots"] #root .phb-step.phb-was-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
+  html[data-page="powers-roots"] #root .phb-big { margin-top: 10px; }
+
+  /* closing line (banner when solved, a plain card when an answer was shown) */
+  html[data-page="powers-roots"] #root .phb-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .phb-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .phb-end .phb-lesson { font-size: 1.05rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root :is(.phb-end, .phb-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="powers-roots"] #root .phb-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .phb-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .phb-step { padding: 14px 12px; }
+  }
+
+  @keyframes phb-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="powers-roots"] #root :is(.phb-step, .phb-done, .phb-shown) { animation: none; }
+    html[data-page="powers-roots"] #root .phb-in.bad { animation: none; }
+  }
+}

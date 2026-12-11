@@ -9,6 +9,7 @@ import BaseSign from './BaseSign';
 import StoryPower from './StoryPower';
 import SpecialBases from './SpecialBases';
 import WhichRight from './WhichRight';
+import HiddenBase from './HiddenBase';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -26,6 +27,7 @@ export function Ch1More() {
 
 const MORE2 = [
   { id: 'pr-2-1-a', label: 'איזו תשובה נכונה?', Comp: WhichRight },
+  { id: 'pr-2-1-b', label: 'בסיס מוסתר', Comp: HiddenBase },
 ];
 
 let lastType2 = null; // chapter 2: the chip chosen last, kept while the page is open
