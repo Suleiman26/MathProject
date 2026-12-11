@@ -437,6 +437,91 @@ html[data-page="equation-solver"] #root .wx-banner .btn { margin-top: 16px; min-
 html[data-page="equation-solver"] #root .wx-banner .wx-line b { box-shadow: none; background: transparent; }
 html[data-page="equation-solver"] #root .wx-banner :is(.wx-ex, .wx-x) { color: var(--ok-800, #166534); }
 
+/* Chapter 1, tab "בדקו את הביטוי" (qtypes es-1-2-b, Omer's expression): src/topics/equation-solver/CheckTab.jsx */
+html[data-page="equation-solver"] #root .ox-eq { display: inline-flex; align-items: baseline; }
+html[data-page="equation-solver"] #root .ox-eq .wx-ex { font-weight: inherit; }
+/* Omer's note: a slip of ruled notebook paper with its red margin */
+html[data-page="equation-solver"] #root .ox-note { margin: 18px 0 0; }
+html[data-page="equation-solver"] #root .ox-who { display: flex; align-items: center; gap: 10px; font-size: .95rem; font-weight: 600; line-height: 1.45; color: var(--ink-2); }
+html[data-page="equation-solver"] #root .ox-av { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(160deg, #fef3c7, #fde68a); color: #92400e; font-size: .95rem; font-weight: 800; box-shadow: inset 0 0 0 1px rgb(146 64 14 / .12); }
+html[data-page="equation-solver"] #root .ox-paper { position: relative; margin-top: 10px; padding: 22px 20px 20px; padding-inline-start: 30px; border-radius: 16px; background: repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--a-500, #14b8a6) 13%, transparent) 31px 32px), #fffefa; box-shadow: inset 0 0 0 1px rgb(28 27 25 / .06), 0 1px 2px rgb(28 27 25 / .04), 0 14px 28px -20px rgb(28 27 25 / .35); overflow: hidden; }
+html[data-page="equation-solver"] #root .ox-paper::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 16px; width: 2px; background: rgb(239 68 68 / .28); }
+html[data-page="equation-solver"] #root .ox-expr { display: flex; justify-content: center; font-size: clamp(1.7rem, 6.4vw, 2.15rem); line-height: 1.3; padding: 4px 0 6px; }
+html[data-page="equation-solver"] #root .ox-expr > .wx-ex { position: relative; color: var(--ink); }
+html[data-page="equation-solver"] #root .ox-note.is-wrong .ox-expr > .wx-ex::after { content: ""; position: absolute; inset-inline: -6px; bottom: -7px; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Cpath d='M0 6 Q4 1 8 5 T16 5' fill='none' stroke='%23ef4444' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0 / 16px 9px; animation: ox-draw 520ms var(--ease-out, ease-out) backwards; }
+html[data-page="equation-solver"] #root .ox-note.is-right .ox-expr > .wx-ex { color: var(--ok-800, #166534); }
+html[data-page="equation-solver"] #root .ox-note.is-right .ox-expr > .wx-ex :is(.wx-x) { color: var(--ok-700, #15803d); }
+html[data-page="equation-solver"] #root .ox-stamp { position: absolute; top: 10px; inset-inline-end: 12px; padding: 3px 10px; border-radius: 8px; font-size: .8rem; font-weight: 800; line-height: 1.3; transform: rotate(-7deg); animation: ox-stamp 340ms var(--pop, cubic-bezier(.34, 1.56, .64, 1)) backwards; }
+html[data-page="equation-solver"] #root .ox-note.is-wrong .ox-stamp { color: var(--bad-600, #dc2626); background: rgb(254 242 242 / .9); box-shadow: inset 0 0 0 2px rgb(220 38 38 / .55); }
+html[data-page="equation-solver"] #root .ox-note.is-right .ox-stamp { color: var(--ok-700, #15803d); background: rgb(240 253 244 / .9); box-shadow: inset 0 0 0 2px rgb(22 163 74 / .55); }
+html[data-page="equation-solver"] #root .ox-fix { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 12px; margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed rgb(22 163 74 / .35); animation: mp-rise 260ms var(--ease-out, ease-out) backwards; }
+html[data-page="equation-solver"] #root .ox-fix-t { font-size: .8rem; font-weight: 700; color: var(--ok-700, #15803d); }
+html[data-page="equation-solver"] #root .ox-fix .wx-ex { font-size: 1.5rem; color: var(--ok-800, #166534); }
+html[data-page="equation-solver"] #root .ox-fix .wx-x { color: var(--ok-700, #15803d); }
+html[data-page="equation-solver"] #root .ox-ask { margin-top: 16px; }
+@keyframes ox-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ox-stamp { from { opacity: 0; transform: rotate(-7deg) scale(1.5); } }
+/* the steps: one numbered card each; a finished step folds into one line with its result */
+html[data-page="equation-solver"] #root .ox-steps { display: grid; gap: 12px; margin: 16px 0; }
+html[data-page="equation-solver"] #root .ox-step { min-width: 0; padding: 16px 18px; }
+html[data-page="equation-solver"] #root .ox-head { display: flex; align-items: center; gap: 10px; min-height: 28px; }
+html[data-page="equation-solver"] #root .ox-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--a-100, #ccfbf1); color: var(--a-800, #115e59); font-size: .85rem; font-weight: 800; }
+html[data-page="equation-solver"] #root .ox-t { font-size: .95rem; font-weight: 700; color: var(--a-800, #115e59); }
+html[data-page="equation-solver"] #root .ox-tail { margin-inline-start: auto; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+html[data-page="equation-solver"] #root .ox-step.done { padding-block: 12px; }
+html[data-page="equation-solver"] #root .ox-step.done .ox-n { background: var(--ok-500, #22c55e); color: #fff; }
+html[data-page="equation-solver"] #root .ox-step.done :is(.ox-t, .ox-tail, .ox-tail .wx-ex) { color: var(--ok-800, #166534); }
+html[data-page="equation-solver"] #root .ox-step.done .ox-tail .wx-x { color: var(--ok-700, #15803d); }
+html[data-page="equation-solver"] #root .ox-step.ox-shown { padding-block: 12px; background: var(--surface-2, #fafaf8); border-inline-start-color: var(--line-strong, #d6d3cc); box-shadow: var(--sh-1); }
+html[data-page="equation-solver"] #root .ox-step.ox-shown :is(.ox-n) { background: var(--surface-3, #f2f1ee); color: var(--ink-3); }
+html[data-page="equation-solver"] #root .ox-step.ox-shown .ox-t { color: var(--ink-2); }
+html[data-page="equation-solver"] #root .ox-q { margin: 12px 0; font-size: var(--q-ask, 1.15rem); font-weight: 600; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
+html[data-page="equation-solver"] #root .ox-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+html[data-page="equation-solver"] #root .ox-field { flex: 0 1 auto; display: flex; align-items: center; gap: 10px; min-width: 0; margin-inline-end: 8px; }
+html[data-page="equation-solver"] #root .ox-row input.ox-num { flex: 0 1 150px; width: 150px; min-width: 96px; }
+html[data-page="equation-solver"] #root .ox-unit { font-size: 1rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+html[data-page="equation-solver"] #root .ox-row input.ox-expr-in { flex: 1 1 200px; width: auto; min-width: 0; }
+html[data-page="equation-solver"] #root .ox-row .ox-check { flex: 0 0 auto; }
+html[data-page="equation-solver"] #root .ox-step :is(.fb, .wx-warn) { margin-top: 12px; }
+html[data-page="equation-solver"] #root .ox-step .fb :is(.wx-ex, .wx-x) { color: inherit; }
+html[data-page="equation-solver"] #root .ox-show { display: block; margin: 10px auto 0; min-height: 44px; }
+html[data-page="equation-solver"] #root .ox-tip { margin: 10px 0 0; font-size: .88rem; line-height: 1.6; color: var(--ink-3); text-align: center; }
+html[data-page="equation-solver"] #root .ox-tip .wx-ex { color: var(--ink-2); }
+/* story vs Omer: two values and the sign between them (? until the student decides) */
+html[data-page="equation-solver"] #root .ox-vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin-top: 12px; }
+html[data-page="equation-solver"] #root .ox-tile { display: grid; gap: 2px; justify-items: center; padding: 12px 8px; border-radius: 14px; background: color-mix(in srgb, var(--a-50, #f0fdfa) 75%, #fff); text-align: center; }
+html[data-page="equation-solver"] #root .ox-tile-t { font-size: .8rem; font-weight: 700; color: var(--a-700, #0f766e); }
+html[data-page="equation-solver"] #root .ox-tile .ox-v { font-size: 1.45rem; font-weight: 800; line-height: 1.25; color: var(--ink); }
+html[data-page="equation-solver"] #root .ox-v { white-space: nowrap; }
+html[data-page="equation-solver"] #root .ox-v .wx-ex { color: inherit; font-weight: inherit; }
+html[data-page="equation-solver"] #root .ox-u { font-size: .62em; font-weight: 600; color: var(--ink-2); }
+html[data-page="equation-solver"] #root .ox-tail .ox-u, html[data-page="equation-solver"] #root .wx-line .ox-u { font-size: .8em; color: inherit; }
+html[data-page="equation-solver"] #root .ox-sign { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface, #fff); box-shadow: inset 0 0 0 1.5px var(--line-strong, #d6d3cc); font-size: 1.3rem; font-weight: 800; color: var(--ink-3); }
+html[data-page="equation-solver"] #root .ox-vs.eq .ox-sign { background: var(--ok-50, #f0fdf4); color: var(--ok-700, #15803d); box-shadow: inset 0 0 0 1.5px var(--ok-500, #22c55e); animation: mp-pop 320ms var(--pop, ease-out); }
+html[data-page="equation-solver"] #root .ox-vs.ne .ox-sign { background: var(--bad-50, #fef2f2); color: var(--bad-600, #dc2626); box-shadow: inset 0 0 0 1.5px var(--bad-500, #ef4444); animation: mp-pop 320ms var(--pop, ease-out); }
+html[data-page="equation-solver"] #root .ox-step.done .ox-tile { background: rgb(255 255 255 / .7); }
+html[data-page="equation-solver"] #root .ox-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 0 auto; }
+html[data-page="equation-solver"] #root .ox-choices .choice-btn { min-height: 52px; font-size: 1.05rem; }
+/* the end */
+html[data-page="equation-solver"] #root .ox-banner .ox-why { max-width: 440px; margin: 14px auto 0; font-size: .95rem; font-weight: 500; line-height: 1.65; color: var(--ok-900, #14532d); }
+html[data-page="equation-solver"] #root .ox-why-t { font-weight: 700; }
+html[data-page="equation-solver"] #root :is(.ox-why, .ox-banner) { text-wrap: balance; }
+html[data-page="equation-solver"] #root .ox-same-eq { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 0; margin: 10px auto 0; padding: 10px 14px; max-width: 440px; border-radius: 14px; background: rgb(255 255 255 / .7); font-size: 1.15rem; font-weight: 700; color: var(--ok-800, #166534); }
+html[data-page="equation-solver"] #root .ox-same-eq .wx-ex { color: inherit; }
+html[data-page="equation-solver"] #root .ox-same-eq > .wx-op { margin: 0 .45em; }
+html[data-page="equation-solver"] #root .wx-answer .ox-why { margin: 4px 0 0; font-size: .95rem; line-height: 1.7; color: var(--ink-2); font-weight: 400; }
+html[data-page="equation-solver"] #root .wx-answer .ox-same-eq { background: var(--surface, #fff); color: var(--ink); }
+html[data-page="equation-solver"] #root .ox-end .wx-answer { margin-top: 0; }
+html[data-page="equation-solver"] #root .ox-end .wx-go { margin: 16px 0 0; }
+@media (max-width: 480px) {
+  html[data-page="equation-solver"] #root .ox-step { padding: 14px; }
+  html[data-page="equation-solver"] #root .ox-paper { padding-inline: 26px 14px; }
+  html[data-page="equation-solver"] #root .ox-row .ox-check { flex: 1 0 100%; }
+  html[data-page="equation-solver"] #root .ox-field { flex: 1 1 100%; margin: 0; }
+  html[data-page="equation-solver"] #root .ox-row input.ox-num { flex: 1 1 0; width: 0; }
+  html[data-page="equation-solver"] #root .ox-tile .ox-v { font-size: 1.25rem; }
+}
+
 /* Chapter 2's explanation, "what is an equation" (fixes board #90): src/topics/equation-solver/EqLesson.jsx */
 html[data-page="equation-solver"] #root .eqx-eq { display: inline-flex; align-items: center; gap: 0; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
 html[data-page="equation-solver"] #root .eqx-is { display: inline-block; margin: 0 .45em; font-weight: 800; color: var(--a-600, #0d9488); }

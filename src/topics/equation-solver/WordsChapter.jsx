@@ -5,6 +5,7 @@
    Styles: src/styles/topic-fixes.css (classes wx-*). */
 import React, { useRef, useState } from 'react';
 import { parse, check, storyDeck } from './words';
+import CheckTab from './CheckTab'; // tab "בדקו את הביטוי" (qtypes es-1-2-b)
 
 /* ── Math drawn left-to-right; a division is a stacked fraction (board #54) ── */
 const bare = (n) => (n.t === 'grp' ? n.a : n);
@@ -234,8 +235,9 @@ export default function WordsChapter() {
       <div className="sub-tabs">
         <button className={`sub-tab ${tab === 'learn' ? 'active' : ''}`} onClick={() => go('learn')}>הסבר ודוגמאות</button>
         <button className={`sub-tab ${tab === 'practice' ? 'active' : ''}`} onClick={() => go('practice')}>תרגול</button>
+        <button className={`sub-tab ${tab === 'check' ? 'active' : ''}`} onClick={() => go('check')}>בדקו את הביטוי</button>
       </div>
-      {tab === 'learn' ? <Lesson onStart={() => go('practice')} /> : <Practice />}
+      {tab === 'learn' ? <Lesson onStart={() => go('practice')} /> : tab === 'check' ? <CheckTab /> : <Practice />}
     </div>
   );
 }
