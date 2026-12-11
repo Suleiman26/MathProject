@@ -1,0 +1,163 @@
+/* "ממיינים ומכנסים" (qtypes es-2-2-d), chapter "2. כינוס איברים דומים" › "תרגול נוסף".
+   Component: src/topics/equation-solver/SortCollectTab.jsx (imported there only). Prefix srt-, every rule
+   scoped to the equation-solver page. The card, tag, feedback, buttons and banner are the chapter engine's
+   own (nw-*, src/topics/new/engine-css.js); this file draws the tray of term cards, the three boxes with
+   their live sums, the step strip and the one answer box.
+   The cards look like real cards (white, a thin line, a soft two-layer shadow, a light top edge) and all
+   have one width, so they wrap the same in any order: the tray keeps its first height while sorting.
+   Below 800px the three boxes sit one under the other. On phones (< 560px) each box is 88px high with a
+   32px title row, so at 320x568 the tray and all three box titles stay on screen through a whole 8-card sort. */
+@layer page {
+  html[data-page="equation-solver"] #root .srt-card { --srt-w: 64px; --srt-h: 46px; }
+
+  /* the tray: an invisible copy of all the cards (the ghost) holds its first height; the live cards sit on it */
+  html[data-page="equation-solver"] #root .srt-tray {
+    display: grid; margin-top: 14px; padding: 8px; border-radius: 16px;
+    background: color-mix(in srgb, var(--surface-3, #f2f1ee) 70%, #fff);
+    box-shadow: inset 0 0 0 1px var(--line), inset 0 2px 4px rgb(28 27 25 / .04);
+  }
+  html[data-page="equation-solver"] #root .srt-layer {
+    grid-area: 1 / 1; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start;
+    gap: 6px; min-width: 0; direction: ltr;
+  }
+  html[data-page="equation-solver"] #root .srt-ghost { visibility: hidden; pointer-events: none; }
+  html[data-page="equation-solver"] #root .srt-layer:has(> .srt-none) { align-content: center; }
+  html[data-page="equation-solver"] #root .srt-none {
+    direction: rtl; align-self: center; margin: auto; padding: 0 8px; text-align: center;
+    font-size: .95rem; font-weight: 500; line-height: 1.5; color: var(--ink-3);
+  }
+
+  /* a card */
+  html[data-page="equation-solver"] #root .srt-cd {
+    position: relative; flex: 0 0 auto; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+    width: var(--srt-w); height: var(--srt-h); margin: 0; padding: 0 4px; border: 1px solid var(--line); border-radius: 10px;
+    background: linear-gradient(#fff, #fcfcfb); color: var(--ink); font: inherit; font-size: 1.22rem; font-weight: 600; line-height: 1;
+    box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(28 27 25 / .06), 0 6px 14px -8px rgb(28 27 25 / .22);
+    cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+    transition: transform 160ms var(--ease-out, cubic-bezier(.22, 1, .36, 1)), box-shadow 160ms ease-out, border-color 160ms ease-out, background-color 160ms ease-out;
+  }
+  html[data-page="equation-solver"] #root .srt-cd .nw-m { white-space: nowrap; }
+  html[data-page="equation-solver"] #root .srt-cd.is-sel {
+    transform: translateY(-3px); border-color: var(--a-500);
+    box-shadow: 0 0 0 2px var(--a-500), 0 10px 18px -8px color-mix(in srgb, var(--a-700, #0f766e) 45%, transparent);
+  }
+  html[data-page="equation-solver"] #root .srt-cd.is-sel:active { transform: translateY(-3px) scale(.97); }
+  html[data-page="equation-solver"] #root .srt-cd:focus-visible { outline: 2px solid var(--a-600); outline-offset: 2px; }
+  /* the first wrong card after a check: a red ring (never the classes wrong / err) */
+  html[data-page="equation-solver"] #root .srt-cd.srt-miss {
+    border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2);
+    box-shadow: 0 0 0 2px var(--bad-500, #ef4444), 0 6px 14px -8px rgb(185 28 28 / .35);
+  }
+  html[data-page="equation-solver"] #root .srt-cd.is-lock { cursor: default; box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(28 27 25 / .06); }
+
+  /* the boxes */
+  html[data-page="equation-solver"] #root .srt-boxes { display: grid; gap: 8px; margin-top: 12px; }
+  html[data-page="equation-solver"] #root .srt-box {
+    display: flex; flex-direction: column; min-width: 0; min-height: 88px; box-sizing: border-box; padding: 0 10px 8px; border-radius: 16px;
+    background: color-mix(in srgb, var(--a-50) 80%, #fff);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-100) 80%, transparent);
+    -webkit-tap-highlight-color: transparent; transition: box-shadow 200ms ease-out, background-color 200ms ease-out;
+  }
+  /* a card is chosen: every box is a target (soft accent glow), the whole box answers the finger */
+  html[data-page="equation-solver"] #root .srt-boxes.is-target .srt-box {
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--a-500) 45%, transparent), 0 6px 16px -10px color-mix(in srgb, var(--a-600, #0d9488) 55%, transparent);
+  }
+  html[data-page="equation-solver"] #root .srt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; }
+  html[data-page="equation-solver"] #root .srt-put {
+    flex: 1 1 auto; min-width: 0; height: 32px; margin: 0; padding: 0; border: 0; border-radius: 8px; background: transparent; box-shadow: none;
+    display: flex; align-items: center; justify-content: flex-start; gap: .25em; text-align: start;
+    font: inherit; font-size: .92rem; font-weight: 600; line-height: 1.2; color: var(--ink-2); -webkit-tap-highlight-color: transparent;
+  }
+  html[data-page="equation-solver"] #root button.srt-put:not(:disabled):active { transform: none; }
+  html[data-page="equation-solver"] #root .srt-boxes.is-target button.srt-put { cursor: pointer; }
+  html[data-page="equation-solver"] #root .srt-put:focus-visible { outline: 2px solid var(--a-600); outline-offset: 2px; }
+  html[data-page="equation-solver"] #root .srt-put .nw-m { color: inherit; }
+  html[data-page="equation-solver"] #root .srt-res { flex: none; white-space: nowrap; font-size: 1.08rem; font-weight: 700; color: var(--a-800, #115e59); }
+  html[data-page="equation-solver"] #root .srt-res .nw-m { color: inherit; }
+  html[data-page="equation-solver"] #root .srt-res.is-q { color: var(--ink-2); }
+  html[data-page="equation-solver"] #root .srt-in {
+    flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 4px;
+    min-height: var(--srt-h); direction: ltr;
+  }
+  html[data-page="equation-solver"] #root .srt-op { flex: none; font-size: 1.1rem; font-weight: 600; color: var(--ink-3); }
+  html[data-page="equation-solver"] #root .srt-empty { direction: rtl; font-size: .88rem; color: var(--ink-3); }
+  html[data-page="equation-solver"] #root .srt-card.is-locked .srt-box { background: color-mix(in srgb, var(--a-50) 60%, #fff); }
+
+  /* the screen-reader line (polite): what happened to the card */
+  html[data-page="equation-solver"] #root .srt-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  html[data-page="equation-solver"] #root .srt-act { margin-top: 14px; }
+
+  /* step 1 finished: a slim strip (green = sorted right; grey = shown) */
+  html[data-page="equation-solver"] #root .srt-strip { margin-top: 14px; padding: 11px 16px; font-size: .98rem; font-weight: 600; line-height: 1.5; text-align: center; }
+  html[data-page="equation-solver"] #root .srt-ok { color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .srt-shown { background: var(--surface-2, #fafaf8); border-inline-start-color: var(--line-strong, #d6d3cc); box-shadow: var(--sh-1); color: var(--ink-2); }
+
+  /* step 2: the question, the one box, then the message and "בדיקה" (as the chapter's own practice) */
+  html[data-page="equation-solver"] #root .srt-q { margin: 18px 0 0; font-size: var(--q-ask, 1.05rem); line-height: 1.7; font-weight: 500; color: var(--ink); }
+  html[data-page="equation-solver"] #root .srt-eq {
+    display: flex; align-items: center; justify-content: center; margin-top: 12px; padding: 14px;
+    border-radius: 16px; background: color-mix(in srgb, var(--a-50) 75%, #fff); transition: background-color 200ms ease-out;
+  }
+  html[data-page="equation-solver"] #root .srt-eq.is-won { background: color-mix(in srgb, var(--ok-50) 70%, #fff); }
+  html[data-page="equation-solver"] #root .srt-in-box {
+    flex: 0 1 18em; min-width: 0; width: auto; height: 56px; padding: 0 12px; text-align: center; direction: ltr;
+    font: inherit; font-weight: 700; font-size: 1.3rem; letter-spacing: .02em; color: var(--ink);
+    background: #fff; border: 1.5px solid var(--line-strong); border-radius: 14px; outline: 0; box-shadow: 0 1px 2px rgb(28 27 25 / .05);
+    transition: border-color 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out;
+  }
+  html[data-page="equation-solver"] #root .srt-in-box::placeholder { font-weight: 500; font-size: 1rem; letter-spacing: 0; color: var(--ink-3); }
+  html[data-page="equation-solver"] #root .srt-in-box:focus { border-color: var(--a-500); box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .srt-in-box.ok { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .srt-act2 { margin-top: 14px; }
+  /* right after a shown sort: a quiet line, no feedback class (nothing is counted) */
+  html[data-page="equation-solver"] #root .srt-fin { margin: 14px 0 0; text-align: center; font-size: 1rem; font-weight: 700; color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .srt-win-ans { margin-top: 8px; font-size: 1.45rem; }
+
+  /* math inside a message flows as text, so a comma after it never starts the next line (the engine draws it
+     inline-block). !important: the engine's own rule is unlayered. */
+  html[data-page="equation-solver"] #root .srt-card :is(.fb, .nw-warn) .nw-m { display: inline !important; }
+
+  /* wide screens: the three boxes side by side (from 800px a box is 210px+ inside, so three cards and their
+     "+" stay on one line; narrower tablets keep the boxes one under the other) */
+  @media (min-width: 800px) {
+    html[data-page="equation-solver"] #root .srt-boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    html[data-page="equation-solver"] #root .srt-box { min-height: 104px; }
+    html[data-page="equation-solver"] #root .srt-in { gap: 6px 3px; }
+    html[data-page="equation-solver"] #root .srt-card { --srt-w: 56px; }
+    html[data-page="equation-solver"] #root .srt-cd { font-size: 1.14rem; }
+  }
+  /* phones: a little more width inside the card, and cards a touch narrower so 8 cards stay in two rows */
+  @media (max-width: 559px) {
+    html[data-page="equation-solver"] #root .srt-card { --srt-w: 58px; --srt-h: 44px; padding-inline: 12px; }
+    html[data-page="equation-solver"] #root .srt-cd { font-size: 1.14rem; }
+    html[data-page="equation-solver"] #root .srt-eq { padding: 12px 10px; }
+    html[data-page="equation-solver"] #root .srt-in-box { flex: 1 1 100%; font-size: 1.25rem; padding: 0 8px; }
+    /* "בדיקה" and "הצגת הפתרון" side by side (one row: room above the site keypad) */
+    html[data-page="equation-solver"] #root .srt-card .nw-actions { flex-wrap: nowrap; }
+    html[data-page="equation-solver"] #root .srt-card .nw-actions .btn { flex: 1 1 0 !important; min-width: 0 !important; max-width: none; padding-inline: 10px; }
+    /* the messages a little wider and tighter (the longest stays 4 lines at 320) */
+    html[data-page="equation-solver"] #root .srt-card .fb.err:not(:empty) { padding: 10px 12px; padding-inline-start: 38px; font-size: .95rem; }
+    html[data-page="equation-solver"] #root .srt-card .fb.err:not(:empty)::before { inset-inline-start: 11px; top: calc(10px + .75em - 10px); }
+    html[data-page="equation-solver"] #root .srt-card .nw-warn { padding: 9px 12px; font-size: .95rem; }
+    /* the site keypad open (step 2): the space above it is short, so the answer box, a 4-line message and
+       "הצגת הפתרון" all end above the keypad at 320x568 with the box below the top bar.
+       !important: the engine's margins / button heights are unlayered */
+    html.kp-open[data-page="equation-solver"] #root .srt-eq { margin-top: 8px; padding: 4px 6px; }
+    html.kp-open[data-page="equation-solver"] #root .srt-in-box { height: 48px; }
+    html.kp-open[data-page="equation-solver"] #root .srt-card :is(.fb, .nw-warn) { margin-top: 8px !important; }
+    html.kp-open[data-page="equation-solver"] #root .srt-card .nw-actions { margin-top: 8px !important; }
+    html.kp-open[data-page="equation-solver"] #root .srt-card .nw-actions .btn { min-height: 44px !important; }
+  }
+  @media (max-width: 359px) {
+    html[data-page="equation-solver"] #root .srt-card { --srt-w: 54px; }
+    html[data-page="equation-solver"] #root .srt-tray { padding: 6px; }
+    html[data-page="equation-solver"] #root .srt-box { padding-inline: 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root :is(.srt-cd, .srt-box, .srt-eq, .srt-in-box) { transition: none; }
+    html[data-page="equation-solver"] #root .srt-cd.is-sel { transform: none; }
+  }
+}
