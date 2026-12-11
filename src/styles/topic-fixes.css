@@ -184,6 +184,24 @@ html[data-page="equations-advanced"] .ea-sqrows label > span { min-width: 6.2em;
 html[data-page="equations-advanced"] .ea-sqrows .math-input { width: 190px; max-width: 52vw; }
 @keyframes ea-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { html[data-page="equations-advanced"] .ea-subst { animation: none; } }
+/* improve2 2026-12-11 (ch.5): the domain line, the bracket step that stays readable on a phone, the last "in the domain?" step */
+html[data-page="equations-advanced"] #root .ea-explain bdi { white-space: nowrap; }   /* "x ≠ 0" never breaks between lines */
+html[data-page="equations-advanced"] #root .ea-domline { text-align: center; font-size: .92rem; color: var(--ink-3, #555); margin-top: 6px; }
+html[data-page="equations-advanced"] #root .ea-domline bdi { font-weight: 700; color: var(--a-700, #3949ab); white-space: nowrap; }
+html[data-page="equations-advanced"] #root .ea-br { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 8px; margin: 10px 0; font-size: 17px; font-weight: 700; }
+html[data-page="equations-advanced"] #root .ea-br-g { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+html[data-page="equations-advanced"] #root .ea-br .ea-br-in { width: 54px; min-width: 0; padding: 4px; font-size: 18px; font-weight: 800; text-align: center; }
+html[data-page="equations-advanced"] #root .ea-br-op { color: var(--ink-3, #555); }
+html[data-page="equations-advanced"] #root .ea-br-eq { color: #c62828; font-size: 20px; margin-inline-end: 4px; }
+html[data-page="equations-advanced"] #root .ea-keep { display: grid; gap: 10px; max-width: 360px; margin: 10px auto 0; }
+html[data-page="equations-advanced"] #root .ea-keep-row { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 6px 6px 14px; padding-inline-start: 16px; border: 1px solid var(--line, #e5e7eb); border-radius: 16px; background: var(--surface, #fff); }
+html[data-page="equations-advanced"] #root .ea-keep-x { font-size: 20px; font-weight: 800; color: var(--a-800, #283593); white-space: nowrap; }
+html[data-page="equations-advanced"] #root .ea-keep-btns { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--a-50, #eef2ff); }
+html[data-page="equations-advanced"] #root .ea-keep-b { min-height: 40px; min-width: 0; padding: 0 16px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: .95rem; font-weight: 700; color: var(--ink-2, #374151); cursor: pointer; box-shadow: none; transition: background-color .15s, color .15s; }
+html[data-page="equations-advanced"] #root .ea-keep-b.on { background: var(--ok-500, #22c55e); color: #fff; }
+html[data-page="equations-advanced"] #root .ea-keep-b.is-out.on { background: var(--bad-500, #ef4444); }
 @media (max-width: 640px) {
   html[data-page="equations-advanced"] .sm-examples { grid-template-columns: minmax(0, 1fr); }
   html[data-page="equations-advanced"] .ltr-m { white-space: normal; }

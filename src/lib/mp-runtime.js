@@ -477,7 +477,7 @@ export function initRuntime() {
   /* ── Decorations that follow the page (display only) ───────────────────
      - .mp-check on the button that checks an answer (filled accent in mp.css)
      - data-mp-lead on feedback lines whose own text starts with ✓ / ✗
-     - long lesson panels fold on phones behind an "עוד" button
+     - long lesson panels fold on phones behind an "עוד" button (not a panel marked data-mp-nofold)
      - answer-box colours drop when the value changed (new exercise)
      Runs once per frame at most, after the page changed. */
   var CHECK_BTN = /בדוק|בדיקה|בדקו|אישור|^אשר|✓/;
@@ -529,7 +529,8 @@ export function initRuntime() {
       if (p.parentElement && p.parentElement.closest(PANELS)) continue; // a panel inside a panel
       var folded = p.classList.contains("mp-fold");
       var ctl = p.querySelector("button:not(.mp-more), input, select, textarea, a[href]");
-      if (!on || ctl) { if (folded) unfold(p); continue; }
+      // data-mp-nofold: a short explanation whose worked example IS the lesson (equations-advanced ch.4–5)
+      if (!on || ctl || p.hasAttribute("data-mp-nofold")) { if (folded) unfold(p); continue; }
       if (folded) {
         var more = p.querySelector(":scope > .mp-more");
         if (!more) { unfold(p); folded = false; }
