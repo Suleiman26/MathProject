@@ -2143,6 +2143,7 @@ html[data-page="equations-advanced"] #root .fr-n {
   flex: none; width: 1.55em; height: 1.55em; border-radius: 50%; display: inline-grid; place-items: center;
   background: var(--a-600, #3949ab); color: #fff; font-size: .8em; font-weight: 800;
 }
+html[data-page="equations-advanced"] #root .fr-line > span:not(.fr-n) { flex: 1 1 12em; min-width: 0; }
 html[data-page="equations-advanced"] #root .fr-m { font-weight: 700; color: var(--a-800, #1a237e); white-space: nowrap; }
 html[data-page="equations-advanced"] #root .fr-da { text-align: center; font-size: 1.2rem; font-weight: 700; color: var(--a-800, #1a237e); margin: 4px 0; }
 html[data-page="equations-advanced"] #root .fr-res {
