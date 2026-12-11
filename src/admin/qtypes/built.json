@@ -4,8 +4,8 @@
   {
    "id": "es-1-2-b",
    "date": "2026-12-11",
-   "tab": "בדקו את הביטוי",
-   "href": "/topics/equation-solver?ch=1.%20%D7%91%D7%99%D7%98%D7%95%D7%99%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99",
+   "tab": "תרגול נוסף › בדקו את הביטוי",
+   "href": "/topics/equation-solver?ch=1.%20%D7%91%D7%99%D7%98%D7%95%D7%99%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=check",
    "type": "בדקו את הביטוי של עומר",
    "desc": "20 סיפורים. מציבים מספר בסיפור ובביטוי של עומר, מחליטים אם צדק, ואם טעה כותבים ביטוי נכון (נבדק לפי ערך, כל צורה נכונה מתקבלת). עומר צודק בערך 1 מכל 4.",
    "answer": [
@@ -15,6 +15,21 @@
    ],
    "level": "mid",
    "ref": "src/topics/equation-solver/CheckTab.jsx, checkExpr.js"
+  },
+  {
+   "id": "es-1-2-c",
+   "date": "2026-12-11",
+   "tab": "תרגול נוסף › גפרורים",
+   "href": "/topics/equation-solver?ch=1.%20%D7%91%D7%99%D7%98%D7%95%D7%99%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=matchsticks",
+   "type": "חוקיות בגפרורים",
+   "desc": "8 תבניות גפרורים (משולשים, ריבועים, שורת ריבועים, בתים, משושים ועוד). שלושה שלבים: כמה גפרורים בשלב 4, בשלב רחוק (10–25), וכלל עם n (נבדק לפי ערך, כל צורה נכונה מתקבלת).",
+   "answer": [
+    "type-number",
+    "type-number",
+    "type-expr"
+   ],
+   "level": "mid",
+   "ref": "src/topics/equation-solver/PatternsTab.jsx, patterns.js"
   }
  ]
 }

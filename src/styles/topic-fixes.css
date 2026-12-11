@@ -562,25 +562,6 @@ html[data-page="equation-solver"] #root .mx-v .ox-u, html[data-page="equation-so
 @media (prefers-reduced-motion: reduce) {
   html[data-page="equation-solver"] #root .mx-new, html[data-page="equation-solver"] #root .mx-fact { animation: none; }
 }
-/* Tab "תרגול נוסף" (all the chapter's extra question types): src/topics/equation-solver/MoreTab.jsx.
-   A segmented row of chips; a white pill slides under the chosen one. */
-html[data-page="equation-solver"] #root .mt-bar { display: flex; justify-content: center; margin: -4px 0 16px; }
-html[data-page="equation-solver"] #root .mt-row { position: relative; display: inline-flex; flex-wrap: wrap; justify-content: center; max-width: 100%; box-sizing: border-box; padding: 4px; gap: 2px; border-radius: 24px; background: color-mix(in srgb, var(--a-50, #f0fdfa) 70%, var(--surface-3, #f2f1ee)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-500, #14b8a6) 16%, transparent); }
-/* phones: 3+ chips sit in two even columns (2 + 2, never 3 + 1 with an orphan) */
-@media (max-width: 420px) {
-  html[data-page="equation-solver"] #root .mt-row.is-many { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
-  html[data-page="equation-solver"] #root .mt-row.is-many .mt-chip { padding-inline: 10px; }
-}
-html[data-page="equation-solver"] #root .mt-thumb { position: absolute; top: 0; left: 0; border-radius: var(--r-pill, 999px); background: var(--surface, #fff); box-shadow: 0 1px 2px rgb(28 27 25 / .08), 0 4px 12px -4px color-mix(in srgb, var(--a-700, #0f766e) 28%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--a-500, #14b8a6) 30%, transparent); transition: transform 280ms var(--ease-out, cubic-bezier(.22, 1, .36, 1)), width 280ms var(--ease-out, cubic-bezier(.22, 1, .36, 1)), height 280ms var(--ease-out, cubic-bezier(.22, 1, .36, 1)); pointer-events: none; }
-html[data-page="equation-solver"] #root .mt-chip { position: relative; z-index: 1; flex: 0 0 auto; min-height: 40px; padding: 8px 16px; border: 0; border-radius: var(--r-pill, 999px); background: transparent; box-shadow: none; color: var(--ink-2); font: inherit; font-size: .92rem; font-weight: 600; line-height: 1.2; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color 200ms ease; }
-html[data-page="equation-solver"] #root .mt-chip.active { color: var(--a-800, #115e59); font-weight: 700; }
-html[data-page="equation-solver"] #root .mt-chip:focus-visible { outline: 2px solid var(--a-600, #0d9488); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) {
-  html[data-page="equation-solver"] #root .mt-chip:not(.active):hover { color: var(--ink); }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-page="equation-solver"] #root .mt-thumb { transition: none; }
-}
 /* the chapter's three tabs stay on one line, also on a 320px phone */
 @media (max-width: 420px) {
   html[data-page="equation-solver"] #root .wx > .sub-tabs { flex-wrap: nowrap; gap: 5px; }

@@ -6,10 +6,10 @@
    Link to one type: ?ch=<chapter>&sub=תרגול נוסף&type=<id> (TopicView opens the chapter and the tab,
    this reads type= once and then removes it from the address).
    On a narrow screen the chips wrap to a second line (never a hidden sideways scroll); with one type
-   there is no chip row at all. Switching type mounts the new exercise fresh, so no feedback of the
+   the chip row is hidden but stays in the page, so the stats name the type from day one. Switching type mounts the new exercise fresh, so no feedback of the
    other type stays on the page.
    The active chip has the class "mt-chip active"; mp-runtime adds its label to the answer stats
-   ("1. ביטוי אלגברי › תרגול נוסף › גפרורים"). Styles: src/styles/topic-fixes.css (classes mt-*). */
+   ("1. ביטוי אלגברי › תרגול נוסף › גפרורים"). Styles: src/styles/moretab.css (classes mt-*, loaded on every topic page). */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 export default function MoreTab({ types, active, onPick }) {
@@ -60,10 +60,10 @@ export default function MoreTab({ types, active, onPick }) {
   }
 
   const Comp = current.Comp;
-  if (types.length < 2) return <Comp />; // one type only: no chip row
+  const one = types.length < 2; // one type only: the row is hidden (kept for the stats label)
   return (
     <>
-      <div className="mt-bar">
+      <div className="mt-bar" hidden={one}>
         <div className={`mt-row${types.length > 2 ? ' is-many' : ''}`} role="tablist" aria-label="סוג התרגיל" ref={row} onKeyDown={keys}>
           {thumb && <span className="mt-thumb" aria-hidden="true" style={{ transform: `translate(${thumb.x}px, ${thumb.y}px)`, width: thumb.w, height: thumb.h }} />}
           {types.map((t) => (

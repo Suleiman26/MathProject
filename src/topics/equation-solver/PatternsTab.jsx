@@ -1,6 +1,6 @@
 'use client';
 /* "גפרורים" (qtypes es-1-2-c, "חוקיות בגפרורים"): the second chip of tab "תרגול נוסף" in chapter
-   "1. ביטוי אלגברי" (MoreTab.jsx; link ?ch=1. ביטוי אלגברי&sub=תרגול נוסף&type=matchsticks).
+   "1. ביטוי אלגברי" (src/components/MoreTab.jsx; link ?ch=1. ביטוי אלגברי&sub=תרגול נוסף&type=matchsticks).
    Stages 1–3 of a matchstick pattern are drawn (no numbers). Step by step:
    א. how many sticks for the next shape (stage 4) → stage 4 is drawn, its new sticks lit for a moment,
    ב. how many for a far stage, ג. an expression in n, checked by value (any equivalent form).

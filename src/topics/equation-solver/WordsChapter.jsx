@@ -5,7 +5,7 @@
    Styles: src/styles/topic-fixes.css (classes wx-*). */
 import React, { useRef, useState } from 'react';
 import { parse, check, storyDeck } from './words';
-import MoreTab from './MoreTab'; // tab "תרגול נוסף": the chapter's extra question types, one chip each
+import MoreTab from '../../components/MoreTab'; // tab "תרגול נוסף": the chapter's extra question types, one chip each
 import CheckTab from './CheckTab'; // "בדקו את הביטוי" (qtypes es-1-2-b)
 import PatternsTab from './PatternsTab'; // "גפרורים" (qtypes es-1-2-c)
 
