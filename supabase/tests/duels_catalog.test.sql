@@ -49,6 +49,7 @@ insert into t_allow values
   ('admin_qtype_idea_add(tok uuid, topic text, chapter text, sub text, body text, author text)'),
   ('admin_qtype_idea_set(tok uuid, idea_id bigint, picked boolean, body text)'),
   ('admin_qtype_idea_delete(tok uuid, idea_id bigint)'),
+  ('admin_qtype_decide(tok uuid, sid text, decision text, note text, author text)'),
   ('admin_fix_comment(tok uuid, item_id bigint, author text, body text, new_status text, has_files boolean)'),
   ('admin_fix_delete(tok uuid, item_id bigint)'),
   ('admin_fix_edit(tok uuid, item_id bigint, topic text, section text, body text)'),
