@@ -13,6 +13,7 @@ import TwoLettersTab from './TwoLettersTab';
 import CoefTab from './CoefTab';
 import RightOrNotTab from './RightOrNotTab';
 import SortCollectTab from './SortCollectTab';
+import TilesTab from './TilesTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
@@ -21,6 +22,7 @@ const MORE = {
     { id: 'coef', label: 'מה המקדם?', Comp: CoefTab },
     { id: 'right-or-not', label: 'כינוס נכון או לא?', Comp: RightOrNotTab },
     { id: 'sort', label: 'ממיינים ומכנסים', Comp: SortCollectTab },
+    { id: 'tiles', label: 'אריחים', Comp: TilesTab },
   ],
 };
 

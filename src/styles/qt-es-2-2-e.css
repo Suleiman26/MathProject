@@ -1,0 +1,152 @@
+/* "אריחים שמבטלים זה את זה" (qtypes es-2-2-e), chapter "2. כינוס איברים דומים" › "תרגול נוסף", chip "אריחים".
+   Component: src/topics/equation-solver/TilesTab.jsx (imported there only). Prefix til-, every rule scoped to
+   the equation-solver page. The card, tag, feedback, buttons and banner are the chapter engine's own (nw-*,
+   src/topics/new/engine-css.js); this file draws the board of algebra tiles, the step strip and the answer box.
+   The tiles look like real algebra tiles (matte plastic: a light top edge, a darker bottom edge, a soft drop
+   shadow, a faint vertical gradient). Positive = light (x in the topic colour, 1 in amber) with a dark label;
+   negative = deep red with a white label: every label is 4.5:1 or more, and the sign is always printed.
+   x tiles stand in a row; unit tiles stack two high, so every group is as tall as one x tile. A cancelled tile
+   leaves a dashed ghost in its place (nothing moves under the finger). */
+@layer page {
+  html[data-page="equation-solver"] #root .til-card { --til-u: 44px; --til-gap: 6px; }
+
+  /* the expression: one line, centred, never wraps (the longest has 21 characters) */
+  html[data-page="equation-solver"] #root .til-q {
+    margin: 10px 0 0; text-align: center; white-space: nowrap; font-size: 1.5rem; font-weight: 600; line-height: 1.3; color: var(--ink);
+  }
+
+  /* the board: one group per term, in the expression's order */
+  html[data-page="equation-solver"] #root .til-board {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 10px;
+    margin: 14px -4px 0; padding: 14px 4px 10px; border-radius: 18px; direction: ltr;
+    background: color-mix(in srgb, var(--surface-3, #f2f1ee) 60%, #fff);
+    box-shadow: inset 0 0 0 1px var(--line), inset 0 2px 5px rgb(28 27 25 / .05);
+  }
+  html[data-page="equation-solver"] #root .til-grp { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+  html[data-page="equation-solver"] #root .til-tiles {
+    display: grid; grid-template-rows: repeat(2, var(--til-u)); grid-auto-columns: var(--til-u); gap: var(--til-gap);
+  }
+  html[data-page="equation-solver"] #root .til-lab { font-size: .88rem; font-weight: 600; line-height: 1.2; color: var(--ink-2); white-space: nowrap; }
+  /* !important: the engine's math colours are unlayered (the letter would be teal on a teal tile) */
+  html[data-page="equation-solver"] #root :is(.til-lab, .til-t) :is(.nw-m, .nw-v) { color: inherit !important; }
+
+  /* a tile */
+  html[data-page="equation-solver"] #root .til-t {
+    --til-hi: rgb(255 255 255 / .45);
+    position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+    width: var(--til-u); height: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 9px;
+    font: inherit; font-size: 1.08rem; font-weight: 700; line-height: 1;
+    box-shadow: inset 0 1px 0 var(--til-hi), inset 0 -3px 0 rgb(0 0 0 / .14), 0 1px 1px rgb(0 0 0 / .12), 0 4px 8px -4px rgb(0 0 0 / .25);
+    cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none;
+    transition: transform 160ms var(--ease-out, cubic-bezier(.22, 1, .36, 1)), box-shadow 160ms ease-out;
+  }
+  html[data-page="equation-solver"] #root .til-t.is-x.is-pos { background: linear-gradient(var(--a-300), var(--a-500)); color: var(--ink); }
+  html[data-page="equation-solver"] #root .til-t.is-u.is-pos { background: linear-gradient(#fbbf24, #f59e0b); color: var(--ink); }
+  html[data-page="equation-solver"] #root .til-t.is-neg { --til-hi: rgb(255 255 255 / .28); background: linear-gradient(#dc2626, #b91c1c); color: #fff; }
+  html[data-page="equation-solver"] #root button.til-t:not(:disabled):active { transform: translateY(1px) scale(.97); }
+  /* chosen: it lifts, with a white and an accent ring and a bigger shadow */
+  html[data-page="equation-solver"] #root .til-t.is-sel {
+    z-index: 1; transform: translateY(-4px);
+    box-shadow: inset 0 1px 0 var(--til-hi), inset 0 -3px 0 rgb(0 0 0 / .14), 0 0 0 2px #fff, 0 0 0 4.5px var(--a-700, #0f766e), 0 12px 18px -8px rgb(0 0 0 / .4);
+  }
+  html[data-page="equation-solver"] #root button.til-t.is-sel:not(:disabled):active { transform: translateY(-4px) scale(.97); }
+  html[data-page="equation-solver"] #root .til-t:focus-visible { outline: 2.5px solid var(--a-700, #0f766e); outline-offset: 3px; }
+  html[data-page="equation-solver"] #root .til-t.is-lock { cursor: default; }
+  /* a cancelled pair: a brief white flash, then it shrinks and fades (~240ms) */
+  html[data-page="equation-solver"] #root .til-t.is-go { pointer-events: none; animation: til-go 240ms cubic-bezier(.4, 0, .7, .2) forwards; }
+  @keyframes til-go {
+    0% { transform: scale(1); opacity: 1; filter: brightness(1); }
+    30% { transform: scale(1.06); opacity: 1; filter: brightness(1.9) saturate(.4); }
+    100% { transform: scale(.3); opacity: 0; filter: brightness(1.4); }
+  }
+  /* its ghost: a dashed outline in its place, no label */
+  html[data-page="equation-solver"] #root .til-ghost {
+    box-sizing: border-box; width: var(--til-u); height: 100%; border-radius: 9px;
+    border: 1.5px dashed color-mix(in srgb, var(--ink-3) 55%, transparent); background: rgb(255 255 255 / .5);
+  }
+
+  /* the count, on the board's floor (and the one live region) */
+  html[data-page="equation-solver"] #root .til-left { flex: 1 0 100%; margin: 0; direction: rtl; text-align: center; font-size: .88rem; font-weight: 500; line-height: 1.3; color: var(--ink-2); }
+  html[data-page="equation-solver"] #root .til-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* step 1's message slot: it sticks to the bottom of the window (above the tiles), so a warning is always seen
+     and the page never scrolls for it */
+  html[data-page="equation-solver"] #root .til-slot { position: sticky; bottom: 8px; z-index: 3; }
+  html[data-page="equation-solver"] #root .til-slot > :is(.fb, .nw-warn) { box-shadow: 0 10px 24px -12px rgb(28 27 25 / .35); }
+  html[data-page="equation-solver"] #root .til-act { margin-top: 14px; }
+
+  /* math inside a message flows as text (the engine draws it inline-block). !important: its rule is unlayered. */
+  html[data-page="equation-solver"] #root .til-card :is(.fb, .nw-warn, .til-strip) .nw-m { display: inline !important; }
+
+  /* step 1 finished: a slim strip (green = done right; grey = shown) */
+  html[data-page="equation-solver"] #root .til-strip { margin-top: 14px; padding: 11px 16px; font-size: .98rem; font-weight: 600; line-height: 1.6; text-align: center; }
+  html[data-page="equation-solver"] #root .til-ok { color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .til-ok .nw-m { color: inherit; }
+  html[data-page="equation-solver"] #root .til-shown { background: var(--surface-2, #fafaf8); border-inline-start-color: var(--line-strong, #d6d3cc); box-shadow: var(--sh-1); color: var(--ink-2); }
+
+  /* step 2: the question, the one box, then the message and "בדיקה" (as the chapter's own practice) */
+  html[data-page="equation-solver"] #root .til-q2 { margin: 18px 0 0; font-size: var(--q-ask, 1.05rem); line-height: 1.7; font-weight: 500; color: var(--ink); }
+  html[data-page="equation-solver"] #root .til-eq {
+    display: flex; align-items: center; justify-content: center; margin-top: 12px; padding: 14px;
+    border-radius: 16px; background: color-mix(in srgb, var(--a-50) 75%, #fff); transition: background-color 200ms ease-out;
+  }
+  html[data-page="equation-solver"] #root .til-eq.is-won { background: color-mix(in srgb, var(--ok-50) 70%, #fff); }
+  html[data-page="equation-solver"] #root .til-in {
+    flex: 0 1 16em; min-width: 0; width: auto; height: 56px; padding: 0 12px; text-align: center; direction: ltr;
+    font: inherit; font-weight: 700; font-size: 1.3rem; letter-spacing: .02em; color: var(--ink);
+    background: #fff; border: 1.5px solid var(--line-strong); border-radius: 14px; outline: 0; box-shadow: 0 1px 2px rgb(28 27 25 / .05);
+    transition: border-color 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out;
+  }
+  html[data-page="equation-solver"] #root .til-in::placeholder { font-weight: 500; font-size: 1rem; letter-spacing: 0; color: var(--ink-3); }
+  html[data-page="equation-solver"] #root .til-in:focus { border-color: var(--a-500); box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .til-in.ok { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .til-act2 { margin-top: 14px; }
+  /* right after a shown step 1: a quiet line, no feedback class (nothing is counted) */
+  html[data-page="equation-solver"] #root .til-fin { margin: 14px 0 0; text-align: center; font-size: 1rem; font-weight: 700; color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .til-win-ans { margin-top: 8px; font-size: 1.45rem; }
+
+  /* computers and tablets: bigger tiles, one row */
+  @media (min-width: 768px) {
+    html[data-page="equation-solver"] #root .til-card { --til-u: 52px; --til-gap: 8px; }
+    html[data-page="equation-solver"] #root .til-t { font-size: 1.2rem; }
+    html[data-page="equation-solver"] #root .til-board { gap: 14px; padding: 18px 10px 12px; margin-inline: 0; }
+  }
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+    html[data-page="equation-solver"] #root button.til-t:not(.is-sel):hover { transform: translateY(-2px); }
+  }
+  /* phones: a little more width inside the card (the board is 256px+ wide at 320) and a tighter top */
+  @media (max-width: 559px) {
+    html[data-page="equation-solver"] #root .til-card { padding-inline: 12px; }
+    /* !important: the engine's own margins and line height are unlayered */
+    html[data-page="equation-solver"] #root .til-card .nw-top { margin-bottom: 8px !important; }
+    html[data-page="equation-solver"] #root .til-ask { line-height: 1.6 !important; }
+    html[data-page="equation-solver"] #root .til-q { font-size: 1.3rem; margin-top: 2px; }
+    html[data-page="equation-solver"] #root .til-board { margin-top: 8px; padding: 9px 3px 5px; row-gap: 8px; }
+    html[data-page="equation-solver"] #root .til-grp { gap: 2px; }
+    html[data-page="equation-solver"] #root .til-lab { font-size: .82rem; }
+    html[data-page="equation-solver"] #root .til-left { margin-top: -3px; font-size: .84rem; }
+    html[data-page="equation-solver"] #root .til-act .btn { min-height: 48px !important; }
+    html[data-page="equation-solver"] #root .til-act { margin-top: 10px; }
+    html[data-page="equation-solver"] #root .til-eq { padding: 12px 10px; }
+    html[data-page="equation-solver"] #root .til-in { flex: 1 1 100%; font-size: 1.25rem; padding: 0 8px; }
+    /* "בדיקה" and "הצגת הפתרון" side by side (one row: room above the site keypad) */
+    html[data-page="equation-solver"] #root .til-card .nw-actions { flex-wrap: nowrap; }
+    html[data-page="equation-solver"] #root .til-card .nw-actions .btn { flex: 1 1 0 !important; min-width: 0 !important; max-width: none; padding-inline: 10px; }
+    html[data-page="equation-solver"] #root .til-card .fb.err:not(:empty) { padding: 10px 12px; padding-inline-start: 38px; font-size: .95rem; }
+    html[data-page="equation-solver"] #root .til-card .fb.err:not(:empty)::before { inset-inline-start: 11px; top: calc(10px + .75em - 10px); }
+    html[data-page="equation-solver"] #root .til-card .nw-warn { padding: 9px 12px; font-size: .95rem; }
+    /* the site keypad open (step 2): the answer box, a message and "הצגת הפתרון" end above the keypad at 320x568
+       with the box below the top bar. !important: the engine's margins / button heights are unlayered */
+    html.kp-open[data-page="equation-solver"] #root .til-eq { margin-top: 8px; padding: 4px 6px; }
+    html.kp-open[data-page="equation-solver"] #root .til-in { height: 48px; }
+    html.kp-open[data-page="equation-solver"] #root .til-two :is(.fb, .nw-warn) { margin-top: 8px !important; }
+    html.kp-open[data-page="equation-solver"] #root .til-two .nw-actions { margin-top: 8px !important; }
+    html.kp-open[data-page="equation-solver"] #root .til-two .nw-actions .btn { min-height: 44px !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root :is(.til-t, .til-eq, .til-in) { transition: none; }
+    html[data-page="equation-solver"] #root .til-t.is-sel { transform: none; }
+    html[data-page="equation-solver"] #root .til-t.is-go { animation: none; opacity: 0; }
+  }
+}
