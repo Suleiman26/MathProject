@@ -256,11 +256,11 @@ export function checkFar(input, ex, tries = 0) {
   else if (f.c && same(v, f.k * m + f1)) why = `בדקו את ההתחלה: בשלב 1 יש ${f1} גפרורים, ומשם מוסיפים ${f.k} רק ${m - 1} פעמים.`;
   if (why) return { ok: false, msg: why };
   if (!f.c) { // the separate families (never asked by stage)
-    if (tries < 1) return { ok: false, msg: `לכל ${f.one} יש ${f.k} גפרורים משלו. כמה גפרורים יש ב-${m} ${f.noun}?` };
+    if (tries < 2) return { ok: false, msg: `לכל ${f.one} יש ${f.k} גפרורים משלו. כמה גפרורים יש ב-${m} ${f.noun}?` };
     return { ok: false, msg: `${m} ${f.noun}, ולכל אחד ${f.k} גפרורים: [[${m}·${f.k}]].` };
   }
-  const upTo = f.byStage ? `עד שלב ${m}` : `עד ${m} ${f.noun}`;
-  if (tries < 1) return { ok: false, msg: `בשלב 1 יש ${f1} גפרורים, ובכל שלב נוספים ${f.k}. כמה פעמים מוסיפים ${f.k} ${upTo}?` };
+  const upTo = f.byStage ? `כדי להגיע לשלב ${m}` : `כדי להגיע ל-${m} ${f.noun}`;
+  if (tries < 2) return { ok: false, msg: `בשלב 1 יש ${f1} גפרורים, ובכל שלב נוספים ${f.k}. כמה פעמים מוסיפים ${f.k} ${upTo}?` };
   return { ok: false, msg: `בשלב 1 יש ${f1} גפרורים. ${upTo} מוסיפים ${f.k} עוד ${m - 1} פעמים: [[${f1}+${f.k}·${m - 1}]].` };
 }
 

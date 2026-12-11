@@ -195,7 +195,7 @@ test("number steps: right, wrong with the counts first, commas and a real minus,
   assert.match(checkFar(String(4 * m), ex).msg, /חולקים גפרור אחד/);
   assert.match(checkFar(String(m + 3), ex).msg, /שוב ושוב/);
   assert.match(checkFar(String(ex.fam.f(m - 1)), ex).msg, new RegExp(`בשביל ${m - 1} ריבועים`));
-  assert.match(checkFar("1", ex, 1).msg, /\[\[4\+3·\d+\]\]/);
+  assert.doesNotMatch(checkFar("1", ex, 1).msg, /\[\[/); assert.match(checkFar("1", ex, 2).msg, /\[\[4\+3·\d+\]\]/); // full calculation only from the 3rd try (advisor)
   assert.equal(checkFar("1,0", ex).ok, false);
   // a comma in a big number and a real minus sign are read as numbers
   const big = { ...ex, farVal: 1300 };
