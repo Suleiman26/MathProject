@@ -2261,6 +2261,12 @@
       "old": "  </div>;\n}\n\n/* ═══════════════════════════════════════\n   CHAPTER 4 — Square Roots\n",
       "new": "    </>}\n  </div>;\n}\n\n/* ═══════════════════════════════════════\n   CHAPTER 4 — Square Roots\n",
       "count": 1
+    },
+    {
+      "why": "qtypes pr-1-1-b: tab תרגול נוסף in ch. 1",
+      "old": "    </div>\n    {sub===0?<BaseExp key=\"be\"/>:<Ch1Calc key=\"calc\"/>}\n",
+      "new": "      <button className={`sub-btn ${sub===2?'active':''}`} onClick={()=>setSub(2)}>תרגול נוסף</button>\n    </div>\n    {sub===0?<BaseExp key=\"be\"/>:sub===1?<Ch1Calc key=\"calc\"/>:<Ch1More key=\"more\"/>}\n",
+      "count": 1
     }
   ],
   "equations-advanced": [

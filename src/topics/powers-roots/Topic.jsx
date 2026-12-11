@@ -7,6 +7,8 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // The root sign that covers everything under it (fixes board #65).
 import { Root, RootText } from '@/components/Root';
+// Tab "תרגול נוסף" of chapter 1 (qtypes pr-1-1-b): ./more.jsx
+import { Ch1More } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useRef,useCallback,useMemo}=React;
@@ -129,8 +131,9 @@ function Ch1(){
     </div>
     <div className="sub-btns">
       {['זיהוי בסיס ומעריך','חישוב חזקה'].map((l,i)=><button key={i} className={`sub-btn ${sub===i?'active':''}`} onClick={()=>setSub(i)}>{String.fromCharCode(1488+i)}. {l}</button>)}
+      <button className={`sub-btn ${sub===2?'active':''}`} onClick={()=>setSub(2)}>תרגול נוסף</button>
     </div>
-    {sub===0?<BaseExp key="be"/>:<Ch1Calc key="calc"/>}
+    {sub===0?<BaseExp key="be"/>:sub===1?<Ch1Calc key="calc"/>:<Ch1More key="more"/>}
   </div>;
 }
 

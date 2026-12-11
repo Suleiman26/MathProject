@@ -1,0 +1,81 @@
+/* "מי הבסיס? סוגריים ומינוס" (qtypes pr-1-1-b): src/topics/powers-roots/BaseSign.jsx.
+   Tab "תרגול נוסף" of chapter "1. הבנת חזקות". Prefix prb-. Display only, powers-roots page only.
+   The legacy CSS of this topic sets input{width:70px} (55px under 500px), so the boxes get an explicit width. */
+@layer page {
+  /* math inside text (Rich / M from src/topics/new/rich.jsx; the engine CSS is not loaded here).
+     No colour of its own: it takes the colour of the line it sits in (white-on-green safe in the banner). */
+  html[data-page="powers-roots"] .prb .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] .prb .nw-m sup { font-size: .68em; line-height: 0; vertical-align: .75em; margin-inline-start: 1px; }
+
+  /* intro card */
+  html[data-page="powers-roots"] .prb-card { scroll-margin-top: 84px; }
+  html[data-page="powers-roots"] .prb-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .prb-tag { border: 0; padding: 0; margin: 0; }
+  html[data-page="powers-roots"] .prb-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] .prb-intro { margin: 0; line-height: 1.6; color: var(--ink-2, #44423d); }
+
+  /* the two cards: side by side on wide screens (compare at a glance), one under the other on phones */
+  html[data-page="powers-roots"] .prb-pair { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+  @media (min-width: 640px) { html[data-page="powers-roots"] .prb-pair { grid-template-columns: 1fr 1fr; } }
+  html[data-page="powers-roots"] .prb-slot { min-width: 0; scroll-margin-top: 84px; scroll-margin-bottom: 24px; }
+  html[data-page="powers-roots"] #root .prb-step { margin-top: 0; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+  html[data-page="powers-roots"] .prb-label { margin-bottom: 8px; }
+
+  /* the expression, big; both cards the same size and colour until a right answer */
+  html[data-page="powers-roots"] #root .prb-eq { margin: 4px 0 14px; padding: 18px 8px; font-size: clamp(2.2rem, 10vw, 2.8rem); line-height: 1.1; font-weight: 700; overflow: visible; }
+  html[data-page="powers-roots"] .prb-x { display: inline-flex; align-items: baseline; direction: ltr; unicode-bidi: isolate; white-space: nowrap; font-variant-numeric: lining-nums; }
+  /* the exponent sits high and close to what it belongs to: after ")" in (−3)², after "3" in (−3²) */
+  html[data-page="powers-roots"] #root .prb-x sup { font-size: .55em; line-height: 0; vertical-align: 0; position: relative; top: -.85em; margin-inline: .03em 0; }
+  html[data-page="powers-roots"] .prb-b, html[data-page="powers-roots"] .prb-m { display: inline-block; padding: 0; border-radius: .22em; transition: background-color 320ms var(--ease-out, ease), color 320ms var(--ease-out, ease), box-shadow 320ms var(--ease-out, ease); }
+  /* after a right answer: the base gets a soft tint, what is not the base greys */
+  html[data-page="powers-roots"] .prb-eq.is-on .prb-b { background: color-mix(in srgb, var(--a-500, #8b5cf6) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--a-500, #8b5cf6) 38%, transparent); color: var(--a-800, #5b21b6); padding: 0 .1em; margin: 0 -.1em; }
+  html[data-page="powers-roots"] .prb-eq.is-on .prb-m { color: var(--ink-3, #8a877f); }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] :is(.prb-b, .prb-m) { transition: none; } }
+
+  /* the two boxes, base on the right (first in reading order), value on the left */
+  html[data-page="powers-roots"] .prb-ask { margin-top: auto; }
+  html[data-page="powers-roots"] .prb-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; direction: rtl; }
+  html[data-page="powers-roots"] .prb-field { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  html[data-page="powers-roots"] .prb-fl { font-size: .85rem; font-weight: 700; color: var(--ink-2, #44423d); }
+  html[data-page="powers-roots"] #root .prb-in { width: 120px; min-width: 0; max-width: 40vw; direction: ltr; text-align: center; }
+  html[data-page="powers-roots"] #root .prb-in:disabled { background: var(--surface-3, #f2f1ee); border-color: var(--line, #e7e5e0); cursor: not-allowed; }
+  html[data-page="powers-roots"] #root .prb-in.ok { --mp-in-b: var(--ok-500, #22c55e); background: var(--ok-50, #f0fdf4); }
+  html[data-page="powers-roots"] #root .prb-in.bad { --mp-in-b: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); }
+  html[data-page="powers-roots"] #root .prb-in.bad { animation: prb-shake 300ms ease; }
+  @keyframes prb-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .prb-in.bad { animation: none; } }
+  html[data-page="powers-roots"] .prb-go { display: flex; justify-content: center; margin-top: 12px; }
+  html[data-page="powers-roots"] #root .prb-check { min-width: 140px; }
+  html[data-page="powers-roots"] #root .prb-fb, html[data-page="powers-roots"] #root .prb-warn { margin-top: 12px; line-height: 1.6; text-align: center; }
+  html[data-page="powers-roots"] #root .prb-show { display: block; margin: 10px auto 0; background: transparent; border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); }
+
+  /* card 2 before card 1 is solved: the expression stays readable, the boxes wait */
+  html[data-page="powers-roots"] #root .prb-locked { border-inline-start-color: var(--line-strong, #d6d3cc); box-shadow: var(--sh-1, 0 1px 2px rgb(0 0 0 / .06)); }
+  html[data-page="powers-roots"] .prb-locked .prb-ask { opacity: .5; }
+  html[data-page="powers-roots"] .prb-locked .prb-label { color: var(--ink-3, #8a877f); }
+
+  /* after the answer: base and value side by side + the expansion line */
+  html[data-page="powers-roots"] .prb-res { margin-top: auto; animation: prb-in 360ms var(--ease-out, ease) both; }
+  html[data-page="powers-roots"] .prb-vals { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; direction: rtl; }
+  html[data-page="powers-roots"] .prb-val { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--surface, #fff); box-shadow: inset 0 0 0 1px var(--ok-200, #bbf7d0); font-size: 1.25rem; color: var(--ok-800, #166534); }
+  html[data-page="powers-roots"] .prb-val .prb-fl { font-size: .8rem; color: var(--ok-700, #15803d); }
+  html[data-page="powers-roots"] .prb-shown .prb-val { box-shadow: inset 0 0 0 1px var(--line-strong, #d6d3cc); color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] .prb-shown .prb-val .prb-fl { color: var(--ink-3, #8a877f); }
+  html[data-page="powers-roots"] .prb-exp { margin: 12px 0 0; text-align: center; font-size: 1.15rem; color: var(--ink-2, #44423d); }
+  html[data-page="powers-roots"] .prb-exp .nw-m { white-space: normal; }
+  @keyframes prb-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] .prb-res { animation: none; } }
+
+  /* closing line */
+  html[data-page="powers-roots"] #root .prb-banner { font-size: 1.05rem; font-weight: 600; line-height: 1.7; }
+  html[data-page="powers-roots"] .prb-lesson { margin: 0 0 12px; }
+  html[data-page="powers-roots"] .prb-end .prb-lesson { line-height: 1.7; text-align: center; }
+  html[data-page="powers-roots"] .prb-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .prb-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; }
+
+  /* narrow phones: smaller boxes so the two still sit side by side */
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .prb-in { width: 104px; }
+    html[data-page="powers-roots"] .prb-row { gap: 10px; }
+  }
+}
