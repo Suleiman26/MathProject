@@ -105,7 +105,7 @@ export function steps(ex) {
   const name = fam === 'C3' && asked === 'x' ? '[[x]] (בלי חזקה)' : `[[${asked}]]`;
   const out = [];
   // a first term written without a sign has no "sign before it"
-  out.push(pos === 0 && coef > 0 ? `האיבר עם ${name} הוא [[${t}]].` : `האיבר עם ${name} הוא [[${t}]], יחד עם הסימן שלפניו.`);
+  out.push(coef > 0 ? (pos === 0 ? `האיבר עם ${name} הוא [[${t}]].` : `האיבר עם ${name} הוא [[${t}]], ולפניו פלוס.`) : `האיבר עם ${name} הוא [[${t}]], יחד עם הסימן שלפניו.`);
   if (A(coef) === 1) out.push(`כשלא כתוב מספר לפני [[${asked}]], הכוונה ל-1: [[${t}]] זה [[${coef < 0 ? '-' : ''}1${asked}]].`);
   out.push(`המקדם של [[${asked}]] הוא [[${num(coef)}]].`);
   return out;

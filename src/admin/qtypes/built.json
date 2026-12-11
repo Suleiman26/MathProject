@@ -155,6 +155,19 @@
    ],
    "level": "medium",
    "ref": "src/topics/systems/MethodPick.jsx, method-pick.js"
+  },
+  {
+   "id": "es-2-1-c",
+   "date": "2026-12-12",
+   "tab": "2. כינוס איברים דומים › תרגול נוסף › מה המקדם?",
+   "href": "/topics/equation-solver?ch=2.%20%D7%9B%D7%99%D7%A0%D7%95%D7%A1%20%D7%90%D7%99%D7%91%D7%A8%D7%99%D7%9D%20%D7%93%D7%95%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=coef",
+   "type": "מה המקדם?",
+   "desc": "ביטוי עם כמה איברים: כותבים את המקדם של האות שנשאלה, עם הסימן שלפניו (גם 1 ו-‎-1 כשלא כתוב מספר).",
+   "answer": [
+    "type-number"
+   ],
+   "level": "easy",
+   "ref": "src/topics/equation-solver/CoefTab.jsx, coef.js"
   }
  ]
 }

@@ -43,6 +43,10 @@
     html[data-page="equation-solver"] #root .cq-stage.is-open .cq-t { padding: .06em .26em; }
     html[data-page="equation-solver"] #root .cq-row { gap: 8px; }
   }
+  /* the smallest phones: the answer row (button + box + label) must stay inside the card (advisor, measured 320px) */
+  @media (max-width: 359px) {
+    html[data-page="equation-solver"] #root .cq-go { min-width: 0; padding-inline: 14px; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     html[data-page="equation-solver"] #root :is(.cq-stage, .cq-expr, .cq-t, .cq-in) { transition: none; }
