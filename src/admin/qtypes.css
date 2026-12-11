@@ -312,3 +312,20 @@
 }
 
 }
+
+/* ── built ideas (2026-12-12): an idea that is live on the site ── */
+.adm-root .qt-stats .ok { color: var(--ok-700); }
+.adm-root .qt-sug.built { border-color: var(--ok-200); box-shadow: 0 12px 28px -20px var(--ok-700); }
+.adm-root .qt-built {
+  display: flex; align-items: center; gap: 10px; margin: -4px -4px 2px; padding: 9px 12px;
+  border-radius: 12px; background: linear-gradient(135deg, var(--ok-50), #fff 85%); border: 1px solid var(--ok-200);
+  color: var(--ok-800, #166534); text-decoration: none; transition: transform .25s cubic-bezier(.32,.72,0,1), box-shadow .25s cubic-bezier(.32,.72,0,1);
+}
+.adm-root .qt-built:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -10px var(--ok-600); }
+.adm-root .qt-built > span:nth-child(2) { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+.adm-root .qt-built b { font-size: .86rem; }
+.adm-root .qt-built small { font-size: .74rem; color: var(--ok-700); opacity: .85; }
+.adm-root .qt-built-ic { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--ok-600); color: #fff; box-shadow: 0 0 0 4px var(--ok-100); }
+.adm-root .qt-built-go { display: inline-flex; align-items: center; gap: 4px; flex: none; font-size: .78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--ok-600); color: #fff; }
+.adm-root .qt-newchip { display: inline-block; margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; font-size: .68rem; font-weight: 700; vertical-align: 2px; background: var(--ok-100); color: var(--ok-700); }
+.adm-root .qt-what2 em.d-built { background: var(--ok-700); color: #fff; }

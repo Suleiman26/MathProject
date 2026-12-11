@@ -70,7 +70,10 @@ export default function QTypes() {
   const [openOnly, setOpenOnly] = useState(false);  // hide cards already decided
   const top = useRef(null);
 
-  useEffect(() => { import("../qtypes/data.json").then((m) => setData(m.default || m)); }, []);
+  useEffect(() => {
+    Promise.all([import("../qtypes/data.json"), import("../qtypes/built.json")])
+      .then(([m, b]) => setData(withBuilt(m.default || m, (b.default || b).built || [])));
+  }, []);
   useEffect(() => {
     let alive = true;
     loadAll(a.run).then((r) => {
@@ -101,12 +104,12 @@ export default function QTypes() {
     return { all, done };
   };
   const totals = useMemo(() => {
-    let units = 0, ex = 0, classic = 0, modern = 0;
+    let units = 0, ex = 0, classic = 0, modern = 0, built = 0;
     for (const t of topics) for (const c of t.chapters) for (const s of c.subs || []) {
       units++; ex += s.existing.length;
-      for (const g of s.suggestions) (g.group === "modern" ? modern++ : classic++);
+      for (const g of s.suggestions) { (g.group === "modern" ? modern++ : classic++); if (g.built) built++; }
     }
-    return { units, ex, classic, modern };
+    return { units, ex, classic, modern, built };
   }, [topics]);
 
   async function mark(sid, patch) {
@@ -184,6 +187,7 @@ export default function QTypes() {
               <span><b className="num">{totals.ex}</b> סוגי שאלות היום</span>
               <span><b className="num">{totals.classic}</b> הצעות קלאסיות</span>
               <span className="hl"><b className="num">{totals.modern}</b> הצעות למחשב</span>
+              {totals.built > 0 && <span className="ok"><b className="num">{totals.built}</b> כבר נבנו</span>}
               {name ? <button type="button" className="fx-me" onClick={() => setName("")} title="החלפת שם">{name} · החלפה</button> : null}
             </div>
           </section>
@@ -281,7 +285,7 @@ function Sub({ topic, chapter, sub, single, tools, marks, openOnly, ideas, onMar
             <li key={i} className={"lv-" + (e.level || "mid")}>
               <span className="qt-dot" title={LEVEL[e.level] || ""} />
               <div>
-                <b><M t={e.type} /></b>
+                <b><M t={e.type} />{e.built_from && <span className="qt-newchip">נוסף עכשיו</span>}</b>
                 {e.desc && <p><M t={e.desc} /></p>}
                 <div className="qt-tags">
                   <span>{e.source === "fixed" ? `רשימה קבועה${e.count ? ` · ${e.count} שאלות` : ""}` : `מספרים אקראיים${e.templates ? ` · ${e.templates} תבניות` : ""}${e.count ? ` · כ-${e.count} שונות` : ""}`}</span>
@@ -349,7 +353,14 @@ function Suggestion({ g, m, tools, onMark }) {
   }
   const ex = g.example && typeof g.example === "object" && !Array.isArray(g.example) ? g.example : { q: asList(g.example), a: [] };
   return (
-    <article className={"qt-sug" + (modern ? " mod" : "") + (d ? " d-" + d : "")}>
+    <article className={"qt-sug" + (modern ? " mod" : "") + (d ? " d-" + d : "") + (g.built ? " built" : "")}>
+      {g.built && (
+        <a className="qt-built" href={g.built.href} target="_blank" rel="noreferrer">
+          <span className="qt-built-ic"><Check size={13} weight="bold" /></span>
+          <span><b>נבנה ונמצא באתר</b><small>{g.built.tab ? `לשונית "${g.built.tab}" · ` : ""}{g.built.date}</small></span>
+          <span className="qt-built-go">לנסות<ArrowSquareOut size={13} /></span>
+        </a>
+      )}
       <div className="qt-sug-top">
         <span className={"qt-kind k-" + g.kind}>{KIND[g.kind] || g.kind}</span>
         {STATUS[g.status] && <span className={"qt-st s-" + g.status}>{STATUS[g.status]}</span>}
@@ -514,7 +525,7 @@ function Picked({ data, marks, ideas, onOpen }) {
             <button key={k} type="button" className={"qt-prow" + (r.d ? " d-" + r.d : r.idea && r.idea.picked ? " d-build" : "")} onClick={() => onOpen(t.grades[0], t.slug, r.ci)}>
               <span className="qt-where">{chLabel(r.c.name) || short(t.title)}{r.s.name ? ` · ${r.s.name}` : ""}{r.g ? ` · ${r.g.group === "modern" ? "למחשב" : "קלאסי"}` : ""}</span>
               {r.g ? (
-                <span className="qt-what2"><b><M t={r.g.title} /></b><em className={r.d ? "d-" + r.d : ""}>{r.d ? DLABEL[r.d] : "רק הערה"}</em>{r.m.note && <span className="qt-pnote" dir="auto">„{r.m.note}"</span>}</span>
+                <span className="qt-what2"><b><M t={r.g.title} /></b><em className={r.g.built ? "d-built" : r.d ? "d-" + r.d : ""}>{r.g.built ? "נבנה ✓" : r.d ? DLABEL[r.d] : "רק הערה"}</em>{r.m.note && <span className="qt-pnote" dir="auto">„{r.m.note}"</span>}</span>
               ) : (
                 <span className="qt-what2"><b>רעיון של {r.idea.author}</b><em className={r.idea.picked ? "d-build" : ""}>{r.idea.picked ? "לבנות" : "רעיון"}</em><span className="qt-pnote" dir="auto">{r.idea.body}</span></span>
               )}
@@ -535,4 +546,22 @@ function Picked({ data, marks, ideas, onOpen }) {
       )}
     </div>
   );
+}
+
+/* built.json = the ideas already live on the site (kept apart from data.json, which is regenerated).
+   Each entry: { id, date, tab, href, type, desc, answer[], level, ref }. The idea card gets a "built" banner,
+   and the unit's "היום יש כאן" list gets the new type with a "נוסף עכשיו" chip. */
+function withBuilt(data, built) {
+  if (!built.length) return data;
+  const by = Object.fromEntries(built.map((b) => [b.id, b]));
+  return { ...data, topics: data.topics.map((t) => ({ ...t, chapters: t.chapters.map((c) => ({ ...c, subs: (c.subs || []).map((s) => {
+    const here = s.suggestions.filter((g) => by[g.id]);
+    if (!here.length) return s;
+    return {
+      ...s,
+      suggestions: s.suggestions.map((g) => (by[g.id] ? { ...g, built: by[g.id] } : g)),
+      existing: [...s.existing, ...here.map((g) => { const b = by[g.id];
+        return { type: b.type || g.title, desc: b.desc || "", source: "gen", answer: b.answer || g.answer, level: b.level || "mid", ref: b.ref || "", built_from: g.id }; })],
+    };
+  }) })) })) };
 }
