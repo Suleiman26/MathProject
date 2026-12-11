@@ -25,6 +25,19 @@ function pt(cx,cy,r,deg){const a=deg*Math.PI/180;return{x:cx+r*Math.cos(a),y:cy-
 function arcD(cx,cy,r,s,e){const p1=pt(cx,cy,r,s),p2=pt(cx,cy,r,e);const lg=(e-s)>180?1:0;return`M${p1.x},${p1.y} A${r},${r} 0 ${lg} 0 ${p2.x},${p2.y}`;}
 function secD(cx,cy,r,s,e){const p1=pt(cx,cy,r,s),p2=pt(cx,cy,r,e);const lg=(e-s)>180?1:0;return`M${cx},${cy} L${p1.x},${p1.y} A${r},${r} 0 ${lg} 0 ${p2.x},${p2.y} Z`;}
 function fmtFrac(n,d){if(d===1)return n===1?'π':n+'π';if(n===1)return'π/'+d;return n+'π/'+d;}
+// An angle and a radius that give whole numbers (ok(angle,r)). Every angle that has such a radius is
+// equally likely; picking the angle first and retrying made 180° about 40% of the arc exercises.
+function pickAngleR(angles,rMin,rMax,ok){
+  const pairs=angles.map(a=>{const rs=[];for(let r=rMin;r<=rMax;r++)if(ok(a,r))rs.push(r);return{a,rs};}).filter(x=>x.rs.length);
+  const p=pick(pairs);return{angle:p.a,r:pick(p.rs)};
+}
+// A number typed as 2.5, 2,5 or a fraction 5/2 (NaN if neither)
+function numOrFrac(str){
+  const t=(str||'').replace(/\s+/g,'').replace(',','.');
+  const m=t.match(/^(\d+(?:\.\d+)?)[\/:](\d+(?:\.\d+)?)$/);
+  if(m)return +m[2]===0?NaN:m[1]/m[2];
+  return /^\d*\.?\d+$/.test(t)?parseFloat(t):NaN;
+}
 
 /* ═══ Chapter 1: Introduction ═══ */
 const defs={
@@ -60,7 +73,9 @@ function ExplorerSVG({sel,rot=0,quiz=false}){
     {!quiz&&sel==='קוטר'&&<text x={cx} y={cy-8} textAnchor="middle" fontSize="14" fontWeight="700" fill={C}>d</text>}
     {!quiz&&sel==='רדיוס'&&<text x={(cx+pR.x)/2+10} y={(cy+pR.y)/2-6} fontSize="14" fontWeight="700" fill={C}>r</text>}
     <circle cx={cx} cy={cy} r={sel==='מרכז'?6:3} fill={sel==='מרכז'?C:'#334155'}/>
-    <text x={cx-7} y={cy-7} textAnchor="end" fontSize="14" fontWeight="700" fill="#334155">O</text>
+    {(()=>{const away={'גזרה':100,'רדיוס':215,'קוטר':270,'משיק':270}[sel],o=away==null?null:pt(cx,cy,15,away+rot);
+      return o?<text x={o.x} y={o.y} textAnchor="middle" dominantBaseline="central" fontSize="14" fontWeight="700" fill="#334155">O</text>
+        :<text x={cx-7} y={cy-7} textAnchor="end" fontSize="14" fontWeight="700" fill="#334155">O</text>;})()}
   </svg>;
 }
 
@@ -137,7 +152,7 @@ function Ch1(){
             <text x={133} y={117} textAnchor="end" fontSize="13" fontWeight="700" fill="#334155">O</text>
             {ex.isRtoD?<>
               <line x1={140} y1={100} x2={210} y2={100} stroke="#dc2626" strokeWidth={2.5}/>
-              <text x={175} y={92} fontSize="14" fontWeight="700" fill="#dc2626">r = {ex.r}</text>
+              <text x={175} y={92} fontSize="14" fontWeight="700" fill="#dc2626" textAnchor="middle">r = {ex.r}</text>
             </>:<>
               <line x1={70} y1={100} x2={210} y2={100} stroke="#16a34a" strokeWidth={2.5}/>
               <text x={140} y={88} fontSize="14" fontWeight="700" fill="#16a34a" textAnchor="middle">d = {ex.d}</text>
@@ -163,14 +178,19 @@ function Ch1(){
 /* ═══ Chapter 2: Circumference ═══ */
 // Where the angle's value goes along the middle of a sector: far enough out to
 // clear both radii (small angles need more room), but still inside the circle.
-function sectorLabelPos(angle,txt,size,sr){
-  const w=txt.length*size*0.6, h=size, half=angle*Math.PI/360;
+function sectorLabelPos(angle,txt,size,sr,hMul=1){
+  const w=txt.length*size*0.6, h=size*hMul, half=angle*Math.PI/360;
   const ext=(nx,ny)=>Math.abs(nx)*w/2+Math.abs(ny)*h/2;
   const r1=ext(0,1), r2=ext(Math.sin(2*half),Math.cos(2*half));
   const along=ext(Math.cos(half),Math.sin(half));
   const need=(Math.max(r1,r2)+4)/Math.max(Math.sin(Math.min(half,Math.PI/2)),0.05);
   const d=Math.max(sr*0.55, 16+along+4, need);
   return {d:Math.min(d, sr-along-5)};
+}
+// a label just outside the middle of an arc that starts at 0° (CircleSVG's circle)
+function ArcTag({deg,t,color}){
+  const m=deg/2,q=pt(150,130,92,m),c=Math.cos(m*Math.PI/180);
+  return <text x={q.x} y={q.y} textAnchor={c>0.35?'start':c<-0.35?'end':'middle'} dominantBaseline="central" fontSize="13" fontWeight="700" fill={color||'#c2410c'}>{t}</text>;
 }
 function Frac({n,d}){
   return <span className="mp-frac"><span className="mp-frac-n">{n}</span><span className="mp-frac-d">{d}</span></span>;
@@ -182,7 +202,9 @@ function CircleSVG({r,rVal,label,arcHighlight,sectorAngle,sectorColor,showDiam,d
     {arcHighlight&&<path d={arcD(cx,cy,sr+2,arcHighlight[0],arcHighlight[1])} fill="none" stroke="#ea580c" strokeWidth={5}/>}
     <circle cx={cx} cy={cy} r={sr} fill="none" stroke="#2563eb" strokeWidth={2.5}/>
     <circle cx={cx} cy={cy} r={3} fill="#334155"/>
-    <text x={cx-7} y={sectorAngle&&!showDiam?cy+18:cy-7} textAnchor="end" fontSize="13" fontWeight="700" fill="#334155">O</text>
+    {sectorAngle&&!showDiam?(()=>{const gap=360-sectorAngle,o=pt(cx,cy,Math.min(24,Math.max(14,9/Math.sin(Math.min(gap,180)*Math.PI/360))),sectorAngle/2+180);
+      return <text x={o.x} y={o.y} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill="#334155">O</text>;})()
+      :<text x={cx-7} y={cy-7} textAnchor="end" fontSize="13" fontWeight="700" fill="#334155">O</text>}
     {showDiam&&<line x1={cx-sr} y1={cy} x2={cx+sr} y2={cy} stroke="#16a34a" strokeWidth={2}/>}
     <line x1={cx} y1={cy} x2={cx+sr} y2={cy} stroke="#dc2626" strokeWidth={showDiam?3:2}/>
     <text x={cx+sr/2} y={sectorAngle&&!showDiam?cy+16:cy-8} dominantBaseline={sectorAngle&&!showDiam?'central':undefined} fontSize="14" fontWeight="700" fill="#dc2626" textAnchor="middle">{rVal!=null?'r = '+rVal:'r'}</text>
@@ -191,7 +213,13 @@ function CircleSVG({r,rVal,label,arcHighlight,sectorAngle,sectorColor,showDiam,d
     {sectorAngle&&<>
       <line x1={cx} y1={cy} x2={pt(cx,cy,sr,sectorAngle).x} y2={pt(cx,cy,sr,sectorAngle).y} stroke="#dc2626" strokeWidth={2}/>
       {label&&<path d={arcD(cx,cy,16,0,sectorAngle)} fill="none" stroke="#ea580c" strokeWidth={2}/>}
-      {label&&(()=>{const p=sectorLabelPos(sectorAngle,String(label),13,sr);const q=pt(cx,cy,p.d,sectorAngle/2);
+      {label&&(()=>{const L=String(label),fr=L.match(/^(.+)\/(\d+)$/);   // "π/3" → π over 3
+        if(fr){const w=Math.max(fr[1].length,fr[2].length),p=sectorLabelPos(sectorAngle,'0'.repeat(w),13,sr,2.2),q=pt(cx,cy,p.d,sectorAngle/2),hw=w*4+3;
+          return <g fontSize="13" fontWeight="700" fill="#ea580c" textAnchor="middle">
+            <text x={q.x} y={q.y-8} dominantBaseline="central">{fr[1]}</text>
+            <line x1={q.x-hw} y1={q.y} x2={q.x+hw} y2={q.y} stroke="#ea580c" strokeWidth={1.5}/>
+            <text x={q.x} y={q.y+9} dominantBaseline="central">{fr[2]}</text></g>;}
+        const p=sectorLabelPos(sectorAngle,L,13,sr);const q=pt(cx,cy,p.d,sectorAngle/2);
         return <text x={q.x} y={q.y} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill="#ea580c">{label}</text>;})()}
     </>}
     {extra}
@@ -300,8 +328,8 @@ function Ch2(){
 function genCh3(){
   const sub=pick(['calc','findR','sector']);
   if(sub==='sector'){
-    const angles=[30,45,60,90,120,150,180];
-    for(let i=0;i<200;i++){const angle=pick(angles);const r=randInt(2,12);const c=(angle*r*r)/360;if(Number.isInteger(c))return{sub,r,angle,fullArea:r*r,sectorArea:c};}
+    const {angle,r}=pickAngleR([30,45,60,90,120,150,180],2,12,(a,r)=>(a*r*r)%360===0);
+    return{sub,r,angle,fullArea:r*r,sectorArea:(angle*r*r)/360};
   }
   const r=randInt(2,12);
   return{sub,r,area:r*r};
@@ -395,7 +423,7 @@ function Ch3(){
         <div className="area-f">
           <small>הנוסחה</small>
           <b dir="ltr">S = π · r²</b>
-          {ex.sub==='sector'&&<span>שטח גזרה = <Frac n="θ" d="360°"/> · πr²</span>}
+          {ex.sub==='sector'&&<span>שטח גזרה = <bdi dir="ltr"><Frac n="θ" d="360°"/> · πr²</bdi></span>}
         </div>
       </div>
       <p className="hint area-hint">{ex.sub==='calc'?<><bdi dir="ltr">r = {ex.r}</bdi>. חשבו את שטח המעגל.</>:ex.sub==='findR'?<>שטח המעגל הוא <bdi dir="ltr">{ex.area}π</bdi>. מה הרדיוס?</>:<><bdi dir="ltr">r = {ex.r}, θ = {ex.angle}°</bdi>. חשבו את שטח הגזרה.</>}</p>
@@ -404,7 +432,7 @@ function Ch3(){
         <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} disabled={done} style={{width:96}} onKeyDown={e=>e.key==='Enter'&&!done&&check()}/>
         {ex.sub!=='findR'&&<button type="button" className="btn pi-btn" onClick={addPi} disabled={done} aria-label="הוספת π">π</button>}
       </div>
-      {ex.sub!=='findR'&&<p className="area-note">אפשר לענות עם π (למשל 25π) או במספר (π ≈ 3.14)</p>}
+      {ex.sub!=='findR'&&<p className="area-note">אפשר לענות עם π (למשל <bdi dir="ltr">25π</bdi>) או במספר (<bdi dir="ltr">π ≈ 3.14</bdi>)</p>}
       {!done&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={check}>✓ בדוק</button></div>}
       <Fb fb={fb}/><Tip fb={fb} t={tip}/>
     </div>
@@ -439,13 +467,8 @@ function ch3Tip(ex,str){
 /* ═══ Chapter 4: Arc ═══ */
 function genCh4(){
   const sub=pick(['arcLen','findAngle','sectorPerim']);
-  const angles=[30,45,60,90,120,150,180];
-  for(let i=0;i<200;i++){
-    const angle=pick(angles);const r=randInt(2,15);
-    const arcCoeff=(angle*r)/180;
-    if(Number.isInteger(arcCoeff))return{sub,r,angle,arcCoeff,fullCircCoeff:2*r};
-  }
-  return{sub:sub,r:6,angle:90,arcCoeff:3,fullCircCoeff:12};
+  const {angle,r}=pickAngleR([30,45,60,90,120,150,180],2,15,(a,r)=>(a*r)%180===0);
+  return{sub,r,angle,arcCoeff:(angle*r)/180,fullCircCoeff:2*r};
 }
 
 function Ch4(){
@@ -507,7 +530,7 @@ function Ch4(){
 
     <div className="card">
       <div className="card-t">{ex.sub==='arcLen'?'אורך קשת':ex.sub==='findAngle'?'מציאת זווית מקשת':'היקף גזרה'}</div>
-      <div className="graph-wrap"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.angle]} sectorAngle={ex.sub==='arcLen'?null:ex.angle} label={ex.sub==='findAngle'?'?':ex.angle+'°'}/></div>
+      <div className="graph-wrap"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.angle]} sectorAngle={ex.angle} sectorColor={ex.sub==='arcLen'?'rgba(3,105,161,0.06)':undefined} label={ex.sub==='findAngle'?'?':ex.angle+'°'}/></div>
 
       {ex.sub==='arcLen'&&<>
         <p className="hint"><bdi dir="ltr">r = {ex.r}, θ = {ex.angle}°</bdi>. חשב את אורך הקשת.</p>
@@ -540,7 +563,7 @@ function Ch4(){
           <div className="eq-row"><span><Frac n={ex.angle} d={360}/> · {ex.fullCircCoeff}π =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}
         {phase>2&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ P = {ex.arcCoeff===1?'':ex.arcCoeff}π + {2*ex.r}</div></div>}
         {phase===2&&<div className="step-card"><div className="step-label">שלב 3 — היקף גזרה = קשת + 2r</div>
-          <div className="ans-row"><span>P =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:45}}/><span>π +</span>
+          <div className="ans-row"><span>P =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:45}} onKeyDown={e=>e.key==='Enter'&&checkPerim()}/><span>π +</span>
             <input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:45}} onKeyDown={e=>e.key==='Enter'&&checkPerim()}/></div></div>}
       </>}
 
@@ -566,10 +589,8 @@ function genCh5More(sub){
   const pc=n=>n===1?'π':n+'π';   // 1π is written π
   // a radius and an angle that give a whole number of π: 'arc' for the arc, 'sec' for the sector area
   const ra=(kind,angles,maxR)=>{
-    for(let i=0;i<400;i++){const angle=pick(angles),r=randInt(2,maxR);
-      const v=kind==='arc'?(angle*r)/180:(angle*r*r)/360;
-      if(Number.isInteger(v))return{r,angle,v};}
-    return kind==='arc'?{r:6,angle:90,v:3}:{r:6,angle:90,v:9};
+    const {angle,r}=pickAngleR(angles,2,maxR,kind==='arc'?(a,r)=>(a*r)%180===0:(a,r)=>(a*r*r)%360===0);
+    return{r,angle,v:kind==='arc'?(angle*r)/180:(angle*r*r)/360};
   };
   if(sub==='rFromArea'||sub==='dFromArea'||sub==='circFromArea'){
     const r=randInt(2,12),q=r*r;
@@ -639,9 +660,8 @@ function genCh5(prev){
   if(CH5_MORE.includes(sub))return genCh5More(sub);
   if(sub==='circToArea'){const r=randInt(2,15);return{sub,r,circCoeff:2*r,area:r*r};}
   if(sub==='sectorToR'){
-    const angles=[30,45,60,90,120,150,180];
-    for(let i=0;i<200;i++){const angle=pick(angles);const r=randInt(2,10);const sa=(angle*r*r)/360;if(Number.isInteger(sa))return{sub,r,angle,sectorArea:sa,rSquared:r*r,mult:360/angle};}
-    return{sub,r:6,angle:90,sectorArea:9,rSquared:36,mult:4};
+    const {angle,r}=pickAngleR([30,45,60,90,120,150,180],2,10,(a,r)=>(a*r*r)%360===0);
+    return{sub,r,angle,sectorArea:(angle*r*r)/360,rSquared:r*r,mult:360/angle};
   }
   const R=randInt(6,15),r=randInt(2,R-2);
   return{sub,R,r,bigArea:R*R,smallArea:r*r,annulusArea:R*R-r*r};
@@ -691,11 +711,12 @@ function Ch5(){
       <circle cx={cx} cy={cy} r={sr1} fill="rgba(3,105,161,0.15)" stroke="#2563eb" strokeWidth={2.5}/>
       <circle cx={cx} cy={cy} r={sr2} fill="#fff" stroke="#0369a1" strokeWidth={2}/>
       <circle cx={cx} cy={cy} r={3} fill="#334155"/>
-      <text x={cx-7} y={cy+18} textAnchor="end" fontSize="13" fontWeight="700" fill="#334155">O</text>
+      {(()=>{const o=pt(cx,cy,sr2>=22?12:sr2+10,225);   // inside the hole when it is big enough, never on its edge
+        return <text x={o.x} y={o.y} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill="#334155">O</text>;})()}
       <line x1={cx} y1={cy} x2={cx+sr1} y2={cy} stroke="#dc2626" strokeWidth={2}/>
-      <text x={cx+(sr1+sr2)/2} y={cy+14} dominantBaseline="central" fontSize="12" fontWeight="700" fill="#dc2626" textAnchor="middle">R = {ex.R}</text>
+      <text x={cx+sr1+6} y={cy} dominantBaseline="central" fontSize="12" fontWeight="700" fill="#dc2626">R = {ex.R}</text>
       <line x1={cx} y1={cy} x2={cx} y2={cy-sr2} stroke="#ea580c" strokeWidth={2}/>
-      <text x={cx-6} y={sr2>=30?cy-sr2/2:cy-sr2-10} dominantBaseline="central" textAnchor="end" fontSize="12" fontWeight="700" fill="#ea580c">r = {ex.r}</text>
+      <text x={cx-6} y={sr2>=56?cy-sr2/2:cy-sr2-10} dominantBaseline="central" textAnchor="end" fontSize="12" fontWeight="700" fill="#ea580c">r = {ex.r}</text>
     </svg>;
   }
 
@@ -758,7 +779,7 @@ function Ch5(){
         {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ r² = {ex.rSquared}</div></div>}
         {phase===0&&<div className="step-card"><div className="step-label">שלב 1 — פתור</div>
           <p className="hint" dir="ltr"><Frac n={ex.angle} d={360}/> · πr² = {ex.sectorArea===1?'':ex.sectorArea}π</p>
-          <CircEq key={round} spec={(({p,q})=>({a:p,x:'r',pow:2,q,rhs:ex.sectorArea}))(turnPart(ex.angle))} goal="square" hint={`הכפל ב-${ex.mult}:`} onDone={solved}/></div>}
+          <CircEq key={round} spec={(({p,q})=>({a:p,x:'r',pow:2,q,rhs:ex.sectorArea}))(turnPart(ex.angle))} goal="square" hint={`הכפל ב-${turnPart(ex.angle).q}:`} onDone={solved}/></div>}
         {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ r = {ex.r}</div></div>}
         {phase===1&&<div className="step-card"><div className="step-label">שלב 2 — הוצא שורש</div>
           <div className="eq-row"><span>r = <Root>{ex.rSquared}</Root> =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/></div></div>}
@@ -815,13 +836,9 @@ function genCh6(part){
       const r=randInt(2,9),theta=pick([1,2,3,0.5,1.5,2.5]);
       return{sub,r,theta,L:r*theta};
     }
-    for(let i=0;i<200;i++){
-      const rv=pick(radVals.slice(0,7));
-      const r=randInt(2,12);
-      const coeff=(r*rv.num)/rv.den;
-      if(Number.isInteger(coeff))return{sub,...rv,r,arcCoeff:coeff};
-    }
-    return{sub,deg:90,num:1,den:2,r:6,arcCoeff:3};
+    const {angle,r}=pickAngleR(radVals.slice(0,7).map(v=>v.deg),2,12,(a,r)=>(a*r)%180===0);
+    const rv=radVals.find(v=>v.deg===angle);
+    return{sub,...rv,r,arcCoeff:(r*rv.num)/rv.den};
   }
   const sub=pick(['degToRad','radToDeg']);
   const rv=pick(radVals.slice(0,7));
@@ -851,7 +868,8 @@ function RadPart({part}){
   const totalSteps=ex.sub==='degToRad'||ex.sub==='radToDeg'?2:1;
   const allDone=phase>=totalSteps;
   const [tip,setTip]=useState(null);
-  const reset=()=>{setEx(genCh6(part));setFb(null);setPhase(0);setA1('');setA2('');setTip(null);};
+  const reset=()=>{const k=e=>e.sub+e.deg+'|'+e.r+'|'+e.theta;let e=genCh6(part);for(let i=0;i<8&&k(e)===k(ex);i++)e=genCh6(part);
+    setEx(e);setFb(null);setPhase(0);setA1('');setA2('');setTip(null);};
   const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setTip(null);};
   const pass=()=>{setFb('ok');setTip(null);setTimeout(advance,600);};
   const no=t=>{setFb('err');setTip(t);};
@@ -861,7 +879,7 @@ function RadPart({part}){
     if(ex.sub==='degToRad'){
       if(phase===0){if(parseInt(a1)===ex.deg)pass();else no(`מציבים את מספר המעלות במקום deg: {${ex.deg}}.`);}
       else{
-        const n=parseInt(a1),d=parseInt(a2);
+        const n=a1.trim()===''&&a2.trim()!==''?1:parseInt(a1),d=a2.trim()===''&&a1.trim()!==''?1:parseInt(a2);
         // "פשט": only the fully reduced fraction finishes the step; an equal, unreduced one gets a nudge
         if(n===ex.num&&d===ex.den)pass();
         else if(!isNaN(n)&&!isNaN(d)&&d>0&&n*ex.den===d*ex.num)no(`השבר שווה, אבל אפשר לצמצם עוד: מחלקים את ${n} ואת ${d} ב-${gcd(n,d)}.`);
@@ -882,7 +900,7 @@ function RadPart({part}){
     } else if(ex.sub==='degToFrac'){
       if(a1===String(ex.deg))pass();else no(`כמה מתוך 360? כותבים [${ex.deg}|360] ומצמצמים.`);
     } else {
-      const v=parseFloat((a1||'').replace(',','.'));
+      const v=numOrFrac(a1);   // 2.5 or 5/2
       if(!isNaN(v)&&Math.abs(v-ex.theta)<1e-9)pass();
       else no(Math.abs(v-ex.L*ex.r)<1e-9?`מחלקים, לא כופלים: [${ex.L}|${ex.r}].`:Math.abs(v-ex.r/ex.L)<1e-9?`הפוך: אורך הקשת חלקי הרדיוס, [${ex.L}|${ex.r}].`:`זווית ברדיאנים = אורך הקשת חלקי הרדיוס: [${ex.L}|${ex.r}].`);
     }
@@ -905,13 +923,14 @@ function RadPart({part}){
     {showInfo&&part===1&&<div className="info-box">
       <h3>📏 רדיאנים</h3>
       <div className="rad-def">
-        <CircleSVG sectorAngle={57.3} arcHighlight={[0,57.3]} label="1 rad"/>
+        <CircleSVG sectorAngle={57.3} arcHighlight={[0,57.3]} label="1 rad" extra={<ArcTag deg={57.3} t="r" color="#dc2626"/>}/>
         <div>
           <p><b>רדיאן</b> הוא דרך נוספת למדוד זווית, בעזרת הרדיוס עצמו: מניחים קשת שאורכה <b>בדיוק כמו הרדיוס</b> על קו המעגל. הזווית שהיא יוצרת במרכז היא <b>רדיאן אחד</b> (בערך 57°).</p>
-          <p>זווית ברדיאנים = אורך הקשת חלקי הרדיוס: <bdi dir="ltr">θ = <Frac n="L" d="r"/></bdi>, ולכן <bdi dir="ltr">L = r · θ</bdi>.</p>
+          <p>זווית ברדיאנים = אורך הקשת חלקי הרדיוס: <span className="circ-nowrap"><bdi dir="ltr">θ = <Frac n="L" d="r"/></bdi>,</span> ולכן <span className="circ-nowrap"><bdi dir="ltr">L = r · θ</bdi>.</span></p>
           <p>לאורך מעגל שלם נכנסים קצת יותר מ-6 רדיוסים: בדיוק <b><bdi dir="ltr">2π</bdi></b> (π הוא בערך 3.14, נכיר אותו מקרוב בפרק ההיקף). לכן סיבוב שלם = <b><bdi dir="ltr">2π</bdi> רדיאנים</b>.</p>
         </div>
       </div>
+      <RadWrap/>
       <div className="center" style={{marginTop:6}}><button className="btn bp" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>
     </div>}
     {showInfo&&part===2&&<div className="info-box">
@@ -945,10 +964,11 @@ function RadPart({part}){
       </>}
 
       {ex.sub==='thetaArc'&&<>
-        <div className="graph-wrap"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.theta*180/Math.PI]} sectorAngle={ex.theta*180/Math.PI} sectorColor="rgba(3,105,161,0.08)"/></div>
+        <div className="graph-wrap"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.theta*180/Math.PI]} sectorAngle={ex.theta*180/Math.PI} sectorColor="rgba(3,105,161,0.08)"
+          extra={<ArcTag deg={ex.theta*180/Math.PI} t={'L = '+ex.L}/>}/></div>
         <p className="hint" style={{fontSize:16}}>הרדיוס הוא {ex.r}, ואורך הקשת הכתומה הוא {ex.L}. מה הזווית ברדיאנים?</p>
         {phase>0?<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ <bdi dir="ltr">θ = {ex.L} : {ex.r} = {ex.theta} rad</bdi></div></div>
-          :<div className="eq-row">θ = <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:60}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> rad</div>}
+          :<div className="eq-row">θ = <input value={a1} data-kp-extras="/" onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:60}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> rad</div>}
       </>}
 
       {ex.sub==='degToRad'&&<>
@@ -967,6 +987,7 @@ function RadPart({part}){
         <p className="hint" style={{fontSize:16}}>המר <PiFrac n={ex.num} d={ex.den}/> רדיאנים למעלות</p>
         {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ <Frac n={ex.num} d={ex.den}/> · 180</div></div>}
         {phase===0&&<div className="step-card"><div className="step-label">שלב 1 — הצב בנוסחה</div>
+          <p className="hint circ-cancel">ה-π במונה וה-π במכנה מצטמצמים: <bdi dir="ltr">{ex.den===1?<>{ex.num>1?ex.num:''}<s>π</s></>:<Frac n={<>{ex.num>1?ex.num:''}<s>π</s></>} d={ex.den}/>} · <Frac n={180} d={<s>π</s>}/></bdi></p>
           <div className="eq-row"><span className="circ-ifrac"><span className="circ-ifrac-n"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:40}} aria-label="מונה"/></span><span className="circ-ifrac-d"><input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:40}} aria-label="מכנה" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></span></span> · 180</div></div>}
         {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.deg}°</div></div>}
         {phase===1&&<div className="step-card"><div className="step-label">שלב 2 — חשב</div>
@@ -1029,7 +1050,7 @@ function PiRoll() {
   const play = () => {
     cancelAnimationFrame(raf.current);
     if (reducedMotion()) { setT(1); return; }
-    const from = t >= 1 ? 0 : t, ms = 2400 * (1 - from), t0 = performance.now();
+    const from = t >= 0.999 ? 0 : t, ms = 2400 * (1 - from), t0 = performance.now();   // at the end (or a hair before it) "roll again" starts over
     setPlaying(true);
     const step = (now) => {
       const k = Math.min(1, (now - t0) / ms);
@@ -1043,7 +1064,7 @@ function PiRoll() {
   const startPt = pt(cx, cy, R, -90 - th);       // the rim point that touched the ground first
   const done = t >= 0.999;
   return <div className="circ-roll">
-    <svg viewBox="0 0 300 168" role="img" aria-label="מעגל מתגלגל סיבוב שלם, וקו המעגל נפרש על הקרקע: אורכו שלושה קטרים ועוד קצת">
+    <svg viewBox="0 34 300 134" role="img" aria-label="מעגל מתגלגל סיבוב שלם, וקו המעגל נפרש על הקרקע: אורכו שלושה קטרים ועוד קצת">
       <line x1="14" y1={G} x2="290" y2={G} stroke="#cbd5e1" strokeWidth="2" strokeLinecap="round"/>
       {/* three diameters laid along the ground, to compare */}
       {[0, 1, 2].map((k) => <g key={k} className={done ? 'circ-roll-d on' : 'circ-roll-d'}>
@@ -1109,6 +1130,47 @@ function ArcSlider() {
       <bdi dir="ltr">θ = {a}°</bdi>: הזווית היא <bdi dir="ltr"><Frac n={a} d={360}/>{g > 1 && a / g !== a ? <> = <Frac n={a / g} d={360 / g}/></> : null}</bdi> מסיבוב שלם,
       ולכן הקשת <b>L</b> היא <bdi dir="ltr"><Frac n={a / g} d={360 / g}/></bdi> מההיקף.
     </p>
+  </div>;
+}
+
+// רדיאנים: lay arcs as long as the radius around the circle, one tap at a time. Six fit, the seventh
+// does not: a full turn is about 6.28 radii, exactly 2π.
+function RadWrap() {
+  const [n, setN] = React.useState(0);          // arcs laid; 7 = the seventh was tried and only a bit fits
+  const cx = 150, cy = 108, R = 70, D = 180 / Math.PI, F = 2 * Math.PI;
+  const tag = (a, rad, t, size, fill, key) => { const q = pt(cx, cy, rad, a), c = Math.cos(a / D);
+    return <text key={key} x={q.x} y={q.y} textAnchor={c > 0.35 ? 'start' : c < -0.35 ? 'end' : 'middle'} dominantBaseline="central" fontSize={size} fontWeight="700" fill={fill}>{t}</text>; };
+  const full = Math.min(n, 6);
+  return <div className="circ-wrap">
+    <svg viewBox="0 6 300 206" role="img" aria-label={n < 7 ? `${full} קשתות באורך הרדיוס על המעגל` : 'שש קשתות באורך הרדיוס ועוד חלק קטן ממלאות את המעגל: 2π רדיוסים'}>
+      <circle cx={cx} cy={cy} r={R} fill="#fff" stroke="#bfdbfe" strokeWidth="2.5"/>
+      {Array.from({ length: full }, (_, k) => {
+        const a0 = k * D, a1 = (k + 1) * D, nw = k === n - 1 ? ' circ-wrap-new' : '';
+        return <g key={k} className={'circ-wrap-k' + nw}>
+          <path d={secD(cx, cy, R, a0, a1)} fill={k % 2 ? 'rgba(251,191,36,.22)' : 'rgba(234,88,12,.14)'} stroke="#fdba74" strokeWidth="1"/>
+          <path className="circ-wrap-arc" pathLength="1" d={arcD(cx, cy, R, a0, a1)} fill="none" stroke={k % 2 ? '#f59e0b' : '#ea580c'} strokeWidth="6" strokeLinecap="butt"/>
+          {tag((a0 + a1) / 2, R * 0.66, String(k + 1), 14, '#9a3412')}
+          {tag((a0 + a1) / 2, k === 0 && n === 7 ? R + 22 : R + 13, 'r', 13, '#dc2626')}
+        </g>;
+      })}
+      {n === 7 && <g className="circ-wrap-k circ-wrap-new">
+        <path d={secD(cx, cy, R, 6 * D, 360)} fill="rgba(124,58,237,.18)" stroke="#c4b5fd" strokeWidth="1"/>
+        <path className="circ-wrap-arc" pathLength="1" d={arcD(cx, cy, R, 6 * D, 360)} fill="none" stroke="#7c3aed" strokeWidth="6"/>
+        {/* the rest of the seventh arc does not fit: it would run past the start */}
+        <path d={arcD(cx, cy, R + 7, 0, (7 - F) * D)} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeDasharray="4 4"/>
+        {tag(6.14 * D, R + 13, '≈ 0.28r', 12, '#6d28d9')}
+      </g>}
+      <line x1={cx} y1={cy} x2={cx + R} y2={cy} stroke="#dc2626" strokeWidth="2.5"/>
+      <text x={cx + R * 0.4} y={cy - 9} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill="#dc2626">r</text>
+      <circle cx={cx} cy={cy} r="3" fill="#334155"/>
+    </svg>
+    <button type="button" className="circ-roll-btn" onClick={() => setN(n >= 7 ? 0 : n + 1)}>
+      {n >= 7 ? '↺ מההתחלה' : n === 0 ? '+ להניח קשת באורך r' : '+ עוד קשת באורך r'}</button>
+    <p className={'circ-roll-say' + (n === 7 ? ' on' : '')} aria-live="polite">{n === 0
+      ? <>מניחים על קו המעגל קשתות, כל אחת באורך הרדיוס <b>r</b>. כמה קשתות כאלה ייכנסו בסיבוב שלם?</>
+      : n === 1 ? <>קשת אחת באורך <b>r</b> יוצרת במרכז זווית של <b>רדיאן אחד</b> (בערך <bdi dir="ltr">57°</bdi>).</>
+      : n < 7 ? <>{n} קשתות באורך <b>r</b>: זווית של <b>{n} רדיאנים</b> (בערך <bdi dir="ltr">{Math.round(n * 57.3)}°</bdi>).{n === 6 ? ' האם תיכנס עוד אחת?' : ''}</>
+      : <>הקשת השביעית לא נכנסת: יש מקום רק לעוד חלק קטן, בערך <bdi dir="ltr">0.28</bdi> של רדיוס. בסך הכול בערך <bdi dir="ltr">6.28</bdi> רדיוסים, בדיוק <b><bdi dir="ltr">2π</bdi></b>. לכן סיבוב שלם = <b><bdi dir="ltr">2π</bdi> רדיאנים</b>, וחצי סיבוב = <b>π רדיאנים</b>.</>}</p>
   </div>;
 }
 

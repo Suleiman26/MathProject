@@ -799,8 +799,27 @@ html[data-page="circle"] #root :is(.circ-roll-say, .circ-arc-say) bdi { directio
 html[data-page="circle"] #root .circ-ifrac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; gap: 0; }
 html[data-page="circle"] #root .circ-ifrac-n { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px 5px; border-bottom: 2.5px solid currentColor; }
 html[data-page="circle"] #root .circ-ifrac-d { padding-top: 5px; }
+/* improve2 2026-12-11: radian wrap (רדיאנים ב), π cancelling (ג), steady equation rows, table labels on phones */
+html[data-page="circle"] #root .circ-wrap { background: #fff; border-radius: 14px; padding: 12px 12px 10px; margin: 12px 0 4px;
+  display: grid; gap: 10px; justify-items: center; box-shadow: 0 1px 2px rgb(3 105 161 / .08); }
+html[data-page="circle"] #root .circ-wrap svg { width: 100%; max-width: 330px; height: auto; direction: ltr; overflow: visible; }
+html[data-page="circle"] #root .circ-wrap .circ-roll-say { min-height: 3.5em; }
+html[data-page="circle"] #root .circ-wrap :is(.circ-roll-say) bdi { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+html[data-page="circle"] #root .circ-wrap-new { animation: circ-fade .45s ease both; }
+html[data-page="circle"] #root .circ-wrap-new .circ-wrap-arc { stroke-dasharray: 1; animation: circ-draw .6s cubic-bezier(.3,.7,.3,1) both; }
+@keyframes circ-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+html[data-page="circle"] #root .circ-nowrap { white-space: nowrap; }
+html[data-page="circle"] #root .eq-row { white-space: nowrap; }
+html[data-page="circle"] #root .circ-cancel { font-size: 1rem; color: #475569; line-height: 2; }
+html[data-page="circle"] #root .circ-cancel .mp-frac { font-size: 1em; }
+html[data-page="circle"] #root .circ-cancel bdi { display: inline-block; white-space: nowrap; margin-inline-start: 4px; color: #0f172a; }
+html[data-page="circle"] #root .circ-cancel s { text-decoration-color: #dc2626; text-decoration-thickness: 2px; }
+@media (max-width: 560px) {
+  html[data-page="circle"] #root .rad-table :is(th, td):first-child { width: 60px; }
+  html[data-page="circle"] #root .rad-table :is(th, td) { font-size: .8rem; padding-inline: 1px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  html[data-page="circle"] #root :is(.circ-roll-d, .circ-roll-pi, .circ-roll-say.on) { transition: none; animation: none; }
+  html[data-page="circle"] #root :is(.circ-roll-d, .circ-roll-pi, .circ-roll-say.on, .circ-wrap-new, .circ-wrap-new .circ-wrap-arc) { transition: none; animation: none; }
 }
 
 /* ── directed numbers ───────────────────────────────────────────────────── */
