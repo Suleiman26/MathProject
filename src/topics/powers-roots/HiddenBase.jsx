@@ -48,7 +48,7 @@ function bringUp(el, keep) {
 
 /* Hebrew with [[math]]: a math piece stays on one line with the "ב-" / "כ-" / "מ-" / "ש-" before it and the
    punctuation after it, so no line starts with a comma or ends with a lone prefix (RTL wrapping). */
-function Glued({ text }) {
+function Glued({ text, wrap }) {
   const seg = String(text).split(/(\[\[.*?\]\])/);
   const out = [];
   for (let i = 0; i < seg.length; i++) {
@@ -60,6 +60,17 @@ function Glued({ text }) {
     const after = /^[,.:;?)]+/.exec(seg[i + 1] || '');
     const post = after ? after[0] : '';
     if (post) seg[i + 1] = seg[i + 1].slice(post.length);
+    const parts = s.slice(2, -2).split(' = ');
+    if (wrap && parts.length > 2 && !pre) {
+      // the closing chain can be wider than a narrow phone (10,000 · 10^2 = … = 1,000,000 at 320):
+      // it wraps before an "=", never inside a power; the full stop stays with the last number
+      out.push(
+        <span className="phb-chain phb-wrap" dir="ltr" key={i}>
+          {parts.map((p, n) => <span className="phb-glue" key={n}><M s={n ? `= ${p}` : p} />{n === parts.length - 1 ? post : null}</span>)}
+        </span>,
+      );
+      continue;
+    }
     out.push(<span className="phb-glue" key={i}>{pre}<M s={s.slice(2, -2)} />{post}</span>);
   }
   return out.map((x, k) => (typeof x === 'string' ? <React.Fragment key={`t${k}`}>{x}</React.Fragment> : x));
@@ -142,6 +153,8 @@ function Step({ it, step, status, opened, onRight, onShow }) {
     <input
       {...BOX} ref={inRef} value={val} maxLength={raised ? 6 : 9}
       className={`phb-in ${raised ? 'phb-ex' : 'phb-val'}${bad ? ' bad' : ''}`}
+      // the exponent box grows with what is typed (up to 6 digits: 10000 is read as "the number itself")
+      style={raised && val.length > 3 ? { width: `${Math.min(104, 22 + val.length * 13)}px` } : undefined}
       onChange={(x) => edit(x.target.value)}
       onKeyDown={(x) => { if (x.key === 'Enter') { x.preventDefault(); verify(); } }}
       aria-label={TEXT.aria[step]} data-kp-mode="num"
@@ -258,13 +271,13 @@ export default function HiddenBase() {
 
       {state === 'done' && (
         <div className="banner phb-banner" ref={end}>
-          <p className="phb-lesson"><Glued text={lesson(it)} /></p>
+          <p className="phb-lesson"><Glued text={lesson(it)} wrap /></p>
           <button type="button" className="btn bp" ref={next} onClick={fresh}>תרגיל חדש</button>
         </div>
       )}
       {state === 'shown' && (
         <div className="card phb-end" ref={end}>
-          <p className="phb-lesson"><Glued text={lesson(it)} /></p>
+          <p className="phb-lesson"><Glued text={lesson(it)} wrap /></p>
           <div className="center"><button type="button" className="btn bp" ref={next} onClick={fresh}>תרגיל חדש</button></div>
         </div>
       )}

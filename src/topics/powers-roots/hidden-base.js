@@ -207,8 +207,10 @@ export function msg1(it, j) {
   const v = powCap(a, j, CAP);
   const ask = `כמה פעמים כופלים את [[${a}]] בעצמו כדי לקבל [[${Nt}]]?`;
   if (v === null) return `[[${Pw(a, j)}]] גדול בהרבה מ-[[${Nt}]]. ${ask}`;
-  // up to 4 factors the multiplication is shown too (advisor nit): 2^4 = 2 · 2 · 2 · 2 = 16
-  const mult = j >= 2 && j <= 4 ? ` = ${Array.from({ length: j }, () => a).join(' · ')}` : '';
+  // up to 4 factors the multiplication is shown too (advisor nit): 2^4 = 2 · 2 · 2 · 2 = 16.
+  // Only while the result is under 1,000: the piece never wraps, and a longer one
+  // (10^4 = 10 · 10 · 10 · 10 = 10,000) runs out of the message box on a phone.
+  const mult = j >= 2 && j <= 4 && v < 1000n ? ` = ${Array.from({ length: j }, () => a).join(' · ')}` : '';
   return `[[${Pw(a, j)}${mult} = ${th(v)}]], ולא [[${Nt}]]. ${ask}`;
 }
 
