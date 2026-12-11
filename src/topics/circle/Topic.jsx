@@ -913,7 +913,7 @@ function RadPart({part}){
       </>}
 
       {ex.sub==='arcRad'&&<>
-        <div className="graph-wrap"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.deg]} label={fmtFrac(ex.num,ex.den)+' rad'}/></div>
+        <div className="graph-wrap"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.deg]} sectorAngle={ex.deg} sectorColor="rgba(3,105,161,0.08)" label={fmtFrac(ex.num,ex.den)}/></div>
         <p className="hint"><bdi dir="ltr">r = {ex.r}, θ = {fmtFrac(ex.num,ex.den)} rad</bdi>. חשב אורך קשת.</p>
         <div className="formula-box" style={{fontSize:16}}>L = r · θ = {ex.r} · {fmtFrac(ex.num,ex.den)}</div>
         {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ L = {ex.arcCoeff}π</div></div>}
