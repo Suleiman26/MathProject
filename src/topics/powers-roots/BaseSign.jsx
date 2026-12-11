@@ -138,7 +138,7 @@ function Item({ e, state, onSolved, onShown, focusRef }) {
           <div className="prb-go">
             <button className="btn bp prb-check" data-kp-ok="" onClick={verify} disabled={!open}>בדיקה</button>
           </div>
-          {msg && <div ref={msgRef} className={msg.kind === 'err' ? 'fb err prb-fb' : 'feedback-warn prb-warn'}><Rich text={msg.text} /></div>}
+          {msg && <div key={tries} ref={msgRef} className={msg.kind === 'err' ? 'fb err prb-fb' : 'feedback-warn prb-warn'}><Rich text={msg.text} /></div>}
           {open && tries >= 3 && <button className="btn prb-show" onClick={onShown}>הצגת התשובה</button>}
         </div>
       )}

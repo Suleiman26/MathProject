@@ -279,7 +279,7 @@ export function checkPower(ex, baseSrc, expSrc) {
   const bad = (trap, msg, bo = baseOk, eo = expOk) => ({ ok: false, baseOk: bo, expOk: eo, trap, msg });
   if (B === d && E === b) return bad('swap', MSG.swap, false, false);
   if (ex.fam === 'M' && B === ex.m) return bad('m', mMsg(ex));
-  if (!baseOk && sameValue(B, E, b, d)) return { note: NOTE.same, box: 'base', same: true };
+  if (!baseOk && B > 0 && sameValue(B, E, b, d)) return { note: NOTE.same, box: 'base', same: true };
   if (!baseOk) return bad('base', MSG.base);
   // the base is right: the exponent
   if (ex.fam === 'M' && (E === d + 1 || E === ex.m)) return bad('m', mMsg(ex));

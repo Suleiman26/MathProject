@@ -75,9 +75,11 @@ export default function StoryPower() {
   const expRef = useRef(null);
   const msgRef = useRef(null);
   const nextRef = useRef(null);
+  const showRef = useRef(null);
   const finished = state !== 'open';
 
-  useEffect(() => { if (msg && msg.kind === 'warn') keepAboveKeypad(msgRef.current); }, [msg]);
+  // message (and "הצגת התשובה" once it shows) above the site keypad, after every check (advisor)
+  useEffect(() => { if (!msg) return; const t = setTimeout(() => keepAboveKeypad(showRef.current || msgRef.current), 60); return () => clearTimeout(t); }, [msg, tries]);
 
   function point(el) {
     if (!el) return;
@@ -183,8 +185,8 @@ export default function StoryPower() {
                 <button className="btn bp prg-check" data-kp-ok="" onClick={verify}>בדיקה</button>
               </div>
             )}
-            {msg && <div ref={msgRef} className={msg.kind === 'err' ? 'fb err prg-msg' : 'feedback-warn prg-msg'}><Rich text={msg.text} /></div>}
-            {!finished && tries >= 3 && <button className="btn prg-show" onClick={show}>הצגת התשובה</button>}
+            {msg && <div key={tries} ref={msgRef} className={msg.kind === 'err' ? 'fb err prg-msg' : 'feedback-warn prg-msg'}><Rich text={msg.text} /></div>}
+            {!finished && tries >= 3 && <button ref={showRef} className="btn prg-show" onClick={show}>הצגת התשובה</button>}
           </div>
           {finished && <Ladder ex={ex} />}
         </div>

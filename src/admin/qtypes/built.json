@@ -86,6 +86,20 @@
    ],
    "level": "mid",
    "ref": "src/topics/equation-solver/TwoLettersTab.jsx, twoLetters.js, ChapterHost.jsx"
+  },
+  {
+   "id": "pr-1-1-g",
+   "date": "2026-12-11",
+   "tab": "תרגול נוסף › בניין של ארבעות",
+   "href": "/topics/powers-roots?ch=1.%20%D7%94%D7%91%D7%A0%D7%AA%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-1-1-g",
+   "type": "בניין של ארבעות",
+   "desc": "סיפור שבו אותו מספר חוזר בכמה שלבים (בניין, משאית, ספרייה, קובייה, גינה). כותבים את הכמות כחזקה: בסיס ומעריך. אחרי תשובה נכונה מופיע סולם השלבים.",
+   "answer": [
+    "type-number",
+    "type-number"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/StoryPower.jsx, story-power.js"
   }
  ]
 }
