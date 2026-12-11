@@ -9,11 +9,15 @@ import { Fig } from './figs';
 import WordWork from './WordWork';
 import QuadWork from './QuadWork';
 import DragWork from './DragWork';
+import DistributeArrows from '@/components/DistributeArrows';
 
 /* ── Explanation ──────────────────────────────────────────────────────────── */
 export function LessonItem({ it }) {
   if (typeof it === 'string') return <p className="nw-p"><Rich text={it} /></p>;
-  if (it.f != null) return <div className="nw-formula"><M s={it.f} /></div>;
+  if (it.f != null) {
+    if (it.arrows) return <div className="nw-formula nw-formula--da"><DistributeArrows expr={it.f} /></div>;
+    return <div className="nw-formula"><M s={it.f} /></div>;
+  }
   if (it.list) return <ul className="nw-list">{it.list.map((s, i) => <li key={i}><Rich text={s} /></li>)}</ul>;
   if (it.note != null) return <p className="nw-note"><Rich text={it.note} /></p>;
   if (it.fig) return <Fig fig={it.fig} />;
@@ -23,6 +27,7 @@ export function LessonItem({ it }) {
         <span className="nw-ex-t">דוגמה</span>
         <p className="nw-ex-q"><Rich text={it.ex} /></p>
         {it.fig2 && <Fig fig={it.fig2} />}
+        {it.arrows && <div className="nw-ex-da"><DistributeArrows expr={it.arrows} /></div>}
         <ol className="nw-steps">{it.sol.map((s, i) => <li key={i}><span><Rich text={s} /></span></li>)}</ol>
       </div>
     );

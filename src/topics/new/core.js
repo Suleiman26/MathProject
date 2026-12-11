@@ -22,6 +22,8 @@
    Lesson items:  'rich paragraph'  |  { f: 'math' }  (a centred formula)
      | { list: ['rich', …] }  |  { note: 'rich' }  |  { fig: {…} }
      | { ex: 'rich question', sol: ['rich step', …] }   (a worked example)
+     | { f: '(a + b)(c + d) = …', arrows: true }  /  { ex, arrows: '(x + 3)(x + 5) = …', sol }   (board #159:
+       curved arrows from each term of the first bracket to each of the second, src/components/DistributeArrows.jsx)
 
    ── A question (what make(R) returns) ────────────────────────────────────────
    {

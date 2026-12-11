@@ -61,6 +61,11 @@ function Nodes({ nodes }) {
   });
 }
 
+/** The pieces of one math expression without the wrapper (for components that lay math out themselves). */
+export function MathBits({ s }) {
+  return <Nodes nodes={parseMath(String(s), 0, '').nodes} />;
+}
+
 /** One math expression, left-to-right. */
 export function M({ s, className = '' }) {
   return <span dir="ltr" className={'nw-m' + (className ? ' ' + className : '')}><Nodes nodes={parseMath(String(s), 0, '').nodes} /></span>;

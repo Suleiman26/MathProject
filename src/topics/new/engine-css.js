@@ -44,6 +44,11 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-lesson>.card-t{margin-bottom:0}
 #root .nw-formula{direction:ltr;text-align:center;padding:14px 10px;border-radius:14px;background:color-mix(in srgb,var(--a-50) 75%,#fff);font-size:clamp(1.1rem,4.6vw,1.45rem);overflow-x:auto}
 #root .nw-formula .nw-m{white-space:normal;line-height:1.9}
+/* board #159: the rule with curved arrows (src/components/DistributeArrows.jsx) brings its own room above/below */
+#root .nw-formula--da{padding:4px 10px;overflow:visible}
+#root .nw-ex-da{direction:ltr;text-align:center;margin:10px 0 2px;padding:2px 8px 6px;border-radius:12px;background:#fff;font-size:clamp(1.05rem,4.4vw,1.3rem)}
+/* on a phone the result wraps under the brackets anyway, so the brackets and their arrows can be bigger */
+@media (max-width:480px){#root .nw-formula--da{font-size:1.32rem;padding:2px 8px 10px}#root .nw-ex-da{font-size:1.24rem;padding-bottom:10px}}
 #root .nw-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 #root .nw-list li{position:relative;padding-inline-start:18px;font-size:1.02rem;line-height:1.7;color:var(--ink)}
 #root .nw-list li::before{content:"";position:absolute;inset-inline-start:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--a-500)}

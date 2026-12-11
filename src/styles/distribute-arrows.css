@@ -1,0 +1,37 @@
+/* The distributive-law arrows (fixes board #159). Component: src/components/DistributeArrows.jsx.
+   .da = the whole display · .da-box = (a + b)(c + d) with room above and below for the arrows ·
+   .da-svg = the drawn arrows · .da-res = "= ac + ad + bc + bd", each product in its arrow's colour.
+   Sizes are in em, so it follows the font size it is placed in. Unlayered on purpose: the chapter
+   engine's math colours (#root .nw-v) are unlayered too, and a product must keep its arrow's colour. */
+.da {
+  --da-1: #e11d48;   /* a·c */
+  --da-2: #ea580c;   /* a·d */
+  --da-3: #0d9488;   /* b·c */
+  --da-4: #2563eb;   /* b·d */
+  display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  column-gap: .32em; row-gap: 0; direction: ltr; unicode-bidi: isolate; max-width: 100%;
+}
+.da-box { position: relative; display: inline-block; padding: 1.3em .2em 1.3em; line-height: 1.25; }
+.da .da-m { white-space: nowrap; line-height: 1.25; }
+.da-op { white-space: pre; }
+.da-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.da-a { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.da-a1 { stroke: var(--da-1); } .da-a2 { stroke: var(--da-2); } .da-a3 { stroke: var(--da-3); } .da-a4 { stroke: var(--da-4); }
+
+/* each product wears the colour of the arrow that makes it, with a soft underline of the same colour */
+.da .da-p, #root .da .da-p .nw-v { color: inherit; }
+.da .da-p { border-radius: .2em; padding: 0 .06em; background: linear-gradient(currentColor, currentColor) 50% 100% / calc(100% - .12em) .09em no-repeat; }
+.da .da-p1 { color: var(--da-1); } .da .da-p2 { color: var(--da-2); } .da .da-p3 { color: var(--da-3); } .da .da-p4 { color: var(--da-4); }
+
+/* draw in once when first seen: arrow, then its head, then the product lights up; one after the other */
+@media (prefers-reduced-motion: no-preference) {
+  .da:not(.da--go) .da-arc { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .da:not(.da--go) .da-head { opacity: 0; }
+  .da:not(.da--go) .da-p { opacity: .28; }
+  .da--go .da-arc { stroke-dasharray: 1; animation: da-draw .6s cubic-bezier(.45, 0, .2, 1) both; animation-delay: calc(.2s + var(--da-i) * .5s); }
+  .da--go .da-head { animation: da-head .2s ease-out both; animation-delay: calc(.72s + var(--da-i) * .5s); }
+  .da--go .da-p { animation: da-lit .35s ease-out both; animation-delay: calc(.74s + var(--da-i) * .5s); }
+}
+@keyframes da-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes da-head { from { opacity: 0; } to { opacity: 1; } }
+@keyframes da-lit { from { opacity: .28; } to { opacity: 1; } }
