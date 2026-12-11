@@ -767,6 +767,168 @@
       "old": "  {label:'6. משוואת y=mx+b',comp:ChapterLineEqIntro},\n  {label:'7. זיהוי שיפוע וחיתוך',comp:ChapterIdEq},\n  {label:'8. סידור וזיהוי',comp:ChapterRearrangeIdEq},\n  {label:'9. ישר מ-m ונקודה',comp:Chapter5},\n  {label:'10. ישר מ-2 נקודות',comp:Chapter6},\n",
       "new": "  {label:'6. משוואת y=mx+b',comp:ChapterLineEq},\n  {label:'7. סידור וזיהוי',comp:ChapterRearrangeIdEq},\n  {label:'8. ישר מ-m ונקודה',comp:Chapter5},\n  {label:'9. ישר מ-2 נקודות',comp:Chapter6},\n",
       "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "      fontSize=\"11.5\" fontWeight=\"600\" fill=\"#475569\" style={ltr}>{fmtN(v)}</text>);\n    const [,ly]=toSvg(0,v);\n    labels.push(<line key={'ty'+v} x1={ox-3.5} y1={ly} x2={ox+3.5} y2={ly} stroke=\"#134e4a\" strokeWidth={1.4}/>);\n    labels.push(<text key={'ly'+v} x={ox-7} y={ly+4} textAnchor=\"end\"\n      fontSize=\"11.5\" fontWeight=\"600\" fill=\"#475569\" style={ltr}>{fmtN(v)}</text>);\n",
+      "new": "      fontSize=\"12.5\" fontWeight=\"600\" fill=\"#475569\" style={ltr}>{fmtN(v)}</text>);\n    const [,ly]=toSvg(0,v);\n    labels.push(<line key={'ty'+v} x1={ox-3.5} y1={ly} x2={ox+3.5} y2={ly} stroke=\"#134e4a\" strokeWidth={1.4}/>);\n    labels.push(<text key={'ly'+v} x={ox-7} y={ly+4.5} textAnchor=\"end\"\n      fontSize=\"12.5\" fontWeight=\"600\" fill=\"#475569\" style={ltr}>{fmtN(v)}</text>);\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "  const ly=labelPos==='top'?sy-12:sy+20;\n",
+      "new": "  // (improve2) a label under a point on the row y = −7 would sit on the frame line: it goes above the point;\n  // \"mid\" puts it beside the point, at its height\n  const pos=labelPos==='bottom'&&y===GRID_MIN+1?'top':labelPos;\n  const ly=pos==='top'?sy-12:pos==='mid'?sy+5:sy+20;\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "      {label&&<text x={right?sx+8:sx-8} y={ly} textAnchor={right?'start':'end'} fontSize=\"13.5\" fill={color} fontWeight=\"bold\"\n",
+      "new": "      {label&&<text x={right?sx+(pos==='mid'?12:8):sx-(pos==='mid'?12:8)} y={ly} textAnchor={right?'start':'end'} fontSize=\"13.5\" fill={color} fontWeight=\"bold\"\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "\nfunction LineSeg({x1,y1,x2,y2,color='#ef4444',width=2.5}){\n",
+      "new": "// (improve2 2026-12-11) a solved example the student can fold: open on the first exercise, folded after it\nfunction Worked({open,title='דוגמה פתורה',children}){\n  return<details className=\"lf-ex\" open={open}><summary>{title}</summary><div className=\"lf-ex-body\">{children}</div></details>;\n}\n// one line of a solved example: the equation (left to right), then what we do to get the next line\nfunction ExRow({eq,op,end}){\n  return<><div className=\"lf-ex-eq lf-m\" dir=\"ltr\">{eq}</div>{op&&<div className=\"lf-ex-op\">{op}</div>}{end&&<div className=\"lf-ex-end\">{end}</div>}</>;\n}\n// \"-3x+y=4\" → \"−3x + y = 4\"\nfunction prettyEq(s){return String(s).replace(/([^=])([+-])/g,'$1 $2 ').replace('=',' = ').replace(/-/g,'−');}\n\nfunction LineSeg({x1,y1,x2,y2,color='#ef4444',width=2.5}){\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "function parseDeltaInput(str){\n  const s=String(str).trim().replace(/−/g,'-');\n  if(/^-?\\d+$/.test(s))return parseInt(s,10);\n  const m=s.match(/^(-?\\d+)\\s*-\\s*(-?\\d+)$/);\n  if(m)return parseInt(m[1],10)-parseInt(m[2],10);\n  return NaN;\n}\nfunction parseSlopeInput(str){\n  const s=String(str).trim().replace(/−/g,'-').replace(',','.');\n  if(/^-?\\d+(\\.\\d+)?$/.test(s))return parseFloat(s);\n  const m=s.match(/^(-?\\d+)\\s*\\/\\s*(-?\\d+)$/);\n  if(m)return parseInt(m[1],10)/parseInt(m[2],10);\n",
+      "new": "// (improve2 2026-12-11) also \"+3\", and a subtraction written the way the page itself writes it: \"5 − (−1)\"\nfunction parseDeltaInput(str){\n  const s=String(str).replace(/[−–]/g,'-').replace(/\\s+/g,'');\n  const N='(?:\\\\(([+-]?\\\\d+)\\\\)|([+-]?\\\\d+))';\n  const m=s.match(new RegExp(`^${N}(?:-${N})?$`));\n  if(!m)return NaN;\n  const a=parseInt(m[1]??m[2],10);\n  return m[3]===undefined&&m[4]===undefined?a:a-parseInt(m[3]??m[4],10);\n}\nfunction parseSlopeInput(str){\n  const s=String(str).trim().replace(/[−–]/g,'-').replace(',','.').replace(/\\s+/g,'');\n  if(/^[+-]?(\\d+(\\.\\d+)?|\\.\\d+)$/.test(s))return parseFloat(s);\n  const m=s.match(/^\\(?([+-]?\\d+)\\)?\\/\\(?([+-]?\\d+)\\)?$/);\n  if(m&&+m[2]!==0)return parseInt(m[1],10)/parseInt(m[2],10);\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "function RiseRunGuides({x1,y1,x2,y2,color='#0d9488'}){\n",
+      "new": "function RiseRunGuides({x1,y1,x2,y2,color='#0d9488',dxIn}){\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "  const dxLabelY=scy+(y2>=y1?16:-8);\n",
+      "new": "  const dxLabelY=scy+((y2>=y1)!==!!dxIn?18:-8);\n  const halo={stroke:'#fff',strokeWidth:4,strokeLinejoin:'round',paintOrder:'stroke'};   // improve2: readable over the grid\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "      <text x={(sx1+scx)/2} y={dxLabelY} textAnchor=\"middle\" fontSize=\"11\" fontWeight=\"bold\" fill={color} style={{direction:'ltr'}}>Δx = {x2-x1}</text>\n      <text x={dyLabelX} y={(scy+sy2)/2} textAnchor={dyAnchor} dominantBaseline=\"middle\" fontSize=\"11\" fontWeight=\"bold\" fill={color} style={{direction:'ltr'}}>Δy = {y2-y1}</text>\n",
+      "new": "      <text x={(sx1+scx)/2} y={dxLabelY} textAnchor=\"middle\" fontSize=\"13\" fontWeight=\"bold\" fill={color} {...halo} style={{direction:'ltr',unicodeBidi:'bidi-override'}}>Δx = {fmtN(x2-x1)}</text>\n      <text x={dyLabelX} y={(scy+sy2)/2} textAnchor={dyAnchor} dominantBaseline=\"middle\" fontSize=\"13\" fontWeight=\"bold\" fill={color} {...halo} style={{direction:'ltr',unicodeBidi:'bidi-override'}}>Δy = {fmtN(y2-y1)}</text>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "            <DotPoint x={lineDemo.x1} y={lineDemo.y1} r={7} label={`(${lineDemo.x1}, ${lineDemo.y1})`}/>\n",
+      "new": "            <DotPoint x={lineDemo.x1} y={lineDemo.y1} r={7} label={`(${lineDemo.x1}, ${lineDemo.y1})`} labelPos=\"mid\" side=\"left\"/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "            <RiseRunGuides x1={slopeDemo.x1} y1={slopeDemo.y1} x2={slopeDemo.x2} y2={slopeDemo.y2}/>\n            <DotPoint x={slopeDemo.x1} y={slopeDemo.y1} r={7} label={`(${slopeDemo.x1}, ${slopeDemo.y1})`} labelPos=\"top\" side=\"left\"/>\n",
+      "new": "            <RiseRunGuides x1={slopeDemo.x1} y1={slopeDemo.y1} x2={slopeDemo.x2} y2={slopeDemo.y2} dxIn/>\n            <DotPoint x={slopeDemo.x1} y={slopeDemo.y1} r={7} label={`(${slopeDemo.x1}, ${slopeDemo.y1})`} labelPos=\"bottom\" side=\"right\"/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "    if(Math.abs(m-correctM)>0.01){\n",
+      "new": "    // (improve2) \"x\", \"2x\", \"½\"… used to pass (NaN is never \"> 0.01\"): the slope must be a number\n    if(!Number.isFinite(m)){setFb({type:'err',msg:<>השיפוע הוא מספר (בלי <M>x</M>): כותבים למשל <M>2</M>, <M>−3</M> או <M>1.5</M>.</>});return;}\n    if(Math.abs(m-correctM)>0.01){\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "function PointSlopeEditor({m, px, py, b, onSolved}){\n",
+      "new": "function PointSlopeEditor({m, px, py, b, onSolved, learn}){\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "    const nv=t=>t.trim().replace(/[−–]/g,'-').replace(',','.'); // a typed \"−\" counts as minus\n    const y1v=Number(nv(inp.y1)),mv=parseFloat(nv(inp.m)),x1v=Number(nv(inp.x1));\n    if(y1v!==py){setSubFb({type:'err',msg:<><M>y₁</M> אמור להיות <M>{fmtN(py)}</M></>});return;}\n    if(Math.abs(mv-m)>0.01){setSubFb({type:'err',msg:<><M>m</M> אמור להיות <M>{fmtN(m)}</M></>});return;}\n    if(x1v!==px){setSubFb({type:'err',msg:<><M>x₁</M> אמור להיות <M>{fmtN(px)}</M></>});return;}\n",
+      "new": "    // (improve2) \"+3\", \"3/1\" count; \"2abc\" no longer counts as 2\n    const y1v=parseSlopeInput(inp.y1),mv=parseSlopeInput(inp.m),x1v=parseSlopeInput(inp.x1);\n    // the classic mistakes get their reason: x₁ and y₁ swapped, or the sign of the point flipped\n    // because the formula already has a minus (\"y − (−3)\" → typed 3)\n    if(y1v===px&&x1v===py&&px!==py){setSubFb({type:'err',msg:<>החלפתם בין <M>x₁</M> ל-<M>y₁</M>: בנקודה <M>(x₁, y₁)</M> המספר הראשון הוא <M>x₁</M> והשני הוא <M>y₁</M>.</>});return;}\n    const flip=(n,v)=><>שימו לב לסימן: <M>{n}</M> הוא המספר מהנקודה כמו שהוא, <M>{n} = {fmtN(v)}</M>. את המינוס שלפניו כבר כתוב בנוסחה.</>;\n    if(y1v!==py){setSubFb({type:'err',msg:py!==0&&y1v===-py?flip('y₁',py):<><M>y₁</M> הוא שיעור ה-y של הנקודה: <M>y₁ = {fmtN(py)}</M></>});return;}\n    if(!(Math.abs(mv-m)<=0.01)){setSubFb({type:'err',msg:<><M>m</M> הוא השיפוע: <M>m = {fmtN(m)}</M></>});return;}\n    if(x1v!==px){setSubFb({type:'err',msg:px!==0&&x1v===-px?flip('x₁',px):<><M>x₁</M> הוא שיעור ה-x של הנקודה: <M>x₁ = {fmtN(px)}</M></>});return;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "      <div className=\"lf-ps-say\">הציבו את הנתונים בנוסחה:</div>\n",
+      "new": "      <Worked open={learn} title=\"מאיפה הנוסחה? דוגמה פתורה\">\n        <div className=\"lf-ex-say\"><M>(x₁, y₁)</M> היא הנקודה הנתונה, <span className=\"lf-nb\">ו-<M>(x, y)</M></span> היא כל נקודה אחרת על הישר. השיפוע בין שתי הנקודות הוא <M>m</M>:</div>\n        <div className=\"lf-formula\" dir=\"ltr\"><i>m</i><span className=\"lf-op\">=</span><Frac n={<>y − y₁</>} d={<>x − x₁</>}/></div>\n        <div className=\"lf-ex-say\">כופלים את שני האגפים <span className=\"lf-nb\">ב-<M>(x − x₁)</M></span> ומקבלים את הנוסחה <M>y − y₁ = m · (x − x₁)</M>.</div>\n        <div className=\"lf-ex-gap\"/>\n        <div className=\"lf-ex-say\">לדוגמה, <M>m = 2</M> והישר עובר דרך <Pt x={1} y={3}/>, כלומר <M>x₁ = 1</M> <span className=\"lf-nb\">ו-<M>y₁ = 3</M>:</span></div>\n        <ExRow eq=\"y − 3 = 2 · (x − 1)\" op=\"פותחים סוגריים\"/>\n        <ExRow eq=\"y − 3 = 2x − 2\" op={<>מוסיפים <M>3</M> לשני האגפים</>}/>\n        <ExRow eq=\"y = 2x + 1\" end={<><M>m = 2</M> ו-<M>b = 1</M></>}/>\n      </Worked>\n      <div className=\"lf-ps-say\">הציבו את הנתונים בנוסחה:</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "}\n\n// ── Sub-chapter: The line equation y = mx + b (pure explanation) ─────────────\n",
+      "new": "}\n\n// (improve2 2026-12-11) the forms the practice really uses: m written last, −x, no b, x alone\nconst LINE_FORMS=[\n  {eq:'y = 4 − 2x',m:-2,b:4,why:<><M>m</M> כתוב אחרי המספר, ועדיין זה המספר שכופל את <M>x</M>, עם המינוס.</>},\n  {eq:'y = −x + 5',m:-1,b:5,why:<><M>−x</M> פירושו <M>−1 · x</M>.</>},\n  {eq:'y = 3x',m:3,b:0,why:<>אין מספר שעומד לבד, לכן <M>b = 0</M>: הישר עובר בראשית הצירים.</>},\n  {eq:'y = x − 6',m:1,b:-6,why:<><M>x</M> לבד פירושו <M>1 · x</M>, ו-<M>b</M> כולל את המינוס.</>},\n];\nfunction LineFormsTable(){\n  return(\n    <div className=\"lf-forms\" role=\"table\" aria-label=\"דוגמאות לזיהוי m ו-b\">\n      {LINE_FORMS.map(f=>(\n        <div key={f.eq} className=\"lf-form\" role=\"row\">\n          <span className=\"lf-form-eq lf-m\" dir=\"ltr\" role=\"cell\">{f.eq}</span>\n          <span className=\"lf-form-vals\" dir=\"ltr\" role=\"cell\"><b className=\"lf-form-m\">m = {fmtN(f.m)}</b><b className=\"lf-form-b\">b = {fmtN(f.b)}</b></span>\n          <span className=\"lf-form-why\" role=\"cell\">{f.why}</span>\n        </div>\n      ))}\n    </div>\n  );\n}\n\n// ── Sub-chapter: The line equation y = mx + b (pure explanation) ─────────────\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "        <div className=\"sec-title\">5. נסו בעצמכם</div>\n",
+      "new": "        <div className=\"sec-title\">5. איך מזהים את m ואת b?</div>\n        <div className=\"def-box\">\n          <M>m</M> הוא המספר שכופל את <M>x</M>, יחד עם הסימן שלפניו, ו-<M>b</M> הוא המספר שעומד לבד, יחד עם הסימן שלפניו.\n          הסדר במשוואה לא משנה.\n        </div>\n        <LineFormsTable/>\n        <div className=\"lf-task-note\">בפרק 3 כתבנו <M>y = ax + b</M>: ה-<M>a</M> שם הוא ה-<M>m</M> כאן, השיפוע (קצב השינוי).</div>\n      </div>\n\n      <div style={{marginTop:26}}>\n        <div className=\"sec-title\">6. נסו בעצמכם</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "function ChapterIdEq(){\n",
+      "new": "// (improve2) what the student typed is not a number at all: \"2x\" in m, \"(0, −3)\" in b — say what goes in the box\nfunction mbInputHint(vals){\n  const t=v=>String(v).replace(/[−–]/g,'-').replace(/\\s+/g,'');\n  const m=t(vals.m),b=t(vals.b);\n  if(/x/i.test(m))return<>כותבים ב-<M>m</M> רק את המספר שכופל את <M>x</M>, בלי <M>x</M>. כש-<M>x</M> עומד לבד, <M>m = 1</M>, וכשכתוב <M>−x</M>, <M>m = −1</M>.</>;\n  const pt=b.match(/^\\(?([+-]?\\d+),([+-]?\\d+)\\)?$/);\n  if(pt)return<>ב-<M>b</M> כותבים מספר אחד: ה-<M>y</M> של נקודת החיתוך <M>(0, b)</M>. למשל, אם הנקודה היא <M>({fmtN(+pt[1])}, {fmtN(+pt[2])})</M>, אז <M>b = {fmtN(+pt[2])}</M>.</>;\n  if(/x/i.test(b))return<>ב-<M>b</M> כותבים רק את המספר שעומד לבד, בלי <M>x</M>.</>;\n  return null;\n}\nfunction ChapterIdEq(){\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "    const mv=parseSlopeInput(vals.m), bv=parseDeltaInput(vals.b);\n    const h=mbHint(mv,bv,q.m,q.b);\n    if(h){setFeedback({type:'err',msg:h});return;}\n    if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. במשוואה <M>y=mx+b</M>, השיפוע הוא המקדם של x: <M>m = {fmtN(q.m)}</M></>});return;}\n",
+      "new": "    const ih=mbInputHint(vals);\n    if(ih){setFeedback({type:'err',msg:ih});return;}\n    const mv=parseSlopeInput(vals.m), bv=parseDeltaInput(vals.b);\n    const h=mbHint(mv,bv,q.m,q.b);\n    if(h){setFeedback({type:'err',msg:h});return;}\n    if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. במשוואה <M>y=mx+b</M>, השיפוע הוא המקדם של x: <M>m = {fmtN(q.m)}</M></>});return;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "        lbl=\"זהו\" find={<span>את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y</span>}/>\n",
+      "new": "        lbl=\"זהו\" find={<span>את השיפוע <M>m</M> ואת <M>b</M> (הישר חותך את ציר ה-y בנקודה <M>(0, b)</M>)</span>}/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "    const mv=parseSlopeInput(vals.m), bv=parseDeltaInput(vals.b);\n    const h=mbHint(mv,bv,q.m,q.b);\n    if(h){setFeedback({type:'err',msg:h});return;}\n    if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. <M>m = {fmtN(q.m)}</M></>});return;}\n",
+      "new": "    const ih=mbInputHint(vals);\n    if(ih){setFeedback({type:'err',msg:ih});return;}\n    const mv=parseSlopeInput(vals.m), bv=parseDeltaInput(vals.b);\n    const h=mbHint(mv,bv,q.m,q.b);\n    if(h){setFeedback({type:'err',msg:h});return;}\n    if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. <M>m = {fmtN(q.m)}</M></>});return;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "      <Task given={<span>המשוואה הבאה אינה בצורה <M>y = mx + b</M>.</span>}\n        lbl=\"משימה\" find={<span>בצעו את אותה פעולה על שני האגפים (בדיוק כמו בפתרון\n        משוואות) עד שתגיעו לצורה הזו, ואז זהו את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y.</span>}/>\n",
+      "new": "      <Task given={<span>המשוואה <span className=\"lf-eqbig lf-m\" dir=\"ltr\">{prettyEq(eqIn)}</span> אינה בצורה <M>y = mx + b</M>.</span>}\n        lbl=\"משימה\" find={<span>בצעו את אותה פעולה על שני האגפים (בדיוק כמו בפתרון\n        משוואות) עד שתגיעו לצורה הזו, ואז זהו את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y.</span>}/>\n      <Worked open={run===0}>\n        <ExRow eq=\"2x + y = 5\" op={<>מחסירים <M>2x</M> משני האגפים</>}/>\n        <ExRow eq=\"y = −2x + 5\" end={<>זו הצורה <M>y = mx + b</M>, לכן <M>m = −2</M> ו-<M>b = 5</M></>}/>\n        <div className=\"lf-ex-gap\"/>\n        <ExRow eq=\"3y = 6x − 9\" op={<>מחלקים את שני האגפים <span className=\"lf-nb\">ב-<M>3</M></span> (כל איבר מתחלק <span className=\"lf-nb\">ב-<M>3</M></span>)</>}/>\n        <ExRow eq=\"y = 2x − 3\" end={<><M>m = 2</M> ו-<M>b = −3</M></>}/>\n      </Worked>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "\n  function handleClick(e){\n    if(ptFb?.type==='ok')return;\n",
+      "new": "  const [round,setRound]=useState(0);   // improve2: the solved example is open on the first exercise only\n\n  function handleClick(e){\n    if(ptFb?.type==='ok')return;\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "    if(cx===q.px&&cy===q.py)return;\n",
+      "new": "    if(cx===q.px&&cy===q.py){setPt(null);setPtFb({type:'info',msg:<>זו הנקודה הנתונה <Pt x={q.px} y={q.py}/>. לחצו על נקודה אחרת על הישר.</>});return;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "  function next(){setQ(genQ());setStep(1);setPt(null);setPtFb(null);}\n",
+      "new": "  function next(){setQ(genQ());setStep(1);setPt(null);setPtFb(null);setRound(r=>r+1);}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "          m={q.m_n} px={q.px} py={q.py} b={q.b}\n",
+      "new": "          m={q.m_n} px={q.px} py={q.py} b={q.b} learn={round===0}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "\n  function next(){setQ(genQ());setSlopeOk(false);setSolved(false);}\n",
+      "new": "  const [round,setRound]=useState(0);   // improve2: the solved example is open on the first exercise only\n\n  function next(){setQ(genQ());setSlopeOk(false);setSolved(false);setRound(r=>r+1);}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: slope/delta checkers, m/b and point-slope hints, worked examples, forms table, label placement",
+      "old": "          m={q.m_n} px={q.x1} py={q.y1} b={q.b}\n",
+      "new": "          m={q.m_n} px={q.x1} py={q.y1} b={q.b} learn={round===0}\n",
+      "count": 1
     }
   ],
   "equation-solver": [

@@ -34,11 +34,19 @@ function MiniGraph({ m, b, color = '#0d9488' }) {
     lines.push(<line key={'h' + v} x1={MP} y1={y} x2={MW - MP} y2={y} stroke="#dbe3ec" strokeWidth={0.8} />);
   }
   const [ox, oy] = ms(0, 0);
+  const ticks = [];   // improve2: a tick on the axes at every unit, so b and the steps can be counted
+  for (let v = -MR + 1; v < MR; v++) {
+    if (!v) continue;
+    const [x] = ms(v, 0), [, y] = ms(0, v);
+    ticks.push(<line key={'tx' + v} x1={x} y1={oy - 2.5} x2={x} y2={oy + 2.5} stroke="#134e4a" strokeWidth={1.2} />);
+    ticks.push(<line key={'ty' + v} x1={ox - 2.5} y1={y} x2={ox + 2.5} y2={y} stroke="#134e4a" strokeWidth={1.2} />);
+  }
   const nums = [];
   for (const v of [-4, -2, 2, 4]) {
     const [x] = ms(v, 0), [, y] = ms(0, v);
-    nums.push(<text key={'nx' + v} x={x} y={oy + 11} textAnchor="middle" fontSize="9" fontWeight="600" fill="#64748b" style={LTR} {...HALO}>{nf(v)}</text>);
-    nums.push(<text key={'ny' + v} x={ox - 4} y={y + 3} textAnchor="end" fontSize="9" fontWeight="600" fill="#64748b" style={LTR} {...HALO}>{nf(v)}</text>);
+    // improve2: 9 → 12.5 (the numbers were under 7 px on a phone)
+    nums.push(<text key={'nx' + v} x={x} y={oy + 14} textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#475569" style={LTR} {...HALO}>{nf(v)}</text>);
+    nums.push(<text key={'ny' + v} x={ox - 4} y={y + 4.5} textAnchor="end" fontSize="12.5" fontWeight="700" fill="#475569" style={LTR} {...HALO}>{nf(v)}</text>);
   }
   const pts = [];
   for (const x of [-MR, MR]) { const y = m * x + b; if (y >= -MR && y <= MR) pts.push([x, y]); }
@@ -50,8 +58,9 @@ function MiniGraph({ m, b, color = '#0d9488' }) {
       {lines}
       <line x1={MP} y1={oy} x2={MW - MP} y2={oy} stroke="#134e4a" strokeWidth={1.4} />
       <line x1={ox} y1={MP} x2={ox} y2={MW - MP} stroke="#134e4a" strokeWidth={1.4} />
-      <text x={MW - MP - 1} y={oy - 4} textAnchor="end" fontSize="10" fontStyle="italic" fontWeight="700" fill="#134e4a" fontFamily="'Times New Roman', Georgia, serif">x</text>
-      <text x={ox + 5} y={MP + 8} fontSize="10" fontStyle="italic" fontWeight="700" fill="#134e4a" fontFamily="'Times New Roman', Georgia, serif">y</text>
+      <text x={MW - MP - 1} y={oy - 5} textAnchor="end" fontSize="13" fontStyle="italic" fontWeight="700" fill="#134e4a" fontFamily="'Times New Roman', Georgia, serif" {...HALO}>x</text>
+      <text x={ox + 5} y={MP + 10} fontSize="13" fontStyle="italic" fontWeight="700" fill="#134e4a" fontFamily="'Times New Roman', Georgia, serif" {...HALO}>y</text>
+      {ticks}
       {p && <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={color} strokeWidth={3} strokeLinecap="round" />}
       {nums}
     </svg>
@@ -128,6 +137,8 @@ function Helper({ q, onPoint }) {
   function checkY() {
     const x = n(xv), y = n(yAns);
     if (y !== q.m * x + q.b) { setMsg({ type: 'err', t: <>לא בדיוק. <M2>y = {nf(q.m)} · {par(x)}{bT} = {nf(q.m * x)}{bT}</M2></> }); return; }
+    // improve2: a right point outside the −8…8 drawing can't be marked
+    if (Math.abs(x) > 8 || Math.abs(y) > 8) { setMsg({ type: 'info', t: <>נכון, הנקודה <M2>({nf(x)}, {nf(y)})</M2> על הישר, אבל היא מחוץ לשרטוט. נסו <M2>x</M2> קטן יותר.</> }); return; }
     setMsg({ type: 'ok', t: <>הנקודה <M2>({nf(x)}, {nf(y)})</M2> על הישר. סמנו אותה בגרף.</> });
     onPoint({ x, y });
   }
@@ -137,7 +148,8 @@ function Helper({ q, onPoint }) {
   }
   function solvedEq(r) {
     const x = r.value;
-    if (!Number.isInteger(x) || Math.abs(x) > 8) { setMsg({ type: 'info', t: <>יצא <M2>{r.text}</M2>: הנקודה על הישר, אבל קשה לסמן אותה על המשבצות. נסו <M2>y</M2> אחר.</> }); return; }
+    if (Number.isInteger(x) && (Math.abs(x) > 8 || Math.abs(eqY) > 8)) { setMsg({ type: 'info', t: <>יצא <M2>x = {nf(x)}</M2>: הנקודה <M2>({nf(x)}, {nf(eqY)})</M2> על הישר, אבל היא מחוץ לשרטוט. נסו <M2>y</M2> אחר.</> }); return; }
+    if (!Number.isInteger(x)) { setMsg({ type: 'info', t: <>יצא <M2>{r.text}</M2>: הנקודה על הישר, אבל קשה לסמן אותה על המשבצות. נסו <M2>y</M2> אחר.</> }); return; }
     setMsg({ type: 'ok', t: <>יצא <M2>x = {nf(x)}</M2>, לכן הנקודה <M2>({nf(x)}, {nf(eqY)})</M2> על הישר. סמנו אותה בגרף.</> });
     onPoint({ x, y: eqY });
   }

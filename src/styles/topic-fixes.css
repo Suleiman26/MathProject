@@ -1838,6 +1838,61 @@ html[data-page="angles-parallel"] #root .ap-why { display: block; margin-top: 8p
   html[data-page="linear-function"] #root .lgp-sub input { width: 72px; height: 46px; font-size: 1.15rem; }
   html[data-page="linear-function"] #root .lgp-help > .eqb { justify-self: stretch; min-width: 0; }
   html[data-page="linear-function"] #root .lgp-help .feedback { margin: 0; width: 100%; }
+
+  /* ── improve2 (2026-12-11) ───────────────────────────────────────────── */
+  /* phones: every graph takes the card's width (the axis numbers were under 9 px) */
+  @media (max-width: 480px) {
+    html[data-page="linear-function"] #root .card .svg-wrap { margin-inline: -12px; }
+    html[data-page="linear-function"] #root .lgp-grid { gap: 18px 8px; width: calc(100% + 16px); margin-inline: -8px; }
+  }
+  /* ch.4 "try it": the y = … line keeps the height of a stacked fraction, so the graph never jumps under the finger */
+  html[data-page="linear-function"] #root .lfp-eq-y { min-height: 76px; }
+  /* "pick the graph": the letter sits on the card's top edge, never over the drawing */
+  html[data-page="linear-function"] #root .lgp-grid { margin-top: 16px; }
+  html[data-page="linear-function"] #root .lgp-opt { padding: 14px 4px 4px; }
+  html[data-page="linear-function"] #root .lgp-badge { top: -13px; right: 50%; transform: translateX(50%); box-shadow: 0 2px 6px rgba(15, 23, 42, .08); }
+
+  /* ch.6 lesson: how to read m and b in every form */
+  html[data-page="linear-function"] #root .lf-forms { display: grid; gap: 8px; width: min(100%, 560px); margin: 10px auto; }
+  html[data-page="linear-function"] #root .lf-form {
+    display: grid; grid-template-columns: auto 1fr; grid-template-areas: "eq vals" "why why"; align-items: center; gap: 4px 12px;
+    padding: 10px 14px; border-radius: 16px; background: #fff; border: 1px solid #e3e8ef;
+  }
+  html[data-page="linear-function"] #root .lf-form-eq { grid-area: eq; font-size: 1.25rem; font-weight: 800; color: #134e4a; white-space: nowrap; }
+  html[data-page="linear-function"] #root .lf-form-vals { grid-area: vals; display: flex; gap: 6px; justify-content: flex-start; flex-wrap: wrap; }
+  html[data-page="linear-function"] #root .lf-form-vals b { padding: 2px 10px; border-radius: 999px; font-size: .95rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  html[data-page="linear-function"] #root .lf-form-m { color: #6d28d9; background: #f5f3ff; }
+  html[data-page="linear-function"] #root .lf-form-b { color: #c2410c; background: #fff7ed; }
+  html[data-page="linear-function"] #root .lf-form-why { grid-area: why; font-size: .9rem; color: #475569; line-height: 1.5; }
+  @media (min-width: 640px) {
+    html[data-page="linear-function"] #root .lf-form { grid-template-columns: 8.5em auto 1fr; grid-template-areas: "eq vals why"; }
+  }
+
+  /* a solved example the student can fold (ch.7, ch.8, ch.9) */
+  html[data-page="linear-function"] #root .lf-ex { width: min(100%, 560px); margin: 4px auto 14px; border-radius: 16px; background: #f8fafc; border: 1px solid #e2e8f0; overflow: hidden; }
+  html[data-page="linear-function"] #root .lf-ex > summary {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px; cursor: pointer; list-style: none;
+    font-weight: 700; color: #0f766e; -webkit-tap-highlight-color: transparent; min-height: 44px;
+  }
+  html[data-page="linear-function"] #root .lf-ex > summary::-webkit-details-marker { display: none; }
+  html[data-page="linear-function"] #root .lf-ex > summary::after {
+    content: ""; width: 8px; height: 8px; margin-inline-start: auto; border: solid currentColor; border-width: 0 2px 2px 0;
+    transform: rotate(45deg); transition: transform .2s ease;
+  }
+  html[data-page="linear-function"] #root .lf-ex[open] > summary::after { transform: rotate(-135deg); }
+  html[data-page="linear-function"] #root .lf-ex > summary:focus-visible { outline: 3px solid #5eead4; outline-offset: -3px; border-radius: 16px; }
+  html[data-page="linear-function"] #root .lf-ex-body { display: grid; justify-items: center; gap: 2px; padding: 2px 14px 14px; text-align: center; }
+  html[data-page="linear-function"] #root .lf-ex-eq { font-size: 1.2rem; font-weight: 800; color: #134e4a; padding: 2px 0; white-space: nowrap; }
+  html[data-page="linear-function"] #root .lf-ex-op {
+    font-size: .88rem; color: #6d28d9; background: #f5f3ff; border-radius: 999px; padding: 2px 12px; margin: 2px 0 4px; line-height: 1.6;
+  }
+  html[data-page="linear-function"] #root .lf-ex-op::before { content: "↓ "; }
+  html[data-page="linear-function"] #root .lf-ex-end { font-size: .9rem; font-weight: 600; color: #047857; margin: 0 0 2px; line-height: 1.6; }
+  html[data-page="linear-function"] #root .lf-ex-say { color: #334155; line-height: 1.6; text-wrap: balance; }
+  html[data-page="linear-function"] #root .lf-ex-body .lf-formula { margin: 4px auto; font-size: 1.15rem; }
+  html[data-page="linear-function"] #root .lf-ex-gap { height: 10px; }
+  html[data-page="linear-function"] #root .lf-nb { white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { html[data-page="linear-function"] #root .lf-ex > summary::after { transition: none; } }
 }
 
 @layer page {

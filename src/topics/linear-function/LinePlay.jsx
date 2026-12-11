@@ -32,20 +32,25 @@ export function placeLabel(x, y, text, cands, avoid = {}, fs = 13.5) {
   let best = null;
   cands.forEach(([dx, dy, anchor], i) => {
     const bx = textBox(x + dx, y + dy, w, anchor, fs);
-    let pen = i * 0.1;
-    if (bx[0] < 2 || bx[2] > 398 || bx[1] < 2 || bx[3] > 398) pen += 50;
-    for (const sg of avoid.segs || []) if (hitSeg(bx, sg)) pen += 10;
-    for (const ob of avoid.boxes || []) if (overlap(bx, ob)) pen += 12;
-    for (const ob of avoid.soft || []) if (overlap(bx, ob)) pen += 4;
+    let hit = 0, soft = 0;
+    if (bx[0] < 2 || bx[2] > 398 || bx[1] < 2 || bx[3] > 398) hit += 50;
+    for (const sg of avoid.segs || []) if (hitSeg(bx, sg)) hit += 10;
+    for (const ob of avoid.boxes || []) if (overlap(bx, ob)) hit += 12;
+    for (const ob of avoid.soft || []) if (overlap(bx, ob)) soft += 9;   // the axes and their numbers (improve2: 4 → 9, almost as bad as a line)
     for (const [ccx, ccy, cr] of avoid.circles || []) {   // round things (the drag points): distance from the circle's centre to the box
       const ddx = Math.max(bx[0] - ccx, 0, ccx - bx[2]), ddy = Math.max(bx[1] - ccy, 0, ccy - bx[3]);
-      if (ddx * ddx + ddy * ddy < cr * cr) pen += 12;
+      if (ddx * ddx + ddy * ddy < cr * cr) hit += 12;
     }
-    if (!best || pen < best.pen) best = { x: x + dx, y: y + dy, anchor, box: bx, pen };
+    const pen = hit + soft + i * 0.1;
+    if (!best || pen < best.pen) best = { x: x + dx, y: y + dy, anchor, box: bx, pen, hit, soft };
   });
   return best;
 }
-const AROUND = [[15, -12, 'start'], [-15, -12, 'end'], [15, 24, 'start'], [-15, 24, 'end'], [10, -20, 'start'], [-10, -20, 'end'], [10, 32, 'start'], [-10, 32, 'end'], [0, -17, 'middle'], [0, 29, 'middle'], [17, 5, 'start'], [-17, 5, 'end']];
+const AROUND = [[15, -12, 'start'], [-15, -12, 'end'], [15, 24, 'start'], [-15, 24, 'end'], [10, -20, 'start'], [-10, -20, 'end'], [10, 32, 'start'], [-10, 32, 'end'], [0, -17, 'middle'], [0, 29, 'middle'], [17, 5, 'start'], [-17, 5, 'end'],
+  // improve2: a little further out, for points close to an axis
+  [6, -30, 'start'], [-6, -30, 'end'], [6, 42, 'start'], [-6, 42, 'end'], [0, -38, 'middle'], [0, 50, 'middle'],
+  // and beside the point, past the y-axis numbers (a point on the y-axis)
+  [-30, 5, 'end'], [30, 5, 'start'], [-30, -10, 'end'], [-30, 20, 'end']];
 /** the axes and their numbers, as boxes to keep labels off */
 const axisBoxes = (toSvg) => { const [ox, oy] = toSvg(0, 0), [l, t] = toSvg(MIN, MAX), [r, bt] = toSvg(MAX, MIN); return [[l - 6, oy - 4, r + 16, oy + 21], [ox - 24, t - 16, ox + 4, bt + 2]]; };
 /** the drawn line y = m·x + b as one segment across the drawing */
@@ -96,7 +101,7 @@ function stairPlan(toSvg, m, b, circles = [], steps = 2) {
   let one = null, mm = null, bestPen = Infinity;
   for (let i = 0; i < out.length; i++) for (let k = 0; k < (m === 0 ? 1 : out.length); k++) {
     const o = oneAt(i, taken), t = m === 0 ? null : mAt(k, [...taken, o.box]);
-    const pen = o.pen + (t ? t.pen : 0) + (i + k) * 0.3;
+    const pen = o.pen + (t ? t.pen : 0) + (i + k) * 0.3 + (i !== k ? 3 : 0);   // improve2: "1" and m on the same step when they fit
     if (pen < bestPen) { bestPen = pen; one = o; mm = t; }
   }
   return { out, one, mm, segs, boxes: [one, mm].filter(Boolean).map((l) => l.box) };
@@ -254,8 +259,43 @@ function Num({ n, d, Frac, abs, cls }) {
   if (d === 1) return <b className={cls}>{nf(v)}</b>;
   return <>{v < 0 && <b className={cls}>−</b>}<span className={cls}><Frac n={Math.abs(v)} d={d} /></span></>;
 }
+/* ch.4 labels: Δx by its leg, Δy by its leg, A and B by their points — each where it touches nothing.
+   Placed greedily in two orders (guides first / points first); the order with less overlap wins.
+   A pure function (improve2) so a node test can sweep every A / B position: returns the texts, where each
+   goes and the total penalty (0 ≈ nothing touched). */
+export function slopeLayout(toSvg, A, B) {
+  const dx = B.x - A.x, dy = B.y - A.y, m = dy / dx;
+  const [ax, ay] = toSvg(A.x, A.y), [bx, by] = toSvg(B.x, B.y), [cx, cy] = toSvg(B.x, A.y);
+  const segs = [lineSeg(toSvg, m, A.y - m * A.x), [ax, ay, cx, cy], [cx, cy, bx, by]].filter(Boolean);
+  const soft = axisBoxes(toSvg);
+  const dxT = `Δx = ${nf(dx)}`, dyT = `Δy = ${nf(dy)}`;
+  const aT = `A(${nf(A.x)}, ${nf(A.y)})`, bT = `B(${nf(B.x)}, ${nf(B.y)})`;
+  const q = (cx - ax) / 4, h = (by - cy) / 4, sg = dx > 0 ? 1 : -1, out = sg > 0 ? 'start' : 'end', inn = sg > 0 ? 'end' : 'start';
+  const jobs = {
+    dx: [(ax + cx) / 2, cy, dxT, [[0, 18, 'middle'], [0, -8, 'middle'], [q, 18, 'middle'], [q, -8, 'middle'], [-q, 18, 'middle'], [-q, -8, 'middle'], [q * 1.6, 18, 'middle'], [q * 1.6, -8, 'middle'], [-q * 1.6, 18, 'middle'], [-q * 1.6, -8, 'middle']], 13],
+    dy: dy === 0 ? null : [cx, (cy + by) / 2 + 4.5, dyT, [[8 * sg, 0, out], [-8 * sg, 0, inn], [8 * sg, h, out], [8 * sg, -h, out], [-8 * sg, h, inn], [-8 * sg, -h, inn], [8 * sg, h * 1.6, out], [8 * sg, -h * 1.6, out], [-8 * sg, h * 1.6, inn], [-8 * sg, -h * 1.6, inn]], 13],
+    A: [ax, ay, aT, AROUND, 13.5],
+    B: [bx, by, bT, AROUND, 13.5],
+  };
+  const circles = [[ax, ay, 15], [bx, by, 15]];   // the two drag points
+  const runOrder = (order) => {
+    const got = {}, taken = []; let total = 0, onAx = 0, rank = 0;
+    for (const k of order) {
+      if (!jobs[k]) continue;
+      const [x, y, t, c, fs] = jobs[k];
+      got[k] = placeLabel(x, y, t, c, { segs, boxes: taken, soft, circles }, fs);
+      taken.push(got[k].box); total += got[k].hit; onAx += got[k].soft; rank += got[k].pen;
+    }
+    return { got, total, onAx, rank };
+  };
+  const orders = [['dx', 'dy', 'A', 'B'], ['A', 'B', 'dx', 'dy'], ['A', 'dx', 'B', 'dy'], ['B', 'dy', 'A', 'dx']].map(runOrder);
+  const best = orders.reduce((p, c) => (c.rank < p.rank ? c : p));
+  return { dxT, dyT, aT, bT, at: best.got, clash: best.total, onAxis: best.onAx };
+}
+
+const START = { A: { x: -2, y: -1 }, B: { x: 2, y: 5 } };   // where A and B stand when the page opens
 function PlaySlope({ Grid, toSvg, fromSvg, Frac }) {
-  const [P, setP] = useState({ A: { x: -2, y: -1 }, B: { x: 2, y: 5 } });
+  const [P, setP] = useState(START);
   const { A, B } = P;
   const grab0 = useRef(null);
   function moveTo(k, x, y) {
@@ -281,32 +321,7 @@ function PlaySlope({ Grid, toSvg, fromSvg, Frac }) {
   let bn = A.y * dx - dy * A.x, bd = dx; if (bd < 0) { bn = -bn; bd = -bd; }
   const gb = gcd(bn, bd); bn /= gb; bd /= gb;
   const [ax, ay] = toSvg(A.x, A.y), [bx, by] = toSvg(B.x, B.y), [cx, cy] = toSvg(B.x, A.y);
-  // labels: Δx by its leg, Δy by its leg, A and B by their points — each where it touches nothing.
-  // Placed greedily in two orders (guides first / points first); the order with less overlap wins.
-  const segs = [lineSeg(toSvg, m, A.y - m * A.x), [ax, ay, cx, cy], [cx, cy, bx, by]].filter(Boolean);
-  const soft = axisBoxes(toSvg);
-  const dxT = `Δx = ${nf(dx)}`, dyT = `Δy = ${nf(dy)}`;
-  const aT = `A(${nf(A.x)}, ${nf(A.y)})`, bT = `B(${nf(B.x)}, ${nf(B.y)})`;
-  const q = (cx - ax) / 4, h = (by - cy) / 4, sg = dx > 0 ? 1 : -1, out = sg > 0 ? 'start' : 'end', inn = sg > 0 ? 'end' : 'start';
-  const jobs = {
-    dx: [(ax + cx) / 2, cy, dxT, [[0, 18, 'middle'], [0, -8, 'middle'], [q, 18, 'middle'], [q, -8, 'middle'], [-q, 18, 'middle'], [-q, -8, 'middle']], 13],
-    dy: dy === 0 ? null : [cx, (cy + by) / 2 + 4.5, dyT, [[8 * sg, 0, out], [-8 * sg, 0, inn], [8 * sg, h, out], [8 * sg, -h, out], [-8 * sg, h, inn], [-8 * sg, -h, inn]], 13],
-    A: [ax, ay, aT, AROUND, 13.5],
-    B: [bx, by, bT, AROUND, 13.5],
-  };
-  const circles = [[ax, ay, 15], [bx, by, 15]];   // the two drag points
-  const runOrder = (order) => {
-    const got = {}, taken = []; let total = 0;
-    for (const k of order) {
-      if (!jobs[k]) continue;
-      const [x, y, t, c, fs] = jobs[k];
-      got[k] = placeLabel(x, y, t, c, { segs, boxes: taken, soft, circles }, fs);
-      taken.push(got[k].box); total += got[k].pen;
-    }
-    return { got, total };
-  };
-  const pickA = runOrder(['dx', 'dy', 'A', 'B']), pickB = runOrder(['A', 'B', 'dx', 'dy']);
-  const { dx: dxAt, dy: dyAt, A: aAt, B: bAt2 } = (pickA.total <= pickB.total ? pickA : pickB).got;
+  const { dxT, dyT, aT, bT, at: { dx: dxAt, dy: dyAt, A: aAt, B: bAt2 } } = slopeLayout(toSvg, A, B);
   const drag = (k) => ([sx, sy]) => { const [ux, uy] = fromSvg(sx, sy); moveTo(k, Math.round(ux), Math.round(uy)); };
   const key = (k) => ([ddx, ddy]) => moveTo(k, P[k].x + ddx, P[k].y + ddy);
   return (
@@ -326,7 +341,7 @@ function PlaySlope({ Grid, toSvg, fromSvg, Frac }) {
         </Grid>
       </div>
       <div className="lfp-read" aria-live="polite">
-        <div className="lfp-eq" dir="ltr" data-eq={`${sn}/${sd},${bn}/${bd}`}>
+        <div className="lfp-eq lfp-eq-y" dir="ltr" data-eq={`${sn}/${sd},${bn}/${bd}`}>
           <span>y</span><span className="lfp-op">=</span>
           {sn !== 0 && <>{!(sn === 1 && sd === 1) && (sn === -1 && sd === 1 ? <b className="lfp-m">−</b> : <Num n={sn} d={sd} Frac={Frac} cls="lfp-m" />)}<i>x</i></>}
           {(bn !== 0 || sn === 0) && <>{sn !== 0 && <span className="lfp-op">{bn < 0 ? '−' : '+'}</span>}<Num n={bn} d={bd} Frac={Frac} abs={sn !== 0} cls="lfp-b" /></>}
@@ -372,3 +387,6 @@ export default function LinePlay({ mode = 'mb', ...p }) {
   if (mode === 'view') return <ViewLine {...p} />;
   return <PlayMB {...p} />;
 }
+
+/* for src/topics/linear-function/lineplay.test.mjs (label sweeps) */
+export const __test = { stairPlan, placeLabel, axisBoxes, AROUND, START };
