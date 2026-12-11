@@ -10,6 +10,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Ex } from './WordsChapter';
 import { checkDeck, checkStory, checkOmer, checkVerdict, checkFix } from './checkExpr';
 
+/** Omer's note: long expressions get a smaller size so they never touch the paper's margin on a phone.
+    + and − are drawn with spaces around them, so each one counts as an extra character. */
+const noteSize = (e) => { const w = e.length + (e.match(/[-+*/]/g) || []).length; return w > 15 ? ' is-xlong' : w > 11 ? ' is-long' : ''; };
+
 /* math that may hold "=" ("x=40"): one left-to-right run */
 function M({ s }) {
   const sides = String(s).split('=');
@@ -172,7 +176,7 @@ export default function CheckTab() {
             <span>עומר כתב ביטוי אלגברי {ex.aim}:</span>
           </figcaption>
           <div className="ox-paper">
-            <div className="ox-expr"><Ex s={ex.omer} /></div>
+            <div className={`ox-expr${noteSize(ex.omer)}`}><Ex s={ex.omer} /></div>
             {verdictKnown && <span className="ox-stamp">{ex.right ? 'נכון' : 'לא נכון'}</span>}
             {step === 4 && (
               <div className="ox-fix">

@@ -448,6 +448,8 @@ html[data-page="equation-solver"] #root .ox-paper { position: relative; margin-t
 html[data-page="equation-solver"] #root .ox-paper::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 16px; width: 2px; background: rgb(239 68 68 / .28); }
 html[data-page="equation-solver"] #root .ox-expr { display: flex; justify-content: center; font-size: clamp(1.7rem, 6.4vw, 2.15rem); line-height: 1.3; padding: 4px 0 6px; }
 html[data-page="equation-solver"] #root .ox-expr > .wx-ex { position: relative; color: var(--ink); }
+html[data-page="equation-solver"] #root .ox-expr.is-long { font-size: clamp(1.25rem, 5.2vw, 1.9rem); }
+html[data-page="equation-solver"] #root .ox-expr.is-xlong { font-size: clamp(1rem, 4.3vw, 1.6rem); }
 html[data-page="equation-solver"] #root .ox-note.is-wrong .ox-expr > .wx-ex::after { content: ""; position: absolute; inset-inline: -6px; bottom: -7px; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Cpath d='M0 6 Q4 1 8 5 T16 5' fill='none' stroke='%23ef4444' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0 / 16px 9px; animation: ox-draw 520ms var(--ease-out, ease-out) backwards; }
 html[data-page="equation-solver"] #root .ox-note.is-right .ox-expr > .wx-ex { color: var(--ok-800, #166534); }
 html[data-page="equation-solver"] #root .ox-note.is-right .ox-expr > .wx-ex :is(.wx-x) { color: var(--ok-700, #15803d); }
