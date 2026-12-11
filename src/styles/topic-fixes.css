@@ -761,6 +761,31 @@ html[data-page="circle"] #root .rad-table :is(th, td) { font-size: .9rem; }
 @media (max-width: 420px) {
   html[data-page="circle"] #root .rad-table :is(th, td) { padding-inline: 3px; }
 }
+/* improve pass 2026-12-11: the rolling circle (היקף), the angle slider (קשת), fractions with answer boxes (רדיאנים) */
+html[data-page="circle"] #root :is(.circ-roll, .circ-arc) { background: #fff; border-radius: 14px; padding: 12px 12px 10px; margin: 10px 0 4px;
+  display: grid; gap: 8px; justify-items: center; box-shadow: 0 1px 2px rgb(3 105 161 / .08); }
+html[data-page="circle"] #root :is(.circ-roll, .circ-arc) svg { width: 100%; max-width: 440px; height: auto; direction: ltr; overflow: visible; }
+html[data-page="circle"] #root .circ-roll-d { opacity: .35; transition: opacity .5s ease; }
+html[data-page="circle"] #root .circ-roll-d.on { opacity: 1; }
+html[data-page="circle"] #root .circ-roll-pi { animation: circ-fade .5s ease both; }
+@keyframes circ-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+html[data-page="circle"] #root .circ-roll-ctl { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 380px; }
+html[data-page="circle"] #root .circ-roll-btn { all: unset; box-sizing: border-box; cursor: pointer; padding: 9px 18px; min-height: 44px; min-width: 190px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: #ea580c; color: #fff; font-weight: 700; font-size: 1rem; box-shadow: 0 6px 14px -8px #c2410c; transition: transform .15s ease, opacity .2s; }
+html[data-page="circle"] #root .circ-roll-btn:active { transform: scale(.97); }
+html[data-page="circle"] #root .circ-roll-btn:disabled { opacity: .55; cursor: default; }
+html[data-page="circle"] #root .circ-roll-btn:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
+html[data-page="circle"] #root :is(.circ-roll-ctl, .circ-arc) input[type="range"] { width: 100%; max-width: 380px; min-height: 32px; accent-color: #ea580c; }
+html[data-page="circle"] #root :is(.circ-roll-say, .circ-arc-say) { margin: 0; text-align: center; font-size: .98rem; line-height: 1.75; color: #0c4a6e; text-wrap: balance; max-width: 40ch; }
+html[data-page="circle"] #root .circ-roll-say.on { color: #9a3412; animation: circ-fade .5s ease both; }
+html[data-page="circle"] #root :is(.circ-roll-say, .circ-arc-say) b { color: #c2410c; }
+html[data-page="circle"] #root .circ-arc-say .mp-frac { font-size: .95em; }
+html[data-page="circle"] #root .circ-ifrac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; gap: 0; }
+html[data-page="circle"] #root .circ-ifrac-n { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px 5px; border-bottom: 2.5px solid currentColor; }
+html[data-page="circle"] #root .circ-ifrac-d { padding-top: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-page="circle"] #root :is(.circ-roll-d, .circ-roll-pi, .circ-roll-say.on) { transition: none; animation: none; }
+}
 
 /* ── directed numbers ───────────────────────────────────────────────────── */
 html[data-page="directed-numbers"] #root .rule-item { font-size: .95rem; }
