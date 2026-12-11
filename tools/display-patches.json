@@ -5741,6 +5741,156 @@
       "old": "        <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.deg]} label={fmtFrac(ex.num,ex.den)+' rad'}/></div>\n",
       "new": "        <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.deg]} sectorAngle={ex.deg} sectorColor=\"rgba(3,105,161,0.08)\" label={fmtFrac(ex.num,ex.den)}/></div>\n",
       "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "\n/* ═══ Chapter 1: Introduction ═══ */\n",
+      "new": "// An angle and a radius that give whole numbers (ok(angle,r)). Every angle that has such a radius is\n// equally likely; picking the angle first and retrying made 180° about 40% of the arc exercises.\nfunction pickAngleR(angles,rMin,rMax,ok){\n  const pairs=angles.map(a=>{const rs=[];for(let r=rMin;r<=rMax;r++)if(ok(a,r))rs.push(r);return{a,rs};}).filter(x=>x.rs.length);\n  const p=pick(pairs);return{angle:p.a,r:pick(p.rs)};\n}\n// A number typed as 2.5, 2,5 or a fraction 5/2 (NaN if neither)\nfunction numOrFrac(str){\n  const t=(str||'').replace(/\\s+/g,'').replace(',','.');\n  const m=t.match(/^(\\d+(?:\\.\\d+)?)[\\/:](\\d+(?:\\.\\d+)?)$/);\n  if(m)return +m[2]===0?NaN:m[1]/m[2];\n  return /^\\d*\\.?\\d+$/.test(t)?parseFloat(t):NaN;\n}\n\n/* ═══ Chapter 1: Introduction ═══ */\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "    <text x={cx-7} y={cy-7} textAnchor=\"end\" fontSize=\"14\" fontWeight=\"700\" fill=\"#334155\">O</text>\n",
+      "new": "    {(()=>{const away={'גזרה':100,'רדיוס':215,'קוטר':270,'משיק':270}[sel],o=away==null?null:pt(cx,cy,15,away+rot);\n      return o?<text x={o.x} y={o.y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"14\" fontWeight=\"700\" fill=\"#334155\">O</text>\n        :<text x={cx-7} y={cy-7} textAnchor=\"end\" fontSize=\"14\" fontWeight=\"700\" fill=\"#334155\">O</text>;})()}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "              <text x={175} y={92} fontSize=\"14\" fontWeight=\"700\" fill=\"#dc2626\">r = {ex.r}</text>\n",
+      "new": "              <text x={175} y={92} fontSize=\"14\" fontWeight=\"700\" fill=\"#dc2626\" textAnchor=\"middle\">r = {ex.r}</text>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "function sectorLabelPos(angle,txt,size,sr){\n  const w=txt.length*size*0.6, h=size, half=angle*Math.PI/360;\n",
+      "new": "function sectorLabelPos(angle,txt,size,sr,hMul=1){\n  const w=txt.length*size*0.6, h=size*hMul, half=angle*Math.PI/360;\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "}\nfunction Frac({n,d}){\n",
+      "new": "}\n// a label just outside the middle of an arc that starts at 0° (CircleSVG's circle)\nfunction ArcTag({deg,t,color}){\n  const m=deg/2,q=pt(150,130,92,m),c=Math.cos(m*Math.PI/180);\n  return <text x={q.x} y={q.y} textAnchor={c>0.35?'start':c<-0.35?'end':'middle'} dominantBaseline=\"central\" fontSize=\"13\" fontWeight=\"700\" fill={color||'#c2410c'}>{t}</text>;\n}\nfunction Frac({n,d}){\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "    <text x={cx-7} y={sectorAngle&&!showDiam?cy+18:cy-7} textAnchor=\"end\" fontSize=\"13\" fontWeight=\"700\" fill=\"#334155\">O</text>\n",
+      "new": "    {sectorAngle&&!showDiam?(()=>{const gap=360-sectorAngle,o=pt(cx,cy,Math.min(24,Math.max(14,9/Math.sin(Math.min(gap,180)*Math.PI/360))),sectorAngle/2+180);\n      return <text x={o.x} y={o.y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"13\" fontWeight=\"700\" fill=\"#334155\">O</text>;})()\n      :<text x={cx-7} y={cy-7} textAnchor=\"end\" fontSize=\"13\" fontWeight=\"700\" fill=\"#334155\">O</text>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "      {label&&(()=>{const p=sectorLabelPos(sectorAngle,String(label),13,sr);const q=pt(cx,cy,p.d,sectorAngle/2);\n",
+      "new": "      {label&&(()=>{const L=String(label),fr=L.match(/^(.+)\\/(\\d+)$/);   // \"π/3\" → π over 3\n        if(fr){const w=Math.max(fr[1].length,fr[2].length),p=sectorLabelPos(sectorAngle,'0'.repeat(w),13,sr,2.2),q=pt(cx,cy,p.d,sectorAngle/2),hw=w*4+3;\n          return <g fontSize=\"13\" fontWeight=\"700\" fill=\"#ea580c\" textAnchor=\"middle\">\n            <text x={q.x} y={q.y-8} dominantBaseline=\"central\">{fr[1]}</text>\n            <line x1={q.x-hw} y1={q.y} x2={q.x+hw} y2={q.y} stroke=\"#ea580c\" strokeWidth={1.5}/>\n            <text x={q.x} y={q.y+9} dominantBaseline=\"central\">{fr[2]}</text></g>;}\n        const p=sectorLabelPos(sectorAngle,L,13,sr);const q=pt(cx,cy,p.d,sectorAngle/2);\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "    const angles=[30,45,60,90,120,150,180];\n    for(let i=0;i<200;i++){const angle=pick(angles);const r=randInt(2,12);const c=(angle*r*r)/360;if(Number.isInteger(c))return{sub,r,angle,fullArea:r*r,sectorArea:c};}\n",
+      "new": "    const {angle,r}=pickAngleR([30,45,60,90,120,150,180],2,12,(a,r)=>(a*r*r)%360===0);\n    return{sub,r,angle,fullArea:r*r,sectorArea:(angle*r*r)/360};\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "          {ex.sub==='sector'&&<span>שטח גזרה = <Frac n=\"θ\" d=\"360°\"/> · πr²</span>}\n",
+      "new": "          {ex.sub==='sector'&&<span>שטח גזרה = <bdi dir=\"ltr\"><Frac n=\"θ\" d=\"360°\"/> · πr²</bdi></span>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "      {ex.sub!=='findR'&&<p className=\"area-note\">אפשר לענות עם π (למשל 25π) או במספר (π ≈ 3.14)</p>}\n",
+      "new": "      {ex.sub!=='findR'&&<p className=\"area-note\">אפשר לענות עם π (למשל <bdi dir=\"ltr\">25π</bdi>) או במספר (<bdi dir=\"ltr\">π ≈ 3.14</bdi>)</p>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "  const angles=[30,45,60,90,120,150,180];\n  for(let i=0;i<200;i++){\n    const angle=pick(angles);const r=randInt(2,15);\n    const arcCoeff=(angle*r)/180;\n    if(Number.isInteger(arcCoeff))return{sub,r,angle,arcCoeff,fullCircCoeff:2*r};\n  }\n  return{sub:sub,r:6,angle:90,arcCoeff:3,fullCircCoeff:12};\n",
+      "new": "  const {angle,r}=pickAngleR([30,45,60,90,120,150,180],2,15,(a,r)=>(a*r)%180===0);\n  return{sub,r,angle,arcCoeff:(angle*r)/180,fullCircCoeff:2*r};\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "      <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.angle]} sectorAngle={ex.sub==='arcLen'?null:ex.angle} label={ex.sub==='findAngle'?'?':ex.angle+'°'}/></div>\n",
+      "new": "      <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.angle]} sectorAngle={ex.angle} sectorColor={ex.sub==='arcLen'?'rgba(3,105,161,0.06)':undefined} label={ex.sub==='findAngle'?'?':ex.angle+'°'}/></div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "          <div className=\"ans-row\"><span>P =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:45}}/><span>π +</span>\n",
+      "new": "          <div className=\"ans-row\"><span>P =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:45}} onKeyDown={e=>e.key==='Enter'&&checkPerim()}/><span>π +</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "    for(let i=0;i<400;i++){const angle=pick(angles),r=randInt(2,maxR);\n      const v=kind==='arc'?(angle*r)/180:(angle*r*r)/360;\n      if(Number.isInteger(v))return{r,angle,v};}\n    return kind==='arc'?{r:6,angle:90,v:3}:{r:6,angle:90,v:9};\n",
+      "new": "    const {angle,r}=pickAngleR(angles,2,maxR,kind==='arc'?(a,r)=>(a*r)%180===0:(a,r)=>(a*r*r)%360===0);\n    return{r,angle,v:kind==='arc'?(angle*r)/180:(angle*r*r)/360};\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "    const angles=[30,45,60,90,120,150,180];\n    for(let i=0;i<200;i++){const angle=pick(angles);const r=randInt(2,10);const sa=(angle*r*r)/360;if(Number.isInteger(sa))return{sub,r,angle,sectorArea:sa,rSquared:r*r,mult:360/angle};}\n    return{sub,r:6,angle:90,sectorArea:9,rSquared:36,mult:4};\n",
+      "new": "    const {angle,r}=pickAngleR([30,45,60,90,120,150,180],2,10,(a,r)=>(a*r*r)%360===0);\n    return{sub,r,angle,sectorArea:(angle*r*r)/360,rSquared:r*r,mult:360/angle};\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "      <text x={cx-7} y={cy+18} textAnchor=\"end\" fontSize=\"13\" fontWeight=\"700\" fill=\"#334155\">O</text>\n      <line x1={cx} y1={cy} x2={cx+sr1} y2={cy} stroke=\"#dc2626\" strokeWidth={2}/>\n      <text x={cx+(sr1+sr2)/2} y={cy+14} dominantBaseline=\"central\" fontSize=\"12\" fontWeight=\"700\" fill=\"#dc2626\" textAnchor=\"middle\">R = {ex.R}</text>\n      <line x1={cx} y1={cy} x2={cx} y2={cy-sr2} stroke=\"#ea580c\" strokeWidth={2}/>\n      <text x={cx-6} y={sr2>=30?cy-sr2/2:cy-sr2-10} dominantBaseline=\"central\" textAnchor=\"end\" fontSize=\"12\" fontWeight=\"700\" fill=\"#ea580c\">r = {ex.r}</text>\n",
+      "new": "      {(()=>{const o=pt(cx,cy,sr2>=22?12:sr2+10,225);   // inside the hole when it is big enough, never on its edge\n        return <text x={o.x} y={o.y} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"13\" fontWeight=\"700\" fill=\"#334155\">O</text>;})()}\n      <line x1={cx} y1={cy} x2={cx+sr1} y2={cy} stroke=\"#dc2626\" strokeWidth={2}/>\n      <text x={cx+sr1+6} y={cy} dominantBaseline=\"central\" fontSize=\"12\" fontWeight=\"700\" fill=\"#dc2626\">R = {ex.R}</text>\n      <line x1={cx} y1={cy} x2={cx} y2={cy-sr2} stroke=\"#ea580c\" strokeWidth={2}/>\n      <text x={cx-6} y={sr2>=56?cy-sr2/2:cy-sr2-10} dominantBaseline=\"central\" textAnchor=\"end\" fontSize=\"12\" fontWeight=\"700\" fill=\"#ea580c\">r = {ex.r}</text>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "          <CircEq key={round} spec={(({p,q})=>({a:p,x:'r',pow:2,q,rhs:ex.sectorArea}))(turnPart(ex.angle))} goal=\"square\" hint={`הכפל ב-${ex.mult}:`} onDone={solved}/></div>}\n",
+      "new": "          <CircEq key={round} spec={(({p,q})=>({a:p,x:'r',pow:2,q,rhs:ex.sectorArea}))(turnPart(ex.angle))} goal=\"square\" hint={`הכפל ב-${turnPart(ex.angle).q}:`} onDone={solved}/></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "    for(let i=0;i<200;i++){\n      const rv=pick(radVals.slice(0,7));\n      const r=randInt(2,12);\n      const coeff=(r*rv.num)/rv.den;\n      if(Number.isInteger(coeff))return{sub,...rv,r,arcCoeff:coeff};\n    }\n    return{sub,deg:90,num:1,den:2,r:6,arcCoeff:3};\n",
+      "new": "    const {angle,r}=pickAngleR(radVals.slice(0,7).map(v=>v.deg),2,12,(a,r)=>(a*r)%180===0);\n    const rv=radVals.find(v=>v.deg===angle);\n    return{sub,...rv,r,arcCoeff:(r*rv.num)/rv.den};\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "  const reset=()=>{setEx(genCh6(part));setFb(null);setPhase(0);setA1('');setA2('');setTip(null);};\n",
+      "new": "  const reset=()=>{const k=e=>e.sub+e.deg+'|'+e.r+'|'+e.theta;let e=genCh6(part);for(let i=0;i<8&&k(e)===k(ex);i++)e=genCh6(part);\n    setEx(e);setFb(null);setPhase(0);setA1('');setA2('');setTip(null);};\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "        const n=parseInt(a1),d=parseInt(a2);\n",
+      "new": "        const n=a1.trim()===''&&a2.trim()!==''?1:parseInt(a1),d=a2.trim()===''&&a1.trim()!==''?1:parseInt(a2);\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "      const v=parseFloat((a1||'').replace(',','.'));\n",
+      "new": "      const v=numOrFrac(a1);   // 2.5 or 5/2\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "        <CircleSVG sectorAngle={57.3} arcHighlight={[0,57.3]} label=\"1 rad\"/>\n        <div>\n          <p><b>רדיאן</b> הוא דרך נוספת למדוד זווית, בעזרת הרדיוס עצמו: מניחים קשת שאורכה <b>בדיוק כמו הרדיוס</b> על קו המעגל. הזווית שהיא יוצרת במרכז היא <b>רדיאן אחד</b> (בערך 57°).</p>\n          <p>זווית ברדיאנים = אורך הקשת חלקי הרדיוס: <bdi dir=\"ltr\">θ = <Frac n=\"L\" d=\"r\"/></bdi>, ולכן <bdi dir=\"ltr\">L = r · θ</bdi>.</p>\n",
+      "new": "        <CircleSVG sectorAngle={57.3} arcHighlight={[0,57.3]} label=\"1 rad\" extra={<ArcTag deg={57.3} t=\"r\" color=\"#dc2626\"/>}/>\n        <div>\n          <p><b>רדיאן</b> הוא דרך נוספת למדוד זווית, בעזרת הרדיוס עצמו: מניחים קשת שאורכה <b>בדיוק כמו הרדיוס</b> על קו המעגל. הזווית שהיא יוצרת במרכז היא <b>רדיאן אחד</b> (בערך 57°).</p>\n          <p>זווית ברדיאנים = אורך הקשת חלקי הרדיוס: <span className=\"circ-nowrap\"><bdi dir=\"ltr\">θ = <Frac n=\"L\" d=\"r\"/></bdi>,</span> ולכן <span className=\"circ-nowrap\"><bdi dir=\"ltr\">L = r · θ</bdi>.</span></p>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "      <div className=\"center\" style={{marginTop:6}}><button className=\"btn bp\" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>\n    </div>}\n    {showInfo&&part===2&&<div className=\"info-box\">\n",
+      "new": "      <RadWrap/>\n      <div className=\"center\" style={{marginTop:6}}><button className=\"btn bp\" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>\n    </div>}\n    {showInfo&&part===2&&<div className=\"info-box\">\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "        <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.theta*180/Math.PI]} sectorAngle={ex.theta*180/Math.PI} sectorColor=\"rgba(3,105,161,0.08)\"/></div>\n        <p className=\"hint\" style={{fontSize:16}}>הרדיוס הוא {ex.r}, ואורך הקשת הכתומה הוא {ex.L}. מה הזווית ברדיאנים?</p>\n        {phase>0?<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ <bdi dir=\"ltr\">θ = {ex.L} : {ex.r} = {ex.theta} rad</bdi></div></div>\n          :<div className=\"eq-row\">θ = <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:60}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> rad</div>}\n",
+      "new": "        <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.theta*180/Math.PI]} sectorAngle={ex.theta*180/Math.PI} sectorColor=\"rgba(3,105,161,0.08)\"\n          extra={<ArcTag deg={ex.theta*180/Math.PI} t={'L = '+ex.L}/>}/></div>\n        <p className=\"hint\" style={{fontSize:16}}>הרדיוס הוא {ex.r}, ואורך הקשת הכתומה הוא {ex.L}. מה הזווית ברדיאנים?</p>\n        {phase>0?<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ <bdi dir=\"ltr\">θ = {ex.L} : {ex.r} = {ex.theta} rad</bdi></div></div>\n          :<div className=\"eq-row\">θ = <input value={a1} data-kp-extras=\"/\" onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:60}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> rad</div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: even angle mix, θ as a fraction, π/3 with empty box, ×denominator hint, drawings (O placement, stacked π/3, angle in arc length, labels off lines), π-cancel line, radian wrap, RTL fixes",
+      "old": "          <div className=\"eq-row\"><span className=\"circ-ifrac\"><span className=\"circ-ifrac-n\"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מונה\"/></span><span className=\"circ-ifrac-d\"><input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מכנה\" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></span></span> · 180</div></div>}\n",
+      "new": "          <p className=\"hint circ-cancel\">ה-π במונה וה-π במכנה מצטמצמים: <bdi dir=\"ltr\">{ex.den===1?<>{ex.num>1?ex.num:''}<s>π</s></>:<Frac n={<>{ex.num>1?ex.num:''}<s>π</s></>} d={ex.den}/>} · <Frac n={180} d={<s>π</s>}/></bdi></p>\n          <div className=\"eq-row\"><span className=\"circ-ifrac\"><span className=\"circ-ifrac-n\"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מונה\"/></span><span className=\"circ-ifrac-d\"><input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מכנה\" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></span></span> · 180</div></div>}\n",
+      "count": 1
     }
   ],
   "quadrilaterals": [
