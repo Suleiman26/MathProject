@@ -4559,6 +4559,12 @@
       "old": "      {!allDone&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={checkStep}>✓ בדוק</button></div>}\n      <Fb fb={fb}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 6: Radians ═══ */\n",
       "new": "      {!allDone&&!eqStep&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={checkStep}>✓ בדוק</button></div>}\n      <Fb fb={fb}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 6: Radians ═══ */\n",
       "count": 1
+    },
+    {
+      "why": "angles audit: arc-in-radians drawing shows the central angle and its value (π/3, clear of the radii; the label was dropped before)",
+      "old": "        <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.deg]} label={fmtFrac(ex.num,ex.den)+' rad'}/></div>\n",
+      "new": "        <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.deg]} sectorAngle={ex.deg} sectorColor=\"rgba(3,105,161,0.08)\" label={fmtFrac(ex.num,ex.den)}/></div>\n",
+      "count": 1
     }
   ],
   "quadrilaterals": [
@@ -5302,6 +5308,24 @@
       "why": "eqbox: the written ? proportion is then solved in EqBox (x for ?, cross-multiplying) instead of typing the side",
       "old": "          onDone={()=>setPhase(4)}/>\n      </div>}\n      {phase>=4&&<div className=\"step-card done\"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ הפרופורציה נכתבה</div></div>}\n      {phase===4&&<div className=\"step-card\">\n        <div className=\"step-label\">פתור ומצא את DE</div>\n        <NumAnswerStep label=\"DE =\" answer={data.DE} onDone={()=>setPhase(5)}/>\n",
       "new": "          onDone={(t)=>{setEqText(t);setPhase(4);}}/>\n      </div>}\n      {phase>=4&&<div className=\"step-card done\"><div style={{color:'#16a34a',fontWeight:700,textAlign:'center'}}>✓ הפרופורציה נכתבה</div></div>}\n      {phase>=4&&<div className=\"step-card\">\n        <div className=\"step-label\">פתור ומצא את DE</div>\n        <SolveEqStep text={eqText} answer={data.DE} fallback={`${data.AD}/${data.AB}=x/${data.BC}`} onDone={()=>setPhase(5)}/>\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: the angle-identification triangles are drawn true to their angles (right-angle mark on 90)",
+      "old": "\nfunction genCh1A(){\n",
+      "new": "/* angles audit 2026-12-11: a triangle drawn true to its angles (top, bottom-left, bottom-right),\n   fitted into the box {x0,y0,x1,y1} with its base on the bottom line */\nfunction vertsFromAngles(order,ang,box){\n  const [t,l,r]=order, R=Math.PI/180;\n  const side=Math.sin(ang[r]*R)/Math.sin(ang[t]*R);            // |left→top| when the base is 1\n  const raw={[l]:[0,0],[r]:[1,0],[t]:[side*Math.cos(ang[l]*R),side*Math.sin(ang[l]*R)]};\n  const xs=order.map(k=>raw[k][0]), minx=Math.min(...xs), w=Math.max(...xs)-minx, h=raw[t][1];\n  const s=Math.min((box.x1-box.x0)/w,(box.y1-box.y0)/h), dx=box.x0+((box.x1-box.x0)-w*s)/2;\n  const out={}; order.forEach(k=>{out[k]={x:dx+(raw[k][0]-minx)*s, y:box.y1-raw[k][1]*s};});\n  return out;\n}\n\nfunction genCh1A(){\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: the angle-identification triangles are drawn true to their angles (right-angle mark on 90)",
+      "old": "    const grp1={},grp2={};\n",
+      "new": "    const t2full={}; T2_ORDER.forEach(k=>{ t2full[k]=data.t2angles[k]==null?180-T2_ORDER.reduce((s,o)=>s+(data.t2angles[o]||0),0):data.t2angles[k]; });\n    const v1=vertsFromAngles(T1_ORDER,data.t1angles,{x0:30,y0:20,x1:230,y1:190});\n    const v2=vertsFromAngles(T2_ORDER,t2full,{x0:20,y0:30,x1:200,y1:160});\n    const r1=T1_ORDER.find(k=>data.t1angles[k]===90)||null, r2=T2_ORDER.find(k=>t2full[k]===90)||null;\n    const grp1={},grp2={};\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: the angle-identification triangles are drawn true to their angles (right-angle mark on 90)",
+      "old": "          <div className=\"tri-wrap\"><Tri verts={T1_VERTS} order={T1_ORDER} angleLabels={t1Labels}\n            angleGroup={revealed?grp1:{}} activeAngles={t1Active} onAngle={toggle}/><b>משולש ABC</b></div>\n          <div className=\"tri-wrap\"><Tri verts={T2_VERTS} order={T2_ORDER} angleLabels={t2Labels}\n",
+      "new": "          <div className=\"tri-wrap\"><Tri verts={v1} order={T1_ORDER} angleLabels={t1Labels} rightAngleAt={r1}\n            angleGroup={revealed?grp1:{}} activeAngles={t1Active} onAngle={toggle}/><b>משולש ABC</b></div>\n          <div className=\"tri-wrap\"><Tri verts={v2} order={T2_ORDER} angleLabels={t2Labels} rightAngleAt={r2}\n",
       "count": 1
     }
   ],

@@ -241,6 +241,17 @@ const T1_VERTS={A:{x:130,y:20},B:{x:30,y:190},C:{x:230,y:190}};
 const T1_ORDER=['A','B','C'];
 const T2_VERTS={D:{x:110,y:30},E:{x:20,y:160},F:{x:200,y:160}};
 const T2_ORDER=['D','E','F'];
+/* angles audit 2026-12-11: a triangle drawn true to its angles (top, bottom-left, bottom-right),
+   fitted into the box {x0,y0,x1,y1} with its base on the bottom line */
+function vertsFromAngles(order,ang,box){
+  const [t,l,r]=order, R=Math.PI/180;
+  const side=Math.sin(ang[r]*R)/Math.sin(ang[t]*R);            // |left→top| when the base is 1
+  const raw={[l]:[0,0],[r]:[1,0],[t]:[side*Math.cos(ang[l]*R),side*Math.sin(ang[l]*R)]};
+  const xs=order.map(k=>raw[k][0]), minx=Math.min(...xs), w=Math.max(...xs)-minx, h=raw[t][1];
+  const s=Math.min((box.x1-box.x0)/w,(box.y1-box.y0)/h), dx=box.x0+((box.x1-box.x0)-w*s)/2;
+  const out={}; order.forEach(k=>{out[k]={x:dx+(raw[k][0]-minx)*s, y:box.y1-raw[k][1]*s};});
+  return out;
+}
 
 function genCh1A(){
   const angleSets=[[40,60],[30,80],[50,60],[35,95],[45,85],[35,40],[55,65],[30,100],[70,40],[25,65],[60,80]];
@@ -305,6 +316,10 @@ function Ch1Identify(){
   if(data.mode==='angle'){
     const t1Labels={}; T1_ORDER.forEach(k=>{ t1Labels[k]=data.t1angles[k]+'°'; });
     const t2Labels={}; T2_ORDER.forEach(k=>{ t2Labels[k]=data.t2angles[k]==null?'?':data.t2angles[k]+'°'; });
+    const t2full={}; T2_ORDER.forEach(k=>{ t2full[k]=data.t2angles[k]==null?180-T2_ORDER.reduce((s,o)=>s+(data.t2angles[o]||0),0):data.t2angles[k]; });
+    const v1=vertsFromAngles(T1_ORDER,data.t1angles,{x0:30,y0:20,x1:230,y1:190});
+    const v2=vertsFromAngles(T2_ORDER,t2full,{x0:20,y0:30,x1:200,y1:160});
+    const r1=T1_ORDER.find(k=>data.t1angles[k]===90)||null, r2=T2_ORDER.find(k=>t2full[k]===90)||null;
     const grp1={},grp2={};
     data.pairs.forEach((pr,gi)=>{ grp1[pr[0]]=gi+1; grp2[pr[1]]=gi+1; });
     const t1Active=new Set([...selected].filter(id=>T1_ORDER.includes(id)));
@@ -314,9 +329,9 @@ function Ch1Identify(){
       <div className="card">
         <div className="card-t">זיהוי דמיון — לפי זוויות</div>
         <div className="tri-row">
-          <div className="tri-wrap"><Tri verts={T1_VERTS} order={T1_ORDER} angleLabels={t1Labels}
+          <div className="tri-wrap"><Tri verts={v1} order={T1_ORDER} angleLabels={t1Labels} rightAngleAt={r1}
             angleGroup={revealed?grp1:{}} activeAngles={t1Active} onAngle={toggle}/><b>משולש ABC</b></div>
-          <div className="tri-wrap"><Tri verts={T2_VERTS} order={T2_ORDER} angleLabels={t2Labels}
+          <div className="tri-wrap"><Tri verts={v2} order={T2_ORDER} angleLabels={t2Labels} rightAngleAt={r2}
             angleGroup={revealed?grp2:{}} activeAngles={t2Active}
             onAngle={id=>data.t2angles[id]!=null&&toggle(id)}/><b>משולש DEF</b></div>
         </div>
