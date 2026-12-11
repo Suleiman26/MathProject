@@ -210,6 +210,20 @@
    ],
    "level": "medium",
    "ref": "src/topics/equation-solver/SortCollectTab.jsx, sortCollect.js"
+  },
+  {
+   "id": "pr-2-1-b",
+   "date": "2026-12-12",
+   "tab": "2. חוקי חזקות › תרגול נוסף › בסיס מוסתר",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-1-b",
+   "type": "בסיס מוסתר",
+   "desc": "כופלים חזקה במספר רגיל: קודם כותבים את המספר כחזקה של אותו בסיס, ואז מחברים מעריכים ומחשבים.",
+   "answer": [
+    "type-exponent",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/HiddenBase.jsx, hidden-base.js"
   }
  ]
 }
