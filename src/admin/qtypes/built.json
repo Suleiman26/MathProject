@@ -181,6 +181,21 @@
    ],
    "level": "easy",
    "ref": "src/topics/powers-roots/WhichRight.jsx, which-right.js"
+  },
+  {
+   "id": "sy-1-2-e",
+   "date": "2026-12-12",
+   "tab": "תרגול נוסף › מצאו את המכפילים",
+   "href": "/topics/systems?sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=sy-1-2-e",
+   "type": "מצאו את המכפילים",
+   "desc": "מערכת שבה צריך לכפול את שתי המשוואות: בוחרים מכפיל לכל משוואה ומחברים או מחסרים עד שנעלם אחד נעלם, ואז פותרים.",
+   "answer": [
+    "steppers",
+    "tap-choice",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/systems/Multipliers.jsx, find-multipliers.js"
   }
  ]
 }

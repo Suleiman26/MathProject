@@ -196,7 +196,8 @@
   @keyframes smm-in { from { opacity: 0; transform: translateY(4px); } }
   @keyframes smm-gone { to { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    html[data-page="systems"] #root :is(.smm-v, .smm-n, .smm-note, .smm-hint, .smm-why, .smm-bench::after) { animation: none !important; }
+    html[data-page="systems"] #root :is(.smm-v, .smm-n, .smm-note, .smm-hint, .smm-why) { animation: none !important; }
+    html[data-page="systems"] #root .smm-bench::after { animation: none !important; }
     html[data-page="systems"] #root :is(.smm-cell.is-gone, .smm-sign.is-fade) { animation: none !important; opacity: 0; }
     html[data-page="systems"] #root :is(.smm-cell, .smm-sb, .smm-ob) { transition: none !important; }
   }

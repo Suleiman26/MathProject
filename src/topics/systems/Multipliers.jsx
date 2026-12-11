@@ -79,6 +79,7 @@ export default function Multipliers() {
   const [count, setCount] = useState(0);
   const top = useRef(null);
   const step2 = useRef(null);
+  const step1 = useRef(null);
   const whyRef = useRef(null);
   const end = useRef(null);
   const xBox = useRef(null);
@@ -115,6 +116,21 @@ export default function Multipliers() {
     const t = setTimeout(() => { try { end.current && end.current.scrollIntoView({ block: 'nearest', behavior: fine() ? 'smooth' : 'auto' }); } catch (e) {} }, 60);
     return () => clearTimeout(t);
   }, [over]);
+
+  // a new note, the hint or "הצגת המכפילים" born below the screen: bring it in (just enough, never the page top)
+  const liveKey = fin ? '' : `${note || ''}|${changes >= 10}|${changes >= 20}`;
+  useEffect(() => {
+    if (!liveKey || liveKey === '|false|false') return undefined;
+    const t = setTimeout(() => {
+      try {
+        const c = step1.current;
+        const all = c ? c.querySelectorAll('.smm-note, .smm-hint, .smm-more') : [];
+        const last = all[all.length - 1];
+        if (last && last.getBoundingClientRect().bottom > innerHeight - 8) last.scrollIntoView({ block: 'nearest', behavior: fine() ? 'smooth' : 'auto' });
+      } catch (e) {}
+    }, 60);
+    return () => clearTimeout(t);
+  }, [liveKey]);
 
   /* ── step 1 ── */
   function settle(mm, o) {
@@ -194,6 +210,10 @@ export default function Multipliers() {
     if (fine()) {
       const el = res.lock === 'x' ? yBox.current : xBox.current;
       setTimeout(() => { try { el && el.focus({ preventScroll: true }); el && el.select(); } catch (e) {} }, 0);
+    } else if (res.lock && kpOpen()) {
+      // the box that just locked may be the keypad's box: move to the open one, so the keypad stays
+      const el = res.lock === 'x' ? yBox.current : xBox.current;
+      try { el && el.focus({ preventScroll: true }); } catch (e) {}
     }
     lift();
   }
@@ -278,7 +298,7 @@ export default function Multipliers() {
       </div>
 
       <div className="smm-steps" key={card.key}>
-        <div className={step1Class}>
+        <div className={step1Class} ref={step1}>
           {label(1, 'מכפילים', fin && !fin.shown)}
           <div className={`smm-bench${done1 ? ' is-done' : ''}`} dir="ltr">
             {row(0)}
