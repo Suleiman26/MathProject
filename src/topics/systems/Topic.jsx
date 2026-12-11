@@ -10,12 +10,14 @@ import MoreTab from '../../components/MoreTab';
 import GuessTable from './GuessTable';
 import MethodPick from './MethodPick';
 import Multipliers from './Multipliers';
+import Balances from './Balances';
 
 /* the chapter's extra question types, in the order of their chips (a new type = one more line) */
 const MORE = [
   { id: 'sy-1-1-a', label: 'ניחוש בטבלה', Comp: GuessTable },
   { id: 'sy-1-1-c', label: 'איזו שיטה מתאימה?', Comp: MethodPick },
   { id: 'sy-1-2-e', label: 'מצאו את המכפילים', Comp: Multipliers },
+  { id: 'sy-1-2-d', label: 'שני מאזניים', Comp: Balances },
 ];
 
 function More() {

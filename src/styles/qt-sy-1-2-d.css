@@ -1,0 +1,225 @@
+/* "שני מאזניים" (qtypes sy-1-2-d), topic "מערכת משוואות": src/topics/systems/Balances.jsx.
+   Imported by that component only. Prefix sbl-. Every rule is scoped to the systems page.
+   A balance = an SVG frame (viewBox 0 18 300 196) + HTML layers in % over it (fruit pictures, the weight), so
+   everything scales with the width. Each balance reads left-to-right like its equation: fruit on the left pan,
+   the weight on the right. Narrow: א, the tray, ב stacked; wide (step ≥ 560px): א and ב side by side (א on the
+   right), the tray under א. The dragged picture (sbl-ghost) is drawn in #root, outside the card. */
+@layer page {
+  html[data-page="systems"] #root .sbl-card { scroll-margin-top: 76px; }
+  html[data-page="systems"] #root .sbl-card .nw-top { flex-wrap: wrap; row-gap: 6px; }
+  html[data-page="systems"] #root .sbl-card .nw-tag { white-space: nowrap; }
+  html[data-page="systems"] #root .sbl-ask { margin: 0; }
+
+  /* the legend: which letter is which fruit (each with its picture) */
+  html[data-page="systems"] #root .sbl-key {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 12px 0 0; padding: 8px 12px; border-radius: 14px;
+    background: color-mix(in srgb, var(--a-50) 70%, #fff); color: var(--ink-2); font-size: .98rem; line-height: 1.5;
+  }
+  html[data-page="systems"] #root .sbl-kp { display: inline-flex; align-items: center; gap: 6px; }
+  html[data-page="systems"] #root .sbl-kp > img { width: 30px; height: 30px; flex: none; filter: drop-shadow(0 1px 1px rgb(40 25 10 / .25)); }
+  html[data-page="systems"] #root .sbl-key .nw-m { color: var(--a-900); font-weight: 700; }
+
+  html[data-page="systems"] #root .sbl-steps { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 16px; }
+  html[data-page="systems"] #root .sbl-step { margin: 0; container: sbl / inline-size; }
+  html[data-page="systems"] #root .sbl-step.sbl-shown { background: var(--surface-2); border-inline-start-color: var(--line-strong); box-shadow: var(--sh-1); }
+  /* step 1 over: calm green edge, no "done" class (it is never an answer) */
+  html[data-page="systems"] #root .sbl-step.sbl-set { border-inline-start-color: var(--ok-500); }
+
+  /* the step's line: a small "שלב n" chip + its name */
+  html[data-page="systems"] #root .sbl-label {
+    display: block; width: auto; max-width: none; margin: 0 0 10px; padding: 0; border-radius: 0; background: none;
+    color: var(--ink); font-size: var(--q-ask); font-weight: 600; line-height: 1.55;
+  }
+  html[data-page="systems"] #root .sbl-sn {
+    display: inline-flex; align-items: center; gap: 4px; margin-inline-end: 4px; padding: 2px 10px;
+    border-radius: var(--r-pill); background: var(--a-50); color: var(--a-800);
+    font-size: .8em; font-weight: 700; line-height: 1.5; vertical-align: .08em; white-space: nowrap;
+  }
+  html[data-page="systems"] #root .sbl-step:is(.done, .sbl-set) .sbl-sn { background: var(--ok-100); color: var(--ok-800); }
+  html[data-page="systems"] #root .sbl-step.done > .sbl-label { color: var(--ok-900); }
+
+  html[data-page="systems"] #root .sbl-do {
+    margin: 0 0 6px; color: var(--a-900); font-size: 1rem; font-weight: 600; line-height: 1.6; text-wrap: pretty;
+    border-radius: 10px;
+  }
+  html[data-page="systems"] #root .sbl-do .nw-m { color: inherit; font-weight: 700; }
+  html[data-page="systems"] #root .sbl-do.is-pulse { animation: sbl-pulse 700ms ease-out; }
+  html[data-page="systems"] #root .sbl-why { margin: 0 0 6px; color: var(--ok-900); font-size: .98rem; font-weight: 500; line-height: 1.65; text-wrap: pretty; animation: sbl-in 240ms ease-out backwards; }
+  html[data-page="systems"] #root .sbl-why .nw-m { color: inherit; font-weight: 700; }
+
+  /* ── the stage ── */
+  html[data-page="systems"] #root .sbl-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-inline: -8px; }
+  @container sbl (min-width: 560px) {
+    html[data-page="systems"] #root .sbl-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; row-gap: 10px; margin-inline: 0; }
+    html[data-page="systems"] #root .sbl-a { grid-column: 1; grid-row: 1; }
+    html[data-page="systems"] #root .sbl-b { grid-column: 2; grid-row: 1; }
+    html[data-page="systems"] #root .sbl-trayw { grid-column: 1; grid-row: 2; }
+  }
+  html[data-page="systems"] #root .sbl-bal { position: relative; margin: 0; min-width: 0; }
+  html[data-page="systems"] #root .sbl-name { text-align: center; color: var(--ink-2); font-size: .95rem; font-weight: 700; line-height: 1.4; margin-top: 6px; }
+  html[data-page="systems"] #root .sbl-scale { position: relative; aspect-ratio: 300 / 196; container-type: inline-size; direction: ltr; user-select: none; -webkit-user-select: none; }
+  html[data-page="systems"] #root .sbl-scale > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  html[data-page="systems"] #root .sbl-beam { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 700ms cubic-bezier(.3, 1.4, .5, 1); }
+  html[data-page="systems"] #root .sbl-pg { transition: transform 700ms cubic-bezier(.3, 1.4, .5, 1); }
+  html[data-page="systems"] #root .sbl-load { position: absolute; inset: 0; pointer-events: none; }
+  html[data-page="systems"] #root .sbl-pan { position: absolute; inset: 0; transition: transform 700ms cubic-bezier(.3, 1.4, .5, 1); }
+  /* the fruit pan of א takes the finger: the area over the dish (a finger elsewhere scrolls the page) */
+  html[data-page="systems"] #root .sbl-hit { position: absolute; left: 0; width: 40%; top: 18%; height: 78%; pointer-events: auto; }
+
+  /* a fruit: 39 of 300 (× its own size), standing on its real bottom edge */
+  html[data-page="systems"] #root .sbl-fruit {
+    position: absolute; display: block; width: calc(39 / 300 * 100% * var(--z, 1)); aspect-ratio: 1; height: auto;
+    margin: 0; padding: 0; border: 0; border-radius: 30%; background: none; box-shadow: none; min-height: 0;
+    transform: translate(-50%, calc(var(--foot) * -100%));
+    transition: left 300ms cubic-bezier(.2, .8, .2, 1), top 300ms cubic-bezier(.2, .8, .2, 1);
+    -webkit-tap-highlight-color: transparent; cursor: grab; pointer-events: auto; touch-action: none;
+  }
+  html[data-page="systems"] #root .sbl-fruit > img { display: block; width: 100%; height: auto; }
+  html[data-page="systems"] #root .sbl-fruit > img, html[data-page="systems"] #root img.sbl-still {
+    filter: drop-shadow(0 1.5px 1.5px rgb(40 25 10 / .28)) drop-shadow(0 0 .5px rgb(0 0 0 / .2));
+  }
+  html[data-page="systems"] #root img.sbl-still { cursor: default; touch-action: auto; }
+  html[data-page="systems"] #root button.sbl-fruit:disabled { cursor: default; }
+  html[data-page="systems"] #root .sbl-fruit:focus-visible { outline: 2px solid var(--a-600); outline-offset: 1px; }
+  html[data-page="systems"] #root .sbl-fruit.is-hidden, html[data-page="systems"] #root .sbl-wbtn.is-hidden { visibility: hidden; }
+  html[data-page="systems"] #root .sbl-fruit.is-shake > img { animation: sbl-shake 420ms ease-in-out; }
+
+  /* the weight: 96 of 300 wide (the iron body ≈ 90), the number only on its face */
+  html[data-page="systems"] #root .sbl-wbtn {
+    position: absolute; display: block; width: calc(96 / 300 * 100%); margin: 0; padding: 0; border: 0; background: none;
+    box-shadow: none; min-height: 0; border-radius: 12px; transform: translate(-50%, -80.3%);
+    pointer-events: auto; -webkit-tap-highlight-color: transparent; color: inherit; font: inherit;
+  }
+  html[data-page="systems"] #root button.sbl-wbtn { cursor: pointer; touch-action: manipulation; }
+  html[data-page="systems"] #root button.sbl-wbtn:disabled { cursor: default; }
+  html[data-page="systems"] #root .sbl-wbtn:focus-visible { outline: 2px solid var(--a-600); outline-offset: 2px; }
+  html[data-page="systems"] #root .sbl-wbtn.is-ready .sbl-wt > img { animation: sbl-glow 1600ms ease-in-out infinite; }
+  html[data-page="systems"] #root .sbl-wt { position: relative; display: block; width: 100%; transition: transform 420ms cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 80%; }
+  html[data-page="systems"] #root .sbl-wt.is-small { transform: scale(.86); }
+  html[data-page="systems"] #root .sbl-wt > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); }
+  html[data-page="systems"] #root .sbl-face {
+    position: absolute; left: 0; right: 0; top: 59%; transform: translateY(-50%); text-align: center; direction: ltr;
+    color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: .02em;
+    font-size: max(15px, 6cqw); text-shadow: 0 1px 1px rgb(0 0 0 / .5);
+  }
+  html[data-page="systems"] #root .sbl-tag {
+    position: absolute; transform: translateX(-50%); white-space: nowrap; direction: rtl;
+    color: var(--ink-3); font-size: max(13px, 4.4cqw); font-weight: 600; line-height: 1.2;
+  }
+  html[data-page="systems"] #root .sbl-tag .nw-m { color: var(--ink); font-weight: 700; }
+
+  html[data-page="systems"] #root .sbl-eq { text-align: center; color: var(--ink); font-size: clamp(1.1rem, 4.8vw, 1.3rem); font-weight: 600; line-height: 1.45; margin-top: 2px; }
+  html[data-page="systems"] #root .sbl-eq2 { color: var(--a-800); font-size: clamp(.98rem, 4.2vw, 1.12rem); animation: sbl-in 300ms ease-out backwards; }
+  html[data-page="systems"] #root .sbl-eq3 { color: var(--ok-800); animation: sbl-in 300ms ease-out backwards; }
+  html[data-page="systems"] #root .sbl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ── the tray: a copy of ב ── */
+  html[data-page="systems"] #root .sbl-trayw { min-width: 0; }
+  html[data-page="systems"] #root .sbl-tray {
+    position: relative; margin: 2px 0 0; padding: 6px 10px 8px; border-radius: 16px;
+    background:
+      repeating-linear-gradient(92deg, rgb(120 80 30 / .03) 0 3px, transparent 3px 9px),
+      linear-gradient(180deg, #ecd9b8, #d9bd92);
+    box-shadow: inset 0 2px 6px rgb(90 55 20 / .22), inset 0 -1px 0 rgb(255 255 255 / .35), 0 1px 0 rgb(255 255 255 / .6);
+  }
+  html[data-page="systems"] #root .sbl-tray-t { color: #6b4a22; font-size: .85rem; font-weight: 700; line-height: 1.3; text-align: center; }
+  html[data-page="systems"] #root .sbl-tray-in { display: flex; align-items: center; justify-content: center; gap: 10px; direction: ltr; }
+  html[data-page="systems"] #root .sbl-tray-f { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 196px; }
+  html[data-page="systems"] #root .sbl-slot {
+    position: relative; display: grid; place-items: center; width: 46px; height: 46px; margin: 0; padding: 0;
+    border: 0; border-radius: 50%; background: none; box-shadow: none; min-height: 0;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  html[data-page="systems"] #root .sbl-slot > img { width: calc(38px * var(--z, 1)); max-width: none; height: auto; }
+  html[data-page="systems"] #root span.sbl-slot::before {
+    content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed rgb(107 74 34 / .45);
+  }
+  html[data-page="systems"] #root span.sbl-slot > img { opacity: .22; filter: grayscale(1); }
+  html[data-page="systems"] #root button.sbl-slot { cursor: pointer; }
+  html[data-page="systems"] #root button.sbl-slot > img { filter: drop-shadow(0 1.5px 1.5px rgb(40 25 10 / .3)); }
+  html[data-page="systems"] #root button.sbl-slot:disabled { cursor: default; }
+  html[data-page="systems"] #root button.sbl-slot:focus-visible { outline: 2px solid var(--a-600); outline-offset: 0; }
+  html[data-page="systems"] #root .sbl-tray-w { position: relative; width: 82px; flex: none; container-type: inline-size; }
+  html[data-page="systems"] #root .sbl-tray-w .sbl-face { font-size: 15px; }
+  html[data-page="systems"] #root .sbl-tray-w .sbl-wt { margin-block: -18% -19%; }
+  html[data-page="systems"] #root .sbl-tray-w:not(.is-full) .sbl-wt { opacity: .22; filter: grayscale(1); }
+  html[data-page="systems"] #root .sbl-tray-w:not(.is-full)::after {
+    content: ""; position: absolute; left: 2px; right: 2px; top: 30%; bottom: 14%; border-radius: 10px; border: 1.5px dashed rgb(107 74 34 / .45);
+  }
+  html[data-page="systems"] #root .sbl-live:empty { display: none; }
+  html[data-page="systems"] #root .sbl-warn { margin-top: 10px; text-align: center; border-radius: 14px; font-weight: 600; line-height: 1.5; }
+  html[data-page="systems"] #root .sbl-warn .nw-m, html[data-page="systems"] #root .sbl-fb .nw-m { color: inherit; }
+
+  /* ── steps 2 and 3 ── */
+  html[data-page="systems"] #root .sbl-q { margin: -2px 0 12px; color: var(--a-900); font-size: 1.02rem; font-weight: 600; line-height: 1.6; text-wrap: pretty; }
+  html[data-page="systems"] #root .sbl-q .nw-m { color: inherit; }
+  html[data-page="systems"] #root .sbl-row1, html[data-page="systems"] #root .sbl-rows {
+    max-width: 420px; margin-inline: auto; padding: 12px 10px; box-sizing: border-box; border-radius: 14px;
+    background: color-mix(in srgb, var(--a-50) 75%, #fff); font-size: clamp(1.2rem, 5.4vw, 1.45rem);
+  }
+  html[data-page="systems"] #root .sbl-row1 { display: flex; justify-content: center; }
+  /* step 3: one column per fruit (picture + name over "x = [ ]"), so the step stays short above the keypad */
+  html[data-page="systems"] #root .sbl-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 6px; }
+  html[data-page="systems"] #root .sbl-step.done :is(.sbl-row1, .sbl-rows) { background: rgb(255 255 255 / .7); }
+  html[data-page="systems"] #root .sbl-r { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+  html[data-page="systems"] #root .sbl-r .sbl-unit { display: none; }
+  @container sbl (min-width: 400px) { html[data-page="systems"] #root .sbl-r .sbl-unit { display: inline; } }
+  html[data-page="systems"] #root .sbl-rl { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-size: 1rem; font-weight: 600; white-space: nowrap; }
+  html[data-page="systems"] #root .sbl-rl > img { width: 32px; height: 32px; flex: none; filter: drop-shadow(0 1px 1px rgb(40 25 10 / .25)); }
+  html[data-page="systems"] #root .sbl-grp { gap: 8px; flex-wrap: nowrap; align-items: center; }
+  html[data-page="systems"] #root .sbl-in { width: 84px; min-width: 80px; text-align: center; }
+  html[data-page="systems"] #root .sbl-rows .sbl-in { width: 80px; }
+  html[data-page="systems"] #root .sbl-unit { color: var(--ink-2); font-size: 1rem; font-weight: 600; }
+  html[data-page="systems"] #root .sbl-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+  html[data-page="systems"] #root .sbl-check { flex: 1 1 110px; max-width: 300px; min-height: 52px; }
+  html[data-page="systems"] #root .sbl-show {
+    flex: 0 1 auto; min-height: 52px; padding: 8px 16px; border-radius: var(--r-pill);
+    border: 1.5px solid var(--line-strong); background: var(--surface); box-shadow: none;
+    color: var(--ink-2); font-size: .9rem; font-weight: 600; white-space: nowrap;
+  }
+  @media (max-width: 360px) {
+    html[data-page="systems"] #root .sbl-check { flex-basis: 90px; }
+    html[data-page="systems"] #root .sbl-show { padding-inline: 12px; }
+    html[data-page="systems"] #root .sbl-in { width: 80px; }
+    html[data-page="systems"] #root .sbl-rl > img { width: 28px; height: 28px; }
+  }
+  html[data-page="systems"] #root .sbl-step :is(.sbl-fb, .sbl-warn) { margin-top: 14px; }
+  /* the site keypad is open on a short screen: tighter, so box, buttons and message fit above it */
+  @media (max-height: 700px) {
+    html.kp-open[data-page="systems"] #root .sbl-row1 { padding-block: 6px; }
+    html.kp-open[data-page="systems"] #root .sbl-rows { padding-block: 6px; }
+    html.kp-open[data-page="systems"] #root .sbl-actions { margin-top: 8px; }
+    html.kp-open[data-page="systems"] #root :is(.sbl-check, .sbl-show) { min-height: 46px; }
+    html.kp-open[data-page="systems"] #root .sbl-step :is(.sbl-fb, .sbl-warn) { margin-top: 8px; padding-block: 8px; font-size: .95rem; line-height: 1.5; }
+  }
+
+  /* ── the end ── */
+  html[data-page="systems"] #root .sbl-banner { padding: 20px 18px; margin-bottom: 0; }
+  html[data-page="systems"] #root .sbl-win { font-size: 1.15rem; font-weight: 800; line-height: 1.55; }
+  html[data-page="systems"] #root .sbl-win .nw-m { color: inherit; }
+  html[data-page="systems"] #root .sbl-after { margin: 10px 0 16px; }
+  html[data-page="systems"] #root .sbl-end { margin-bottom: 16px; }
+  html[data-page="systems"] #root .sbl-end-t { font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.6; text-align: center; text-wrap: pretty; margin-bottom: 8px; }
+  html[data-page="systems"] #root .sbl-link { margin: 0 0 4px; color: var(--ink); font-size: 1rem; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="systems"] #root .sbl-link .nw-m { color: var(--a-900); font-weight: 700; }
+  html[data-page="systems"] #root .sbl-sol { margin-top: 10px; }
+  html[data-page="systems"] #root .sbl-go { margin-top: 16px; }
+  html[data-page="systems"] #root .sbl-go .btn { min-height: 48px; min-width: 160px; }
+
+  /* the picture under the finger while dragging (drawn in #root, outside the card) */
+  html[data-page="systems"] #root .sbl-ghost { position: fixed; z-index: 60; pointer-events: none; will-change: transform; }
+  html[data-page="systems"] #root .sbl-ghost > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 10px rgb(40 25 10 / .3)); transform: scale(1.08); }
+  html[data-page="systems"] #root .sbl-ghost .sbl-wt > img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 10px rgb(0 0 0 / .35)); }
+  html[data-page="systems"] #root .sbl-ghost .sbl-wt { position: relative; }
+  html[data-page="systems"] #root .sbl-ghost .sbl-face { font-size: 15px; }
+
+  @keyframes sbl-in { from { opacity: 0; transform: translateY(-4px); } }
+  @keyframes sbl-pulse { 0% { background: transparent; } 30% { background: color-mix(in srgb, var(--a-100) 90%, #fff); } 100% { background: transparent; } }
+  @keyframes sbl-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-4px) rotate(-5deg); } 45% { transform: translateX(4px) rotate(5deg); } 70% { transform: translateX(-2px); } }
+  @keyframes sbl-glow { 0%, 100% { filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); } 50% { filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)) drop-shadow(0 0 7px color-mix(in srgb, var(--a-500) 70%, transparent)); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="systems"] #root :is(.sbl-beam, .sbl-pg, .sbl-pan, .sbl-fruit, .sbl-wt) { transition: none; }
+    html[data-page="systems"] #root :is(.sbl-do.is-pulse, .sbl-fruit.is-shake > img, .sbl-wbtn.is-ready .sbl-wt > img, .sbl-eq2, .sbl-eq3, .sbl-why) { animation: none; }
+  }
+}
