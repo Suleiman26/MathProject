@@ -901,6 +901,31 @@ html[data-page="directed-numbers"] #root .fr-next { min-height: 48px; padding: 1
   html[data-page="directed-numbers"] #root .eq-box .fr-par { font-size: 1.7em; }
   html[data-page="directed-numbers"] #root .fr-sol .fr-row { gap: 8px; }
 }
+/* chapter 4, long combined exercises (fixes board #170): two stage tabs, then the way to the answer
+   one line per step (earlier lines quiet, the live line big, the fresh result tinted) */
+html[data-page="directed-numbers"] #root .lx-tabs .sub-tab-btn:first-child { grid-column: auto; }
+html[data-page="directed-numbers"] #root .lx-note { margin: -4px 0 14px; text-align: center; font-size: .95rem; color: var(--ink-2); }
+html[data-page="directed-numbers"] #root .lx-moved { max-width: 520px; margin: -4px auto 14px; font-size: 1rem; font-weight: 700; }
+html[data-page="directed-numbers"] #root .lx-way { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; }
+html[data-page="directed-numbers"] #root .lx-line { display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; direction: ltr; font-size: 1.05rem; color: var(--ink-2); }
+html[data-page="directed-numbers"] #root .lx-line:has(.lx-live), html[data-page="directed-numbers"] #root .lx-line:last-child { font-size: 1.45rem; font-weight: 700; color: var(--ink); }
+html[data-page="directed-numbers"] #root .lx-line:has(.lx-live) { margin-top: 6px; }
+html[data-page="directed-numbers"] #root .lx-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 8px; direction: ltr; font-variant-numeric: tabular-nums; }
+html[data-page="directed-numbers"] #root .lx-row .fr-num:not(:has(.frac)) { gap: 1px; }
+html[data-page="directed-numbers"] #root .lx-grp { display: inline-flex; align-items: center; gap: inherit; white-space: nowrap; }
+html[data-page="directed-numbers"] #root :is(.lx-eq, .lx-par) { color: var(--ink-3); font-weight: 500; }
+html[data-page="directed-numbers"] #root .lx-fresh { display: inline-flex; padding: 1px 6px; border-radius: 8px; background: #ccfbf1; color: #0f766e; }
+html[data-page="directed-numbers"] #root .lx-live .op-mark-btn { padding: 2px 12px; font-size: 1.3rem; }
+html[data-page="directed-numbers"] #root .lx-calc { flex-wrap: wrap; }
+html[data-page="directed-numbers"] #root .lx-in { box-sizing: border-box; width: 92px; height: 48px; padding: 0 6px; border: 2px solid var(--mp-in-b, var(--line-strong)); border-radius: 12px; background: var(--surface); font-size: 1.3rem; font-weight: 700; text-align: center; direction: ltr; font-variant-numeric: tabular-nums; caret-color: var(--a-600); }
+html[data-page="directed-numbers"] #root .card > p.lx-tip { margin-top: 10px; text-align: center; font-size: .95rem !important; }
+@media (max-width: 480px) {
+  html[data-page="directed-numbers"] #root .lx-way { padding: 12px 6px; }
+  html[data-page="directed-numbers"] #root .lx-line { font-size: .95rem; }
+  html[data-page="directed-numbers"] #root .lx-line:has(.lx-live), html[data-page="directed-numbers"] #root .lx-line:last-child { font-size: 1.2rem; }
+  html[data-page="directed-numbers"] #root .lx-row { gap: 4px 6px; }
+  html[data-page="directed-numbers"] #root .lx-live .op-mark-btn { min-width: 38px; padding: 0 6px; font-size: 1.15rem; }
+}
 
 /* ── advanced equations ─────────────────────────────────────────────────── */
 /* "המשוואה:" / "פרק לגורמים:" over the equation is a label, not the question */

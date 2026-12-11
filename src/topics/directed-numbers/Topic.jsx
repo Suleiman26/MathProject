@@ -749,7 +749,7 @@ function Ch6({ onNext }) {
   const [history, setHistory] = useState([]);
 
   const reset = () => {
-    if (onNext) { onNext(); return; } // in the mixed practice (board #89) the next exercise may be of another kind
+    if (onNext) { onNext(phase === 'done'); return; } // in the mixed practice (board #89) the next exercise may be of another kind
     const e = genCombo();
     setEx(e); setTokens(e.tokens); setPhase('mark'); setActive(null);
     setMarkFb(null); setComputeVal(''); setComputeFb(null); setHistory([]);
@@ -1218,7 +1218,7 @@ function Ch7({ mixed, onNext }) {
     setF1(''); setF2(''); setFfb(null); setN(''); setD(''); setFb(null);
   };
   const switchPart = (p) => { setPart(p); if (p >= 0) load(p); };
-  const reset = () => (mixed ? onNext() : load(part));
+  const reset = () => (mixed ? onNext(phase === 2) : load(part));
   const checkFlip = () => {
     const r = checkFrFlip(ex, f1, f2);
     if (r === 'ok') { setFfb(null); setPhase(1); } else setFfb(r);
@@ -1408,7 +1408,7 @@ function ChConv({mixed,onNext}){
     setFn('');setFd('');setCurN(null);setCurD(null);setDivVal('');
     setMultVal('');setUsedMult(null);setEqN(null);setEqD(null);setDecAns('');
   };
-  const reset=()=>mixed?onNext():resetState(genDecFracEx(part));
+  const reset=()=>mixed?onNext(phase==='done'):resetState(genDecFracEx(part));
   const switchPart=(p)=>{setPart(p);resetState(genDecFracEx(p));};
 
   // ── type 0 handlers ──
@@ -1595,25 +1595,298 @@ function ChDirected() {
   );
 }
 
-/* ═══════ Chapter 4: comprehensive practice (fixes board #89) ═══════
-   Last in the topic and mixed from all of it: an exercise with several operations (solved step
-   by step), a fraction exercise with signs (any of its four kinds), or a conversion between a
-   fraction and a decimal (either way). Never the same kind three times in a row. */
+/* ═══════ Chapter 4, stage 2: long combined exercises (fixes board #170) ═══════
+   After the short exercises the practice moves on to longer ones: 4-6 operations with directed
+   numbers and brackets, or 2-3 operations with signed fractions. Solved step by step like the
+   short ones: mark the next operation, compute it, and so on to the answer.
+   A number is [numerator, denominator] (it carries the sign; a whole number has denominator 1). */
+const LX_MAX = 60; // no whole number on the way is bigger than this
+const LX_MUL = ['×', '·', '÷'];
+function lxOp(a, op, b) {
+  if (op === '+') return fRed(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+  if (op === '−') return fRed(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
+  if (op === '×' || op === '·') return fRed(a[0] * b[0], a[1] * b[1]);
+  return fRed(a[0] * b[1], a[1] * b[0]);
+}
+/* where an operation may be done now: inside each pair of brackets (or, with no brackets, the whole
+   exercise), as [first, last] token positions */
+function lxScopes(tokens) {
+  const out = [];
+  for (let i = 0; i < tokens.length; i++) if (tokens[i] === '(') { const j = tokens.indexOf(')', i); out.push([i + 1, j - 1]); i = j; }
+  return out.length ? out : [[0, tokens.length - 1]];
+}
+/* the operations that are right to do now: brackets first (any pair), there × and ÷ before + and −,
+   each from left to right */
+function lxAllowed(tokens) {
+  return lxScopes(tokens).map(([s, e]) => {
+    const ops = [];
+    for (let i = s + 1; i < e; i += 2) ops.push(i);
+    const m = ops.find(i => LX_MUL.includes(tokens[i]));
+    return m === undefined ? ops[0] : m;
+  });
+}
+/* why the operation at pos is not the next one: 'paren' | 'mul' | 'left' */
+function lxWhy(tokens, pos) {
+  const sc = lxScopes(tokens).find(([s, e]) => pos > s && pos < e);
+  if (!sc) return 'paren'; // there are brackets, and it is outside them
+  for (let i = sc[0] + 1; i < sc[1]; i += 2) if (LX_MUL.includes(tokens[i]) && !LX_MUL.includes(tokens[pos])) return 'mul';
+  return 'left';
+}
+/* do the operation at pos; brackets around a single number go away. fresh = where the result is */
+function lxApply(tokens, pos) {
+  const t = [...tokens.slice(0, pos - 1), lxOp(tokens[pos - 1], tokens[pos], tokens[pos + 1]), ...tokens.slice(pos + 2)];
+  let fresh = pos - 1;
+  if (t[fresh - 1] === '(' && t[fresh + 1] === ')') { t.splice(fresh + 1, 1); t.splice(fresh - 1, 1); fresh--; }
+  return { tokens: t, fresh };
+}
+/* the whole way to the answer (always the first allowed operation); null if it divides by 0 */
+function lxSolve(tokens) {
+  const steps = [];
+  let t = tokens;
+  while (t.length > 1) {
+    const pos = lxAllowed(t)[0];
+    if (t[pos] === '÷' && t[pos + 1][0] === 0) return null;
+    steps.push({ a: t[pos - 1], op: t[pos], b: t[pos + 1], r: lxOp(t[pos - 1], t[pos], t[pos + 1]) });
+    t = lxApply(t, pos).tokens;
+  }
+  return { steps, ans: t[0] };
+}
+/* (a + b) or (a − b); with a target, its value is the target */
+function lxGroup(target) {
+  for (let k = 0; k < 60; k++) {
+    const op = pick(['+', '−']), a = randNonZero(-9, 9);
+    const b = target == null ? randNonZero(-9, 9) : op === '+' ? target - a : a - target;
+    const v = op === '+' ? a + b : a - b;
+    if (b === 0 || Math.abs(b) > 12 || v === 0 || (target == null && Math.abs(v) > 9)) continue;
+    return { toks: ['(', [a, 1], op, [b, 1], ')'], v };
+  }
+  return null;
+}
+/* whole numbers: 2-3 parts joined by + or −, each a chain of × and ÷ (every division exact),
+   1-2 pairs of brackets, 4-6 operations, at least one negative number */
+function genLongInt() {
+  for (;;) {
+    const toks = [];
+    let groups = 0, muls = 0, ok = true;
+    const nTerms = randInt(2, 3);
+    for (let t = 0; t < nTerms && ok; t++) {
+      if (t) toks.push(pick(['+', '−']));
+      const nF = randInt(1, 3);
+      let v;
+      for (let f = 0; f < nF; f++) {
+        const grp = Math.random() < 0.3;
+        if (f === 0) {
+          const g = grp ? lxGroup(null) : null;
+          if (g) { toks.push(...g.toks); v = g.v; groups++; } else { v = randNonZero(-12, 12); toks.push([v, 1]); }
+          continue;
+        }
+        let op = pick(['×', '÷']);
+        let divs = divisorsOf(v).filter(x => x > 1);
+        if (divs.length > 1) divs = divs.filter(x => x !== Math.abs(v)); // rather not a number divided by itself
+        if (op === '÷' && !divs.length) op = '×';
+        const m = (op === '÷' ? pick(divs) : randInt(2, 9)) * pick([1, -1]);
+        if (op === '×' && Math.abs(v * m) > LX_MAX) { ok = false; break; }
+        const g = grp ? lxGroup(m) : null;
+        toks.push(op);
+        if (g) { toks.push(...g.toks); groups++; } else toks.push([m, 1]);
+        v = op === '×' ? v * m : v / m;
+        muls++;
+      }
+    }
+    if (!ok || !groups || groups > 2 || !muls) continue;
+    const ops = toks.filter(t => typeof t === 'string' && t !== '(' && t !== ')').length;
+    if (ops < 4 || ops > 6 || !toks.some(t => Array.isArray(t) && t[0] < 0)) continue;
+    const s = lxSolve(toks);
+    if (!s || s.ans[0] === 0 || s.steps.some(st => st.r[1] !== 1 || Math.abs(st.r[0]) > LX_MAX)) continue;
+    return toks;
+  }
+}
+/* signed fractions: 2-3 operations; every step with a fraction in it gives a fraction that is not
+   whole, with small numbers (common denominator up to 30, numbers up to 40) */
+function lxFr() { const f = fProper(6); return [f[0] * pick([1, -1]), f[1]]; }
+function lxWh() { return [randInt(2, 6) * pick([1, -1]), 1]; }
+const LX_FRAC = [
+  () => ['(', lxFr(), '+', lxFr(), ')', '·', lxWh()],
+  () => [lxFr(), '·', lxFr(), '+', lxFr()],
+  () => [lxFr(), '−', lxFr(), '·', lxFr()],
+  () => ['(', lxFr(), '−', lxFr(), ')', '÷', lxFr()],
+  () => [lxFr(), '÷', lxFr(), '−', lxFr()],
+  () => [lxWh(), '·', '(', lxFr(), '+', lxFr(), ')', '−', lxFr()],
+];
+function lxStepOk({ a, op, b, r }) {
+  if (r[0] === 0 || r[1] === 1 || Math.abs(r[0]) > 40 || r[1] > 40) return false;
+  if (op === '+' || op === '−') return a[1] * b[1] / fGcd(a[1], b[1]) <= 30;
+  if (op === '÷') return a[1] * Math.abs(b[0]) <= 48 && Math.abs(a[0] * b[1]) <= 60;
+  return a[1] * b[1] <= 48 && Math.abs(a[0] * b[0]) <= 60;
+}
+function genLongFrac() {
+  for (;;) {
+    const toks = pick(LX_FRAC)();
+    if (!toks.some(t => Array.isArray(t) && t[0] < 0)) continue;
+    const s = lxSolve(toks);
+    if (s && s.steps.every(lxStepOk)) return toks;
+  }
+}
+/* the student's result r: 'ok' | 'more' (right value, not reduced) | 'sign' | 'nan' | 'zero' | 'err' */
+function lxCheck(r, sn, sd, two) {
+  const n = fParse(sn), d = two ? fParse(sd) : 1;
+  if (isNaN(n) || isNaN(d)) return 'nan';
+  if (d === 0) return 'zero';
+  if (n * r[1] === r[0] * d) return fGcd(n, d) === 1 ? 'ok' : 'more';
+  if (r[0] !== 0 && n * r[1] === -r[0] * d) return 'sign';
+  return 'err';
+}
+const LX_WHY = {
+  paren: 'קודם מחשבים את מה שבתוך הסוגריים.',
+  mul: 'קודם כפל וחילוק, ורק אחר כך חיבור וחיסור.',
+  left: 'פעולות מאותה רמה מחשבים משמאל לימין.',
+};
+function lxMsg(kind, st, two) {
+  if (kind === 'nan') return two ? 'כתבו מספר שלם במונה ומספר שלם במכנה.' : 'כתבו מספר שלם.';
+  if (kind === 'zero') return 'המכנה לא יכול להיות 0.';
+  if (kind === 'sign') return 'המספר נכון, אבל הסימן לא. בדקו שוב את חוקי הסימנים.';
+  if (!two) return 'לא נכון, נסו שוב.';
+  const h = st.op === '+' || st.op === '−' ? 0 : st.op === '÷' ? 3 : st.a[1] === 1 || st.b[1] === 1 ? 1 : 2;
+  return 'לא נכון, נסו שוב. ' + FR_HINTS[h];
+}
+/* one line of the way: a negative number is in brackets, unless it opens the line or a bracket;
+   a pair of brackets never breaks over two lines */
+function LxRow({ tokens, fresh, live, active, onOp, eq }) {
+  const item = (t, i) => {
+    if (t === '(' || t === ')') return <span key={i} className="lx-par">{t}</span>;
+    if (Array.isArray(t)) return <span key={i} className={i === fresh ? 'lx-fresh' : undefined}>
+      <FrNum v={t} mode={i === 0 || tokens[i - 1] === '(' ? 'r' : 'm'} /></span>;
+    return live
+      ? <button key={i} className={`op-mark-btn ${active === i ? 'marked' : ''}`} disabled={active != null} onClick={() => onOp(i)}>{t}</button>
+      : <span key={i} className="lx-op">{t}</span>;
+  };
+  const out = eq ? [<span key="eq" className="lx-eq">=</span>] : [];
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i] !== '(') { out.push(item(tokens[i], i)); continue; }
+    const j = tokens.indexOf(')', i), grp = [];
+    for (let k = i; k <= j; k++) grp.push(item(tokens[k], k));
+    out.push(<span key={'g' + i} className="lx-grp">{grp}</span>);
+    i = j;
+  }
+  return <div className={'lx-row' + (live ? ' lx-live' : '')}>{out}</div>;
+}
+function ChLong({ frac, onNext }) {
+  const [rows, setRows] = useState(() => [{ tokens: frac ? genLongFrac() : genLongInt(), fresh: -1 }]);
+  const [active, setActive] = useState(null);
+  const [markFb, setMarkFb] = useState(null);
+  const [n, setN] = useState('');
+  const [d, setD] = useState('');
+  const [fb, setFb] = useState(null);
+  const cur = rows[rows.length - 1].tokens;
+  const done = cur.length === 1;
+  const st = active == null ? null : { a: cur[active - 1], op: cur[active], b: cur[active + 1] };
+  if (st) st.r = lxOp(st.a, st.op, st.b);
+  const two = !!st && (st.a[1] !== 1 || st.b[1] !== 1 || st.r[1] !== 1);
+  const ready = two ? n.trim() && d.trim() : n.trim();
+  const clickOp = (pos) => {
+    if (lxAllowed(cur).includes(pos)) { setActive(pos); setMarkFb(null); }
+    else setMarkFb(lxWhy(cur, pos));
+  };
+  const check = () => {
+    if (!ready) return;
+    const r = lxCheck(st.r, n, d, two);
+    if (r !== 'ok') { setFb(r); return; }
+    setRows(rs => [...rs, lxApply(cur, active)]);
+    setActive(null); setN(''); setD(''); setFb(null);
+  };
+  return (
+    <div className="content lx">
+      <div className="info">
+        <b>{frac ? 'תרגיל ארוך עם שברים' : 'תרגיל ארוך — סדר פעולות חשבון'}</b><br/>
+        פתרו שלב אחר שלב: בכל פעם סמנו את הפעולה הבאה שיש לבצע, חשבו אותה, וכך עד לתשובה הסופית.
+      </div>
+
+      <div className="card">
+        <div className="card-t">{done ? 'סיימתם!' : st ? 'חשבו את הפעולה המסומנת' : 'סמנו את הפעולה הבאה שיש לבצע'}</div>
+        <div className="eq-box lx-way">
+          {rows.map((rw, i) => (
+            <div key={i} className="lx-line">
+              <LxRow tokens={rw.tokens} fresh={rw.fresh} live={i === rows.length - 1 && !done} active={active} onOp={clickOp} eq={i > 0} />
+            </div>
+          ))}
+        </div>
+        {markFb && <div className="fb err">{'✗'} זו לא הפעולה הבאה. {LX_WHY[markFb]}</div>}
+
+        {st && (<>
+          <div className="ans-row fr-ans lx-calc">
+            <span className="fr-row"><FrNum v={st.a} mode="m" /><span>{st.op}</span><FrNum v={st.b} mode="m" /><span>=</span></span>
+            {two
+              ? <FrInput n={n} setN={setN} d={d} setD={setD} onCheck={check} disabled={false} clear={() => setFb(null)} />
+              : <input className="lx-in" aria-label="התוצאה" value={n} autoFocus
+                  onChange={e => { setN(e.target.value); setFb(null); }} onKeyDown={e => e.key === 'Enter' && check()} />}
+            <button className="btn bg" onClick={check} disabled={!ready}>{'✓'} בדוק</button>
+          </div>
+          {two && <p className="lx-tip">כתבו את התוצאה כשבר מצומצם. אם היא שלילית, כתבו את המינוס במונה.</p>}
+          {fb === 'more' && <div className="fb fr-more">הערך נכון! אבל אפשר לצמצם עוד. צמצמו את השבר וכתבו אותו שוב.</div>}
+          {fb && fb !== 'more' && <div className="fb err">{'✗'} {lxMsg(fb, st, two)}</div>}
+        </>)}
+      </div>
+
+      {done && (
+        <div className="banner">
+          {'✅'} כל הכבוד! <span className="fr-row"><span>=</span><FrNum v={cur[0]} mode="r" /></span>
+          <div style={{marginTop:12}}>
+            <button className="btn bg" style={{fontSize:17}} onClick={() => onNext(true)}>תרגיל חדש {'↺'}</button>
+          </div>
+        </div>
+      )}
+      {!done && <div className="center" style={{marginTop:8}}>
+        <button className="btn bp" onClick={() => onNext(false)}>תרגיל חדש {'↺'}</button>
+      </div>}
+    </div>
+  );
+}
+
+/* ═══════ Chapter 4: comprehensive practice (fixes board #89, #170) ═══════
+   Last in the topic and mixed from all of it. It opens with short exercises: an exercise with
+   several operations (solved step by step), a fraction exercise with signs (any of its four kinds),
+   or a conversion between a fraction and a decimal (either way). After MIX_SHORT solved ones it
+   moves on by itself to the long exercises (board #170); two tabs switch between the two stages.
+   Never the same kind three times in a row. */
 const MIX_KINDS = ['expr', 'expr', 'frac', 'frac', 'conv'];
+const LONG_KINDS = ['int', 'int', 'frac'];
+const MIX_SHORT = 4;
+function mixNext(pool, ks) {
+  let k; do { k = pick(pool); } while (ks.length >= 2 && k === ks[0] && k === ks[1]);
+  return [k, ...ks].slice(0, 2);
+}
 function ChMix() {
+  const [stage, setStage] = useState(0); // 0 = short exercises, 1 = long exercises
+  const [solved, setSolved] = useState(0); // short exercises solved
+  const [moved, setMoved] = useState(false); // just moved on to the long ones by itself
   const [round, setRound] = useState(0);
   const [kinds, setKinds] = useState(() => [pick(MIX_KINDS)]);
-  const next = () => {
-    setKinds(ks => {
-      let k; do { k = pick(MIX_KINDS); } while (ks.length >= 2 && k === ks[0] && k === ks[1]);
-      return [k, ...ks].slice(0, 2);
-    });
+  const go = (s) => { setStage(s); setMoved(false); setKinds([pick(s ? LONG_KINDS : MIX_KINDS)]); setRound(r => r + 1); };
+  const next = (ok) => {
+    const now = stage === 0 && ok ? solved + 1 : solved;
+    setSolved(now);
+    if (stage === 0 && ok && now === MIX_SHORT) { setStage(1); setMoved(true); setKinds([pick(LONG_KINDS)]); }
+    else { setMoved(false); setKinds(ks => mixNext(stage ? LONG_KINDS : MIX_KINDS, ks)); }
     setRound(r => r + 1);
   };
-  const kind = kinds[0];
-  return kind === 'expr' ? <Ch6 key={round} onNext={next} />
-    : kind === 'frac' ? <Ch7 key={round} mixed onNext={next} />
-    : <ChConv key={round} mixed onNext={next} />;
+  const kind = kinds[0], left = MIX_SHORT - solved;
+  return (
+    <div>
+      <div className="content" style={{marginBottom:0}}>
+        <div className="sub-tabs lx-tabs">
+          {['תרגילים קצרים', 'תרגילים ארוכים'].map((l, i) => (
+            <button key={i} className={`sub-tab-btn ${stage===i?'active':''}`} onClick={() => stage !== i && go(i)}>{l}</button>
+          ))}
+        </div>
+        {stage === 0 && left > 0 && <p className="lx-note">{left === 1 ? 'עוד תרגיל אחד' : 'עוד ' + left + ' תרגילים'}, ואז עוברים לתרגילים ארוכים.</p>}
+        {moved && <div className="fb ok lx-moved">{'✓'} כל הכבוד! עכשיו תרגילים ארוכים יותר.</div>}
+      </div>
+      {stage === 1 ? <ChLong key={round} frac={kind === 'frac'} onNext={next} />
+        : kind === 'expr' ? <Ch6 key={round} onNext={next} />
+        : kind === 'frac' ? <Ch7 key={round} mixed onNext={next} />
+        : <ChConv key={round} mixed onNext={next} />}
+    </div>
+  );
 }
 
 /* ═══════ Main App ═══════ */
