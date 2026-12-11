@@ -81,7 +81,7 @@ const L1 = {
       choices: WHICH, answer: 3, check: { cong: cong('ABC', 'DEF'), by: 'hl' }, why: 'שני משולשים ישרי זווית: היתר שווה (AB = DE) וניצב שווה (BC = EF).' },
     { id: 'f-p2', kind: 'which', q: 'איזה משפט מתאים כאן?', fig: pair('ABC', 'DEF', [[0, 0], [6.5, 0], [1.5, 4]], 150, false, [14, 3.5]), marks: [eq(ang('CAB'), ang('FDE')), eq('AB', 'DE'), eq(ang('ABC'), ang('DEF'))],
       choices: WHICH, answer: 1, check: { cong: cong('ABC', 'DEF'), by: 'asa' }, why: 'שתי זוויות שוות, והצלע השווה AB מחברת את שני הקודקודים שלהן.' },
-    { id: 'f-p3', kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. איזה משפט מתאים?', fig: ssa('ABC', 'DEF', 6.5, 30, 4, [10, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))],
+    { id: 'f-p3', kind: 'enough', q: 'מסומנות שתי צלעות שוות וזווית שווה. איזה משפט מתאים?', fig: ssa('ABC', 'DEF', 6.5, 30, 4.4, [10, 0]), marks: [eq('AB', 'DE'), eq('BC', 'EF'), eq(ang('BAC'), ang('EDF'))],
       choices: WHICH_NO, answer: 3, check: { cong: cong('ABC', 'DEF'), by: 'none', different: true }, why: 'הזווית לא נמצאת בין שתי הצלעות. בציור רואים: המשולשים שונים.' },
   ],
   complete: [

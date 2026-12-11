@@ -46,7 +46,7 @@ function bow(a, b, k, th1, th2, names = 'ABCDO') {
 }
 
 /* ── the chapter's card ────────────────────────────────────────────────── */
-const CARD_FIG = pair('ABC', 'DEF', [[0, 0], [2, 0], [0.6, 1]], 3, [5, 0]);    // S△ABC = 1, S△DEF = 9
+const CARD_FIG = pair('ABC', 'DEF', [[0, 0], [2, 0], [0.4, 1]], 3, [5, 0]);    // S△ABC = 1, S△DEF = 9
 export const CARDS = [
   {
     id: 'sim-area', short: 'יחס השטחים', name: 'משפט · משולשים דומים', group: 'theorem', src: 'N3',
@@ -118,7 +118,7 @@ const L1 = {
 /* ── lesson 2: from the area ratio back to the similarity ratio ───────── */
 const V0 = pair('ABC', 'DEF', [[0, 0], [3, 0], [1, 2]], 5 / 3, [6, 0]);                 // AB = 3, DE = 5: areas 3 and 25/3
 const V1 = pair('ABC', 'DEF', [[1.5, 6], [0, 0], [4, 0]], 2.5, [10, 0]);                 // BC = 4, S = 12; EF = 10, S = 75
-const V2 = pair('KLM', 'PQR', [[0, 0], [9, 0], [6, 4]], 2 / 3, [13, 1]);                 // KL = 9, S = 18; PQ = 6, S = 8
+const V2 = pair('KLM', 'PQR', [[0, 0], [9, 0], [7.5, 4]], 2 / 3, [13, 1]);                 // KL = 9, S = 18; PQ = 6, S = 8
 const V3 = pair('DEF', 'ABC', [[0, 0], [5, 0], [1.5, 3]], 3, [11, 0]);                  // DE = 5, AB = 15; S△ABC = 9 · S△DEF
 const L2 = {
   id: 'root', n: 2, kind: 'pick', name: 'מיחס השטחים ליחס הדמיון', theorem: 'sim-area', introduces: [],

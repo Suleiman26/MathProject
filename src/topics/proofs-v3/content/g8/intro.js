@@ -49,7 +49,7 @@ const XO6 = cross({ A: [0, 4], B: [10, 0], O: [5, 2], C: [2.8, -1.4], D: [7.2, 5
 const XE = cross({ C: [0, 3.5], D: [10, 0], E: [5, 1.75], F: [3, 6], G: [6.2, -0.8] }, 'CDFGE');   // E the midpoint of CD only
 const XV = figure({ points: { E: [0, 0], A: pol(5, 160), B: pol(5.5, -20), C: pol(4.5, 220), D: pol(5, 40) }, draw: ['AEB', 'CED'], angles: ['AEC', 'CEB', 'BED', 'DEA'] });
 const XV2 = figure({ points: { O: [0, 0], A: pol(5, 150), B: pol(5, -30), C: pol(4.5, 205), D: pol(5, 25) }, draw: ['AOB', 'COD'], angles: ['AOC', 'BOD'] });
-const SHARE = figure({ points: { A: [0, 0], C: [10, 0], B: [4, 4.5], D: [6.5, -3.5] }, draw: ['ABCDA', 'AC'], tris: ['ABC', 'ADC'] });
+const SHARE = figure({ points: { A: [0, 0], C: [10, 0], B: [4.5, 4], D: [6.5, -3.5] }, draw: ['ABCDA', 'AC'], tris: ['ABC', 'ADC'] });
 
 /* ── lesson 1: נתון וצ״ל (question-only) ─────────────────────────────── */
 const L1 = {
