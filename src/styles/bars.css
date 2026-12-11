@@ -37,9 +37,14 @@ html[data-page="equation-solver"] #root .bm-lab { position: absolute; top: 50%; 
 html[data-page="equation-solver"] #root .bm-lab .wx-x { color: inherit; font-weight: 800; }
 html[data-page="equation-solver"] #root .bm-lab.is-x { text-shadow: 0 1px 1px rgb(0 0 0 / .18); }
 html[data-page="equation-solver"] #root .bm-lab.is-p { color: #78350f; }
-html[data-page="equation-solver"] #root .bm-lab.is-m { color: var(--bad-800, #991b1b); text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
-html[data-page="equation-solver"] #root .bm-lab.is-up { top: auto; bottom: calc(100% + 5px + var(--row, 0) * 18px); transform: translateX(50%); font-size: .82rem; font-weight: 800; text-shadow: none; }
-html[data-page="equation-solver"] #root .bm-lab.is-up::after { content: ""; position: absolute; top: 100%; inset-inline-start: 50%; width: 1px; height: calc(5px + var(--row, 0) * 18px); background: currentColor; opacity: .5; }
+html[data-page="equation-solver"] #root .bm-lab.is-m { color: var(--bad-800, #991b1b); }
+/* inside a wide cut: a white pill, so the red number reads over the red hatching */
+html[data-page="equation-solver"] #root .bm-lab.is-m:not(.is-up) { padding: 3px 6px; border-radius: 999px; background: rgb(255 255 255 / .94); box-shadow: 0 0 0 1px rgb(220 38 38 / .25); font-size: .9rem; }
+/* a lifted label: a 28px box per row (row 0 right over the bar), the text at its bottom, a hairline down to the bar */
+html[data-page="equation-solver"] #root .bm-lab.is-up { top: auto; bottom: calc(100% + var(--row, 0) * 28px); box-sizing: border-box; display: inline-flex; align-items: flex-end; justify-content: center; min-height: 28px; padding-bottom: 6px; transform: translateX(50%); font-size: .82rem; font-weight: 800; text-shadow: none; }
+html[data-page="equation-solver"] #root .bm-lab.is-up::after { content: ""; position: absolute; top: auto; bottom: calc(var(--row, 0) * -28px); inset-inline-start: 50%; width: 1px; height: calc(5px + var(--row, 0) * 28px); background: currentColor; opacity: .5; }
+html[data-page="equation-solver"] #root button.bm-lab.is-up { pointer-events: auto; min-width: 32px; min-height: 28px; margin: 0; padding: 0 0 6px; border: 0; border-radius: 6px; background: none; box-shadow: none; font: inherit; font-size: .82rem; font-weight: 800; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+html[data-page="equation-solver"] #root button.bm-lab.is-up:active { transform: translateX(50%); background: rgb(28 27 25 / .06); }
 html[data-page="equation-solver"] #root .bm-lab.is-up.is-x { color: var(--a-700, #0f766e); }
 html[data-page="equation-solver"] #root .bm-lab.is-up.is-p { color: #b45309; }
 html[data-page="equation-solver"] #root .bm-lab.is-up.is-m { color: var(--bad-700, #b91c1c); }

@@ -166,6 +166,7 @@ test("adding and removing: the bar never passes the track's end, a cut never mak
     let bar = [];
     while (canAdd(s, bar, "x", x).ok) bar = [...bar, "x"];
     assert.equal(canAdd(s, bar, "x", x).msg, FULL);
+    assert.equal(FULL, "אין בפס מקום לחלק הזה");
     assert.ok(extentOf(bar, s, x) <= maxLen(s));
     assert.ok(bar.length <= MAX_PIECES);
     // removing the x under a cut takes the cut with it

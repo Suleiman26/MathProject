@@ -188,7 +188,7 @@ export const maxLen = (s) => Math.max(s.hi, s.m * s.hi + Math.max(s.sign, 0) * s
 /** pixels per unit for a track of the given width */
 export const scaleOf = (s, track) => track / maxLen(s);
 
-export const FULL = 'הפס מלא';
+export const FULL = 'אין בפס מקום לחלק הזה';
 export const NO_CUT = 'אי אפשר להוריד יותר ממה שיש בפס';
 /** may this piece join the bar (x = the slider's value now)? → { ok } | { ok: false, msg } */
 export function canAdd(s, bar, piece, x) {
@@ -254,7 +254,7 @@ export function optionsOf(s, r = Math.random) {
     case 'times': list = [
       [`${m}x`, ''],
       [`x+${m}`, `פי ${m} זה כפל: בפס יש ${m} פסים של [[x]].`],
-      [`x/${m}`, `[[x/${m}]] קצר מ-[[x]]. הפס של ${B} ארוך פי ${m}.`],
+      [`x/${m}`, `[[x/${m}]] קטן מ-[[x]]. הפס של ${B} ארוך פי ${m}.`],
       [`x-${m}`, `בפס של ${B} לא מורידים כלום: יש בו רק ${m} פסים של [[x]].`],
     ]; break;
     case 'times-plus': list = [

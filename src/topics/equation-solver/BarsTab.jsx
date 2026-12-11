@@ -18,7 +18,10 @@ const BOX = { type: 'text', autoComplete: 'off', autoCapitalize: 'off', autoCorr
 const fine = () => { try { return window.matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };
 const STEP = ['1', '2', '3'];
 const INSIDE = 30;     // a label narrower than this sits above its piece, with a hairline
-const LIFT = 18;       // one row of labels above a bar
+const LIFT = 28;       // one row of labels above a bar (a lifted label is a 28px-high tap target)
+const APART = 32;      // two lifted labels closer than this go in two rows (each is at least 32px wide)
+const PILL = 42;       // a cut's label sits inside it on a white pill only when the pill fits
+let tryId = 0;         // every wrong try draws a new message element
 const END = 6;         // a little air after the longest bar
 
 /* math that may hold "=" ("x=150"): one left-to-right run */
@@ -73,12 +76,12 @@ function layout(bar, s, x, u) {
     if (vis <= 0.5) continue;
     labs.push({ key: p.i, text: p.q === 'x' ? 'x' : String(s.n), math: p.q === 'x', c: p.from + vis / 2, fits: vis >= INSIDE, kind: p.q });
   }
-  for (const c of cuts) labs.push({ key: c.i, text: minus(s.n), c: c.from + c.w / 2, fits: c.w >= INSIDE, kind: 'm' });
+  for (const c of cuts) labs.push({ key: c.i, text: minus(s.n), c: c.from + c.w / 2, fits: c.w >= PILL, kind: 'm' });
   // labels above: a second row when two would touch
   const last = [-1e9, -1e9];
   let rows = 0;
   labs.filter((l) => !l.fits).sort((a, b) => a.c - b.c).forEach((l) => {
-    let r = last.findIndex((c) => l.c - c >= 30);
+    let r = last.findIndex((c) => l.c - c >= APART);
     if (r < 0) r = 0;
     l.row = r; last[r] = l.c; rows = Math.max(rows, r + 1);
   });
@@ -109,12 +112,16 @@ function Bar({ who, bar, s, x, u, live, onRemove, tag, shake, empty, isB }) {
             : <span key={c.i} className="bm-cut" style={{ insetInlineStart: c.from, width: c.w }} />))}
         </div>
         {empty && !bar.length && <div className="bm-empty" aria-hidden="true">?</div>}
-        <div className="bm-labs" aria-hidden="true">
-          {L.labs.map((l) => (
-            <span key={l.key} className={`bm-lab is-${l.kind}${l.fits ? '' : ' is-up'}`} style={{ insetInlineStart: l.c, ...(l.fits ? {} : { '--row': l.row }) }}>
-              {l.math ? <i className="wx-x">x</i> : <span dir="ltr">{l.text}</span>}
-            </span>
-          ))}
+        <div className="bm-labs">
+          {L.labs.map((l) => {
+            const cls = `bm-lab is-${l.kind}${l.fits ? '' : ' is-up'}`;
+            const style = { insetInlineStart: l.c, ...(l.fits ? {} : { '--row': l.row }) };
+            const body = l.math ? <i className="wx-x">x</i> : <span dir="ltr">{l.text}</span>;
+            // a narrow piece is hard to hit: its lifted label removes it too (the piece stays the focusable one)
+            return live && !l.fits
+              ? <button key={l.key} type="button" className={cls} style={style} tabIndex={-1} aria-label={`להסיר ${l.text}`} onClick={() => onRemove(l.key)}>{body}</button>
+              : <span key={l.key} className={cls} style={style} aria-hidden="true">{body}</span>;
+          })}
         </div>
         {tag
           ? <div className={`bm-tag${isB ? ' is-b' : ''}`} style={{ width: Math.max(L.solid, 0) }}><M s={tag} /></div>
@@ -147,6 +154,9 @@ export default function BarsTab() {
   const input = useRef(null);
   const first = useRef(true);
   const shakeT = useRef(0);
+  const cardEl = useRef(null);
+  const fbEl = useRef(null);
+  const showEl = useRef(null);
   const W = useWidth(track);
 
   const done = (k) => step > k;
@@ -156,6 +166,31 @@ export default function BarsTab() {
   const A = s.A.n, B = s.B.n;
 
   useEffect(() => () => clearTimeout(shakeT.current), []);
+  // a new message must be seen: without the site keypad, bring it into view; with the keypad open
+  // (step 3), lift the message (and "הצגת התשובה") above the keypad, but never push the answer box
+  // under the top bar. Instant scroll there (a smooth scroll fights the keypad on iPhone).
+  useEffect(() => {
+    const el = fbEl.current;
+    if (!msg || !el) return;
+    const root = document.documentElement;
+    const kp = root.classList.contains('kp-open') && document.querySelector('.kp');
+    if (!kp) {
+      if (el.getBoundingClientRect().bottom > window.innerHeight - 8) { try { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+      return;
+    }
+    const raf = requestAnimationFrame(() => {
+      try {
+        const last = showEl.current || el;
+        const bottom = Math.max(el.getBoundingClientRect().bottom, last.getBoundingClientRect().bottom);
+        const over = bottom - (kp.getBoundingClientRect().top - 8);
+        if (over <= 0) return;
+        const box = input.current ? input.current.getBoundingClientRect().top : el.getBoundingClientRect().top;
+        const by = Math.min(over, Math.max(0, box - 70));
+        if (by > 0) window.scrollBy({ top: by, behavior: 'instant' });
+      } catch (e) {}
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [msg]);
   // a new step: bring it into view, and on a computer put the cursor in its box
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -200,9 +235,9 @@ export default function BarsTab() {
     setNote('');
     const r = checkBar(bar, s);
     if (r.ok) { advance(); return; }
-    if (r.warn) { setMsg({ kind: 'warn', text: r.msg }); return; }
+    if (r.warn) { setMsg({ kind: 'warn', text: r.msg, id: ++tryId }); return; }
     setTries((t) => t + 1);
-    setMsg({ kind: 'err', text: r.msg });
+    setMsg({ kind: 'err', text: r.msg, id: ++tryId });
   }
   function choose(i) {
     if (step !== 1) return;
@@ -210,16 +245,16 @@ export default function BarsTab() {
     const r = checkOption(s, i);
     if (r.ok) { advance(); return; }
     setTries((t) => t + 1);
-    setMsg({ kind: 'err', text: r.msg });
+    setMsg({ kind: 'err', text: r.msg, id: ++tryId });
   }
   function verifyValue() {
     if (step !== 2) return;
     if (!val.trim()) return;                     // nothing typed: the runtime points at the empty box
     const r = checkValue(val, s);
     if (r.ok) { advance(); return; }
-    if (r.format) { setMsg({ kind: 'warn', text: r.msg }); if (input.current) input.current.focus(); return; }
+    if (r.format) { setMsg({ kind: 'warn', text: r.msg, id: ++tryId }); if (input.current) input.current.focus(); return; }
     setTries((t) => t + 1);
-    setMsg({ kind: 'err', text: r.msg });
+    setMsg({ kind: 'err', text: r.msg, id: ++tryId });
   }
   function reveal() {
     if (step === 0) { const b = rightBar(s); setBar(b); say(b); }
@@ -234,14 +269,17 @@ export default function BarsTab() {
     setS(e); setStep(0); setBar([]); setX(e.x0); setPick(null); setVal(''); setMsg(null); setNote('');
     setTries(0); setShown([]); setSaid('');
     first.current = true;
-    try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (err) {}
+    // the new story's card just under the top bar (the top of the page is the chapter list)
+    requestAnimationFrame(() => {
+      try { const y = cardEl.current.getBoundingClientRect().top + window.scrollY - 68; window.scrollTo({ top: Math.max(0, y), behavior: 'instant' }); } catch (err) {}
+    });
   }
 
   const feedback = (k) => (step === k && msg
-    ? <div className={msg.kind === 'err' ? 'fb err' : 'feedback-warn wx-warn'}><T text={msg.text} /></div>
+    ? <div key={msg.id} ref={fbEl} className={msg.kind === 'err' ? 'fb err' : 'feedback-warn wx-warn'}><T text={msg.text} /></div>
     : null);
   const showBtn = (k) => (step === k && tries >= 3
-    ? <button className="btn wx-show ox-show" onClick={reveal}>הצגת התשובה</button>
+    ? <button ref={showEl} className="btn wx-show ox-show" onClick={reveal}>הצגת התשובה</button>
     : null);
   const stepClass = (k) => `step-card ox-step bm-step${done(k) ? (shown.includes(k) ? ' ox-shown' : ' done') : ''}`;
   const head = (k, title, tail) => (
@@ -256,7 +294,7 @@ export default function BarsTab() {
 
   return (
     <>
-      <div className="card wx-card bm-card">
+      <div className="card wx-card bm-card" ref={cardEl}>
         <div className="wx-top">
           <span className="card-t wx-tag">פסים לסיפור</span>
           {count > 0 && <span className="wx-count">{count === 1 ? 'פתרתם סיפור אחד' : `פתרתם ${count} סיפורים`}</span>}
