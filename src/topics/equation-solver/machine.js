@@ -107,8 +107,8 @@ const same = (a, b) => Math.abs(a - b) < 1e-9;
 /** input = what was typed, k = the x the machine shows now, log = the x values tried so far.
     → { ok } | { ok: false, format, msg } | { ok: false, msg } */
 export function checkRate(input, mc, k, log = [k]) {
-  const r = readNumber(input);
-  if (r.err) return { ok: false, format: true, msg: NUM_ERR[r.err] };
+  const r = readNumber(String(input == null ? '' : input).trim().replace(/^\+\s*/, '')); // "+6" is 6
+  if (r.err) return { ok: false, format: true, msg: r.err === 'calc' ? 'כתבו כאן רק מספר אחד, בלי פעולות חשבון.' : NUM_ERR[r.err] };
   const v = r.v;
   if (same(v, mc.m) || (down(mc) && same(v, -mc.m))) return { ok: true };
   const output = (j) => ({ ok: false, msg: `זה המספר שיוצא כש-[[x=${j}]]. כאן שואלים בכמה הוא משתנה: שנו את [[x]] ב-1 והשוו.` });
@@ -121,7 +121,7 @@ export function checkRate(input, mc, k, log = [k]) {
   // the number of another x already tried
   const seen = log.find((j) => j !== k && same(v, outAt(mc, j)));
   if (seen !== undefined) return output(seen);
-  return { ok: false, msg: 'שנו את [[x]] צעד אחד, עם הכפתור +, ובדקו בכמה השתנה המספר שיוצא.' };
+  return { ok: false, msg: `שנו את [[x]] צעד אחד, עם הכפתור ${k >= X_MAX ? '−' : '+'}, ובדקו בכמה השתנה המספר שיוצא.` };
 }
 
 /* ── Step 2: the rule ──────────────────────────────────────────────────── */

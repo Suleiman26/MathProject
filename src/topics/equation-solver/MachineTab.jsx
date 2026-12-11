@@ -261,8 +261,7 @@ export default function MachineTab() {
     const value = step === 0 ? String(mc.m) : mc.rule;
     setVals((vs) => vs.map((s, k) => (k === step ? value : s)));
     setShown((s) => [...s, step]);
-    setMsg(null); setTries(0);
-    if (step === 1) setGlow(true);
+    setMsg(null); setTries(0); // no success glow when the answer was shown (advisor)
     setStep(step + 1);
   }
   function fresh() {
@@ -316,7 +315,7 @@ export default function MachineTab() {
       <div className="ox-steps">
         <div className={stepClass(0)} ref={(el) => { cards.current[0] = el; }}>
           {head(0, mc.rate < 0 ? 'כמה המכונה מורידה בכל צעד' : 'כמה המכונה מוסיפה בכל צעד',
-            done(0) ? <span className="mc-rate" dir="ltr">{sign}{mc.m}</span> : null)}
+            done(0) ? <span className="mc-rate" dir="ltr">{mc.rate < 0 ? mc.m : `${sign}${mc.m}`}</span> : null)}
           {!done(0) && (
             <>
               {mini}

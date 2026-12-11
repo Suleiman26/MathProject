@@ -44,6 +44,21 @@
    ],
    "level": "mid",
    "ref": "src/topics/powers-roots/BaseSign.jsx, base-sign.js"
+  },
+  {
+   "id": "es-1-2-e",
+   "date": "2026-12-11",
+   "tab": "תרגול נוסף › מכונת הכלל",
+   "href": "/topics/equation-solver?ch=1.%20%D7%91%D7%99%D7%98%D7%95%D7%99%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=machine",
+   "type": "מכונת הכלל הנסתר",
+   "desc": "מכונה עם כלל סודי (5 משפחות, כולל מכונות שמורידות). משנים את x במחוון או בכפתורים, רואים מה יוצא, ואז: (1) בכמה הפלט משתנה בכל צעד, (2) הכלל עם x (נבדק לפי ערך, עם משוב ממוקד).",
+   "answer": [
+    "slider",
+    "type-number",
+    "type-expr"
+   ],
+   "level": "mid",
+   "ref": "src/topics/equation-solver/MachineTab.jsx, machine.js"
   }
  ]
 }

@@ -104,7 +104,7 @@ test("step 1: the rate; −2 also for a falling machine; current output, x=0 out
   assert.match(checkRate('3', a, 0, [0, 4]).msg, /זה המספר שיוצא כש-\[\[x=0\]\]/);
   assert.match(checkRate('8', a, 4).msg, /^שנו את \[\[x\]\] צעד אחד, עם הכפתור \+/);
   assert.equal(checkRate('', a, 4).format, true);
-  assert.equal(checkRate('4+1', a, 4).msg, NUM_ERR.calc);
+  assert.equal(checkRate('4+1', a, 4).msg, 'כתבו כאן רק מספר אחד, בלי פעולות חשבון.'); // step-1 wording (advisor)
   // R3: x=0 gives −3
   const b = machineOf('R3', 4, 3, 2);
   assert.deepEqual(checkRate('4', b, 2), { ok: true });
@@ -214,4 +214,15 @@ test("texts: intro, banner per family (no x=0 claim for R1, the sign for R3, R4 
       assert.ok(parse(m).ok, `[[${m}]] in "${t}"`);
     }
   }
+});
+
+test("advisor fixes: a calculation gets the step-1 text, + at x=10 is never suggested, +6 is read as 6", () => {
+  const a = machineOf('R2', 4, 3);
+  const c = checkRate('11-7', a, 3);
+  assert.equal(c.format, true);
+  assert.match(c.msg, /רק מספר אחד/);
+  assert.doesNotMatch(c.msg, /המספר שיוצא/);
+  assert.match(checkRate('5', a, 10, [10]).msg, /הכפתור −/);
+  assert.match(checkRate('5', a, 3, [3]).msg, /הכפתור \+/);
+  assert.equal(checkRate('+4', a, 3).ok, true);
 });
