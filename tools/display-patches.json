@@ -575,6 +575,198 @@
       "old": "      <div className=\"solve-grid\">\n        {solved===null&&<>\n          <div className=\"g-left\"><RqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n          <div className=\"g-mid\"></div>\n          <div className=\"g-right\"><RqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n        </>}\n        <div className=\"g-left side-zone\">{renderTerms(cur.left)}</div>\n        <span className=\"g-mid eq-sign\">=</span>\n        <div className=\"g-right side-zone\">{renderTerms(cur.right)}</div>\n      </div>\n\n      {opErr&&<div className=\"feedback err\">{opErr}</div>}\n\n      {solved===null&&\n        <div className=\"actions\">\n          <button className=\"btn btn-primary\" onClick={applyOp}>✓ אישור</button>\n          <button className=\"btn btn-outline\" disabled={!canSimpAny} onClick={handleSimplify}>פשט ≡</button>\n          <button className=\"btn btn-outline\" onClick={resetEq}>התחל מחדש ↺</button>\n        </div>\n      }\n\n      {hist.length>0&&\n        <div style={{marginTop:14}}>\n          <div className=\"hist-label\">שלבי הסידור</div>\n          {[{eq:q.initial,desc:'משוואה מקורית'},...hist].map((s,i)=>(\n            <div className=\"h-row\" key={i}>\n              <span className=\"h-num\">{i+1}</span>\n              <span className=\"h-eq\">{rqEqStr(s.eq)}</span>\n              <span className=\"h-desc\">{s.desc}</span>\n            </div>\n          ))}\n        </div>\n      }\n\n      {solved!==null&&<>\n",
       "new": "      <EqBox key={run} equation={eqIn} goal=\"slope\" chips={['y','x']} bare tone=\"topic\"\n        showDone={false} onSolved={()=>setSolved(true)}/>\n\n      {solved&&<>\n",
       "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "// the ordered pair, live: drag the point (mouse/touch), tap the grid, or use the arrow keys\n",
+      "new": "// a wrong point: name the classic mistake — x and y swapped, or a sign (improve 2026-12-11)\nfunction ptHint(p,t){\n  if(p.x===t.y&&p.y===t.x&&t.x!==t.y)return'נראה שהחלפתם בין x ל-y: הערך הראשון בזוג הוא x (ימינה או שמאלה), והשני הוא y (למעלה או למטה).';\n  if(p.y===t.y&&p.x===-t.x&&t.x!==0)return t.x>0?'שימו לב לסימן של x: x חיובי — זזים ימינה מראשית הצירים.':'שימו לב לסימן של x: x שלילי — זזים שמאלה מראשית הצירים.';\n  if(p.x===t.x&&p.y===-t.y&&t.y!==0)return t.y>0?'שימו לב לסימן של y: y חיובי — זזים למעלה מראשית הצירים.':'שימו לב לסימן של y: y שלילי — זזים למטה מראשית הצירים.';\n  if(p.x===-t.x&&p.y===-t.y&&t.x!==0&&t.y!==0)return'שימו לב לסימנים: x חיובי — ימינה, x שלילי — שמאלה; y חיובי — למעלה, y שלילי — למטה.';\n  return null;\n}\n// a whole number typed by the student (\"2.5\" or \"3a\" is not one)\nfunction intIn(s){const t=String(s).trim().replace(/[−–]/g,'-');return/^[-+]?\\d+$/.test(t)?parseInt(t,10):NaN;}\n// the ordered pair, live: drag the point (mouse/touch), tap the grid, or use the arrow keys\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "    while(pts.length<3){\n",
+      "new": "    while(pts.length<2){   // board #150: two points (was three)\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "  const [vals,setVals]=useState([{x:'',y:''},{x:'',y:''},{x:'',y:''}]);\n",
+      "new": "  const [vals,setVals]=useState([{x:'',y:''},{x:'',y:''}]);\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "\n  function setV(i,k,v){\n",
+      "new": "  const [hint,setHint]=useState(null);\n\n  function setV(i,k,v){\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "    const res=targets.map((t,i)=>{\n      const xi=parseInt(vals[i].x),yi=parseInt(vals[i].y);\n      return xi===t.x&&yi===t.y;\n    });\n    setResults(res);\n    if(res.every(Boolean)){setAllOk(true);setScore(s=>s+1);}\n  }\n  function next(){setTargets(genPts());setVals([{x:'',y:''},{x:'',y:''},{x:'',y:''}]);setResults(null);setAllOk(false);}\n",
+      "new": "    const got=vals.map(v=>({x:intIn(v.x),y:intIn(v.y)}));\n    const res=targets.map((t,i)=>got[i].x===t.x&&got[i].y===t.y);\n    setResults(res);\n    // the first wrong point whose mistake has a name\n    let h=null;\n    targets.forEach((t,i)=>{if(!h&&!res[i]){const w=ptHint(got[i],t);if(w)h=<>בנקודה <M>{PT_LABELS[i]}</M>: {w}</>;}});\n    setHint(h);\n    if(res.every(Boolean)){setAllOk(true);setScore(s=>s+1);}\n  }\n  function next(){setTargets(genPts());setVals([{x:'',y:''},{x:'',y:''}]);setResults(null);setAllOk(false);setHint(null);}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      <Task given={<span>הנקודות <M>{PT_LABELS.map((l,i)=><b key={l} style={{color:PT_COLORS[i]}}>{i?', ':''}{l}</b>)}</M> על הגרף</span>}\n",
+      "new": "      <Task given={<span>הנקודות <M>{PT_LABELS.slice(0,targets.length).map((l,i)=><b key={l} style={{color:PT_COLORS[i]}}>{i?', ':''}{l}</b>)}</M> על הגרף</span>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      {results&&!allOk&&<div className=\"feedback err\">יש טעות — בדוק שוב</div>}\n",
+      "new": "      {results&&!allOk&&<div className=\"feedback err\">יש טעות — בדקו שוב{hint&&<span className=\"lf-hint2\">{hint}</span>}</div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      {feedback==='err'&&!reveal&&<div key={tries} className=\"feedback err\">לא מדויק — סימנת <Pt x={placed.x} y={placed.y}/>. נסו שוב.</div>}\n",
+      "new": "      {feedback==='err'&&!reveal&&<div key={tries} className=\"feedback err\">לא מדויק — סימנת <Pt x={placed.x} y={placed.y}/>. נסו שוב.\n        {ptHint(placed,target)&&<span className=\"lf-hint2\">{ptHint(placed,target)}</span>}</div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      <div>\n        <div className=\"sec-title\">3. נוסחת השיפוע</div>\n",
+      "new": "      <div style={{marginBottom:26}}>\n        <div className=\"sec-title\">3. נוסחת השיפוע</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      </div>\n    </div>\n  );\n}\n\n// ── Slope from two points A, B (fixes board #112): either point may be \"first\",\n",
+      "new": "      </div>\n\n      <div>\n        <div className=\"sec-title\">4. נסו בעצמכם</div>\n        <div className=\"lf-try\">גררו את הישר כדי להזיז אותו, או גררו את הנקודות <M>A</M> ו-<M>B</M> כדי לשנות את השיפוע. משוואת הישר והשיפוע משתנים יחד איתו.</div>\n        <LinePlay mode=\"slope\" Grid={Grid} toSvg={toSvg} fromSvg={fromSvg} Frac={Frac}/>\n      </div>\n    </div>\n  );\n}\n\n// ── Slope from two points A, B (fixes board #112): either point may be \"first\",\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "          <DotPoint x={A.x} y={A.y} color=\"#0d9488\" r={7} label={`A(${A.x},${A.y})`} labelPos=\"top\"/>\n",
+      "new": "          {solved&&<RiseRunGuides x1={A.x} y1={A.y} x2={B.x} y2={B.y}/>}\n          <DotPoint x={A.x} y={A.y} color=\"#0d9488\" r={7} label={`A(${A.x},${A.y})`} labelPos=\"top\"/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "    setTimeout(()=>{\n      if(leftC===0){setMoved(true);R.current.cb&&R.current.cb();}\n      else setPhase('solve');\n    },700);\n",
+      "new": "    // (improve 2026-12-11) also when y₁ = 0: the opened equation is shown (EqBox finds it already in the form)\n    setTimeout(()=>setPhase('solve'),700);\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "            <DotPoint x={dx0} y={dy0} r={8} color=\"#f59e0b\" label={`b = (0, ${demo.b})`} labelPos=\"bottom\"/>\n          </Grid>\n        </div>\n",
+      "new": "            <DotPoint x={dx0} y={dy0} r={8} color=\"#f59e0b\" label={`(0, ${demo.b})`} labelPos=\"bottom\"/>\n          </Grid>\n        </div>\n      </div>\n\n      <div style={{marginTop:26}}>\n        <div className=\"sec-title\">5. נסו בעצמכם</div>\n        <div className=\"lf-try\">גררו את הנקודה הכתומה על ציר y (היא <M>b</M>) ואת הנקודה הסגולה (היא קובעת את <M>m</M>), או לחצו על − ו-+.</div>\n        <LinePlay mode=\"mb\" Grid={Grid} toSvg={toSvg}/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "function ChapterIdEq(){\n  function eqStr(m,b){\n    const mPart=m===1?'x':m===-1?'-x':`${m}x`;\n",
+      "new": "// a wrong m / b: name the classic mistake — m and b swapped, or a sign dropped (improve 2026-12-11)\nfunction mbHint(mv,bv,m,b){\n  if(mv===b&&bv===m&&m!==b)return'נראה שהחלפתם בין m ל-b: m הוא המספר שכופל את x, ו-b הוא המספר שעומד לבד.';\n  if(mv===-m&&bv===b)return'שימו לב לסימן: m כולל את הסימן שלפני ה-x.';\n  if(mv===m&&bv===-b&&b!==0)return'שימו לב לסימן: b כולל את הסימן שלפניו.';\n  return null;\n}\nfunction ChapterIdEq(){\n  // 30% of the lines are written \"y = b + mx\" (e.g. y = 4 − 2x): m is the number with x, wherever it stands\n  function eqStr(m,b,flip){\n    const mPart=m===1?'x':m===-1?'-x':`${m}x`;\n    if(flip)return`y = ${b} ${m<0?'−':'+'} ${Math.abs(m)===1?'':Math.abs(m)}x`;\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "    return{m:rndNonZero(-5,5),b:rnd(-6,6)};\n",
+      "new": "    const m=rndNonZero(-5,5),b=rnd(-6,6);\n    return{m,b,flip:b!==0&&Math.random()<0.3};\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "    if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. במשוואה <M>y=mx+b</M>, השיפוע הוא המקדם של x: <M>m = {fmtN(q.m)}</M></>});return;}\n",
+      "new": "    const h=mbHint(mv,bv,q.m,q.b);\n    if(h){setFeedback({type:'err',msg:h});return;}\n    if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. במשוואה <M>y=mx+b</M>, השיפוע הוא המקדם של x: <M>m = {fmtN(q.m)}</M></>});return;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      <div className=\"task-title\">שלב 7 — זיהוי שיפוע וחיתוך ממשוואה</div>\n      <Task given={<span>משוואת ישר: <span className=\"lf-eqbig lf-m\" dir=\"ltr\">{eqStr(q.m,q.b).replace(/-/g,'−')}</span></span>}\n",
+      "new": "      <div className=\"task-title\">שלב 6 — זיהוי שיפוע וחיתוך ממשוואה</div>\n      <Task given={<span>משוואת ישר: <span className=\"lf-eqbig lf-m\" dir=\"ltr\">{eqStr(q.m,q.b,q.flip).replace(/-/g,'−')}</span></span>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      <div className=\"actions lf-center\">\n        {feedback?.type!=='ok'&&<button className=\"btn btn-primary\" onClick={check} disabled={!vals.m||!vals.b}>בדוק</button>}\n",
+      "new": "      {feedback?.type==='ok'&&<LinePlay mode=\"view\" Grid={Grid} toSvg={toSvg} m={q.m} b={q.b}/>}\n      <div className=\"actions lf-center\">\n        {feedback?.type!=='ok'&&<button className=\"btn btn-primary\" onClick={check} disabled={!vals.m||!vals.b}>בדוק</button>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "    const variantBuilders=[\n",
+      "new": "    // (improve 2026-12-11) \"y = b + mx\" was already y = mx + b for the tool (1 in 5 exercises): it is now\n    // \"y + c = (b + c) + mx\", with a number on both sides; added \"mx − y = −b\" and \"3y = …\"\n    const k=pick([2,3]);\n    const c=rndNonZero(-5,5);\n    const variantBuilders=[\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      ()=>({left:ensure([T('y',1)].filter(Boolean)),right:ensure([T('const',b),T('x',m)].filter(Boolean))}),\n      ()=>({left:ensure([T('y',-1)].filter(Boolean)),right:ensure([T('x',-m),T('const',-b)].filter(Boolean))}),\n      ()=>({left:ensure([T('y',2)].filter(Boolean)),right:ensure([T('x',2*m),T('const',2*b)].filter(Boolean))}),\n",
+      "new": "      ()=>({left:ensure([T('y',1),T('const',c)].filter(Boolean)),right:ensure([T('const',b+c),T('x',m)].filter(Boolean))}),\n      ()=>({left:ensure([T('y',-1)].filter(Boolean)),right:ensure([T('x',-m),T('const',-b)].filter(Boolean))}),\n      ()=>({left:ensure([T('y',k)].filter(Boolean)),right:ensure([T('x',k*m),T('const',k*b)].filter(Boolean))}),\n      ()=>({left:ensure([T('x',m),T('y',-1)].filter(Boolean)),right:ensure([T('const',-b)].filter(Boolean))}),\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "    if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. <M>m = {fmtN(q.m)}</M></>});return;}\n",
+      "new": "    const h=mbHint(mv,bv,q.m,q.b);\n    if(h){setFeedback({type:'err',msg:h});return;}\n    if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. <M>m = {fmtN(q.m)}</M></>});return;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      <div className=\"task-title\">שלב 8 — סידור משוואה וזיהוי שיפוע וחיתוך</div>\n",
+      "new": "      <div className=\"task-title\">שלב 7 — סידור משוואה וזיהוי שיפוע וחיתוך</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "        <div className=\"actions lf-center\">\n          {feedback?.type!=='ok'&&<button className=\"btn btn-primary\" onClick={check} disabled={!vals.m||!vals.b}>בדוק</button>}\n",
+      "new": "        {feedback?.type==='ok'&&<LinePlay mode=\"view\" Grid={Grid} toSvg={toSvg} m={q.m} b={q.b}/>}\n        <div className=\"actions lf-center\">\n          {feedback?.type!=='ok'&&<button className=\"btn btn-primary\" onClick={check} disabled={!vals.m||!vals.b}>בדוק</button>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "    else setPtFb({type:'err',msg:`הנקודה לא נמצאת על הישר`});\n",
+      "new": "    else{\n      // (improve 2026-12-11) show the check: put x in the equation, the y that comes out is not the point's y\n      const yv=q.m_n*pt.x+q.b,bT=q.b===0?'':q.b>0?` + ${q.b}`:` − ${-q.b}`;\n      setPtFb({type:'err',msg:<>הנקודה <Pt x={pt.x} y={pt.y}/> לא נמצאת על הישר. מציבים <M>x = {fmtN(pt.x)}</M> במשוואה:\n        {' '}<M>y = {fmtN(q.m_n)} · {inSub(pt.x)}{bT} = {fmtN(yv)}</M>, ולא <M>{fmtN(pt.y)}</M>.</>});\n    }\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      <div className=\"task-title\">שלב 9 — משוואת ישר לפי שיפוע ונקודה</div>\n",
+      "new": "      <div className=\"task-title\">שלב 8 — משוואת ישר לפי שיפוע ונקודה</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "        {ptFb&&<div className={`feedback ${ptFb.type}`}>{ptFb.msg}{pt&&<> — <Pt x={pt.x} y={pt.y}/></>}</div>}\n",
+      "new": "        {ptFb&&<div className={`feedback ${ptFb.type}`}>{ptFb.msg}{pt&&ptFb.type==='ok'&&<> — <Pt x={pt.x} y={pt.y}/></>}</div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "    const x1=rnd(-5,-1),x2=rnd(1,5);\n",
+      "new": "    let x1,x2;\n    do{x1=rnd(-5,4);x2=rnd(-4,5);}while(x2<=x1);   // (improve 2026-12-11) not always A left and B right of the y-axis\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "      <div className=\"task-title\">שלב 10 — משוואת ישר דרך שתי נקודות</div>\n",
+      "new": "      <div className=\"task-title\">שלב 9 — משוואת ישר דרך שתי נקודות</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "        <div className=\"lf-part\">א. מצא את השיפוע</div>\n",
+      "new": "        <div className=\"lf-part\">א. מצאו את השיפוע</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "          ב. כתוב את משוואת הישר — השתמש בנקודה <Pt name=\"A\" x={q.x1} y={q.y1}/>\n",
+      "new": "          ב. כתבו את משוואת הישר — השתמשו בנקודה <Pt name=\"A\" x={q.x1} y={q.y1}/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "// ── App shell ─────────────────────────────────────────────────────────────────\n",
+      "new": "// ── Chapter 6 = the old chapters 6 and 7 together (board #149): הסבר / תרגול / משוואה וגרף ─────\nconst LF_KIT={Grid,toSvg,fromSvg,DotPoint,LineSeg,Task,snap,GRID_MIN,GRID_MAX,SVG_W,SVG_H};\nconst LINE_TABS=[\n  {k:'explain',t:'הסבר',comp:ChapterLineEqIntro},\n  {k:'practice',t:'תרגול',comp:ChapterIdEq},\n  {k:'graph',t:'משוואה וגרף',comp:()=><LineGraphPractice kit={LF_KIT}/>},\n];\nfunction ChapterLineEq(){\n  const KEY='mp-lf-ch6-tab';\n  const [tab,setTab]=useState(()=>{try{const v=localStorage.getItem(KEY);return LINE_TABS.some(t=>t.k===v)?v:'explain';}catch(e){return'explain';}});\n  const top=useRef(null);\n  function go(k,scroll){\n    setTab(k);\n    try{localStorage.setItem(KEY,k);}catch(e){}\n    if(scroll){try{top.current.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}}\n  }\n  const Comp=LINE_TABS.find(t=>t.k===tab).comp;\n  return(\n    <div ref={top} className=\"lf-split\">\n      <div className=\"sub-tabs lf-subtabs\" role=\"tablist\" aria-label=\"תת-פרקים\">\n        {LINE_TABS.map(t=><button key={t.k} type=\"button\" role=\"tab\" aria-selected={tab===t.k}\n          className={`sub-tab${tab===t.k?' active':''}`} onClick={()=>go(t.k,false)}>{t.t}</button>)}\n      </div>\n      <Comp key={tab}/>\n      {tab==='explain'&&<div className=\"actions lf-center\"><button className=\"btn btn-primary\" onClick={()=>go('practice',true)}>לתרגול ›</button></div>}\n    </div>\n  );\n}\n\n// ── App shell ─────────────────────────────────────────────────────────────────\n",
+      "count": 1
+    },
+    {
+      "why": "improve: board #149-#151 (ch.6 merged with sub-tabs + equation-and-graph practice, ch.1 two points, ch.4 line play), varied ch.7 forms, hints, point-slope fixes",
+      "old": "  {label:'6. משוואת y=mx+b',comp:ChapterLineEqIntro},\n  {label:'7. זיהוי שיפוע וחיתוך',comp:ChapterIdEq},\n  {label:'8. סידור וזיהוי',comp:ChapterRearrangeIdEq},\n  {label:'9. ישר מ-m ונקודה',comp:Chapter5},\n  {label:'10. ישר מ-2 נקודות',comp:Chapter6},\n",
+      "new": "  {label:'6. משוואת y=mx+b',comp:ChapterLineEq},\n  {label:'7. סידור וזיהוי',comp:ChapterRearrangeIdEq},\n  {label:'8. ישר מ-m ונקודה',comp:Chapter5},\n  {label:'9. ישר מ-2 נקודות',comp:Chapter6},\n",
+      "count": 1
     }
   ],
   "equation-solver": [

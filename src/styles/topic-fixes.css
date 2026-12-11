@@ -1714,6 +1714,91 @@ html[data-page="angles-parallel"] #root .ap-why { display: block; margin-top: 8p
   html[data-page="linear-function"] #root .lf-ps-solve > .eqb { justify-self: stretch; min-width: 0; margin-top: 4px; }
 }
 
+/* ── linear-function improve pass (2026-12-11): "try it" graphs (src/topics/linear-function/LinePlay.jsx)
+   m violet, b orange, a step of 1 in x blue, Δy in the y-axis colour; wrong-answer hints ── */
+@layer page {
+  html[data-page="linear-function"] #root .lfp { display: grid; gap: 12px; justify-items: center; margin: 10px auto 4px; width: 100%; }
+  html[data-page="linear-function"] #root .lfp-graph { margin: 0; }
+  html[data-page="linear-function"] #root .lfp-graph svg { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html[data-page="linear-function"] #root .lfp-h { outline: none; }
+  html[data-page="linear-function"] #root .lfp-h .lfp-ring { transform-box: fill-box; transform-origin: center; animation: lf-pulse 1.8s ease-out infinite; }
+  html[data-page="linear-function"] #root .lfp-h .lfp-focus { opacity: 0; }
+  html[data-page="linear-function"] #root .lfp-h:focus-visible .lfp-focus { opacity: 1; }
+  html[data-page="linear-function"] #root .lfp-read {
+    display: grid; gap: 12px; justify-items: center; width: min(100%, 460px); padding: 16px 14px 14px;
+    border-radius: 20px; background: #fff; border: 1px solid #e3e8ef; box-shadow: 0 6px 20px rgba(15, 23, 42, .05);
+  }
+  html[data-page="linear-function"] #root .lfp-eq {
+    display: inline-flex; align-items: center; gap: 2px; direction: ltr; unicode-bidi: isolate; white-space: nowrap;
+    font-size: 2rem; font-weight: 800; line-height: 1.1; color: #134e4a; font-variant-numeric: lining-nums tabular-nums;
+  }
+  html[data-page="linear-function"] #root .lfp-eq > span:first-child,
+  html[data-page="linear-function"] #root .lfp-eq i { font-family: 'Times New Roman', Georgia, serif; font-style: italic; font-weight: 700; }
+  html[data-page="linear-function"] #root .lfp-eq b { transition: color .2s; }
+  html[data-page="linear-function"] #root .lfp-op { margin: 0 8px; color: #94a3b8; font-weight: 500; }
+  html[data-page="linear-function"] #root .lfp-eq-s { font-size: 1.6rem; }
+  html[data-page="linear-function"] #root .lfp-eq-s .lf-frac { font-size: .9em; }
+  html[data-page="linear-function"] #root :is(.lfp-m, .lfp-m i) { color: #7c3aed; }
+  html[data-page="linear-function"] #root .lfp-b { color: #ea580c; }
+  html[data-page="linear-function"] #root .lfp-x { color: #2563eb; }
+  html[data-page="linear-function"] #root .lfp-y { color: #c2410c; }
+  html[data-page="linear-function"] #root .lfp-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+  html[data-page="linear-function"] #root .lfp-step {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; direction: ltr;
+    background: color-mix(in srgb, var(--lfp-c) 7%, #fff); border: 1.5px solid color-mix(in srgb, var(--lfp-c) 30%, #fff);
+  }
+  html[data-page="linear-function"] #root .lfp-sb {
+    width: 40px; height: 40px; border-radius: 999px; border: 0; background: #fff; color: var(--lfp-c); cursor: pointer;
+    font: inherit; font-size: 1.35rem; font-weight: 800; line-height: 1; box-shadow: 0 1px 3px rgba(15, 23, 42, .12);
+    transition: transform .12s ease, opacity .15s; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  html[data-page="linear-function"] #root .lfp-sb:active { transform: scale(.92); }
+  html[data-page="linear-function"] #root .lfp-sb:disabled { opacity: .35; cursor: default; transform: none; }
+  html[data-page="linear-function"] #root .lfp-sb:focus-visible { outline: 3px solid color-mix(in srgb, var(--lfp-c) 45%, #fff); outline-offset: 1px; }
+  html[data-page="linear-function"] #root .lfp-sv { min-width: 4.6em; text-align: center; font-size: 1.15rem; font-weight: 700; color: var(--lfp-c); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  html[data-page="linear-function"] #root .lfp-sv i { font-family: 'Times New Roman', Georgia, serif; font-style: italic; font-size: 1.1em; }
+  html[data-page="linear-function"] #root .lfp-says { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; text-align: center; font-size: .98rem; line-height: 1.6; color: #334155; text-wrap: balance; }
+  html[data-page="linear-function"] #root .lfp-says b { white-space: nowrap; unicode-bidi: isolate; }
+  html[data-page="linear-function"] #root .lfp-view { margin-top: 4px; }
+  html[data-page="linear-function"] #root .lfp-cap { font-size: 1rem; font-weight: 600; color: #475569; }
+  html[data-page="linear-function"] #root .lfp-cap b { color: #0f766e; unicode-bidi: isolate; white-space: nowrap; font-size: 1.1em; }
+  /* a wrong answer's extra hint under the red line */
+  html[data-page="linear-function"] #root .lf-hint2 { display: block; margin-top: 6px; font-weight: 500; line-height: 1.6; }
+  @media (prefers-reduced-motion: reduce) { html[data-page="linear-function"] #root .lfp-h .lfp-ring { animation: none; opacity: 0; } }
+  /* ch.6 = הסבר / תרגול / משוואה וגרף (board #149) */
+  html[data-page="linear-function"] #root .lf-subtabs { margin: 0 auto 14px; }
+  /* "pick the graph": 2 × 2 small graphs, a letter on each */
+  html[data-page="linear-function"] #root .lgp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 460px); margin: 4px auto 14px; }
+  html[data-page="linear-function"] #root .lgp-opt {
+    position: relative; display: block; padding: 6px; border-radius: 18px; background: #fff; cursor: pointer; font: inherit;
+    border: 2px solid #e3e8ef; box-shadow: 0 2px 8px rgba(15, 23, 42, .05); transition: transform .15s ease, border-color .2s, box-shadow .2s;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  @media (hover: hover) { html[data-page="linear-function"] #root .lgp-opt:not(:disabled):not(.is-bad):hover { border-color: #5eead4; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(13, 148, 136, .14); } }
+  html[data-page="linear-function"] #root .lgp-opt:active:not(:disabled) { transform: scale(.98); }
+  html[data-page="linear-function"] #root .lgp-opt.is-ok { border-color: #22c55e; background: #f0fdf4; }
+  html[data-page="linear-function"] #root .lgp-opt.is-bad { border-color: #fca5a5; background: #fef2f2; cursor: default; }
+  html[data-page="linear-function"] #root .lgp-opt:disabled:not(.is-ok):not(.is-bad) { opacity: .45; cursor: default; }
+  html[data-page="linear-function"] #root .lgp-opt:focus-visible { outline: 3px solid #5eead4; outline-offset: 2px; }
+  html[data-page="linear-function"] #root .lgp-mini { display: block; width: 100%; height: auto; }
+  html[data-page="linear-function"] #root .lgp-badge {
+    position: absolute; top: 8px; right: 8px; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center;
+    font-size: .85rem; font-weight: 800; color: #0f766e; background: rgba(255, 255, 255, .92); border: 1px solid #ccfbf1;
+  }
+  html[data-page="linear-function"] #root .lgp-opt.is-ok .lgp-badge { color: #fff; background: #16a34a; border-color: #16a34a; }
+  html[data-page="linear-function"] #root .lgp-opt.is-bad .lgp-badge { color: #fff; background: #dc2626; border-color: #dc2626; }
+  /* "draw the line": the help panel */
+  html[data-page="linear-function"] #root .lgp-help { display: grid; gap: 12px; justify-items: center; width: min(100%, 560px); margin: 12px auto 0; padding: 14px; border-radius: 18px; background: #faf5ff; border: 1px dashed #c4b5fd; }
+  html[data-page="linear-function"] #root .lgp-help-say { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; text-align: center; line-height: 1.6; color: #334155; text-wrap: balance; }
+  html[data-page="linear-function"] #root .lgp-modes { margin: 0; }
+  html[data-page="linear-function"] #root .lgp-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; direction: ltr; }
+  html[data-page="linear-function"] #root .lgp-row .lf-field input { width: 72px; }
+  html[data-page="linear-function"] #root .lgp-sub { display: inline-flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 700; color: #134e4a; flex-wrap: wrap; justify-content: center; }
+  html[data-page="linear-function"] #root .lgp-sub input { width: 72px; height: 46px; font-size: 1.15rem; }
+  html[data-page="linear-function"] #root .lgp-help > .eqb { justify-self: stretch; min-width: 0; }
+  html[data-page="linear-function"] #root .lgp-help .feedback { margin: 0; width: 100%; }
+}
+
 @layer page {
 /* Fixes board #124 (triangles ch.1): drag-a-vertex angle-sum simulation (src/topics/triangles/AngleSumSim.jsx).
    Phone: triangle on top, the sum under it; wider screens: the sum beside the triangle. */

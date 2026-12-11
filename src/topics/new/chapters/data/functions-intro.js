@@ -321,5 +321,7 @@ export default {
       { note: 'את תחום העלייה והירידה כותבים לפי ציר ה-[[x]], ולא לפי הגובה של הגרף.' },
     ] },
   ],
-  gens: [evaluate, completeTable, ruleFromTable, rateKind, rateSize, graph, interpolate],
+  // board #152 (Sulaiman, 2026-12-10): no rising / falling questions in the practice (the lesson part stays).
+  // The generator `graph` is kept above, unused, in case it comes back.
+  gens: [evaluate, completeTable, ruleFromTable, rateKind, rateSize, interpolate],
 };

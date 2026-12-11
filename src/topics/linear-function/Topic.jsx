@@ -10,6 +10,10 @@ import NewChapter from '../new/Mount';
 // EqBox phase 2 (2026-12-07): chapters 9–10 isolate y with the shared equation tool (PointSlopeEditor).
 import EqBox from '@/components/eqbox/EqBox';
 import functionsIntro from '../new/chapters/data/functions-intro.js';
+// Improve pass 2026-12-11: "try it" graphs (ch.4, ch.6) and the line after a right answer (ch.7–8).
+import LinePlay from './LinePlay';
+// Board #149 (Sulaiman 2026-12-10): ch.6 sub-tab "משוואה וגרף" — pick the graph / draw the line.
+import LineGraphPractice from './LineGraphPractice';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useRef,useCallback,useEffect,useMemo}=React;
@@ -416,6 +420,16 @@ function quadOf(x,y){
   if(x===0)return'הנקודה על ציר y';
   return'הנקודה ברביע '+(x>0?(y>0?'I':'IV'):(y>0?'II':'III'));
 }
+// a wrong point: name the classic mistake — x and y swapped, or a sign (improve 2026-12-11)
+function ptHint(p,t){
+  if(p.x===t.y&&p.y===t.x&&t.x!==t.y)return'נראה שהחלפתם בין x ל-y: הערך הראשון בזוג הוא x (ימינה או שמאלה), והשני הוא y (למעלה או למטה).';
+  if(p.y===t.y&&p.x===-t.x&&t.x!==0)return t.x>0?'שימו לב לסימן של x: x חיובי — זזים ימינה מראשית הצירים.':'שימו לב לסימן של x: x שלילי — זזים שמאלה מראשית הצירים.';
+  if(p.x===t.x&&p.y===-t.y&&t.y!==0)return t.y>0?'שימו לב לסימן של y: y חיובי — זזים למעלה מראשית הצירים.':'שימו לב לסימן של y: y שלילי — זזים למטה מראשית הצירים.';
+  if(p.x===-t.x&&p.y===-t.y&&t.x!==0&&t.y!==0)return'שימו לב לסימנים: x חיובי — ימינה, x שלילי — שמאלה; y חיובי — למעלה, y שלילי — למטה.';
+  return null;
+}
+// a whole number typed by the student ("2.5" or "3a" is not one)
+function intIn(s){const t=String(s).trim().replace(/[−–]/g,'-');return/^[-+]?\d+$/.test(t)?parseInt(t,10):NaN;}
 // the ordered pair, live: drag the point (mouse/touch), tap the grid, or use the arrow keys
 function DragPointPlay(){
   const [pt,setPt]=useState({x:4,y:3});
@@ -588,31 +602,34 @@ const PT_COLORS=['#0d9488','#8b5cf6','#f59e0b'];
 function Chapter1(){
   function genPts(){
     const pts=[];
-    while(pts.length<3){
+    while(pts.length<2){   // board #150: two points (was three)
       const x=rnd(-6,6),y=rnd(-6,6);
       if(!pts.some(p=>p.x===x&&p.y===y))pts.push({x,y});
     }
     return pts;
   }
   const [targets,setTargets]=useState(genPts);
-  const [vals,setVals]=useState([{x:'',y:''},{x:'',y:''},{x:'',y:''}]);
+  const [vals,setVals]=useState([{x:'',y:''},{x:'',y:''}]);
   const [results,setResults]=useState(null);
   const [allOk,setAllOk]=useState(false);
   const [score,setScore]=useState(0);
+  const [hint,setHint]=useState(null);
 
   function setV(i,k,v){
     setVals(prev=>{const n=[...prev];n[i]={...n[i],[k]:v};return n;});
     setResults(null);
   }
   function check(){
-    const res=targets.map((t,i)=>{
-      const xi=parseInt(vals[i].x),yi=parseInt(vals[i].y);
-      return xi===t.x&&yi===t.y;
-    });
+    const got=vals.map(v=>({x:intIn(v.x),y:intIn(v.y)}));
+    const res=targets.map((t,i)=>got[i].x===t.x&&got[i].y===t.y);
     setResults(res);
+    // the first wrong point whose mistake has a name
+    let h=null;
+    targets.forEach((t,i)=>{if(!h&&!res[i]){const w=ptHint(got[i],t);if(w)h=<>בנקודה <M>{PT_LABELS[i]}</M>: {w}</>;}});
+    setHint(h);
     if(res.every(Boolean)){setAllOk(true);setScore(s=>s+1);}
   }
-  function next(){setTargets(genPts());setVals([{x:'',y:''},{x:'',y:''},{x:'',y:''}]);setResults(null);setAllOk(false);}
+  function next(){setTargets(genPts());setVals([{x:'',y:''},{x:'',y:''}]);setResults(null);setAllOk(false);setHint(null);}
 
   return(
     <div className="card">
@@ -624,7 +641,7 @@ function Chapter1(){
           ))}
         </Grid>
       </div>
-      <Task given={<span>הנקודות <M>{PT_LABELS.map((l,i)=><b key={l} style={{color:PT_COLORS[i]}}>{i?', ':''}{l}</b>)}</M> על הגרף</span>}
+      <Task given={<span>הנקודות <M>{PT_LABELS.slice(0,targets.length).map((l,i)=><b key={l} style={{color:PT_COLORS[i]}}>{i?', ':''}{l}</b>)}</M> על הגרף</span>}
         lbl="זהו" find={<span>את ערך ה-x וערך ה-y של כל נקודה</span>}/>
       <div className="lf-answers">
         {targets.map((t,i)=>{
@@ -643,7 +660,7 @@ function Chapter1(){
         })}
       </div>
       {allOk&&<div className="feedback ok">מצוין! זיהית את כל הנקודות נכון</div>}
-      {results&&!allOk&&<div className="feedback err">יש טעות — בדוק שוב</div>}
+      {results&&!allOk&&<div className="feedback err">יש טעות — בדקו שוב{hint&&<span className="lf-hint2">{hint}</span>}</div>}
       <div className="actions">
         {!allOk&&<button className="btn btn-primary" onClick={check}
           disabled={vals.some(v=>v.x===''||v.y==='')}>בדוק</button>}
@@ -703,7 +720,8 @@ function Chapter2(){
       </div>
       {!placed&&<div className="hint" style={{textAlign:'center'}}>לחצו על המקום הנכון בגרף — התשובה נבדקת מיד.</div>}
       {feedback==='ok'&&<div className="feedback ok">מצוין! סימנת נכון את <Pt x={target.x} y={target.y}/></div>}
-      {feedback==='err'&&!reveal&&<div key={tries} className="feedback err">לא מדויק — סימנת <Pt x={placed.x} y={placed.y}/>. נסו שוב.</div>}
+      {feedback==='err'&&!reveal&&<div key={tries} className="feedback err">לא מדויק — סימנת <Pt x={placed.x} y={placed.y}/>. נסו שוב.
+        {ptHint(placed,target)&&<span className="lf-hint2">{ptHint(placed,target)}</span>}</div>}
       {feedback==='err'&&reveal&&<div className="feedback info">הנקודה הנכונה היא <Pt x={target.x} y={target.y}/></div>}
       <div className="actions">
         {feedback==='err'&&!reveal&&<button className="btn btn-outline" onClick={()=>setReveal(true)}>הראה תשובה</button>}
@@ -753,7 +771,7 @@ function ChapterSlopeIntro(){
         </div>
       </div>
 
-      <div>
+      <div style={{marginBottom:26}}>
         <div className="sec-title">3. נוסחת השיפוע</div>
         <div className="def-box">
           את השיפוע (מסומן באות <M>m</M>) מחשבים כך: ההפרש בין ערכי ה-y
@@ -773,6 +791,12 @@ function ChapterSlopeIntro(){
           <span className="lf-op">=</span>
           <b>{fmtN((slopeDemo.y2-slopeDemo.y1)/(slopeDemo.x2-slopeDemo.x1))}</b>
         </div>
+      </div>
+
+      <div>
+        <div className="sec-title">4. נסו בעצמכם</div>
+        <div className="lf-try">גררו את הישר כדי להזיז אותו, או גררו את הנקודות <M>A</M> ו-<M>B</M> כדי לשנות את השיפוע. משוואת הישר והשיפוע משתנים יחד איתו.</div>
+        <LinePlay mode="slope" Grid={Grid} toSvg={toSvg} fromSvg={fromSvg} Frac={Frac}/>
       </div>
     </div>
   );
@@ -858,6 +882,7 @@ function Chapter3(){
       <div className="svg-wrap">
         <Grid>
           {solved&&<LineSeg x1={A.x} y1={A.y} x2={B.x} y2={B.y} color="#22c55e" width={2}/>}
+          {solved&&<RiseRunGuides x1={A.x} y1={A.y} x2={B.x} y2={B.y}/>}
           <DotPoint x={A.x} y={A.y} color="#0d9488" r={7} label={`A(${A.x},${A.y})`} labelPos="top"/>
           <DotPoint x={B.x} y={B.y} color="#8b5cf6" r={7} label={`B(${B.x},${B.y})`} labelPos="bottom"/>
         </Grid>
@@ -897,10 +922,8 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
     if(Math.abs(mv-m)>0.01){setSubFb({type:'err',msg:<><M>m</M> אמור להיות <M>{fmtN(m)}</M></>});return;}
     if(x1v!==px){setSubFb({type:'err',msg:<><M>x₁</M> אמור להיות <M>{fmtN(px)}</M></>});return;}
     setSubFb({type:'ok',msg:'הצבה נכונה!'});
-    setTimeout(()=>{
-      if(leftC===0){setMoved(true);R.current.cb&&R.current.cb();}
-      else setPhase('solve');
-    },700);
+    // (improve 2026-12-11) also when y₁ = 0: the opened equation is shown (EqBox finds it already in the form)
+    setTimeout(()=>setPhase('solve'),700);
   }
   // EqBox reached y = mx + b: show it a moment, then the page's next step
   function solvedBox(){
@@ -1001,9 +1024,15 @@ function ChapterLineEqIntro(){
         <div className="svg-wrap" style={{marginTop:10}}>
           <Grid>
             <LineSeg x1={dx0} y1={dy0} x2={dx1} y2={dy1} color="#0d9488" width={2.2}/>
-            <DotPoint x={dx0} y={dy0} r={8} color="#f59e0b" label={`b = (0, ${demo.b})`} labelPos="bottom"/>
+            <DotPoint x={dx0} y={dy0} r={8} color="#f59e0b" label={`(0, ${demo.b})`} labelPos="bottom"/>
           </Grid>
         </div>
+      </div>
+
+      <div style={{marginTop:26}}>
+        <div className="sec-title">5. נסו בעצמכם</div>
+        <div className="lf-try">גררו את הנקודה הכתומה על ציר y (היא <M>b</M>) ואת הנקודה הסגולה (היא קובעת את <M>m</M>), או לחצו על − ו-+.</div>
+        <LinePlay mode="mb" Grid={Grid} toSvg={toSvg}/>
       </div>
     </div>
   );
@@ -1021,16 +1050,26 @@ function MBFields({vals,setV,disabled}){
     </div>
   );
 }
+// a wrong m / b: name the classic mistake — m and b swapped, or a sign dropped (improve 2026-12-11)
+function mbHint(mv,bv,m,b){
+  if(mv===b&&bv===m&&m!==b)return'נראה שהחלפתם בין m ל-b: m הוא המספר שכופל את x, ו-b הוא המספר שעומד לבד.';
+  if(mv===-m&&bv===b)return'שימו לב לסימן: m כולל את הסימן שלפני ה-x.';
+  if(mv===m&&bv===-b&&b!==0)return'שימו לב לסימן: b כולל את הסימן שלפניו.';
+  return null;
+}
 function ChapterIdEq(){
-  function eqStr(m,b){
+  // 30% of the lines are written "y = b + mx" (e.g. y = 4 − 2x): m is the number with x, wherever it stands
+  function eqStr(m,b,flip){
     const mPart=m===1?'x':m===-1?'-x':`${m}x`;
+    if(flip)return`y = ${b} ${m<0?'−':'+'} ${Math.abs(m)===1?'':Math.abs(m)}x`;
     let s=`y = ${mPart}`;
     if(b>0)s+=` + ${b}`;
     else if(b<0)s+=` − ${Math.abs(b)}`;
     return s;
   }
   function genQ(){
-    return{m:rndNonZero(-5,5),b:rnd(-6,6)};
+    const m=rndNonZero(-5,5),b=rnd(-6,6);
+    return{m,b,flip:b!==0&&Math.random()<0.3};
   }
   const [q,setQ]=useState(genQ);
   const [vals,setVals]=useState({m:'',b:''});
@@ -1038,6 +1077,8 @@ function ChapterIdEq(){
   function setV(k,v){setVals(p=>({...p,[k]:v}));setFeedback(null);}
   function check(){
     const mv=parseSlopeInput(vals.m), bv=parseDeltaInput(vals.b);
+    const h=mbHint(mv,bv,q.m,q.b);
+    if(h){setFeedback({type:'err',msg:h});return;}
     if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. במשוואה <M>y=mx+b</M>, השיפוע הוא המקדם של x: <M>m = {fmtN(q.m)}</M></>});return;}
     if(bv!==q.b){setFeedback({type:'err',msg:<>נקודת החיתוך לא נכונה. b הוא האיבר החופשי במשוואה: <M>b = {fmtN(q.b)}</M></>});return;}
     setFeedback({type:'ok',msg:'מצוין! זיהית נכון את השיפוע ונקודת החיתוך'});
@@ -1045,11 +1086,12 @@ function ChapterIdEq(){
   function next(){setQ(genQ());setVals({m:'',b:''});setFeedback(null);}
   return(
     <div className="card">
-      <div className="task-title">שלב 7 — זיהוי שיפוע וחיתוך ממשוואה</div>
-      <Task given={<span>משוואת ישר: <span className="lf-eqbig lf-m" dir="ltr">{eqStr(q.m,q.b).replace(/-/g,'−')}</span></span>}
+      <div className="task-title">שלב 6 — זיהוי שיפוע וחיתוך ממשוואה</div>
+      <Task given={<span>משוואת ישר: <span className="lf-eqbig lf-m" dir="ltr">{eqStr(q.m,q.b,q.flip).replace(/-/g,'−')}</span></span>}
         lbl="זהו" find={<span>את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y</span>}/>
       <MBFields vals={vals} setV={setV} disabled={feedback?.type==='ok'}/>
       {feedback&&<div className={`feedback ${feedback.type}`}>{feedback.msg}</div>}
+      {feedback?.type==='ok'&&<LinePlay mode="view" Grid={Grid} toSvg={toSvg} m={q.m} b={q.b}/>}
       <div className="actions lf-center">
         {feedback?.type!=='ok'&&<button className="btn btn-primary" onClick={check} disabled={!vals.m||!vals.b}>בדוק</button>}
         {feedback?.type==='ok'&&<button className="btn btn-primary" onClick={next}>הבא ›</button>}
@@ -1066,12 +1108,17 @@ function ChapterRearrangeIdEq(){
     const b=rnd(-6,6);
     function T(type,num){return num===0?null:rqMkTerm(type,num);}
     function ensure(side){return side.length?side:[rqMkTerm('const',0)];}
+    // (improve 2026-12-11) "y = b + mx" was already y = mx + b for the tool (1 in 5 exercises): it is now
+    // "y + c = (b + c) + mx", with a number on both sides; added "mx − y = −b" and "3y = …"
+    const k=pick([2,3]);
+    const c=rndNonZero(-5,5);
     const variantBuilders=[
       ()=>({left:ensure([T('y',1),T('x',-m)].filter(Boolean)),right:ensure([T('const',b)].filter(Boolean))}),
       ()=>({left:ensure([T('x',-m),T('y',1)].filter(Boolean)),right:ensure([T('const',b)].filter(Boolean))}),
-      ()=>({left:ensure([T('y',1)].filter(Boolean)),right:ensure([T('const',b),T('x',m)].filter(Boolean))}),
+      ()=>({left:ensure([T('y',1),T('const',c)].filter(Boolean)),right:ensure([T('const',b+c),T('x',m)].filter(Boolean))}),
       ()=>({left:ensure([T('y',-1)].filter(Boolean)),right:ensure([T('x',-m),T('const',-b)].filter(Boolean))}),
-      ()=>({left:ensure([T('y',2)].filter(Boolean)),right:ensure([T('x',2*m),T('const',2*b)].filter(Boolean))}),
+      ()=>({left:ensure([T('y',k)].filter(Boolean)),right:ensure([T('x',k*m),T('const',k*b)].filter(Boolean))}),
+      ()=>({left:ensure([T('x',m),T('y',-1)].filter(Boolean)),right:ensure([T('const',-b)].filter(Boolean))}),
     ];
     return{m,b,initial:pick(variantBuilders)()};
   }
@@ -1086,6 +1133,8 @@ function ChapterRearrangeIdEq(){
   function setV(k,v){setVals(p=>({...p,[k]:v}));setFeedback(null);}
   function check(){
     const mv=parseSlopeInput(vals.m), bv=parseDeltaInput(vals.b);
+    const h=mbHint(mv,bv,q.m,q.b);
+    if(h){setFeedback({type:'err',msg:h});return;}
     if(mv!==q.m){setFeedback({type:'err',msg:<>השיפוע לא נכון. <M>m = {fmtN(q.m)}</M></>});return;}
     if(bv!==q.b){setFeedback({type:'err',msg:<>נקודת החיתוך לא נכונה. <M>b = {fmtN(q.b)}</M></>});return;}
     setFeedback({type:'ok',msg:'מצוין! סידרת נכון וזיהית את השיפוע ונקודת החיתוך'});
@@ -1097,7 +1146,7 @@ function ChapterRearrangeIdEq(){
 
   return(
     <div className="card">
-      <div className="task-title">שלב 8 — סידור משוואה וזיהוי שיפוע וחיתוך</div>
+      <div className="task-title">שלב 7 — סידור משוואה וזיהוי שיפוע וחיתוך</div>
       <Task given={<span>המשוואה הבאה אינה בצורה <M>y = mx + b</M>.</span>}
         lbl="משימה" find={<span>בצעו את אותה פעולה על שני האגפים (בדיוק כמו בפתרון
         משוואות) עד שתגיעו לצורה הזו, ואז זהו את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y.</span>}/>
@@ -1109,6 +1158,7 @@ function ChapterRearrangeIdEq(){
         <div className="feedback ok" style={{marginBottom:6}}>המשוואה מסודרת! עכשיו זהו את השיפוע ואת נקודת החיתוך.</div>
         <MBFields vals={vals} setV={setV} disabled={feedback?.type==='ok'}/>
         {feedback&&<div className={`feedback ${feedback.type}`}>{feedback.msg}</div>}
+        {feedback?.type==='ok'&&<LinePlay mode="view" Grid={Grid} toSvg={toSvg} m={q.m} b={q.b}/>}
         <div className="actions lf-center">
           {feedback?.type!=='ok'&&<button className="btn btn-primary" onClick={check} disabled={!vals.m||!vals.b}>בדוק</button>}
           {feedback?.type==='ok'&&<button className="btn btn-primary" onClick={next}>הבא ›</button>}
@@ -1160,13 +1210,18 @@ function Chapter5(){
     if(!pt)return;
     const onLine=Math.abs(pt.y-(q.m_n*pt.x+q.b))<0.01;
     if(onLine)setPtFb({type:'ok',msg:`נכון! הנקודה על הישר`});
-    else setPtFb({type:'err',msg:`הנקודה לא נמצאת על הישר`});
+    else{
+      // (improve 2026-12-11) show the check: put x in the equation, the y that comes out is not the point's y
+      const yv=q.m_n*pt.x+q.b,bT=q.b===0?'':q.b>0?` + ${q.b}`:` − ${-q.b}`;
+      setPtFb({type:'err',msg:<>הנקודה <Pt x={pt.x} y={pt.y}/> לא נמצאת על הישר. מציבים <M>x = {fmtN(pt.x)}</M> במשוואה:
+        {' '}<M>y = {fmtN(q.m_n)} · {inSub(pt.x)}{bT} = {fmtN(yv)}</M>, ולא <M>{fmtN(pt.y)}</M>.</>});
+    }
   }
   function next(){setQ(genQ());setStep(1);setPt(null);setPtFb(null);}
 
   return(
     <div className="card">
-      <div className="task-title">שלב 9 — משוואת ישר לפי שיפוע ונקודה</div>
+      <div className="task-title">שלב 8 — משוואת ישר לפי שיפוע ונקודה</div>
       {step===1&&<>
         <Task given={<><span>שיפוע: <M>m = {fmtN(q.m_n)}</M></span><span>עובר דרך: <Pt x={q.px} y={q.py}/></span></>}
           lbl="משימה א" find={<span>כתבו את משוואת הישר</span>}/>
@@ -1186,7 +1241,7 @@ function Chapter5(){
           </Grid>
         </div>
         {pt&&!ptFb&&<div className="hint" style={{textAlign:'center'}}>בחרת <Pt x={pt.x} y={pt.y}/></div>}
-        {ptFb&&<div className={`feedback ${ptFb.type}`}>{ptFb.msg}{pt&&<> — <Pt x={pt.x} y={pt.y}/></>}</div>}
+        {ptFb&&<div className={`feedback ${ptFb.type}`}>{ptFb.msg}{pt&&ptFb.type==='ok'&&<> — <Pt x={pt.x} y={pt.y}/></>}</div>}
         <div className="actions lf-center">
           {ptFb?.type!=='ok'&&<button className="btn btn-primary" onClick={checkPt} disabled={!pt}>בדוק</button>}
           {ptFb?.type!=='ok'&&<button className="btn btn-outline" onClick={()=>{setPt(null);setPtFb(null);}}>נקה</button>}
@@ -1202,7 +1257,8 @@ function Chapter6(){
   function genQ(){
     const m_n=rndNonZero(-4,4);
     const b=rnd(-5,5);
-    const x1=rnd(-5,-1),x2=rnd(1,5);
+    let x1,x2;
+    do{x1=rnd(-5,4);x2=rnd(-4,5);}while(x2<=x1);   // (improve 2026-12-11) not always A left and B right of the y-axis
     const y1=m_n*x1+b,y2=m_n*x2+b;
     if(y1<GRID_MIN+1||y1>GRID_MAX-1||y2<GRID_MIN+1||y2>GRID_MAX-1)return genQ();
     return{x1,y1,x2,y2,m_n,b};
@@ -1215,7 +1271,7 @@ function Chapter6(){
 
   return(
     <div className="card">
-      <div className="task-title">שלב 10 — משוואת ישר דרך שתי נקודות</div>
+      <div className="task-title">שלב 9 — משוואת ישר דרך שתי נקודות</div>
       <div className="svg-wrap">
         <Grid>
           <DotPoint x={q.x1} y={q.y1} color="#0d9488" r={8} label={`A(${q.x1},${q.y1})`}/>
@@ -1227,7 +1283,7 @@ function Chapter6(){
         find={<span>משוואת הישר העובר דרך <M>A</M> <span style={{whiteSpace:"nowrap"}}>ו-<M>B</M></span></span>}/>
 
       <div style={{marginBottom:14}}>
-        <div className="lf-part">א. מצא את השיפוע</div>
+        <div className="lf-part">א. מצאו את השיפוע</div>
         <div className="lf-task-note">אפשר לבחור איזו נקודה תהיה הראשונה, רק לשמור על אותו סדר במונה ובמכנה.</div>
         <SlopeWork key={`${q.x1},${q.y1},${q.x2},${q.y2}`} A={{x:q.x1,y:q.y1}} B={{x:q.x2,y:q.y2}} mN={q.m_n} mD={1}
           okMsg={<>השיפוע: <M>m = {fmtN(q.m_n)}</M></>} onSolved={()=>setSlopeOk(true)}/>
@@ -1235,7 +1291,7 @@ function Chapter6(){
 
       {slopeOk&&<div>
         <div className="lf-part">
-          ב. כתוב את משוואת הישר — השתמש בנקודה <Pt name="A" x={q.x1} y={q.y1}/>
+          ב. כתבו את משוואת הישר — השתמשו בנקודה <Pt name="A" x={q.x1} y={q.y1}/>
         </div>
         <PointSlopeEditor key={`${q.x1},${q.y1},${q.m_n}`}
           m={q.m_n} px={q.x1} py={q.y1} b={q.b}
@@ -1253,6 +1309,35 @@ function Chapter6(){
   );
 }
 
+// ── Chapter 6 = the old chapters 6 and 7 together (board #149): הסבר / תרגול / משוואה וגרף ─────
+const LF_KIT={Grid,toSvg,fromSvg,DotPoint,LineSeg,Task,snap,GRID_MIN,GRID_MAX,SVG_W,SVG_H};
+const LINE_TABS=[
+  {k:'explain',t:'הסבר',comp:ChapterLineEqIntro},
+  {k:'practice',t:'תרגול',comp:ChapterIdEq},
+  {k:'graph',t:'משוואה וגרף',comp:()=><LineGraphPractice kit={LF_KIT}/>},
+];
+function ChapterLineEq(){
+  const KEY='mp-lf-ch6-tab';
+  const [tab,setTab]=useState(()=>{try{const v=localStorage.getItem(KEY);return LINE_TABS.some(t=>t.k===v)?v:'explain';}catch(e){return'explain';}});
+  const top=useRef(null);
+  function go(k,scroll){
+    setTab(k);
+    try{localStorage.setItem(KEY,k);}catch(e){}
+    if(scroll){try{top.current.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}}
+  }
+  const Comp=LINE_TABS.find(t=>t.k===tab).comp;
+  return(
+    <div ref={top} className="lf-split">
+      <div className="sub-tabs lf-subtabs" role="tablist" aria-label="תת-פרקים">
+        {LINE_TABS.map(t=><button key={t.k} type="button" role="tab" aria-selected={tab===t.k}
+          className={`sub-tab${tab===t.k?' active':''}`} onClick={()=>go(t.k,false)}>{t.t}</button>)}
+      </div>
+      <Comp key={tab}/>
+      {tab==='explain'&&<div className="actions lf-center"><button className="btn btn-primary" onClick={()=>go('practice',true)}>לתרגול ›</button></div>}
+    </div>
+  );
+}
+
 // ── App shell ─────────────────────────────────────────────────────────────────
 const CHAPTERS=[
   {label:'0. מערכת הצירים',comp:Chapter0},
@@ -1261,11 +1346,10 @@ const CHAPTERS=[
   {label:'3. מבוא לפונקציות',comp:()=><NewChapter ch={functionsIntro}/>},
   {label:'4. קו ישר ושיפוע',comp:ChapterSlopeIntro},
   {label:'5. חישוב שיפוע',comp:Chapter3},
-  {label:'6. משוואת y=mx+b',comp:ChapterLineEqIntro},
-  {label:'7. זיהוי שיפוע וחיתוך',comp:ChapterIdEq},
-  {label:'8. סידור וזיהוי',comp:ChapterRearrangeIdEq},
-  {label:'9. ישר מ-m ונקודה',comp:Chapter5},
-  {label:'10. ישר מ-2 נקודות',comp:Chapter6},
+  {label:'6. משוואת y=mx+b',comp:ChapterLineEq},
+  {label:'7. סידור וזיהוי',comp:ChapterRearrangeIdEq},
+  {label:'8. ישר מ-m ונקודה',comp:Chapter5},
+  {label:'9. ישר מ-2 נקודות',comp:Chapter6},
 ];
 
 function App(){
