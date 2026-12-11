@@ -270,7 +270,35 @@ const demo = {
     save(LSC, keep);
     return { ok: true, deleted: rows.length - keep.length };
   },
+  // רעיונות לעתיד / הערות לעבודה (preview): kept in this browser, same answers as the database functions
+  admin_ideas: () => jot("mp:demo-ideas").list(),
+  admin_idea_add: ({ body, author }) => jot("mp:demo-ideas").add(body, author, { done: false }),
+  admin_idea_set: ({ idea_id, body, done }) => jot("mp:demo-ideas").set(idea_id, body, done == null ? {} : { done, done_at: done ? new Date().toISOString() : null }),
+  admin_idea_delete: ({ idea_id }) => jot("mp:demo-ideas").del(idea_id),
+  admin_notes: () => jot("mp:demo-notes").list(),
+  admin_note_add: ({ body, author }) => jot("mp:demo-notes").add(body, author, { status: "open" }),
+  admin_note_set: ({ note_id, body, status }) => jot("mp:demo-notes").set(note_id, body, status ? { status, done_at: status === "done" ? new Date().toISOString() : null } : {}),
+  admin_note_delete: ({ note_id }) => jot("mp:demo-notes").del(note_id),
 };
+function jot(k) {
+  const rows = () => load(k) || [];
+  return {
+    list: () => rows(),
+    add(body, author, extra) {
+      const b = String(body || "").trim(); if (!b) return { error: "empty" }; if (b.length > 4000) return { error: "long" };
+      const d = rows(), now = new Date().toISOString();
+      const r = { id: Math.max(0, ...d.map((x) => x.id)) + 1, body: b, author: author || "צוות", done_at: null, created_at: now, updated_at: now, ...extra };
+      save(k, [r, ...d]); return r;
+    },
+    set(id, body, patch) {
+      const d = rows(), r = d.find((x) => x.id === id); if (!r) return { error: "missing" };
+      const b = String(body || "").trim(); if (b.length > 4000) return { error: "long" };
+      Object.assign(r, b ? { body: b } : {}, patch, { updated_at: new Date().toISOString() });
+      save(k, d); return r;
+    },
+    del(id) { const d = rows(); save(k, d.filter((x) => x.id !== id)); return { ok: true, deleted: d.length - rows().length }; },
+  };
+}
 
 /* ── public API ──────────────────────────────────────────────────────────── */
 export async function login(pin) {

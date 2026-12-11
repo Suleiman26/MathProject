@@ -1,0 +1,269 @@
+/* admin → רעיונות לעתיד (pages/Ideas.jsx) + admin → הערות לעבודה (pages/Notes.jsx), shared parts in jot.jsx.
+   Prefix jt- (verified unused), every rule under .adm-root, inside @layer page like admin.css.
+   Ideas: warm amber, a writing desk on the side + the ideas feed. Notes: blue, a work list with a status switch. */
+@layer page {
+
+.adm-root .jt { --jt-acc: #d97706; --jt-acc-50: #fffbeb; --jt-acc-100: #fef3c7; --jt-acc-700: #b45309; }
+.adm-root .jt-notes { --jt-acc: #2563eb; --jt-acc-50: #eff6ff; --jt-acc-100: #dbeafe; --jt-acc-700: #1d4ed8; }
+.adm-root .jt .num { font-variant-numeric: tabular-nums; }
+.adm-root .jt ul { list-style: none; margin: 0; padding: 0; }
+.adm-root .jt-tally { font-size: .88rem; color: var(--ink-3); white-space: nowrap; }
+.adm-root .jt-tally b { color: var(--ink); font-weight: 700; }
+
+/* ── writing box ──────────────────────────────────────────────────────── */
+.adm-root .jt-compose {
+  position: relative; display: block;
+  padding: 16px 18px 12px; border-radius: 22px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-2);
+  transition: border-color var(--t) var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+.adm-root .jt-compose::before {               /* a soft glow of the page colour at the top edge */
+  content: ""; position: absolute; inset: 0 0 auto; height: 72px; border-radius: 22px 22px 0 0; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--jt-acc-100) 70%, transparent), transparent);
+  opacity: .55; transition: opacity 260ms var(--ease-out);
+}
+.adm-root .jt-compose:focus-within {
+  border-color: color-mix(in srgb, var(--jt-acc) 40%, var(--line));
+  box-shadow: var(--sh-3), 0 0 0 4px color-mix(in srgb, var(--jt-acc) 12%, transparent);
+}
+.adm-root .jt-compose:focus-within::before { opacity: 1; }
+.adm-root .jt-compose-h { position: relative; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.adm-root .jt-compose-h b { display: block; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.adm-root .jt-compose-h small { display: block; font-size: .8rem; color: var(--ink-3); line-height: 1.4; }
+.adm-root .jt-glyph {
+  flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px;
+  background: var(--surface); color: var(--jt-acc-700);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jt-acc) 22%, transparent), 0 4px 12px -6px color-mix(in srgb, var(--jt-acc) 60%, transparent);
+}
+.adm-root .jt-compose-b { position: relative; display: flex; align-items: flex-start; gap: 12px; }
+.adm-root .jt-ta {
+  display: block; width: 100%; min-height: 150px; max-height: 55vh; padding: 6px 2px; margin: 0;
+  border: 0; outline: 0; resize: none; overflow-y: auto; background: transparent;
+  font: 400 1.06rem/1.7 var(--font); color: var(--ink);
+}
+.adm-root .jt-ta::placeholder { color: var(--ink-3); opacity: .85; }
+/* the whole box shows focus, not the text field inside it */
+.adm-root .jt-compose .jt-ta:focus, .adm-root .jt-compose .jt-ta:focus-visible { box-shadow: none; outline: 0; }
+.adm-root .jt-compose-f {
+  position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--line);
+}
+.adm-root .jt-chip {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px 0 6px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); font-size: .82rem; cursor: pointer;
+  transition: background-color var(--t), border-color var(--t);
+}
+.adm-root .jt-chip b { color: var(--ink); font-weight: 600; }
+.adm-root .jt-chip.is-anon { padding: 0 12px; cursor: default; color: var(--ink-3); }
+@media (hover: hover) and (pointer: fine) { .adm-root .jt-chip:not(.is-anon):hover { background: var(--surface-3); border-color: var(--line-strong); } }
+.adm-root .jt-left { font-size: .78rem; color: var(--ink-3); }
+.adm-root .jt-left.over { color: var(--bad-700); font-weight: 700; }
+.adm-root .jt-kbd { display: none; gap: 3px; direction: ltr; }
+@media (hover: hover) and (pointer: fine) { .adm-root .jt-kbd { display: inline-flex; } }
+.adm-root .jt-kbd kbd {
+  min-width: 22px; height: 22px; padding: 0 5px; display: inline-grid; place-items: center; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--line); border-bottom-width: 2px;
+  font: 500 .72rem/1 var(--font); color: var(--ink-3);
+}
+.adm-root .jt-compose .abtn.pri { height: 42px; padding: 0 20px; border-radius: 12px; }
+.adm-root .jt-tip { margin: 10px 6px 0; font-size: .78rem; color: var(--ink-3); }
+
+/* the notes box is a single growing line with its button */
+.adm-root .jt-compose.is-row { padding: 12px 14px 10px; margin-bottom: 18px; }
+.adm-root .jt-compose.is-row::before { height: 56px; }
+.adm-root .jt-compose.is-row .jt-compose-b { align-items: flex-start; }
+.adm-root .jt-compose.is-row .jt-ta { min-height: 38px; padding: 6px 2px; }
+.adm-root .jt-compose.is-row .jt-compose-f { margin-top: 6px; padding-top: 10px; }
+
+/* ── ideas: desk on the side, feed beside it ───────────────────────────── */
+.adm-root .jt-split { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.adm-root .jt-side { position: sticky; top: 22px; }
+.adm-root .jt-feed { min-width: 0; }
+.adm-root .jt-list { display: grid; gap: 12px; }
+
+.adm-root .jt-card {
+  position: relative; padding: 16px 18px 10px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-1);
+  transition: box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out), background-color 220ms;
+}
+@media (hover: hover) and (pointer: fine) { .adm-root .jt-card:hover { box-shadow: var(--sh-2); border-color: var(--line-strong); } }
+.adm-root .jt-card.is-done { background: var(--surface-2); box-shadow: none; }
+.adm-root .jt-card.is-done .jt-body { color: var(--ink-2); }
+.adm-root .jt-fresh { animation: jt-in 520ms var(--ease-out) both; }
+@keyframes jt-in {
+  from { opacity: 0; transform: translateY(-10px) scale(.985); box-shadow: 0 0 0 4px color-mix(in srgb, var(--jt-acc) 22%, transparent); }
+}
+
+.adm-root .jt-body {
+  margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; text-align: start;
+  font-size: 1rem; line-height: 1.7; color: var(--ink);
+}
+.adm-root .jt-body.is-clamp {
+  max-height: calc(1.7em * 7); overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent); mask-image: linear-gradient(180deg, #000 62%, transparent);
+}
+.adm-root .jt-more { margin-top: 2px; padding: 4px 0; border: 0; background: none; color: var(--jt-acc-700); font: 600 .84rem var(--font); cursor: pointer; }
+
+.adm-root .jt-foot { display: flex; align-items: center; gap: 8px; min-height: 38px; margin-top: 8px; }
+.adm-root .jt-av {
+  flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  font-size: .72rem; font-weight: 700; line-height: 1; background: var(--surface-3); color: var(--ink-2);
+}
+.adm-root .jt-av[data-p="0"] { background: #ede9fe; color: #6d28d9; }
+.adm-root .jt-av[data-p="1"] { background: #ccfbf1; color: #0f766e; }
+.adm-root .jt-meta { min-width: 0; font-size: .8rem; color: var(--ink-3); line-height: 1.35; }
+.adm-root .jt-meta b { color: var(--ink-2); font-weight: 600; }
+.adm-root .jt-ok { color: var(--ok-700); font-weight: 600; }
+.adm-root .jt-acts { display: inline-flex; align-items: center; gap: 2px; margin-inline-start: auto; flex: none; }
+.adm-root .jt-ib {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+  border: 0; background: transparent; color: var(--ink-3); cursor: pointer;
+  transition: background-color var(--t), color var(--t), transform 140ms var(--ease-out);
+}
+.adm-root .jt-ib:active { transform: scale(.92); }
+@media (hover: hover) and (pointer: fine) {
+  .adm-root .jt-ib:hover { background: var(--surface-3); color: var(--ink); }
+  .adm-root .jt-ib.del:hover { background: var(--bad-50); color: var(--bad-700); }
+}
+.adm-root .jt-pill {
+  display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; margin-inline-end: 4px;
+  border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+  font: 600 .8rem var(--font); cursor: pointer; white-space: nowrap;
+  transition: background-color var(--t), color var(--t), border-color var(--t), transform 140ms var(--ease-out);
+}
+.adm-root .jt-pill:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) {
+  .adm-root .jt-pill:hover { background: var(--surface-3); color: var(--ink); }
+  .adm-root .jt-pill.ok:hover { background: var(--ok-50); border-color: var(--ok-200); color: var(--ok-700); }
+}
+
+/* inline edit + inline delete confirm */
+.adm-root .jt-edit .jt-ta-edit {
+  min-height: 96px; padding: 10px 12px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid color-mix(in srgb, var(--jt-acc) 40%, var(--line));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--jt-acc) 10%, transparent); font-size: 1rem;
+}
+.adm-root .jt-edit .jt-ta-edit:focus, .adm-root .jt-edit .jt-ta-edit:focus-visible { outline: 0; box-shadow: 0 0 0 4px color-mix(in srgb, var(--jt-acc) 16%, transparent); }
+.adm-root .jt-edit-f { display: flex; align-items: center; gap: 6px; margin: 10px 0 6px; }
+.adm-root .jt-confirm {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px;
+  margin: 8px 0 6px; padding: 10px 10px 10px 12px; border-radius: 14px;
+  background: var(--bad-50); border: 1px solid var(--bad-200); color: var(--bad-800); font-size: .86rem;
+  animation: jt-pop 220ms var(--ease-out) both;
+}
+.adm-root .jt-confirm svg { flex: none; color: var(--bad-600); }
+.adm-root .jt-confirm b { font-weight: 700; }
+@keyframes jt-pop { from { opacity: 0; transform: translateY(-4px); } }
+
+/* empty */
+.adm-root .jt-empty {
+  display: grid; justify-items: center; gap: 6px; padding: 44px 20px; text-align: center;
+  border-radius: 20px; border: 1.5px dashed var(--line-strong); color: var(--ink-3); font-size: .9rem; line-height: 1.6;
+}
+.adm-root .jt-empty b { color: var(--ink); font-size: 1.05rem; }
+.adm-root .jt-empty > span:last-child { max-width: 34ch; }
+.adm-root .jt-empty-i {
+  display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 6px; border-radius: 20px;
+  background: var(--jt-acc-50); color: var(--jt-acc-700);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jt-acc) 18%, transparent);
+}
+
+/* folded "בוצע" group */
+.adm-root .jt-done { margin-top: 22px; }
+.adm-root .jt-done-h {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 50px; padding: 0 16px; border-radius: 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); font: 600 .95rem var(--font); cursor: pointer;
+  transition: background-color var(--t);
+}
+.adm-root .jt-done-h > svg:first-child { color: var(--ok-600); }
+.adm-root .jt-done-h i { font-style: normal; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; display: inline-grid; place-items: center; background: var(--surface-3); font-size: .78rem; font-weight: 700; }
+@media (hover: hover) and (pointer: fine) { .adm-root .jt-done-h:hover { background: var(--surface-3); } }
+.adm-root .jt-caret { color: var(--ink-3); transition: transform 260ms var(--ease-out); }
+.adm-root .jt-done.is-open .jt-caret { transform: rotate(180deg); }
+.adm-root .jt-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 320ms var(--ease-out); }
+.adm-root .jt-fold > div { min-height: 0; overflow: hidden; }
+.adm-root .jt-done.is-open .jt-fold { grid-template-rows: 1fr; }
+.adm-root .jt-done.is-open .jt-fold > div { padding-top: 12px; }
+.adm-root .jt-done:not(.is-open) .jt-fold > div { visibility: hidden; }
+
+/* ── notes: filter bar, status groups, status switch ───────────────────── */
+.adm-root .jt-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; margin: 0 0 16px; }
+.adm-root .jt-who button { display: inline-flex; align-items: center; gap: 6px; }
+.adm-root .jt-who i {
+  font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  display: inline-grid; place-items: center; background: rgb(28 27 25 / .07); font-size: .72rem; font-weight: 700; color: var(--ink-2);
+}
+.adm-root .jt-who button[aria-pressed="true"] i { background: var(--jt-acc); color: #fff; }
+
+.adm-root .jt .st-open  { --st: #2563eb; --stb: #eff6ff; --stc: #1d4ed8; }
+.adm-root .jt .st-doing { --st: #d97706; --stb: var(--warn-50); --stc: var(--warn-800); }
+.adm-root .jt .st-done  { --st: var(--ok-600); --stb: var(--ok-50); --stc: var(--ok-700); }
+
+.adm-root .jt-group { margin-bottom: 22px; }
+.adm-root .jt-gh { display: flex; align-items: center; gap: 8px; margin: 0 4px 10px; font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+.adm-root .jt-gh i { width: 9px; height: 9px; border-radius: 50%; background: var(--st); box-shadow: 0 0 0 4px var(--stb); }
+.adm-root .jt-gh span { min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; display: inline-grid; place-items: center; background: var(--surface-3); color: var(--ink-2); font-size: .78rem; }
+.adm-root .jt-notelist { display: grid; gap: 10px; }
+
+.adm-root .jt-note {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 18px; align-items: start;
+  padding: 14px 16px 8px; padding-inline-start: 20px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-1);
+  transition: box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+.adm-root .jt-note::before {
+  content: ""; position: absolute; inset-block: 14px; inset-inline-start: 0; width: 4px; border-radius: 4px 0 0 4px;
+  background: var(--st); transition: background-color 260ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { .adm-root .jt-note:hover { box-shadow: var(--sh-2); border-color: var(--line-strong); } }
+.adm-root .jt-note.st-done { background: var(--surface-2); box-shadow: none; }
+.adm-root .jt-note.st-done .jt-body { color: var(--ink-2); }
+.adm-root .jt-note-main { min-width: 0; }
+.adm-root .jt-note .jt-foot { margin-top: 4px; }
+.adm-root .jt-note > .jt-confirm { grid-column: 1 / -1; }
+
+.adm-root .jt-st { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--surface-3); }
+.adm-root .jt-st button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 11px;
+  border: 0; border-radius: 9px; background: transparent; color: var(--ink-3); font: 600 .8rem var(--font);
+  cursor: pointer; white-space: nowrap;
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out), box-shadow 200ms, transform 140ms var(--ease-out);
+}
+.adm-root .jt-st button i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .35; transition: opacity 200ms, transform 200ms var(--ease-out); }
+.adm-root .jt-st button:active { transform: scale(.95); }
+.adm-root .jt-st button[data-s="open"]  { --c: #1d4ed8; --d: #2563eb; }
+.adm-root .jt-st button[data-s="doing"] { --c: var(--warn-800); --d: #d97706; }
+.adm-root .jt-st button[data-s="done"]  { --c: var(--ok-700); --d: var(--ok-600); }
+.adm-root .jt-st button[aria-checked="true"] { background: var(--surface); color: var(--c); box-shadow: var(--sh-1), 0 0 0 1px rgb(28 27 25 / .05); }
+.adm-root .jt-st button[aria-checked="true"] i { background: var(--d); opacity: 1; transform: scale(1.15); }
+@media (hover: hover) and (pointer: fine) { .adm-root .jt-st button[aria-checked="false"]:hover { color: var(--ink); } }
+
+/* ── phones / narrow ──────────────────────────────────────────────────── */
+@media (max-width: 980px) {
+  .adm-root .jt-split { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .adm-root .jt-side { position: static; }
+  .adm-root .jt-tip { display: none; }
+  .adm-root .jt-ta { min-height: 110px; }
+}
+@media (max-width: 640px) {
+  .adm-root .jt-compose { padding: 14px 14px 10px; border-radius: 20px; }
+  .adm-root .jt-compose .abtn.pri { flex: 1 1 auto; }
+  .adm-root .jt-compose.is-row .jt-glyph { display: none; }
+  .adm-root .jt-card { padding: 14px 14px 8px; border-radius: 16px; }
+  .adm-root .jt-acts { gap: 0; }
+  .adm-root .jt-ib { width: 34px; height: 34px; }
+  .adm-root .jt-note { grid-template-columns: minmax(0, 1fr); padding: 12px 12px 10px; padding-inline-start: 16px; }
+  .adm-root .jt-note .jt-st { order: 2; display: flex; }
+  .adm-root .jt-note .jt-st button { flex: 1; }
+  .adm-root .jt-note > .jt-confirm { order: 3; }
+  .adm-root .jt-bar .seg { flex: 1; }
+  .adm-root .jt-bar .seg button { flex: 1; justify-content: center; }
+  .adm-root .jt-bar .jt-tally { width: 100%; text-align: start; padding-inline-start: 4px; }
+  .adm-root .jt-confirm .grow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm-root .jt-fresh, .adm-root .jt-confirm { animation: none; }
+  .adm-root .jt-fold, .adm-root .jt-caret { transition: none; }
+}
+
+}

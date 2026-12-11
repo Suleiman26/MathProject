@@ -878,6 +878,8 @@ html, .adm-root body { min-height: 100%; }
 }
 .adm-root .st-who.guest .acct-av { background: var(--surface-3); color: var(--ink-3); box-shadow: none; }
 .adm-root .mtop-a { display: inline-flex; gap: 6px; }
+/* רעיונות לעתיד + הערות לעבודה on phones: icons in the top bar (the bottom bar has no room for a 11th/12th label) */
+.adm-root .mtop-nav[aria-current="page"] { color: var(--a-700); background: var(--a-50); border-color: var(--a-200); }
 .adm-root .pin-wrap { position: relative; }
 .adm-root .pin-back {
   position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px;

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { SquaresFour, ListChecks, Stack, ChartBar, Users, CreditCard, Gear, Sword, SignOut, Backspace, Info, House, ArrowRight, ListMagnifyingGlass, Shapes } from "@phosphor-icons/react";
+import { SquaresFour, ListChecks, Stack, ChartBar, Users, CreditCard, Gear, Sword, SignOut, Backspace, Info, House, ArrowRight, ListMagnifyingGlass, Shapes, NotePencil, Lightbulb } from "@phosphor-icons/react";
 import { call, login, isPreview } from "./api";
 import { ToastHost } from "./ui";
 
@@ -14,6 +14,10 @@ export const NAV = [
   { href: "/admin/fixes", label: "תיקונים", short: "תיקונים", Icon: ListChecks, sub: "מה לתקן בכל נושא, מה תוקן ומחכה לבדיקה, ומה אושר" },
   // Abed 2026-12-11: every question type per grade / topic / chapter / sub-chapter + suggested new types to tick
   { href: "/admin/qtypes", label: "סוגי שאלות", short: "סוגים", Icon: Shapes, sub: "מה יש היום בכל פרק, ו-3 רעיונות לסוגי שאלות חדשים. מסמנים מה בונים, ומוסיפים הערות ורעיונות משלכם." },
+  // Abed 2026-12-11: the team's own work notes (status פתוח / בעבודה / בוצע) and a place to keep ideas for later.
+  // `top`: on phones these two sit as icons in the top bar, not in the bottom bar (12 labels touch at 375px).
+  { href: "/admin/notes", label: "הערות לעבודה", short: "הערות", Icon: NotePencil, top: true, sub: "מה צריך לעשות, לבדוק או לזכור, של עבד ושל סולימאן. תיקון בשאלה עצמה? הוא שייך ללוח התיקונים." },
+  { href: "/admin/ideas", label: "רעיונות לעתיד", short: "רעיונות", Icon: Lightbulb, top: true, sub: "כל רעיון לעתיד, בכמה מילים, כדי שלא ילך לאיבוד. רעיון שכבר נבנה מסמנים כבוצע." },
   { href: "/admin/content", label: "תוכן", short: "תוכן", Icon: Stack, sub: "כיתות, קטגוריות ונושאים. גררו כדי לשנות סדר." },
   { href: "/admin/analytics", label: "ניתוח", short: "ניתוח", Icon: ChartBar, sub: "איפה התלמידים מצליחים ואיפה נתקעים" },
   { href: "/admin/students", label: "תלמידים", short: "תלמידים", Icon: Users, sub: "פעילות התלמידים (אנונימית עד שתהיה הרשמה)" },
@@ -114,6 +118,7 @@ export default function AdminShell({ children }) {
           <header className="mtop">
             <div className="brand"><Mark /><div><b>ניהול</b><small>מתמטיקה חט״ב</small></div></div>
             <span className="mtop-a">
+              {NAV.filter((n) => n.top).map((n) => <Link key={n.href} href={n.href} className="ibtn mtop-nav" aria-label={n.label} title={n.label} aria-current={n === active ? "page" : undefined}><n.Icon size={18} weight={n === active ? "fill" : "regular"} /></Link>)}
               <a className="ibtn" href="/" aria-label="חזרה לאתר"><House size={18} /></a>
               <button type="button" className="ibtn" onClick={() => signOut(false)} aria-label="יציאה"><SignOut size={18} /></button>
             </span>
@@ -123,7 +128,7 @@ export default function AdminShell({ children }) {
             {children}
           </div></div>
           <nav className="bnav" aria-label="ניווט">
-            {NAV.map((n) => <Link key={n.href} href={n.href} aria-current={n === active ? "page" : undefined}><n.Icon size={22} weight={n === active ? "fill" : "regular"} /><span>{n.short}</span></Link>)}
+            {NAV.filter((n) => !n.top).map((n) => <Link key={n.href} href={n.href} aria-current={n === active ? "page" : undefined}><n.Icon size={22} weight={n === active ? "fill" : "regular"} /><span>{n.short}</span></Link>)}
           </nav>
         </div>
       </ToastHost>
