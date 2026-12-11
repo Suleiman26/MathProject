@@ -8,6 +8,7 @@ import { parse, check, storyDeck } from './words';
 import MoreTab from '../../components/MoreTab'; // tab "תרגול נוסף": the chapter's extra question types, one chip each
 import CheckTab from './CheckTab'; // "בדקו את הביטוי" (qtypes es-1-2-b)
 import PatternsTab from './PatternsTab'; // "גפרורים" (qtypes es-1-2-c)
+import MachineTab from './MachineTab'; // "מכונת הכלל" (qtypes es-1-2-e)
 
 /* ── Math drawn left-to-right; a division is a stacked fraction (board #54) ── */
 const bare = (n) => (n.t === 'grp' ? n.a : n);
@@ -230,6 +231,7 @@ function Practice() {
 const MORE = [
   { id: 'check', label: 'בדקו את הביטוי', Comp: CheckTab },
   { id: 'matchsticks', label: 'גפרורים', Comp: PatternsTab },
+  { id: 'machine', label: 'מכונת הכלל', Comp: MachineTab },
 ];
 
 let lastType = null; // the chip chosen last, kept while the page is open (also when the student visits another chapter)
