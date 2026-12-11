@@ -38,7 +38,7 @@ export async function setMark(run, { sid, decision, note, author }) {
     try {
       const r = bad(await run("admin_qtype_decide", { sid, decision: d0, note: note || "", author }));
       return r && r.cleared ? null : r;
-    } catch (e) { if (!missingFn(e)) throw e; shared = false; }
+    } catch (e) { throw e; }   /* only loadAll decides local mode: a save never silently falls back */
   }
   const d = readLocal();
   d.marks = d.marks.filter((m) => m.sid !== sid);
@@ -55,7 +55,7 @@ export const decisionOf = (m) => (m ? m.decision || (m.picked ? "build" : null) 
 export async function addIdea(run, { topic, chapter, sub, body, author }) {
   if (shared) {
     try { return bad(await run("admin_qtype_idea_add", { topic, chapter: chapter || "", sub: sub || "", body, author })); }
-    catch (e) { if (!missingFn(e)) throw e; shared = false; }
+    catch (e) { throw e; }   /* only loadAll decides local mode: a save never silently falls back */
   }
   const d = readLocal();
   const now = new Date().toISOString();
@@ -69,7 +69,7 @@ export async function addIdea(run, { topic, chapter, sub, body, author }) {
 export async function setIdea(run, { id, picked, body }) {
   if (shared) {
     try { return bad(await run("admin_qtype_idea_set", { idea_id: id, picked: picked === undefined ? null : !!picked, body: body === undefined ? null : body })); }
-    catch (e) { if (!missingFn(e)) throw e; shared = false; }
+    catch (e) { throw e; }   /* only loadAll decides local mode: a save never silently falls back */
   }
   const d = readLocal();
   const row = d.ideas.find((i) => i.id === id);
@@ -81,7 +81,7 @@ export async function setIdea(run, { id, picked, body }) {
 export async function deleteIdea(run, id) {
   if (shared) {
     try { return bad(await run("admin_qtype_idea_delete", { idea_id: id })); }
-    catch (e) { if (!missingFn(e)) throw e; shared = false; }
+    catch (e) { throw e; }   /* only loadAll decides local mode: a save never silently falls back */
   }
   const d = readLocal();
   d.ideas = d.ideas.filter((i) => i.id !== id);
@@ -99,7 +99,7 @@ export async function setRequest(run, { key, action, note, author, item }) {
     try {
       const r = bad(await run("admin_qtype_req_set", { key, action: a0, note: note || "", author, item: item || "" }));
       return r && r.cleared ? null : r;
-    } catch (e) { if (!missingFn(e)) throw e; reqShared = false; }
+    } catch (e) { throw e; }   /* only loadAll decides local mode */
   }
   const d = readLocal();
   const old = d.requests.find((q) => q.key === key);

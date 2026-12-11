@@ -47,7 +47,7 @@ const DLABEL = { build: "לבנות", later: "לא עכשיו", no: "לא" };
 /* change requests on a type that is on the site: [key, label, icon, what happens] */
 const REQ = [
   ["edit", "לערוך", PencilSimpleLine, "קלוד ישנה את סוג השאלה לפי מה שכתבתם."],
-  ["hide", "להסתיר", EyeSlash, "התלמידים לא יראו אותו. הקוד נשאר, ואפשר להחזיר."],
+  ["hide", "להסתיר", EyeSlash, "קלוד יסתיר אותו מהתלמידים. הקוד נשאר, ואפשר להחזיר."],
   ["remove", "להסיר", Trash, "קלוד יוריד אותו מהאתר."],
 ];
 const RLABEL = { edit: "לערוך", hide: "להסתיר", remove: "להסיר" };
@@ -74,6 +74,7 @@ export default function QTypes() {
   const [marks, setMarks] = useState(null);         // sid → row
   const [ideas, setIdeas] = useState([]);
   const [reqs, setReqs] = useState({});            // key → change request
+  const reqSeq = useRef({});                         // key → number of the latest save (older answers are ignored)
   const [shared, setShared] = useState(true);
   const [grade, setGrade] = useState(() => { try { return localStorage.getItem("mp:qt-grade") || "8"; } catch { return "8"; } });
   const [slug, setSlug] = useState(null);
@@ -133,7 +134,7 @@ export default function QTypes() {
     try {
       const r = await setMark(a.run, { sid, decision: next.decision, note: next.note, author: name });
       setMarks((m) => { const o = { ...m }; if (r) o[sid] = r; else delete o[sid]; return o; });
-      setShared(store.shared);
+      setShared(store.shared && store.reqShared);
       return true;
     } catch (e) {
       setMarks((m) => ({ ...m, [sid]: cur }));
@@ -145,6 +146,8 @@ export default function QTypes() {
   async function request(key, item, { action, note }) {
     if (!name) { toast("קודם בחרו מי אתם (למעלה)", true); return false; }
     const cur = reqs[key];
+    const n = (reqSeq.current[key] = (reqSeq.current[key] || 0) + 1);
+    const latest = () => reqSeq.current[key] === n;
     const now = new Date().toISOString();
     setReqs((m) => {
       const o = { ...m };
@@ -155,18 +158,18 @@ export default function QTypes() {
     });
     try {
       const r = await setRequest(a.run, { key, action: action || null, note, author: name, item });
-      setReqs((m) => { const o = { ...m }; if (r) o[key] = r; else delete o[key]; return o; });
+      if (latest()) setReqs((m) => { const o = { ...m }; if (r) o[key] = r; else delete o[key]; return o; });
       setShared(store.shared && store.reqShared);
       return true;
     } catch (e) {
-      setReqs((m) => { const o = { ...m }; if (cur) o[key] = cur; else delete o[key]; return o; });
+      if (latest()) setReqs((m) => { const o = { ...m }; if (cur) o[key] = cur; else delete o[key]; return o; });
       toast("לא נשמר: " + e.message, true);
       return false;
     }
   }
   async function newIdea(t, c, s, body) {
     if (!name) { toast("קודם בחרו מי אתם (למעלה)", true); return false; }
-    try { const r = await addIdea(a.run, { topic: t, chapter: c, sub: s, body, author: name }); setIdeas((l) => [...l, r]); setShared(store.shared); return true; }
+    try { const r = await addIdea(a.run, { topic: t, chapter: c, sub: s, body, author: name }); setIdeas((l) => [...l, r]); setShared(store.shared && store.reqShared); return true; }
     catch (e) { toast("לא נשמר: " + e.message, true); return false; }
   }
   async function changeIdea(id, patch) {
@@ -184,7 +187,6 @@ export default function QTypes() {
 
   const marked = useMemo(() => (marks ? Object.values(marks).filter((m) => decisionOf(m) || m.note).length : 0) + ideas.length, [marks, ideas]);
   const openReqs = useMemo(() => Object.values(reqs).filter((q) => q.status === "open").length, [reqs]);
-  const nReqs = Object.keys(reqs).length;
   const loading = !data || marks === null;
   const open = (g, s, c) => { setGrade(g); setSlug(s); setView("map"); setTimeout(() => setCh(c), 0); };
 
@@ -194,7 +196,7 @@ export default function QTypes() {
         <div className="seg" role="tablist" aria-label="תצוגה">
           <button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>מפת השאלות</button>
           <button type="button" aria-pressed={view === "tools"} onClick={() => setView("tools")}>כלים</button>
-          <button type="button" aria-pressed={view === "picked"} onClick={() => setView("picked")}>מה סימנו<span className="qt-pill">{marked + nReqs}</span>
+          <button type="button" aria-pressed={view === "picked"} onClick={() => setView("picked")}>מה סימנו<span className="qt-pill" title="החלטות והערות">{marked}</span>
             {openReqs > 0 && <span className="qt-pill rq" title={`${openReqs} בקשות לשינוי שעוד לא בוצעו`}>{openReqs}</span>}</button>
         </div>
       } />
@@ -205,10 +207,10 @@ export default function QTypes() {
           <div className="fx-who-b">{PEOPLE.map((p) => <button key={p} type="button" className="abtn" onClick={() => setName(p)}>{p}</button>)}</div>
         </div>
       )}
-      {!shared && <div className="qt-local card-in"><b>נשמר רק במכשיר הזה.</b> הטבלה במסד הנתונים לא זמינה, אז ההחלטות לא משותפות עדיין.</div>}
+      {!shared && <div className="qt-local card-in"><b>חלק מהסימונים נשמרים רק במכשיר הזה.</b> מסד הנתונים לא זמין כרגע, אז הם עוד לא משותפים.</div>}
 
       {loading ? <div className="fx-loading"><span /><span /><span /></div>
-        : view === "picked" ? <Picked data={data} marks={marks} ideas={ideas} reqs={reqs} onOpen={open} />
+        : view === "picked" ? <Picked data={data} marks={marks} ideas={ideas} reqs={reqs} onOpen={open} onReq={request} />
         : view === "tools" ? <Tools data={data} marks={marks} onOpen={open} />
         : (
         <>
@@ -435,7 +437,7 @@ function Suggestion({ g, m, tools, onMark, q, onReq, label }) {
 
       {(open || saved) && (
         <div className="qt-note">
-          <textarea value={note} rows={2} dir="auto" placeholder="שינוי להצעה או הערה לקלוד…"
+          <textarea value={note} rows={2} dir="auto" maxLength={2000} placeholder="שינוי להצעה או הערה לקלוד…"
             onChange={(e) => { setNote(e.target.value); setState(""); }} onFocus={() => setOpen(true)} onBlur={() => { saveNote(); setOpen(false); }} />
           <small>{state === "saving" ? "שומר…" : state === "saved" ? "נשמר ✓" : saved && m ? `${m.author || ""} · ${ago(m.updated_at)}` : "נשמר לבד בזמן הכתיבה"}</small>
         </div>
@@ -532,10 +534,10 @@ function Req({ k, item, q, onReq, card }) {
               </button>
             ))}
           </div>
-          <p className="qt-rq-hint">{act ? REQ.find((r) => r[0] === act)[3] : done ? "הבקשה הקודמת בוצעה. רוצים שינוי נוסף? בחרו בקשה חדשה." : "מה לעשות בסוג השאלה הזה? לחיצה נוספת על הבקשה מבטלת אותה."}</p>
+          <p className="qt-rq-hint">{act ? REQ.find((r) => r[0] === act)[3] : done ? "הבקשה הקודמת בוצעה. רוצים שינוי נוסף? בחרו בקשה חדשה." : "מה לעשות בסוג השאלה הזה? קלוד מבצע את הבקשה ומסמן כאן \"בוצע\". לחיצה נוספת על בקשה מבטלת אותה."}</p>
           {act && (
             <div className="qt-rq-note">
-              <textarea ref={ta} value={note} rows={2} dir="auto"
+              <textarea ref={ta} value={note} rows={2} dir="auto" maxLength={2000}
                 placeholder={act === "edit" ? "מה לשנות? למשל: מספרים קטנים יותר, בלי שברים…" : "למה? (לא חובה)"}
                 onChange={(e) => { setNote(e.target.value); setState(""); }}
                 onFocus={() => setTyping(true)} onBlur={() => { saveNote(); setTyping(false); }} />
@@ -646,7 +648,7 @@ function Tools({ data, marks, onOpen }) {
 }
 
 /* everything the team decided, commented on or added, grouped by topic: what Claude reads on "check" */
-function Picked({ data, marks, ideas, reqs, onOpen }) {
+function Picked({ data, marks, ideas, reqs, onOpen, onReq }) {
   const rank = (r) => (r.d ? { build: 0, later: 1, no: 2 }[r.d] : r.idea ? (r.idea.picked ? 0 : 1.5) : 3);
   const seen = new Set();
   const groups = [];
@@ -671,7 +673,7 @@ function Picked({ data, marks, ideas, reqs, onOpen }) {
   if (!groups.length && !orphans.length && !hasReqs) return <div className="empty"><ListChecks size={28} /><b>עוד לא החלטתם כלום</b>במפת השאלות: לחצו "לבנות", "לא עכשיו" או "לא" על הצעה, או כתבו רעיון משלכם.</div>;
   return (
     <div className="qt-picked">
-      {hasReqs && <Requests data={data} reqs={reqs} onOpen={onOpen} />}
+      {hasReqs && <Requests data={data} reqs={reqs} onOpen={onOpen} onReq={onReq} />}
       {groups.map(({ t, rows }) => (
         <section key={t.slug} className="qt-pg card-in">
           <h3>{short(t.title)} <small>כיתה {t.grades.map((g) => (GRADES.find((x) => x[0] === g) || [, g])[1]).join("–")}</small></h3>
@@ -722,7 +724,7 @@ function withBuilt(data, built) {
 
 /* "בקשות לשינוי" at the top of מה סימנו: open requests first (oldest first, the order Claude works in), done ones
    folded. A row opens its unit in the map; a request whose item left the map shows its saved label. */
-function Requests({ data, reqs, onOpen }) {
+function Requests({ data, reqs, onOpen, onReq }) {
   const where = useMemo(() => {
     const m = {};
     for (const t of data.topics) t.chapters.forEach((c, ci) => (c.subs || []).forEach((s) => {
@@ -752,7 +754,8 @@ function Requests({ data, reqs, onOpen }) {
     );
     return w
       ? <button key={q.key} type="button" className={"qt-rqrow a-" + (q.status === "done" ? "done" : q.action)} onClick={() => onOpen(w.t.grades[0], w.t.slug, w.ci)}>{body}</button>
-      : <div key={q.key} className={"qt-rqrow a-" + (q.status === "done" ? "done" : q.action)}>{body}</div>;
+      : <div key={q.key} className={"qt-rqrow a-" + (q.status === "done" ? "done" : q.action)}>{body}
+          {q.status === "open" && <button type="button" className="qt-rq-cancel" onClick={() => onReq(q.key, q.item, { action: null })}>ביטול הבקשה</button>}</div>;
   };
   return (
     <section className="qt-pg qt-rqs card-in">

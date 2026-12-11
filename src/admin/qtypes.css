@@ -445,3 +445,11 @@
 }
 @media (prefers-reduced-motion: reduce) { .adm-root .qt-rq-panel { animation: none; } }
 }
+
+/* advisor fixes 2026-12-12: cancel a request whose type left the map; bigger phone tap target */
+.adm-root .qt-rq-cancel { grid-column: 1 / -1; justify-self: end; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; }
+@media (hover: hover) { .adm-root .qt-rq-cancel:hover { border-color: var(--ink-3); color: var(--ink); } }
+@media (max-width: 480px) {
+  .adm-root .qt-rq-trig { height: 36px; min-width: 36px; padding: 0 10px; }
+  .adm-root .qt-rq-seg button { min-height: 40px; }
+}
