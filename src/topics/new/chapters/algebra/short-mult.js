@@ -1,4 +1,4 @@
-/* חוק הפילוג המורחב וכפל מקוצר (כיתה ט׳) — board #84 */
+/* חוק הפילוג המורחב (כיתה ט׳) — board #84; only the distributive law since board #168 (file name kept: placed.js) */
 import { sum, term, num, poly, factor } from '../../core.js';
 
 const lin = (a, b) => `(${sum([[a, 'x'], [b, '']])})`;
@@ -73,83 +73,129 @@ const general = {
   },
 };
 
-/* the three formulas, typed: (kx ± a)²  and  (kx + a)(kx − a) */
-const formulas = {
-  id: 'formulas',
+/* Board #168 (Sulaiman, 2026-12-11): this chapter practises only the distributive law, as "simplify"
+   questions: brackets × brackets; brackets × brackets + a term (collect like terms); brackets plus
+   brackets × brackets. The short-multiplication formulas live in "6 — כפל מקוצר". */
+
+/** The answer row "expr = □x^2 ± □x ± □" for coefficients [c0, c1, c2] (c0 > 0; c1, c2 ≠ 0). */
+function row3(expr, [c0, c1, c2]) {
+  const head = c0 === 1 ? [`${expr} = x^2 ${pm(c1)}`] : [`${expr} =`, { ans: c0 }, `x^2 ${pm(c1)}`];
+  return [{ parts: [...head, { ans: Math.abs(c1) }, `x ${pm(c2)}`, { ans: Math.abs(c2) }] }];
+}
+/** "[[5x + 3x - 2x = 6x]]" for like terms that really need collecting (two or more), else null. */
+function collect(list, sym) {
+  const ts = list.filter((c) => c !== 0);
+  if (ts.length < 2) return null;
+  const tot = ts.reduce((x, y) => x + y, 0);
+  return `[[${sum(ts.map((c) => [c, sym]))} = ${sym ? term(tot, sym) : num(tot)}]]`;
+}
+/** One step that names every group of like terms that is collected. */
+function collectStep(lead, groups) {
+  const bits = groups.map(([list, sym]) => collect(list, sym)).filter(Boolean);
+  return `${lead}: ${bits.join(' וגם ')}`;
+}
+const SYM = { x2: 'x^2', x: 'x', n: '' };
+/** value of the row's polynomial == value of the expression at several x (independent of the steps) */
+function sameValues(q, f) {
+  const c = rowPoly(q.rows[0].parts);
+  for (const x of [-5, -2, 0, 1, 3, 7]) if (f(x) !== c[0] * x * x + c[1] * x + c[2]) return `value differs at ${x}`;
+  return true;
+}
+
+/* (x + a)(x + b) ± a term  (kx^2, kx or a number), the term before or after the product */
+const withTerm = {
+  id: 'with-term',
   make(R) {
-    const k = R.bool(0.6) ? 1 : R.int(2, 4);
-    const a = k === 1 ? R.int(2, 12) : R.int(1, 6);
-    const kx = term(k, 'x');
-    if (R.bool(0.6)) {
-      const s = R.sign();
-      const expr = `${lin(k, s * a)}^2`;
-      const tail = [`x^2 ${pm(s)}`, { ans: 2 * k * a }, 'x +', { ans: a * a }];
-      return {
-        tag: 'ריבוע של דו-איבר',
-        text: 'פתחו סוגריים בעזרת נוסחת הכפל המקוצר.',
-        rows: [{ parts: k === 1 ? [`${expr} = ${tail[0]}`, ...tail.slice(1)] : [`${expr} =`, { ans: k * k }, ...tail] }],
-        hint: `הנוסחה: [[(a ${pm(s)} b)^2 = a^2 ${pm(s)} 2ab + b^2]]. אל תשכחו את האיבר האמצעי.`,
-        steps: [
-          `לפי הנוסחה [[(a ${pm(s)} b)^2 = a^2 ${pm(s)} 2ab + b^2]], וכאן [[a = ${kx}]] ו-[[b = ${a}]].`,
-          k === 1 ? `האיבר האמצעי: [[2 * x * ${a} = ${term(2 * a, 'x')}]]` : `[[(${kx})^2 = ${term(k * k, 'x^2')}]], והאיבר האמצעי: [[2 * ${kx} * ${a} = ${term(2 * k * a, 'x')}]]`,
-          `האיבר האחרון: [[${a}^2 = ${a * a}]]`,
-          `התשובה: [[${poly([k * k, s * 2 * k * a, a * a])}]]`,
-        ],
-        data: { f: [[k, s * a], [k, s * a]] },
-      };
-    }
-    const first = R.sign();
-    const expr = `${lin(k, first * a)}${lin(k, -first * a)}`;
+    let a, b, kind, k, c;
+    do {
+      a = R.nz(-8, 8); b = R.nz(-8, 8, [a, -a]);
+      kind = R.pick(['x', 'x', 'n', 'x2']);
+      k = kind === 'x2' ? R.int(2, 4) : kind === 'x' ? R.nz(-9, 9) : R.nz(-12, 12);
+      c = [1 + (kind === 'x2' ? k : 0), a + b + (kind === 'x' ? k : 0), a * b + (kind === 'n' ? k : 0)];
+    } while (Math.abs(c[1]) < 2 || c[2] === 0);
+    const sym = SYM[kind], prod = `${factor(a)}${factor(b)}`, first = kind !== 'n' && k > 0 && R.bool(0.35);
+    const expr = first ? `${term(k, sym)} + ${prod}` : `${prod} ${k < 0 ? '-' : '+'} ${term(Math.abs(k), sym)}`;
     return {
-      tag: 'מכפלת סכום בהפרש',
-      text: 'פתחו סוגריים בעזרת נוסחת הכפל המקוצר.',
-      rows: [{ parts: k === 1 ? [`${expr} = x^2 -`, { ans: a * a }] : [`${expr} =`, { ans: k * k }, 'x^2 -', { ans: a * a }] }],
-      hint: 'הנוסחה: [[(a + b)(a - b) = a^2 - b^2]]. כאן אין איבר אמצעי.',
+      tag: 'מכפלה ועוד איבר',
+      text: 'פתחו סוגריים וכנסו איברים דומים.',
+      rows: row3(expr, c),
+      hint: 'פתחו קודם את הסוגריים (ארבע מכפלות), ואחר כך כנסו איברים דומים יחד עם האיבר שנוסף.',
       steps: [
-        `לפי הנוסחה [[(a + b)(a - b) = a^2 - b^2]], וכאן [[a = ${kx}]] ו-[[b = ${a}]].`,
-        k === 1 ? `[[${a}^2 = ${a * a}]]` : `[[(${kx})^2 = ${term(k * k, 'x^2')}]] וגם [[${a}^2 = ${a * a}]]`,
-        `התשובה: [[${poly([k * k, 0, -a * a])}]]`,
+        `ארבע המכפלות: [[${sum([[1, 'x^2'], [b, 'x'], [a, 'x'], [a * b, '']])}]]`,
+        collectStep(`מוסיפים את [[${term(k, sym)}]] ומכנסים`, [[kind === 'x2' ? [1, k] : [1], 'x^2'], [kind === 'x' ? [b, a, k] : [b, a], 'x'], [kind === 'n' ? [a * b, k] : [a * b], '']]),
+        `התשובה: [[${poly(c)}]]`,
       ],
-      data: { f: [[k, first * a], [k, -first * a]] },
+      data: { a, b, k, kind },
     };
   },
   verify(q) {
-    const want = polyMul(...q.data.f);
-    return same(want, rowPoly(q.rows[0].parts)) ? true : 'product differs from the row';
+    const { a, b, k, kind } = q.data;
+    const deg = { x2: 2, x: 1, n: 0 }[kind];
+    return sameValues(q, (x) => (x + a) * (x + b) + k * x ** deg);
   },
 };
 
-/* which expression equals (x ± a)² / (x + a)(x − a) ? */
-const which = {
-  id: 'which-formula',
+/* m(x + p) ± (x + b)(x + c): the distributive law and the extended one in one expression */
+const bracketPlus = {
+  id: 'bracket-plus-product',
   make(R) {
-    const a = R.int(2, 9), kind = R.pick(['plus', 'minus', 'diff']);
-    const s = kind === 'minus' ? -1 : 1;
-    let expr, f, good, bads, why;
-    if (kind === 'diff') {
-      expr = `${factor(a)}${factor(-a)}`; f = [[1, a], [1, -a]];
-      good = [1, 0, -a * a]; bads = [[1, 0, a * a], [1, -2 * a, a * a], [1, -2 * a, -a * a]];
-      why = ['זו מכפלה של סכום בהפרש: [[(a + b)(a - b) = a^2 - b^2]].', `כאן [[a = x]] ו-[[b = ${a}]], ולכן מקבלים [[x^2 - ${a}^2]].`];
-    } else {
-      expr = `${factor(s * a)}^2`; f = [[1, s * a], [1, s * a]];
-      good = [1, 2 * s * a, a * a]; bads = [[1, 0, a * a], [1, s * a, a * a], [1, 2 * s * a, -a * a]];
-      why = [`זה ריבוע של דו-איבר: [[(a ${pm(s)} b)^2 = a^2 ${pm(s)} 2ab + b^2]].`, `כאן [[a = x]] ו-[[b = ${a}]]: האיבר האמצעי הוא [[2 * x * ${a} = ${term(2 * a, 'x')}]] והאחרון [[${a}^2 = ${a * a}]].`];
-    }
-    const opts = R.shuffle([good, ...bads]);
+    let m, p, b, c, s, co;
+    do {
+      m = R.int(2, 6); p = R.nz(-7, 7); b = R.nz(-7, 7); c = R.nz(-7, 7, [b, -b]);
+      s = R.bool(0.7) ? 1 : -1;                       // + or − before m(x + p)
+      co = [1, b + c + s * m, b * c + s * m * p];
+    } while (Math.abs(co[1]) < 2 || co[2] === 0);
+    const prod = `${factor(b)}${factor(c)}`, br = `${m}${factor(p)}`;
+    const expr = s > 0 && R.bool(0.5) ? `${br} + ${prod}` : `${prod} ${s > 0 ? '+' : '-'} ${br}`;
     return {
-      tag: 'זיהוי נוסחת כפל מקוצר',
-      text: `איזה ביטוי שווה ל-[[${expr}]]?`,
-      choices: { options: opts.map((o) => `[[${poly(o)}]]`), correct: opts.indexOf(good) },
-      hint: kind === 'diff' ? 'סכום כפול הפרש של אותם שני איברים: האיברים האמצעיים מתבטלים.' : 'ריבוע של דו-איבר נותן שלושה איברים, ולא שניים.',
-      steps: [...why, `התשובה: [[${poly(good)}]]`],
-      data: { f, opts },
+      tag: 'סוגריים ועוד מכפלה',
+      text: 'פתחו סוגריים וכנסו איברים דומים.',
+      rows: row3(expr, co),
+      hint: s > 0
+        ? `שני חלקים: [[${br}]] לפי חוק הפילוג, ו-[[${prod}]] לפי חוק הפילוג המורחב. בסוף כנסו איברים דומים.`
+        : `שני חלקים: [[${prod}]] לפי חוק הפילוג המורחב, ו-[[-${br}]] לפי חוק הפילוג. המינוס כופל כל איבר בסוגריים.`,
+      steps: [
+        `חוק הפילוג: [[${s > 0 ? '' : '-'}${br} = ${sum([[s * m, 'x'], [s * m * p, '']])}]]`,
+        `ארבע המכפלות של [[${prod}]]: [[${sum([[1, 'x^2'], [c, 'x'], [b, 'x'], [b * c, '']])}]]`,
+        collectStep('מכנסים', [[[c, b, s * m], 'x'], [[b * c, s * m * p], '']]),
+        `התשובה: [[${poly(co)}]]`,
+      ],
+      data: { m: s * m, p, b, c },
     };
   },
   verify(q) {
-    const want = polyMul(...q.data.f);
-    const eq = q.data.opts.map((o) => same(o, want));
-    if (eq.filter(Boolean).length !== 1 || !eq[q.choices.correct]) return 'not exactly the marked option is equal';
-    return q.choices.options[q.choices.correct] === `[[${poly(want)}]]` ? true : 'option text differs';
+    const { m, p, b, c } = q.data;
+    return sameValues(q, (x) => m * (x + p) + (x + b) * (x + c));
+  },
+};
+
+/* (x + a)(x + b) + (x + c)(x + d) = ?x^2 ± ?x ± ? */
+const twoProducts = {
+  id: 'two-products',
+  make(R) {
+    let a, b, c, d, co;
+    do {
+      a = R.nz(-6, 6); b = R.nz(-6, 6, [a, -a]); c = R.nz(-6, 6); d = R.nz(-6, 6, [c, -c]);   // never a formula: (x + a)² or (x + a)(x − a)
+      co = [2, a + b + c + d, a * b + c * d];
+    } while (Math.abs(co[1]) < 2 || co[2] === 0 || (a === c && b === d) || (a === d && b === c));
+    const p1 = `${factor(a)}${factor(b)}`, p2 = `${factor(c)}${factor(d)}`;
+    return {
+      tag: 'שתי מכפלות',
+      text: 'פתחו סוגריים וכנסו איברים דומים.',
+      rows: row3(`${p1} + ${p2}`, co),
+      hint: 'פתחו כל מכפלה בנפרד (ארבע מכפלות בכל אחת), ואחר כך כנסו איברים דומים.',
+      steps: [
+        `המכפלה הראשונה: [[${p1} = ${poly([1, a + b, a * b])}]]`,
+        `המכפלה השנייה: [[${p2} = ${poly([1, c + d, c * d])}]]`,
+        collectStep('מכנסים', [[[1, 1], 'x^2'], [[a + b, c + d], 'x'], [[a * b, c * d], '']]),
+        `התשובה: [[${poly(co)}]]`,
+      ],
+      data: { a, b, c, d },
+    };
+  },
+  verify(q) {
+    const { a, b, c, d } = q.data;
+    return sameValues(q, (x) => (x + a) * (x + b) + (x + c) * (x + d));
   },
 };
 
@@ -158,7 +204,7 @@ const simplify = {
   id: 'simplify',
   make(R) {
     let a, b, c;
-    do { a = R.nz(-8, 8); b = R.nz(-8, 8); c = R.nz(-9, 9); } while (a === b || a + b - c < 2);
+    do { a = R.nz(-8, 8); b = R.nz(-8, 8); c = R.nz(-9, 9); } while (a === b || a === -b || a + b - c < 2);   // board #168: no formula shapes in ch. 1
     const A = a + b - c, B = a * b;
     return {
       tag: 'פישוט ביטוי',
@@ -185,10 +231,10 @@ const simplify = {
 
 export default {
   id: 'short-mult',
-  name: 'חוק הפילוג המורחב וכפל מקוצר',
+  name: 'חוק הפילוג המורחב',
   grade: 'ט׳',
-  about: 'כופלים סוגריים בסוגריים, ומכירים את שלוש נוסחאות הכפל המקוצר',
-  place: 'הנושא "משוואות מתקדמות" ← פרק חדש בתחילת הנושא, לפני "1 — לינארית עם מכנה" (בכל מקרה לפני "3 — כפל מקוצר", שמשתמש בנוסחאות בתוך משוואות)',
+  about: 'כופלים סוגריים בסוגריים ומפשטים ביטויים',
+  place: 'הנושא "משוואות מתקדמות" ← פרק 1 (נוסחאות הכפל המקוצר: פרק 6)',
   lesson: [
     { t: 'חוק הפילוג המורחב', items: [
       'כשכופלים סוגריים בסוגריים, כל איבר בסוגריים הראשונים כופל כל איבר בסוגריים השניים. מתקבלות ארבע מכפלות.',
@@ -196,16 +242,12 @@ export default {
       { ex: 'פתחו סוגריים: [[(x + 3)(x + 5)]]', arrows: '(x + 3)(x + 5) = x^2 + 5x + 3x + 15', sol: ['ארבע המכפלות: [[x^2 + 5x + 3x + 15]]', 'מכנסים: [[5x + 3x = 8x]]', 'התשובה: [[x^2 + 8x + 15]]'] },
       { note: 'הסימן שייך לאיבר: ב-[[(x - 2)(x + 7)]] כופלים ב-[[-2]], ולכן האיבר האחרון הוא [[-14]].' },
     ] },
-    { t: 'שלוש נוסחאות הכפל המקוצר', items: [
-      'יש שלוש מכפלות שחוזרות הרבה, ולכן כדאי לזכור את התוצאה שלהן.',
-      { list: ['ריבוע של סכום: [[(a + b)^2 = a^2 + 2ab + b^2]]', 'ריבוע של הפרש: [[(a - b)^2 = a^2 - 2ab + b^2]]', 'מכפלת סכום בהפרש: [[(a + b)(a - b) = a^2 - b^2]]'] },
-      { ex: 'פתחו סוגריים: [[(x - 4)^2]]', sol: ['כאן [[a = x]] ו-[[b = 4]].', 'האיבר האמצעי: [[2 * x * 4 = 8x]], והאחרון: [[4^2 = 16]]', 'התשובה: [[x^2 - 8x + 16]]'] },
-      { ex: 'פתחו סוגריים: [[(3x + 2)(3x - 2)]]', sol: ['כאן [[a = 3x]] ו-[[b = 2]].', '[[(3x)^2 = 9x^2]] וגם [[2^2 = 4]]', 'התשובה: [[9x^2 - 4]]'] },
-    ] },
-    { t: 'טעות נפוצה', items: [
-      { note: '[[(x + 3)^2]] אינו שווה ל-[[x^2 + 9]]. חסר האיבר האמצעי: [[(x + 3)^2 = x^2 + 6x + 9]].' },
-      'אפשר תמיד לבדוק: [[(x + 3)^2 = (x + 3)(x + 3)]], ופותחים לפי חוק הפילוג המורחב.',
+    // board #168: simplifying, the way the practice asks (the formulas card moved to ch. 6)
+    { t: 'פישוט ביטוי', items: [
+      'פותחים את כל הסוגריים, ואז מכנסים איברים דומים: [[x^2]] עם [[x^2]], [[x]] עם [[x]], ומספר עם מספר.',
+      { ex: 'פשטו: [[(x + 2)(x - 4) + 5x]]', arrows: '(x + 2)(x - 4) = x^2 - 4x + 2x - 8', sol: ['ארבע המכפלות: [[x^2 - 4x + 2x - 8]]', 'מוסיפים את [[5x]] ומכנסים: [[-4x + 2x + 5x = 3x]]', 'התשובה: [[x^2 + 3x - 8]]'] },
+      { ex: 'פשטו: [[2(x + 4) + (x - 3)(x + 5)]]', sol: ['חוק הפילוג: [[2(x + 4) = 2x + 8]]', 'ארבע המכפלות של [[(x - 3)(x + 5)]]: [[x^2 + 5x - 3x - 15]]', 'מכנסים: [[2x + 5x - 3x = 4x]] וגם [[8 - 15 = -7]]', 'התשובה: [[x^2 + 4x - 7]]'] },
     ] },
   ],
-  gens: [binomials, general, formulas, which, simplify],
+  gens: [binomials, general, withTerm, bracketPlus, twoProducts, simplify],
 };

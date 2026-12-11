@@ -2209,6 +2209,12 @@ html[data-page="intersection"] #root .ix-learn + * { margin-top: 10px; }
    ch. 6: every short-multiplication formula is a button that opens its proof (opening the brackets). */
 html[data-page="equations-advanced"] #root .ea-ex--lcd { font-size: 22px; padding: 6px 8px 10px; overflow-x: auto; }
 html[data-page="equations-advanced"] #root .ea-ex--lcd .frac .num { border-bottom-color: currentColor; }
+/* board #168: ch. 6 expansion examples side by side (one column on phones) + the common mistake under them */
+html[data-page="equations-advanced"] #root .sm-note {
+  grid-column: 1 / -1; padding: 10px 14px; border-radius: 12px; font-size: .95rem; line-height: 1.75;
+  background: #fff8e6; border: 1px solid #f6d58e; border-inline-start: 4px solid #e0a106; color: var(--ink-2, #3d3a33);
+}
+html[data-page="equations-advanced"] #root .sm-note b { color: #9a6200; }
 html[data-page="equations-advanced"] #root .formulas-ref-row { gap: 10px; }
 html[data-page="equations-advanced"] #root .fr-chip {
   display: inline-flex; align-items: center; gap: .55em; padding: .42em .5em .42em .8em; min-height: 44px;

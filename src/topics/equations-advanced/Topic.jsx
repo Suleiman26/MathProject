@@ -670,7 +670,7 @@ function Section2() {
       <div className="section-title">תת-פרק 5 — משוואה ריבועית עם נעלם במכנה</div>
       <div className="info-box ea-explain" data-mp-nofold="">
         <b>מכנה משותף שהוא ביטוי אלגברי.</b> כשיש x במכנה, גם המכנה המשותף הוא ביטוי עם x. כופלים בו <b>את כל המשוואה</b>, וכל המכנים מצטמצמים. כשלשני המכנים אין גורם משותף, המכנה המשותף הוא המכפלה שלהם.
-        <div className="ea-ex" dir="ltr"><Frac num="2" den="x"/><span>+ 1 =</span><Frac num="3" den="x − 1"/><span className="ea-arrow">מ״מ</span><span>x(x − 1)</span></div>
+        <div className="ea-ex ea-ex--lcd" dir="ltr"><LcdArrows by="x(x − 1)" sides={[[<Frac num="2" den="x"/>,'+','1'],[<Frac num="3" den="x − 1"/>]]} result={[['2(x − 1)','+','x(x − 1)'],['3x']]}/></div>
         <div className="ea-dom"><b>תחום ההגדרה:</b> אסור לחלק ב-0. לכן לפני שפותרים, מוצאים כל x שמאפס מכנה. בדוגמה: <bdi dir="ltr">x ≠ 0</bdi> וגם <bdi dir="ltr">x ≠ 1</bdi>. בסוף בודקים כל פתרון: פתרון שמאפס מכנה <b>נפסל</b>.</div>
       </div>
       <div className="difficulty-row">
@@ -998,9 +998,10 @@ function expandWhy(got, want) {
 
 // ══ Worked examples: expansion and factoring, step by step ═
 // Fixes board #76: each example shows only inside its own sub-chapter (kind 'bet' = expansion, 'alef' = factoring)
+// Board #168: the expansion examples and the common mistake moved here from ch. 1 (no repeats between chapters)
 function SMExamples({ kind }) {
   return (
-    <div className="sm-examples" style={{gridTemplateColumns:'minmax(0,1fr)'}}>
+    <div className="sm-examples" style={kind==='bet'?undefined:{gridTemplateColumns:'minmax(0,1fr)'}}>
       {kind==='bet'&&<div className="sm-ex">
         <div className="sm-ex-t">דוגמה לפיתוח</div>
         <div className="sm-ex-q" dir="ltr">(x + 3)²</div>
@@ -1009,6 +1010,18 @@ function SMExamples({ kind }) {
           <li>זיהוי a ו-b: <span className="ltr-m">a = x , b = 3</span></li>
           <li>הצבה בנוסחה: <span className="ltr-m">x² + 2·x·3 + 3² = <b>x² + 6x + 9</b></span></li>
         </ol>
+      </div>}
+      {kind==='bet'&&<div className="sm-ex">
+        <div className="sm-ex-t">דוגמה: סכום כפול הפרש</div>
+        <div className="sm-ex-q" dir="ltr">(3x + 2)(3x − 2)</div>
+        <ol>
+          <li>זיהוי הנוסחה: <span className="ltr-m">(a + b)(a − b) = a² − b²</span></li>
+          <li>זיהוי a ו-b: <span className="ltr-m">a = 3x , b = 2</span></li>
+          <li>הצבה בנוסחה: <span className="ltr-m">(3x)² − 2² = <b>9x² − 4</b></span></li>
+        </ol>
+      </div>}
+      {kind==='bet'&&<div className="sm-note">
+        <b>טעות נפוצה:</b> <span className="ltr-m">(x + 3)²</span> אינו שווה ל־<span className="ltr-m">x² + 9</span>. חסר האיבר האמצעי: <span className="ltr-m">(x + 3)² = x² + 6x + 9</span>. אפשר תמיד לבדוק: <span className="ltr-m">(x + 3)² = (x + 3)(x + 3)</span>, ולפתוח לפי חוק הפילוג המורחב.
       </div>}
       {kind==='alef'&&<div className="sm-ex">
         <div className="sm-ex-t">דוגמה לפירוק</div>
@@ -2482,7 +2495,7 @@ function Section5() {
 function App() {
   const [tab, setTab] = useState(6);
   const tabs = [
-    { k:6, label:'1 — חוק הפילוג המורחב וכפל מקוצר' },   // 6–8: from the "חדש" module (board #84)
+    { k:6, label:'1 — חוק הפילוג המורחב' },   // 6–8: from the "חדש" module (board #84)
     { k:7, label:'2 — פירוק לגורמים' },
     { k:8, label:'3 — שברים אלגבריים' },
     { k:1, label:'4 — לינארית עם מכנה' },

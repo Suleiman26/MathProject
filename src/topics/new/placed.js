@@ -16,7 +16,7 @@ export const PLACED = [
   { id: 'word-problems', topic: 'equation-solver', chapter: '5. שאלות מילוליות' },      // the linear stories
   { id: 'word-problems', topic: 'quadratic-solver', chapter: '6. שאלות מילוליות' },     // the quadratic stories (grade 9)
   { id: 'systems', topic: 'systems', chapter: '' },                                    // suggested as a topic of its own
-  { id: 'short-mult', topic: 'equations-advanced', chapter: '1 — חוק הפילוג המורחב וכפל מקוצר' },
+  { id: 'short-mult', topic: 'equations-advanced', chapter: '1 — חוק הפילוג המורחב' },
   { id: 'factoring', topic: 'equations-advanced', chapter: '2 — פירוק לגורמים' },
   { id: 'alg-fractions', topic: 'equations-advanced', chapter: '3 — שברים אלגבריים' },
   { id: 'functions-intro', topic: 'linear-function', chapter: '3. מבוא לפונקציות' },

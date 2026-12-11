@@ -3763,6 +3763,30 @@
       "old": "            ✅ {isLinear ? `x = ${ex.solution}` : `x\\u2081 = ${ex.solutions[0]} , x\\u2082 = ${ex.solutions[1]}`}\n",
       "new": "            ✅ <bdi dir=\"ltr\">{isLinear ? `x = ${mn(ex.solution)}` : `x\\u2081 = ${mn(ex.solutions[0])}, x\\u2082 = ${mn(ex.solutions[1])}`}</bdi>\n",
       "count": 1
+    },
+    {
+      "why": "Fixes board items #165 #168 #169: ch5 LCD example with arrows, ch1 renamed and only the distributive law, ch6 gets the moved expansion example + common mistake",
+      "old": "        <div className=\"ea-ex\" dir=\"ltr\"><Frac num=\"2\" den=\"x\"/><span>+ 1 =</span><Frac num=\"3\" den=\"x − 1\"/><span className=\"ea-arrow\">מ״מ</span><span>x(x − 1)</span></div>\n",
+      "new": "        <div className=\"ea-ex ea-ex--lcd\" dir=\"ltr\"><LcdArrows by=\"x(x − 1)\" sides={[[<Frac num=\"2\" den=\"x\"/>,'+','1'],[<Frac num=\"3\" den=\"x − 1\"/>]]} result={[['2(x − 1)','+','x(x − 1)'],['3x']]}/></div>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #165 #168 #169: ch5 LCD example with arrows, ch1 renamed and only the distributive law, ch6 gets the moved expansion example + common mistake",
+      "old": "function SMExamples({ kind }) {\n  return (\n    <div className=\"sm-examples\" style={{gridTemplateColumns:'minmax(0,1fr)'}}>\n",
+      "new": "// Board #168: the expansion examples and the common mistake moved here from ch. 1 (no repeats between chapters)\nfunction SMExamples({ kind }) {\n  return (\n    <div className=\"sm-examples\" style={kind==='bet'?undefined:{gridTemplateColumns:'minmax(0,1fr)'}}>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #165 #168 #169: ch5 LCD example with arrows, ch1 renamed and only the distributive law, ch6 gets the moved expansion example + common mistake",
+      "old": "      </div>}\n      {kind==='alef'&&<div className=\"sm-ex\">\n",
+      "new": "      </div>}\n      {kind==='bet'&&<div className=\"sm-ex\">\n        <div className=\"sm-ex-t\">דוגמה: סכום כפול הפרש</div>\n        <div className=\"sm-ex-q\" dir=\"ltr\">(3x + 2)(3x − 2)</div>\n        <ol>\n          <li>זיהוי הנוסחה: <span className=\"ltr-m\">(a + b)(a − b) = a² − b²</span></li>\n          <li>זיהוי a ו-b: <span className=\"ltr-m\">a = 3x , b = 2</span></li>\n          <li>הצבה בנוסחה: <span className=\"ltr-m\">(3x)² − 2² = <b>9x² − 4</b></span></li>\n        </ol>\n      </div>}\n      {kind==='bet'&&<div className=\"sm-note\">\n        <b>טעות נפוצה:</b> <span className=\"ltr-m\">(x + 3)²</span> אינו שווה ל־<span className=\"ltr-m\">x² + 9</span>. חסר האיבר האמצעי: <span className=\"ltr-m\">(x + 3)² = x² + 6x + 9</span>. אפשר תמיד לבדוק: <span className=\"ltr-m\">(x + 3)² = (x + 3)(x + 3)</span>, ולפתוח לפי חוק הפילוג המורחב.\n      </div>}\n      {kind==='alef'&&<div className=\"sm-ex\">\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board items #165 #168 #169: ch5 LCD example with arrows, ch1 renamed and only the distributive law, ch6 gets the moved expansion example + common mistake",
+      "old": "    { k:6, label:'1 — חוק הפילוג המורחב וכפל מקוצר' },   // 6–8: from the \"חדש\" module (board #84)\n",
+      "new": "    { k:6, label:'1 — חוק הפילוג המורחב' },   // 6–8: from the \"חדש\" module (board #84)\n",
+      "count": 1
     }
   ],
   "quadratic-solver": [
