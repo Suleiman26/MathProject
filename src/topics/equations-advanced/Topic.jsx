@@ -13,6 +13,9 @@ import algFractions from '../new/chapters/algebra/alg-fractions.js';
 // EqBox (2026-12-07, design/eq-tools/eqbox-spec.md): the site's one "same operation on both sides" tool.
 // It replaced this topic's drag-across tools and the typed "solve / arrange" steps (ch. 4–7).
 import EqBox from '../../components/eqbox/EqBox';
+// Board #164: ch. 4 example = the whole equation in brackets × the common denominator, curved arrows to every term.
+import LcdArrows from '../../components/LcdArrows';
+import DistributeArrows from '../../components/DistributeArrows';
 import { parseEquation as eqbParse } from '../../components/eqbox/eq-core';
 // ===== BEGIN ORIGINAL =====
 
@@ -439,7 +442,7 @@ function Section1() {
       <div className="section-title">תת-פרק 4 — משוואה לינארית עם נעלם במכנה</div>
       <div className="info-box ea-explain">
         <b>למה מכנה משותף?</b> מחפשים מספר (או ביטוי) שאם נכפול בו <b>את כל המשוואה</b>, כל המכנים יצטמצמו, ונקבל משוואה רגילה בלי שברים.
-        <div className="ea-ex" dir="ltr"><Frac num="x" den="3"/><span>+ 2 = 5</span><span className="ea-arrow">⟶ ·3 ⟶</span><span>x + 6 = 15</span></div>
+        <div className="ea-ex ea-ex--lcd" dir="ltr"><LcdArrows by="3" sides={[[<Frac num="x" den="3"/>,'+','2'],['5']]} result={[['x','+','6'],['15']]}/></div>
         {lv===3&&<div className="ea-dom"><b>נעלם במכנה:</b> אסור לחלק ב-0. לכן לפני שפותרים, מוצאים איזה x מאפס את המכנה. כל השאר הוא <b>תחום ההגדרה</b>. אם בסוף יוצא בדיוק הערך האסור, הפתרון <b>נפסל</b>.</div>}
       </div>
       <div className="difficulty-row">
@@ -603,6 +606,11 @@ function Section2() {
   return (
     <div className="section-wrapper">
       <div className="section-title">תת-פרק 5 — משוואה ריבועית עם נעלם במכנה</div>
+      <div className="info-box ea-explain">
+        <b>מכנה משותף שהוא ביטוי אלגברי.</b> כשיש x במכנה, גם המכנה המשותף הוא ביטוי עם x. כופלים בו <b>את כל המשוואה</b>, וכל המכנים מצטמצמים. כשלשני המכנים אין גורם משותף, המכנה המשותף הוא המכפלה שלהם.
+        <div className="ea-ex" dir="ltr"><Frac num="2" den="x"/><span>+ 1 =</span><Frac num="3" den="x − 1"/><span className="ea-arrow">מ״מ</span><span>x(x − 1)</span></div>
+        <div className="ea-dom"><b>תחום ההגדרה:</b> אסור לחלק ב-0. לכן לפני שפותרים, מוצאים כל x שמאפס מכנה. בדוגמה: <bdi dir="ltr">x ≠ 0</bdi> וגם <bdi dir="ltr">x ≠ 1</bdi>. בסוף בודקים כל פתרון: פתרון שמאפס מכנה <b>נפסל</b>.</div>
+      </div>
       <div className="difficulty-row">
         {[[1,'מכנה x'],[2,'מכנה עם x ומספר'],[3,'שני שברים']].map(([k,l])=>(
           <button key={k} className={`diff-btn${level===k?' active':''}`} onClick={()=>{setLevel(k);reset(k);}}>{l}</button>))}
@@ -738,15 +746,32 @@ function Section2() {
 // ═══════════════════════════════════════════════
 
 // Formulas reference panel
+// Board #167: tap a formula to see its proof (opening the brackets, with the distributive arrows of ch. 1).
+const FORMULA_PROOFS = [
+  { f:'(a+b)² = a² + 2ab + b²', sq:'(a + b)² = (a + b)(a + b)', open:'(a + b)(a + b) = a^2 + ab + ba + b^2', join:'ab + ba = 2ab', res:'a² + 2ab + b²' },
+  { f:'(a-b)² = a² - 2ab + b²', sq:'(a − b)² = (a − b)(a − b)', open:'(a - b)(a - b) = a^2 - ab - ba + b^2', join:'−ab − ba = −2ab', res:'a² − 2ab + b²' },
+  { f:'(a+b)(a-b) = a² - b²', sq:null, open:'(a + b)(a - b) = a^2 - ab + ba - b^2', join:'−ab + ba = 0', res:'a² − b²' },
+];
 function FormulasRef() {
+  const [open, setOpen] = useState(-1);
+  const p = FORMULA_PROOFS[open];
   return (
     <div className="formulas-ref">
       <div className="formulas-ref-title">נוסחאות כפל מקוצר — לעיון תמיד:</div>
       <div className="formulas-ref-row">
-        <span>(a+b)² = a² + 2ab + b²</span>
-        <span>(a-b)² = a² - 2ab + b²</span>
-        <span>(a+b)(a-b) = a² - b²</span>
+        {FORMULA_PROOFS.map((x,i)=>(
+          <button key={i} type="button" className={`fr-chip${open===i?' on':''}`} aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}>
+            <span dir="ltr">{x.f}</span><span className="fr-why">{open===i?'סגירה':'למה?'}</span>
+          </button>))}
       </div>
+      {p&&<div className="fr-proof" key={open}>
+        <div className="fr-proof-t">הוכחה: פותחים את הסוגריים</div>
+        {p.sq&&<div className="fr-line"><span className="fr-n">1</span><span>ריבוע הוא כפל של הביטוי בעצמו:</span><bdi dir="ltr" className="fr-m">{p.sq}</bdi></div>}
+        <div className="fr-line"><span className="fr-n">{p.sq?2:1}</span><span>כל איבר בסוגריים הראשונים כפול כל איבר בסוגריים השניים:</span></div>
+        <div className="fr-da"><DistributeArrows expr={p.open}/></div>
+        <div className="fr-line"><span className="fr-n">{p.sq?3:2}</span><span>מכנסים איברים דומים:</span><bdi dir="ltr" className="fr-m">{p.join}</bdi></div>
+        <div className="fr-res"><bdi dir="ltr">{p.f.split(' = ')[0].replace(/-/g,'−')} = {p.res}</bdi> ✓</div>
+      </div>}
     </div>);
 }
 

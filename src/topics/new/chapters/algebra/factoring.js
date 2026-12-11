@@ -79,62 +79,12 @@ const trinomial = {
   },
 };
 
-/* x² − a² = (x + ?)(x + ?) */
-const diffSquares = {
-  id: 'diff-squares',
-  make(R) {
-    const a = R.int(2, 12);
-    const first = R.sign();
-    return {
-      tag: 'הפרש ריבועים',
-      text: `השלימו את הפירוק: [[x^2 - ${a * a} = (x + ?)(x + ?)]]. ${SIGNED}`,
-      rows: [{ label: 'שני המספרים החסרים', parts: [{ ans: first * a }, { t: 'וגם' }, { ans: -first * a }] }],
-      swap: [[[0], [1]]],
-      hint: `הפרש ריבועים: [[a^2 - b^2 = (a + b)(a - b)]]. איזה מספר בריבוע נותן [[${a * a}]]?`,
-      steps: [
-        `[[${a * a} = ${a}^2]], ולכן הביטוי הוא הפרש ריבועים: [[x^2 - ${a}^2]]`,
-        'לפי הנוסחה [[a^2 - b^2 = (a + b)(a - b)]].',
-        `התשובה: [[x^2 - ${a * a} = ${factor(a)}${factor(-a)}]], כלומר המספרים הם [[${a}]] ו-[[${-a}]].`,
-      ],
-      data: { coefs: [1, 0, -a * a] },
-    };
-  },
-  verify(q) {
-    const [a, b] = q.rows[0].parts.filter((p) => 'ans' in p).map((p) => p.ans);
-    return same(polyMul([1, a], [1, b]), q.data.coefs) && q.text.includes(`[[${poly(q.data.coefs)} =`) ? true : 'multiplying back gives another expression';
-  },
-};
-
-/* x² ± 2ax + a² = (x + ?)² */
-const perfectSquare = {
-  id: 'perfect-square',
-  make(R) {
-    const a = R.int(2, 11), s = R.sign();
-    const coefs = [1, 2 * s * a, a * a];
-    return {
-      tag: 'טרינום שהוא ריבוע שלם',
-      text: `השלימו את הפירוק: [[${poly(coefs)} = (x + ?)^2]]. ${SIGNED}`,
-      rows: [{ label: 'המספר החסר', parts: [{ ans: s * a }] }],
-      hint: `נוסחת הכפל המקוצר: [[a^2 ${s < 0 ? '-' : '+'} 2ab + b^2 = (a ${s < 0 ? '-' : '+'} b)^2]]. איזה מספר בריבוע נותן [[${a * a}]]?`,
-      steps: [
-        `האיבר האחרון הוא ריבוע: [[${a * a} = ${a}^2]]`,
-        `בודקים את האיבר האמצעי: [[2 * x * ${a} = ${term(2 * a, 'x')}]], והסימן שלו ${s < 0 ? 'מינוס' : 'פלוס'}.`,
-        `התשובה: [[${poly(coefs)} = ${factor(s * a)}^2]], כלומר המספר החסר הוא [[${num(s * a)}]].`,
-      ],
-      data: { coefs },
-    };
-  },
-  verify(q) {
-    const a = q.rows[0].parts[0].ans;
-    return same(polyMul([1, a], [1, a]), q.data.coefs) && q.text.includes(`[[${poly(q.data.coefs)} =`) ? true : 'squaring back gives another trinomial';
-  },
-};
-
-/* which factorisation is right? (three methods) */
+/* which factorisation is right? (common factor or trinomial; board #166: the short-multiplication
+   factorisations live in "6 — כפל מקוצר", not here) */
 const which = {
   id: 'which-factorisation',
   make(R) {
-    const kind = R.pick(['tri', 'dsq', 'cf']);
+    const kind = R.pick(['tri', 'cf']);
     let expr, opts, why;   // an option: { s: text, f: [factor coefficient lists] }
     if (kind === 'tri') {
       let p, q;
@@ -145,22 +95,6 @@ const which = {
       why = [
         'זה טרינום: מחפשים שני מספרים לפי המכפלה והסכום.',
         `המכפלה [[${num(p * q)}]] והסכום [[${num(p + q)}]]: המספרים הם [[${num(p)}]] ו-[[${num(q)}]].`,
-      ];
-    } else if (kind === 'dsq') {
-      let k, a;
-      do { k = R.int(1, 4); a = R.int(1, 9); } while (gcd(k, a) !== 1 || (k === 1 && a === 1));
-      expr = poly([k * k, 0, -a * a]);
-      opts = [
-        { s: `${lin(k, -a)}${lin(k, a)}`, f: [[k, -a], [k, a]] },
-        { s: `${lin(k, -a)}^2`, f: [[k, -a], [k, -a]] },
-        { s: `${lin(k, a)}^2`, f: [[k, a], [k, a]] },
-        { s: `x${lin(k * k, -a * a)}`, f: [[1, 0], [k * k, -a * a]] },
-      ];
-      why = [
-        k === 1
-          ? `שני איברים עם מינוס ביניהם, ושניהם ריבועים: [[x^2]] וגם [[${a * a} = ${a}^2]].`
-          : `שני איברים עם מינוס ביניהם, ושניהם ריבועים: [[${term(k * k, 'x^2')} = (${term(k, 'x')})^2]] וגם [[${a * a} = ${a}^2]].`,
-        'זה הפרש ריבועים: [[a^2 - b^2 = (a - b)(a + b)]].',
       ];
     } else {
       let g, p, q;
@@ -183,7 +117,7 @@ const which = {
       tag: 'איזה פירוק נכון?',
       text: `איזה פירוק לגורמים נכון לביטוי [[${expr}]]?`,
       choices: { options: order.map((o) => `[[${o.s}]]`), correct: order.indexOf(good) },
-      hint: 'בדקו קודם אם יש גורם משותף. אם לא: שני איברים שהם ריבועים עם מינוס ביניהם הם הפרש ריבועים, ושלושה איברים הם טרינום. אפשר תמיד לבדוק פירוק על ידי פתיחת הסוגריים.',
+      hint: 'בדקו קודם אם יש גורם משותף לכל האיברים. אם אין, ובביטוי שלושה איברים, זה טרינום: מחפשים שני מספרים לפי המכפלה והסכום. אפשר תמיד לבדוק פירוק על ידי פתיחת הסוגריים.',
       steps: [...why, `התשובה: [[${expr} = ${good.s}]]`],
       data: { expr, coefs: polyMul(...good.f), opts: order.map((o) => o.f) },
     };
@@ -199,12 +133,16 @@ const which = {
   },
 };
 
-export default {
-  id: 'factoring',
-  name: 'פירוק לגורמים',
-  grade: 'ט׳',
-  about: 'כותבים ביטוי כמכפלה: גורם משותף, טרינום, והנוסחאות של הכפל המקוצר',
-  place: 'הנושא "משוואות מתקדמות" ← פרק חדש בתחילת הנושא, אחרי הפרק החדש "חוק הפילוג המורחב וכפל מקוצר" (מתאים גם כהכנה ל"משוואות ריבועיות", לפני "2. גורם משותף")',
+/* Board #163 (Sulaiman, 2026-12-11): every kind of factorisation is its own sub-chapter with explanation,
+   worked example and practice (SubFlow). Board #166: the short-multiplication factorisations were removed
+   here (they are taught in "6 — כפל מקוצר"). */
+const SUB = { grade: 'ט׳', place: 'הנושא "משוואות מתקדמות" ← "2 — פירוק לגורמים"' };
+
+export const commonSub = {
+  ...SUB,
+  id: 'factor-common',
+  name: 'הוצאת גורם משותף',
+  about: 'מוציאים לפני הסוגריים את הגורם הגדול ביותר שמחלק את כל האיברים',
   lesson: [
     { t: 'מהו פירוק לגורמים?', items: [
       'פירוק לגורמים הוא הפעולה ההפוכה לפתיחת סוגריים: כותבים את הביטוי כמכפלה.',
@@ -213,18 +151,57 @@ export default {
     ] },
     { t: 'הוצאת גורם משותף', items: [
       'מחפשים את הגורם הגדול ביותר שמחלק את כל האיברים, כותבים אותו לפני הסוגריים, ובסוגריים כותבים מה שנשאר מכל איבר.',
+      { ex: 'פרקו לגורמים: [[8x - 20]]', sol: ['[[4]] הוא המספר הגדול ביותר שמחלק את [[8]] ואת [[20]]. הגורם המשותף: [[4]]', '[[8x : 4 = 2x]] וגם [[-20 : 4 = -5]]', 'התשובה: [[4(2x - 5)]]', 'בדיקה: [[4 * 2x - 4 * 5 = 8x - 20]] ✓'] },
       { ex: 'פרקו לגורמים: [[6x^2 + 9x]]', sol: ['[[3]] מחלק את [[6]] ואת [[9]], ובשני האיברים יש [[x]]. הגורם המשותף: [[3x]]', '[[6x^2 : 3x = 2x]] וגם [[9x : 3x = 3]]', 'התשובה: [[3x(2x + 3)]]'] },
     ] },
+  ],
+  gens: [common],
+};
+
+export const trinomialSub = {
+  ...SUB,
+  id: 'factor-trinomial',
+  name: 'פירוק טרינום',
+  about: 'בטרינום x² + bx + c מחפשים שני מספרים שהמכפלה שלהם c והסכום שלהם b',
+  lesson: [
     { t: 'פירוק טרינום', items: [
       'בטרינום [[x^2 + bx + c]] מחפשים שני מספרים שהמכפלה שלהם [[c]] והסכום שלהם [[b]]. אלה המספרים שבסוגריים.',
-      { ex: 'פרקו לגורמים: [[x^2 - 2x - 15]]', sol: ['מחפשים: מכפלה [[-15]] וסכום [[-2]].', 'המספרים הם [[-5]] ו-[[3]]: [[(-5) * 3 = -15]] וגם [[(-5) + 3 = -2]]', 'התשובה: [[(x - 5)(x + 3)]]'] },
+      { f: 'x^2 + bx + c = (x + m)(x + n)' },
+      'כאשר [[m * n = c]] וגם [[m + n = b]].',
       { note: 'בתרגילים כאן הסוגריים כתובים בצורה [[(x + ?)]]. אם בפירוק צריך להיות [[(x - 5)]], המספר החסר הוא [[-5]].' },
-    ] },
-    { t: 'פירוק לפי נוסחאות הכפל המקוצר', items: [
-      { list: ['הפרש ריבועים: [[a^2 - b^2 = (a + b)(a - b)]]', 'ריבוע שלם: [[a^2 + 2ab + b^2 = (a + b)^2]]', 'ריבוע שלם: [[a^2 - 2ab + b^2 = (a - b)^2]]'] },
-      { ex: 'פרקו לגורמים: [[x^2 - 49]]', sol: ['[[49 = 7^2]], ולכן זה הפרש ריבועים.', 'התשובה: [[(x + 7)(x - 7)]]'] },
-      { note: 'סכום ריבועים, כמו [[x^2 + 49]], אי אפשר לפרק כך. הנוסחה מתאימה רק להפרש.' },
+      { ex: 'פרקו לגורמים: [[x^2 + 7x + 12]]', sol: ['מחפשים: מכפלה [[12]] וסכום [[7]].', 'המספרים הם [[3]] ו-[[4]]: [[3 * 4 = 12]] וגם [[3 + 4 = 7]]', 'התשובה: [[(x + 3)(x + 4)]]'] },
+      { ex: 'פרקו לגורמים: [[x^2 - 2x - 15]]', sol: ['מחפשים: מכפלה [[-15]] וסכום [[-2]].', 'המספרים הם [[-5]] ו-[[3]]: [[(-5) * 3 = -15]] וגם [[(-5) + 3 = -2]]', 'התשובה: [[(x - 5)(x + 3)]]'] },
     ] },
   ],
-  gens: [common, trinomial, diffSquares, perfectSquare, which],
+  gens: [trinomial],
+};
+
+export const whichSub = {
+  ...SUB,
+  id: 'factor-which',
+  name: 'איזו שיטה מתאימה?',
+  about: 'מזהים אם מוציאים גורם משותף או מפרקים טרינום, ובוחרים את הפירוק הנכון',
+  lesson: [
+    { t: 'איך בוחרים שיטה?', items: [
+      { list: ['קודם בודקים: יש גורם משותף לכל האיברים? מוציאים אותו לפני הסוגריים.', 'אין גורם משותף, ובביטוי שלושה איברים [[x^2 + bx + c]]? זה טרינום: מחפשים שני מספרים לפי המכפלה והסכום.'] },
+      { note: 'בכל פירוק אפשר לבדוק את עצמכם: פותחים את הסוגריים וצריך לקבל שוב את הביטוי המקורי.' },
+      { ex: 'פרקו לגורמים: [[5x^2 - 15x]]', sol: ['בשני האיברים יש [[x]], ו-[[5]] מחלק את [[5]] ואת [[15]]: יש גורם משותף, [[5x]].', '[[5x^2 : 5x = x]] וגם [[-15x : 5x = -3]]', 'התשובה: [[5x(x - 3)]]'] },
+      { ex: 'פרקו לגורמים: [[x^2 - x - 12]]', sol: ['אין גורם משותף לשלושת האיברים, וזה טרינום.', 'מחפשים: מכפלה [[-12]] וסכום [[-1]]. המספרים הם [[-4]] ו-[[3]].', 'התשובה: [[(x - 4)(x + 3)]]'] },
+    ] },
+  ],
+  gens: [which],
+};
+
+export const SUBS = [commonSub, trinomialSub, whichSub];
+
+export default {
+  id: 'factoring',
+  name: 'פירוק לגורמים',
+  grade: 'ט׳',
+  about: 'כותבים ביטוי כמכפלה: הוצאת גורם משותף ופירוק טרינום',
+  place: 'הנושא "משוואות מתקדמות" ← "2 — פירוק לגורמים"',
+  // the whole chapter (for the engine's checks); the page shows it as the sub-chapters above
+  lesson: SUBS.flatMap((s) => s.lesson),
+  gens: SUBS.flatMap((s) => s.gens),
+  subs: SUBS,
 };

@@ -2111,3 +2111,43 @@ html[data-page="intersection"] #root .ix-learn + * { margin-top: 10px; }
   html[data-page="intersection"] #root .ix-step-m { padding: 8px 6px; }
   html[data-page="intersection"] #root .ix-explain { padding: 14px 12px; }
 }
+
+/* ── equations-advanced, board #164/#167 (2026-12-11) ──
+   ch. 4: the "× common denominator" example with curved arrows (src/components/LcdArrows.jsx);
+   ch. 6: every short-multiplication formula is a button that opens its proof (opening the brackets). */
+html[data-page="equations-advanced"] #root .ea-ex--lcd { font-size: 20px; padding: 6px 8px 10px; overflow-x: auto; }
+html[data-page="equations-advanced"] #root .ea-ex--lcd .frac .num { border-bottom-color: currentColor; }
+html[data-page="equations-advanced"] #root .formulas-ref-row { gap: 10px; }
+html[data-page="equations-advanced"] #root .fr-chip {
+  display: inline-flex; align-items: center; gap: .55em; padding: .42em .5em .42em .8em; min-height: 44px;
+  border: 1.5px solid var(--line, #c5cae9); border-radius: 12px; background: var(--surface, #fff);
+  color: var(--a-800, #1a237e); font: inherit; font-weight: 700; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s, transform .15s; -webkit-tap-highlight-color: transparent;
+}
+html[data-page="equations-advanced"] #root .formulas-ref-row .fr-chip span { background: none; border: 0; padding: 0; border-radius: 0; }
+html[data-page="equations-advanced"] #root .formulas-ref-row .fr-chip .fr-why {
+  direction: rtl; font-size: .74em; font-weight: 800; color: var(--a-700, #3949ab);
+  background: var(--a-50, #eef2ff); border-radius: 999px; padding: .2em .65em;
+}
+@media (hover: hover) { html[data-page="equations-advanced"] #root .fr-chip:hover { border-color: var(--a-400, #7986cb); box-shadow: 0 2px 10px rgba(26, 35, 126, .1); } }
+html[data-page="equations-advanced"] #root .fr-chip:active { transform: scale(.98); }
+html[data-page="equations-advanced"] #root .fr-chip.on { border-color: var(--a-600, #3949ab); box-shadow: 0 0 0 3px var(--a-100, #e0e7ff); }
+html[data-page="equations-advanced"] #root .formulas-ref-row .fr-chip.on .fr-why { background: var(--a-600, #3949ab); color: #fff; }
+html[data-page="equations-advanced"] #root .fr-proof {
+  margin-top: 12px; padding: 14px 16px; border-radius: 12px; background: var(--surface, #fff);
+  border: 1px solid var(--line, #c5cae9); direction: rtl; animation: fr-in .25s ease-out;
+}
+html[data-page="equations-advanced"] #root .fr-proof-t { font-weight: 800; color: var(--a-800, #1a237e); margin-bottom: 6px; }
+html[data-page="equations-advanced"] #root .fr-line { display: flex; align-items: center; flex-wrap: wrap; gap: .5em; margin: 8px 0 4px; font-size: .95rem; line-height: 1.6; }
+html[data-page="equations-advanced"] #root .fr-n {
+  flex: none; width: 1.55em; height: 1.55em; border-radius: 50%; display: inline-grid; place-items: center;
+  background: var(--a-600, #3949ab); color: #fff; font-size: .8em; font-weight: 800;
+}
+html[data-page="equations-advanced"] #root .fr-m { font-weight: 700; color: var(--a-800, #1a237e); white-space: nowrap; }
+html[data-page="equations-advanced"] #root .fr-da { text-align: center; font-size: 1.2rem; font-weight: 700; color: var(--a-800, #1a237e); overflow-x: auto; }
+html[data-page="equations-advanced"] #root .fr-res {
+  text-align: center; margin-top: 10px; padding: 8px 10px; border-radius: 10px;
+  background: #e8f5e9; color: #2e7d32; font-size: 1.1rem; font-weight: 800;
+}
+@keyframes fr-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { html[data-page="equations-advanced"] #root .fr-proof { animation: none; } }
