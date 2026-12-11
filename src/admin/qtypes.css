@@ -1,0 +1,198 @@
+/* סוגי שאלות (admin → סוגי שאלות, src/admin/pages/QTypes.jsx). Prefix qt- (verified unused), every rule under
+   .adm-root, inside @layer page like admin.css. */
+@layer page {
+
+.adm-root .qt {
+  --qt-v50: #f5f3ff; --qt-v100: #ede9fe; --qt-v200: #ddd6fe; --qt-v500: #8b5cf6; --qt-v600: #7c3aed; --qt-v700: #6d28d9;
+  --qt-ok: var(--ok-600);
+  font-size: 14px; line-height: 1.5;
+}
+.adm-root .qt .num { font-variant-numeric: tabular-nums; }
+.adm-root .qt-pill { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-inline-start: 6px; border-radius: 99px; background: var(--qt-v600); color: #fff; font-size: .72rem; font-weight: 700; }
+.adm-root .qt-local { padding: 12px 16px; margin-bottom: 14px; border-radius: 14px; background: var(--warn-50); border: 1px solid var(--warn-200); color: var(--warn-900); }
+
+/* ── top bar: grade dial + totals ─────────────────────────────────────── */
+.adm-root .qt-bar {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 10px; margin-bottom: 14px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-2);
+  scroll-margin-top: 12px;
+}
+.adm-root .qt-grades { display: flex; gap: 6px; padding: 4px; border-radius: 16px; background: var(--surface-3); }
+.adm-root .qt-grades button {
+  display: grid; justify-items: center; min-width: 64px; padding: 6px 12px 7px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--ink-3); cursor: pointer; line-height: 1.1;
+  transition: background-color var(--t) var(--ease-out), color var(--t) var(--ease-out), transform 160ms var(--ease-out);
+}
+.adm-root .qt-grades button small { font-size: .68rem; font-weight: 500; }
+.adm-root .qt-grades button b { font-size: 1.35rem; font-weight: 700; }
+.adm-root .qt-grades button[aria-selected="true"] { background: var(--ink); color: #fff; box-shadow: 0 6px 16px -8px rgb(0 0 0 / .55); }
+.adm-root .qt-grades button:active { transform: scale(.96); }
+.adm-root .qt-stats { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; color: var(--ink-3); flex: 1; }
+.adm-root .qt-stats b { color: var(--ink); font-size: 1.05rem; margin-inline-end: 3px; }
+.adm-root .qt-stats .hl b { color: var(--qt-v600); }
+.adm-root .qt-stats .fx-me { margin-inline-start: auto; }
+
+/* ── topics rail ──────────────────────────────────────────────────────── */
+.adm-root .qt-topics {
+  display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin-bottom: 8px;
+  scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.adm-root .qt-topics::-webkit-scrollbar { display: none; }
+.adm-root .qt-topics button {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px;
+  border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  font-weight: 500; cursor: pointer; white-space: nowrap; box-shadow: var(--sh-1);
+  transition: background-color var(--t) var(--ease-out), color var(--t) var(--ease-out), border-color var(--t) var(--ease-out);
+}
+.adm-root .qt-topics button[aria-pressed="true"] { background: var(--qt-v600); border-color: var(--qt-v600); color: #fff; box-shadow: 0 8px 18px -10px var(--qt-v600); }
+.adm-root .qt-topics button i, .adm-root .qt-chs button i {
+  font-style: normal; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 99px; background: var(--ok-600); color: #fff; font-size: .7rem; font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) { .adm-root .qt-topics button:not([aria-pressed="true"]):hover { border-color: var(--line-strong); color: var(--ink); } }
+
+/* ── body: chapters list + content ────────────────────────────────────── */
+.adm-root .qt-body { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 18px; align-items: start; }
+.adm-root .qt-chs { display: grid; gap: 4px; position: sticky; top: 16px; padding: 8px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+.adm-root .qt-chs button {
+  display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 6px 10px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--ink-2); text-align: start; cursor: pointer; position: relative;
+  transition: background-color var(--t) var(--ease-out), color var(--t) var(--ease-out);
+}
+.adm-root .qt-chs button em {
+  flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 9px;
+  background: var(--surface-3); color: var(--ink-3); font-style: normal; font-weight: 700; font-size: .8rem;
+}
+.adm-root .qt-chs button span { flex: 1; line-height: 1.25; }
+.adm-root .qt-chs button s { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--warn-500); text-decoration: none; }
+.adm-root .qt-chs button[aria-pressed="true"] { background: var(--qt-v50); color: var(--qt-v700); font-weight: 600; }
+.adm-root .qt-chs button[aria-pressed="true"] em { background: var(--qt-v600); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .adm-root .qt-chs button:not([aria-pressed="true"]):hover { background: var(--surface-2); color: var(--ink); } }
+
+.adm-root .qt-main { display: grid; gap: 16px; min-width: 0; }
+.adm-root .qt-chhead small { color: var(--ink-3); font-weight: 500; }
+.adm-root .qt-chhead h2 { margin: 2px 0 0; font-size: 1.4rem; font-weight: 700; letter-spacing: -.01em; }
+
+/* ── one sub-chapter ──────────────────────────────────────────────────── */
+.adm-root .qt-sub { display: grid; gap: 14px; padding: 18px; border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-2); }
+.adm-root .qt-subh { margin: 0; font-size: 1.08rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.adm-root .qt-subh::before { content: ""; width: 4px; height: 18px; border-radius: 4px; background: var(--qt-v500); }
+.adm-root .qt-lbl { display: flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600; color: var(--ink-3); }
+.adm-root .qt-lbl .num { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--surface-3); color: var(--ink-2); font-size: .7rem; }
+.adm-root .qt-lbl.new { color: var(--qt-v700); }
+.adm-root .qt-lbl.own { color: var(--ink-2); }
+
+.adm-root .qt-now { display: grid; gap: 8px; padding: 12px 14px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--line); }
+.adm-root .qt-now ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.adm-root .qt-now li { display: flex; gap: 10px; align-items: flex-start; }
+.adm-root .qt-now li b { font-weight: 600; }
+.adm-root .qt-now li p { margin: 1px 0 4px; color: var(--ink-2); font-size: .88rem; }
+.adm-root .qt-dot { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--warn-500); box-shadow: 0 0 0 3px var(--warn-100); }
+.adm-root .qt-now li.lv-mid .qt-dot { background: #eab308; box-shadow: 0 0 0 3px #fef9c3; }
+.adm-root .qt-now li.lv-high .qt-dot { background: var(--ok-500); box-shadow: 0 0 0 3px var(--ok-100); }
+.adm-root .qt-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.adm-root .qt-tags span { padding: 1px 8px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); font-size: .74rem; color: var(--ink-3); }
+.adm-root .qt-now li.lv-low .qt-tags .lv { color: var(--warn-800); border-color: var(--warn-200); background: var(--warn-50); }
+.adm-root .qt-none { margin: 0; color: var(--ink-3); font-size: .88rem; }
+
+/* ── suggestion cards ─────────────────────────────────────────────────── */
+.adm-root .qt-sugs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.adm-root .qt-sug {
+  display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 18px; position: relative;
+  background: linear-gradient(180deg, var(--qt-v50), var(--surface) 46%); border: 1px solid var(--qt-v100);
+  transition: border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), background-color 220ms var(--ease-out);
+}
+.adm-root .qt-sug.on { border-color: var(--ok-500); background: linear-gradient(180deg, var(--ok-50), var(--surface) 50%); box-shadow: 0 0 0 3px var(--ok-100), var(--sh-2); }
+.adm-root .qt-sug-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.adm-root .qt-kind { padding: 2px 9px; border-radius: 99px; font-size: .72rem; font-weight: 600; background: var(--qt-v100); color: var(--qt-v700); }
+.adm-root .qt-kind.k-exam { background: #ffedd5; color: #9a3412; }
+.adm-root .qt-kind.k-error { background: var(--bad-100); color: var(--bad-700); }
+.adm-root .qt-kind.k-reverse { background: #e0f2fe; color: #075985; }
+.adm-root .qt-kind.k-real-life { background: var(--ok-100); color: var(--ok-800); }
+.adm-root .qt-kind.k-visual { background: #fce7f3; color: #9d174d; }
+.adm-root .qt-kind.k-reasoning { background: #fef9c3; color: #854d0e; }
+.adm-root .qt-eff { font-size: .72rem; color: var(--ink-3); }
+.adm-root .qt-sug h4 { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+.adm-root .qt-what { margin: 0; color: var(--ink-2); font-size: .88rem; }
+.adm-root .qt-ex { display: grid; gap: 2px; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px dashed var(--line-strong); font-size: .9rem; }
+.adm-root .qt-ex small { font-size: .68rem; font-weight: 600; color: var(--ink-3); }
+.adm-root .qt-ln { display: block; overflow-wrap: anywhere; text-align: right; }
+.adm-root .qt-what .qt-ln, .adm-root .qt-why .qt-ln, .adm-root .qt-now li p .qt-ln, .adm-root .qt-sug h4 .qt-ln { display: inline; }
+.adm-root .qt-m { unicode-bidi: isolate; }
+.adm-root .qt-why { display: flex; gap: 6px; margin: 0; font-size: .84rem; color: var(--ink-2); }
+.adm-root .qt-why svg { flex: none; margin-top: 2px; color: #ca8a04; }
+.adm-root .qt-ans { margin: 0; font-size: .76rem; color: var(--ink-3); }
+
+.adm-root .qt-note { display: grid; gap: 4px; }
+.adm-root .qt-note textarea, .adm-root .qt-add textarea, .adm-root .qt-idea-ed textarea {
+  width: 100%; resize: vertical; min-height: 44px; padding: 9px 11px; border-radius: 12px;
+  border: 1px solid var(--line-strong); background: var(--surface); font: inherit; font-size: 16px; line-height: 1.45; color: var(--ink);
+}
+.adm-root .qt-note textarea:focus, .adm-root .qt-add textarea:focus, .adm-root .qt-idea-ed textarea:focus { outline: none; border-color: var(--qt-v500); box-shadow: 0 0 0 3px var(--qt-v100); }
+.adm-root .qt-note small { font-size: .72rem; color: var(--ink-3); }
+
+.adm-root .qt-act { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+.adm-root .qt-pick {
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px; border-radius: 99px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-weight: 600; cursor: pointer;
+  touch-action: manipulation; transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.adm-root .qt-pick:active { transform: scale(.96); }
+.adm-root .qt-check { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line-strong); color: transparent; transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), color 200ms var(--ease-out), transform 260ms var(--pop); }
+.adm-root .qt-pick.on { background: var(--ok-600); border-color: var(--ok-600); color: #fff; }
+.adm-root .qt-pick.on .qt-check { background: #fff; border-color: #fff; color: var(--ok-600); transform: scale(1.08); }
+.adm-root .qt-notebtn { display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 10px; border: 0; border-radius: 99px; background: transparent; color: var(--ink-3); cursor: pointer; font-size: .86rem; }
+.adm-root .qt-by { font-size: .74rem; color: var(--ok-700); margin-inline-start: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .adm-root .qt-pick:not(.on):hover { border-color: var(--ok-500); color: var(--ok-700); }
+  .adm-root .qt-notebtn:hover { color: var(--ink); background: var(--surface-3); }
+}
+
+/* ── our ideas ────────────────────────────────────────────────────────── */
+.adm-root .qt-ideas { display: grid; gap: 8px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.adm-root .qt-idea { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.adm-root .qt-idea.on { background: var(--ok-50); border-color: var(--ok-200); }
+.adm-root .qt-pick.mini { width: 34px; height: 34px; padding: 0; justify-content: center; flex: none; }
+.adm-root .qt-idea-b { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.adm-root .qt-idea-b small { font-size: .72rem; color: var(--ink-3); }
+.adm-root .qt-idea-a { display: flex; gap: 2px; }
+.adm-root .qt-idea-a .ibtn { width: 32px; height: 32px; }
+.adm-root .qt-idea-ed { flex: 1; display: grid; gap: 6px; }
+.adm-root .qt-idea-ed span { display: flex; gap: 6px; }
+.adm-root .qt-add { display: flex; gap: 8px; align-items: flex-end; }
+.adm-root .qt-add textarea { flex: 1; }
+.adm-root .qt-add .abtn { flex: none; height: 44px; }
+
+/* ── "what we marked" view ────────────────────────────────────────────── */
+.adm-root .qt-picked { display: grid; gap: 14px; }
+.adm-root .qt-pg { padding: 14px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh-1); display: grid; gap: 6px; }
+.adm-root .qt-pg h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.adm-root .qt-pg h3 small { font-weight: 500; color: var(--ink-3); font-size: .78rem; }
+.adm-root .qt-prow { display: grid; gap: 2px; text-align: start; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; }
+.adm-root .qt-prow.on { border-color: var(--ok-200); background: var(--ok-50); }
+.adm-root .qt-where { font-size: .74rem; color: var(--ink-3); }
+.adm-root .qt-what2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.adm-root .qt-what2 em { font-style: normal; font-size: .72rem; padding: 1px 8px; border-radius: 99px; background: var(--surface-3); color: var(--ink-2); }
+.adm-root .qt-what2 em.ok { background: var(--ok-600); color: #fff; }
+.adm-root .qt-pnote { flex-basis: 100%; color: var(--ink-2); font-size: .86rem; }
+
+/* ── phone and narrow screens ─────────────────────────────────────────── */
+@media (max-width: 1180px) { .adm-root .qt-sugs { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 980px) {
+  .adm-root .qt-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .adm-root .qt-chs { position: static; display: flex; overflow-x: auto; padding: 6px; scrollbar-width: none; }
+  .adm-root .qt-chs::-webkit-scrollbar { display: none; }
+  .adm-root .qt-chs button { flex: none; white-space: nowrap; min-height: 38px; }
+  .adm-root .qt-bar { gap: 10px; padding: 8px; }
+  .adm-root .qt-grades { width: 100%; }
+  .adm-root .qt-grades button { flex: 1; }
+  .adm-root .qt-stats { gap: 4px 12px; font-size: .82rem; padding: 0 4px 2px; }
+  .adm-root .qt-sub { padding: 14px; border-radius: 18px; }
+  .adm-root .qt-chhead h2 { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm-root .qt *, .adm-root .qt *::before { transition: none !important; }
+}
+
+}

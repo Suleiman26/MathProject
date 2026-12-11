@@ -455,7 +455,7 @@ html, .adm-root body { min-height: 100%; }
   .adm-root .mtop .brand { padding: 0; }
   .adm-root .mtop .brand svg { width: 30px; height: 30px; }
   .adm-root .bnav {
-    display: grid; grid-template-columns: repeat(9, 1fr);
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
     position: relative; flex: none; z-index: 40;
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     background: color-mix(in srgb, var(--surface) 92%, transparent);
@@ -467,6 +467,8 @@ html, .adm-root body { min-height: 100%; }
     padding: 6px 0 4px; border-radius: 12px; text-decoration: none;
     color: var(--ink-3); font-size: .68rem; font-weight: 500;
   }
+  /* 10 entries since 2026-12-11 (סוגי שאלות): a touch smaller so neighbouring labels never touch at 375px */
+  .adm-root .bnav a span { font-size: .62rem; white-space: nowrap; }
   .adm-root .bnav a svg { width: 22px; height: 22px; }
   .adm-root .bnav a[aria-current="page"] { color: var(--a-700); font-weight: 600; }
   .adm-root .page-head h1 { font-size: 1.35rem; }

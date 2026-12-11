@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { SquaresFour, ListChecks, Stack, ChartBar, Users, CreditCard, Gear, Sword, SignOut, Backspace, Info, House, ArrowRight, ListMagnifyingGlass } from "@phosphor-icons/react";
+import { SquaresFour, ListChecks, Stack, ChartBar, Users, CreditCard, Gear, Sword, SignOut, Backspace, Info, House, ArrowRight, ListMagnifyingGlass, Shapes } from "@phosphor-icons/react";
 import { call, login, isPreview } from "./api";
 import { ToastHost } from "./ui";
 
@@ -12,6 +12,8 @@ export const NAV = [
   // בקרת תוכן has its own menu entry (Abed couldn't find it as a tab inside תיקונים, 2026-11-21)
   { href: "/admin/review", label: "בקרת תוכן", short: "בקרה", Icon: ListMagnifyingGlass, sub: "כל הכיתות, הנושאים, הפרקים והשאלות במסך אחד: בודקים ומבקשים תיקון" },
   { href: "/admin/fixes", label: "תיקונים", short: "תיקונים", Icon: ListChecks, sub: "מה לתקן בכל נושא, מה תוקן ומחכה לבדיקה, ומה אושר" },
+  // Abed 2026-12-11: every question type per grade / topic / chapter / sub-chapter + suggested new types to tick
+  { href: "/admin/qtypes", label: "סוגי שאלות", short: "סוגים", Icon: Shapes, sub: "מה יש היום בכל פרק, ו-3 רעיונות לסוגי שאלות חדשים. מסמנים מה בונים, ומוסיפים הערות ורעיונות משלכם." },
   { href: "/admin/content", label: "תוכן", short: "תוכן", Icon: Stack, sub: "כיתות, קטגוריות ונושאים. גררו כדי לשנות סדר." },
   { href: "/admin/analytics", label: "ניתוח", short: "ניתוח", Icon: ChartBar, sub: "איפה התלמידים מצליחים ואיפה נתקעים" },
   { href: "/admin/students", label: "תלמידים", short: "תלמידים", Icon: Users, sub: "פעילות התלמידים (אנונימית עד שתהיה הרשמה)" },
