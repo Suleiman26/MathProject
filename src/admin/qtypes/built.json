@@ -30,6 +30,20 @@
    ],
    "level": "mid",
    "ref": "src/topics/equation-solver/PatternsTab.jsx, patterns.js"
+  },
+  {
+   "id": "pr-1-1-b",
+   "date": "2026-12-11",
+   "tab": "תרגול נוסף",
+   "href": "/topics/powers-roots?ch=1.%20%D7%94%D7%91%D7%A0%D7%AA%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-1-1-b",
+   "type": "מי הבסיס? סוגריים ומינוס",
+   "desc": "זוגות ביטויים שנראים כמעט אותו דבר, כמו (−3)² ו־−3². לכל אחד כותבים מה הבסיס ומה הערך. משוב ממוקד לטעויות סימן, זוגיות ו־בסיס כפול מעריך.",
+   "answer": [
+    "type-number",
+    "type-number"
+   ],
+   "level": "mid",
+   "ref": "src/topics/powers-roots/BaseSign.jsx, base-sign.js"
   }
  ]
 }

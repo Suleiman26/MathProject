@@ -65,6 +65,7 @@ function Item({ e, state, onSolved, onShown, focusRef }) {
     if (!open) return;
     const r = checkCard(e, base, val);
     if (r.empty) {
+      if (msg) setMsg(null); // an old red line must not make the page count this press as a wrong answer (advisor)
       // both empty: the page itself points at the first box (mp-runtime). One empty: point at it here,
       // the same soft way (no message, not a try).
       if (base.trim() || val.trim()) {
@@ -87,6 +88,12 @@ function Item({ e, state, onSolved, onShown, focusRef }) {
     setMarks({ base: r.baseOk ? 'ok' : 'bad', val: r.valueOk ? 'ok' : 'bad' });
     setTries((n) => n + 1);
     setMsg({ kind: 'err', text: r.msg });
+    // the student is typing in this card: move the cursor to the first red box (the message is about it)
+    const act = typeof document !== 'undefined' ? document.activeElement : null;
+    if (act === baseRef.current || act === valRef.current) {
+      const t = !r.baseOk ? baseRef.current : valRef.current;
+      if (t && t !== act) { try { t.focus({ preventScroll: true }); } catch (x) {} }
+    }
   }
   function edit(which, v) {
     (which === 'base' ? setBase : setVal)(v);
