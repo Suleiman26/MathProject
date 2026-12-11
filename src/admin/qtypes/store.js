@@ -1,5 +1,5 @@
 /* סוגי שאלות (admin → סוגי שאלות, Abed 2026-12-11): the team's marks on the suggested question types and their
-   own ideas. Database: supabase/migrations/20261211120000_qtypes.sql (admin_qtypes, admin_qtype_mark,
+   own ideas. Database: supabase/migrations/20261211120000_qtypes.sql (admin_qtypes, admin_qtype_decide,
    admin_qtype_idea_add / _set / _delete). Until those functions exist (preview mode, or a database without the
    migration) everything is kept in this browser and `shared` says so, so the screen can tell the truth.
    `run` = useAdmin().run (adds the PIN session; an expired one signs out). */
@@ -25,21 +25,26 @@ export async function loadAll(run) {
   }
 }
 
-/** one suggestion: picked ✓ and note (an edit or a comment). Both empty = cleared. → the row or null */
-export async function setMark(run, { sid, picked, note, author }) {
+/** one suggestion: decision ("build" | "later" | "no" | null = not decided) and note (an edit or a comment).
+    No decision and an empty note = cleared. → the row or null. (admin_qtype_decide, 20261211160000_qtypes_decision.sql) */
+export async function setMark(run, { sid, decision, note, author }) {
+  const d0 = decision || null;
   if (shared) {
     try {
-      const r = bad(await run("admin_qtype_mark", { sid, picked: !!picked, note: note || "", author }));
+      const r = bad(await run("admin_qtype_decide", { sid, decision: d0, note: note || "", author }));
       return r && r.cleared ? null : r;
     } catch (e) { if (!missingFn(e)) throw e; shared = false; }
   }
   const d = readLocal();
   d.marks = d.marks.filter((m) => m.sid !== sid);
-  const row = picked || (note || "").trim() ? { sid, picked: !!picked, note: (note || "").trim(), author, updated_at: new Date().toISOString() } : null;
+  const row = d0 || (note || "").trim() ? { sid, decision: d0, picked: d0 === "build", note: (note || "").trim(), author, updated_at: new Date().toISOString() } : null;
   if (row) d.marks.push(row);
   writeLocal(d);
   return row;
 }
+
+/* a mark's decision (rows saved before 2026-12-11 16:00 only have `picked`) */
+export const decisionOf = (m) => (m ? m.decision || (m.picked ? "build" : null) : null);
 
 /** a new idea for a sub-chapter → the row */
 export async function addIdea(run, { topic, chapter, sub, body, author }) {

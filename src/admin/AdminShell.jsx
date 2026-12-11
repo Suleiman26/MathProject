@@ -13,7 +13,7 @@ export const NAV = [
   { href: "/admin/review", label: "בקרת תוכן", short: "בקרה", Icon: ListMagnifyingGlass, sub: "כל הכיתות, הנושאים, הפרקים והשאלות במסך אחד: בודקים ומבקשים תיקון" },
   { href: "/admin/fixes", label: "תיקונים", short: "תיקונים", Icon: ListChecks, sub: "מה לתקן בכל נושא, מה תוקן ומחכה לבדיקה, ומה אושר" },
   // Abed 2026-12-11: every question type per grade / topic / chapter / sub-chapter + suggested new types to tick
-  { href: "/admin/qtypes", label: "סוגי שאלות", short: "סוגים", Icon: Shapes, sub: "מה יש היום בכל פרק, ו-3 רעיונות לסוגי שאלות חדשים. מסמנים מה בונים, ומוסיפים הערות ורעיונות משלכם." },
+  { href: "/admin/qtypes", label: "סוגי שאלות", short: "סוגים", Icon: Shapes, sub: "מה יש היום בכל יחידת תרגול, 3 רעיונות קלאסיים ו-3 רעיונות למחשב. מחליטים על כל רעיון: לבנות, לא עכשיו או לא." },
   // Abed 2026-12-11: the team's own work notes (status פתוח / בעבודה / בוצע) and a place to keep ideas for later.
   // `top`: on phones these two sit as icons in the top bar, not in the bottom bar (12 labels touch at 375px).
   { href: "/admin/notes", label: "הערות לעבודה", short: "הערות", Icon: NotePencil, top: true, sub: "מה צריך לעשות, לבדוק או לזכור, של עבד ושל סולימאן. תיקון בשאלה עצמה? הוא שייך ללוח התיקונים." },

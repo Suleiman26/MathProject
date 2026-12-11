@@ -1,62 +1,73 @@
 'use client';
-/* סוגי שאלות (admin, Abed 2026-12-11): for every grade → topic → chapter → sub-chapter, the question types the site
-   has today, and 3 suggested NEW types. The team ticks what to build, edits/comments on a suggestion, and adds
-   ideas of its own. Static map: src/admin/qtypes/data.json (written by Claude from the code; Fable reviewed the
-   suggestions). The team's marks and ideas: src/admin/qtypes/store.js → supabase 20261211120000_qtypes.sql.
+/* סוגי שאלות (admin, Abed 2026-12-11; round 2 the same evening): for every grade → topic → chapter → practice unit,
+   the question types the site has today (each proven from the code), 3 classic suggestions and 3 modern, PC-native
+   ones. Explanation-only tabs and chapters get no suggestions, only a quiet line. The team decides each card
+   (לבנות / לא עכשיו / לא), comments on it, and adds ideas of its own.
+   Static map: src/admin/qtypes/data.json (Fable-written, rules in its scratchpad plan; every math run in the text is
+   wrapped in backticks and is rendered here as an isolated left-to-right island, so it never scrambles).
+   Team marks/ideas: src/admin/qtypes/store.js → supabase 20261211120000_qtypes.sql + 20261211160000_qtypes_decision.sql.
    Styles: src/admin/qtypes.css (prefix qt-). */
 import "../qtypes.css";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Check, Lightbulb, NotePencil, Plus, Trash, Sparkle, ListChecks, PencilSimple, X } from "@phosphor-icons/react";
+import { Check, X, Clock, Lightbulb, NotePencil, Plus, Trash, Sparkle, ListChecks, PencilSimple, CursorClick, Wrench,
+  ArrowSquareOut, SealCheck, Flag, BookOpenText, Eye, EyeSlash } from "@phosphor-icons/react";
 import { useAdmin, PageHead } from "../AdminShell";
 import { useToast, ago } from "../ui";
 import { PEOPLE, useName } from "../people";
-import { loadAll, setMark, addIdea, setIdea, deleteIdea, subKey } from "../qtypes/store";
+import { loadAll, setMark, addIdea, setIdea, deleteIdea, subKey, decisionOf } from "../qtypes/store";
 import * as store from "../qtypes/store";
 
 const GRADES = [["7", "ז׳"], ["8", "ח׳"], ["9", "ט׳"]];
 const KIND = {
-  understanding: "הבנה", exam: "כמו במבחן", reverse: "שאלה הפוכה", "real-life": "מהחיים",
-  error: "מצאו את הטעות", visual: "חזותי", reasoning: "נימוק",
+  understanding: "הבנה", exam: "כמו במבחן", reverse: "שאלה הפוכה", "real-life": "מהחיים", error: "מצאו את הטעות",
+  visual: "חזותי", reasoning: "נימוק", discover: "גילוי", build: "בנייה",
 };
 const EFFORT = { S: "קל לבנות", M: "בינוני", L: "עבודה גדולה" };
 const LEVEL = { low: "גיוון נמוך", mid: "גיוון בינוני", high: "גיוון גבוה" };
-const HEB = /[֐-׿]/;
+const STATUS = { fixed: "תוקן", replaced: "הוחלף", new: "חדש" };
+const ANSWER = {
+  "type-number": "מקלידים מספר", "type-numbers": "מקלידים כמה מספרים", "type-fraction": "מקלידים שבר", "type-expr": "מקלידים ביטוי",
+  choice: "בוחרים תשובה", "multi-choice": "בוחרים כמה תשובות", "true-false": "נכון או לא נכון", eqbox: "פותרים במאזן המשוואה",
+  "tap-figure": "מקישים על השרטוט", "tap-line": "מקישים על שורה בפתרון", "drag-point": "גוררים נקודה", "drag-sort": "ממיינים בגרירה",
+  "drag-match": "מתאימים בגרירה", slider: "מזיזים מחוון", build: "בונים",
+};
+const TOOL = {
+  eqbox: "מאזן המשוואה", numline: "ציר מספרים", "graph-point": "נקודה על גרף", "graph-line": "גרירת ישר על גרף",
+  "parabola-drag": "גרירת פרבולה", slider: "מחוון", solid3d: "גוף תלת-ממדי", "fig-tap": "הקשה על השרטוט",
+  "sort-drag": "מיון בגרירה", "match-drag": "התאמה בגרירה", "tap-line": "הקשה על שורה בפתרון", tiles: "בנייה מאריחים",
+  "grid-build": "בנייה על משבצות", "shape-drag": "גרירת קודקוד", net3d: "קיפול פריסה", balance: "מאזניים",
+  "bar-model": "מודל פסים", "data-drag": "גרירת נתונים", "prob-sim": "הדמיית ניסוי",
+  counters: "אסימוני פלוס ומינוס", sprint: "סבב מהיר עם שעון", expand: "פתיחה לכפל חוזר",
+};
+const DECIDE = [["build", "לבנות", Check], ["later", "לא עכשיו", Clock], ["no", "לא", X]];
+const DLABEL = { build: "לבנות", later: "לא עכשיו", no: "לא" };
 const short = (t) => String(t || "").split(" — ")[0];
 const chNum = (name, i) => (String(name).match(/^\s*(\d+)/) || [])[1] || String(i + 1);
 const chLabel = (name) => String(name).replace(/^\s*\d+\s*[.—-]*\s*/, "") || name;
+const toolName = (k, tools) => TOOL[k] || (tools && tools[k] && String(tools[k]).split(/[.:]/)[0]) || k;
+const fmtDate = (d) => { const m = String(d || "").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${+m[3]}.${+m[2]}` : ""; };
+const asList = (v) => (Array.isArray(v) ? v : v ? [v] : []);
 
-/* Mixed Hebrew + maths, e.g. "(2x − 1)(x + 4) = …  ← הטעות: (−1)·4 = −4". The line reads right-to-left (Hebrew);
-   every maths run is an isolated left-to-right island, so "−4" or "(x + ?)²" never get scrambled. Punctuation at the
-   edges of a maths run stays outside the island, where Hebrew expects it. Two or more spaces (not next to an arrow)
-   start a new line. A line with no Hebrew at all is simply left-to-right. */
-const HEB_RUN = /([\u0590-\u05FF][\u0590-\u05FF"'״׳\-]*(?:\s+[\u0590-\u05FF][\u0590-\u05FF"'״׳\-]*)*)/;
-function Mixed({ text }) {
-  const lines = String(text || "").split(/\n|(?<![→←])\s{2,}(?![→←\s])/).filter((l) => l.trim());
-  return lines.map((l, i) => {
-    if (!HEB.test(l)) return <span key={i} className="qt-ln" dir="ltr">{l.trim()}</span>;
-    const parts = l.split(HEB_RUN).map((seg, k) => {
-      if (k % 2) return seg;                                   // a Hebrew run
-      const m = seg.match(/^([\s:,.;!?]*)([\s\S]*?)([\s:,.;!?]*)$/);
-      if (!m[2]) return seg;
-      return [m[1], <bdi key={k} dir="ltr" className="qt-m">{m[2]}</bdi>, m[3]];
-    });
-    return <span key={i} className="qt-ln" dir="rtl">{parts}</span>;
-  });
+/* Hebrew prose with math in backticks: "מה המקדם של `x` בביטוי `7 − x + 4`?". The line reads right-to-left; each
+   backtick run is an isolated left-to-right island in the math font, so signs and brackets never move. */
+function M({ t }) {
+  const parts = String(t ?? "").split("`");
+  return parts.map((p, i) => (i % 2 ? <bdi key={i} dir="ltr" className="qt-m">{p}</bdi> : p));
 }
-const Lines = Mixed;
 
 export default function QTypes() {
   const a = useAdmin();
   const toast = useToast();
   const [name, setName] = useName();
-  const [data, setData] = useState(null);           // the static map
+  const [data, setData] = useState(null);
   const [marks, setMarks] = useState(null);         // sid → row
   const [ideas, setIdeas] = useState([]);
   const [shared, setShared] = useState(true);
   const [grade, setGrade] = useState(() => { try { return localStorage.getItem("mp:qt-grade") || "8"; } catch { return "8"; } });
   const [slug, setSlug] = useState(null);
   const [ch, setCh] = useState(0);
-  const [view, setView] = useState("map");          // "map" | "picked"
+  const [view, setView] = useState("map");          // "map" | "tools" | "picked"
+  const [openOnly, setOpenOnly] = useState(false);  // hide cards already decided
   const top = useRef(null);
 
   useEffect(() => { import("../qtypes/data.json").then((m) => setData(m.default || m)); }, []);
@@ -78,33 +89,33 @@ export default function QTypes() {
   useEffect(() => { setCh(0); }, [slug, grade]);
   const chapter = topic ? topic.chapters[Math.min(ch, topic.chapters.length - 1)] : null;
 
-  /* counts of what the team did, per topic and per chapter */
   const ideaBy = useMemo(() => {
     const m = {};
     for (const i of ideas) (m[subKey(i.topic, i.chapter, i.sub)] ||= []).push(i);
     return m;
   }, [ideas]);
-  const countOf = (t, chs) => {
-    let picked = 0, notes = 0, own = 0;
-    for (const c of chs) for (const s of c.subs) {
-      for (const g of s.suggestions) { const m = marks && marks[g.id]; if (m && m.picked) picked++; if (m && m.note) notes++; }
-      own += (ideaBy[subKey(t.slug, c.name, s.name)] || []).length;
-    }
-    return { picked, notes, own };
+  /* how far the team got: decided cards out of all cards */
+  const progress = (chs) => {
+    let all = 0, done = 0;
+    for (const c of chs) for (const s of c.subs || []) for (const g of s.suggestions) { all++; if (decisionOf(marks && marks[g.id])) done++; }
+    return { all, done };
   };
   const totals = useMemo(() => {
-    let subs = 0, ex = 0, sug = 0;
-    for (const t of topics) for (const c of t.chapters) for (const s of c.subs) { subs++; ex += s.existing.length; sug += s.suggestions.length; }
-    return { subs, ex, sug };
+    let units = 0, ex = 0, classic = 0, modern = 0;
+    for (const t of topics) for (const c of t.chapters) for (const s of c.subs || []) {
+      units++; ex += s.existing.length;
+      for (const g of s.suggestions) (g.group === "modern" ? modern++ : classic++);
+    }
+    return { units, ex, classic, modern };
   }, [topics]);
 
   async function mark(sid, patch) {
-    if (!name) return toast("קודם בחרו מי אתם (למעלה)", true);
-    const cur = (marks && marks[sid]) || { picked: false, note: "" };
-    const next = { ...cur, ...patch };
-    setMarks((m) => ({ ...m, [sid]: { ...next, author: name, updated_at: new Date().toISOString() } }));
+    if (!name) { toast("קודם בחרו מי אתם (למעלה)", true); return false; }
+    const cur = (marks && marks[sid]) || { decision: null, note: "" };
+    const next = { decision: decisionOf(cur), note: cur.note || "", ...patch };
+    setMarks((m) => ({ ...m, [sid]: { ...cur, ...next, picked: next.decision === "build", author: name, updated_at: new Date().toISOString() } }));
     try {
-      const r = await setMark(a.run, { sid, picked: next.picked, note: next.note, author: name });
+      const r = await setMark(a.run, { sid, decision: next.decision, note: next.note, author: name });
       setMarks((m) => { const o = { ...m }; if (r) o[sid] = r; else delete o[sid]; return o; });
       setShared(store.shared);
       return true;
@@ -132,34 +143,31 @@ export default function QTypes() {
     try { await deleteIdea(a.run, id); } catch (e) { setIdeas(before); toast("לא נמחק: " + e.message, true); }
   }
 
-  const sum = useMemo(() => {
-    if (!data || !marks) return { picked: 0, notes: 0, own: ideas.length };
-    let picked = 0, notes = 0;
-    for (const m of Object.values(marks)) { if (m.picked) picked++; if (m.note) notes++; }
-    return { picked, notes, own: ideas.length };
-  }, [data, marks, ideas]);
-
+  const marked = useMemo(() => (marks ? Object.values(marks).filter((m) => decisionOf(m) || m.note).length : 0) + ideas.length, [marks, ideas]);
   const loading = !data || marks === null;
+  const open = (g, s, c) => { setGrade(g); setSlug(s); setView("map"); setTimeout(() => setCh(c), 0); };
 
   return (
     <div className="qt">
       <PageHead tools={
         <div className="seg" role="tablist" aria-label="תצוגה">
           <button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>מפת השאלות</button>
-          <button type="button" aria-pressed={view === "picked"} onClick={() => setView("picked")}>מה סימנו<span className="qt-pill">{sum.picked + sum.own}</span></button>
+          <button type="button" aria-pressed={view === "tools"} onClick={() => setView("tools")}>כלים</button>
+          <button type="button" aria-pressed={view === "picked"} onClick={() => setView("picked")}>מה סימנו<span className="qt-pill">{marked}</span></button>
         </div>
       } />
 
       {name === "" && (
         <div className="fx-who card-in">
-          <b>מי אתם?</b><span>כדי שנדע מי סימן וכתב כל דבר.</span>
+          <b>מי אתם?</b><span>כדי שנדע מי החליט וכתב כל דבר.</span>
           <div className="fx-who-b">{PEOPLE.map((p) => <button key={p} type="button" className="abtn" onClick={() => setName(p)}>{p}</button>)}</div>
         </div>
       )}
-      {!shared && <div className="qt-local card-in"><b>נשמר רק במכשיר הזה.</b> הטבלה במסד הנתונים עוד לא הוקמה, אז הסימונים לא משותפים עדיין.</div>}
+      {!shared && <div className="qt-local card-in"><b>נשמר רק במכשיר הזה.</b> הטבלה במסד הנתונים לא זמינה, אז ההחלטות לא משותפות עדיין.</div>}
 
-      {loading ? <div className="fx-loading"><span /><span /><span /></div> : view === "picked"
-        ? <Picked data={data} marks={marks} ideas={ideas} onOpen={(g, s, c) => { setGrade(g); setSlug(s); setView("map"); setTimeout(() => setCh(c), 0); }} />
+      {loading ? <div className="fx-loading"><span /><span /><span /></div>
+        : view === "picked" ? <Picked data={data} marks={marks} ideas={ideas} onOpen={open} />
+        : view === "tools" ? <Tools data={data} marks={marks} onOpen={open} />
         : (
         <>
           <section className="qt-bar card-in" ref={top}>
@@ -172,9 +180,10 @@ export default function QTypes() {
             </div>
             <div className="qt-stats">
               <span><b className="num">{topics.length}</b> נושאים</span>
-              <span><b className="num">{totals.subs}</b> תת-פרקים</span>
+              <span><b className="num">{totals.units}</b> יחידות תרגול</span>
               <span><b className="num">{totals.ex}</b> סוגי שאלות היום</span>
-              <span className="hl"><b className="num">{totals.sug}</b> הצעות חדשות</span>
+              <span><b className="num">{totals.classic}</b> הצעות קלאסיות</span>
+              <span className="hl"><b className="num">{totals.modern}</b> הצעות למחשב</span>
               {name ? <button type="button" className="fx-me" onClick={() => setName("")} title="החלפת שם">{name} · החלפה</button> : null}
             </div>
           </section>
@@ -183,11 +192,11 @@ export default function QTypes() {
             <>
               <nav className="qt-topics" aria-label="נושאים">
                 {topics.map((t) => {
-                  const n = countOf(t, t.chapters);
+                  const p = progress(t.chapters);
                   return (
                     <button key={t.slug} type="button" aria-pressed={t === topic} onClick={() => setSlug(t.slug)}>
                       <span>{short(t.title)}</span>
-                      {n.picked + n.own > 0 && <i className="num">{n.picked + n.own}</i>}
+                      {p.done > 0 && <i className="num" title={`הוחלט על ${p.done} מתוך ${p.all}`}>{p.done}/{p.all}</i>}
                     </button>
                   );
                 })}
@@ -197,14 +206,16 @@ export default function QTypes() {
                 <div className="qt-body">
                   <nav className="qt-chs" aria-label="פרקים">
                     {topic.chapters.map((c, i) => {
-                      const n = countOf(topic, [c]);
-                      const low = c.subs.some((s) => s.existing.length && s.existing.every((e) => e.level === "low"));
+                      const p = progress([c]);
+                      const explain = c.kind === "explain";
+                      const low = (c.subs || []).some((s) => s.existing.length && s.existing.every((e) => e.level === "low"));
                       return (
-                        <button key={i} type="button" aria-pressed={c === chapter} onClick={() => { setCh(i); top.current && top.current.scrollIntoView({ block: "start", behavior: "smooth" }); }}>
+                        <button key={i} type="button" aria-pressed={c === chapter} className={explain ? "ex" : ""}
+                          onClick={() => { setCh(i); top.current && top.current.scrollIntoView({ block: "start", behavior: "smooth" }); }}>
                           <em className="num">{chNum(c.name, i)}</em>
-                          <span>{c.name ? chLabel(c.name) : short(topic.title)}</span>
-                          {low && <s title="רק גיוון נמוך היום" />}
-                          {n.picked + n.own > 0 && <i className="num">{n.picked + n.own}</i>}
+                          <span>{c.name ? chLabel(c.name) : short(topic.title)}{explain && <small>הסבר בלבד</small>}</span>
+                          {low && !explain && <s title="היום רק גיוון נמוך" />}
+                          {p.all > 0 && <b className={"num" + (p.done === p.all ? " full" : "")} title={`הוחלט על ${p.done} מתוך ${p.all}`}>{p.done}/{p.all}</b>}
                         </button>
                       );
                     })}
@@ -212,12 +223,26 @@ export default function QTypes() {
 
                   <div className="qt-main" key={topic.slug + "|" + ch}>
                     <header className="qt-chhead">
-                      <small>{short(topic.title)}</small>
-                      <h2>{chapter.name || short(topic.title)}</h2>
+                      <div>
+                        <small>{short(topic.title)}</small>
+                        <h2>{chapter.name || short(topic.title)}</h2>
+                      </div>
+                      {chapter.kind !== "explain" && (
+                        <button type="button" className={"qt-filter" + (openOnly ? " on" : "")} aria-pressed={openOnly} onClick={() => setOpenOnly((v) => !v)}>
+                          {openOnly ? <EyeSlash size={16} /> : <Eye size={16} />}{openOnly ? "רק מה שעוד לא הוחלט" : "הכול מוצג"}
+                        </button>
+                      )}
                     </header>
-                    {chapter.subs.map((s, si) => (
-                      <Sub key={si} topic={topic} chapter={chapter} sub={s} single={chapter.subs.length === 1}
-                        marks={marks} ideas={ideaBy[subKey(topic.slug, chapter.name, s.name)] || []}
+
+                    {chapter.kind === "explain" ? (
+                      <section className="qt-sub qt-explain card-in">
+                        <p className="qt-quiet"><BookOpenText size={18} />פרק הסבר בלבד. אין בו תרגול, לכן אין כאן הצעות.</p>
+                        {chapter.note && <p className="qt-quiet sm"><M t={chapter.note} /></p>}
+                        <Ideas list={ideaBy[subKey(topic.slug, chapter.name, "")] || []} onAdd={(b) => newIdea(topic.slug, chapter.name, "", b)} onSet={changeIdea} onDel={dropIdea} />
+                      </section>
+                    ) : chapter.subs.map((s, si) => (
+                      <Sub key={si} topic={topic} chapter={chapter} sub={s} single={chapter.subs.length === 1} tools={data.tools}
+                        marks={marks} openOnly={openOnly} ideas={ideaBy[subKey(topic.slug, chapter.name, s.name)] || []}
                         onMark={mark} onIdea={newIdea} onIdeaSet={changeIdea} onIdeaDel={dropIdea} />
                     ))}
                   </div>
@@ -231,45 +256,79 @@ export default function QTypes() {
   );
 }
 
-function Sub({ topic, chapter, sub, single, marks, ideas, onMark, onIdea, onIdeaSet, onIdeaDel }) {
+function Sub({ topic, chapter, sub, single, tools, marks, openOnly, ideas, onMark, onIdea, onIdeaSet, onIdeaDel }) {
+  const classic = sub.suggestions.filter((g) => g.group !== "modern");
+  const modern = sub.suggestions.filter((g) => g.group === "modern");
+  const shown = (list) => (openOnly ? list.filter((g) => !decisionOf(marks && marks[g.id])) : list);
+  const tabs = asList(sub.tabs).filter((x) => x && x !== sub.name);
+  const href = `/topics/${topic.slug}${chapter.name ? `?ch=${encodeURIComponent(chapter.name)}` : ""}`;
   return (
     <section className="qt-sub card-in">
-      {!single && <h3 className="qt-subh">{sub.name || "כל הפרק"}</h3>}
+      <header className="qt-subhd">
+        {!single || sub.name ? <h3 className="qt-subh">{sub.name || "כל הפרק"}</h3> : <span />}
+        <span className="qt-subm">
+          {sub.checked && <span className="qt-stamp"><SealCheck size={15} weight="fill" />נבדק מול הקוד · {fmtDate(sub.checked)}</span>}
+          <a className="qt-open" href={href} target="_blank" rel="noreferrer">לפרק באתר<ArrowSquareOut size={14} /></a>
+        </span>
+      </header>
+      {tabs.length > 0 && <p className="qt-tabs">כולל את הלשוניות: {tabs.join(" · ")}</p>}
+      {asList(sub.skipped).length > 0 && <p className="qt-quiet sm"><BookOpenText size={15} />{asList(sub.skipped).join(" · ")}: הסבר בלבד, בלי שאלות.</p>}
 
       <div className="qt-now">
         <div className="qt-lbl">היום יש כאן<span className="num">{sub.existing.length}</span></div>
-        {sub.existing.length === 0 ? <p className="qt-none">אין כאן שאלות היום (רק הסבר).</p> : (
-          <ul>
-            {sub.existing.map((e, i) => (
-              <li key={i} className={"lv-" + (e.level || "mid")}>
-                <span className="qt-dot" title={LEVEL[e.level] || ""} />
-                <div>
-                  <b>{e.type}</b>
-                  <p><Mixed text={e.desc} /></p>
-                  <div className="qt-tags">
-                    <span>{e.source === "fixed" ? `רשימה קבועה${e.count ? ` · ${e.count} שאלות` : ""}` : `מספרים אקראיים${e.count ? ` · כ-${e.count} שונות` : ""}`}</span>
-                    {e.answer && <span>{e.answer}</span>}
-                    <span className="lv">{LEVEL[e.level] || ""}</span>
-                  </div>
+        <ul>
+          {sub.existing.map((e, i) => (
+            <li key={i} className={"lv-" + (e.level || "mid")}>
+              <span className="qt-dot" title={LEVEL[e.level] || ""} />
+              <div>
+                <b><M t={e.type} /></b>
+                {e.desc && <p><M t={e.desc} /></p>}
+                <div className="qt-tags">
+                  <span>{e.source === "fixed" ? `רשימה קבועה${e.count ? ` · ${e.count} שאלות` : ""}` : `מספרים אקראיים${e.templates ? ` · ${e.templates} תבניות` : ""}${e.count ? ` · כ-${e.count} שונות` : ""}`}</span>
+                  {asList(e.answer).map((x) => <span key={x}>{ANSWER[x] || x}</span>)}
+                  <span className="lv">{LEVEL[e.level] || ""}</span>
                 </div>
-              </li>
-            ))}
-          </ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+        {asList(sub.hidden).length > 0 && <p className="qt-hidden">כבר בנוי במודול הנסתר: {asList(sub.hidden).join(" · ")}</p>}
+        {asList(sub.fixes).length > 0 && (
+          <div className="qt-fixes">
+            <div className="qt-lbl"><Wrench size={14} />תיקוני מאגר (לא סוג חדש, שיפור של הקיים)</div>
+            <ul>{asList(sub.fixes).map((f, i) => <li key={i}><M t={f} /></li>)}</ul>
+          </div>
         )}
       </div>
 
-      <div className="qt-lbl new"><Sparkle size={15} weight="fill" />הצעות לסוגי שאלות חדשים</div>
-      <div className="qt-sugs">
-        {sub.suggestions.map((g) => <Suggestion key={g.id} g={g} m={marks && marks[g.id]} onMark={onMark} />)}
-      </div>
+      <Group kind="classic" title="רעיונות קלאסיים" sub="אפשר לתת גם על דף: סוגרות פער מהמבחן או טעות נפוצה"
+        all={classic} list={shown(classic)} marks={marks} tools={tools} onMark={onMark} />
+      <Group kind="modern" title="חדש: רעיונות למחשב" sub="משתמשים במה שרק מחשב יודע: גרירה, מחוונים, גילוי, משוב מיידי"
+        all={modern} list={shown(modern)} marks={marks} tools={tools} onMark={onMark} />
 
       <Ideas list={ideas} onAdd={(b) => onIdea(topic.slug, chapter.name, sub.name, b)} onSet={onIdeaSet} onDel={onIdeaDel} />
     </section>
   );
 }
 
-function Suggestion({ g, m, onMark }) {
-  const picked = !!(m && m.picked);
+function Group({ kind, title, sub, all, list, marks, tools, onMark }) {
+  if (!all.length) return null;
+  return (
+    <div className={"qt-grp g-" + kind}>
+      <div className="qt-grph">
+        {kind === "modern" ? <CursorClick size={17} weight="duotone" /> : <Sparkle size={16} weight="fill" />}
+        <b>{title}</b><span>{sub}</span>
+      </div>
+      {list.length > 0
+        ? <div className="qt-sugs">{list.map((g) => <Suggestion key={g.id} g={g} m={marks && marks[g.id]} tools={tools} onMark={onMark} />)}</div>
+        : <p className="qt-quiet sm">כל ההצעות כאן כבר הוחלטו.</p>}
+    </div>
+  );
+}
+
+function Suggestion({ g, m, tools, onMark }) {
+  const d = decisionOf(m);
+  const modern = g.group === "modern";
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState((m && m.note) || "");
   const [state, setState] = useState("");   // "" | "saving" | "saved"
@@ -288,32 +347,51 @@ function Suggestion({ g, m, onMark }) {
     const ok = await onMark(g.id, { note: note.trim() });
     setState(ok ? "saved" : "");
   }
+  const ex = g.example && typeof g.example === "object" && !Array.isArray(g.example) ? g.example : { q: asList(g.example), a: [] };
   return (
-    <article className={"qt-sug" + (picked ? " on" : "")}>
+    <article className={"qt-sug" + (modern ? " mod" : "") + (d ? " d-" + d : "")}>
       <div className="qt-sug-top">
         <span className={"qt-kind k-" + g.kind}>{KIND[g.kind] || g.kind}</span>
+        {STATUS[g.status] && <span className={"qt-st s-" + g.status}>{STATUS[g.status]}</span>}
         <span className="qt-eff">{EFFORT[g.effort] || ""}</span>
       </div>
-      <h4><Mixed text={g.title} /></h4>
-      <p className="qt-what"><Mixed text={g.what} /></p>
-      {g.example && <div className="qt-ex"><small>דוגמה</small><Lines text={g.example} /></div>}
-      {g.why && <p className="qt-why"><Lightbulb size={15} weight="duotone" /><span><Mixed text={g.why} /></span></p>}
-      {g.answer && <p className="qt-ans">התלמיד עונה: {g.answer}</p>}
+      {modern && g.interaction && (
+        <div className="qt-int"><CursorClick size={15} weight="bold" /><span><M t={g.interaction} /></span></div>
+      )}
+      <h4><M t={g.title} /></h4>
+      <p className="qt-what"><M t={g.what} /></p>
+      {(asList(ex.q).length > 0 || asList(ex.a).length > 0) && (
+        <div className="qt-ex">
+          {asList(ex.q).length > 0 && <div><small>השאלה</small>{asList(ex.q).map((l, i) => <span key={i} className="qt-ln"><M t={l} /></span>)}</div>}
+          {asList(ex.a).length > 0 && <div className="a"><small>התשובה</small>{asList(ex.a).map((l, i) => <span key={i} className="qt-ln"><M t={l} /></span>)}</div>}
+        </div>
+      )}
+      {g.why && <p className="qt-why"><Lightbulb size={15} weight="duotone" /><span><M t={g.why} /></span></p>}
+      <div className="qt-meta">
+        {asList(g.answer).map((x) => <span key={x}>{ANSWER[x] || x}</span>)}
+        {g.tool && <span className={"tool" + (g.tool_exists ? " has" : "")} title={g.tool_exists ? "הכלי כבר קיים באתר" : "צריך לבנות את הכלי"}>
+          <Wrench size={12} />{toolName(g.tool, tools)} · {g.tool_exists ? "קיים" : "לבנות"}</span>}
+      </div>
+      {g.flag && <p className="qt-flag"><Flag size={14} weight="fill" /><span><b>לסולימאן:</b> <M t={g.flag} /></span></p>}
 
       {(open || saved) && (
         <div className="qt-note">
           <textarea value={note} rows={2} dir="auto" placeholder="שינוי להצעה או הערה לקלוד…"
             onChange={(e) => { setNote(e.target.value); setState(""); }} onFocus={() => setOpen(true)} onBlur={() => { saveNote(); setOpen(false); }} />
-          <small>{state === "saving" ? "שומר…" : state === "saved" ? "נשמר ✓" : saved && m ? `${m.author || ""} · ${ago(m.updated_at)}` : "נשמר כשיוצאים מהתיבה"}</small>
+          <small>{state === "saving" ? "שומר…" : state === "saved" ? "נשמר ✓" : saved && m ? `${m.author || ""} · ${ago(m.updated_at)}` : "נשמר לבד בזמן הכתיבה"}</small>
         </div>
       )}
 
       <div className="qt-act">
-        <button type="button" className={"qt-pick" + (picked ? " on" : "")} aria-pressed={picked} onClick={() => onMark(g.id, { picked: !picked })}>
-          <span className="qt-check"><Check size={14} weight="bold" /></span>{picked ? "נבחר לבנייה" : "לבנות את זה"}
-        </button>
-        {!open && !saved && <button type="button" className="qt-notebtn" onClick={() => setOpen(true)}><NotePencil size={16} />הערה / שינוי</button>}
-        {picked && m && m.author && <span className="qt-by">{m.author}</span>}
+        <div className="qt-dec" role="group" aria-label="החלטה">
+          {DECIDE.map(([k, l, Icon]) => (
+            <button key={k} type="button" className={"dk-" + k} aria-pressed={d === k} onClick={() => onMark(g.id, { decision: d === k ? null : k })}>
+              <Icon size={14} weight="bold" />{l}
+            </button>
+          ))}
+        </div>
+        {!open && !saved && <button type="button" className="qt-notebtn" onClick={() => setOpen(true)}><NotePencil size={16} />הערה</button>}
+        {d && m && m.author && <span className="qt-by">{m.author}</span>}
       </div>
     </article>
   );
@@ -347,8 +425,8 @@ function Ideas({ list, onAdd, onSet, onDel }) {
             </div>
           ) : (
             <div className="qt-idea-b">
-              <Lines text={i.body} />
-              <small>{i.author} · {ago(i.created_at)}{i.picked ? " · נבחר לבנייה" : ""}</small>
+              <p dir="auto">{i.body}</p>
+              <small>{i.author} · {ago(i.created_at)}{i.picked ? " · לבנות" : ""}</small>
             </div>
           )}
           {!(edit && edit.id === i.id) && (
@@ -368,35 +446,93 @@ function Ideas({ list, onAdd, onSet, onDel }) {
   );
 }
 
-/* everything the team picked, commented on or added, grouped by topic: what Claude reads on "check" */
+/* every tool the suggestions need, with how many suggestions it unlocks: build 3–4 tools, not 1,000 cards */
+function Tools({ data, marks, onOpen }) {
+  const rows = useMemo(() => {
+    const m = {};
+    for (const t of data.topics) t.chapters.forEach((c, ci) => (c.subs || []).forEach((s) => s.suggestions.forEach((g) => {
+      if (!g.tool) return;
+      const r = (m[g.tool] ||= { key: g.tool, exists: false, n: 0, build: 0, topics: {} });
+      r.n++; if (g.tool_exists) r.exists = true;
+      if (decisionOf(marks[g.id]) === "build") r.build++;
+      const tt = (r.topics[t.slug] ||= { t, ci, n: 0 }); tt.n++;
+    })));
+    return Object.values(m).sort((a, b) => (a.exists - b.exists) || (b.n - a.n));
+  }, [data, marks]);
+  if (!rows.length) return <div className="empty"><Wrench size={28} /><b>אין עוד כלים במפה</b></div>;
+  return (
+    <div className="qt-tools">
+      <p className="qt-rule"><b>כלל פשוט:</b> בונים כלי אחד, ונפתחות לבנייה כל ההצעות שמשתמשות בו. הכלים שצריך לבנות מופיעים קודם, מהכלי שפותח הכי הרבה הצעות.</p>
+      {rows.map((r) => (
+        <section key={r.key} className={"qt-tool card-in" + (r.exists ? " has" : "")}>
+          <div className="qt-tool-h">
+            <b>{toolName(r.key, data.tools)}</b>
+            <span className={"qt-st " + (r.exists ? "s-has" : "s-new")}>{r.exists ? "קיים באתר" : "צריך לבנות"}</span>
+            <span className="qt-tool-n">{r.n === 1 ? "הצעה אחת" : <><b className="num">{r.n}</b> הצעות</>}{r.build ? ` · ${r.build} סומנו לבנייה` : ""}</span>
+          </div>
+          {data.tools && data.tools[r.key] && <p className="qt-tool-d"><M t={data.tools[r.key]} /></p>}
+          <div className="qt-tool-t">
+            {Object.values(r.topics).sort((a, b) => b.n - a.n).map(({ t, ci, n }) => (
+              <button key={t.slug} type="button" onClick={() => onOpen(t.grades[0], t.slug, ci)}>{short(t.title)}<i className="num">{n}</i></button>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/* everything the team decided, commented on or added, grouped by topic: what Claude reads on "check" */
 function Picked({ data, marks, ideas, onOpen }) {
+  const rank = (r) => (r.d ? { build: 0, later: 1, no: 2 }[r.d] : r.idea ? (r.idea.picked ? 0 : 1.5) : 3);
+  const seen = new Set();
   const groups = [];
   for (const t of data.topics) {
     const rows = [];
-    t.chapters.forEach((c, ci) => c.subs.forEach((s) => {
-      for (const g of s.suggestions) { const m = marks[g.id]; if (m && (m.picked || m.note)) rows.push({ ci, c, s, g, m }); }
-      for (const i of ideas.filter((x) => x.topic === t.slug && x.chapter === c.name && x.sub === s.name)) rows.push({ ci, c, s, idea: i });
-    }));
+    t.chapters.forEach((c, ci) => {
+      for (const i of ideas.filter((x) => x.topic === t.slug && x.chapter === c.name && !x.sub)) rows.push({ ci, c, s: { name: "" }, idea: i });
+      (c.subs || []).forEach((s) => {
+        for (const g of s.suggestions) {
+          seen.add(g.id);
+          const m = marks[g.id]; const d = decisionOf(m);
+          if (m && (d || m.note)) rows.push({ ci, c, s, g, m, d });
+        }
+        if (s.name) for (const i of ideas.filter((x) => x.topic === t.slug && x.chapter === c.name && x.sub === s.name)) rows.push({ ci, c, s, idea: i });
+      });
+    });
+    rows.sort((x, y) => rank(x) - rank(y));
     if (rows.length) groups.push({ t, rows });
   }
-  if (!groups.length) return <div className="empty"><ListChecks size={28} /><b>עוד לא סימנתם כלום</b>במפת השאלות: לחצו "לבנות את זה" על הצעה, או כתבו רעיון משלכם.</div>;
+  const orphans = Object.values(marks).filter((m) => !seen.has(m.sid) && (decisionOf(m) || m.note));
+  if (!groups.length && !orphans.length) return <div className="empty"><ListChecks size={28} /><b>עוד לא החלטתם כלום</b>במפת השאלות: לחצו "לבנות", "לא עכשיו" או "לא" על הצעה, או כתבו רעיון משלכם.</div>;
   return (
     <div className="qt-picked">
       {groups.map(({ t, rows }) => (
         <section key={t.slug} className="qt-pg card-in">
           <h3>{short(t.title)} <small>כיתה {t.grades.map((g) => (GRADES.find((x) => x[0] === g) || [, g])[1]).join("–")}</small></h3>
           {rows.map((r, k) => (
-            <button key={k} type="button" className={"qt-prow" + ((r.m && r.m.picked) || (r.idea && r.idea.picked) ? " on" : "")} onClick={() => onOpen(t.grades[0], t.slug, r.ci)}>
-              <span className="qt-where">{chLabel(r.c.name) || short(t.title)}{r.s.name ? ` · ${r.s.name}` : ""}</span>
+            <button key={k} type="button" className={"qt-prow" + (r.d ? " d-" + r.d : r.idea && r.idea.picked ? " d-build" : "")} onClick={() => onOpen(t.grades[0], t.slug, r.ci)}>
+              <span className="qt-where">{chLabel(r.c.name) || short(t.title)}{r.s.name ? ` · ${r.s.name}` : ""}{r.g ? ` · ${r.g.group === "modern" ? "למחשב" : "קלאסי"}` : ""}</span>
               {r.g ? (
-                <span className="qt-what2"><b>{r.g.title}</b>{r.m.picked ? <em className="ok">לבנות</em> : <em>רק הערה</em>}{r.m.note && <span className="qt-pnote">„{r.m.note}"</span>}</span>
+                <span className="qt-what2"><b><M t={r.g.title} /></b><em className={r.d ? "d-" + r.d : ""}>{r.d ? DLABEL[r.d] : "רק הערה"}</em>{r.m.note && <span className="qt-pnote" dir="auto">„{r.m.note}"</span>}</span>
               ) : (
-                <span className="qt-what2"><b>רעיון של {r.idea.author}</b>{r.idea.picked ? <em className="ok">לבנות</em> : <em>רעיון</em>}<span className="qt-pnote">{r.idea.body}</span></span>
+                <span className="qt-what2"><b>רעיון של {r.idea.author}</b><em className={r.idea.picked ? "d-build" : ""}>{r.idea.picked ? "לבנות" : "רעיון"}</em><span className="qt-pnote" dir="auto">{r.idea.body}</span></span>
               )}
             </button>
           ))}
         </section>
       ))}
+      {orphans.length > 0 && (
+        <section className="qt-pg card-in">
+          <h3>החלטות על הצעות שהוחלפו <small>ההצעה כבר לא במפה, ההחלטה נשמרה</small></h3>
+          {orphans.map((m) => (
+            <div key={m.sid} className={"qt-prow" + (decisionOf(m) ? " d-" + decisionOf(m) : "")}>
+              <span className="qt-where">{m.sid}</span>
+              <span className="qt-what2"><em className={decisionOf(m) ? "d-" + decisionOf(m) : ""}>{DLABEL[decisionOf(m)] || "רק הערה"}</em>{m.note && <span className="qt-pnote" dir="auto">„{m.note}"</span>}</span>
+            </div>
+          ))}
+        </section>
+      )}
     </div>
   );
 }
