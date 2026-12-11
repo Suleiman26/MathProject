@@ -224,6 +224,20 @@
    ],
    "level": "medium",
    "ref": "src/topics/powers-roots/HiddenBase.jsx, hidden-base.js"
+  },
+  {
+   "id": "sy-1-2-d",
+   "date": "2026-12-12",
+   "tab": "תרגול נוסף › שני מאזניים",
+   "href": "/topics/systems?sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=sy-1-2-d",
+   "type": "שני מאזניים",
+   "desc": "שני מאזניים מאוזנים עם פירות ומשקולות: מוציאים משני הצדדים את מה שיש במאזניים ב, רואים כמה גרם נשאר, ומוצאים את המשקל של כל פרי.",
+   "answer": [
+    "tap-drag",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/systems/Balances.jsx, two-balances.js"
   }
  ]
 }
