@@ -8,10 +8,12 @@ import CHAPTERS from './chapters';
 import ModuleApp from '../new/Module';
 import MoreTab from '../../components/MoreTab';
 import GuessTable from './GuessTable';
+import MethodPick from './MethodPick';
 
 /* the chapter's extra question types, in the order of their chips (a new type = one more line) */
 const MORE = [
   { id: 'sy-1-1-a', label: 'ניחוש בטבלה', Comp: GuessTable },
+  { id: 'sy-1-1-c', label: 'איזו שיטה מתאימה?', Comp: MethodPick },
 ];
 
 function More() {

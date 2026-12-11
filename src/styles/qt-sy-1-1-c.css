@@ -1,0 +1,135 @@
+/* "איזו שיטה מתאימה?" (qtypes sy-1-1-c), topic "מערכת משוואות": src/topics/systems/MethodPick.jsx.
+   Imported by that component only. Prefix smc-. Every rule is scoped to the systems page.
+   Step 1: two system panels (side by side from 640px, else stacked), each with two method buttons;
+   after a tap the reason lights up in the equations (soft tint + 1px ring; nothing glows before a tap).
+   Step 2: the chosen system again, x and y boxes, check. */
+@layer page {
+  html[data-page="systems"] #root .smc-ask { margin: 0; }
+  html[data-page="systems"] #root .smc-card { scroll-margin-top: 76px; }
+  /* a long tag + the counter: the counter goes under the tag rather than squeezing it onto two lines */
+  html[data-page="systems"] #root .smc-card .nw-top { flex-wrap: wrap; row-gap: 6px; }
+  html[data-page="systems"] #root .smc-card .nw-tag { white-space: nowrap; }
+  html[data-page="systems"] #root .smc-steps { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 16px; }
+  html[data-page="systems"] #root .smc-step { margin: 0; }
+  html[data-page="systems"] #root .smc-step.smc-shown { background: var(--surface-2); border-inline-start-color: var(--line-strong); box-shadow: var(--sh-1); }
+
+  /* the step's line: a small "שלב n" chip + its name */
+  html[data-page="systems"] #root .smc-label {
+    display: block; width: auto; max-width: none; margin: 0 0 14px; padding: 0;
+    border-radius: 0; background: none;
+    color: var(--ink); font-size: var(--q-ask); font-weight: 600; line-height: 1.55; text-wrap: pretty;
+  }
+  html[data-page="systems"] #root .smc-sn {
+    display: inline-flex; align-items: center; gap: 4px; margin-inline-end: 4px; padding: 2px 10px;
+    border-radius: var(--r-pill); background: var(--a-50); color: var(--a-800);
+    font-size: .8em; font-weight: 700; line-height: 1.5; vertical-align: .08em; white-space: nowrap;
+  }
+  html[data-page="systems"] #root .smc-step.done .smc-sn { background: var(--ok-100); color: var(--ok-800); }
+  html[data-page="systems"] #root .smc-step.done > .smc-label { color: var(--ok-900); }
+
+  /* ── step 1: the two systems ── */
+  html[data-page="systems"] #root .smc-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  @media (min-width: 640px) {
+    html[data-page="systems"] #root .smc-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  }
+  html[data-page="systems"] #root .smc-panel {
+    container-type: inline-size;
+    display: flex; flex-direction: column; gap: 12px; min-width: 0;
+    padding: 14px 14px 16px; border-radius: 18px; box-sizing: border-box;
+    background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);
+    transition: box-shadow 200ms ease-out, background-color 200ms ease-out;
+  }
+  html[data-page="systems"] #root .smc-step.done .smc-panel { background: rgb(255 255 255 / .7); box-shadow: inset 0 0 0 1px var(--ok-200); }
+  html[data-page="systems"] #root .smc-name {
+    align-self: flex-start; padding: 3px 12px; border-radius: var(--r-pill);
+    background: var(--a-50); color: var(--a-800); font-size: .85rem; font-weight: 700; line-height: 1.4;
+  }
+
+  /* a system: two equations, aligned on "=" (left side | = | right side), left to right */
+  html[data-page="systems"] #root .smc-sys {
+    display: grid; grid-template-columns: max-content max-content max-content; justify-content: center;
+    row-gap: 8px; column-gap: 10px; align-items: center;
+    padding: 14px 10px; border-radius: 14px; background: color-mix(in srgb, var(--a-50) 70%, #fff);
+    font-size: clamp(1.15rem, 4.8vw, 1.4rem); font-weight: 600; color: var(--ink);
+  }
+  html[data-page="systems"] #root .smc-line { display: contents; }
+  html[data-page="systems"] #root .smc-l { justify-self: end; display: inline-flex; gap: 6px; align-items: center; }
+  html[data-page="systems"] #root .smc-r { justify-self: start; display: inline-flex; gap: 6px; align-items: center; }
+  html[data-page="systems"] #root .smc-t { white-space: nowrap; padding: 1px 5px; margin: 0 -5px; border-radius: 8px; transition: background-color 260ms ease-out, box-shadow 260ms ease-out, color 260ms ease-out; }
+  html[data-page="systems"] #root .smc-t.is-hl {
+    background: color-mix(in srgb, var(--a-200) 55%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--a-500) 55%, transparent);
+    color: var(--a-900);
+  }
+  /* the isolated equation: "V" and "=" light up as one run (outer ring only, no seam between them) */
+  html[data-page="systems"] #root .smc-l:has(> .smc-t.is-hl:only-child) { margin-inline-end: -10px; }
+  html[data-page="systems"] #root .smc-l > .smc-t.is-hl:only-child {
+    margin-inline-end: 0; padding-inline-end: 10px; border-radius: 8px 0 0 8px;
+    box-shadow: inset 1px 0 0 color-mix(in srgb, var(--a-500) 55%, transparent), inset 0 1px 0 color-mix(in srgb, var(--a-500) 55%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--a-500) 55%, transparent);
+  }
+  html[data-page="systems"] #root .smc-eq.is-hl {
+    margin-inline-start: 0; border-radius: 0 8px 8px 0;
+    box-shadow: inset -1px 0 0 color-mix(in srgb, var(--a-500) 55%, transparent), inset 0 1px 0 color-mix(in srgb, var(--a-500) 55%, transparent), inset 0 -1px 0 color-mix(in srgb, var(--a-500) 55%, transparent);
+  }
+
+  /* the two method buttons */
+  html[data-page="systems"] #root .smc-btns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  @container (max-width: 250px) {
+    html[data-page="systems"] #root .smc-btns { grid-template-columns: minmax(0, 1fr); }
+  }
+  html[data-page="systems"] #root .smc-btn { margin: 0; min-width: 0; min-height: 50px; padding: 10px 8px; white-space: normal; text-wrap: balance; font-size: 1rem; }
+  html[data-page="systems"] #root .smc-btn:disabled { cursor: default; opacity: 1; }
+  html[data-page="systems"] #root .smc-btn.smc-off { background: var(--surface-2); border-color: var(--line); color: var(--ink-3); box-shadow: none; }
+  /* a wrong pick: the fitting method gets an outline (never the "correct" fill) */
+  html[data-page="systems"] #root .smc-btn.smc-truth { background: var(--surface); border: 2px dashed var(--ok-500); color: var(--ok-800); box-shadow: none; }
+
+  /* the reason under the buttons */
+  html[data-page="systems"] #root .smc-why:not(.fb) {
+    margin: 0; padding: 0 4px; color: var(--ok-900); font-size: .98rem; font-weight: 500; line-height: 1.7; text-wrap: pretty;
+    animation: smc-in 240ms var(--ease-out, ease-out) backwards;
+  }
+  html[data-page="systems"] #root .smc-why .nw-m { color: inherit; font-weight: 700; }
+  html[data-page="systems"] #root .smc-why.fb { margin: 0; width: auto; font-size: .98rem; font-weight: 600; line-height: 1.7; }
+  html[data-page="systems"] #root .smc-why.fb .nw-m { color: inherit; }
+
+  /* ── step 2 ── */
+  html[data-page="systems"] #root .smc-do { margin: -4px 0 12px; font-size: 1.02rem; font-weight: 600; color: var(--a-900); line-height: 1.6; }
+  html[data-page="systems"] #root .smc-again { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  html[data-page="systems"] #root .smc-again .smc-name { align-self: center; }
+  html[data-page="systems"] #root .smc-again .smc-sys { width: 100%; max-width: 420px; box-sizing: border-box; background: var(--surface-2); }
+  html[data-page="systems"] #root .smc-step.done .smc-again .smc-sys { background: rgb(255 255 255 / .7); }
+  html[data-page="systems"] #root .smc-scope { margin-top: 14px; }
+  html[data-page="systems"] #root .smc-xy {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; direction: ltr;
+    max-width: 420px; margin-inline: auto; padding: 12px 10px; box-sizing: border-box; border-radius: 14px;
+    background: color-mix(in srgb, var(--a-50) 75%, #fff); font-size: clamp(1.2rem, 5.4vw, 1.5rem);
+  }
+  html[data-page="systems"] #root .smc-step.done .smc-xy { background: rgb(255 255 255 / .7); }
+  html[data-page="systems"] #root .smc-grp { gap: 8px; flex-wrap: nowrap; }
+  html[data-page="systems"] #root .smc-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+  html[data-page="systems"] #root .smc-check { flex: 1 1 110px; max-width: 300px; min-height: 52px; }
+  html[data-page="systems"] #root .smc-show {
+    flex: 0 1 auto; min-height: 52px; padding: 8px 14px; border-radius: var(--r-pill);
+    border: 1.5px solid var(--line-strong); background: var(--surface); box-shadow: none;
+    color: var(--ink-2); font-size: .9rem; font-weight: 600; white-space: nowrap;
+  }
+  html[data-page="systems"] #root .smc-step :is(.smc-fb, .smc-warn) { margin-top: 14px; }
+  html[data-page="systems"] #root .smc-warn { text-align: center; border-radius: 14px; font-weight: 600; line-height: 1.5; }
+  html[data-page="systems"] #root .smc-fb .nw-m { color: inherit; }
+
+  /* ── the end ── */
+  html[data-page="systems"] #root .smc-banner { padding: 22px 18px 20px; }
+  html[data-page="systems"] #root .smc-win { font-size: 1.2rem; font-weight: 800; line-height: 1.45; }
+  html[data-page="systems"] #root .smc-banner .smc-sol { margin-top: 14px; }
+  html[data-page="systems"] #root .smc-end { margin-bottom: 16px; }
+  html[data-page="systems"] #root .smc-end-t { font-size: 1.08rem; font-weight: 700; color: var(--ink); line-height: 1.6; text-align: center; text-wrap: pretty; }
+  html[data-page="systems"] #root .smc-end-t .nw-m { color: var(--a-900); }
+  html[data-page="systems"] #root .smc-go { margin-top: 16px; }
+  html[data-page="systems"] #root .smc-go .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="systems"] #root .smc-skip { margin-top: 0; }
+
+  @keyframes smc-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="systems"] #root :is(.smc-why, .smc-t) { animation: none !important; transition: none !important; }
+  }
+}
