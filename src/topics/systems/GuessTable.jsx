@@ -12,7 +12,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-sy-1-1-a.css';
 import { Rich, M } from '../new/rich';
-import { ROWS, makeDeck, checkRows, checkPick, rowCalc, endLines } from './guess-table';
+import { ROWS, makeDeck, checkRows, checkPick, rowCalc, endLines, cars, bikes } from './guess-table';
 
 const BOX = { type: 'text', dir: 'ltr', autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellCheck: false };
 const fine = () => { try { return window.matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };
@@ -78,11 +78,25 @@ export default function GuessTable() {
     if (res.ok) { setMsg(null); setTries(0); setStep(1); return; }
     setTries((n) => n + 1);
     say('err', res.msg);
-    // the first wrong box gets the cursor (on a computer, or when the site keypad is open: its box may be
-    // a right one that is locked now); a phone without the keypad keeps its keyboard closed
+    // on a computer the first wrong box gets the cursor; on a phone with the site keypad open the keypad
+    // closes and the message scrolls into view (it would sit under the keypad, advisor); the student taps a red box
     const el = inputs.current[res.at];
     const kp = document.documentElement.classList.contains('kp-open');
-    if (el && (fine() || kp)) setTimeout(() => { try { el.focus({ preventScroll: true }); if (fine()) el.select(); } catch (e) {} }, 0);
+    if (el && fine()) setTimeout(() => { try { el.focus({ preventScroll: true }); el.select(); } catch (e) {} }, 0);
+    else if (kp) {
+      try { document.activeElement?.blur(); } catch (e) {}
+      // after the render: scroll so the message (and "הצגת התשובה" once it shows) end above the keypad
+      setTimeout(() => {
+        const card = cards.current[0];
+        const last = card?.querySelector('.sgt-show-row') || card?.querySelector('.sgt-fb');
+        const pad = document.querySelector('.kp');
+        if (!last) return;
+        const top = pad ? pad.getBoundingClientRect().top : innerHeight;
+        const over = last.getBoundingClientRect().bottom + 12 - top;
+        if (over > 0) scrollBy({ top: over, behavior: 'smooth' });
+        else last.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }, 50);
+    }
   }
   function choose(i) {
     if (step !== 1 || wrong.includes(i)) return;
@@ -132,7 +146,7 @@ export default function GuessTable() {
     ? <div className="sgt-show-row"><button type="button" className="btn sgt-show" onClick={reveal}>הצגת התשובה</button></div>
     : null);
   const onKey = (e) => { if (e.key === 'Enter') { e.preventDefault(); verify(); } };
-  const pairName = (i) => (q.fam === 'f5' ? `${q.given[i]} מכוניות ו-${q.right[i]} אופנועים` : `הזוג ${q.given[i]} ו-${q.right[i]}`);
+  const pairName = (i) => (q.fam === 'f5' ? `${cars(q.given[i])} ${bikes(q.right[i])}` : `הזוג ${q.given[i]} ו-${q.right[i]}`);
 
   const calc = (i) => {
     const yes = pick === i, no = wrong.includes(i);

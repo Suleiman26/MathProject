@@ -225,6 +225,10 @@ export function rowCalc(q, i) {
   }
 }
 
+// one vehicle reads "מכונית אחת" / "ואופנוע אחד" (advisor)
+export const cars = (n) => (n === 1 ? 'מכונית אחת' : `${n} מכוניות`);
+export const bikes = (n) => (n === 1 ? 'ואופנוע אחד' : `ו-${n} אופנועים`);
+
 /** Step 2: the student picked row i. → { ok, comp, msg } (msg only when wrong) */
 export function checkPick(q, i) {
   const { comp, w, target } = rowCalc(q, i);
@@ -232,7 +236,7 @@ export function checkPick(q, i) {
   if (ok) return { ok, comp };
   const g = q.given[i], t = q.right[i];
   const msg = q.fam === 'f5'
-    ? `עם ${g} מכוניות ו-${t} אופנועים יש [[${comp}]] גלגלים, ולא ${q.W}. נסו שורה אחרת.`
+    ? `עם ${cars(g)} ${bikes(t)} יש [[${comp}]] גלגלים, ולא ${q.W}. נסו שורה אחרת.`
     : `בזוג ${g} ו-${t}: [[${comp}]], ולא ${target}. נסו זוג אחר.`;
   return { ok, comp, msg };
 }

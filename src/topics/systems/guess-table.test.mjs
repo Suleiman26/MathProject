@@ -149,7 +149,7 @@ test('step 2: a wrong pick names its pair, its computation and the target', () =
       const res = checkPick(q, i), t = q.right[i], { comp, w, target } = rowCalc(q, i);
       assert.equal(res.ok, false);
       assert.notEqual(w, target);
-      if (q.fam === 'f5') assert.equal(res.msg, `עם ${g} מכוניות ו-${t} אופנועים יש [[${comp}]] גלגלים, ולא ${q.W}. נסו שורה אחרת.`);
+      if (q.fam === 'f5') assert.equal(res.msg, `עם ${g === 1 ? 'מכונית אחת' : `${g} מכוניות`} ${t === 1 ? 'ואופנוע אחד' : `ו-${t} אופנועים`} יש [[${comp}]] גלגלים, ולא ${q.W}. נסו שורה אחרת.`);
       else assert.equal(res.msg, `בזוג ${g} ו-${t}: [[${comp}]], ולא ${target}. נסו זוג אחר.`);
     });
   });
@@ -207,4 +207,19 @@ test('readNum: numbers in, sums and words out', () => {
   assert.equal(readNum('7+3'), null);
   assert.equal(readNum('abc'), null);
   assert.equal(readNum(''), null);
+});
+
+test('advisor: one vehicle reads "מכונית אחת" / "ואופנוע אחד", never "1 מכוניות" / "ו-1 אופנועים"', () => {
+  const r = seeded(7);
+  let ones = 0;
+  for (let n = 0; n < 20000; n++) {
+    const q = makePuzzle('f5', r);
+    for (let i = 0; i < ROWS; i++) {
+      const res = checkPick(q, i);
+      if (res.ok) continue;
+      assert.doesNotMatch(res.msg, /(^|\D)1 מכוניות|ו-1 אופנועים/);
+      if (q.given[i] === 1 || q.right[i] === 1) { ones++; assert.match(res.msg, /מכונית אחת|ואופנוע אחד/); }
+    }
+  }
+  assert.ok(ones > 0, 'the generator should produce a 1-vehicle row sometimes');
 });

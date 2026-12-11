@@ -59,6 +59,20 @@
    ],
    "level": "mid",
    "ref": "src/topics/equation-solver/MachineTab.jsx, machine.js"
+  },
+  {
+   "id": "sy-1-1-a",
+   "date": "2026-12-11",
+   "tab": "תרגול נוסף › ניחוש בטבלה",
+   "href": "/topics/systems?sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=sy-1-1-a",
+   "type": "ניחוש בטבלה",
+   "desc": "חידה עם שני תנאים (5 משפחות: סכום והפרש, פי כמה, הפרש וסכום, סכום ומכפלה, חניון). שלב 1: ממלאים בטבלה זוגות שמתאימים לתנאי הראשון. שלב 2: בוחרים את השורה שמתאימה גם לתנאי השני.",
+   "answer": [
+    "type-number",
+    "pick-row"
+   ],
+   "level": "easy",
+   "ref": "src/topics/systems/GuessTable.jsx, guess-table.js"
   }
  ]
 }
