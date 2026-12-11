@@ -10,10 +10,14 @@ import React, { useState } from 'react';
 import NewChapter from '../new/Mount';
 import MoreTab from '../../components/MoreTab';
 import TwoLettersTab from './TwoLettersTab';
+import RightOrNotTab from './RightOrNotTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
-  'like-terms': [{ id: 'two-letters', label: 'שתי אותיות', Comp: TwoLettersTab }],
+  'like-terms': [
+    { id: 'two-letters', label: 'שתי אותיות', Comp: TwoLettersTab },
+    { id: 'right-or-not', label: 'כינוס נכון או לא?', Comp: RightOrNotTab },
+  ],
 };
 
 const lastType = {}; // the chip chosen last in each chapter, kept while the page is open

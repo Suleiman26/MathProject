@@ -1,0 +1,70 @@
+/* "כינוס נכון או לא?" (qtypes es-2-1-b), chapter "2. כינוס איברים דומים" › "תרגול נוסף".
+   Component: src/topics/equation-solver/RightOrNotTab.jsx (imported there only). Prefix tfc-; every rule is
+   scoped to the equation-solver page. The card, tag, counter, banner, skip link and the red reason line are
+   the chapter engine's own (nw-*, fb err); this file draws the four rows and their two buttons.
+   Before a tap every row looks the same (no hint by colour, order or size); after it the row takes a soft
+   green / red tint, the chosen button its correct / wrong colour, and both buttons keep full colour. */
+@layer page {
+  html[data-page="equation-solver"] #root .tfc-rows { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+  html[data-page="equation-solver"] #root .tfc-row {
+    margin: 0; padding: 12px 14px 12px 12px; border-radius: 16px;
+    background: color-mix(in srgb, var(--a-50) 70%, #fff);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-100) 70%, transparent);
+    transition: background-color 220ms ease-out, box-shadow 220ms ease-out;
+  }
+  html[data-page="equation-solver"] #root .tfc-row.is-right { background: color-mix(in srgb, var(--ok-50) 75%, #fff); box-shadow: inset 0 0 0 1px var(--ok-100); }
+  html[data-page="equation-solver"] #root .tfc-row.is-miss { background: color-mix(in srgb, var(--bad-50) 55%, #fff); box-shadow: inset 0 0 0 1px var(--bad-100); }
+
+  /* desktop: the statement at the start, the two buttons at the end, one line */
+  html[data-page="equation-solver"] #root .tfc-line { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; }
+  html[data-page="equation-solver"] #root .tfc-st { flex: 1 1 auto; min-width: 0; text-align: start; }
+  html[data-page="equation-solver"] #root .tfc-st .nw-m { font-size: 1.4rem; line-height: 1.5; color: var(--ink); }
+  html[data-page="equation-solver"] #root .tfc-st.is-long .nw-m { font-size: 1.26rem; }
+  html[data-page="equation-solver"] #root .tfc-st.is-xlong .nw-m { font-size: 1.14rem; }
+  html[data-page="equation-solver"] #root .tfc-pair { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 224px; }
+
+  html[data-page="equation-solver"] #root .tfc-btn {
+    margin: 0; min-height: 48px; padding: 8px 10px; border-radius: 12px;
+    font-size: 1rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  html[data-page="equation-solver"] #root .tfc-btn:not(:disabled):active { transform: scale(.97); }
+  html[data-page="equation-solver"] #root .tfc-btn:disabled { opacity: 1; cursor: default; }
+  /* the button not chosen after a right answer: quiet */
+  html[data-page="equation-solver"] #root .tfc-btn.tfc-off,
+  html[data-page="equation-solver"] #root .tfc-btn.tfc-off:hover {
+    background: rgb(255 255 255 / .55); border-color: var(--line); color: var(--ink-3); box-shadow: none;
+  }
+  /* the right choice after a wrong answer: an outline only (never .correct, so it is no second "ok") */
+  html[data-page="equation-solver"] #root .tfc-btn.tfc-truth,
+  html[data-page="equation-solver"] #root .tfc-btn.tfc-truth:hover {
+    background: #fff; border: 1.5px dashed var(--ok-500); color: var(--ok-800); box-shadow: none;
+  }
+  html[data-page="equation-solver"] #root .tfc-btn:is(.correct, .wrong):hover { transform: none; }
+
+  /* the line under a row: the true collection (quiet), or the reason (the engine's red fb err) */
+  html[data-page="equation-solver"] #root .tfc-fix {
+    margin: 10px 0 2px; font-size: .98rem; font-weight: 600; line-height: 1.6; color: var(--ok-800); text-align: start;
+  }
+  html[data-page="equation-solver"] #root .tfc-fix .nw-m { color: var(--ok-900); }
+  html[data-page="equation-solver"] #root .tfc-why { width: auto; margin-inline: 0; font-size: .97rem; line-height: 1.65; text-align: start; }
+
+  /* the end of a card that was not all right */
+  html[data-page="equation-solver"] #root .tfc-end { margin: 0 0 18px; padding: 20px 16px; text-align: center; }
+  html[data-page="equation-solver"] #root .tfc-end-t { margin: 0 0 14px; font-size: 1.06rem; font-weight: 700; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+  html[data-page="equation-solver"] #root .tfc-end .btn { min-height: 48px; width: min(100%, 300px); }
+  html[data-page="equation-solver"] #root .tfc-win > div { margin-top: 2px; }
+
+  /* phones: the statement centred on its own line, the two buttons under it in equal halves */
+  @media (max-width: 560px) {
+    html[data-page="equation-solver"] #root .tfc-row { padding: 12px 10px 10px; }
+    html[data-page="equation-solver"] #root .tfc-line { flex-direction: column; align-items: stretch; gap: 8px; }
+    html[data-page="equation-solver"] #root .tfc-st { text-align: center; }
+    html[data-page="equation-solver"] #root .tfc-st .nw-m { font-size: 1.32rem; }
+    html[data-page="equation-solver"] #root .tfc-st.is-long .nw-m { font-size: clamp(1.02rem, calc((100vw - 80px) / 14.4), 1.24rem); }
+    html[data-page="equation-solver"] #root .tfc-st.is-xlong .nw-m { font-size: clamp(.98rem, calc((100vw - 80px) / 15), 1.14rem); word-spacing: -.06em; }
+    html[data-page="equation-solver"] #root .tfc-pair { width: 100%; }
+    html[data-page="equation-solver"] #root .tfc-btn { min-height: 46px; }
+    html[data-page="equation-solver"] #root .tfc-fix { text-align: center; }
+  }
+}
