@@ -6,10 +6,12 @@ import React, { useState } from 'react';
 import MoreTab from '@/components/MoreTab';
 import BaseSign from './BaseSign';
 import StoryPower from './StoryPower';
+import SpecialBases from './SpecialBases';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
   { id: 'pr-1-1-g', label: 'בניין של ארבעות', Comp: StoryPower },
+  { id: 'pr-1-2-a', label: 'בסיסים מיוחדים', Comp: SpecialBases },
 ];
 
 let lastType = null; // the chip chosen last, kept while the page is open
