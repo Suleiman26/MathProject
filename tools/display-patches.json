@@ -1305,6 +1305,60 @@
       "old": "          <div className=\"slv-grid\">\n            {solved===null&&<>\n              <div className=\"slv-left\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n              <div></div>\n              <div className=\"slv-right\"><SlvOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n            </>}\n            <div className=\"slv-left slv-zone\">{cur.left.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n            <span className=\"slv-eqsign\">=</span>\n            <div className=\"slv-right slv-zone\">{cur.right.map((t,i)=><SlvTermPill key={t.id} term={t} index={i}/>)}</div>\n          </div>\n          {opErr&&<div className=\"fb err\">{opErr}</div>}\n          {solved===null?\n            <div className=\"center\" style={{display:'flex',gap:8,justifyContent:'center'}}>\n              <button className=\"btn bg\" onClick={applyOp}>✓ אישור</button>\n              <button className=\"btn\" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>\n            </div>\n          :<>\n            <div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>\n            <div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishSolve}>המשך ›</button></div>\n          </>}\n",
       "new": "          <TriEqBox equation={cur} onSolved={r=>setSolved(r.value)}/>\n          {solved!==null&&<div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finishSolve}>המשך ›</button></div>}\n",
       "count": 1
+    },
+    {
+      "why": "angles audit: height-leg / half-apex label inside its angle, apex 90 and types-bank 90 get the right-angle square, scalene identify drawn from its sides",
+      "old": "}\n\nfunction midPt(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}\n",
+      "new": "}\n\n// angles audit (2026-12-11): the value of an angle drawn on top of a triangle (e.g. between the height AM and\n// the leg AB): on the angle's middle line, as close to V as it can be while its box stays clear of both rays\n// by `gap` (enough for a leg's equal-side tick); a narrow angle may shrink the font so the label stays within\n// maxD of V. arcR = the arc's radius, just short of the label.\nfunction halfAngleLabel(V,P1,P2,txt,size,maxD=Infinity,gap=8){\n  const u=(p)=>{const dx=p.x-V.x,dy=p.y-V.y,m=Math.hypot(dx,dy)||1;return{x:dx/m,y:dy/m};};\n  const u1=u(P1),u2=u(P2);\n  let bx=u1.x+u2.x,by=u1.y+u2.y;const bm=Math.hypot(bx,by)||1;bx/=bm;by/=bm;\n  const sinH=Math.max(Math.sin(Math.acos(Math.max(-1,Math.min(1,u1.x*u2.x+u1.y*u2.y)))/2),0.05);\n  let r;\n  for(const s of [size,size*0.88,size*0.76]){\n    const w=txt.length*s*0.6,h=s*0.95;\n    const ext=(nx,ny)=>Math.abs(nx)*w/2+Math.abs(ny)*h/2;\n    const d=Math.max((Math.max(ext(-u1.y,u1.x),ext(-u2.y,u2.x))+gap)/sinH,12+ext(bx,by)+4);\n    r={x:V.x+bx*d,y:V.y+by*d,size:s,arcR:Math.max(10,d-ext(bx,by)-4)};\n    if(d<=maxD)break;\n  }\n  return r;\n}\n\nfunction midPt(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: height-leg / half-apex label inside its angle, apex 90 and types-bank 90 get the right-angle square, scalene identify drawn from its sides",
+      "old": "}\n\n// Three small side-by-side reference triangles (acute/right/obtuse), shown\n",
+      "new": "}\n\n// angles audit (2026-12-11): the angles at A, B, C of the triangle with sides [AB, BC, AC] (law of cosines)\nfunction anglesFromSides([ab,bc,ac]){\n  const A=Math.acos((ab*ab+ac*ac-bc*bc)/(2*ab*ac))*180/Math.PI;\n  const B=Math.acos((ab*ab+bc*bc-ac*ac)/(2*ab*bc))*180/Math.PI;\n  return[A,B,180-A-B];\n}\n\n// Three small side-by-side reference triangles (acute/right/obtuse), shown\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: height-leg / half-apex label inside its angle, apex 90 and types-bank 90 get the right-angle square, scalene identify drawn from its sides",
+      "old": "        const verts=ex.isIso?buildIsoVerts(ex.leg,ex.base):vertsFromAngles([60,70,50]);\n",
+      "new": "        // angles audit: the scalene triangle was always drawn as 60°/70°/50°, whatever its sides (9, 12, 20\n        // came out nearly equilateral); now it is drawn from its own three sides\n        const verts=ex.isIso?buildIsoVerts(ex.leg,ex.base):vertsFromAngles(anglesFromSides(ex.sides));\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: height-leg / half-apex label inside its angle, apex 90 and types-bank 90 get the right-angle square, scalene identify drawn from its sides",
+      "old": "            <TriSVG verts={verts} angleVals={aVals} equalSides={[1,0,1]} equalAngles={[0,1,1]}/>\n",
+      "new": "            {/* angles audit: a shown apex of 90° gets the right-angle square, not an arc */}\n            <TriSVG verts={verts} angleVals={aVals} equalSides={[1,0,1]} equalAngles={[0,1,1]}\n              rightAt={ex.vertexAngle===90&&(ex.type==='fromVertex'||allDone)?0:null}/>\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: height-leg / half-apex label inside its angle, apex 90 and types-bank 90 get the right-angle square, scalene identify drawn from its sides",
+      "old": "        const arc=angleArcAtVertex(A.x,A.y,B,M,10,5);\n        // the label sits at a FIXED small offset from A (not the arc's own\n        // geometry-dependent midpoint) so it can never drift toward the base\n        // angle's own label as the triangle's proportions change\n        const labelX=A.x-9,labelY=A.y+12;\n",
+      "new": "        // angles audit (2026-12-11): the label used to sit at a fixed spot next to A, which for a base angle\n        // over ~53° is ON the leg AB or outside the angle BAM. Now it sits inside the angle BAM, far enough\n        // down its middle line to clear both lines (and the leg's tick), with the arc just above it.\n        const fit=halfAngleLabel(A,B,M,ex.answer+'°',13,dist(A,M)*0.6); // sized for the answer: it does not move once shown\n        const arc=angleArcAtVertex(A.x,A.y,B,M,fit.arcR,5);\n        const labelX=fit.x,labelY=fit.y;\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: height-leg / half-apex label inside its angle, apex 90 and types-bank 90 get the right-angle square, scalene identify drawn from its sides",
+      "old": "              <text x={labelX} y={labelY} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"13\" fontWeight=\"700\" fill=\"#dc2626\">{allDone?ex.answer+'°':eqOpen?'x':'?'}</text>\n",
+      "new": "              <text x={labelX} y={labelY} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={fit.size} fontWeight=\"700\" fill=\"#dc2626\">{allDone?ex.answer+'°':eqOpen?'x':'?'}</text>\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: height-leg / half-apex label inside its angle, apex 90 and types-bank 90 get the right-angle square, scalene identify drawn from its sides",
+      "old": "        const arc=angleArcAtVertex(A.x,A.y,B,M,10,5);\n        const labelX=A.x-9,labelY=A.y+12;\n",
+      "new": "        const fit=halfAngleLabel(A,B,M,ex.half+'°',12,dist(A,M)*0.6); // angles audit: inside the angle BAM (see legAngle)\n        const arc=angleArcAtVertex(A.x,A.y,B,M,fit.arcR,5);\n        const labelX=fit.x,labelY=fit.y;\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: height-leg / half-apex label inside its angle, apex 90 and types-bank 90 get the right-angle square, scalene identify drawn from its sides",
+      "old": "              <text x={labelX} y={labelY} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"12\" fontWeight=\"700\" fill=\"#dc2626\">{ex.half}°</text>\n",
+      "new": "              <text x={labelX} y={labelY} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={fit.size} fontWeight=\"700\" fill=\"#dc2626\">{ex.half}°</text>\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: height-leg / half-apex label inside its angle, apex 90 and types-bank 90 get the right-angle square, scalene identify drawn from its sides",
+      "old": "            <TriSVG key={q.id} verts={verts} labels={q.L.split('')} angleVals={q.a.map((a,i)=>i===q.hide?'?':a+'°')} sideVals={q.s}/>\n",
+      "new": "            {/* angles audit: a shown 90° angle gets the right-angle square (an arc said \"90°\" before) */}\n            <TriSVG key={q.id} verts={verts} labels={q.L.split('')} angleVals={q.a.map((a,i)=>i===q.hide?'?':a+'°')} sideVals={q.s}\n              rightAt={q.a.indexOf(90)>=0&&q.a.indexOf(90)!==q.hide?q.a.indexOf(90):null}/>\n",
+      "count": 1
     }
   ],
   "powers-roots": [

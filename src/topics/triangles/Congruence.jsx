@@ -55,7 +55,12 @@ function OneTri({ P, letters, marks }) {
     } else {
       const i = ANG_V[el], v0 = P[i], p1 = P[(i + 1) % 3], p2 = P[(i + 2) % 3];
       const n = mode === 'num' ? 1 : mark;
-      for (let q = 0; q < n; q++) items.push(<path key={k + '-' + q} className="tcg-arc" d={arc(v0, p1, p2, 13 + q * 4.5)} />);
+      // angles audit (2026-12-11): a given angle of 90° gets the right-angle square, not an arc
+      if (mode === 'num' && v === 90) {
+        const u = (p) => { const dx = p.x - v0.x, dy = p.y - v0.y, mm = Math.hypot(dx, dy); return { x: dx / mm * 11, y: dy / mm * 11 }; };
+        const e1 = u(p1), e2 = u(p2);
+        items.push(<path key={k + '-sq'} className="tcg-arc" d={`M${v0.x + e1.x},${v0.y + e1.y}L${v0.x + e1.x + e2.x},${v0.y + e1.y + e2.y}L${v0.x + e2.x},${v0.y + e2.y}`} />);
+      } else for (let q = 0; q < n; q++) items.push(<path key={k + '-' + q} className="tcg-arc" d={arc(v0, p1, p2, 13 + q * 4.5)} />);
       if (mode === 'num') {
         const t = v + '°', w = t.length * 7.6, h = 13;
         const u = (p) => { const dx = p.x - v0.x, dy = p.y - v0.y, mm = Math.hypot(dx, dy); return { x: dx / mm, y: dy / mm }; };

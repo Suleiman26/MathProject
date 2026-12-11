@@ -156,6 +156,26 @@ function fitAngleLabel(vert,p1,p2,arcR,txt,size,maxD,scl,centroid){
   return{x:vert.x+ox*d,y:vert.y+oy*d,size:s};
 }
 
+// angles audit (2026-12-11): the value of an angle drawn on top of a triangle (e.g. between the height AM and
+// the leg AB): on the angle's middle line, as close to V as it can be while its box stays clear of both rays
+// by `gap` (enough for a leg's equal-side tick); a narrow angle may shrink the font so the label stays within
+// maxD of V. arcR = the arc's radius, just short of the label.
+function halfAngleLabel(V,P1,P2,txt,size,maxD=Infinity,gap=8){
+  const u=(p)=>{const dx=p.x-V.x,dy=p.y-V.y,m=Math.hypot(dx,dy)||1;return{x:dx/m,y:dy/m};};
+  const u1=u(P1),u2=u(P2);
+  let bx=u1.x+u2.x,by=u1.y+u2.y;const bm=Math.hypot(bx,by)||1;bx/=bm;by/=bm;
+  const sinH=Math.max(Math.sin(Math.acos(Math.max(-1,Math.min(1,u1.x*u2.x+u1.y*u2.y)))/2),0.05);
+  let r;
+  for(const s of [size,size*0.88,size*0.76]){
+    const w=txt.length*s*0.6,h=s*0.95;
+    const ext=(nx,ny)=>Math.abs(nx)*w/2+Math.abs(ny)*h/2;
+    const d=Math.max((Math.max(ext(-u1.y,u1.x),ext(-u2.y,u2.x))+gap)/sinH,12+ext(bx,by)+4);
+    r={x:V.x+bx*d,y:V.y+by*d,size:s,arcR:Math.max(10,d-ext(bx,by)-4)};
+    if(d<=maxD)break;
+  }
+  return r;
+}
+
 function midPt(a,b){return{x:(a.x+b.x)/2,y:(a.y+b.y)/2};}
 
 // offset the label outward from the a-b edge; if a centroid is given, the normal direction
@@ -397,6 +417,13 @@ function vertsFromAngles(angles,W=340,H=280){
   const scaleY=(H-80)/(maxY-minY||1);
   const sc=Math.min(scaleX,scaleY,3);
   return pts.map(p=>({x:(p.x-minX)*sc+40,y:(p.y-minY)*sc+40}));
+}
+
+// angles audit (2026-12-11): the angles at A, B, C of the triangle with sides [AB, BC, AC] (law of cosines)
+function anglesFromSides([ab,bc,ac]){
+  const A=Math.acos((ab*ab+ac*ac-bc*bc)/(2*ab*ac))*180/Math.PI;
+  const B=Math.acos((ab*ab+bc*bc-ac*ac)/(2*ab*bc))*180/Math.PI;
+  return[A,B,180-A-B];
 }
 
 // Three small side-by-side reference triangles (acute/right/obtuse), shown
@@ -1061,7 +1088,9 @@ function IsoBasicsExercise({forceSub}){
       <div className="card-t">{ex.sub==='identify'?'זיהוי משולש שווה שוקיים':ex.sub==='missingAngle'?'חישוב זווית חסרה':'מציאת שוק חסר'}</div>
 
       {ex.sub==='identify'&&(()=>{
-        const verts=ex.isIso?buildIsoVerts(ex.leg,ex.base):vertsFromAngles([60,70,50]);
+        // angles audit: the scalene triangle was always drawn as 60°/70°/50°, whatever its sides (9, 12, 20
+        // came out nearly equilateral); now it is drawn from its own three sides
+        const verts=ex.isIso?buildIsoVerts(ex.leg,ex.base):vertsFromAngles(anglesFromSides(ex.sides));
         return <>
           <div className="graph-wrap">
             <TriSVG verts={verts} sideVals={ex.sides}/>
@@ -1082,7 +1111,9 @@ function IsoBasicsExercise({forceSub}){
           :[allDone?ex.vertexAngle+'°':'x',ex.baseAngle+'°',ex.baseAngle+'°'];
         return <>
           <div className="graph-wrap">
-            <TriSVG verts={verts} angleVals={aVals} equalSides={[1,0,1]} equalAngles={[0,1,1]}/>
+            {/* angles audit: a shown apex of 90° gets the right-angle square, not an arc */}
+            <TriSVG verts={verts} angleVals={aVals} equalSides={[1,0,1]} equalAngles={[0,1,1]}
+              rightAt={ex.vertexAngle===90&&(ex.type==='fromVertex'||allDone)?0:null}/>
           </div>
           {ex.type==='fromVertex'
             ?<p className="hint">זווית הראש = {ex.vertexAngle}°. סמנו את זווית הבסיס כ-x, כתבו משוואה מתאימה ופתרו אותה.</p>
@@ -1406,18 +1437,19 @@ function IsoHeightExercise({forceSub}){
         const verts=buildIsoVerts(ex.leg,2*ex.leg*Math.cos(deg2rad(ex.baseAngle!=null?ex.baseAngle:ex.answer)));
         const[A,B]=verts;
         const M={x:(verts[1].x+verts[2].x)/2,y:verts[1].y};
-        const arc=angleArcAtVertex(A.x,A.y,B,M,10,5);
-        // the label sits at a FIXED small offset from A (not the arc's own
-        // geometry-dependent midpoint) so it can never drift toward the base
-        // angle's own label as the triangle's proportions change
-        const labelX=A.x-9,labelY=A.y+12;
+        // angles audit (2026-12-11): the label used to sit at a fixed spot next to A, which for a base angle
+        // over ~53° is ON the leg AB or outside the angle BAM. Now it sits inside the angle BAM, far enough
+        // down its middle line to clear both lines (and the leg's tick), with the arc just above it.
+        const fit=halfAngleLabel(A,B,M,ex.answer+'°',13,dist(A,M)*0.6); // sized for the answer: it does not move once shown
+        const arc=angleArcAtVertex(A.x,A.y,B,M,fit.arcR,5);
+        const labelX=fit.x,labelY=fit.y;
         return <>
           <div className="graph-wrap">
             <div style={{position:'relative',width:'100%',maxWidth:640}}>
             <TriSVG verts={verts} angleVals={[null,ex.baseAngle+'°',ex.baseAngle+'°']} equalSides={[1,0,1]} heightLine={{from:A,to:M,label:'M'}}/>
             <SvgOverlay>
               <path d={arc.path} fill="none" stroke="#dc2626" strokeWidth="1.8"/>
-              <text x={labelX} y={labelY} textAnchor="middle" dominantBaseline="middle" fontSize="13" fontWeight="700" fill="#dc2626">{allDone?ex.answer+'°':eqOpen?'x':'?'}</text>
+              <text x={labelX} y={labelY} textAnchor="middle" dominantBaseline="middle" fontSize={fit.size} fontWeight="700" fill="#dc2626">{allDone?ex.answer+'°':eqOpen?'x':'?'}</text>
             </SvgOverlay>
             </div>
           </div>
@@ -1440,15 +1472,16 @@ function IsoHeightExercise({forceSub}){
         const verts=buildIsoVerts(ex.leg,2*ex.leg*Math.cos(deg2rad(ex.baseAngle!=null?ex.baseAngle:ex.answer)));
         const[A,B]=verts;
         const M={x:(verts[1].x+verts[2].x)/2,y:verts[1].y};
-        const arc=angleArcAtVertex(A.x,A.y,B,M,10,5);
-        const labelX=A.x-9,labelY=A.y+12;
+        const fit=halfAngleLabel(A,B,M,ex.half+'°',12,dist(A,M)*0.6); // angles audit: inside the angle BAM (see legAngle)
+        const arc=angleArcAtVertex(A.x,A.y,B,M,fit.arcR,5);
+        const labelX=fit.x,labelY=fit.y;
         return <>
           <div className="graph-wrap">
             <div style={{position:'relative',width:'100%',maxWidth:640}}>
             <TriSVG verts={verts} angleVals={allDone?[null,ex.answer+'°',ex.answer+'°']:[null,eqOpen?'x':'?',eqOpen?'x':'?']} equalSides={[1,0,1]} equalAngles={[0,1,1]} heightLine={{from:A,to:M,label:'M'}}/>
             <SvgOverlay>
               <path d={arc.path} fill="none" stroke="#dc2626" strokeWidth="1.8"/>
-              <text x={labelX} y={labelY} textAnchor="middle" dominantBaseline="middle" fontSize="12" fontWeight="700" fill="#dc2626">{ex.half}°</text>
+              <text x={labelX} y={labelY} textAnchor="middle" dominantBaseline="middle" fontSize={fit.size} fontWeight="700" fill="#dc2626">{ex.half}°</text>
             </SvgOverlay>
             </div>
           </div>
@@ -1990,7 +2023,9 @@ function Ch4(){
         const verts=typeVerts(q);
         return <>
           <div className="graph-wrap">
-            <TriSVG key={q.id} verts={verts} labels={q.L.split('')} angleVals={q.a.map((a,i)=>i===q.hide?'?':a+'°')} sideVals={q.s}/>
+            {/* angles audit: a shown 90° angle gets the right-angle square (an arc said "90°" before) */}
+            <TriSVG key={q.id} verts={verts} labels={q.L.split('')} angleVals={q.a.map((a,i)=>i===q.hide?'?':a+'°')} sideVals={q.s}
+              rightAt={q.a.indexOf(90)>=0&&q.a.indexOf(90)!==q.hide?q.a.indexOf(90):null}/>
           </div>
           {q.hide>=0&&<p className="hint">זווית אחת מסומנת ב-?, חשבו אותה קודם: סכום הזוויות במשולש הוא 180°.</p>}
           <p className="hint">סווג את המשולש:</p>
