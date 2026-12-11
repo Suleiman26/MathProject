@@ -97,12 +97,12 @@
   /* step 2: the question, the one box, then the message and "בדיקה" (as the chapter's own practice) */
   html[data-page="equation-solver"] #root .srt-q { margin: 18px 0 0; font-size: var(--q-ask, 1.05rem); line-height: 1.7; font-weight: 500; color: var(--ink); }
   html[data-page="equation-solver"] #root .srt-eq {
-    display: flex; align-items: center; justify-content: center; margin-top: 12px; padding: 14px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 12px; padding: 14px;
     border-radius: 16px; background: color-mix(in srgb, var(--a-50) 75%, #fff); transition: background-color 200ms ease-out;
   }
   html[data-page="equation-solver"] #root .srt-eq.is-won { background: color-mix(in srgb, var(--ok-50) 70%, #fff); }
   html[data-page="equation-solver"] #root .srt-in-box {
-    flex: 0 1 18em; min-width: 0; width: auto; height: 56px; padding: 0 12px; text-align: center; direction: ltr;
+    flex: none; box-sizing: border-box; width: min(100%, 18em); min-width: 0; height: 56px; padding: 0 12px; text-align: center; direction: ltr;
     font: inherit; font-weight: 700; font-size: 1.3rem; letter-spacing: .02em; color: var(--ink);
     background: #fff; border: 1.5px solid var(--line-strong); border-radius: 14px; outline: 0; box-shadow: 0 1px 2px rgb(28 27 25 / .05);
     transition: border-color 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out;
@@ -111,6 +111,21 @@
   html[data-page="equation-solver"] #root .srt-in-box:focus { border-color: var(--a-500); box-shadow: var(--ring); }
   html[data-page="equation-solver"] #root .srt-in-box.ok { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
   html[data-page="equation-solver"] #root .srt-act2 { margin-top: 14px; }
+  /* step 2's recap: what came out in each box (x², x, numbers, read left to right like the answer), as small
+     pills in the boxes' own look (white, a soft accent ring, the result in the boxes' result colour). It sits
+     right above the answer box, so it stays on screen with it while typing. One line always: the font shrinks. */
+  html[data-page="equation-solver"] #root .srt-recap { display: flex; flex-wrap: nowrap; justify-content: center; align-items: center; gap: 6px; max-width: 100%; direction: ltr; }
+  html[data-page="equation-solver"] #root .srt-pill {
+    flex: 0 1 auto; min-width: 3.4em; height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 12px; border-radius: var(--r-pill, 999px); background: #fff; white-space: nowrap;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-500) 24%, transparent), 0 1px 2px rgb(28 27 25 / .05);
+    font-size: 1.06rem; font-weight: 700; line-height: 1; color: var(--a-800, #115e59);
+  }
+  html[data-page="equation-solver"] #root .srt-pill .nw-m { color: inherit; }
+  html[data-page="equation-solver"] #root .srt-pill.is-mute { background: transparent; color: var(--ink-3); box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
+  /* !important: the engine colours math with an unlayered rule */
+  html[data-page="equation-solver"] #root .srt-pill.is-mute :is(.nw-m, .nw-v) { color: var(--ink-3) !important; }
+  html[data-page="equation-solver"] #root .srt-eq.is-won .srt-pill:not(.is-mute) { color: var(--ok-800); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok-500) 30%, transparent); }
   /* right after a shown sort: a quiet line, no feedback class (nothing is counted) */
   html[data-page="equation-solver"] #root .srt-fin { margin: 14px 0 0; text-align: center; font-size: 1rem; font-weight: 700; color: var(--ok-800); }
   html[data-page="equation-solver"] #root .srt-win-ans { margin-top: 8px; font-size: 1.45rem; }
@@ -133,7 +148,9 @@
     html[data-page="equation-solver"] #root .srt-card { --srt-w: 58px; --srt-h: 44px; padding-inline: 12px; }
     html[data-page="equation-solver"] #root .srt-cd { font-size: 1.14rem; }
     html[data-page="equation-solver"] #root .srt-eq { padding: 12px 10px; }
-    html[data-page="equation-solver"] #root .srt-in-box { flex: 1 1 100%; font-size: 1.25rem; padding: 0 8px; }
+    html[data-page="equation-solver"] #root .srt-in-box { width: 100%; font-size: 1.25rem; padding: 0 8px; }
+    html[data-page="equation-solver"] #root .srt-recap { gap: 5px; }
+    html[data-page="equation-solver"] #root .srt-pill { height: 30px; padding: 0 9px; min-width: 3em; font-size: clamp(.86rem, 4.3vw, 1.02rem); }
     /* "בדיקה" and "הצגת הפתרון" side by side (one row: room above the site keypad) */
     html[data-page="equation-solver"] #root .srt-card .nw-actions { flex-wrap: nowrap; }
     html[data-page="equation-solver"] #root .srt-card .nw-actions .btn { flex: 1 1 0 !important; min-width: 0 !important; max-width: none; padding-inline: 10px; }
@@ -144,7 +161,8 @@
     /* the site keypad open (step 2): the space above it is short, so the answer box, a 4-line message and
        "הצגת הפתרון" all end above the keypad at 320x568 with the box below the top bar.
        !important: the engine's margins / button heights are unlayered */
-    html.kp-open[data-page="equation-solver"] #root .srt-eq { margin-top: 8px; padding: 4px 6px; }
+    html.kp-open[data-page="equation-solver"] #root .srt-eq { margin-top: 8px; padding: 6px; gap: 6px; }
+    html.kp-open[data-page="equation-solver"] #root .srt-pill { height: 28px; }
     html.kp-open[data-page="equation-solver"] #root .srt-in-box { height: 48px; }
     html.kp-open[data-page="equation-solver"] #root .srt-card :is(.fb, .nw-warn) { margin-top: 8px !important; }
     html.kp-open[data-page="equation-solver"] #root .srt-card .nw-actions { margin-top: 8px !important; }

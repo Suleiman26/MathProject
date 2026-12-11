@@ -13,7 +13,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { M, Rich } from '../new/rich';
 import {
-  KINDS, sortDeck, cardText, cardSpeech, boxResult, boxTitle, checkSort, check, saidIn, saidBack,
+  KINDS, sortDeck, cardText, cardSpeech, boxResult, boxTitle, checkSort, check, saidIn, saidBack, recapOf, recapSpeech,
   ASK, TRAY_EMPTY, SORT_OK, SORT_SHOWN, STEP2, WIN, FIN,
 } from './sortCollect';
 import '@/styles/qt-es-2-2-d.css';
@@ -21,6 +21,7 @@ import '@/styles/qt-es-2-2-d.css';
 const fine = () => { try { return window.matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };
 const still = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 const GUARD = 250;   // ms after a landing in which a box tap is ignored (a quick double tap drops one card only)
+const BACK_GUARD = 400;   // ms after a landing in which a tap on a placed card is ignored (the same double tap)
 
 function Steps({ steps }) {
   return (
@@ -102,26 +103,39 @@ export default function SortCollectTab() {
       try { el.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); } catch (e) {}
     }
   }
-  // a new message must be seen: with the site keypad open (step 2) lift it (and "הצגת הפתרון") above the
-  // keypad, the answer box kept below the top bar, instant (as TwoLettersTab.jsx); otherwise bring it into view
+  // step 2 with the site keypad open: the recap of the box results, the answer box, the message and the buttons
+  // all between the top bar (it slides away on short phones) and the keypad. Up when the buttons are under the
+  // keypad (never pushing the recap under the bar); down when the recap went under the bar and there is room.
+  // Instant, not smooth (as TwoLettersTab.jsx). Returns false when the keypad is not open.
+  function fitKp() {
+    const c = cardRef.current, k = document.querySelector('.kp');
+    if (!c || !k || !document.documentElement.classList.contains('kp-open')) return false;
+    const last = c.querySelector('.nw-actions') || c.querySelector('.feedback-warn, .fb.err') || box.current;
+    const head = c.querySelector('.srt-recap') || box.current;
+    if (!last || !head) return true;
+    const tb = document.querySelector('.mp-topbar');
+    const top = Math.max(0, tb ? tb.getBoundingClientRect().bottom : 0) + 8;
+    const below = last.getBoundingClientRect().bottom + 12 - k.getBoundingClientRect().top;
+    const room = head.getBoundingClientRect().top - top;
+    let by = 0;
+    if (below > 0) by = Math.min(below, Math.max(room, 0));
+    else if (room < 0) by = Math.max(room, below);
+    if (by) window.scrollBy(0, by);
+    return true;
+  }
+  // a new message must be seen: with the site keypad open see fitKp(); otherwise bring it into view
   function seen() {
     setTimeout(() => {
       try {
+        if (fitKp()) return;
         const c = cardRef.current;
-        if (!c) return;
-        const k = document.querySelector('.kp');
-        if (k && document.documentElement.classList.contains('kp-open')) {
-          const last = c.querySelector('.nw-actions') || c.querySelector('.feedback-warn, .fb.err');
-          if (!last) return;
-          const below = last.getBoundingClientRect().bottom + 12 - k.getBoundingClientRect().top;
-          const room = box.current ? box.current.getBoundingClientRect().top - 70 : below;
-          const by = Math.min(below, room);
-          if (by > 0) window.scrollBy(0, by);
-          return;
-        }
-        bring(c.querySelector('.nw-actions') || c.querySelector('.feedback-warn, .fb.err'));
+        if (c) bring(c.querySelector('.nw-actions') || c.querySelector('.feedback-warn, .fb.err'));
       } catch (e) {}
-    }, 60);
+    }, 90);
+  }
+  // the keypad opens on a tap in the box and scrolls the box itself: then keep the recap in view too
+  function onBoxFocus() {
+    setTimeout(() => { try { fitKp(); } catch (e) {} }, 420);
   }
 
   /* ── step 1: taps ─────────────────────────────────────────────────── */
@@ -145,6 +159,8 @@ export default function SortCollectTab() {
   }
   function back(id) {
     if (locked) return;
+    // a quick second tap on the box hits the card that has just landed under the finger: it stays in its box
+    if (performance.now() - landAt.current < BACK_GUARD) return;
     capture();
     setPos((p) => ({ ...p, [id]: { b: null, t: ++clock.current } }));
     setSel(id);
@@ -305,9 +321,20 @@ export default function SortCollectTab() {
                 with the site keypad open (a tap outside the scope closes the keypad and is swallowed) */}
             <div className="srt-two" data-kp-scope="">
               <div className={`ans-row srt-eq${right ? ' is-won' : ''}`} ref={eqRef}>
+                {/* what came out in each box, in the boxes' order, right above the answer (visible while typing) */}
+                <div className="srt-recap" role="group" aria-label={recapSpeech(ex)}>
+                  {KINDS.map((k) => {
+                    const r = recapOf(ex, k);
+                    return (
+                      <span key={k} className={`srt-pill${r === '0' || r == null ? ' is-mute' : ''}`} aria-hidden="true">
+                        {r == null ? '—' : <M s={r} />}
+                      </span>
+                    );
+                  })}
+                </div>
                 <input
                   ref={box} type="text" dir="ltr" className={`srt-in-box${right ? ' ok' : ''}`} value={val} readOnly={over}
-                  onChange={(e) => type(e.target.value)}
+                  onChange={(e) => type(e.target.value)} onFocus={onBoxFocus}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); verify(); } }}
                   maxLength={30} placeholder="הביטוי המכונס" aria-label="הביטוי המכונס"
                   autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}

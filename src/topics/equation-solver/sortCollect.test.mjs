@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { seeded, makeR, sum, term } from "../new/core.js";
 import {
   KINDS, FAMS, makeSort, sortDeck, apart, cardText, boxResult, boxLine, checkSort, read, check, traps, steps,
-  symOf, cardSpeech, saidIn, saidBack, boxTitle, ASK, STEP2, W, T,
+  symOf, cardSpeech, saidIn, saidBack, boxTitle, ASK, STEP2, W, T, recapOf, recapSpeech,
 } from "./sortCollect.js";
 
 const N = 5000;
@@ -258,5 +258,21 @@ test("texts: no holes, the chapter's words, speech for cards", () => {
     for (const c of ex.cards) for (const k of KINDS) {
       if (c.k !== k) assert.doesNotMatch(checkSort(ex, ex.cards.map((d) => (d === c ? k : d.k))).msg, BADTEXT);
     }
+  }
+});
+
+test("step 2's recap: the result of each box, 0 for a zero box, nothing for an empty box", () => {
+  const ex0 = sortDeck(seeded(5))();
+  assert.deepEqual(KINDS.map((k) => recapOf(ex0, k)), ["4x^2", "4x", "5"]);
+  assert.equal(recapSpeech(ex0), "התוצאות מהקופסאות: איברים עם x בריבוע: 4 x בריבוע; איברים עם x: 4 x; מספרים חופשיים: 5");
+  for (const ex of every()) {
+    for (const k of KINDS) {
+      const r = recapOf(ex, k);
+      if (!ex.present.includes(k)) assert.equal(r, null);
+      else if (ex.S[k] === 0) assert.equal(r, "0");
+      else assert.equal(r, boxResult(ex.cards.filter((c) => c.k === k)));
+    }
+    assert.doesNotMatch(recapSpeech(ex), /undefined|NaN|\[\[/);
+    if (ex.gone) assert.ok(recapSpeech(ex).includes("ריקה"));
   }
 });

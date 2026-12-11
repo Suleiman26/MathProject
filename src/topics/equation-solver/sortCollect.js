@@ -146,6 +146,18 @@ export function boxLine(cards) {
   return { text: cards.length ? expr : '', res };
 }
 
+/** step 2's recap: what came out in box k ('0' for a zero box, null for an empty box) */
+export function recapOf(ex, k) {
+  if (!ex.present.includes(k)) return null;
+  return ex.S[k] === 0 ? '0' : term(ex.S[k], symOf(k, ex.L));
+}
+/** the recap for a screen reader: "התוצאות מהקופסאות: איברים עם x בריבוע: 4 x בריבוע; …" */
+export function recapSpeech(ex) {
+  const name = (k) => (k === 'N' ? 'מספרים חופשיים' : `איברים עם ${k === 'Q' ? `${ex.L} בריבוע` : ex.L}`);
+  const said = (k) => { const r = recapOf(ex, k); return r == null ? 'ריקה' : r === '0' ? '0' : cardSpeech({ c: ex.S[k], sym: symOf(k, ex.L) }); };
+  return `התוצאות מהקופסאות: ${KINDS.map((k) => `${name(k)}: ${said(k)}`).join('; ')}`;
+}
+
 /* ── Step 1: the sort ──────────────────────────────────────────────────── */
 const BOXNAME = (b, L) => `איברים עם [[${b === 'Q' ? `${L}^2` : L}]]`;   // only after ל (never the number box)
 export function whyNotHere(card, box, L) {
