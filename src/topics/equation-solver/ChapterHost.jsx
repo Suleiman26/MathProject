@@ -10,12 +10,14 @@ import React, { useState } from 'react';
 import NewChapter from '../new/Mount';
 import MoreTab from '../../components/MoreTab';
 import TwoLettersTab from './TwoLettersTab';
+import CoefTab from './CoefTab';
 import RightOrNotTab from './RightOrNotTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
   'like-terms': [
     { id: 'two-letters', label: 'שתי אותיות', Comp: TwoLettersTab },
+    { id: 'coef', label: 'מה המקדם?', Comp: CoefTab },
     { id: 'right-or-not', label: 'כינוס נכון או לא?', Comp: RightOrNotTab },
   ],
 };
