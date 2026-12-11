@@ -37,6 +37,8 @@
      choices: [ { ask: 'rich', options: ['rich', …], correct: 0, hint?: 'rich' }, … ],
        // OR a quadratic inequality solved step by step (board #118): quad: {…}, see ./quad-work.js
        // OR drag the parabola to its place (board #139): drag: { a, from, to, axis, x, y }, see ./drag-work.js
+       // OR open the brackets in two written steps (board #175): expand: { expr, terms: [[c, p], …], result: [x², x, 1] },
+       //    see ./expand-work.js (terms = every product of opening the brackets, p = power of x)
      swap: [ [ [0], [1] ] ],     // optional: answer boxes (numbered in reading order) whose
                                  // order does not matter; [[ [0,1], [2,3] ]] swaps pairs
      hint: 'rich',               // optional, shown with a wrong answer
@@ -197,7 +199,14 @@ export function validate(q) {
   if (q.hint != null) richOk(q.hint, 'hint', errs);
   // quad: a quadratic inequality solved step by step on its own screen (board #118, ./QuadWork.jsx)
   // drag: drag the parabola to its place on a grid (board #139, ./DragWork.jsx, ./drag-work.js)
-  if ([q.rows, q.choices, q.quad, q.drag].filter(Boolean).length !== 1) errs.push('needs exactly one of rows / choices / quad / drag');
+  if ([q.rows, q.choices, q.quad, q.drag, q.expand].filter(Boolean).length !== 1) errs.push('needs exactly one of rows / choices / quad / drag / expand');
+  if (q.expand) {
+    const { expr, terms, result } = q.expand;
+    if (typeof expr !== 'string' || !expr.trim() || BAD.test(expr)) errs.push('expand: expression missing');
+    if (!Array.isArray(terms) || terms.length < 2 || !terms.every((t) => Array.isArray(t) && t.length === 2 && Number.isInteger(t[0]) && t[0] !== 0 && [0, 1, 2].includes(t[1]))) errs.push('expand: bad terms');
+    if (!Array.isArray(result) || result.length !== 3 || !result.every(Number.isInteger) || result.every((c) => c === 0)) errs.push('expand: bad result');
+    else if (Array.isArray(terms) && [2, 1, 0].some((p, i) => terms.filter((t) => t[1] === p).reduce((a, t) => a + t[0], 0) !== result[i])) errs.push('expand: the terms do not add up to the result');
+  }
   if (q.drag) {
     const { a, from, to, axis, x, y } = q.drag;
     const whole = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isInteger);

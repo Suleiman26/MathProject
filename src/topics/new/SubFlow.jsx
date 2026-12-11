@@ -53,8 +53,10 @@ function SubBody({ sub, next, onNext }) {
   );
 }
 
-export default function SubFlow({ ch }) {
-  const subs = ch.subs;
+/* extra (board #176): sub-chapters drawn by the host topic itself, after the chapter's own: [{ id, name, render }]
+   (equations-advanced ch. 2: factoring by the short-multiplication formulas, and the mixed practice) */
+export default function SubFlow({ ch, extra = [] }) {
+  const subs = [...ch.subs, ...extra];
   const key = `mp-new-sub-${ch.id}`;
   const [cur, setCur] = useState(() => {
     try { const v = Number(localStorage.getItem(key)); return Number.isInteger(v) && v >= 0 && v < subs.length ? v : 0; } catch (e) { return 0; }
@@ -74,7 +76,11 @@ export default function SubFlow({ ch }) {
             <button key={s.id} type="button" role="tab" aria-selected={cur === i} className={`sub-tab ${cur === i ? 'active' : ''}`} onClick={() => go(i, false)}>{s.name}</button>
           ))}
         </div>
-        <SubBody sub={subs[cur]} key={subs[cur].id} next={subs[cur + 1]} onNext={() => go(cur + 1, true)} />
+        {subs[cur].render
+          ? <div className="sc-body sc-extra" key={subs[cur].id}>{subs[cur].render()}
+              {subs[cur + 1] && <div className="sc-next"><button type="button" className="sc-next-btn" onClick={() => go(cur + 1, true)}>הבא: {subs[cur + 1].name} ←</button></div>}
+            </div>
+          : <SubBody sub={subs[cur]} key={subs[cur].id} next={subs[cur + 1]} onNext={() => go(cur + 1, true)} />}
       </div>
     </div>
   );

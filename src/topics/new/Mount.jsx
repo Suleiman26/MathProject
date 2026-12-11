@@ -9,12 +9,13 @@ import Chapter from './Engine';
 import SubFlow from './SubFlow';
 import { MOUNT_CSS } from './engine-css.js';
 
-export default function NewChapter({ ch }) {
+export default function NewChapter({ ch, extra = [] }) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: MOUNT_CSS }} />
-      {/* a chapter split into sub-chapters (board #139) shows them as tabs, each with explanation → example → practice */}
-      {ch.subs ? <SubFlow ch={ch} key={ch.id} /> : <Chapter ch={ch} key={ch.id} />}
+      {/* a chapter split into sub-chapters (board #139) shows them as tabs, each with explanation → example → practice.
+          extra (board #176): more tabs drawn by the host topic, after the chapter's own ([{ id, name, render }]) */}
+      {ch.subs ? <SubFlow ch={ch} extra={extra} key={ch.id} /> : <Chapter ch={ch} extra={extra} key={ch.id} />}
     </>
   );
 }

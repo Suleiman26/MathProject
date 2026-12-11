@@ -1146,16 +1146,17 @@ function SubSection3A({ level, onNext }) {
 }
 
 // ══ Sub-section ב ─ פיתוח ════════
-function SubSection3B({ level, onNext }) {
+function SubSection3B({ level, onNext, type }) {
   const lvPick = ()=>level||pick([1,2]);
-  const [ex, setEx] = useState(()=>makeExpansion(lvPick()));
+  const gen = ()=>type?makeExpansionOf(lvPick(),type):makeExpansion(lvPick());   // board #176: one formula per part in ch. 1
+  const [ex, setEx] = useState(()=>gen());
   const [phase, setPhase] = useState(0);
   const [chosen, setChosen] = useState(null);
   const [wrongPick, setWrongPick] = useState(null);
   const [exprInp, setExprInp] = useState('');
   const [fb, setFb] = useState('');
 
-  function reset() { if(onNext) return onNext(); setEx(makeExpansion(lvPick())); setPhase(0); setChosen(null); setWrongPick(null); setExprInp(''); setFb(''); }
+  function reset() { if(onNext) return onNext(); setEx(gen()); setPhase(0); setChosen(null); setWrongPick(null); setExprInp(''); setFb(''); }
 
   function pickFormula(f) {
     if(f===ex.type){ setChosen(f); setWrongPick(null); setPhase(1); setFb('✓ נכון!'); setTimeout(()=>setFb(''),900); }
@@ -1675,48 +1676,8 @@ function SubSection3E({ level }) {
   return React.createElement(SubSection3E_Quad, {key:'e-quad'});
 }
 
-// ══ Section 3 wrapper ═════════════════════════
-function Section3() {
-  const [sub, setSub] = useState('alef');
-  const [level, setLevel] = useState(1);
-  const showLevels = sub==='gimel'||sub==='dalet';
-  const showDiff = sub==='alef'||sub==='bet'||sub==='mix';
-
-  const subTabs = [
-    { k:'alef',  label:'א — פירוק' },
-    { k:'bet',   label:'ב — פיתוח' },
-    { k:'mix',   label:'ג — מעורב' },
-    { k:'gimel', label:'ד — פתרון עם פירוק' },
-    { k:'dalet', label:'ה — פתרון עם פיתוח' }
-  ];
-
-  return (
-    <div className="section-wrapper">
-      <div className="section-title">תת-פרק 6 — נוסחאות כפל מקוצר</div>
-      <FormulasRef/>
-      <div className="sub-tabs">
-        {subTabs.map(t=>(
-          <button key={t.k} className={`sub-tab${sub===t.k?' active':''}`}
-            onClick={()=>{setSub(t.k);setLevel(1);}}>{t.label}</button>))}
-      </div>
-      {(sub==='alef'||sub==='bet')&&<SMExamples kind={sub}/>}
-      {showLevels&&(
-        <div className="difficulty-row">
-          <button className={`diff-btn${level===1?' active':''}`} onClick={()=>setLevel(1)}>לינארית</button>
-          <button className={`diff-btn${level===2?' active':''}`} onClick={()=>setLevel(2)}>ריבועית</button>
-        </div>)}
-      {showDiff&&(
-        <div className="difficulty-row">
-          {[[1,'קל'],[2,'בינוני'],[3,'קשה']].map(([k,l])=>(
-            <button key={k} className={`diff-btn${level===k?' active':''}`} onClick={()=>setLevel(k)}>{l}</button>))}
-        </div>)}
-      {sub==='alef'  && <SubSection3A key={'a'+level} level={level}/>}
-      {sub==='bet'   && <SubSection3B key={'b'+level} level={level}/>}
-      {sub==='mix'   && <SubSection3Mix key={'m'+level} level={level}/>}
-      {sub==='gimel' && <SubSection3G key={`g-${level}`} level={level}/>}
-      {sub==='dalet' && <SubSection3E key={`e-${level}`} level={level}/>}
-    </div>);
-}
+// ══ Section 3 wrapper: removed (board #176). The old chapter "6 — כפל מקוצר" was split: expansion → ch. 1
+//    "מקרים מיוחדים", factoring + mixed → ch. 2, solving → ch. 6 "הכל יחד" (wrappers after END ORIGINAL) ══
 
 // ═══════════════════════════════════════════════
 //  SECTION 4 — גורם משותף
@@ -1930,6 +1891,7 @@ function Section5() {
   const [showHint, setShowHint] = useState(false);
   const [showInput, setShowInput] = useState(false);
   const [round, setRound] = useState(0);   // a new EqBox for each new equation (even the same one again)
+  const [smSub, setSmSub] = useState('combo');   // board #176: the solving parts of the old ch. 6 are tabs here
 
   const isLinear = ex.template === 'A';
   const {a, d, c, template} = ex;
@@ -2302,11 +2264,19 @@ function Section5() {
   </>);
 
   // ─── Render ──────────────────────────────────────────────────────────────
+  if(smSub!=='combo') return (
+    <div className="section-wrapper">
+      <div className="section-title">תת-פרק 6 — הכל יחד</div>
+      <FormulasRef/>
+      <SolveTabs sub={smSub} onPick={setSmSub}/>
+      <SolveSM key={smSub} kind={smSub}/>
+    </div>);
   return (
     <div className="section-wrapper">
-      <div className="section-title">תת-פרק 7 — הכל יחד</div>
+      <div className="section-title">תת-פרק 6 — הכל יחד</div>
       <div className="section-sub">שילוב: נעלם במכנה · נוסחאות כפל מקוצר · גורם משותף</div>
       <FormulasRef/>
+      <SolveTabs sub={smSub} onPick={setSmSub}/>
 
       {/* Level + new equation (improve 2026-12-11: levels 1 and 3 had no way in) */}
       <div className="difficulty-row">
@@ -2500,8 +2470,7 @@ function App() {
     { k:8, label:'3 — שברים אלגבריים' },
     { k:1, label:'4 — לינארית עם מכנה' },
     { k:2, label:'5 — ריבועית עם מכנה' },
-    { k:3, label:'6 — כפל מקוצר' },
-    { k:5, label:'7 — הכל יחד' },   // 'common factor' moved to the quadratic equations topic (c = 0)
+    { k:5, label:'6 — הכל יחד' },   // 'common factor' moved to the quadratic equations topic (c = 0); board #176: "6 — כפל מקוצר" was split into ch. 1, 2 and 6
   ];
   return (
     <div>
@@ -2514,15 +2483,100 @@ function App() {
       </div>
       {tab===1&&<Section1/>}
       {tab===2&&<Section2/>}
-      {tab===3&&<Section3/>}
       {tab===4&&<Section4/>}
       {tab===5&&<Section5/>}
-      {tab===6&&<NewChapter ch={shortMult}/>}
-      {tab===7&&<NewChapter ch={factoring}/>}
+      {tab===6&&<NewChapter ch={shortMult} extra={CH1_EXTRA}/>}
+      {tab===7&&<NewChapter ch={factoring} extra={CH2_EXTRA}/>}
       {tab===8&&<NewChapter ch={algFractions}/>}
     </div>);
 }
 
 
 // ===== END ORIGINAL =====
+
+/* ── Board #176 (Sulaiman, 2026-12-11): the old chapter "6 — כפל מקוצר" is split, its parts moved as they were
+   (same generators, same checks, same texts):
+   - expansion (its "ב — פיתוח")         → ch. 1, tab "מקרים מיוחדים": one part per formula, the same three levels
+   - factoring + mixed ("א", "ג")         → ch. 2, two more sub-chapters
+   - solving with factoring / expansion   → ch. 6 "הכל יחד", two more tabs ("ד", "ה"; the chapter had no such equations)
+   The pieces (FormulasRef, SMExamples, SubSection3A/B/Mix/G/E) are the topic's own code above. */
+const SC_PARTS = [{ k:'sq_plus', label:'(a+b)²' }, { k:'sq_minus', label:'(a−b)²' }, { k:'diff_sq', label:'(a+b)(a−b)' }];
+const LEVELS3 = [[1,'קל'],[2,'בינוני'],[3,'קשה']];
+
+/** makeExpansion(level) of one formula only: the same numbers, drawn until the formula is the wanted one */
+function makeExpansionOf(level, type) {
+  for(let i=0;i<500;i++){ const ex=makeExpansion(level); if(ex.type===type) return ex; }
+  return makeExpansion(level);
+}
+
+function LevelRow({ level, onPick, levels=LEVELS3 }) {
+  return (
+    <div className="difficulty-row">
+      {levels.map(([k,l])=>(
+        <button key={k} className={`diff-btn${level===k?' active':''}`} onClick={()=>onPick(k)}>{l}</button>))}
+    </div>);
+}
+
+// ch. 1 › מקרים מיוחדים: the formulas (with their proofs), the worked examples, then practice per formula
+function SpecialCases() {
+  const [part, setPart] = useState(0);
+  const [level, setLevel] = useState(1);
+  const k = SC_PARTS[part].k;
+  return (
+    <div className="ea-moved">
+      <FormulasRef/>
+      <SMExamples kind="bet"/>
+      <div className="sub-tabs ea-parts" role="group" aria-label="הנוסחה לתרגול">
+        {SC_PARTS.map((p,i)=>(
+          <button key={p.k} className={`sub-tab${part===i?' active':''}`} onClick={()=>{setPart(i);setLevel(1);}}><bdi dir="ltr">{p.label}</bdi></button>))}
+      </div>
+      <LevelRow level={level} onPick={setLevel}/>
+      <SubSection3B key={`${k}-${level}`} level={level} type={k}/>
+    </div>);
+}
+
+// ch. 2 › factoring by the formulas, and the mixed practice (factoring and expansion in random order)
+function FactorSM() {
+  const [level, setLevel] = useState(1);
+  return (
+    <div className="ea-moved">
+      <FormulasRef/>
+      <SMExamples kind="alef"/>
+      <LevelRow level={level} onPick={setLevel}/>
+      <SubSection3A key={'a'+level} level={level}/>
+    </div>);
+}
+function MixSM() {
+  const [level, setLevel] = useState(1);
+  return (
+    <div className="ea-moved">
+      <FormulasRef/>
+      <LevelRow level={level} onPick={setLevel}/>
+      <SubSection3Mix key={'m'+level} level={level}/>
+    </div>);
+}
+
+const CH1_EXTRA = [{ id:'special', name:'מקרים מיוחדים', render:()=><SpecialCases/> }];
+const CH2_EXTRA = [
+  { id:'factor-sm', name:'פירוק בעזרת כפל מקוצר', render:()=><FactorSM/> },
+  { id:'mix-sm', name:'מעורב: פירוק ופיתוח', render:()=><MixSM/> },
+];
+
+// ch. 6 › the tabs: the chapter's own equations, and solving with factoring / expansion (from the old ch. 6)
+const SOLVE_TABS = [{ k:'combo', label:'משוואות עם מכנה' }, { k:'gimel', label:'פתרון עם פירוק' }, { k:'dalet', label:'פתרון עם פיתוח' }];
+function SolveTabs({ sub, onPick }) {
+  return (
+    <div className="sub-tabs">
+      {SOLVE_TABS.map((t)=>(
+        <button key={t.k} className={`sub-tab${sub===t.k?' active':''}`} onClick={()=>onPick(t.k)}>{t.label}</button>))}
+    </div>);
+}
+function SolveSM({ kind }) {
+  const [level, setLevel] = useState(1);
+  return (<>
+    <LevelRow level={level} onPick={setLevel} levels={[[1,'לינארית'],[2,'ריבועית']]}/>
+    {kind==='gimel' ? <SubSection3G key={`g-${level}`} level={level}/> : <SubSection3E key={`e-${level}`} level={level}/>}
+  </>);
+}
+
 export default App;

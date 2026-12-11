@@ -47,7 +47,7 @@ export const EQN_TOPICS = {
   "quadratic-solver": true,
   "parabola-practice": { only: ["8. שורשים", "10. חיוביות/שליליות", "11. חקירה מלאה"] }, // where the roots are needed
   "intersection": { only: ["2. ישר–פרבולה"] },
-  "equations-advanced": { only: ["5 — ריבועית עם מכנה", "7 — הכל יחד"] },
+  "equations-advanced": { only: ["5 — ריבועית עם מכנה", "6 — הכל יחד"] },   // board #176: "הכל יחד" is ch. 6
 };
 
 const norm = (t) => (t || "").replace(/\s+/g, " ").trim();

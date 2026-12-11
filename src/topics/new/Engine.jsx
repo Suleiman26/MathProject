@@ -9,6 +9,7 @@ import { Fig } from './figs';
 import WordWork from './WordWork';
 import QuadWork from './QuadWork';
 import DragWork from './DragWork';
+import ExpandWork from './ExpandWork';
 import DistributeArrows from '@/components/DistributeArrows';
 
 /* ── Explanation ──────────────────────────────────────────────────────────── */
@@ -168,6 +169,9 @@ export function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextP
           onWin={() => { setWon(true); setMsg(null); onWin(); }} onMiss={() => setTries((n) => n + 1)} />}
         {/* drag the parabola to its place (board #139) */}
         {q.drag && <DragWork drag={q.drag} locked={over} reveal={shown} key={q.key}
+          onWin={() => { setWon(true); setMsg(null); onWin(); }} onMiss={() => setTries((n) => n + 1)} />}
+        {/* open the brackets in two written steps: all the terms, then like terms collected (board #175) */}
+        {q.expand && <ExpandWork xp={q.expand} hint={q.hint} locked={over} key={q.key}
           onWin={() => { setWon(true); setMsg(null); onWin(); }} onMiss={() => setTries((n) => n + 1)} />}
 
         {q.rows && (
@@ -338,11 +342,14 @@ function SubsChapter({ ch, staff }) {
 
 /* staff: the "חדש" module shows the team where the chapter is recommended to live; a chapter
    that already lives in its topic (board #84, 2026-11-21) does not */
-export default function Chapter({ ch, staff = false }) {
-  return ch.subs ? <SubsChapter ch={ch} staff={staff} /> : <TabsChapter ch={ch} staff={staff} />;
+export default function Chapter({ ch, staff = false, extra = [] }) {
+  return ch.subs ? <SubsChapter ch={ch} staff={staff} /> : <TabsChapter ch={ch} staff={staff} extra={extra} />;
 }
 
-function TabsChapter({ ch, staff = false }) {
+/* extra (board #176): more tabs after "תרגול", drawn by the host topic itself: [{ id, name, render: () => <…/> }]
+   (equations-advanced ch. 1: "מקרים מיוחדים", the short-multiplication formulas). They are .sub-tab buttons too, so
+   the answer tracker records "chapter › <tab name>" and ?ch=…&sub=<tab name> opens one. */
+function TabsChapter({ ch, staff = false, extra = [] }) {
   const seenKey = `mp-new-seen-${ch.id}`, partKey = `mp-new-part-${ch.id}`;
   const parts = ch.parts || null;
   const [tab, setTab] = useState(() => { try { return localStorage.getItem(seenKey) ? 'practice' : 'learn'; } catch (e) { return 'learn'; } });
@@ -371,8 +378,10 @@ function TabsChapter({ ch, staff = false }) {
       <div className="sub-tabs">
         <button className={`sub-tab ${tab === 'learn' ? 'active' : ''}`} onClick={() => go('learn')}>הסבר ודוגמאות</button>
         <button className={`sub-tab ${tab === 'practice' ? 'active' : ''}`} onClick={() => go('practice')}>תרגול</button>
+        {extra.map((x) => <button key={x.id} className={`sub-tab ${tab === x.id ? 'active' : ''}`} onClick={() => go(x.id)}>{x.name}</button>)}
       </div>
-      {tab === 'learn' ? <Lesson ch={ch} onStart={(p) => go('practice', p)} /> : (
+      {extra.some((x) => x.id === tab) ? <div className="nw-extra" key={tab}>{extra.find((x) => x.id === tab).render()}</div>
+        : tab === 'learn' ? <Lesson ch={ch} onStart={(p) => go('practice', p)} /> : (
         <>
           {parts && <Parts parts={parts} part={part} counts={counts} onPick={pick} />}
           <Practice ch={ch} part={part} count={counts[k]} onWin={win} key={part == null ? 'all' : part}

@@ -1,87 +1,22 @@
-/* חוק הפילוג המורחב (כיתה ט׳) — board #84; only the distributive law since board #168 (file name kept: placed.js) */
+/* חוק הפילוג המורחב (כיתה ט׳) — board #84; only the distributive law since board #168 (file name kept: placed.js).
+   Board #175 (Sulaiman, 2026-12-11): every question is solved in two written steps, the whole expression each
+   time (not coefficient boxes): 1. open the brackets and write ALL the terms, 2. collect like terms.
+   q.expand = { expr, terms: every product of opening the brackets (+ the terms outside them) as [coef, power],
+   result: [x², x, number] } — drawn by ../../ExpandWork.jsx, checked by ../../expand-work.js.
+   The short-multiplication formulas are this chapter's tab "מקרים מיוחדים" (board #176), drawn by the topic itself. */
 import { sum, term, num, poly, factor } from '../../core.js';
+import { parse, evalAst } from '../../../equation-solver/words.js';
 
 const lin = (a, b) => `(${sum([[a, 'x'], [b, '']])})`;
-const polyMul = (p, q) => { const r = Array(p.length + q.length - 1).fill(0); p.forEach((a, i) => q.forEach((b, j) => { r[i + j] += a * b; })); return r; };
-const pad3 = (c) => [...Array(3 - c.length).fill(0), ...c];
-const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+const TEXT = 'פתחו סוגריים וכנסו איברים דומים.';
 
-/** The polynomial a row shows: "… = x^2 -" [box] "x +" [box]  → [1, -box, box] */
-function rowPoly(parts) {
-  const c = [0, 0, 0];
-  if (/=\s*x\^2/.test(parts[0])) c[0] += 1;
-  parts.forEach((p, i) => {
-    if (!p || typeof p !== 'object' || !('ans' in p)) return;
-    const before = String(parts[i - 1] || '').trim(), after = String(parts[i + 1] || '').trim();
-    const sign = before.endsWith('-') ? -1 : 1;
-    const deg = after.startsWith('x^2') ? 2 : after.startsWith('x') ? 1 : 0;
-    c[2 - deg] += sign * p.ans;
-  });
-  return c;
-}
-const pm = (v) => (v < 0 ? '-' : '+');
+/** the products of (a·x + b)(c·x + d), in reading order: first × first, first × second, … → [[coef, power], …] */
+const four = ([a, b], [c, d]) => [[a * c, 2], [a * d, 1], [b * c, 1], [b * d, 0]];
+/** the coefficients [x², x, number] of a list of terms */
+function coefs(terms) { const c = [0, 0, 0]; terms.forEach(([k, p]) => { c[2 - p] += k; }); return c; }
+/** the step-by-step question: the expression, its opened terms, and the collected result */
+const expand = (expr, terms) => ({ expr, terms, result: coefs(terms) });
 
-/* (x + a)(x + b) = x² ± ?x ± ? */
-const binomials = {
-  id: 'binomials',
-  make(R) {
-    let a, b;
-    do { a = R.nz(-9, 9); b = R.nz(-9, 9); } while (a === b || Math.abs(a + b) < 2);
-    const s = a + b, p = a * b;
-    return {
-      tag: 'חוק הפילוג המורחב',
-      text: 'פתחו סוגריים וכנסו איברים דומים.',
-      rows: [{ parts: [`${factor(a)}${factor(b)} = x^2 ${pm(s)}`, { ans: Math.abs(s) }, `x ${pm(p)}`, { ans: Math.abs(p) }] }],
-      hint: 'כופלים כל איבר בסוגריים הראשונים בכל איבר בסוגריים השניים: ארבע מכפלות.',
-      steps: [
-        `ארבע המכפלות: [[${sum([[1, 'x^2'], [b, 'x'], [a, 'x'], [p, '']])}]]`,
-        `מכנסים את האיברים עם [[x]]: [[${sum([[b, 'x'], [a, 'x']])} = ${term(s, 'x')}]]`,
-        `התשובה: [[${poly([1, s, p])}]]`,
-      ],
-      data: { f: [[1, a], [1, b]] },
-    };
-  },
-  verify(q) {
-    const want = polyMul(...q.data.f);
-    return same(want, rowPoly(q.rows[0].parts)) ? true : 'product differs from the row';
-  },
-};
-
-/* (ax + b)(cx + d) = ?x² ± ?x ± ? */
-const general = {
-  id: 'general',
-  make(R) {
-    let a, b, c, d;
-    do { a = R.int(1, 4); c = R.int(1, 4); b = R.nz(-7, 7); d = R.nz(-7, 7); } while (a * c < 2 || Math.abs(a * d + b * c) < 2);
-    const m = a * d + b * c, e = b * d;
-    return {
-      tag: 'כפל שני דו-איברים',
-      text: 'פתחו סוגריים וכנסו איברים דומים.',
-      rows: [{ parts: [`${lin(a, b)}${lin(c, d)} =`, { ans: a * c }, `x^2 ${pm(m)}`, { ans: Math.abs(m) }, `x ${pm(e)}`, { ans: Math.abs(e) }] }],
-      hint: 'ארבע מכפלות: ראשון בראשון, ראשון בשני, שני בראשון, שני בשני. בסוף מכנסים את האיברים עם [[x]].',
-      steps: [
-        `ארבע המכפלות: [[${sum([[a * c, 'x^2'], [a * d, 'x'], [b * c, 'x'], [e, '']])}]]`,
-        `מכנסים את האיברים עם [[x]]: [[${sum([[a * d, 'x'], [b * c, 'x']])} = ${term(m, 'x')}]]`,
-        `התשובה: [[${poly([a * c, m, e])}]]`,
-      ],
-      data: { f: [[a, b], [c, d]] },
-    };
-  },
-  verify(q) {
-    const want = polyMul(...q.data.f);
-    return same(want, rowPoly(q.rows[0].parts)) ? true : 'product differs from the row';
-  },
-};
-
-/* Board #168 (Sulaiman, 2026-12-11): this chapter practises only the distributive law, as "simplify"
-   questions: brackets × brackets; brackets × brackets + a term (collect like terms); brackets plus
-   brackets × brackets. The short-multiplication formulas live in "6 — כפל מקוצר". */
-
-/** The answer row "expr = □x^2 ± □x ± □" for coefficients [c0, c1, c2] (c0 > 0; c1, c2 ≠ 0). */
-function row3(expr, [c0, c1, c2]) {
-  const head = c0 === 1 ? [`${expr} = x^2 ${pm(c1)}`] : [`${expr} =`, { ans: c0 }, `x^2 ${pm(c1)}`];
-  return [{ parts: [...head, { ans: Math.abs(c1) }, `x ${pm(c2)}`, { ans: Math.abs(c2) }] }];
-}
 /** "[[5x + 3x - 2x = 6x]]" for like terms that really need collecting (two or more), else null. */
 function collect(list, sym) {
   const ts = list.filter((c) => c !== 0);
@@ -95,12 +30,84 @@ function collectStep(lead, groups) {
   return `${lead}: ${bits.join(' וגם ')}`;
 }
 const SYM = { x2: 'x^2', x: 'x', n: '' };
-/** value of the row's polynomial == value of the expression at several x (independent of the steps) */
-function sameValues(q, f) {
-  const c = rowPoly(q.rows[0].parts);
-  for (const x of [-5, -2, 0, 1, 3, 7]) if (f(x) !== c[0] * x * x + c[1] * x + c[2]) return `value differs at ${x}`;
+
+/* verify(): independent of how the question was built. The expression AS SHOWN is read back by the equation
+   solver's safe parser and evaluated; the opened terms and the result must give the same value at every x tried,
+   the terms must be exactly `n` products (none of them 0), and the result is what the terms add up to. */
+const PTS = [-5, -2, 0, 1, 3, 7];
+function shownValue(expr) {
+  const r = parse(expr.replace(/x\^2/g, '(x*x)'));
+  if (!r.ok) return null;
+  return (x) => evalAst(r.ast, x);
+}
+const termsValue = (terms, x) => terms.reduce((acc, [c, p]) => acc + c * x ** p, 0);
+function verifyExpand(q, f, n) {
+  const { expr, terms, result } = q.expand;
+  const shown = shownValue(expr);
+  if (!shown) return `expression does not parse: ${expr}`;
+  if (terms.length !== n) return `expected ${n} terms, got ${terms.length}`;
+  if (terms.some(([c]) => c === 0)) return 'a zero term';
+  const rc = coefs(terms);
+  if (rc.some((c, i) => c !== result[i])) return 'result is not the sum of the terms';
+  for (const x of PTS) {
+    const want = f(x);
+    if (shown(x) !== want) return `shown expression differs at ${x}`;
+    if (termsValue(terms, x) !== want) return `terms differ at ${x}`;
+    if (result[0] * x * x + result[1] * x + result[2] !== want) return `result differs at ${x}`;
+  }
+  if (!q.steps[q.steps.length - 1].includes(poly(result))) return 'the last step does not show the answer';
   return true;
 }
+
+/* (x + a)(x + b) */
+const binomials = {
+  id: 'binomials',
+  make(R) {
+    let a, b;
+    do { a = R.nz(-9, 9); b = R.nz(-9, 9); } while (a === b || Math.abs(a + b) < 2);
+    const s = a + b, p = a * b;
+    return {
+      tag: 'חוק הפילוג המורחב',
+      text: TEXT,
+      expand: expand(`${factor(a)}${factor(b)}`, four([1, a], [1, b])),
+      hint: 'כופלים כל איבר בסוגריים הראשונים בכל איבר בסוגריים השניים: ארבע מכפלות.',
+      steps: [
+        `ארבע המכפלות: [[${sum([[1, 'x^2'], [b, 'x'], [a, 'x'], [p, '']])}]]`,
+        `מכנסים את האיברים עם [[x]]: [[${sum([[b, 'x'], [a, 'x']])} = ${term(s, 'x')}]]`,
+        `התשובה: [[${poly([1, s, p])}]]`,
+      ],
+      data: { a, b },
+    };
+  },
+  verify(q) { const { a, b } = q.data; return verifyExpand(q, (x) => (x + a) * (x + b), 4); },
+};
+
+/* (ax + b)(cx + d) */
+const general = {
+  id: 'general',
+  make(R) {
+    let a, b, c, d;
+    do { a = R.int(1, 4); c = R.int(1, 4); b = R.nz(-7, 7); d = R.nz(-7, 7); } while (a * c < 2 || Math.abs(a * d + b * c) < 2);
+    const m = a * d + b * c, e = b * d;
+    return {
+      tag: 'כפל שני דו-איברים',
+      text: TEXT,
+      expand: expand(`${lin(a, b)}${lin(c, d)}`, four([a, b], [c, d])),
+      hint: 'ארבע מכפלות: ראשון בראשון, ראשון בשני, שני בראשון, שני בשני. בסוף מכנסים את האיברים עם [[x]].',
+      steps: [
+        `ארבע המכפלות: [[${sum([[a * c, 'x^2'], [a * d, 'x'], [b * c, 'x'], [e, '']])}]]`,
+        `מכנסים את האיברים עם [[x]]: [[${sum([[a * d, 'x'], [b * c, 'x']])} = ${term(m, 'x')}]]`,
+        `התשובה: [[${poly([a * c, m, e])}]]`,
+      ],
+      data: { a, b, c, d },
+    };
+  },
+  verify(q) { const { a, b, c, d } = q.data; return verifyExpand(q, (x) => (a * x + b) * (c * x + d), 4); },
+};
+
+/* Board #168 (Sulaiman, 2026-12-11): this chapter practises only the distributive law, as "simplify"
+   questions: brackets × brackets; brackets × brackets + a term (collect like terms); brackets plus
+   brackets × brackets. The short-multiplication formulas are its tab "מקרים מיוחדים" (board #176). */
 
 /* (x + a)(x + b) ± a term  (kx^2, kx or a number), the term before or after the product */
 const withTerm = {
@@ -115,10 +122,11 @@ const withTerm = {
     } while (Math.abs(c[1]) < 2 || c[2] === 0);
     const sym = SYM[kind], prod = `${factor(a)}${factor(b)}`, first = kind !== 'n' && k > 0 && R.bool(0.35);
     const expr = first ? `${term(k, sym)} + ${prod}` : `${prod} ${k < 0 ? '-' : '+'} ${term(Math.abs(k), sym)}`;
+    const extra = [k, { x2: 2, x: 1, n: 0 }[kind]], opened = four([1, a], [1, b]);
     return {
       tag: 'מכפלה ועוד איבר',
-      text: 'פתחו סוגריים וכנסו איברים דומים.',
-      rows: row3(expr, c),
+      text: TEXT,
+      expand: expand(expr, first ? [extra, ...opened] : [...opened, extra]),
       hint: 'פתחו קודם את הסוגריים (ארבע מכפלות), ואחר כך כנסו איברים דומים יחד עם האיבר שנוסף.',
       steps: [
         `ארבע המכפלות: [[${sum([[1, 'x^2'], [b, 'x'], [a, 'x'], [a * b, '']])}]]`,
@@ -131,7 +139,7 @@ const withTerm = {
   verify(q) {
     const { a, b, k, kind } = q.data;
     const deg = { x2: 2, x: 1, n: 0 }[kind];
-    return sameValues(q, (x) => (x + a) * (x + b) + k * x ** deg);
+    return verifyExpand(q, (x) => (x + a) * (x + b) + k * x ** deg, 5);
   },
 };
 
@@ -146,11 +154,13 @@ const bracketPlus = {
       co = [1, b + c + s * m, b * c + s * m * p];
     } while (Math.abs(co[1]) < 2 || co[2] === 0);
     const prod = `${factor(b)}${factor(c)}`, br = `${m}${factor(p)}`;
-    const expr = s > 0 && R.bool(0.5) ? `${br} + ${prod}` : `${prod} ${s > 0 ? '+' : '-'} ${br}`;
+    const brFirst = s > 0 && R.bool(0.5);
+    const expr = brFirst ? `${br} + ${prod}` : `${prod} ${s > 0 ? '+' : '-'} ${br}`;
+    const dist = [[s * m, 1], [s * m * p, 0]], opened = four([1, b], [1, c]);
     return {
       tag: 'סוגריים ועוד מכפלה',
-      text: 'פתחו סוגריים וכנסו איברים דומים.',
-      rows: row3(expr, co),
+      text: TEXT,
+      expand: expand(expr, brFirst ? [...dist, ...opened] : [...opened, ...dist]),
       hint: s > 0
         ? `שני חלקים: [[${br}]] לפי חוק הפילוג, ו-[[${prod}]] לפי חוק הפילוג המורחב. בסוף כנסו איברים דומים.`
         : `שני חלקים: [[${prod}]] לפי חוק הפילוג המורחב, ו-[[-${br}]] לפי חוק הפילוג. המינוס כופל כל איבר בסוגריים.`,
@@ -165,11 +175,11 @@ const bracketPlus = {
   },
   verify(q) {
     const { m, p, b, c } = q.data;
-    return sameValues(q, (x) => m * (x + p) + (x + b) * (x + c));
+    return verifyExpand(q, (x) => m * (x + p) + (x + b) * (x + c), 6);
   },
 };
 
-/* (x + a)(x + b) + (x + c)(x + d) = ?x^2 ± ?x ± ? */
+/* (x + a)(x + b) + (x + c)(x + d) */
 const twoProducts = {
   id: 'two-products',
   make(R) {
@@ -181,8 +191,8 @@ const twoProducts = {
     const p1 = `${factor(a)}${factor(b)}`, p2 = `${factor(c)}${factor(d)}`;
     return {
       tag: 'שתי מכפלות',
-      text: 'פתחו סוגריים וכנסו איברים דומים.',
-      rows: row3(`${p1} + ${p2}`, co),
+      text: TEXT,
+      expand: expand(`${p1} + ${p2}`, [...four([1, a], [1, b]), ...four([1, c], [1, d])]),
       hint: 'פתחו כל מכפלה בנפרד (ארבע מכפלות בכל אחת), ואחר כך כנסו איברים דומים.',
       steps: [
         `המכפלה הראשונה: [[${p1} = ${poly([1, a + b, a * b])}]]`,
@@ -195,11 +205,11 @@ const twoProducts = {
   },
   verify(q) {
     const { a, b, c, d } = q.data;
-    return sameValues(q, (x) => (x + a) * (x + b) + (x + c) * (x + d));
+    return verifyExpand(q, (x) => (x + a) * (x + b) + (x + c) * (x + d), 8);
   },
 };
 
-/* (x + a)(x + b) − x(x + c) = ?x ± ? */
+/* (x + a)(x + b) − x(x + c) */
 const simplify = {
   id: 'simplify',
   make(R) {
@@ -208,8 +218,8 @@ const simplify = {
     const A = a + b - c, B = a * b;
     return {
       tag: 'פישוט ביטוי',
-      text: 'פתחו סוגריים וכנסו איברים דומים.',
-      rows: [{ parts: [`${factor(a)}${factor(b)} - x${factor(c)} =`, { ans: A }, `x ${pm(B)}`, { ans: Math.abs(B) }] }],
+      text: TEXT,
+      expand: expand(`${factor(a)}${factor(b)} - x${factor(c)}`, [...four([1, a], [1, b]), [-1, 2], [-c, 1]]),
       hint: 'פותחים כל מכפלה בנפרד. שימו לב למינוס שלפני המכפלה השנייה: הוא הופך את הסימן של כל איבר בה.',
       steps: [
         `המכפלה הראשונה: [[${factor(a)}${factor(b)} = ${poly([1, a + b, B])}]]`,
@@ -222,10 +232,8 @@ const simplify = {
   },
   verify(q) {
     const { a, b, c } = q.data;
-    const got = rowPoly(q.rows[0].parts);
-    if (got[0] !== 0 || got[1] < 2) return 'degenerate row';
-    for (const x of [-5, -2, 0, 1, 3, 8]) if ((x + a) * (x + b) - x * (x + c) !== got[1] * x + got[2]) return `value differs at ${x}`;
-    return true;
+    if (q.expand.result[0] !== 0 || q.expand.result[1] < 2) return 'degenerate result';
+    return verifyExpand(q, (x) => (x + a) * (x + b) - x * (x + c), 6);
   },
 };
 
@@ -234,7 +242,7 @@ export default {
   name: 'חוק הפילוג המורחב',
   grade: 'ט׳',
   about: 'כופלים סוגריים בסוגריים ומפשטים ביטויים',
-  place: 'הנושא "משוואות מתקדמות" ← פרק 1 (נוסחאות הכפל המקוצר: פרק 6)',
+  place: 'הנושא "משוואות מתקדמות" ← פרק 1 (נוסחאות הכפל המקוצר: הלשונית "מקרים מיוחדים" שלו)',
   lesson: [
     { t: 'חוק הפילוג המורחב', items: [
       'כשכופלים סוגריים בסוגריים, כל איבר בסוגריים הראשונים כופל כל איבר בסוגריים השניים. מתקבלות ארבע מכפלות.',

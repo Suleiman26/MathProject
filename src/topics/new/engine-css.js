@@ -228,6 +228,21 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-qi-orw{font-weight:800;color:var(--a-900)}
 @media (min-width:560px){#root .nw-qi-or{display:flex;align-items:center;justify-content:center;gap:12px}}
 @media (prefers-reduced-motion:reduce){#root .nw-qi-step{animation:none}}
+/* ── opening brackets in two written steps (board #175, ./ExpandWork.jsx): a notebook derivation, one line per step ── */
+#root .nw-xp{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:14px}
+#root .nw-xp-step{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:14px;border-radius:14px;border:1.5px solid var(--a-200);background:color-mix(in srgb,var(--a-50) 40%,#fff);animation:nw-wk-in 220ms cubic-bezier(.2,.8,.2,1)}
+#root .nw-xp-step.is-past{border-color:var(--ok-200);background:#fff;gap:8px}
+#root .nw-xp-step.is-past .nw-qi-t{color:var(--ink-2,#475569);font-weight:600}
+#root .nw-qi-num.nw-xp-ok{background:var(--ok-500)}
+#root .nw-xp-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;direction:ltr}
+#root .nw-xp-lhs{flex:none;max-width:100%;overflow-x:auto;font-size:clamp(1.15rem,4.8vw,1.35rem);font-weight:700;color:var(--ink);white-space:nowrap}
+#root .nw-xp-in{flex:1 1 210px;width:auto;min-width:0}
+#root .nw-xp-done{flex:1 1 auto;min-width:0;padding:8px 14px;font-size:clamp(1.1rem,4.6vw,1.3rem);font-weight:700;line-height:1.5;white-space:nowrap;overflow-x:auto}
+#root .nw-xp-done :is(.nw-m,.nw-v){color:inherit}
+#root .nw-xp-show{text-align:center;font-size:clamp(1.1rem,4.6vw,1.3rem);padding:6px 10px;border-radius:12px;background:color-mix(in srgb,var(--a-50) 75%,#fff);overflow-x:auto}
+#root .nw-xp-help{margin:-2px 0 0;font-size:.88rem;line-height:1.6;color:var(--ink-3)}
+#root .nw-xp-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;padding:1px 6px;border-radius:6px;background:var(--a-50);color:var(--a-800);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#root .nw-xp-step{animation:none}}
 @media (max-width:480px){
   #root .nw-wk{padding:12px 10px}
   #root .nw-wk-pick{width:100%}

@@ -17,6 +17,7 @@ import central, { PARTS, SUBS, MEAN_TABLES, MODE_QUANT, MODE_NOMINAL, PICS } fro
 import { PIC_KINDS, PIC_KIND_IDS, picCats, picName } from './pic-kinds.js';
 import { checkRoots, checkMark, checkWrite, expectedMark, shapeOf as qShape, SIGNS, writeStr } from './quad-work.js';
 import { checkDrag, dragMsg } from './drag-work.js';
+import { checkExpand, checkCombine, termsText } from './expand-work.js';
 import parabolaShifts, { SUBS as SHIFT_SUBS } from './chapters/equations/parabola-shifts.js';
 import { seeded, makeR, validate, validateChapter, boxesOf, checkAll, checkBox, parseNum, num, fracStr, poly, sum, deck, choiceGroups, partGens } from './core.js';
 
@@ -45,6 +46,32 @@ function checkQuadSteps(q) {
   assert.equal(checkWrite(qd, { ...right, b: String(qd.r2 + 1) }, parseNum), 'numbers', J);
   assert.equal(checkWrite(qd, { ...right, s1: bad[0] }, parseNum), 'signs', J);
   assert.equal(checkWrite(qd, { ...right, s2: null }, parseNum), 'missing', J);
+}
+
+/* opening brackets in two written steps (board #175): step 1 accepts exactly the opened terms in any order (also typed
+   with x² and a real minus), and refuses them collected (a note), with a sign flipped or with a term missing (mistakes);
+   step 2 accepts the collected answer in any order and refuses it uncollected (a note) or with a wrong coefficient */
+function checkExpandSteps(q, R) {
+  const { terms, result } = q.expand, J = JSON.stringify(q);
+  const typed = (ts) => termsText(ts).replace(/\^2/g, '²').replace(/-/g, '−');
+  assert.equal(checkExpand(termsText(terms), terms).ok, true, `step 1 as written: ${J}`);
+  assert.equal(checkExpand(typed(R.shuffle(terms)), terms).ok, true, `step 1 in another order: ${J}`);
+  const collected = [2, 1, 0].map((p, i) => [result[i], p]).filter(([c]) => c !== 0);
+  const r1 = checkExpand(termsText(collected), terms);
+  assert.ok(!r1.ok && r1.format && /כבר כינסתם/.test(r1.msg), `step 1 already collected is a note: ${J}`);
+  const i = R.int(0, terms.length - 1);
+  const flipped = terms.map((t, k) => (k === i ? [-t[0], t[1]] : t));
+  const r2 = checkExpand(termsText(flipped), terms);
+  assert.ok(!r2.ok && !r2.format, `a flipped sign is a mistake: ${J}`);
+  const r5 = checkExpand(termsText(terms.filter((_, k) => k !== i)), terms);
+  assert.ok(!r5.ok && !r5.format, `a missing term is a mistake: ${J}`);
+  assert.equal(checkCombine(termsText(collected), result).ok, true, `step 2: ${J}`);
+  assert.equal(checkCombine(typed(R.shuffle(collected)), result).ok, true, `step 2 in another order: ${J}`);
+  const r3 = checkCombine(termsText(terms), result);
+  assert.ok(!r3.ok && r3.format, `step 2 not collected is a note: ${J}`);
+  const off = collected.map(([c, p], k) => (k === collected.length - 1 ? [c + 1, p] : [c, p]));
+  const r4 = checkCombine(termsText(off), result);
+  assert.ok(!r4.ok && !r4.format, `step 2 with a wrong number is a mistake: ${J}`);
 }
 
 /* drag the parabola (board #139): only the target is right, the start says "move it", every other
@@ -112,7 +139,8 @@ for (const ch of ALL) {
         }
         if (q.quad) checkQuadSteps(q);
         if (q.drag) checkDragSteps(q);
-        seen.add(q.text + JSON.stringify(q.rows || q.choices || q.quad || q.drag) + JSON.stringify(q.fig || ''));
+        if (q.expand) checkExpandSteps(q, R);
+        seen.add(q.text + JSON.stringify(q.rows || q.choices || q.quad || q.drag || q.expand) + JSON.stringify(q.fig || ''));
       }
       assert.ok(seen.size >= Math.min(12, RUNS / 10), `only ${seen.size} different questions`);
     });

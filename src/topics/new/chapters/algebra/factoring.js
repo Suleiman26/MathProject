@@ -80,7 +80,7 @@ const trinomial = {
 };
 
 /* which factorisation is right? (common factor or trinomial; board #166: the short-multiplication
-   factorisations live in "6 — כפל מקוצר", not here) */
+   factorisations are not in this question — since board #176 they are the chapter's own sub-chapter, drawn by the topic) */
 const which = {
   id: 'which-factorisation',
   make(R) {
@@ -135,7 +135,8 @@ const which = {
 
 /* Board #163 (Sulaiman, 2026-12-11): every kind of factorisation is its own sub-chapter with explanation,
    worked example and practice (SubFlow). Board #166: the short-multiplication factorisations were removed
-   here (they are taught in "6 — כפל מקוצר"). */
+   from these generators. Board #176: the old ch. 6's factoring and mixed practice are two more sub-chapters of this
+   chapter, drawn by the topic itself (src/topics/equations-advanced/Topic.jsx, CH2_EXTRA). */
 const SUB = { grade: 'ט׳', place: 'הנושא "משוואות מתקדמות" ← "2 — פירוק לגורמים"' };
 
 export const commonSub = {

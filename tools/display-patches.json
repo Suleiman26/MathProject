@@ -3787,6 +3787,48 @@
       "old": "    { k:6, label:'1 — חוק הפילוג המורחב וכפל מקוצר' },   // 6–8: from the \"חדש\" module (board #84)\n",
       "new": "    { k:6, label:'1 — חוק הפילוג המורחב' },   // 6–8: from the \"חדש\" module (board #84)\n",
       "count": 1
+    },
+    {
+      "why": "Board #175/#176: old ch. 6 split (expansion -> ch. 1 tab, factoring + mixed -> ch. 2, solving -> ch. 6 tabs), 'הכל יחד' is ch. 6",
+      "old": "function SubSection3B({ level, onNext }) {\n  const lvPick = ()=>level||pick([1,2]);\n  const [ex, setEx] = useState(()=>makeExpansion(lvPick()));\n",
+      "new": "function SubSection3B({ level, onNext, type }) {\n  const lvPick = ()=>level||pick([1,2]);\n  const gen = ()=>type?makeExpansionOf(lvPick(),type):makeExpansion(lvPick());   // board #176: one formula per part in ch. 1\n  const [ex, setEx] = useState(()=>gen());\n",
+      "count": 1
+    },
+    {
+      "why": "Board #175/#176: old ch. 6 split (expansion -> ch. 1 tab, factoring + mixed -> ch. 2, solving -> ch. 6 tabs), 'הכל יחד' is ch. 6",
+      "old": "  function reset() { if(onNext) return onNext(); setEx(makeExpansion(lvPick())); setPhase(0); setChosen(null); setWrongPick(null); setExprInp(''); setFb(''); }\n",
+      "new": "  function reset() { if(onNext) return onNext(); setEx(gen()); setPhase(0); setChosen(null); setWrongPick(null); setExprInp(''); setFb(''); }\n",
+      "count": 1
+    },
+    {
+      "why": "Board #175/#176: old ch. 6 split (expansion -> ch. 1 tab, factoring + mixed -> ch. 2, solving -> ch. 6 tabs), 'הכל יחד' is ch. 6",
+      "old": "// ══ Section 3 wrapper ═════════════════════════\nfunction Section3() {\n  const [sub, setSub] = useState('alef');\n  const [level, setLevel] = useState(1);\n  const showLevels = sub==='gimel'||sub==='dalet';\n  const showDiff = sub==='alef'||sub==='bet'||sub==='mix';\n\n  const subTabs = [\n    { k:'alef',  label:'א — פירוק' },\n    { k:'bet',   label:'ב — פיתוח' },\n    { k:'mix',   label:'ג — מעורב' },\n    { k:'gimel', label:'ד — פתרון עם פירוק' },\n    { k:'dalet', label:'ה — פתרון עם פיתוח' }\n  ];\n\n  return (\n    <div className=\"section-wrapper\">\n      <div className=\"section-title\">תת-פרק 6 — נוסחאות כפל מקוצר</div>\n      <FormulasRef/>\n      <div className=\"sub-tabs\">\n        {subTabs.map(t=>(\n          <button key={t.k} className={`sub-tab${sub===t.k?' active':''}`}\n            onClick={()=>{setSub(t.k);setLevel(1);}}>{t.label}</button>))}\n      </div>\n      {(sub==='alef'||sub==='bet')&&<SMExamples kind={sub}/>}\n      {showLevels&&(\n        <div className=\"difficulty-row\">\n          <button className={`diff-btn${level===1?' active':''}`} onClick={()=>setLevel(1)}>לינארית</button>\n          <button className={`diff-btn${level===2?' active':''}`} onClick={()=>setLevel(2)}>ריבועית</button>\n        </div>)}\n      {showDiff&&(\n        <div className=\"difficulty-row\">\n          {[[1,'קל'],[2,'בינוני'],[3,'קשה']].map(([k,l])=>(\n            <button key={k} className={`diff-btn${level===k?' active':''}`} onClick={()=>setLevel(k)}>{l}</button>))}\n        </div>)}\n      {sub==='alef'  && <SubSection3A key={'a'+level} level={level}/>}\n      {sub==='bet'   && <SubSection3B key={'b'+level} level={level}/>}\n      {sub==='mix'   && <SubSection3Mix key={'m'+level} level={level}/>}\n      {sub==='gimel' && <SubSection3G key={`g-${level}`} level={level}/>}\n      {sub==='dalet' && <SubSection3E key={`e-${level}`} level={level}/>}\n    </div>);\n}\n",
+      "new": "// ══ Section 3 wrapper: removed (board #176). The old chapter \"6 — כפל מקוצר\" was split: expansion → ch. 1\n//    \"מקרים מיוחדים\", factoring + mixed → ch. 2, solving → ch. 6 \"הכל יחד\" (wrappers after END ORIGINAL) ══\n",
+      "count": 1
+    },
+    {
+      "why": "Board #175/#176: old ch. 6 split (expansion -> ch. 1 tab, factoring + mixed -> ch. 2, solving -> ch. 6 tabs), 'הכל יחד' is ch. 6",
+      "old": "\n  const isLinear = ex.template === 'A';\n",
+      "new": "  const [smSub, setSmSub] = useState('combo');   // board #176: the solving parts of the old ch. 6 are tabs here\n\n  const isLinear = ex.template === 'A';\n",
+      "count": 1
+    },
+    {
+      "why": "Board #175/#176: old ch. 6 split (expansion -> ch. 1 tab, factoring + mixed -> ch. 2, solving -> ch. 6 tabs), 'הכל יחד' is ch. 6",
+      "old": "  return (\n    <div className=\"section-wrapper\">\n      <div className=\"section-title\">תת-פרק 7 — הכל יחד</div>\n      <div className=\"section-sub\">שילוב: נעלם במכנה · נוסחאות כפל מקוצר · גורם משותף</div>\n      <FormulasRef/>\n",
+      "new": "  if(smSub!=='combo') return (\n    <div className=\"section-wrapper\">\n      <div className=\"section-title\">תת-פרק 6 — הכל יחד</div>\n      <FormulasRef/>\n      <SolveTabs sub={smSub} onPick={setSmSub}/>\n      <SolveSM key={smSub} kind={smSub}/>\n    </div>);\n  return (\n    <div className=\"section-wrapper\">\n      <div className=\"section-title\">תת-פרק 6 — הכל יחד</div>\n      <div className=\"section-sub\">שילוב: נעלם במכנה · נוסחאות כפל מקוצר · גורם משותף</div>\n      <FormulasRef/>\n      <SolveTabs sub={smSub} onPick={setSmSub}/>\n",
+      "count": 1
+    },
+    {
+      "why": "Board #175/#176: old ch. 6 split (expansion -> ch. 1 tab, factoring + mixed -> ch. 2, solving -> ch. 6 tabs), 'הכל יחד' is ch. 6",
+      "old": "    { k:3, label:'6 — כפל מקוצר' },\n    { k:5, label:'7 — הכל יחד' },   // 'common factor' moved to the quadratic equations topic (c = 0)\n",
+      "new": "    { k:5, label:'6 — הכל יחד' },   // 'common factor' moved to the quadratic equations topic (c = 0); board #176: \"6 — כפל מקוצר\" was split into ch. 1, 2 and 6\n",
+      "count": 1
+    },
+    {
+      "why": "Board #175/#176: old ch. 6 split (expansion -> ch. 1 tab, factoring + mixed -> ch. 2, solving -> ch. 6 tabs), 'הכל יחד' is ch. 6",
+      "old": "      {tab===3&&<Section3/>}\n      {tab===4&&<Section4/>}\n      {tab===5&&<Section5/>}\n      {tab===6&&<NewChapter ch={shortMult}/>}\n      {tab===7&&<NewChapter ch={factoring}/>}\n",
+      "new": "      {tab===4&&<Section4/>}\n      {tab===5&&<Section5/>}\n      {tab===6&&<NewChapter ch={shortMult} extra={CH1_EXTRA}/>}\n      {tab===7&&<NewChapter ch={factoring} extra={CH2_EXTRA}/>}\n",
+      "count": 1
     }
   ],
   "quadratic-solver": [

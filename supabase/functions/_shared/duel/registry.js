@@ -98,8 +98,8 @@ const LIST = [
   ['lf.twopts', 'linear-function', '9. ישר מ-2 נקודות', BOTH, lf.twoPoints],
   ['ix.lines', 'intersection', '1. ישר–ישר', BOTH, ix.lineLine],
   ['ea.linfrac', 'equations-advanced', '4 — לינארית עם מכנה', BOTH, ea.linearFrac],
-  ['ea.sm', 'equations-advanced', '6 — כפל מקוצר', BOTH, ea.shortMult],
-  ['ea.combo', 'equations-advanced', '7 — הכל יחד', BOTH, ea.combined],
+  ['ea.sm', 'equations-advanced', '6 — הכל יחד', BOTH, ea.shortMult],     // board #176: solving with the formulas moved to "הכל יחד" (ch. 6)
+  ['ea.combo', 'equations-advanced', '6 — הכל יחד', BOTH, ea.combined],
   ['qs.coef', 'quadratic-solver', '4. נוסחת השורשים', BOTH, qs.coefficients],   // chapters renamed 2026-11-13 (a, b, c are read for the formula)
 ];
 

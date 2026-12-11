@@ -108,3 +108,42 @@ test('two solutions: why they are wrong', () => {
   assert.match(strip(F.solsFb(2, 5, [-3, 2])), /x = 2 נכון/);
   assert.match(F.solsFb(4, 5, [-3, 2]), /הציבו/);
 });
+
+/* Board #176: the old ch. 6 "כפל מקוצר" was split. Its generators moved as they were; ch. 1 "מקרים מיוחדים" draws
+   the expansion questions one formula at a time (makeExpansionOf), ch. 6 "הכל יחד" now also has the two solving tabs. */
+const M = new Function([...NAMES, 'makeExpansion', 'makeExpansionOf', 'makeLinearSM', 'makeQuadSM'].map(grab).join('\n')
+  + '\nreturn { makeExpansionOf, makeLinearSM, makeQuadSM };')();
+
+test('ch.1 "מקרים מיוחדים": every part gives only its own formula, at every level (3 × 3 × 1000 questions)', () => {
+  for (const type of ['sq_plus', 'sq_minus', 'diff_sq']) {
+    for (const lv of [1, 2, 3]) {
+      const seen = new Set();
+      for (let i = 0; i < 1000; i++) {
+        const ex = M.makeExpansionOf(lv, type), { n, b, expr } = ex, J = JSON.stringify(ex);
+        assert.equal(ex.type, type, J);
+        // the shown brackets, opened by hand, give exactly the expected expression
+        const want = type === 'sq_plus' ? [n * n, 2 * n * b, b * b] : type === 'sq_minus' ? [n * n, -2 * n * b, b * b] : [n * n, 0, -b * b];
+        assert.deepEqual([expr.x2, expr.x1, expr.x0], want, J);
+        assert.ok(b >= 2 && b <= 9 && F.gcd(n, b) === 1, J);
+        assert.ok(lv === 1 ? n === 1 : lv === 2 ? n <= 2 : n >= 2, 'level decides the coefficient of x ' + J);
+        seen.add(`${n},${b}`);
+      }
+      assert.ok(seen.size >= (lv === 1 ? 8 : 6), `${type} level ${lv}: only ${seen.size} different questions`);
+    }
+  }
+});
+
+test('ch.6 "הכל יחד" › solving with the formulas (moved): every equation has the stated solution (2000 per level)', () => {
+  for (const lv of [1, 2, 3]) {
+    for (let i = 0; i < 2000; i++) {
+      const e = M.makeLinearSM(lv), J = JSON.stringify(e);
+      assert.ok(e.a !== 0 && e.b !== 0 && e.a !== e.b && e.c !== 0, J);
+      assert.equal((e.x + e.a) ** 2 - (e.x + e.b) ** 2, e.c, '(x+a)² − (x+b)² = c at the solution ' + J);
+      assert.equal(e.xCoeff * e.x + e.constant, e.c, J);
+      const q = M.makeQuadSM(lv), K = JSON.stringify(q);
+      assert.ok(q.x1 > q.x2, K);
+      for (const r of [q.x1, q.x2]) assert.equal((r + q.a) ** 2 - q.b ** 2, 0, '(x+a)² − b² = 0 ' + K);
+      assert.equal(q.B, 2 * q.a, K); assert.equal(q.C, q.a * q.a - q.b * q.b, K);
+    }
+  }
+});

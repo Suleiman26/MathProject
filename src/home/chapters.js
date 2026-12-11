@@ -8,7 +8,7 @@ export const CHAPTERS = {
   "circle": ["1. היכרות", "2. רדיאנים", "3. היקף", "4. שטח", "5. קשת", "6. הכל יחד"],
   "directed-numbers": ["1. מספרים מכוונים", "2. שברים", "3. המרות", "4. תרגול מקיף"],
   "equation-solver": ["1. ביטוי אלגברי", "2. כינוס איברים דומים", "3. חוק הפילוג", "4. פתרון משוואות", "5. שאלות מילוליות"],
-  "equations-advanced": ["1 — חוק הפילוג המורחב", "2 — פירוק לגורמים", "3 — שברים אלגבריים", "4 — לינארית עם מכנה", "5 — ריבועית עם מכנה", "6 — כפל מקוצר", "7 — הכל יחד"],
+  "equations-advanced": ["1 — חוק הפילוג המורחב", "2 — פירוק לגורמים", "3 — שברים אלגבריים", "4 — לינארית עם מכנה", "5 — ריבועית עם מכנה", "6 — הכל יחד"],
   "inequalities": ["1. אי-שוויון פשוט", "2. ציר מספרים", "3. מערכת אי-שוויונות", "4. אי-שוויון ריבועי"],
   "intersection": ["1. ישר–ישר", "2. ישר–פרבולה", "3. פרבולה–פרבולה"],
   "linear-function": ["0. מערכת הצירים", "1. קריאת נקודות", "2. סימון נקודות", "3. מבוא לפונקציות", "4. קו ישר ושיפוע", "5. חישוב שיפוע", "6. משוואת y=mx+b", "7. סידור וזיהוי", "8. ישר מ-m ונקודה", "9. ישר מ-2 נקודות"],
@@ -42,8 +42,16 @@ const RENAMED = {
   // 2026-11-14 (board #70): the topic got chapters; earlier practice (no chapter name) was all equation solving.
   // 2026-11-21 (board #84): chapters from the "חדש" module were inserted, so the chapters after them moved down
   "equation-solver": { "": "4. פתרון משוואות", "2. פתרון משוואות": "4. פתרון משוואות" },
-  // 2026-12-11 (board #169): "1 — חוק הפילוג המורחב וכפל מקוצר" became "1 — חוק הפילוג המורחב" (the formulas live in ch. 6)
-  "equations-advanced": { "1 — חוק הפילוג המורחב וכפל מקוצר": "1 — חוק הפילוג המורחב", "1 — לינארית עם מכנה": "4 — לינארית עם מכנה", "2 — ריבועית עם מכנה": "5 — ריבועית עם מכנה", "3 — כפל מקוצר": "6 — כפל מקוצר", "4 — הכל יחד": "7 — הכל יחד" },
+  // 2026-12-11 (board #169): "1 — חוק הפילוג המורחב וכפל מקוצר" became "1 — חוק הפילוג המורחב".
+  // 2026-12-11 (board #176): "6 — כפל מקוצר" was split: its expansion went to ch. 1 ("מקרים מיוחדים"), its factoring and
+  // mixed practice to ch. 2, its solving to "הכל יחד", which became ch. 6. A "chapter › sub-tab" key moves one sub-tab.
+  "equations-advanced": {
+    "1 — חוק הפילוג המורחב וכפל מקוצר": "1 — חוק הפילוג המורחב", "1 — לינארית עם מכנה": "4 — לינארית עם מכנה", "2 — ריבועית עם מכנה": "5 — ריבועית עם מכנה",
+    "3 — כפל מקוצר": "1 — חוק הפילוג המורחב", "4 — הכל יחד": "6 — הכל יחד", "7 — הכל יחד": "6 — הכל יחד",
+    "6 — כפל מקוצר": "1 — חוק הפילוג המורחב",
+    "6 — כפל מקוצר › א — פירוק": "2 — פירוק לגורמים", "6 — כפל מקוצר › ג — מעורב": "2 — פירוק לגורמים",
+    "6 — כפל מקוצר › ד — פתרון עם פירוק": "6 — הכל יחד", "6 — כפל מקוצר › ה — פתרון עם פיתוח": "6 — הכל יחד",
+  },
   // 2026-12-11 (board #149): "6. משוואת y=mx+b" and "7. זיהוי שיפוע וחיתוך" became one chapter (הסבר / תרגול / משוואה וגרף),
   // so the chapters after it moved up one — back to the names they had before 2026-11-21, which therefore need no entry
   "linear-function": { "3. קו ישר ושיפוע": "4. קו ישר ושיפוע", "4. חישוב שיפוע": "5. חישוב שיפוע", "5. משוואת y=mx+b": "6. משוואת y=mx+b", "6. זיהוי שיפוע וחיתוך": "6. משוואת y=mx+b", "7. זיהוי שיפוע וחיתוך": "6. משוואת y=mx+b", "8. סידור וזיהוי": "7. סידור וזיהוי", "9. ישר מ-m ונקודה": "8. ישר מ-m ונקודה", "10. ישר מ-2 נקודות": "9. ישר מ-2 נקודות" },
@@ -69,8 +77,10 @@ export function chapterStats(slug, rows) {
   const by = {};
   (rows || []).forEach((r) => {
     if (r.page && r.page.replace(/\.html$/, "") !== slug) return;
-    const raw = (r.chapter || "").split(" › ")[0].trim();
-    const main = (RENAMED[slug] && RENAMED[slug][raw]) || raw;
+    const path = (r.chapter || "").split(" › ").map((t) => t.trim());
+    const raw = path[0], ren = RENAMED[slug] || {};
+    // a moved sub-tab ("chapter › sub-tab", board #176) first, then the whole chapter
+    const main = (path.length > 1 && ren[`${raw} › ${path[1]}`]) || ren[raw] || raw;
     if (!main) return;
     const s = by[main] || (by[main] = { name: main, ok: 0, bad: 0, win: 0, last: null });
     s.ok += r.ok || 0; s.bad += r.bad || 0; s.win += r.win || 0;
