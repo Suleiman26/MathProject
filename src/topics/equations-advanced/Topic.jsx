@@ -132,10 +132,26 @@ function makeLinearEq(level) {
 }
 
 // ─── Section 1 interactive-solver helpers ─────
+// improve2 2026-12-11: by value, so "3+x" counts like "x+3" (it was refused)
 function checkLCDStr(inp, p) {
   const s = inp.replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\(|\)$/g,'');
-  const exp = p>=0 ? `x+${p}` : `x-${Math.abs(p)}`;
-  return s===exp || (p===0 && s==='x');
+  if (!/^[-+]?(\d+|x)([-+](\d+|x))?$/.test(s)) return false;
+  const q = parseExpr(s);
+  return !!q && q.xC===1 && q.kC===p;
+}
+// improve2: the student's x for the domain step, also with "−" or spaces; NaN when it is not a number
+const numOf = (v) => { const s=String(v||'').replace(/\s/g,'').replace(/[−–]/g,'-'); return /^[-+]?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : NaN; };
+// "x = 3" or "3 + 3 = 6" kept left-to-right inside a Hebrew message
+const iso = (t) => '\u2066'+t+'\u2069';
+// two solutions typed: why they are wrong (improve2: it only said "לא נכון")
+function solsFb(v1, v2, sols) {
+  const [s1,s2]=sols, has=(v)=>v===s1||v===s2;
+  if((-v1===s1&&-v2===s2)||(-v1===s2&&-v2===s1)){
+    const r=s1||s2;   // a solution that is not 0, as the example
+    return '✗ שימו לב לסימנים: אם '+iso('x '+sgnTerm(-r)+' = 0')+' אז '+iso('x = '+mn(r))+'.';
+  }
+  if(has(v1)!==has(v2)) return '✗ '+iso('x = '+mn(has(v1)?v1:v2))+' נכון, הפתרון השני לא. הציבו אותו במשוואה ובדקו.';
+  return '✗ לא נכון. הציבו כל פתרון במשוואה ובדקו שמתקבל 0.';
 }
 
 // ── EqBox helpers ──
@@ -186,11 +202,12 @@ function parseExprToTerms2(s) {
   }
   return terms.length?terms:null;
 }
+// (x − p)(x − q) in either order; improve2: each bracket by value, so "(−2+x)" counts like "(x−2)"
 function checkLCDQuad(inp, p, q) {
   const s=inp.replace(/\s/g,'').replace(/[−–]/g,'-');
-  const fmt=(v)=>v>=0?`(x-${v})`:`(x+${Math.abs(v)})`;
-  const d1=fmt(p),d2=fmt(q);
-  return s===d1+d2||s===d2+d1;
+  const m=s.match(/^\(([^()]+)\)[·*]?\(([^()]+)\)$/);
+  if(!m) return false;
+  return (checkLCDStr(m[1],-p)&&checkLCDStr(m[2],-q))||(checkLCDStr(m[1],-q)&&checkLCDStr(m[2],-p));
 }
 
 function makeQuadEq(level) {
@@ -208,6 +225,21 @@ function makeQuadEq(level) {
       lhsTerms:lhsT, rhsTerms:rhsT,
       lhsExp:{x2C:1,xC:0,kC:a}, rhsExp:{x2C:0,xC:b,kC:0},
       quadA:1, quadB:-b, quadC:a };
+  }
+  if (level === 2 && Math.random()<0.4) {
+    // improve2 2026-12-11: (x² + sx)/(x + p) = t/(x + p). After × (x + p): x² + sx − t = 0, whose roots are
+    // f = −p (it makes the denominator 0, so it is rejected) and r. The chapter's "פתרון שמאפס מכנה נפסל" was never practised.
+    let p,r,s,t; let tries=0;
+    do { tries++; p=randNonZero(-5,5); r=randNonZero(-6,6); s=p-r; t=p*r; }
+    while(tries<200&&(r===-p||Math.abs(t)>30||Math.abs(s)>10));
+    const lhsT=[{coeff:1,power:2}]; if(s) lhsT.push({coeff:s,power:1});
+    const pStr=p>=0?`x+${p}`:`x-${Math.abs(p)}`;
+    return { level:2, display:{type:'x2_plus_sx_over_xPlusP_eq_t_over_xPlusP',s,t,p},
+      solutions:[-p,r].sort((x,y)=>x-y), forbiddenX:[-p],
+      lcmStr:pStr, lcmLevel:'var',
+      lhsTerms:lhsT, rhsTerms:[{coeff:t,power:0}],
+      lhsExp:{x2C:1,xC:s,kC:0}, rhsExp:{x2C:0,xC:0,kC:t},
+      quadA:1, quadB:s, quadC:-t };
   }
   if (level === 2) {
     // Form: kx + a/(x+p) = b  →  LCD=(x+p)
@@ -320,6 +352,14 @@ function renderQuadEq(display) {
     <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>
       <span>{a}x</span><span style={{color:'#555'}}>+</span><Frac num={String(b)} den="x" big/><span style={{color:'#c62828'}}>=</span><span>{c}</span>
     </span>);}
+  if (type==='x2_plus_sx_over_xPlusP_eq_t_over_xPlusP') {
+    const {s,t,p}=display;
+    const denStr=p>=0?`x + ${p}`:`x − ${Math.abs(p)}`;
+    return (
+    <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>
+      <Frac num={s?`x² ${sgnTerm(s)}x`.replace(/ 1x$/,' x'):'x²'} den={denStr} big/><span style={{color:'#c62828'}}>=</span>
+      <Frac num={mn(t)} den={denStr} big/>
+    </span>);}
   if (type==='kx_plus_a_over_xPlusP_eq_b') {
     const {k,a,p,b}=display;
     const denStr=p>=0?`x + ${p}`:`x − ${Math.abs(p)}`;
@@ -397,11 +437,12 @@ function Section1() {
   function checkLCD() {
     if(eq.level===3){
       if(checkLCDStr(lcmInp, eq.display.p)){ setPhase(1); setFb(''); }
-      else setFb('✗ לא נכון. כתוב למשל: x+3 או x-2');
+      else setFb('✗ לא נכון. כל המכנים כאן הם אותו ביטוי עם x, והוא המכנה המשותף. כתבו אותו, למשל x+3 או x-2');
     } else {
-      const v=parseInt(lcmInp);
+      const v=numOf(lcmInp);
       if(v===eq.lcmVal){ setPhase(1); setFb(''); }
-      else setFb('✗ לא נכון — נסה שוב');
+      else if(v>0&&v%eq.lcmVal===0) setFb('✗ גם בו אפשר לכפול, אבל מחפשים את המכנה המשותף הקטן ביותר.');
+      else setFb('✗ לא נכון. המכנה המשותף הוא המספר הקטן ביותר שכל מכנה מתחלק בו.');
     }
   }
 
@@ -412,8 +453,12 @@ function Section1() {
   }
 
   function checkDomain() {
-    if(parseFloat(domInp.replace('−','-'))===-eq.display.p){ setDomOk(true); setDomFb(''); }
-    else setDomFb('✗ לא נכון. מה מאפס את המכנה?');
+    const v=numOf(domInp), p=eq.display.p;
+    if(v===-p){ setDomOk(true); setDomFb(''); }
+    else if(isNaN(v)) setDomFb('✗ כתבו מספר אחד, למשל 3 או −2.');
+    else if(p===0) setDomFb('✗ המכנה הוא x. איזה x נותן 0?');
+    // improve2: show why (put the typed x in: x + 3 at x = 3 gives 6, not 0)
+    else setDomFb('✗ הציבו '+iso('x = '+mn(v))+' במכנה: '+iso(mn(v)+' '+sgnTerm(p)+' = '+mn(v+p))+', לא 0. איזה x נותן 0?');
   }
   function answerInDomain(yes) {
     if(yes===!eq.rejected){ setPhase(99); setFb(''); }
@@ -440,7 +485,7 @@ function Section1() {
   return (
     <div className="section-wrapper">
       <div className="section-title">תת-פרק 4 — משוואה לינארית עם נעלם במכנה</div>
-      <div className="info-box ea-explain">
+      <div className="info-box ea-explain" data-mp-nofold="">
         <b>למה מכנה משותף?</b> מחפשים מספר (או ביטוי) שאם נכפול בו <b>את כל המשוואה</b>, כל המכנים יצטמצמו, ונקבל משוואה רגילה בלי שברים.
         <div className="ea-ex ea-ex--lcd" dir="ltr"><LcdArrows by="3" sides={[[<Frac num="x" den="3"/>,'+','2'],['5']]} result={[['x','+','6'],['15']]}/></div>
         {lv===3&&<div className="ea-dom"><b>נעלם במכנה:</b> אסור לחלק ב-0. לכן לפני שפותרים, מוצאים איזה x מאפס את המכנה. כל השאר הוא <b>תחום ההגדרה</b>. אם בסוף יוצא בדיוק הערך האסור, הפתרון <b>נפסל</b>.</div>}
@@ -476,7 +521,7 @@ function Section1() {
       {/* שלב 1 — מ״מ */}
       {(lv!==3||domOk)&&<div className="eq-card" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>
         <div className="phase-title">{lv===3?'שלב 2':'שלב 1'} — מהו המכנה המשותף?</div>
-        {lv===3&&<div className="info-box" style={{fontSize:13,marginBottom:8}}>הביטוי מכיל x</div>}
+        {lv===3&&<div className="info-box" style={{fontSize:13,marginBottom:8}}>כאן המכנה המשותף הוא ביטוי עם x, לא מספר.</div>}
         <div className="input-row">
           <label>מ״מ =</label>
           <input className="math-input" style={{width:lv===3?110:72}} value={lcmInp}
@@ -533,6 +578,8 @@ function Section2() {
   const [sol2, setSol2] = useState('');
   const [noSolInp, setNoSolInp] = useState(false);
   const [fb, setFb] = useState('');
+  const [bad, setBad] = useState({});      // improve2: which box was wrong (only that one turns red)
+  const [keep, setKeep] = useState({});    // improve2: last step, each solution in / out of the domain
 
   function reset(l) {
     const lv=l||level; const e=makeQuadEq(lv);
@@ -540,29 +587,33 @@ function Section2() {
     setAParenInp(''); setBParenInp(''); setCParenInp('');
     setArranged(null);
     setAInp(''); setBInp(''); setCInp('');
-    setSol1(''); setSol2(''); setNoSolInp(false); setFb('');
+    setSol1(''); setSol2(''); setNoSolInp(false); setFb(''); setBad({}); setKeep({});
   }
+  const boxCls = (k) => 'math-input'+(bad[k]===true?' wrong':bad[k]===false?' correct':'');
+  const edit = (k, set) => (e) => { set(e.target.value); if(k in bad) setBad(b=>{const n={...b}; delete n[k]; return n;}); };
 
   function checkLCD() {
     const lv=eq.level;
     let ok=false;
-    if(lv===1) ok=lcmInp.replace(/\s/g,'').toLowerCase()==='x';
-    else if(lv===2){
-      const {p}=eq.display;
-      const exp=p>=0?`x+${p}`:`x-${Math.abs(p)}`;
-      ok=lcmInp.replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\((.*)\)$/,'$1')===exp;
-    } else {
+    if(lv===1) ok=/^\(?x\)?$/.test(lcmInp.replace(/\s/g,'').toLowerCase());
+    else if(lv===2) ok=checkLCDStr(lcmInp,eq.display.p);   // improve2: by value ("2+x" counts too)
+    else {
       ok=checkLCDQuad(lcmInp,eq.p3,eq.q3);
     }
     if(ok){setPhase(lv===3?1:3);setFb('');}
-    else setFb(lv===3?'✗ לא נכון. כתוב למשל: (x-2)(x+3)':lv===1?'✗ לא נכון: מהו המכנה של השבר?':'✗ לא נכון — נסה שוב');
+    else setFb(lv===3?'✗ לא נכון. לשני המכנים אין גורם משותף, אז המכנה המשותף הוא המכפלה שלהם, למשל (x-2)(x+3)':lv===1?'✗ לא נכון: מהו המכנה של השבר?':'✗ לא נכון. יש כאן מכנה אחד עם x, והוא המכנה המשותף. כתבו אותו, למשל x+3');
   }
 
   function checkParen() {
     const {a,b,c}=eq.display;
-    const av=parseInt(aParenInp), bv=parseInt(bParenInp), cv=parseInt(cParenInp);
-    if(av===a&&bv===b&&cv===c){setPhase(3);setFb('');}
-    else setFb('✗ אחד הערכים שגוי — נסה שוב');
+    const av=numOf(aParenInp), bv=numOf(bParenInp), cv=numOf(cParenInp);
+    if(av===a&&bv===b&&cv===c){setPhase(3);setFb('');setBad({});return;}
+    // improve2: mark only the wrong box, and say why (it said "one of the values is wrong")
+    setBad({pa:av!==a,pb:bv!==b,pc:cv!==c});
+    if(av===b&&bv===a&&a!==b) setFb('✗ הפוך: כל מונה נכפל בסוגריים שאין במכנה שלו. השבר הראשון מאבד את המכנה שלו ונשאר עם הסוגריים של השבר השני.');
+    else if((av!==a&&av===-a)||(bv!==b&&bv===-b)) setFb('✗ שימו לב לסימן: אם לפני השבר יש מינוס, המקדם שלו שלילי.');
+    else if(cv!==c&&av===a&&bv===b) setFb('✗ אגף ימין: המספר כפול כל המכנה המשותף, אז הוא נשאר כמו שהוא.');
+    else setFb('✗ הערך המסומן לא נכון. המונה של כל שבר נשאר, והוא נכפל בסוגריים שאין במכנה שלו.');
   }
 
   // EqBox reached ax²+bx+c = 0
@@ -572,23 +623,33 @@ function Section2() {
   }
 
   function checkCoeffs() {
-    const av=parseInt(aInp), bv=parseInt(bInp), cv=parseInt(cInp);
+    const av=numOf(aInp), bv=numOf(bInp), cv=numOf(cInp);
     // the coefficients of the equation the student arranged in EqBox
     const {a:a2,b:b1,c:c0}=arranged||{a:eq.quadA,b:eq.quadB,c:eq.quadC};
-    if(av===a2&&bv===b1&&cv===c0){setPhase(5);setFb('');}
-    else setFb('✗ אחד המקדמים שגוי — נסה שוב');
+    if(av===a2&&bv===b1&&cv===c0){setPhase(5);setFb('');setBad({});return;}
+    setBad({ca:av!==a2,cb:bv!==b1,cc:cv!==c0});
+    const flip=(av!==a2&&av===-a2)||(bv!==b1&&bv===-b1)||(cv!==c0&&cv===-c0);
+    setFb(flip?'✗ שימו לב לסימן: מעתיקים כל מקדם עם הסימן שלפניו.':(b1===0&&isNaN(bv))||(c0===0&&isNaN(cv))?'✗ איבר שחסר במשוואה, המקדם שלו 0.':'✗ המקדם המסומן לא נכון. העתיקו אותו מהמשוואה שקיבלתם.');
   }
 
   function checkSols() {
     if(noSolInp){setFb('✗ למשוואה זו יש פתרונות — נסה שוב');return;}
-    const v1=parseFloat(sol1), v2=parseFloat(sol2);
+    const v1=numOf(sol1), v2=numOf(sol2);
     if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}
     const [s1,s2]=eq.solutions;
-    if((v1===s1&&v2===s2)||(v1===s2&&v2===s1)){
-      const forb=eq.forbiddenX||[];
-      if(forb.some(f=>f===v1||f===v2)){setFb('✗ אחד הפתרונות מאפס מכנה — פסול!');return;}
-      setPhase(99); setFb('');
-    } else setFb('✗ לא נכון — נסה שוב');
+    // improve2: the domain is checked in its own last step (a solution that makes a denominator 0 is rejected there)
+    if((v1===s1&&v2===s2)||(v1===s2&&v2===s1)){ setPhase(6); setFb(''); setBad({}); }
+    else { setBad({s1:v1!==s1&&v1!==s2, s2:(v2!==s1&&v2!==s2)||v1===v2}); setFb(solsFb(v1,v2,eq.solutions)); }
+  }
+  // improve2: last step, is each solution in the domain?
+  function checkKeep() {
+    const forb=eq.forbiddenX||[];
+    const sols=eq.solutions;
+    if(sols.some((v)=>keep[v]===undefined)){ setFb('✗ סמנו לכל פתרון: מתקבל או נפסל.'); return; }
+    const wrong=sols.find((v)=>keep[v]===forb.includes(v));
+    if(wrong===undefined){ setPhase(99); setFb(''); return; }
+    if(forb.includes(wrong)) setFb('✗ הציבו '+iso('x = '+mn(wrong))+' במכנה: מתקבל 0, ואסור לחלק ב-0.');
+    else setFb('✗ '+iso('x = '+mn(wrong))+' לא מאפס אף מכנה, ולכן הוא מתקבל.');
   }
 
   const {display,level:lv}=eq;
@@ -598,6 +659,7 @@ function Section2() {
   const startEq=(()=>{
     const sg=(v)=>(v>0?'+':'')+v, lin=(v)=>v>=0?`x-${v}`:`x+${-v}`;
     if(lv===1) return `x${sg(display.a)}/x=${display.b}`;
+    if(lv===2&&display.type==='x2_plus_sx_over_xPlusP_eq_t_over_xPlusP'){const {s,t,p}=display;return `(x²${s?sg(s)+'x':''})/(x${sg(p)})=${t}/(x${sg(p)})`;}
     if(lv===2){const {k,a,p,b}=display;return `${k}x${sg(a)}/(x${sg(p)})=${b}`;}
     const {a,b,p,q,c}=display;
     return `${a}(${lin(q)})${sg(b)}(${lin(p)})=${c}(${lin(p)})(${lin(q)})`;
@@ -606,7 +668,7 @@ function Section2() {
   return (
     <div className="section-wrapper">
       <div className="section-title">תת-פרק 5 — משוואה ריבועית עם נעלם במכנה</div>
-      <div className="info-box ea-explain">
+      <div className="info-box ea-explain" data-mp-nofold="">
         <b>מכנה משותף שהוא ביטוי אלגברי.</b> כשיש x במכנה, גם המכנה המשותף הוא ביטוי עם x. כופלים בו <b>את כל המשוואה</b>, וכל המכנים מצטמצמים. כשלשני המכנים אין גורם משותף, המכנה המשותף הוא המכפלה שלהם.
         <div className="ea-ex" dir="ltr"><Frac num="2" den="x"/><span>+ 1 =</span><Frac num="3" den="x − 1"/><span className="ea-arrow">מ״מ</span><span>x(x − 1)</span></div>
         <div className="ea-dom"><b>תחום ההגדרה:</b> אסור לחלק ב-0. לכן לפני שפותרים, מוצאים כל x שמאפס מכנה. בדוגמה: <bdi dir="ltr">x ≠ 0</bdi> וגם <bdi dir="ltr">x ≠ 1</bdi>. בסוף בודקים כל פתרון: פתרון שמאפס מכנה <b>נפסל</b>.</div>
@@ -620,13 +682,13 @@ function Section2() {
       <div className="eq-card">
         <div className="phase-title">המשוואה:</div>
         <div className="eq-row">{renderQuadEq(display)}</div>
-        <div style={{textAlign:'center',fontSize:13,color:'#888',direction:'rtl'}}>תנאי: x ∉ {'{'+( eq.forbiddenX||[]).join(', ')+'}'}</div>
+        <div className="ea-domline">תחום הגדרה: {(eq.forbiddenX||[]).map((f,i)=><React.Fragment key={i}>{i?', ':''}<bdi dir="ltr">x ≠ {mn(f)}</bdi></React.Fragment>)}</div>
       </div>
 
       {/* שלב 1 — מ״מ */}
       <div className="eq-card" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>
         <div className="phase-title">שלב 1 — מהו המכנה המשותף?</div>
-        {lv===3&&<div className="info-box" style={{fontSize:13,marginBottom:8}}>הביטוי מכיל x</div>}
+        {lv===3&&<div className="info-box" style={{fontSize:13,marginBottom:8}}>יש שני מכנים שונים עם x.</div>}
         <div className="input-row">
           <label>מ״מ =</label>
           <input className="math-input" style={{width:lv===3?180:72}} value={lcmInp}
@@ -649,20 +711,13 @@ function Section2() {
             const {p,q}=display;
             const tQ=q>0?`x − ${q}`:`x + ${Math.abs(q)}`;
             const tP=p>0?`x − ${p}`:`x + ${Math.abs(p)}`;
-            const ins={width:58,padding:'7px 10px',border:'2.5px solid #9fa8da',borderRadius:8,
-              fontSize:17,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',
-              background:phase>1?'#f5f5f5':'#fff'};
+            // improve2: each "box · (bracket)" stays together, so on a phone the line breaks only between the terms
             return (
-              <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',
-                justifyContent:'center',direction:'ltr',margin:'10px 0',fontSize:16,fontWeight:'bold'}}>
-                <input style={ins} value={aParenInp} onChange={e=>setAParenInp(e.target.value)} disabled={phase>1} placeholder="?"/>
-                <span>·({tQ})</span>
-                <span style={{color:'#555'}}>+</span>
-                <input style={ins} value={bParenInp} onChange={e=>setBParenInp(e.target.value)} disabled={phase>1} placeholder="?"/>
-                <span>·({tP})</span>
-                <span style={{color:'#c62828',fontSize:22}}>=</span>
-                <input style={ins} value={cParenInp} onChange={e=>setCParenInp(e.target.value)} disabled={phase>1} placeholder="?"/>
-                <span>·({tP})({tQ})</span>
+              <div className="ea-br" dir="ltr">
+                <span className="ea-br-g"><input className={boxCls('pa')+' ea-br-in'} value={aParenInp} onChange={edit('pa',setAParenInp)} disabled={phase>1} placeholder="?" aria-label="המקדם הראשון"/><span>·({tQ})</span></span>
+                <span className="ea-br-op">+</span>
+                <span className="ea-br-g"><input className={boxCls('pb')+' ea-br-in'} value={bParenInp} onChange={edit('pb',setBParenInp)} disabled={phase>1} placeholder="?" aria-label="המקדם השני"/><span>·({tP})</span></span>
+                <span className="ea-br-g"><span className="ea-br-op ea-br-eq">=</span><input className={boxCls('pc')+' ea-br-in'} value={cParenInp} onChange={edit('pc',setCParenInp)} disabled={phase>1} placeholder="?" aria-label="המקדם של אגף ימין"/><span>·({tP})({tQ})</span></span>
               </div>);
           })()}
           {phase===1&&<div style={{textAlign:'center',marginTop:12}}>
@@ -685,15 +740,15 @@ function Section2() {
           <div className="input-row" style={{justifyContent:'center',direction:'ltr',gap:16,marginTop:10}}>
             <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>
               <label style={{fontSize:13,color:'#555'}}>a</label>
-              <input className="math-input" style={{width:72}} value={aInp} onChange={e=>setAInp(e.target.value)} disabled={phase>4}/>
+              <input className={boxCls('ca')} style={{width:72}} value={aInp} onChange={edit('ca',setAInp)} disabled={phase>4}/>
             </div>
             <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>
               <label style={{fontSize:13,color:'#555'}}>b</label>
-              <input className="math-input" style={{width:72}} value={bInp} onChange={e=>setBInp(e.target.value)} disabled={phase>4}/>
+              <input className={boxCls('cb')} style={{width:72}} value={bInp} onChange={edit('cb',setBInp)} disabled={phase>4}/>
             </div>
             <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:4}}>
               <label style={{fontSize:13,color:'#555'}}>c</label>
-              <input className="math-input" style={{width:72}} value={cInp} onChange={e=>setCInp(e.target.value)}
+              <input className={boxCls('cc')} style={{width:72}} value={cInp} onChange={edit('cc',setCInp)}
                 onKeyDown={e=>e.key==='Enter'&&phase===4&&checkCoeffs()} disabled={phase>4}/>
             </div>
           </div>
@@ -706,7 +761,7 @@ function Section2() {
       {/* שלב 5/6 — פתרונות */}
       {phase>=5&&(
         <div className="eq-card">
-          <div className="phase-title">{lv===3?'שלב 5':'שלב 4'} — מצא את הפתרונות של המשוואה:</div>
+          <div className="phase-title">{lv===3?'שלב 5':'שלב 4'} — מצא את הפתרונות של המשוואה הריבועית:</div>
           <div style={{direction:'rtl',textAlign:'center',marginBottom:10,fontSize:14,color:'#555'}}>
             אם אין פתרון — סמן את התיבה. אחרת הכנס את שני הפתרונות.
           </div>
@@ -719,21 +774,45 @@ function Section2() {
           {!noSolInp&&(
             <div className="input-row" style={{justifyContent:'center'}}>
               <label>x₁ =</label>
-              <input className="math-input" value={sol1} onChange={e=>setSol1(e.target.value)}
+              <input className={boxCls('s1')} value={sol1} onChange={edit('s1',setSol1)}
                 disabled={phase>5}/>
               <label>x₂ =</label>
-              <input className="math-input" value={sol2} onChange={e=>setSol2(e.target.value)}
+              <input className={boxCls('s2')} value={sol2} onChange={edit('s2',setSol2)}
                 onKeyDown={e=>e.key==='Enter'&&phase===5&&checkSols()} disabled={phase>5}/>
             </div>)}
-          <div className="warn-box" style={{marginTop:8}}>⚠️ בדוק שהפתרונות ≠ {(eq.forbiddenX||[]).join(', ')}</div>
           {phase===5&&<div style={{textAlign:'center',marginTop:12}}>
             <button className="btn btn-success" onClick={checkSols}>✓ בדוק</button>
           </div>}
           {fb&&phase===5&&<div className="feedback-err" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}
         </div>)}
 
+      {/* improve2: שלב אחרון — בדיקה בתחום ההגדרה */}
+      {phase>=6&&(
+        <div className="eq-card" style={{opacity:phase>6?0.5:1,pointerEvents:phase>6?'none':'auto'}}>
+          <div className="phase-title">{lv===3?'שלב 6':'שלב 5'} — בדיקה: האם כל פתרון בתחום ההגדרה?</div>
+          <div className="ea-hintline">תחום הגדרה: {(eq.forbiddenX||[]).map((f,i)=><React.Fragment key={i}>{i?', ':''}<bdi dir="ltr">x ≠ {mn(f)}</bdi></React.Fragment>)}</div>
+          <div className="ea-keep">
+            {eq.solutions.map((v)=>(
+              <div className="ea-keep-row" key={v}>
+                <bdi dir="ltr" className="ea-keep-x">x = {mn(v)}</bdi>
+                <div className="ea-keep-btns" role="group">
+                  <button type="button" className={`ea-keep-b${keep[v]===true?' on':''}`} aria-pressed={keep[v]===true} onClick={()=>{setKeep(k=>({...k,[v]:true}));setFb('');}}>מתקבל</button>
+                  <button type="button" className={`ea-keep-b is-out${keep[v]===false?' on':''}`} aria-pressed={keep[v]===false} onClick={()=>{setKeep(k=>({...k,[v]:false}));setFb('');}}>נפסל</button>
+                </div>
+              </div>))}
+          </div>
+          {phase===6&&<div style={{textAlign:'center',marginTop:12}}>
+            <button className="btn btn-success" onClick={checkKeep}>✓ בדוק</button>
+          </div>}
+          {fb&&phase===6&&<div className="feedback-err" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}
+        </div>)}
+
       {phase===99&&(
-        <><div className="success-banner">✅ נכון! x₁={eq.solutions[0]}, x₂={eq.solutions[1]}</div>
+        <><div className="success-banner">{(()=>{
+          const forb=eq.forbiddenX||[], ok=eq.solutions.filter((v)=>!forb.includes(v)), out=eq.solutions.filter((v)=>forb.includes(v));
+          if(!out.length) return <>✅ נכון! <bdi dir="ltr">x₁ = {mn(eq.solutions[0])}, x₂ = {mn(eq.solutions[1])}</bdi></>;
+          return <>✅ נכון! <bdi dir="ltr">x = {mn(out[0])}</bdi> מאפס את המכנה ולכן נפסל. הפתרון: <bdi dir="ltr">x = {mn(ok[0])}</bdi></>;
+        })()}</div>
           <div style={{textAlign:'center',marginTop:14}}>
             <button className="btn btn-new" onClick={()=>reset()}>משוואה חדשה ↺</button>
           </div>
@@ -761,7 +840,7 @@ function FormulasRef() {
       <div className="formulas-ref-row">
         {FORMULA_PROOFS.map((x,i)=>(
           <button key={i} type="button" className={`fr-chip${open===i?' on':''}`} aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}>
-            <span dir="ltr">{x.f}</span><span className="fr-why">{open===i?'סגירה':'למה?'}</span>
+            <span dir="ltr">{x.f.replace(/-/g,'−')}</span><span className="fr-why">{open===i?'סגירה':'למה?'}</span>
           </button>))}
       </div>
       {p&&<div className="fr-proof" key={open}>
@@ -882,13 +961,39 @@ function renderFactoredForm(type, n, b) {
   return `(${aStr} + ${b})(${aStr} − ${b})`;
 }
 
+// improve2 2026-12-11: by value. Two linear brackets (or one bracket squared) whose product is the expression,
+// so (x − 5)(x − 5), (5 + x)² and a real "−" count too (they were refused).
 function checkFactoredText(raw, type, n, b) {
-  const s = raw.replace(/\s/g,'').toLowerCase().replace(/²/g,'^2');
-  const a = n===1?'x':`${n}x`;
-  if(type==='sq_plus')  return s===`(${a}+${b})^2`;
-  if(type==='sq_minus') return s===`(${a}-${b})^2`;
-  // diff_sq — accept both orderings
-  return s===`(${a}+${b})(${a}-${b})`||s===`(${a}-${b})(${a}+${b})`;
+  const s = raw.replace(/\s/g,'').toLowerCase().replace(/[−–]/g,'-').replace(/[·*]/g,'').replace(/\^2/g,'²').replace(/=0$/,'');
+  const lin = (t) => /^[-+]?(\d*x|\d+)([-+](\d*x|\d+))?$/.test(t) ? parseExpr(t) : null;
+  let f1=null, f2=null, m;
+  if((m=s.match(/^\(([^()]+)\)²$/))) f1=f2=lin(m[1]);
+  else if((m=s.match(/^\(([^()]+)\)\(([^()]+)\)$/))) { f1=lin(m[1]); f2=lin(m[2]); }
+  if(!f1||!f2||!f1.xC||!f2.xC) return false;
+  const w = type==='sq_plus' ? [n*n,2*n*b,b*b] : type==='sq_minus' ? [n*n,-2*n*b,b*b] : [n*n,0,-b*b];
+  return f1.xC*f2.xC===w[0] && f1.xC*f2.kC+f1.kC*f2.xC===w[1] && f1.kC*f2.kC===w[2];
+}
+// improve2: why a formula pick is wrong ('fact' = factoring an expression, 'exp' = expanding brackets)
+function pickWhy(right, picked, dir) {
+  if(dir==='fact'){
+    if(picked==='diff_sq') return '✗ לביטוי יש שלושה איברים, ו־'+iso('a² − b²')+' הוא שני איברים בלבד.';
+    if(right==='diff_sq') return '✗ לביטוי יש רק שני איברים: אין לו איבר אמצעי.';
+    return right==='sq_minus' ? '✗ שימו לב: האיבר האמצעי כאן עם מינוס.' : '✗ שימו לב: האיבר האמצעי כאן עם פלוס.';
+  }
+  if(picked==='diff_sq') return '✗ כאן סוגריים אחד בריבוע, לא שני סוגריים שונים.';
+  if(right==='diff_sq') return '✗ כאן שני סוגריים: באחד פלוס ובשני מינוס.';
+  return right==='sq_minus' ? '✗ שימו לב: בתוך הסוגריים יש מינוס.' : '✗ שימו לב: בתוך הסוגריים יש פלוס.';
+}
+// improve2: the classic mistakes when expanding; got = parseExpr2 of the answer, want = {x2, x1, x0}
+function expandWhy(got, want) {
+  const {x2C:g2, xC:g1, kC:g0} = got;
+  if(g2===want.x2&&g0===want.x0&&g1===0&&want.x1!==0) return '✗ חסר האיבר האמצעי 2ab.';
+  if(g2===want.x2&&g0===want.x0&&g1!==0&&2*g1===want.x1) return '✗ האיבר האמצעי הוא 2ab: שכחתם את ה־2.';
+  if(want.x1===0&&g1!==0) return '✗ ב־'+iso('(a + b)(a − b)')+' האיברים עם x מבטלים זה את זה, ונשאר '+iso('a² − b²')+'.';
+  if(want.x2>1&&g2>0&&g2*g2===want.x2) return '✗ גם המספר שלפני x עולה בריבוע: '+iso('('+g2+'x)² = '+want.x2+'x²')+'.';
+  if(g2===want.x2&&g1===want.x1&&g0===-want.x0) return want.x0>0 ? '✗ '+iso('b²')+' תמיד חיובי, גם כשבסוגריים יש מינוס.' : '✗ ב־'+iso('a² − b²')+' האיבר האחרון עם מינוס.';
+  if(g2===want.x2&&g0===want.x0&&g1===-want.x1) return '✗ בדקו את הסימן של האיבר האמצעי: הוא כמו הסימן שבתוך הסוגריים.';
+  return '';
 }
 
 // ══ Worked examples: expansion and factoring, step by step ═
@@ -910,7 +1015,8 @@ function SMExamples({ kind }) {
         <div className="sm-ex-q" dir="ltr">x² − 10x + 25</div>
         <ol>
           <li>זיהוי הנוסחה: שני ריבועים ואיבר אמצעי עם מינוס, כלומר <span className="ltr-m">a² − 2ab + b²</span></li>
-          <li>זיהוי a ו-b: <span className="ltr-m">a = x</span> (כי <span className="ltr-m">x² = a²</span>), <span className="ltr-m">b = 5</span> (כי <span className="ltr-m">25 = 5²</span>). בדיקה: <span className="ltr-m">2·x·5 = 10x ✓</span></li>
+          <li>זיהוי a ו-b: <span className="ltr-m">a = x</span> כי <span className="ltr-m">a² = x²</span>, ו־<span className="ltr-m">b = 5</span> כי <span className="ltr-m">b² = 25</span>.</li>
+          <li>בדיקת האיבר האמצעי: <span className="ltr-m">2·x·5 = 10x ✓</span></li>
           <li>פירוק: <span className="ltr-m"><b>(x − 5)²</b></span></li>
         </ol>
       </div>}
@@ -945,16 +1051,20 @@ function SubSection3A({ level, onNext }) {
   function reset() { if(onNext) return onNext(); setEx(makeFactoring(lvPick())); setPhase(0); setChosen(null); setWrongPick(null); setFormInp(''); setAInp(''); setBInp(''); setAbOk(false); setFb(''); }
   function checkAB() {
     const aOk = normA(aInp)===(ex.n===1?'x':`${ex.n}x`);
-    const bOk = parseInt(bInp)===ex.b;
-    if(aOk&&bOk){ setAbOk(true); setFb(''); }
-    else setFb(!aOk?'✗ a לא נכון: מה בריבוע נותן את האיבר עם x²?':'✗ b לא נכון: מה בריבוע נותן את המספר?');
+    const bv = numOf(bInp), bOk = bv===ex.b;
+    if(aOk&&bOk){ setAbOk(true); setFb(''); return; }
+    // improve2: say what a² and b² are here; and a "−5" for (x − 5)²: the minus is already in the formula
+    const a2 = ex.n===1?'x²':`${ex.n*ex.n}x²`;
+    if(!aOk) setFb('✗ a לא נכון: כאן '+iso('a² = '+a2)+'. מה בריבוע נותן '+iso(a2)+'?');
+    else if(bv===-ex.b) setFb(ex.type==='sq_plus'?'✗ כאן b חיובי.':'✗ המינוס כבר כתוב בנוסחה ('+iso(ex.type==='diff_sq'?'a² − b²':'a² − 2ab + b²')+'), אז b הוא מספר חיובי.');
+    else setFb('✗ b לא נכון: כאן '+iso('b² = '+ex.b*ex.b)+'. מה בריבוע נותן '+ex.b*ex.b+'?');
   }
 
   function pickOption(t) {
     if(t===ex.type){
       setChosen(t); setWrongPick(null); setPhase(1); setFb('');
     } else {
-      setWrongPick(t); setFb('✗ לא נכון — נסה שוב');
+      setWrongPick(t); setFb(pickWhy(ex.type,t,'fact'));
     }
   }
 
@@ -1036,7 +1146,7 @@ function SubSection3B({ level, onNext }) {
 
   function pickFormula(f) {
     if(f===ex.type){ setChosen(f); setWrongPick(null); setPhase(1); setFb('✓ נכון!'); setTimeout(()=>setFb(''),900); }
-    else { setWrongPick(f); setFb('✗ לא נכון — נסה שוב'); }
+    else { setWrongPick(f); setFb(pickWhy(ex.type,f,'exp')); }
   }
 
   function checkExpr() {
@@ -1044,7 +1154,7 @@ function SubSection3B({ level, onNext }) {
     if(!p){ setFb('✗ ביטוי לא תקין — נסה שוב'); return; }
     const {x2C, xC, kC} = p;
     if(x2C===ex.expr.x2 && xC===ex.expr.x1 && kC===ex.expr.x0){ setPhase(2); setFb(''); }
-    else setFb('✗ לא נכון — בדוק את הפיתוח שוב');
+    else setFb(expandWhy(p, ex.expr)||'✗ לא נכון — בדוק את הפיתוח שוב');
   }
 
   const factoredStr = renderFactoredForm(ex.type, ex.n, ex.b);
@@ -1211,7 +1321,7 @@ function SubSection3G_Linear() {
 
   function pickFormula(f) {
     if(f==='diff_sq'){setChosen(f);setWrongPick(null);setPhase(1);setFb('');}
-    else{setWrongPick(f);setFb('✗ לא נכון — שים לב לצורת הביטוי');}
+    else{setWrongPick(f);setFb('✗ שימו לב: יש כאן ריבוע פחות ריבוע, בלי איבר אמצעי.');}
   }
   // Step 2: a and b of a² − b² are the two bracket expressions, in order
   function checkAB() {
@@ -1236,7 +1346,7 @@ function SubSection3G_Linear() {
         <div className="phase-title">פתור את המשוואה:</div>
         <div className="eq-row" style={{fontSize:20,direction:'ltr'}}>
           <span>{e1Str}</span><span style={{color:'#555',margin:'0 6px'}}>−</span><span>{e2Str}</span>
-          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{ex.c}</span>
+          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{mn(ex.c)}</span>
         </div>
       </div>
       <div className="eq-card" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>
@@ -1288,7 +1398,7 @@ function SubSection3G_Linear() {
           <div className="phase-title">שלב 5 — פתור ל-x:</div>
           <EqBox equation={linSMEq(ex)} bare tone="topic" onSolved={r=>{if(r.kind==='value'){setPhase(6);setFb('');}}}/>
         </div>)}
-      {phase===6&&(<><div className="success-banner">✅ נכון! x = {ex.x}</div>
+      {phase===6&&(<><div className="success-banner">✅ נכון! <bdi dir="ltr">x = {mn(ex.x)}</bdi></div>
         <div style={{textAlign:'center',marginTop:14}}><button className="btn btn-new" onClick={reset}>תרגיל חדש ↺</button></div></>)}
     </div>);
 }
@@ -1310,17 +1420,17 @@ function SubSection3G_Quad() {
 
   function pickFormula(f) {
     if(f==='diff_sq'){setChosen(f);setWrongPick(null);setPhase(1);setFb('');}
-    else{setWrongPick(f);setFb('✗ לא נכון — שים לב לצורת הביטוי');}
+    else{setWrongPick(f);setFb('✗ שימו לב: יש כאן ריבוע פחות ריבוע, בלי איבר אמצעי.');}
   }
   function checkFactored() {
     if(checkGQuad(factInp,ex.a,ex.b)){setPhase(2);setFb('');}
-    else setFb('✗ לא נכון — נסה שוב');
+    else setFb('✗ לא נכון. כאן '+iso('a = '+(ex.a>=0?`(x + ${ex.a})`:`(x − ${Math.abs(ex.a)})`))+' ו־'+iso('b = '+ex.b)+', ולפי הנוסחה: '+iso('(a + b)(a − b) = 0')+'.');
   }
   function checkSols() {
-    const v1=parseFloat(s1),v2=parseFloat(s2);
+    const v1=numOf(s1),v2=numOf(s2);
     if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}
     if((v1===ex.x1&&v2===ex.x2)||(v1===ex.x2&&v2===ex.x1)){setPhase(3);setFb('');}
-    else setFb('✗ לא נכון — נסה שוב');
+    else setFb(solsFb(v1,v2,[ex.x2,ex.x1]));
   }
 
   const eqDisp=ex.a>=0?`(x + ${ex.a})² − ${ex.b}² = 0`:`(x − ${Math.abs(ex.a)})² − ${ex.b}² = 0`;
@@ -1341,6 +1451,7 @@ function SubSection3G_Quad() {
       {phase>=1&&(
         <div className="eq-card" style={{opacity:phase>1?0.5:1,pointerEvents:phase>1?'none':'auto'}}>
           <div className="phase-title">שלב 2 — פרק לגורמים וכתוב את המשוואה:</div>
+          <div className="ea-hintline">לפי <bdi dir="ltr">a² − b² = (a + b)(a − b)</bdi>: מה כאן a ומה b?</div>
           <div style={{display:'flex',alignItems:'center',gap:10,justifyContent:'center',direction:'ltr',marginTop:10}}>
             <input style={{width:260,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,
               fontSize:17,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',
@@ -1355,6 +1466,7 @@ function SubSection3G_Quad() {
       {phase>=2&&(
         <div className="eq-card">
           <div className="phase-title">שלב 3 — מצא את שני הפתרונות:</div>
+          <div className="ea-hintline">מכפלה שווה 0 כשאחד הגורמים שווה 0: כל סוגריים שווים 0.</div>
           <div className="input-row" style={{justifyContent:'center',direction:'ltr'}}>
             <label>x₁ =</label>
             <input className="math-input" value={s1} onChange={e=>setS1(e.target.value)} disabled={phase>2}/>
@@ -1365,7 +1477,7 @@ function SubSection3G_Quad() {
           </div>
           {fb&&phase===2&&<div className="feedback-err" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}
         </div>)}
-      {phase===3&&(<><div className="success-banner">✅ נכון! x₁ = {ex.x1} , x₂ = {ex.x2}</div>
+      {phase===3&&(<><div className="success-banner">✅ נכון! <bdi dir="ltr">x₁ = {mn(ex.x1)}, x₂ = {mn(ex.x2)}</bdi></div>
         <div style={{textAlign:'center',marginTop:14}}><button className="btn btn-new" onClick={reset}>תרגיל חדש ↺</button></div></>)}
     </div>);
 }
@@ -1417,7 +1529,7 @@ function SubSection3E_Linear() {
         <div className="phase-title">פתור את המשוואה:</div>
         <div className="eq-row" style={{fontSize:20,direction:'ltr'}}>
           <span>{e1Str}</span><span style={{color:'#555',margin:'0 6px'}}>−</span><span>{e2Str}</span>
-          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{ex.c}</span>
+          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{mn(ex.c)}</span>
         </div>
       </div>
       <div className="eq-card" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>
@@ -1458,7 +1570,7 @@ function SubSection3E_Linear() {
           <div className="phase-title">שלב 5 — פתור ל-x:</div>
           <EqBox equation={linSMEq(ex)} bare tone="topic" onSolved={r=>{if(r.kind==='value'){setPhase(6);setFb('');}}}/>
         </div>)}
-      {phase===6&&(<><div className="success-banner">✅ נכון! x = {ex.x}</div>
+      {phase===6&&(<><div className="success-banner">✅ נכון! <bdi dir="ltr">x = {mn(ex.x)}</bdi></div>
         <div style={{textAlign:'center',marginTop:14}}><button className="btn btn-new" onClick={reset}>תרגיל חדש ↺</button></div></>)}
     </div>);
 }
@@ -1489,10 +1601,10 @@ function SubSection3E_Quad() {
     else setFb('✗ לא נכון — בדוק את הפיתוח. ניתן להשתמש ב-x^2 או x²');
   }
   function checkSols() {
-    const v1=parseFloat(s1),v2=parseFloat(s2);
+    const v1=numOf(s1),v2=numOf(s2);
     if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}
     if((v1===ex.x1&&v2===ex.x2)||(v1===ex.x2&&v2===ex.x1)){setPhase(3);setFb('');}
-    else setFb('✗ לא נכון — נסה שוב');
+    else setFb(solsFb(v1,v2,[ex.x2,ex.x1]));
   }
 
   const eqDisp=ex.a>=0?`(x + ${ex.a})² − ${ex.b}² = 0`:`(x − ${Math.abs(ex.a)})² − ${ex.b}² = 0`;
@@ -1540,7 +1652,7 @@ function SubSection3E_Quad() {
           </div>
           {fb&&phase===2&&<div className="feedback-err" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}
         </div>)}
-      {phase===3&&(<><div className="success-banner">✅ נכון! x₁ = {ex.x1} , x₂ = {ex.x2}</div>
+      {phase===3&&(<><div className="success-banner">✅ נכון! <bdi dir="ltr">x₁ = {mn(ex.x1)}, x₂ = {mn(ex.x2)}</bdi></div>
         <div style={{textAlign:'center',marginTop:14}}><button className="btn btn-new" onClick={reset}>תרגיל חדש ↺</button></div></>)}
     </div>);
 }
@@ -1636,10 +1748,10 @@ function Section4() {
   }
 
   function checkSols() {
-    const v1=parseFloat(s1), v2=parseFloat(s2);
+    const v1=numOf(s1), v2=numOf(s2);
     if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}
     if((v1===0&&v2===ex.sol2)||(v1===ex.sol2&&v2===0)){setPhase(3);setFb('');}
-    else setFb('✗ לא נכון — נסה שוב');
+    else setFb(solsFb(v1,v2,[Math.min(0,ex.sol2),Math.max(0,ex.sol2)]));
   }
 
   const {A, B, gcf} = ex;
@@ -1709,7 +1821,7 @@ function Section4() {
         </div>)}
 
       {phase===3&&(
-        <><div className="success-banner">✅ נכון! x₁ = 0 , x₂ = {ex.sol2}</div>
+        <><div className="success-banner">✅ נכון! <bdi dir="ltr">x₁ = 0, x₂ = {mn(ex.sol2)}</bdi></div>
           <div style={{textAlign:'center',marginTop:14}}>
             <button className="btn btn-new" onClick={()=>reset()}>משוואה חדשה ↺</button>
           </div>
@@ -1854,6 +1966,28 @@ function Section5() {
     return true;
   }
 
+  // improve2: the line is right except that (x + a)² was opened as x² + a² (the middle term 2ax is missing)
+  function missingMiddle(inp) {
+    if(template==='E') return false;
+    const s = inp.replace(/\s/g,'').replace(/\u2212/g,'-');
+    const ei = s.indexOf('=');
+    if(ei<0||s.indexOf('=',ei+1)>=0) return false;
+    const L=s.slice(0,ei), R=s.slice(ei+1);
+    const base = isLinear ? (t)=>ex.xCoeff*t-ex.rhsVal
+      : template==='D' ? (t)=>t*t+ex.qB*t+ex.qC
+      : (t)=>t*t+ex.qXCoeff*t;
+    const want=(t)=>base(t)-2*a*t;
+    const pts=[1,2,3,4,5,-1,-2,-3,6,-4,7,-5].filter(t=>Math.abs(want(t))>1e-9).slice(0,5);
+    let k=null;
+    for(const t of pts){
+      const dv=evalAt(L,t)-evalAt(R,t);
+      if(!Number.isFinite(dv)) return false;
+      if(k===null){ k=dv/want(t); if(Math.abs(k)<1e-9) return false; continue; }
+      if(Math.abs(dv-k*want(t))>1e-6*(1+Math.abs(dv))) return false;
+    }
+    return true;
+  }
+
   function checkEquivClean(inp) {
     const s=inp.replace(/\s/g,'').replace(/\u2212/g,'-');
     const ei=s.indexOf('=');
@@ -1896,7 +2030,7 @@ function Section5() {
 
   // ─── Handlers ────────────────────────────────────────────────────────────
   function chkLCD() {
-    if(parseInt(lcmInp)===ex.d){ setPhase(1); setFb(''); }
+    if(numOf(lcmInp)===ex.d){ setPhase(1); setFb(''); }
     else setFb('✗ לא נכון — מה המכנה של השברים?');
   }
 
@@ -1908,7 +2042,7 @@ function Section5() {
     if(!inp.includes('=')) { setFb('✗ חסר סימן שווה'); return; }
     const clean = isCleanStep(inp);
     const equiv = clean ? checkEquivClean(inp) : checkEquivNumerical(inp);
-    if(!equiv) { setFb('✗ לא נכון — בדוק את החישוב ונסה שוב'); return; }
+    if(!equiv) { setFb(!clean&&missingMiddle(inp)?'✗ בפיתוח של '+iso(sqLabel)+' חסר האיבר האמצעי 2ab.':'✗ לא נכון — בדוק את החישוב ונסה שוב'); return; }
     // Levels 1 and 3, step 2: always proceed to the EqBox step (phase 2) — never skip it
     if(isPhase1 && (level===1||level===3)) {
       setSteps(prev=>[...prev,{text:inp,clean:clean}]);
@@ -1930,19 +2064,19 @@ function Section5() {
   }
 
   function chkGCF() {
-    if(gcfInp.trim().toLowerCase()==='x'){setPhase(4);setFb('');}
+    if(gcfInp.replace(/\s/g,'').toLowerCase()==='x'){setPhase(4);setFb('');}
     else setFb('✗ הגורם המשותף הוא x');
   }
   function chkBrack() {
-    if(parseInt(brackInp)===ex.qXCoeff){setPhase(5);setFb('');}
+    if(numOf(brackInp)===ex.qXCoeff){setPhase(5);setFb('');}
     else setFb('✗ לא נכון — מה נשאר בסוגריים?');
   }
   function chkQuadSols() {
-    const v1=parseFloat(s1), v2=parseFloat(s2);
+    const v1=numOf(s1), v2=numOf(s2);
     if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}
     const [q1,q2]=ex.solutions;
     if((v1===q1&&v2===q2)||(v1===q2&&v2===q1)){setPhase(99);setFb('');}
-    else setFb('✗ לא נכון — נסה שוב');
+    else setFb(solsFb(v1,v2,ex.solutions));
   }
   // level 2: EqBox reached ax²+bx+c = 0 → it joins the steps list
   function onArranged(r) {
@@ -2032,7 +2166,7 @@ function Section5() {
     if(!inp.includes('=')) { setFb('✗ חסר סימן שווה'); return; }
     const clean = isCleanStep(inp);
     const equiv = clean ? checkEquivClean(inp) : checkEquivNumerical(inp);
-    if(!equiv) { setFb('✗ לא נכון — בדוק את החישוב ונסה שוב'); return; }
+    if(!equiv) { setFb(!clean&&missingMiddle(inp)?'✗ בפיתוח של '+iso(sqLabel)+' חסר האיבר האמצעי 2ab.':'✗ לא נכון — בדוק את החישוב ונסה שוב'); return; }
     setSteps(prev=>[...prev,{text:inp,clean}]);
     setStepInp(''); setFb(''); setShowInput(false);
     setPhase(stepNum+1);
@@ -2048,11 +2182,11 @@ function Section5() {
   }
 
   function chkLv2Sols() {
-    const v1=parseFloat(s1), v2=parseFloat(s2);
+    const v1=numOf(s1), v2=numOf(s2);
     if(isNaN(v1)||isNaN(v2)) { setFb('✗ הכנס שני מספרים'); return; }
     const [q1,q2]=ex.solutions;
     if((v1===q1&&v2===q2)||(v1===q2&&v2===q1)) { setPhase(99); setFb(''); }
-    else setFb('✗ לא נכון — נסה שוב');
+    else setFb(solsFb(v1,v2,ex.solutions));
   }
 
   // improve 2026-12-11: one hint per level and step (the old ones said "גרור", "ב-undefined", and called
@@ -2163,7 +2297,7 @@ function Section5() {
 
       {/* Level + new equation (improve 2026-12-11: levels 1 and 3 had no way in) */}
       <div className="difficulty-row">
-        {[[1,'מכנה מספרי'],[2,'x במכנה'],[3,'גורם משותף']].map(([k,l])=>(
+        {[[1,'מכנה מספרי'],[2,'מכנה x'],[3,'גורם משותף']].map(([k,l])=>(
           <button key={k} className={`diff-btn${level===k?' active':''}`} onClick={()=>{setLevel(k);reset(k);}}>{l}</button>))}
         <button className="btn btn-new" style={{marginRight:'auto'}} onClick={()=>reset()}>משוואה חדשה ↺</button>
       </div>
@@ -2335,7 +2469,7 @@ function Section5() {
       {phase===99&&(
         <>
           <div className="success-banner">
-            ✅ {isLinear ? `x = ${ex.solution}` : `x\u2081 = ${ex.solutions[0]} , x\u2082 = ${ex.solutions[1]}`}
+            ✅ <bdi dir="ltr">{isLinear ? `x = ${mn(ex.solution)}` : `x\u2081 = ${mn(ex.solutions[0])}, x\u2082 = ${mn(ex.solutions[1])}`}</bdi>
           </div>
           <div style={{textAlign:'center',marginTop:14}}>
             <button className="btn btn-new" onClick={()=>reset()}>משוואה חדשה ↺</button>

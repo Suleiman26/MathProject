@@ -3235,6 +3235,360 @@
       "old": "        <span>(a+b)² = a² + 2ab + b²</span>\n        <span>(a-b)² = a² - 2ab + b²</span>\n        <span>(a+b)(a-b) = a² - b²</span>\n      </div>\n",
       "new": "        {FORMULA_PROOFS.map((x,i)=>(\n          <button key={i} type=\"button\" className={`fr-chip${open===i?' on':''}`} aria-expanded={open===i} onClick={()=>setOpen(open===i?-1:i)}>\n            <span dir=\"ltr\">{x.f}</span><span className=\"fr-why\">{open===i?'סגירה':'למה?'}</span>\n          </button>))}\n      </div>\n      {p&&<div className=\"fr-proof\" key={open}>\n        <div className=\"fr-proof-t\">הוכחה: פותחים את הסוגריים</div>\n        {p.sq&&<div className=\"fr-line\"><span className=\"fr-n\">1</span><span>ריבוע הוא כפל של הביטוי בעצמו:</span><bdi dir=\"ltr\" className=\"fr-m\">{p.sq}</bdi></div>}\n        <div className=\"fr-line\"><span className=\"fr-n\">{p.sq?2:1}</span><span>כל איבר בסוגריים הראשונים כפול כל איבר בסוגריים השניים:</span></div>\n        <div className=\"fr-da\"><DistributeArrows expr={p.open}/></div>\n        <div className=\"fr-line\"><span className=\"fr-n\">{p.sq?3:2}</span><span>מכנסים איברים דומים:</span><bdi dir=\"ltr\" className=\"fr-m\">{p.join}</bdi></div>\n        <div className=\"fr-res\"><bdi dir=\"ltr\">{p.f.split(' = ')[0].replace(/-/g,'−')} = {p.res}</bdi> ✓</div>\n      </div>}\n",
       "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "function checkLCDStr(inp, p) {\n  const s = inp.replace(/\\s/g,'').replace(/[−–]/g,'-').replace(/^\\(|\\)$/g,'');\n  const exp = p>=0 ? `x+${p}` : `x-${Math.abs(p)}`;\n  return s===exp || (p===0 && s==='x');\n",
+      "new": "// improve2 2026-12-11: by value, so \"3+x\" counts like \"x+3\" (it was refused)\nfunction checkLCDStr(inp, p) {\n  const s = inp.replace(/\\s/g,'').replace(/[−–]/g,'-').replace(/^\\(|\\)$/g,'');\n  if (!/^[-+]?(\\d+|x)([-+](\\d+|x))?$/.test(s)) return false;\n  const q = parseExpr(s);\n  return !!q && q.xC===1 && q.kC===p;\n}\n// improve2: the student's x for the domain step, also with \"−\" or spaces; NaN when it is not a number\nconst numOf = (v) => { const s=String(v||'').replace(/\\s/g,'').replace(/[−–]/g,'-'); return /^[-+]?\\d+(\\.\\d+)?$/.test(s) ? parseFloat(s) : NaN; };\n// \"x = 3\" or \"3 + 3 = 6\" kept left-to-right inside a Hebrew message\nconst iso = (t) => '\\u2066'+t+'\\u2069';\n// two solutions typed: why they are wrong (improve2: it only said \"לא נכון\")\nfunction solsFb(v1, v2, sols) {\n  const [s1,s2]=sols, has=(v)=>v===s1||v===s2;\n  if((-v1===s1&&-v2===s2)||(-v1===s2&&-v2===s1)){\n    const r=s1||s2;   // a solution that is not 0, as the example\n    return '✗ שימו לב לסימנים: אם '+iso('x '+sgnTerm(-r)+' = 0')+' אז '+iso('x = '+mn(r))+'.';\n  }\n  if(has(v1)!==has(v2)) return '✗ '+iso('x = '+mn(has(v1)?v1:v2))+' נכון, הפתרון השני לא. הציבו אותו במשוואה ובדקו.';\n  return '✗ לא נכון. הציבו כל פתרון במשוואה ובדקו שמתקבל 0.';\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "function checkLCDQuad(inp, p, q) {\n  const s=inp.replace(/\\s/g,'').replace(/[−–]/g,'-');\n  const fmt=(v)=>v>=0?`(x-${v})`:`(x+${Math.abs(v)})`;\n  const d1=fmt(p),d2=fmt(q);\n  return s===d1+d2||s===d2+d1;\n",
+      "new": "// (x − p)(x − q) in either order; improve2: each bracket by value, so \"(−2+x)\" counts like \"(x−2)\"\nfunction checkLCDQuad(inp, p, q) {\n  const s=inp.replace(/\\s/g,'').replace(/[−–]/g,'-');\n  const m=s.match(/^\\(([^()]+)\\)[·*]?\\(([^()]+)\\)$/);\n  if(!m) return false;\n  return (checkLCDStr(m[1],-p)&&checkLCDStr(m[2],-q))||(checkLCDStr(m[1],-q)&&checkLCDStr(m[2],-p));\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "  }\n  if (level === 2) {\n    // Form: kx + a/(x+p) = b  →  LCD=(x+p)\n",
+      "new": "  }\n  if (level === 2 && Math.random()<0.4) {\n    // improve2 2026-12-11: (x² + sx)/(x + p) = t/(x + p). After × (x + p): x² + sx − t = 0, whose roots are\n    // f = −p (it makes the denominator 0, so it is rejected) and r. The chapter's \"פתרון שמאפס מכנה נפסל\" was never practised.\n    let p,r,s,t; let tries=0;\n    do { tries++; p=randNonZero(-5,5); r=randNonZero(-6,6); s=p-r; t=p*r; }\n    while(tries<200&&(r===-p||Math.abs(t)>30||Math.abs(s)>10));\n    const lhsT=[{coeff:1,power:2}]; if(s) lhsT.push({coeff:s,power:1});\n    const pStr=p>=0?`x+${p}`:`x-${Math.abs(p)}`;\n    return { level:2, display:{type:'x2_plus_sx_over_xPlusP_eq_t_over_xPlusP',s,t,p},\n      solutions:[-p,r].sort((x,y)=>x-y), forbiddenX:[-p],\n      lcmStr:pStr, lcmLevel:'var',\n      lhsTerms:lhsT, rhsTerms:[{coeff:t,power:0}],\n      lhsExp:{x2C:1,xC:s,kC:0}, rhsExp:{x2C:0,xC:0,kC:t},\n      quadA:1, quadB:s, quadC:-t };\n  }\n  if (level === 2) {\n    // Form: kx + a/(x+p) = b  →  LCD=(x+p)\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "  if (type==='kx_plus_a_over_xPlusP_eq_b') {\n",
+      "new": "  if (type==='x2_plus_sx_over_xPlusP_eq_t_over_xPlusP') {\n    const {s,t,p}=display;\n    const denStr=p>=0?`x + ${p}`:`x − ${Math.abs(p)}`;\n    return (\n    <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>\n      <Frac num={s?`x² ${sgnTerm(s)}x`.replace(/ 1x$/,' x'):'x²'} den={denStr} big/><span style={{color:'#c62828'}}>=</span>\n      <Frac num={mn(t)} den={denStr} big/>\n    </span>);}\n  if (type==='kx_plus_a_over_xPlusP_eq_b') {\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "      else setFb('✗ לא נכון. כתוב למשל: x+3 או x-2');\n    } else {\n      const v=parseInt(lcmInp);\n      if(v===eq.lcmVal){ setPhase(1); setFb(''); }\n      else setFb('✗ לא נכון — נסה שוב');\n",
+      "new": "      else setFb('✗ לא נכון. כל המכנים כאן הם אותו ביטוי עם x, והוא המכנה המשותף. כתבו אותו, למשל x+3 או x-2');\n    } else {\n      const v=numOf(lcmInp);\n      if(v===eq.lcmVal){ setPhase(1); setFb(''); }\n      else if(v>0&&v%eq.lcmVal===0) setFb('✗ גם בו אפשר לכפול, אבל מחפשים את המכנה המשותף הקטן ביותר.');\n      else setFb('✗ לא נכון. המכנה המשותף הוא המספר הקטן ביותר שכל מכנה מתחלק בו.');\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    if(parseFloat(domInp.replace('−','-'))===-eq.display.p){ setDomOk(true); setDomFb(''); }\n    else setDomFb('✗ לא נכון. מה מאפס את המכנה?');\n",
+      "new": "    const v=numOf(domInp), p=eq.display.p;\n    if(v===-p){ setDomOk(true); setDomFb(''); }\n    else if(isNaN(v)) setDomFb('✗ כתבו מספר אחד, למשל 3 או −2.');\n    else if(p===0) setDomFb('✗ המכנה הוא x. איזה x נותן 0?');\n    // improve2: show why (put the typed x in: x + 3 at x = 3 gives 6, not 0)\n    else setDomFb('✗ הציבו '+iso('x = '+mn(v))+' במכנה: '+iso(mn(v)+' '+sgnTerm(p)+' = '+mn(v+p))+', לא 0. איזה x נותן 0?');\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "      <div className=\"info-box ea-explain\">\n        <b>למה מכנה משותף?</b> מחפשים מספר (או ביטוי) שאם נכפול בו <b>את כל המשוואה</b>, כל המכנים יצטמצמו, ונקבל משוואה רגילה בלי שברים.\n",
+      "new": "      <div className=\"info-box ea-explain\" data-mp-nofold=\"\">\n        <b>למה מכנה משותף?</b> מחפשים מספר (או ביטוי) שאם נכפול בו <b>את כל המשוואה</b>, כל המכנים יצטמצמו, ונקבל משוואה רגילה בלי שברים.\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "        {lv===3&&<div className=\"info-box\" style={{fontSize:13,marginBottom:8}}>הביטוי מכיל x</div>}\n        <div className=\"input-row\">\n          <label>מ״מ =</label>\n          <input className=\"math-input\" style={{width:lv===3?110:72}} value={lcmInp}\n",
+      "new": "        {lv===3&&<div className=\"info-box\" style={{fontSize:13,marginBottom:8}}>כאן המכנה המשותף הוא ביטוי עם x, לא מספר.</div>}\n        <div className=\"input-row\">\n          <label>מ״מ =</label>\n          <input className=\"math-input\" style={{width:lv===3?110:72}} value={lcmInp}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "\n  function reset(l) {\n    const lv=l||level; const e=makeQuadEq(lv);\n",
+      "new": "  const [bad, setBad] = useState({});      // improve2: which box was wrong (only that one turns red)\n  const [keep, setKeep] = useState({});    // improve2: last step, each solution in / out of the domain\n\n  function reset(l) {\n    const lv=l||level; const e=makeQuadEq(lv);\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    setSol1(''); setSol2(''); setNoSolInp(false); setFb('');\n  }\n",
+      "new": "    setSol1(''); setSol2(''); setNoSolInp(false); setFb(''); setBad({}); setKeep({});\n  }\n  const boxCls = (k) => 'math-input'+(bad[k]===true?' wrong':bad[k]===false?' correct':'');\n  const edit = (k, set) => (e) => { set(e.target.value); if(k in bad) setBad(b=>{const n={...b}; delete n[k]; return n;}); };\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    if(lv===1) ok=lcmInp.replace(/\\s/g,'').toLowerCase()==='x';\n    else if(lv===2){\n      const {p}=eq.display;\n      const exp=p>=0?`x+${p}`:`x-${Math.abs(p)}`;\n      ok=lcmInp.replace(/\\s/g,'').replace(/[−–]/g,'-').replace(/^\\((.*)\\)$/,'$1')===exp;\n    } else {\n",
+      "new": "    if(lv===1) ok=/^\\(?x\\)?$/.test(lcmInp.replace(/\\s/g,'').toLowerCase());\n    else if(lv===2) ok=checkLCDStr(lcmInp,eq.display.p);   // improve2: by value (\"2+x\" counts too)\n    else {\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    else setFb(lv===3?'✗ לא נכון. כתוב למשל: (x-2)(x+3)':lv===1?'✗ לא נכון: מהו המכנה של השבר?':'✗ לא נכון — נסה שוב');\n",
+      "new": "    else setFb(lv===3?'✗ לא נכון. לשני המכנים אין גורם משותף, אז המכנה המשותף הוא המכפלה שלהם, למשל (x-2)(x+3)':lv===1?'✗ לא נכון: מהו המכנה של השבר?':'✗ לא נכון. יש כאן מכנה אחד עם x, והוא המכנה המשותף. כתבו אותו, למשל x+3');\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    const av=parseInt(aParenInp), bv=parseInt(bParenInp), cv=parseInt(cParenInp);\n    if(av===a&&bv===b&&cv===c){setPhase(3);setFb('');}\n    else setFb('✗ אחד הערכים שגוי — נסה שוב');\n",
+      "new": "    const av=numOf(aParenInp), bv=numOf(bParenInp), cv=numOf(cParenInp);\n    if(av===a&&bv===b&&cv===c){setPhase(3);setFb('');setBad({});return;}\n    // improve2: mark only the wrong box, and say why (it said \"one of the values is wrong\")\n    setBad({pa:av!==a,pb:bv!==b,pc:cv!==c});\n    if(av===b&&bv===a&&a!==b) setFb('✗ הפוך: כל מונה נכפל בסוגריים שאין במכנה שלו. השבר הראשון מאבד את המכנה שלו ונשאר עם הסוגריים של השבר השני.');\n    else if((av!==a&&av===-a)||(bv!==b&&bv===-b)) setFb('✗ שימו לב לסימן: אם לפני השבר יש מינוס, המקדם שלו שלילי.');\n    else if(cv!==c&&av===a&&bv===b) setFb('✗ אגף ימין: המספר כפול כל המכנה המשותף, אז הוא נשאר כמו שהוא.');\n    else setFb('✗ הערך המסומן לא נכון. המונה של כל שבר נשאר, והוא נכפל בסוגריים שאין במכנה שלו.');\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    const av=parseInt(aInp), bv=parseInt(bInp), cv=parseInt(cInp);\n    // the coefficients of the equation the student arranged in EqBox\n    const {a:a2,b:b1,c:c0}=arranged||{a:eq.quadA,b:eq.quadB,c:eq.quadC};\n    if(av===a2&&bv===b1&&cv===c0){setPhase(5);setFb('');}\n    else setFb('✗ אחד המקדמים שגוי — נסה שוב');\n",
+      "new": "    const av=numOf(aInp), bv=numOf(bInp), cv=numOf(cInp);\n    // the coefficients of the equation the student arranged in EqBox\n    const {a:a2,b:b1,c:c0}=arranged||{a:eq.quadA,b:eq.quadB,c:eq.quadC};\n    if(av===a2&&bv===b1&&cv===c0){setPhase(5);setFb('');setBad({});return;}\n    setBad({ca:av!==a2,cb:bv!==b1,cc:cv!==c0});\n    const flip=(av!==a2&&av===-a2)||(bv!==b1&&bv===-b1)||(cv!==c0&&cv===-c0);\n    setFb(flip?'✗ שימו לב לסימן: מעתיקים כל מקדם עם הסימן שלפניו.':(b1===0&&isNaN(bv))||(c0===0&&isNaN(cv))?'✗ איבר שחסר במשוואה, המקדם שלו 0.':'✗ המקדם המסומן לא נכון. העתיקו אותו מהמשוואה שקיבלתם.');\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    const v1=parseFloat(sol1), v2=parseFloat(sol2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n    const [s1,s2]=eq.solutions;\n    if((v1===s1&&v2===s2)||(v1===s2&&v2===s1)){\n      const forb=eq.forbiddenX||[];\n      if(forb.some(f=>f===v1||f===v2)){setFb('✗ אחד הפתרונות מאפס מכנה — פסול!');return;}\n      setPhase(99); setFb('');\n    } else setFb('✗ לא נכון — נסה שוב');\n",
+      "new": "    const v1=numOf(sol1), v2=numOf(sol2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n    const [s1,s2]=eq.solutions;\n    // improve2: the domain is checked in its own last step (a solution that makes a denominator 0 is rejected there)\n    if((v1===s1&&v2===s2)||(v1===s2&&v2===s1)){ setPhase(6); setFb(''); setBad({}); }\n    else { setBad({s1:v1!==s1&&v1!==s2, s2:(v2!==s1&&v2!==s2)||v1===v2}); setFb(solsFb(v1,v2,eq.solutions)); }\n  }\n  // improve2: last step, is each solution in the domain?\n  function checkKeep() {\n    const forb=eq.forbiddenX||[];\n    const sols=eq.solutions;\n    if(sols.some((v)=>keep[v]===undefined)){ setFb('✗ סמנו לכל פתרון: מתקבל או נפסל.'); return; }\n    const wrong=sols.find((v)=>keep[v]===forb.includes(v));\n    if(wrong===undefined){ setPhase(99); setFb(''); return; }\n    if(forb.includes(wrong)) setFb('✗ הציבו '+iso('x = '+mn(wrong))+' במכנה: מתקבל 0, ואסור לחלק ב-0.');\n    else setFb('✗ '+iso('x = '+mn(wrong))+' לא מאפס אף מכנה, ולכן הוא מתקבל.');\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    if(lv===2){const {k,a,p,b}=display;return `${k}x${sg(a)}/(x${sg(p)})=${b}`;}\n",
+      "new": "    if(lv===2&&display.type==='x2_plus_sx_over_xPlusP_eq_t_over_xPlusP'){const {s,t,p}=display;return `(x²${s?sg(s)+'x':''})/(x${sg(p)})=${t}/(x${sg(p)})`;}\n    if(lv===2){const {k,a,p,b}=display;return `${k}x${sg(a)}/(x${sg(p)})=${b}`;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "      <div className=\"info-box ea-explain\">\n",
+      "new": "      <div className=\"info-box ea-explain\" data-mp-nofold=\"\">\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "        <div style={{textAlign:'center',fontSize:13,color:'#888',direction:'rtl'}}>תנאי: x ∉ {'{'+( eq.forbiddenX||[]).join(', ')+'}'}</div>\n",
+      "new": "        <div className=\"ea-domline\">תחום הגדרה: {(eq.forbiddenX||[]).map((f,i)=><React.Fragment key={i}>{i?', ':''}<bdi dir=\"ltr\">x ≠ {mn(f)}</bdi></React.Fragment>)}</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "        {lv===3&&<div className=\"info-box\" style={{fontSize:13,marginBottom:8}}>הביטוי מכיל x</div>}\n",
+      "new": "        {lv===3&&<div className=\"info-box\" style={{fontSize:13,marginBottom:8}}>יש שני מכנים שונים עם x.</div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "            const ins={width:58,padding:'7px 10px',border:'2.5px solid #9fa8da',borderRadius:8,\n              fontSize:17,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',\n              background:phase>1?'#f5f5f5':'#fff'};\n            return (\n              <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap',\n                justifyContent:'center',direction:'ltr',margin:'10px 0',fontSize:16,fontWeight:'bold'}}>\n                <input style={ins} value={aParenInp} onChange={e=>setAParenInp(e.target.value)} disabled={phase>1} placeholder=\"?\"/>\n                <span>·({tQ})</span>\n                <span style={{color:'#555'}}>+</span>\n                <input style={ins} value={bParenInp} onChange={e=>setBParenInp(e.target.value)} disabled={phase>1} placeholder=\"?\"/>\n                <span>·({tP})</span>\n                <span style={{color:'#c62828',fontSize:22}}>=</span>\n                <input style={ins} value={cParenInp} onChange={e=>setCParenInp(e.target.value)} disabled={phase>1} placeholder=\"?\"/>\n                <span>·({tP})({tQ})</span>\n",
+      "new": "            // improve2: each \"box · (bracket)\" stays together, so on a phone the line breaks only between the terms\n            return (\n              <div className=\"ea-br\" dir=\"ltr\">\n                <span className=\"ea-br-g\"><input className={boxCls('pa')+' ea-br-in'} value={aParenInp} onChange={edit('pa',setAParenInp)} disabled={phase>1} placeholder=\"?\" aria-label=\"המקדם הראשון\"/><span>·({tQ})</span></span>\n                <span className=\"ea-br-op\">+</span>\n                <span className=\"ea-br-g\"><input className={boxCls('pb')+' ea-br-in'} value={bParenInp} onChange={edit('pb',setBParenInp)} disabled={phase>1} placeholder=\"?\" aria-label=\"המקדם השני\"/><span>·({tP})</span></span>\n                <span className=\"ea-br-g\"><span className=\"ea-br-op ea-br-eq\">=</span><input className={boxCls('pc')+' ea-br-in'} value={cParenInp} onChange={edit('pc',setCParenInp)} disabled={phase>1} placeholder=\"?\" aria-label=\"המקדם של אגף ימין\"/><span>·({tP})({tQ})</span></span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "              <input className=\"math-input\" style={{width:72}} value={aInp} onChange={e=>setAInp(e.target.value)} disabled={phase>4}/>\n",
+      "new": "              <input className={boxCls('ca')} style={{width:72}} value={aInp} onChange={edit('ca',setAInp)} disabled={phase>4}/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "              <input className=\"math-input\" style={{width:72}} value={bInp} onChange={e=>setBInp(e.target.value)} disabled={phase>4}/>\n",
+      "new": "              <input className={boxCls('cb')} style={{width:72}} value={bInp} onChange={edit('cb',setBInp)} disabled={phase>4}/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "              <input className=\"math-input\" style={{width:72}} value={cInp} onChange={e=>setCInp(e.target.value)}\n",
+      "new": "              <input className={boxCls('cc')} style={{width:72}} value={cInp} onChange={edit('cc',setCInp)}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "          <div className=\"phase-title\">{lv===3?'שלב 5':'שלב 4'} — מצא את הפתרונות של המשוואה:</div>\n",
+      "new": "          <div className=\"phase-title\">{lv===3?'שלב 5':'שלב 4'} — מצא את הפתרונות של המשוואה הריבועית:</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "              <input className=\"math-input\" value={sol1} onChange={e=>setSol1(e.target.value)}\n                disabled={phase>5}/>\n              <label>x₂ =</label>\n              <input className=\"math-input\" value={sol2} onChange={e=>setSol2(e.target.value)}\n                onKeyDown={e=>e.key==='Enter'&&phase===5&&checkSols()} disabled={phase>5}/>\n            </div>)}\n          <div className=\"warn-box\" style={{marginTop:8}}>⚠️ בדוק שהפתרונות ≠ {(eq.forbiddenX||[]).join(', ')}</div>\n",
+      "new": "              <input className={boxCls('s1')} value={sol1} onChange={edit('s1',setSol1)}\n                disabled={phase>5}/>\n              <label>x₂ =</label>\n              <input className={boxCls('s2')} value={sol2} onChange={edit('s2',setSol2)}\n                onKeyDown={e=>e.key==='Enter'&&phase===5&&checkSols()} disabled={phase>5}/>\n            </div>)}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "      {phase===99&&(\n        <><div className=\"success-banner\">✅ נכון! x₁={eq.solutions[0]}, x₂={eq.solutions[1]}</div>\n",
+      "new": "      {/* improve2: שלב אחרון — בדיקה בתחום ההגדרה */}\n      {phase>=6&&(\n        <div className=\"eq-card\" style={{opacity:phase>6?0.5:1,pointerEvents:phase>6?'none':'auto'}}>\n          <div className=\"phase-title\">{lv===3?'שלב 6':'שלב 5'} — בדיקה: האם כל פתרון בתחום ההגדרה?</div>\n          <div className=\"ea-hintline\">תחום הגדרה: {(eq.forbiddenX||[]).map((f,i)=><React.Fragment key={i}>{i?', ':''}<bdi dir=\"ltr\">x ≠ {mn(f)}</bdi></React.Fragment>)}</div>\n          <div className=\"ea-keep\">\n            {eq.solutions.map((v)=>(\n              <div className=\"ea-keep-row\" key={v}>\n                <bdi dir=\"ltr\" className=\"ea-keep-x\">x = {mn(v)}</bdi>\n                <div className=\"ea-keep-btns\" role=\"group\">\n                  <button type=\"button\" className={`ea-keep-b${keep[v]===true?' on':''}`} aria-pressed={keep[v]===true} onClick={()=>{setKeep(k=>({...k,[v]:true}));setFb('');}}>מתקבל</button>\n                  <button type=\"button\" className={`ea-keep-b is-out${keep[v]===false?' on':''}`} aria-pressed={keep[v]===false} onClick={()=>{setKeep(k=>({...k,[v]:false}));setFb('');}}>נפסל</button>\n                </div>\n              </div>))}\n          </div>\n          {phase===6&&<div style={{textAlign:'center',marginTop:12}}>\n            <button className=\"btn btn-success\" onClick={checkKeep}>✓ בדוק</button>\n          </div>}\n          {fb&&phase===6&&<div className=\"feedback-err\" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}\n        </div>)}\n\n      {phase===99&&(\n        <><div className=\"success-banner\">{(()=>{\n          const forb=eq.forbiddenX||[], ok=eq.solutions.filter((v)=>!forb.includes(v)), out=eq.solutions.filter((v)=>forb.includes(v));\n          if(!out.length) return <>✅ נכון! <bdi dir=\"ltr\">x₁ = {mn(eq.solutions[0])}, x₂ = {mn(eq.solutions[1])}</bdi></>;\n          return <>✅ נכון! <bdi dir=\"ltr\">x = {mn(out[0])}</bdi> מאפס את המכנה ולכן נפסל. הפתרון: <bdi dir=\"ltr\">x = {mn(ok[0])}</bdi></>;\n        })()}</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "            <span dir=\"ltr\">{x.f}</span><span className=\"fr-why\">{open===i?'סגירה':'למה?'}</span>\n",
+      "new": "            <span dir=\"ltr\">{x.f.replace(/-/g,'−')}</span><span className=\"fr-why\">{open===i?'סגירה':'למה?'}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "function checkFactoredText(raw, type, n, b) {\n  const s = raw.replace(/\\s/g,'').toLowerCase().replace(/²/g,'^2');\n  const a = n===1?'x':`${n}x`;\n  if(type==='sq_plus')  return s===`(${a}+${b})^2`;\n  if(type==='sq_minus') return s===`(${a}-${b})^2`;\n  // diff_sq — accept both orderings\n  return s===`(${a}+${b})(${a}-${b})`||s===`(${a}-${b})(${a}+${b})`;\n",
+      "new": "// improve2 2026-12-11: by value. Two linear brackets (or one bracket squared) whose product is the expression,\n// so (x − 5)(x − 5), (5 + x)² and a real \"−\" count too (they were refused).\nfunction checkFactoredText(raw, type, n, b) {\n  const s = raw.replace(/\\s/g,'').toLowerCase().replace(/[−–]/g,'-').replace(/[·*]/g,'').replace(/\\^2/g,'²').replace(/=0$/,'');\n  const lin = (t) => /^[-+]?(\\d*x|\\d+)([-+](\\d*x|\\d+))?$/.test(t) ? parseExpr(t) : null;\n  let f1=null, f2=null, m;\n  if((m=s.match(/^\\(([^()]+)\\)²$/))) f1=f2=lin(m[1]);\n  else if((m=s.match(/^\\(([^()]+)\\)\\(([^()]+)\\)$/))) { f1=lin(m[1]); f2=lin(m[2]); }\n  if(!f1||!f2||!f1.xC||!f2.xC) return false;\n  const w = type==='sq_plus' ? [n*n,2*n*b,b*b] : type==='sq_minus' ? [n*n,-2*n*b,b*b] : [n*n,0,-b*b];\n  return f1.xC*f2.xC===w[0] && f1.xC*f2.kC+f1.kC*f2.xC===w[1] && f1.kC*f2.kC===w[2];\n}\n// improve2: why a formula pick is wrong ('fact' = factoring an expression, 'exp' = expanding brackets)\nfunction pickWhy(right, picked, dir) {\n  if(dir==='fact'){\n    if(picked==='diff_sq') return '✗ לביטוי יש שלושה איברים, ו־'+iso('a² − b²')+' הוא שני איברים בלבד.';\n    if(right==='diff_sq') return '✗ לביטוי יש רק שני איברים: אין לו איבר אמצעי.';\n    return right==='sq_minus' ? '✗ שימו לב: האיבר האמצעי כאן עם מינוס.' : '✗ שימו לב: האיבר האמצעי כאן עם פלוס.';\n  }\n  if(picked==='diff_sq') return '✗ כאן סוגריים אחד בריבוע, לא שני סוגריים שונים.';\n  if(right==='diff_sq') return '✗ כאן שני סוגריים: באחד פלוס ובשני מינוס.';\n  return right==='sq_minus' ? '✗ שימו לב: בתוך הסוגריים יש מינוס.' : '✗ שימו לב: בתוך הסוגריים יש פלוס.';\n}\n// improve2: the classic mistakes when expanding; got = parseExpr2 of the answer, want = {x2, x1, x0}\nfunction expandWhy(got, want) {\n  const {x2C:g2, xC:g1, kC:g0} = got;\n  if(g2===want.x2&&g0===want.x0&&g1===0&&want.x1!==0) return '✗ חסר האיבר האמצעי 2ab.';\n  if(g2===want.x2&&g0===want.x0&&g1!==0&&2*g1===want.x1) return '✗ האיבר האמצעי הוא 2ab: שכחתם את ה־2.';\n  if(want.x1===0&&g1!==0) return '✗ ב־'+iso('(a + b)(a − b)')+' האיברים עם x מבטלים זה את זה, ונשאר '+iso('a² − b²')+'.';\n  if(want.x2>1&&g2>0&&g2*g2===want.x2) return '✗ גם המספר שלפני x עולה בריבוע: '+iso('('+g2+'x)² = '+want.x2+'x²')+'.';\n  if(g2===want.x2&&g1===want.x1&&g0===-want.x0) return want.x0>0 ? '✗ '+iso('b²')+' תמיד חיובי, גם כשבסוגריים יש מינוס.' : '✗ ב־'+iso('a² − b²')+' האיבר האחרון עם מינוס.';\n  if(g2===want.x2&&g0===want.x0&&g1===-want.x1) return '✗ בדקו את הסימן של האיבר האמצעי: הוא כמו הסימן שבתוך הסוגריים.';\n  return '';\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "          <li>זיהוי a ו-b: <span className=\"ltr-m\">a = x</span> (כי <span className=\"ltr-m\">x² = a²</span>), <span className=\"ltr-m\">b = 5</span> (כי <span className=\"ltr-m\">25 = 5²</span>). בדיקה: <span className=\"ltr-m\">2·x·5 = 10x ✓</span></li>\n",
+      "new": "          <li>זיהוי a ו-b: <span className=\"ltr-m\">a = x</span> כי <span className=\"ltr-m\">a² = x²</span>, ו־<span className=\"ltr-m\">b = 5</span> כי <span className=\"ltr-m\">b² = 25</span>.</li>\n          <li>בדיקת האיבר האמצעי: <span className=\"ltr-m\">2·x·5 = 10x ✓</span></li>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    const bOk = parseInt(bInp)===ex.b;\n    if(aOk&&bOk){ setAbOk(true); setFb(''); }\n    else setFb(!aOk?'✗ a לא נכון: מה בריבוע נותן את האיבר עם x²?':'✗ b לא נכון: מה בריבוע נותן את המספר?');\n",
+      "new": "    const bv = numOf(bInp), bOk = bv===ex.b;\n    if(aOk&&bOk){ setAbOk(true); setFb(''); return; }\n    // improve2: say what a² and b² are here; and a \"−5\" for (x − 5)²: the minus is already in the formula\n    const a2 = ex.n===1?'x²':`${ex.n*ex.n}x²`;\n    if(!aOk) setFb('✗ a לא נכון: כאן '+iso('a² = '+a2)+'. מה בריבוע נותן '+iso(a2)+'?');\n    else if(bv===-ex.b) setFb(ex.type==='sq_plus'?'✗ כאן b חיובי.':'✗ המינוס כבר כתוב בנוסחה ('+iso(ex.type==='diff_sq'?'a² − b²':'a² − 2ab + b²')+'), אז b הוא מספר חיובי.');\n    else setFb('✗ b לא נכון: כאן '+iso('b² = '+ex.b*ex.b)+'. מה בריבוע נותן '+ex.b*ex.b+'?');\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "      setWrongPick(t); setFb('✗ לא נכון — נסה שוב');\n",
+      "new": "      setWrongPick(t); setFb(pickWhy(ex.type,t,'fact'));\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    else { setWrongPick(f); setFb('✗ לא נכון — נסה שוב'); }\n",
+      "new": "    else { setWrongPick(f); setFb(pickWhy(ex.type,f,'exp')); }\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    else setFb('✗ לא נכון — בדוק את הפיתוח שוב');\n",
+      "new": "    else setFb(expandWhy(p, ex.expr)||'✗ לא נכון — בדוק את הפיתוח שוב');\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    else{setWrongPick(f);setFb('✗ לא נכון — שים לב לצורת הביטוי');}\n  }\n  // Step 2: a and b of a² − b² are the two bracket expressions, in order\n",
+      "new": "    else{setWrongPick(f);setFb('✗ שימו לב: יש כאן ריבוע פחות ריבוע, בלי איבר אמצעי.');}\n  }\n  // Step 2: a and b of a² − b² are the two bracket expressions, in order\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{ex.c}</span>\n        </div>\n      </div>\n      <div className=\"eq-card\" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>\n        <div className=\"phase-title\">שלב 1 — למה הצד השמאל דומה?</div>\n",
+      "new": "          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{mn(ex.c)}</span>\n        </div>\n      </div>\n      <div className=\"eq-card\" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>\n        <div className=\"phase-title\">שלב 1 — למה הצד השמאל דומה?</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "      {phase===6&&(<><div className=\"success-banner\">✅ נכון! x = {ex.x}</div>\n        <div style={{textAlign:'center',marginTop:14}}><button className=\"btn btn-new\" onClick={reset}>תרגיל חדש ↺</button></div></>)}\n    </div>);\n}\n\n// ══ ג — פתרון עם פירוק, קשה (ריבועי) ═════════\n",
+      "new": "      {phase===6&&(<><div className=\"success-banner\">✅ נכון! <bdi dir=\"ltr\">x = {mn(ex.x)}</bdi></div>\n        <div style={{textAlign:'center',marginTop:14}}><button className=\"btn btn-new\" onClick={reset}>תרגיל חדש ↺</button></div></>)}\n    </div>);\n}\n\n// ══ ג — פתרון עם פירוק, קשה (ריבועי) ═════════\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    else{setWrongPick(f);setFb('✗ לא נכון — שים לב לצורת הביטוי');}\n",
+      "new": "    else{setWrongPick(f);setFb('✗ שימו לב: יש כאן ריבוע פחות ריבוע, בלי איבר אמצעי.');}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    else setFb('✗ לא נכון — נסה שוב');\n  }\n  function checkSols() {\n    const v1=parseFloat(s1),v2=parseFloat(s2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n    if((v1===ex.x1&&v2===ex.x2)||(v1===ex.x2&&v2===ex.x1)){setPhase(3);setFb('');}\n    else setFb('✗ לא נכון — נסה שוב');\n",
+      "new": "    else setFb('✗ לא נכון. כאן '+iso('a = '+(ex.a>=0?`(x + ${ex.a})`:`(x − ${Math.abs(ex.a)})`))+' ו־'+iso('b = '+ex.b)+', ולפי הנוסחה: '+iso('(a + b)(a − b) = 0')+'.');\n  }\n  function checkSols() {\n    const v1=numOf(s1),v2=numOf(s2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n    if((v1===ex.x1&&v2===ex.x2)||(v1===ex.x2&&v2===ex.x1)){setPhase(3);setFb('');}\n    else setFb(solsFb(v1,v2,[ex.x2,ex.x1]));\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "          <div style={{display:'flex',alignItems:'center',gap:10,justifyContent:'center',direction:'ltr',marginTop:10}}>\n            <input style={{width:260,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,\n",
+      "new": "          <div className=\"ea-hintline\">לפי <bdi dir=\"ltr\">a² − b² = (a + b)(a − b)</bdi>: מה כאן a ומה b?</div>\n          <div style={{display:'flex',alignItems:'center',gap:10,justifyContent:'center',direction:'ltr',marginTop:10}}>\n            <input style={{width:260,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "            {phase===1&&<button className=\"btn btn-primary\" onClick={checkFactored}>✓ אשר</button>}\n          </div>\n          {fb&&phase===1&&<div className=\"feedback-err\" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n        </div>)}\n      {phase>=2&&(\n        <div className=\"eq-card\">\n          <div className=\"phase-title\">שלב 3 — מצא את שני הפתרונות:</div>\n          <div className=\"input-row\" style={{justifyContent:'center',direction:'ltr'}}>\n            <label>x₁ =</label>\n            <input className=\"math-input\" value={s1} onChange={e=>setS1(e.target.value)} disabled={phase>2}/>\n            <label>x₂ =</label>\n            <input className=\"math-input\" value={s2} onChange={e=>setS2(e.target.value)}\n              onKeyDown={e=>e.key==='Enter'&&checkSols()} disabled={phase>2}/>\n            {phase===2&&<button className=\"btn btn-success\" onClick={checkSols}>✓ בדוק</button>}\n          </div>\n          {fb&&phase===2&&<div className=\"feedback-err\" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}\n        </div>)}\n",
+      "new": "            {phase===1&&<button className=\"btn btn-primary\" onClick={checkFactored}>✓ אשר</button>}\n          </div>\n          {fb&&phase===1&&<div className=\"feedback-err\" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n        </div>)}\n      {phase>=2&&(\n        <div className=\"eq-card\">\n          <div className=\"phase-title\">שלב 3 — מצא את שני הפתרונות:</div>\n          <div className=\"ea-hintline\">מכפלה שווה 0 כשאחד הגורמים שווה 0: כל סוגריים שווים 0.</div>\n          <div className=\"input-row\" style={{justifyContent:'center',direction:'ltr'}}>\n            <label>x₁ =</label>\n            <input className=\"math-input\" value={s1} onChange={e=>setS1(e.target.value)} disabled={phase>2}/>\n            <label>x₂ =</label>\n            <input className=\"math-input\" value={s2} onChange={e=>setS2(e.target.value)}\n              onKeyDown={e=>e.key==='Enter'&&checkSols()} disabled={phase>2}/>\n            {phase===2&&<button className=\"btn btn-success\" onClick={checkSols}>✓ בדוק</button>}\n          </div>\n          {fb&&phase===2&&<div className=\"feedback-err\" style={{marginTop:6,textAlign:'center'}}>{fb}</div>}\n        </div>)}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "      {phase===3&&(<><div className=\"success-banner\">✅ נכון! x₁ = {ex.x1} , x₂ = {ex.x2}</div>\n        <div style={{textAlign:'center',marginTop:14}}><button className=\"btn btn-new\" onClick={reset}>תרגיל חדש ↺</button></div></>)}\n    </div>);\n}\n\nfunction SubSection3G({ level }) {\n",
+      "new": "      {phase===3&&(<><div className=\"success-banner\">✅ נכון! <bdi dir=\"ltr\">x₁ = {mn(ex.x1)}, x₂ = {mn(ex.x2)}</bdi></div>\n        <div style={{textAlign:'center',marginTop:14}}><button className=\"btn btn-new\" onClick={reset}>תרגיל חדש ↺</button></div></>)}\n    </div>);\n}\n\nfunction SubSection3G({ level }) {\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{ex.c}</span>\n",
+      "new": "          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{mn(ex.c)}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "      {phase===6&&(<><div className=\"success-banner\">✅ נכון! x = {ex.x}</div>\n",
+      "new": "      {phase===6&&(<><div className=\"success-banner\">✅ נכון! <bdi dir=\"ltr\">x = {mn(ex.x)}</bdi></div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    const v1=parseFloat(s1),v2=parseFloat(s2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n    if((v1===ex.x1&&v2===ex.x2)||(v1===ex.x2&&v2===ex.x1)){setPhase(3);setFb('');}\n    else setFb('✗ לא נכון — נסה שוב');\n",
+      "new": "    const v1=numOf(s1),v2=numOf(s2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n    if((v1===ex.x1&&v2===ex.x2)||(v1===ex.x2&&v2===ex.x1)){setPhase(3);setFb('');}\n    else setFb(solsFb(v1,v2,[ex.x2,ex.x1]));\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "      {phase===3&&(<><div className=\"success-banner\">✅ נכון! x₁ = {ex.x1} , x₂ = {ex.x2}</div>\n",
+      "new": "      {phase===3&&(<><div className=\"success-banner\">✅ נכון! <bdi dir=\"ltr\">x₁ = {mn(ex.x1)}, x₂ = {mn(ex.x2)}</bdi></div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    const v1=parseFloat(s1), v2=parseFloat(s2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n    if((v1===0&&v2===ex.sol2)||(v1===ex.sol2&&v2===0)){setPhase(3);setFb('');}\n    else setFb('✗ לא נכון — נסה שוב');\n",
+      "new": "    const v1=numOf(s1), v2=numOf(s2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n    if((v1===0&&v2===ex.sol2)||(v1===ex.sol2&&v2===0)){setPhase(3);setFb('');}\n    else setFb(solsFb(v1,v2,[Math.min(0,ex.sol2),Math.max(0,ex.sol2)]));\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "        <><div className=\"success-banner\">✅ נכון! x₁ = 0 , x₂ = {ex.sol2}</div>\n",
+      "new": "        <><div className=\"success-banner\">✅ נכון! <bdi dir=\"ltr\">x₁ = 0, x₂ = {mn(ex.sol2)}</bdi></div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "  function checkEquivClean(inp) {\n",
+      "new": "  // improve2: the line is right except that (x + a)² was opened as x² + a² (the middle term 2ax is missing)\n  function missingMiddle(inp) {\n    if(template==='E') return false;\n    const s = inp.replace(/\\s/g,'').replace(/\\u2212/g,'-');\n    const ei = s.indexOf('=');\n    if(ei<0||s.indexOf('=',ei+1)>=0) return false;\n    const L=s.slice(0,ei), R=s.slice(ei+1);\n    const base = isLinear ? (t)=>ex.xCoeff*t-ex.rhsVal\n      : template==='D' ? (t)=>t*t+ex.qB*t+ex.qC\n      : (t)=>t*t+ex.qXCoeff*t;\n    const want=(t)=>base(t)-2*a*t;\n    const pts=[1,2,3,4,5,-1,-2,-3,6,-4,7,-5].filter(t=>Math.abs(want(t))>1e-9).slice(0,5);\n    let k=null;\n    for(const t of pts){\n      const dv=evalAt(L,t)-evalAt(R,t);\n      if(!Number.isFinite(dv)) return false;\n      if(k===null){ k=dv/want(t); if(Math.abs(k)<1e-9) return false; continue; }\n      if(Math.abs(dv-k*want(t))>1e-6*(1+Math.abs(dv))) return false;\n    }\n    return true;\n  }\n\n  function checkEquivClean(inp) {\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    if(parseInt(lcmInp)===ex.d){ setPhase(1); setFb(''); }\n",
+      "new": "    if(numOf(lcmInp)===ex.d){ setPhase(1); setFb(''); }\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    if(!equiv) { setFb('✗ לא נכון — בדוק את החישוב ונסה שוב'); return; }\n    // Levels 1 and 3, step 2: always proceed to the EqBox step (phase 2) — never skip it\n",
+      "new": "    if(!equiv) { setFb(!clean&&missingMiddle(inp)?'✗ בפיתוח של '+iso(sqLabel)+' חסר האיבר האמצעי 2ab.':'✗ לא נכון — בדוק את החישוב ונסה שוב'); return; }\n    // Levels 1 and 3, step 2: always proceed to the EqBox step (phase 2) — never skip it\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    if(gcfInp.trim().toLowerCase()==='x'){setPhase(4);setFb('');}\n",
+      "new": "    if(gcfInp.replace(/\\s/g,'').toLowerCase()==='x'){setPhase(4);setFb('');}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    if(parseInt(brackInp)===ex.qXCoeff){setPhase(5);setFb('');}\n",
+      "new": "    if(numOf(brackInp)===ex.qXCoeff){setPhase(5);setFb('');}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    const v1=parseFloat(s1), v2=parseFloat(s2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n",
+      "new": "    const v1=numOf(s1), v2=numOf(s2);\n    if(isNaN(v1)||isNaN(v2)){setFb('✗ הכנס שני מספרים');return;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    else setFb('✗ לא נכון — נסה שוב');\n  }\n  // level 2: EqBox reached ax²+bx+c = 0 → it joins the steps list\n",
+      "new": "    else setFb(solsFb(v1,v2,ex.solutions));\n  }\n  // level 2: EqBox reached ax²+bx+c = 0 → it joins the steps list\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    if(!equiv) { setFb('✗ לא נכון — בדוק את החישוב ונסה שוב'); return; }\n",
+      "new": "    if(!equiv) { setFb(!clean&&missingMiddle(inp)?'✗ בפיתוח של '+iso(sqLabel)+' חסר האיבר האמצעי 2ab.':'✗ לא נכון — בדוק את החישוב ונסה שוב'); return; }\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    const v1=parseFloat(s1), v2=parseFloat(s2);\n",
+      "new": "    const v1=numOf(s1), v2=numOf(s2);\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "    else setFb('✗ לא נכון — נסה שוב');\n",
+      "new": "    else setFb(solsFb(v1,v2,ex.solutions));\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "        {[[1,'מכנה מספרי'],[2,'x במכנה'],[3,'גורם משותף']].map(([k,l])=>(\n",
+      "new": "        {[[1,'מכנה מספרי'],[2,'מכנה x'],[3,'גורם משותף']].map(([k,l])=>(\n",
+      "count": 1
+    },
+    {
+      "why": "improve2: ch4-7 smart wrong-answer hints, value-based checks (3+x, (x-5)(x-5), real minus), ch5 domain check step + equations with a rejected solution, phone bracket layout, explanations stay open on phones, real minus in banners",
+      "old": "            ✅ {isLinear ? `x = ${ex.solution}` : `x\\u2081 = ${ex.solutions[0]} , x\\u2082 = ${ex.solutions[1]}`}\n",
+      "new": "            ✅ <bdi dir=\"ltr\">{isLinear ? `x = ${mn(ex.solution)}` : `x\\u2081 = ${mn(ex.solutions[0])}, x\\u2082 = ${mn(ex.solutions[1])}`}</bdi>\n",
+      "count": 1
     }
   ],
   "quadratic-solver": [
