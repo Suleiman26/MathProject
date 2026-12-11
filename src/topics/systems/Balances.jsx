@@ -143,6 +143,7 @@ export default function Balances() {
   const [won3, setWon3] = useState(false);
   const [shown3, setShown3] = useState(false);
   const [count, setCount] = useState(0);
+  const [far, setFar] = useState(false);                              // step 2 is open but below the screen (phones)
 
   const top = useRef(null);
   const scaleA = useRef(null);
@@ -342,8 +343,10 @@ export default function Balances() {
     setTimeout(() => {
       try {
         const el = stepRef.current;
-        if (el && el.getBoundingClientRect().top > innerHeight - 140) {
-          const k = keep && keep.current;
+        const k = keep && keep.current;
+        if (k && k.getBoundingClientRect().top < 64) {         // "why" was born under the top bar: bring it down
+          window.scrollBy({ top: k.getBoundingClientRect().top - 76, behavior: fine() ? 'smooth' : 'auto' });
+        } else if (el && el.getBoundingClientRect().top > innerHeight - 140) {
           const by = Math.min(el.getBoundingClientRect().top, k ? k.getBoundingClientRect().top : Infinity) - 76;
           if (by > 0) window.scrollBy({ top: by, behavior: fine() ? 'smooth' : 'auto' });
         }
@@ -353,6 +356,20 @@ export default function Balances() {
     }, 160);
   }
   useEffect(() => { if (step2Open) opened(step2, () => box2.current, whyRef); }, [step2Open, card.key]); // eslint-disable-line react-hooks/exhaustive-deps
+  // step 2 opens below the screen on a phone (א and "why" stay in view): a floating button leads to it
+  useEffect(() => {
+    if (!step2Open || step3Open) { setFar(false); return undefined; }
+    const see = () => { try { const el = step2.current; setFar(!!el && el.getBoundingClientRect().top > innerHeight - 90); } catch (e) {} };
+    const t = setTimeout(see, 420);
+    window.addEventListener('scroll', see, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener('scroll', see); };
+  }, [step2Open, step3Open, card.key]);
+  function toStep2() {
+    try {
+      const el = step2.current;
+      if (el) window.scrollBy({ top: el.getBoundingClientRect().top - 76, behavior: fine() ? 'smooth' : 'auto' });
+    } catch (e) {}
+  }
   useEffect(() => {
     if (step3Open) opened(step3, () => (prefilled(card) ? box3[card.O].current : box3[0].current));
   }, [step3Open, card.key]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -664,6 +681,14 @@ export default function Balances() {
         </div>
       )}
 
+      {/* phones: step 2 opens below the screen; a floating button (no layout shift) leads to it until it is in view */}
+      {set1 && far && typeof document !== 'undefined' && createPortal(
+        <button type="button" className="sbl-next" onClick={toStep2}>
+          ממשיכים לשלב 2
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        </button>,
+        document.getElementById('root') || document.body,
+      )}
       {ghost && typeof document !== 'undefined' && createPortal(
         <div className="sbl-ghost" ref={ghostEl} aria-hidden="true" style={{ left: ghost.x, top: ghost.y, width: ghost.w, height: ghost.h }}>
           {ghost.src ? <img src={ghost.src} width="192" height="192" alt="" draggable={false} /> : <Weight face={ghost.face} />}

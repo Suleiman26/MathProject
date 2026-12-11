@@ -92,10 +92,10 @@ export function makeDeck(rand = Math.random) {
 
 /* ── step 1: taking out ──────────────────────────────────────────────────── */
 export function doLine(c) {
-  return `הוציאו ממאזניים א בדיוק את מה שיש במאזניים ב: ${both(pairOf(c), c.cntB)}. מקישים על פרי, או גוררים אותו אל המגש.`;
+  return `הוציאו ממאזניים א בדיוק את מה שיש במאזניים ב: ${both(pairOf(c), c.cntB)}. לוחצים על פרי, או גוררים אותו אל המגש.`;
 }
 export function weightLine(c) {
-  return `מאזניים א נוטים: מכף הפירות הוצאנו את מה שיש במאזניים ב, וזה שוקל [[${c.WB}]] גרם. כדי לאזן, מוציאים [[${c.WB}]] גרם גם מהכף השנייה: הקישו על המשקולת של מאזניים א.`;
+  return `מאזניים א נוטים: מכף הפירות הוצאנו את מה שיש במאזניים ב, וזה שוקל [[${c.WB}]] גרם. כדי לאזן, מוציאים [[${c.WB}]] גרם גם מהכף השנייה: לחצו על המשקולת של מאזניים א.`;
 }
 /** A fruit of kind j when the tray already holds all of that kind. */
 export function fullMsg(c, j) {
@@ -164,7 +164,8 @@ export function check3(c, v) {
   const raw = [0, 1].map((j) => String(v[j] == null ? '' : v[j]).trim());
   if (!raw[0] && !raw[1]) return { empty: true };
   const miss = raw.findIndex((s) => !s);
-  if (miss >= 0) return { warn: true, at: miss, msg: `כתבו גם את המשקל של ${cnt(P.f[miss], 1)}.` };
+  // k = 1: the other box is filled in for them, so the only open box is not "also" (no "גם")
+  if (miss >= 0) return { warn: true, at: miss, msg: `כתבו ${prefilled(c) ? '' : 'גם '}את המשקל של ${cnt(P.f[miss], 1)}.` };
   const n = raw.map(readNum);
   const bad = n.findIndex((x) => !whole(x));
   if (bad >= 0) return { warn: true, at: bad, msg: NUM_MSG };

@@ -97,7 +97,8 @@ test('step 3: right first, swap, locks, every trap on its sample (x left and y l
   assert.equal(check3(IDEA, ['200', '250']).kind, 'swap');
   assert.ok(check3(IDEA, ['', '']).empty);
   assert.equal(check3(IDEA, ['250', '']).warn, true);
-  assert.match(check3(IDEA, ['250', '']).msg, /בננה אחת/);
+  assert.equal(check3(IDEA, ['250', '']).msg, 'כתבו את המשקל של בננה אחת.');   // k = 1: the only open box, no "גם"
+  assert.equal(check3(X3, ['170', '']).msg, 'כתבו גם את המשקל של לימון אחד.');
   // L right, O not divided (ב has 2 lemons)
   let r = check3(X3, ['170', '240']);
   assert.equal(r.kind, 'O-not-divided'); assert.deepEqual(r.lock, [true, false]);
