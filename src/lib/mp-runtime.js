@@ -203,7 +203,9 @@ export function initRuntime() {
   function chapterOf() {
     var main = keyOf(".ch-btn.active, .nav-btn.active, .ph.active");
     var sub = keyOf("#root .sub-tab.active, #root .sub-tab-btn.active, #root .sub-btn.active, #root .tab.active");
-    return clean([main, sub].filter(Boolean).join(" › "), 150);
+    // a tab with several question types ("תרגול נוסף") names the chosen one too: "chapter › tab › type"
+    var type = keyOf("#root .mt-chip.active");
+    return clean([main, sub, type].filter(Boolean).join(" › "), 150);
   }
   function stepOf(el) {
     var box = el && el.closest && el.closest(".step-card, .card, .eq-card, .step-item, .section, .tri-box");

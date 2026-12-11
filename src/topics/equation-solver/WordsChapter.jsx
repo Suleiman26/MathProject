@@ -5,14 +5,16 @@
    Styles: src/styles/topic-fixes.css (classes wx-*). */
 import React, { useRef, useState } from 'react';
 import { parse, check, storyDeck } from './words';
-import CheckTab from './CheckTab'; // tab "בדקו את הביטוי" (qtypes es-1-2-b)
+import MoreTab from './MoreTab'; // tab "תרגול נוסף": the chapter's extra question types, one chip each
+import CheckTab from './CheckTab'; // "בדקו את הביטוי" (qtypes es-1-2-b)
+import PatternsTab from './PatternsTab'; // "גפרורים" (qtypes es-1-2-c)
 
 /* ── Math drawn left-to-right; a division is a stacked fraction (board #54) ── */
 const bare = (n) => (n.t === 'grp' ? n.a : n);
 function Node({ n }) {
   switch (n.t) {
     case 'n': return <span>{String(n.v)}</span>;
-    case 'x': return <i className="wx-x">x</i>;
+    case 'x': return <i className="wx-x">{n.name || 'x'}</i>;
     case 'grp': return <>(<Node n={n.a} />)</>;
     case 'neg': return <>−<Node n={n.a} /></>;
     case '+': case '-': return <><Node n={n.a} /><span className="wx-op">{n.t === '+' ? '+' : '−'}</span><Node n={n.b} /></>;
@@ -21,14 +23,15 @@ function Node({ n }) {
   }
   return null;
 }
-export function Ex({ s }) {
-  const r = parse(s);
+/* v = the letter (default x); the matchstick tab draws n the same way */
+export function Ex({ s, v }) {
+  const r = parse(s, v);
   return <span dir="ltr" className="wx-ex">{r.ok ? <Node n={r.ast} /> : s}</span>;
 }
 /* Hebrew text with [[math]] inside */
-export function Rich({ text }) {
+export function Rich({ text, v }) {
   return String(text).split(/(\[\[.*?\]\])/).map((seg, i) =>
-    seg.startsWith('[[') ? <Ex key={i} s={seg.slice(2, -2)} /> : <React.Fragment key={i}>{seg}</React.Fragment>);
+    seg.startsWith('[[') ? <Ex key={i} s={seg.slice(2, -2)} v={v} /> : <React.Fragment key={i}>{seg}</React.Fragment>);
 }
 
 /* ── Explanation → examples → worked example ─────────────────────────────── */
@@ -222,9 +225,20 @@ function Practice() {
   );
 }
 
+/* The chapter's extra question types, in the order of their chips (a new type = one more line).
+   id = the ?type= of a link: ?ch=1. ביטוי אלגברי&sub=תרגול נוסף&type=<id> */
+const MORE = [
+  { id: 'check', label: 'בדקו את הביטוי', Comp: CheckTab },
+  { id: 'matchsticks', label: 'גפרורים', Comp: PatternsTab },
+];
+
+let lastType = null; // the chip chosen last, kept while the page is open (also when the student visits another chapter)
+
 const SEEN = 'mp-equation-words-seen';
 export default function WordsChapter() {
   const [tab, setTab] = useState(() => { try { return localStorage.getItem(SEEN) ? 'practice' : 'learn'; } catch (e) { return 'learn'; } });
+  const [type, setType] = useState(() => lastType || MORE[0].id); // the chip chosen in "תרגול נוסף"
+  const pick = (id) => { lastType = id; setType(id); };
   function go(t) {
     setTab(t);
     if (t === 'practice') { try { localStorage.setItem(SEEN, '1'); } catch (e) {} }
@@ -235,9 +249,9 @@ export default function WordsChapter() {
       <div className="sub-tabs">
         <button className={`sub-tab ${tab === 'learn' ? 'active' : ''}`} onClick={() => go('learn')}>הסבר ודוגמאות</button>
         <button className={`sub-tab ${tab === 'practice' ? 'active' : ''}`} onClick={() => go('practice')}>תרגול</button>
-        <button className={`sub-tab ${tab === 'check' ? 'active' : ''}`} onClick={() => go('check')}>בדקו את הביטוי</button>
+        <button className={`sub-tab ${tab === 'more' ? 'active' : ''}`} onClick={() => go('more')}>תרגול נוסף</button>
       </div>
-      {tab === 'learn' ? <Lesson onStart={() => go('practice')} /> : tab === 'check' ? <CheckTab /> : <Practice />}
+      {tab === 'learn' ? <Lesson onStart={() => go('practice')} /> : tab === 'more' ? <MoreTab types={MORE} active={type} onPick={pick} /> : <Practice />}
     </div>
   );
 }

@@ -48,7 +48,9 @@ function kindOf(el, page) {
   // a box can ask for its keys itself: data-kp-mode="math", data-kp-extras="× ÷" (equation-solver, words → expression)
   if (/^(num|math)$/.test(el.dataset.kpMode || "")) mode = el.dataset.kpMode;
   (el.dataset.kpExtras || "").split(/\s+/).forEach((x) => { if (x && !extras.includes(x)) extras.push(x); });
-  return { mode, extras };
+  // a box whose letter is not x asks for it: data-kp-var="n" (the x key shows and types n; equation-solver matchsticks)
+  const letter = /^[a-wyz]$/.test(el.dataset.kpVar || "") ? el.dataset.kpVar : "x";
+  return { mode, extras, letter };
 }
 
 const NUM = [
@@ -170,6 +172,7 @@ export default function Keypad({ page, calc }) {
   const [target, setTarget] = useState(null); // the focused answer box
   const [mode, setMode] = useState("num");
   const [extras, setExtras] = useState([]);
+  const [letter, setLetter] = useState("x"); // what the x key shows and types (data-kp-var)
   const [wide, setWide] = useState(false);   // landscape phone
   const ref = useRef(null);
   const tgt = useRef(null);
@@ -220,7 +223,7 @@ export default function Keypad({ page, calc }) {
       if (el.type === "number") el.type = "text";
       el.setAttribute("inputmode", "none"); // keep the phone keyboard closed
       const k = kindOf(el, page);
-      setMode(k.mode); setExtras(k.extras);
+      setMode(k.mode); setExtras(k.extras); setLetter(k.letter);
       if (tgt.current !== el) opened.current = performance.now();
       tgt.current = el; setTarget(el);
     };
@@ -540,7 +543,7 @@ export default function Keypad({ page, calc }) {
     }
     if (key === "x=") return setMode("math");
     if (key === "123") return setMode("num");
-    typeInto(box, TYPES[key] || key);
+    typeInto(box, key === "x" ? letter : TYPES[key] || key);
   };
   const startHold = (key) => {
     press(key);
@@ -594,13 +597,13 @@ export default function Keypad({ page, calc }) {
           <button
             key={k + i} type="button" data-k={k}
             className={"kp-key" + (/^\d$/.test(k) ? " kp-d" : " kp-fn") + (k === OK ? " kp-ok" : "") + (k === BACK ? " kp-back" : "") + (k === "x=" || k === "123" ? " kp-mode" : "") + (k === "x" ? " kp-x" : "") + (k === "²" ? " kp-sq" : "")}
-            aria-label={k === "²" ? "בריבוע" : k === BACK ? "מחיקה" : k === OK ? "בדיקה" : k === "x=" ? "מקלדת משוואות" : k === "123" ? "מקלדת מספרים" : k}
+            aria-label={k === "²" ? "בריבוע" : k === BACK ? "מחיקה" : k === OK ? "בדיקה" : k === "x=" ? "מקלדת משוואות" : k === "123" ? "מקלדת מספרים" : k === "x" ? letter : k}
             onPointerDown={() => startHold(k)} onPointerUp={endHold} onPointerLeave={endHold} onPointerCancel={endHold}
           >{k === BACK
             ? <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z" /><path d="M17 9l-5 6M12 9l5 6" /></svg>
             : k === OK ? <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-            : k === "²" ? <span className="kp-sq-l" aria-hidden="true"><i>x</i>²</span>
-            : k}</button>
+            : k === "²" ? <span className="kp-sq-l" aria-hidden="true"><i>{letter}</i>²</span>
+            : k === "x" ? letter : k}</button>
         ))}
       </div>
     </div>

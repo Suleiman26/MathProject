@@ -22,9 +22,21 @@ export const ERR = {
   syntax: 'הביטוי לא כתוב נכון. בדקו שלא חסר מספר או x ליד סימן הפעולה',
   zero: 'אי אפשר לחלק באפס',
 };
+/* The same messages when the letter is not x (the matchstick patterns use n, qtypes es-1-2-c).
+   ERR above stays exactly as it is for every x box. */
+const ERR_VAR = (v) => ({
+  ...ERR,
+  letter: `משתמשים רק באות [[${v}]], במספרים ובפעולות חשבון`,
+  char: `יש כאן סימן שאי אפשר להשתמש בו. מותר: מספרים, [[${v}]], סוגריים ופעולות חשבון`,
+  xnum: `את המספר כותבים לפני ה-[[${v}]]: למשל [[3${v}]] ולא ${v}3`,
+  syntax: `הביטוי לא כתוב נכון. בדקו שלא חסר מספר או [[${v}]] ליד סימן הפעולה`,
+  var: `כאן האות היא [[${v}]], לא x`,
+});
+/** the message for an error key; v = the letter of the expression (default x = ERR) */
+export const errText = (key, v = 'x') => (v === 'x' ? ERR[key] : ERR_VAR(v)[key]);
 
-function tokenize(src) {
-  const s = String(src == null ? '' : src)
+function tokenize(src, v = 'x') {
+  let s = String(src == null ? '' : src)
     .replace(/[‎‏‪-‮⁦-⁩]/g, '')
     .replace(/[−–—‒﹣－]/g, '-')
     .replace(/[×·⋅∙*✕]/g, '*')
@@ -32,6 +44,7 @@ function tokenize(src) {
     .replace(/[Xх]/g, 'x')
     .replace(/\s+/g, ' ')
     .trim();
+  if (v !== 'x') s = s.split(v.toUpperCase()).join(v); // "3N+1" → "3n+1"
   if (!s) return { err: 'empty' };
   if (/=/.test(s)) return { err: 'equals' };
   const out = [];
@@ -47,7 +60,8 @@ function tokenize(src) {
       out.push({ t: 'n', v: parseFloat(s.slice(i, j)) });
       i = j; continue;
     }
-    if (c === 'x') { out.push({ t: 'x' }); i++; continue; }
+    if (c === v) { out.push({ t: 'x' }); i++; continue; }
+    if (c === 'x') return { err: 'var' }; // an x where the letter is another one (v === 'x' never gets here)
     if ('+-*/()'.includes(c)) { out.push({ t: c }); i++; continue; }
     if (/[a-zA-Z֐-׿؀-ۿ]/.test(c)) return { err: 'letter' };
     return { err: 'char' };
@@ -62,9 +76,11 @@ function tokenize(src) {
   return { toks };
 }
 
-/** parse("2x-20") → { ok: true, ast } or { ok: false, err: <key of ERR> } */
-export function parse(src) {
-  const tk = tokenize(src);
+/** parse("2x-20") → { ok: true, ast } or { ok: false, err: <key of ERR> }.
+    v = the letter (default x). With another letter, e.g. parse("3n+1", "n"), the letter's node
+    also carries its name ({ t: 'x', name: 'n' }) so the page draws it; an x there is err 'var'. */
+export function parse(src, v = 'x') {
+  const tk = tokenize(src, v);
   if (tk.err) return { ok: false, err: tk.err };
   const toks = tk.toks;
   let p = 0;
@@ -74,7 +90,7 @@ export function parse(src) {
     const t = peek();
     if (!t) throw new Bad('syntax');
     if (t.t === 'n') { p++; return { t: 'n', v: t.v }; }
-    if (t.t === 'x') { p++; return { t: 'x' }; }
+    if (t.t === 'x') { p++; return v === 'x' ? { t: 'x' } : { t: 'x', name: v }; }
     if (t.t === '(') {
       p++;
       const e = expr();
@@ -165,22 +181,23 @@ function dividesByZero(n) {
   if (n.t === '/' ) { const b = n.b; if (!hasX(b) && Math.abs(evalAst(b, 1)) < 1e-12) return true; }
   return (!!n.a && dividesByZero(n.a)) || (!!n.b && dividesByZero(n.b));
 }
-const must = (s) => { const r = parse(s); if (!r.ok) throw new Error('bad expression in a story: ' + s); return r.ast; };
+const must = (s, v = 'x') => { const r = parse(s, v); if (!r.ok) throw new Error('bad expression in a story: ' + s); return r.ast; };
 
 /** Check one typed answer.
     part = { label, ans, traps: [[expr, hint]], hint }, others = the exercise's other parts.
+    v = the letter (default x); answers and traps are then written with that letter too.
     → { ok: true } | { ok: false, msg, format: true (not a real try) } | { ok: false, msg } */
-export function check(input, part, others = []) {
-  const r = parse(input);
-  if (!r.ok) return { ok: false, format: true, msg: ERR[r.err] };
-  if (dividesByZero(r.ast)) return { ok: false, format: true, msg: ERR.zero };
-  const ans = must(part.ans);
+export function check(input, part, others = [], v = 'x') {
+  const r = parse(input, v);
+  if (!r.ok) return { ok: false, format: true, msg: errText(r.err, v) };
+  if (dividesByZero(r.ast)) return { ok: false, format: true, msg: errText('zero', v) };
+  const ans = must(part.ans, v);
   if (sameValue(r.ast, ans)) return { ok: true };
-  if (!hasX(r.ast)) return { ok: false, msg: 'בביטוי חייב להופיע הנעלם [[x]]: עדיין לא יודעים כמה הוא שווה.' };
-  for (const [e, hint] of part.traps || []) if (sameValue(r.ast, must(e))) return { ok: false, msg: hint };
-  for (const o of others) if (o !== part && sameValue(r.ast, must(o.ans))) return { ok: false, msg: `זה הביטוי של "${o.label}". כאן מבקשים את "${part.label}".` };
-  if (constDiff(r.ast, ans)) return { ok: false, msg: 'החלק עם [[x]] נכון. בדקו שוב את המספר שמוסיפים או מחסירים.' };
-  return { ok: false, msg: part.hint || 'קראו שוב את הסיפור: מה קורה ל-[[x]] בכל שלב?' };
+  if (!hasX(r.ast)) return { ok: false, msg: v === 'x' ? 'בביטוי חייב להופיע הנעלם [[x]]: עדיין לא יודעים כמה הוא שווה.' : `בביטוי חייב להופיע [[${v}]].` };
+  for (const [e, hint] of part.traps || []) if (sameValue(r.ast, must(e, v))) return { ok: false, msg: hint };
+  for (const o of others) if (o !== part && sameValue(r.ast, must(o.ans, v))) return { ok: false, msg: `זה הביטוי של "${o.label}". כאן מבקשים את "${part.label}".` };
+  if (constDiff(r.ast, ans)) return { ok: false, msg: v === 'x' ? 'החלק עם [[x]] נכון. בדקו שוב את המספר שמוסיפים או מחסירים.' : `החלק עם [[${v}]] נכון. בדקו שוב את המספר שמוסיפים או מחסירים.` };
+  return { ok: false, msg: part.hint || (v === 'x' ? 'קראו שוב את הסיפור: מה קורה ל-[[x]] בכל שלב?' : `מה קורה ל-[[${v}]] בכל שלב?`) };
 }
 
 export const plain = (s) => String(s).replace(/\[\[(.*?)\]\]/g, '$1');
