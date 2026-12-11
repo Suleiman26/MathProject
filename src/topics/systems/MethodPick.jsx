@@ -192,7 +192,6 @@ export default function MethodPick() {
   const onKey = (e) => { if (e.key === 'Enter') { e.preventDefault(); verify(); } };
   const step1Class = `step-card smc-step${picked ? (bothRight ? ' done' : ' smc-shown') : ''}`;
   const step2Class = `step-card smc-step smc-solve${won2 ? ' done' : shown ? ' smc-shown' : ''}`;
-  const answer = `הפתרון: [[x = ${num(target.x0)}]], [[y = ${num(target.y0)}]].`;
 
   const panel = (s, i) => {
     const p = picks[i];
@@ -282,11 +281,8 @@ export default function MethodPick() {
       )}
       {over && !solved && (
         <div className="card smc-end" ref={end}>
-          <div className="smc-end-t">
-            {won2
-              ? 'פתרתם נכון. בבחירת השיטה הייתה טעות, ולכן התרגיל לא נספר.'
-              : <Rich text={answer} />}
-          </div>
+          {won2 && <div className="smc-end-t">פתרתם נכון. בבחירת השיטה הייתה טעות, ולכן התרגיל לא נספר.</div>}
+          {/* after "הצגת התשובה" the steps speak for themselves: they end with the answer (advisor nit: it was shown twice) */}
           <Steps list={steps(target)} />
           <div className="center smc-go"><button type="button" className="btn bp" onClick={fresh}>תרגיל חדש</button></div>
         </div>

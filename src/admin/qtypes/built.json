@@ -140,6 +140,21 @@
    ],
    "level": "easy",
    "ref": "src/topics/equation-solver/RightOrNotTab.jsx, rightOrNot.js"
+  },
+  {
+   "id": "sy-1-1-c",
+   "date": "2026-12-11",
+   "tab": "תרגול נוסף › איזו שיטה מתאימה?",
+   "href": "/topics/systems?sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=sy-1-1-c",
+   "type": "איזו שיטה מתאימה?",
+   "desc": "שתי מערכות: בוחרים לכל אחת את השיטה הנוחה (הצבה או השוואת מקדמים), ואז פותרים אחת מהן בשיטה שנבחרה.",
+   "answer": [
+    "tap-choice",
+    "type-number",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/systems/MethodPick.jsx, method-pick.js"
   }
  ]
 }
