@@ -19,11 +19,13 @@ const kpOpen = () => typeof document !== 'undefined' && document.documentElement
 
 /* a message shows under the box: with the site keypad open, scroll so it sits above the keypad
    (instant scroll, as the keypad does: an animated one makes iPhone Safari send taps to old places) */
-function keepAboveKeypad(el) {
+function keepAboveKeypad(el, box) {
   const r = document.documentElement;
   if (!el || !el.isConnected || !r.classList.contains('kp-open')) return;
   const kp = parseFloat(getComputedStyle(r).getPropertyValue('--kp-h')) || 0;
-  const over = el.getBoundingClientRect().bottom - (window.innerHeight - kp - 12);
+  let over = el.getBoundingClientRect().bottom - (window.innerHeight - kp - 12);
+  // the answer box stays in view (at least 70px from the top) even when not everything fits
+  if (box && box.isConnected) over = Math.min(over, box.getBoundingClientRect().top - 70);
   if (over > 0) window.scrollBy(0, over);
 }
 
@@ -61,6 +63,7 @@ function Step({ it, state, fresh, onSolved, onShown }) {
   const [tries, setTries] = useState(0);
   const inRef = useRef(null);
   const msgRef = useRef(null);
+  const showRef = useRef(null);
   const open = state === 'open';
 
   // a new exercise: the cursor goes to the box on a computer only (on a phone that would open a keypad)
@@ -70,7 +73,7 @@ function Step({ it, state, fresh, onSolved, onShown }) {
   // a message must not hide under the site keypad (after the keypad's own scroll)
   useEffect(() => {
     if (!msg) return undefined;
-    const t = setTimeout(() => keepAboveKeypad(msgRef.current), 90);
+    const t = setTimeout(() => keepAboveKeypad(showRef.current || msgRef.current, inRef.current), 90);
     return () => clearTimeout(t);
   }, [msg, tries]);
 
@@ -122,8 +125,8 @@ function Step({ it, state, fresh, onSolved, onShown }) {
               <button className="btn bp prs-check" data-kp-ok="" onClick={verify}>בדיקה</button>
             </div>
           )}
-          {msg && <div ref={msgRef} className={msg.kind === 'err' ? 'fb err prs-fb' : 'feedback-warn prs-warn'}><Rich text={msg.text} /></div>}
-          {open && tries >= 3 && <button className="btn prs-show" onClick={onShown}>הצגת התשובה</button>}
+          {msg && <div key={msg.kind + tries} ref={msgRef} className={msg.kind === 'err' ? 'fb err prs-fb' : 'feedback-warn prs-warn'}><Rich text={msg.text} /></div>}
+          {open && tries >= 3 && <button ref={showRef} className="btn prs-show" onClick={onShown}>הצגת התשובה</button>}
         </div>
       )}
       {state !== 'open' && <div className="prs-res"><Solved it={it} /></div>}

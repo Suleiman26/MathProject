@@ -114,6 +114,19 @@
    ],
    "level": "medium",
    "ref": "src/topics/equation-solver/BarsTab.jsx, bars.js"
+  },
+  {
+   "id": "pr-1-2-a",
+   "date": "2026-12-11",
+   "tab": "תרגול נוסף › בסיסים מיוחדים",
+   "href": "/topics/powers-roots?ch=1.%20%D7%94%D7%91%D7%A0%D7%AA%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-1-2-a",
+   "type": "בסיסים מיוחדים",
+   "desc": "חזקות של שברים, מספרים עשרוניים, 10, 1 ו-0. כותבים את הערך (שבר, עשרוני או מספר שלם), ומשוב מסביר כל טעות נפוצה.",
+   "answer": [
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/SpecialBases.jsx, special-bases.js"
   }
  ]
 }
