@@ -4963,7 +4963,211 @@
       "count": 1
     },
     {
-      "why": "angles audit: arc-in-radians drawing shows the central angle and its value (π/3, clear of the radii; the label was dropped before)",
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "\n  const check=()=>{\n    if(ex.type==='identify'){\n",
+      "new": "  const [tip,setTip]=useState(null);\n\n  const check=()=>{\n    if(ex.type==='identify'){\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      if(ans===ex.target){setFb('ok');setDone(true);}else setFb('err');\n    } else {\n      const expected=ex.isRtoD?ex.d:ex.r;\n      if(parseInt(ans)===expected){setFb('ok');setDone(true);}else setFb('err');\n    }\n  };\n  const reset=()=>{setEx(genCh1());setFb(null);setAns('');setDone(false);};\n",
+      "new": "      if(ans===ex.target){setFb('ok');setDone(true);}else{setFb('err');setTip(`${ans}: ${defs[ans].replace('d = 2r','{d = 2r}')} האם זה מה שמסומן בציור?`);}\n    } else {\n      const expected=ex.isRtoD?ex.d:ex.r;\n      const v=parseFloat((ans||'').replace(',','.'));\n      if(v===expected){setFb('ok');setDone(true);}else{setFb('err');\n        setTip(ex.isRtoD?(v===ex.r?`זה הרדיוס. הקוטר הוא שני רדיוסים: {2 · ${ex.r}}.`:`הקוטר הוא שני רדיוסים: {d = 2r}.`)\n          :(v===ex.d?'זה הקוטר. הרדיוס הוא חצי ממנו.':v===2*ex.d?'הרדיוס קצר מהקוטר: מחלקים ב-2, לא כופלים.':`הרדיוס הוא חצי מהקוטר: {${ex.d} : 2}.`));}\n    }\n  };\n  const reset=()=>{setEx(genCh1());setFb(null);setAns('');setDone(false);setTip(null);};\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <Fb fb={fb}/>\n      {done&&<div className=\"fb ok\" style={{fontWeight:700}}>✓ נכון!</div>}\n",
+      "new": "      <Fb fb={fb}/><Tip fb={fb} t={tip}/>\n      {done&&<div className=\"fb ok\" style={{fontWeight:700}}>✓ נכון!</div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "    <line x1={cx} y1={cy} x2={cx+sr} y2={cy} stroke=\"#dc2626\" strokeWidth={2}/>\n    <text x={cx+sr/2} y={sectorAngle&&!showDiam?cy+16:cy-8} dominantBaseline={sectorAngle&&!showDiam?'central':undefined} fontSize=\"14\" fontWeight=\"700\" fill=\"#dc2626\" textAnchor=\"middle\">{rVal!=null?'r = '+rVal:'r'}</text>\n    {showDiam&&<><line x1={cx-sr} y1={cy} x2={cx+sr} y2={cy} stroke=\"#16a34a\" strokeWidth={2}/>\n",
+      "new": "    {showDiam&&<line x1={cx-sr} y1={cy} x2={cx+sr} y2={cy} stroke=\"#16a34a\" strokeWidth={2}/>}\n    <line x1={cx} y1={cy} x2={cx+sr} y2={cy} stroke=\"#dc2626\" strokeWidth={showDiam?3:2}/>\n    <text x={cx+sr/2} y={sectorAngle&&!showDiam?cy+16:cy-8} dominantBaseline={sectorAngle&&!showDiam?'central':undefined} fontSize=\"14\" fontWeight=\"700\" fill=\"#dc2626\" textAnchor=\"middle\">{rVal!=null?'r = '+rVal:'r'}</text>\n    {showDiam&&<>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "  const reset=()=>{const e=genCh2();setEx(e);setFb(null);setPhase(0);setA1('');setA2('');setRound(n=>n+1);};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');};\n\n  const totalSteps=ex.sub==='calc'?1:2;\n  const allDone=phase>=totalSteps;\n\n  const checkStep=()=>{\n    if(ex.sub==='calc'){\n      if(parseInt(a1)===ex.circCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');\n    } else if(ex.sub==='findR'){\n      if(parseInt(a1)===ex.circCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');\n    } else {\n      const expected=parseFloat((2*3.14*ex.r).toFixed(1));\n      const val=parseFloat(a1);\n      if(!isNaN(val)&&Math.abs(val-expected)<=0.1){setFb('ok');setTimeout(advance,600);}else setFb('err');\n",
+      "new": "  const [tip,setTip]=useState(null);\n  const reset=()=>{const e=genCh2();setEx(e);setFb(null);setPhase(0);setA1('');setA2('');setTip(null);setRound(n=>n+1);};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setTip(null);};\n\n  // one answer box for \"calc\" and \"numerical\"; \"findR\" has two steps (the numerical one used to ask twice)\n  const totalSteps=ex.sub==='findR'?2:1;\n  const allDone=phase>=totalSteps;\n  const no=t=>{setFb('err');setTip(t);};\n\n  const checkStep=()=>{\n    const r=ex.r,v=parseFloat((a1||'').replace(',','.').replace(/π$/,''));\n    if(ex.sub==='calc'){\n      if(v===ex.circCoeff){setFb('ok');setTimeout(advance,600);}\n      else no(v===r?`שכחתם לכפול ב-2: {2 · ${r}}.`:v===r*r?`{${r}²} שייך לשטח. בהיקף כופלים {2 · ${r}}.`:`{C = 2πr}: כופלים {2 · ${r}}, וה-π נשאר.`);\n    } else if(ex.sub==='findR'){\n      if(v===ex.circCoeff){setFb('ok');setTimeout(advance,600);}else no(`ההיקף הוא {2πr}, והוא נתון בשאלה: {${ex.circCoeff}π}.`);\n    } else {\n      const expected=parseFloat((2*3.14*r).toFixed(1));\n      const near=x=>Math.abs(v-x)<=0.1;\n      if(!isNaN(v)&&near(expected)){setFb('ok');setTimeout(advance,600);}\n      else no(near(3.14*r)?'זה חצי מההיקף: שכחתם לכפול ב-2.':near(3.14*r*r)?`זה השטח ({πr²}). ההיקף הוא {2 × 3.14 × ${r}}.`\n        :v===2*r?'שכחתם לכפול ב-3.14.':`כופלים {2 × 3.14 × ${r}}. אפשר להיעזר במחשבון.`);\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <div className=\"center\" style={{marginTop:6}}><button className=\"btn bp\" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>\n    </div>}\n\n    <div className=\"card\">\n      <div className=\"card-t\">{ex.sub==='calc'?'חישוב היקף':ex.sub==='findR'?'מציאת רדיוס מהיקף':'חישוב מספרי'}</div>\n",
+      "new": "      <PiRoll/>\n      <div className=\"center\" style={{marginTop:6}}><button className=\"btn bp\" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>\n    </div>}\n\n    <div className=\"card\">\n      <div className=\"card-t\">{ex.sub==='calc'?'חישוב היקף':ex.sub==='findR'?'מציאת רדיוס מהיקף':'חישוב מספרי'}</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <Fb fb={fb}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 3: Area ═══ */\n",
+      "new": "      <Fb fb={fb}/><Tip fb={fb} t={tip}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 3: Area ═══ */\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "\n  const reset=()=>{setEx(genCh3());setFb(null);setDone(false);setA1('');};\n",
+      "new": "  const [tip,setTip]=useState(null);\n\n  const reset=()=>{setEx(genCh3());setFb(null);setDone(false);setA1('');setTip(null);};\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "    if(ok){setFb('ok');setDone(true);}else setFb('err');\n",
+      "new": "    if(ok){setFb('ok');setDone(true);setTip(null);return;}\n    setFb('err');setTip(ch3Tip(ex,a1));\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <p style={{marginTop:6}}>שטח גזרה = (θ/360°) · πr²</p>\n",
+      "new": "      <p style={{marginTop:6}}>שטח גזרה = <bdi dir=\"ltr\"><Frac n=\"θ\" d=\"360°\"/> · πr²</bdi></p>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <Fb fb={fb}/>\n    </div>\n    {done?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n",
+      "new": "      <Fb fb={fb}/><Tip fb={fb} t={tip}/>\n    </div>\n    {done?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "}\n\n/* ═══ Chapter 4: Arc ═══ */\n",
+      "new": "}\n// What the typed area answer most likely mixed up (circumference, the diameter, a missing π, the whole circle).\nfunction ch3Tip(ex,str){\n  const r=ex.r,p=parsePiAns(str),q=r*r;\n  const fr=(a,b)=>{const g=gcd(a,b);return`[${a/g}|${b/g}]`;};\n  if(ex.sub==='findR'){\n    const v=parseFloat((str||'').replace(',','.'));\n    if(v===q)return`זה {r²}. איזה מספר כפול עצמו נותן ${q}?`;\n    if(v===q/2)return`לא מחלקים ב-2, מוציאים שורש: איזה מספר כפול עצמו נותן ${q}?`;\n    return`{πr² = ${q}π}, לכן {r² = ${q}}. איזה מספר כפול עצמו נותן ${q}?`;\n  }\n  const want=ex.sub==='calc'?q:ex.sectorArea;\n  if(p&&!p.pi&&p.v===want)return`שכחתם את π: כתבו {${want}π}.`;\n  const c=p?(p.pi?p.c:p.v/3.14):NaN, is=n=>Math.abs(c-n)<0.02;\n  if(ex.sub==='calc'){\n    if(is(2*r))return`זה ההיקף ({2πr}). השטח הוא π כפול r בריבוע: {π · ${r}²}.`;\n    if(is(4*q))return`זה הקוטר בריבוע. בנוסחה יש את הרדיוס: {π · ${r}²}.`;\n    if(is(r))return`צריך את r בריבוע: {${r} · ${r}}.`;\n    return`{S = πr²}: כופלים {${r} · ${r}}, וה-π נשאר.`;\n  }\n  const f=fr(ex.angle,360);\n  if(is(q))return`זה שטח כל המעגל. הגזרה היא רק ${f} ממנו.`;\n  return`שטח המעגל הוא {${q}π}. הזווית היא ${f} מסיבוב שלם, לכן הגזרה היא ${f} מהשטח.`;\n}\n\n/* ═══ Chapter 4: Arc ═══ */\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "  const reset=()=>{setEx(genCh4());setFb(null);setPhase(0);setA1('');setA2('');setRound(n=>n+1);};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');};\n",
+      "new": "  const [tip,setTip]=useState(null);\n  const reset=()=>{setEx(genCh4());setFb(null);setPhase(0);setA1('');setA2('');setTip(null);setRound(n=>n+1);};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setTip(null);};\n  const pass=()=>{setFb('ok');setTip(null);setTimeout(advance,600);};\n  const f=(()=>{const g=gcd(ex.angle,360);return`[${ex.angle/g}|${360/g}]`;})();\n  const circTip=v=>v===ex.r?`שכחתם לכפול ב-2: {2 · ${ex.r}}.`:`כופלים {2 · ${ex.r}}, וה-π נשאר.`;\n  const arcTip=v=>v===ex.fullCircCoeff?`זה ההיקף כולו. הקשת היא רק ${f} ממנו.`:`הזווית היא ${f} מסיבוב שלם, לכן הקשת היא ${f} מההיקף {${ex.fullCircCoeff}π}.`;\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "    if(ex.sub==='arcLen'){\n      if(phase===0){if(v===ex.fullCircCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else{if(v===ex.arcCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n    } else if(ex.sub==='findAngle'){\n      if(v===ex.fullCircCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');\n    } else {\n      if(phase===0){if(v===ex.fullCircCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else if(phase===1){if(v===ex.arcCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else{if(v===ex.arcCoeff&&parseInt(a2)===2*ex.r){setFb('ok');setTimeout(advance,600);}\n        else if(v===ex.arcCoeff+2*ex.r||parseInt(a2)===ex.arcCoeff+2*ex.r){setFb('err');}\n        else setFb('err');}\n    }\n",
+      "new": "    const want=phase===0?ex.fullCircCoeff:ex.arcCoeff;\n    if(v===want)pass();else{setFb('err');setTip(phase===0?circTip(v):arcTip(v));}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "    const vArc=parseInt(a1),vR=parseInt(a2);\n    if(vArc===ex.arcCoeff&&vR===2*ex.r){setFb('ok');setTimeout(advance,600);}else setFb('err');\n",
+      "new": "    const vArc=parseInt(a1),vR=parseInt(a2),c=2*ex.r;\n    if(vArc===ex.arcCoeff&&vR===c){pass();return;}\n    setFb('err');\n    setTip(vArc===ex.arcCoeff+c||vR===ex.arcCoeff+c?`π ומספר רגיל לא מתחברים: כותבים את הקשת ואת {2r} בנפרד.`\n      :vArc!==ex.arcCoeff?`את הקשת מצאנו בשלב 2: {${ex.arcCoeff===1?'':ex.arcCoeff}π}.`\n      :vR===ex.r?`בגזרה יש שני רדיוסים: {2 · ${ex.r}}.`:`שני הרדיוסים יחד: {2 · ${ex.r}}.`);\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <div className=\"formula-box\">L = (θ/360°) · 2πr</div>\n",
+      "new": "      <ArcSlider/>\n      <div className=\"formula-box\">L = <Frac n=\"θ\" d=\"360°\"/> · 2πr</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "        {phase>1&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ L = ({ex.angle}/360)·{ex.fullCircCoeff}π = {ex.arcCoeff}π</div></div>}\n        {phase===1&&<div className=\"step-card\"><div className=\"step-label\">שלב 2 — אורך הקשת</div>\n          <div className=\"eq-row\"><span>({ex.angle}/360)·{ex.fullCircCoeff}π =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}\n",
+      "new": "        {phase>1&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ L = <Frac n={ex.angle} d={360}/> · {ex.fullCircCoeff}π = {ex.arcCoeff===1?'':ex.arcCoeff}π</div></div>}\n        {phase===1&&<div className=\"step-card\"><div className=\"step-label\">שלב 2 — אורך הקשת</div>\n          <div className=\"eq-row\"><span><Frac n={ex.angle} d={360}/> · {ex.fullCircCoeff}π =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "          <p className=\"hint\" dir=\"ltr\">(θ/360)·{ex.fullCircCoeff}π = {ex.arcCoeff}π</p>\n",
+      "new": "          <p className=\"hint\" dir=\"ltr\"><Frac n=\"θ\" d={360}/> · {ex.fullCircCoeff}π = {ex.arcCoeff===1?'':ex.arcCoeff}π</p>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "        {phase>1&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ L = {ex.arcCoeff}π</div></div>}\n        {phase===1&&<div className=\"step-card\"><div className=\"step-label\">שלב 2 — אורך קשת</div>\n          <div className=\"eq-row\"><span>({ex.angle}/360)·{ex.fullCircCoeff}π =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}\n        {phase>2&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ P = {ex.arcCoeff}π + {2*ex.r}</div></div>}\n        {phase===2&&<div className=\"step-card\"><div className=\"step-label\">שלב 3 — היקף גזרה = קשת + 2r</div>\n          <div className=\"ans-row\"><span>P =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:45}}/><span>π +</span>\n            <input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:45}}/></div></div>}\n",
+      "new": "        {phase>1&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ L = {ex.arcCoeff===1?'':ex.arcCoeff}π</div></div>}\n        {phase===1&&<div className=\"step-card\"><div className=\"step-label\">שלב 2 — אורך קשת</div>\n          <div className=\"eq-row\"><span><Frac n={ex.angle} d={360}/> · {ex.fullCircCoeff}π =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}\n        {phase>2&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ P = {ex.arcCoeff===1?'':ex.arcCoeff}π + {2*ex.r}</div></div>}\n        {phase===2&&<div className=\"step-card\"><div className=\"step-label\">שלב 3 — היקף גזרה = קשת + 2r</div>\n          <div className=\"ans-row\"><span>P =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:45}}/><span>π +</span>\n            <input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:45}} onKeyDown={e=>e.key==='Enter'&&checkPerim()}/></div></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <Fb fb={fb}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 5: Combined ═══ */\n",
+      "new": "      <Fb fb={fb}/><Tip fb={fb} t={tip}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 5: Combined ═══ */\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "  return String(t).split(/(\\[[^|\\]]+\\|[^\\]]+\\])/).map((s,i)=>{const m=s.match(/^\\[([^|]+)\\|(.+)\\]$/);return m?<Frac key={i} n={m[1]} d={m[2]}/>:s;});\n}\n",
+      "new": "  // \"[a|b]\" = a stacked fraction, \"√36\" = a real root sign (board #65)\n  return String(t).split(/(\\[[^|\\]]+\\|[^\\]]+\\]|√\\d+)/).map((s,i)=>{const m=s.match(/^\\[([^|]+)\\|(.+)\\]$/);\n    return m?<Frac key={i} n={m[1]} d={m[2]}/>:s[0]==='√'?<Root key={i}>{s.slice(1)}</Root>:s;});\n}\n// a tip after a wrong answer, in the same look as chapter 6's tips\nfunction Tip({fb,t}){return fb==='err'&&t?<p className=\"hint ch5-tip\">💡 <Mx t={t}/></p>:null;}\n// nπ over d, stacked: π, 2π, π/3 as a real fraction\nfunction PiFrac({n,d}){const top=n===1?'π':n+'π';return d===1?<bdi dir=\"ltr\">{top}</bdi>:<Frac n={top} d={d}/>;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "  const reset=()=>{setEx(genCh5(ex.sub));setFb(null);setPhase(0);setA1('');setA2('');setEqDone(false);setRound(n=>n+1);};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setEqDone(false);};\n",
+      "new": "  const reset=()=>{setEx(genCh5(ex.sub));setFb(null);setPhase(0);setA1('');setA2('');setEqDone(false);setTip(null);setRound(n=>n+1);};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setEqDone(false);setTip(null);};\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "  const checkStep=()=>{\n    if(ex.steps){if(ch5StepOk(ex.steps[phase],a1,a2)){setFb('ok');setTimeout(advance,600);}else setFb('err');return;}\n",
+      "new": "  const [tip,setTip]=useState(null);\n  const no=t=>{setFb('err');setTip(t);};\n  const checkStep=()=>{\n    if(ex.steps){if(ch5StepOk(ex.steps[phase],a1,a2)){setFb('ok');setTimeout(advance,600);}else setFb('err');return;}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      if(v===ex.area){setFb('ok');setTimeout(advance,600);}else setFb('err');\n    } else if(ex.sub==='sectorToR'){\n      if(v===ex.r){setFb('ok');setTimeout(advance,600);}else setFb('err');\n    } else {\n      if(phase===0){if(v===ex.bigArea){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else if(phase===1){if(v===ex.smallArea){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else{if(v===ex.annulusArea){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n",
+      "new": "      if(v===ex.area){setFb('ok');setTimeout(advance,600);}\n      else no(v===2*ex.r?`זה ההיקף שוב. השטח הוא {π · ${ex.r}²}.`:`כופלים {${ex.r} · ${ex.r}}, וה-π נשאר.`);\n    } else if(ex.sub==='sectorToR'){\n      if(v===ex.r){setFb('ok');setTimeout(advance,600);}\n      else no(v===ex.rSquared/2?`לא מחלקים ב-2, מוציאים שורש: איזה מספר כפול עצמו נותן ${ex.rSquared}?`:`איזה מספר כפול עצמו נותן ${ex.rSquared}?`);\n    } else {\n      if(phase===0){if(v===ex.bigArea){setFb('ok');setTimeout(advance,600);}else no(v===2*ex.R?`זה היקף, לא שטח. כופלים {${ex.R} · ${ex.R}}.`:`כופלים {${ex.R} · ${ex.R}}, וה-π נשאר.`);}\n      else if(phase===1){if(v===ex.smallArea){setFb('ok');setTimeout(advance,600);}else no(v===2*ex.r?`זה היקף, לא שטח. כופלים {${ex.r} · ${ex.r}}.`:`כופלים {${ex.r} · ${ex.r}}, וה-π נשאר.`);}\n      else{if(v===ex.annulusArea){setFb('ok');setTimeout(advance,600);}\n        else no(v===ex.bigArea+ex.smallArea?'הטבעת היא המעגל הגדול בלי החור: מחסרים, לא מחברים.':v===(ex.R-ex.r)**2?`לא מחסרים את הרדיוסים לפני ההעלאה בריבוע: מחסרים את השטחים, {${ex.bigArea} − ${ex.smallArea}}.`:`מחסרים את השטחים: {${ex.bigArea} − ${ex.smallArea}}.`);}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "          <p className=\"hint\" dir=\"ltr\">({ex.angle}/360)·πr² = {ex.sectorArea}π</p>\n",
+      "new": "          <p className=\"hint\" dir=\"ltr\"><Frac n={ex.angle} d={360}/> · πr² = {ex.sectorArea===1?'':ex.sectorArea}π</p>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <Fb fb={fb}/>\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 6: Radians ═══ */\n",
+      "new": "      <Fb fb={fb}/>{!ex.steps&&<Tip fb={fb} t={tip}/>}\n    </div>\n    {allDone?<div className=\"banner\">✅ כל הכבוד!<div style={{marginTop:12}}><button className=\"btn\" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>\n      :<div className=\"center\"><button className=\"btn bp\" onClick={reset}>תרגיל חדש ↺</button></div>}\n  </div>;\n}\n\n/* ═══ Chapter 6: Radians ═══ */\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "  const reset=()=>{setEx(genCh6(part));setFb(null);setPhase(0);setA1('');setA2('');};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');};\n",
+      "new": "  const [tip,setTip]=useState(null);\n  const reset=()=>{setEx(genCh6(part));setFb(null);setPhase(0);setA1('');setA2('');setTip(null);};\n  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setTip(null);};\n  const pass=()=>{setFb('ok');setTip(null);setTimeout(advance,600);};\n  const no=t=>{setFb('err');setTip(t);};\n  const fr=`[${ex.num}|${ex.den}]`;\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      if(phase===0){if(parseInt(a1)===ex.deg){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else{\n        const n=parseInt(a1),d=parseInt(a2);\n        if(!isNaN(n)&&!isNaN(d)&&d>0&&n*ex.den===d*ex.num){setFb('ok');setTimeout(advance,600);}else setFb('err');\n      }\n    } else if(ex.sub==='radToDeg'){\n      if(phase===0){if(parseInt(a1)===ex.num&&parseInt(a2)===ex.den){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n      else{if(parseInt(a1)===ex.deg){setFb('ok');setTimeout(advance,600);}else setFb('err');}\n    } else if(ex.sub==='arcRad'){\n      if(parseInt(a1)===ex.arcCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');\n    } else if(ex.sub==='fracToDeg'){\n      if(parseInt(a1)===ex.deg){setFb('ok');setTimeout(advance,600);}else setFb('err');\n    } else if(ex.sub==='degToFrac'){\n      if(a1===String(ex.deg)){setFb('ok');setTimeout(advance,600);}else setFb('err');\n    } else {\n      const v=parseFloat((a1||'').replace(',','.'));\n      if(!isNaN(v)&&Math.abs(v-ex.theta)<1e-9){setFb('ok');setTimeout(advance,600);}else setFb('err');\n",
+      "new": "      if(phase===0){if(parseInt(a1)===ex.deg)pass();else no(`מציבים את מספר המעלות במקום deg: {${ex.deg}}.`);}\n      else{\n        const n=parseInt(a1),d=parseInt(a2);\n        // \"פשט\": only the fully reduced fraction finishes the step; an equal, unreduced one gets a nudge\n        if(n===ex.num&&d===ex.den)pass();\n        else if(!isNaN(n)&&!isNaN(d)&&d>0&&n*ex.den===d*ex.num)no(`השבר שווה, אבל אפשר לצמצם עוד: מחלקים את ${n} ואת ${d} ב-${gcd(n,d)}.`);\n        else no(`מצמצמים את [${ex.deg}|180]: מחלקים את המונה ואת המכנה באותו מספר.`);\n      }\n    } else if(ex.sub==='radToDeg'){\n      if(phase===0){if(parseInt(a1)===ex.num&&parseInt(a2)===ex.den)pass();\n        else no(ex.den===1?`π הוא {1π}: במונה ${ex.num} ובמכנה 1.`:`מציבים את השבר שליד π: במונה ${ex.num} ובמכנה ${ex.den}.`);}\n      else{if(parseInt(a1)===ex.deg)pass();\n        else no(ex.den===1?`כופלים: {${ex.num} · 180}.`:`מחלקים {180 : ${ex.den} = ${180/ex.den}}, ואז כופלים ב-${ex.num}.`);}\n    } else if(ex.sub==='arcRad'){\n      if(parseInt(a1)===ex.arcCoeff)pass();\n      else no(parseInt(a1)===ex.r?`צריך לכפול את ${ex.r} גם ב-${fr}.`:`{L = r · θ}: כופלים ${ex.r} ב-${fr}, וה-π נשאר.`);\n    } else if(ex.sub==='fracToDeg'){\n      const v=parseInt(a1);\n      if(v===ex.deg)pass();\n      else no(ex.num>1&&v===360/ex.den?`זה רק [1|${ex.den}] מסיבוב. צריך ${fr}: כפול ${ex.num}.`:`כופלים את החלק ב-360: {360 : ${ex.den}}${ex.num>1?`, ואז כפול ${ex.num}`:''}.`);\n    } else if(ex.sub==='degToFrac'){\n      if(a1===String(ex.deg))pass();else no(`כמה מתוך 360? כותבים [${ex.deg}|360] ומצמצמים.`);\n    } else {\n      const v=parseFloat((a1||'').replace(',','.'));\n      if(!isNaN(v)&&Math.abs(v-ex.theta)<1e-9)pass();\n      else no(Math.abs(v-ex.L*ex.r)<1e-9?`מחלקים, לא כופלים: [${ex.L}|${ex.r}].`:Math.abs(v-ex.r/ex.L)<1e-9?`הפוך: אורך הקשת חלקי הרדיוס, [${ex.L}|${ex.r}].`:`זווית ברדיאנים = אורך הקשת חלקי הרדיוס: [${ex.L}|${ex.r}].`);\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <div className=\"formula-box\" style={{fontSize:16}}>rad = deg · π/180 &nbsp;|&nbsp; deg = rad · 180/π</div>\n      <table className=\"rad-table\" style={{marginTop:10}}>\n        <thead><tr><th>מעלות</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>360°</th></tr></thead>\n        <tbody><tr><td><strong>רדיאנים</strong></td><td>0</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td><td>2π</td></tr></tbody>\n",
+      "new": "      <div className=\"formula-box\" style={{fontSize:16}}>rad = deg · <Frac n=\"π\" d={180}/> &nbsp;|&nbsp; deg = rad · <Frac n={180} d=\"π\"/></div>\n      <table className=\"rad-table\" style={{marginTop:10}}>\n        <thead><tr><th>מעלות</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>360°</th></tr></thead>\n        <tbody><tr><td><strong>רדיאנים</strong></td><td>0</td><td><PiFrac n={1} d={6}/></td><td><PiFrac n={1} d={4}/></td><td><PiFrac n={1} d={3}/></td><td><PiFrac n={1} d={2}/></td><td>π</td><td>2π</td></tr></tbody>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "        {phase>0?<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ <bdi dir=\"ltr\">360 · {ex.num}/{ex.den} = {ex.deg}°</bdi></div></div>\n",
+      "new": "        {phase>0?<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ <bdi dir=\"ltr\">360 · <Frac n={ex.num} d={ex.den}/> = {ex.deg}°</bdi></div></div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "        {phase>0&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.deg} · π/180</div></div>}\n        {phase===0&&<div className=\"step-card\"><div className=\"step-label\">שלב 1 — כתוב נוסחה</div>\n          <div className=\"eq-row\"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:50}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> · π/180</div></div>}\n        {phase>1&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ {fmtFrac(ex.num,ex.den)}</div></div>}\n        {phase===1&&<div className=\"step-card\"><div className=\"step-label\">שלב 2 — פשט</div>\n          <div className=\"ans-row\"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:40}} placeholder=\"מונה\"/>\n            <span style={{fontSize:18}}>π /</span>\n            <input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:40}} placeholder=\"מכנה\" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></div>\n          <p className=\"hint\">(למשל: π/3 → מונה=1, מכנה=3)</p></div>}\n",
+      "new": "        {phase>0&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.deg} · <Frac n=\"π\" d={180}/></div></div>}\n        {phase===0&&<div className=\"step-card\"><div className=\"step-label\">שלב 1 — כתוב נוסחה</div>\n          <div className=\"eq-row\"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:50}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> · <Frac n=\"π\" d={180}/></div></div>}\n        {phase>1&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ <PiFrac n={ex.num} d={ex.den}/></div></div>}\n        {phase===1&&<div className=\"step-card\"><div className=\"step-label\">שלב 2 — פשט</div>\n          <div className=\"ans-row\"><span className=\"circ-ifrac\"><span className=\"circ-ifrac-n\"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:44}} placeholder=\"מונה\" aria-label=\"מונה\"/><span>π</span></span>\n            <span className=\"circ-ifrac-d\"><input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:44}} placeholder=\"מכנה\" aria-label=\"מכנה\" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></span></span></div>\n          <p className=\"hint\">(למשל: <PiFrac n={1} d={3}/> → מונה=1, מכנה=3)</p></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "        <p className=\"hint\" style={{fontSize:16}}>המר <bdi dir=\"ltr\">{fmtFrac(ex.num,ex.den)}</bdi> רדיאנים למעלות</p>\n        {phase>0&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ ({ex.num}/{ex.den}) · 180</div></div>}\n        {phase===0&&<div className=\"step-card\"><div className=\"step-label\">שלב 1 — הצב בנוסחה</div>\n          <div className=\"eq-row\">(<input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:35}}/>/<input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:35}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/>) · 180</div></div>}\n",
+      "new": "        <p className=\"hint\" style={{fontSize:16}}>המר <PiFrac n={ex.num} d={ex.den}/> רדיאנים למעלות</p>\n        {phase>0&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ <Frac n={ex.num} d={ex.den}/> · 180</div></div>}\n        {phase===0&&<div className=\"step-card\"><div className=\"step-label\">שלב 1 — הצב בנוסחה</div>\n          <div className=\"eq-row\"><span className=\"circ-ifrac\"><span className=\"circ-ifrac-n\"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מונה\"/></span><span className=\"circ-ifrac-d\"><input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מכנה\" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></span></span> · 180</div></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "        <p className=\"hint\"><bdi dir=\"ltr\">r = {ex.r}, θ = {fmtFrac(ex.num,ex.den)} rad</bdi>. חשב אורך קשת.</p>\n        <div className=\"formula-box\" style={{fontSize:16}}>L = r · θ = {ex.r} · {fmtFrac(ex.num,ex.den)}</div>\n        {phase>0&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ L = {ex.arcCoeff}π</div></div>}\n",
+      "new": "        <p className=\"hint\"><bdi dir=\"ltr\">r = {ex.r}, θ = <PiFrac n={ex.num} d={ex.den}/> rad</bdi>. חשב אורך קשת.</p>\n        <div className=\"formula-box\" style={{fontSize:16}}>L = r · θ = {ex.r} · <PiFrac n={ex.num} d={ex.den}/></div>\n        {phase>0&&<div className=\"step-card done\"><div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700}}>✓ L = {ex.arcCoeff===1?'':ex.arcCoeff}π</div></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: numerical circumference finished after one right answer; simplify step needs the reduced fraction; radius drawn over the diameter; stacked fractions instead of a/b; real root sign; tips after wrong answers; rolling-circle (π) and arc-slider moments",
+      "old": "      <Fb fb={fb}/>\n",
+      "new": "      <Fb fb={fb}/><Tip fb={fb} t={tip}/>\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: arc-in-radians drawing shows the central angle (sector) and its value π/3, clear of the radii",
       "old": "        <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.deg]} label={fmtFrac(ex.num,ex.den)+' rad'}/></div>\n",
       "new": "        <div className=\"graph-wrap\"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.deg]} sectorAngle={ex.deg} sectorColor=\"rgba(3,105,161,0.08)\" label={fmtFrac(ex.num,ex.den)}/></div>\n",
       "count": 1

@@ -88,16 +88,20 @@ function Ch1(){
   const [ans,setAns]=useState('');
   const [done,setDone]=useState(false);
   const [showInfo,setShowInfo]=useState(true);
+  const [tip,setTip]=useState(null);
 
   const check=()=>{
     if(ex.type==='identify'){
-      if(ans===ex.target){setFb('ok');setDone(true);}else setFb('err');
+      if(ans===ex.target){setFb('ok');setDone(true);}else{setFb('err');setTip(`${ans}: ${defs[ans].replace('d = 2r','{d = 2r}')} האם זה מה שמסומן בציור?`);}
     } else {
       const expected=ex.isRtoD?ex.d:ex.r;
-      if(parseInt(ans)===expected){setFb('ok');setDone(true);}else setFb('err');
+      const v=parseFloat((ans||'').replace(',','.'));
+      if(v===expected){setFb('ok');setDone(true);}else{setFb('err');
+        setTip(ex.isRtoD?(v===ex.r?`זה הרדיוס. הקוטר הוא שני רדיוסים: {2 · ${ex.r}}.`:`הקוטר הוא שני רדיוסים: {d = 2r}.`)
+          :(v===ex.d?'זה הקוטר. הרדיוס הוא חצי ממנו.':v===2*ex.d?'הרדיוס קצר מהקוטר: מחלקים ב-2, לא כופלים.':`הרדיוס הוא חצי מהקוטר: {${ex.d} : 2}.`));}
     }
   };
-  const reset=()=>{setEx(genCh1());setFb(null);setAns('');setDone(false);};
+  const reset=()=>{setEx(genCh1());setFb(null);setAns('');setDone(false);setTip(null);};
 
   return <div className="content">
     {showInfo&&<div className="info-box">
@@ -148,7 +152,7 @@ function Ch1(){
           {!done&&<button className="btn bg" onClick={check}>✓ בדוק</button>}
         </div>
       </>}
-      <Fb fb={fb}/>
+      <Fb fb={fb}/><Tip fb={fb} t={tip}/>
       {done&&<div className="fb ok" style={{fontWeight:700}}>✓ נכון!</div>}
     </div>
     {done?<div className="banner">✅ כל הכבוד!<div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>
@@ -179,9 +183,10 @@ function CircleSVG({r,rVal,label,arcHighlight,sectorAngle,sectorColor,showDiam,d
     <circle cx={cx} cy={cy} r={sr} fill="none" stroke="#2563eb" strokeWidth={2.5}/>
     <circle cx={cx} cy={cy} r={3} fill="#334155"/>
     <text x={cx-7} y={sectorAngle&&!showDiam?cy+18:cy-7} textAnchor="end" fontSize="13" fontWeight="700" fill="#334155">O</text>
-    <line x1={cx} y1={cy} x2={cx+sr} y2={cy} stroke="#dc2626" strokeWidth={2}/>
+    {showDiam&&<line x1={cx-sr} y1={cy} x2={cx+sr} y2={cy} stroke="#16a34a" strokeWidth={2}/>}
+    <line x1={cx} y1={cy} x2={cx+sr} y2={cy} stroke="#dc2626" strokeWidth={showDiam?3:2}/>
     <text x={cx+sr/2} y={sectorAngle&&!showDiam?cy+16:cy-8} dominantBaseline={sectorAngle&&!showDiam?'central':undefined} fontSize="14" fontWeight="700" fill="#dc2626" textAnchor="middle">{rVal!=null?'r = '+rVal:'r'}</text>
-    {showDiam&&<><line x1={cx-sr} y1={cy} x2={cx+sr} y2={cy} stroke="#16a34a" strokeWidth={2}/>
+    {showDiam&&<>
       <text x={cx} y={cy+20} fontSize="14" fontWeight="700" fill="#16a34a" textAnchor="middle">{dVal!=null?'d = '+dVal:'d'}</text></>}
     {sectorAngle&&<>
       <line x1={cx} y1={cy} x2={pt(cx,cy,sr,sectorAngle).x} y2={pt(cx,cy,sr,sectorAngle).y} stroke="#dc2626" strokeWidth={2}/>
@@ -220,21 +225,28 @@ function Ch2(){
   const [showInfo,setShowInfo]=useState(true);
   const [round,setRound]=useState(0);
 
-  const reset=()=>{const e=genCh2();setEx(e);setFb(null);setPhase(0);setA1('');setA2('');setRound(n=>n+1);};
-  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');};
+  const [tip,setTip]=useState(null);
+  const reset=()=>{const e=genCh2();setEx(e);setFb(null);setPhase(0);setA1('');setA2('');setTip(null);setRound(n=>n+1);};
+  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setTip(null);};
 
-  const totalSteps=ex.sub==='calc'?1:2;
+  // one answer box for "calc" and "numerical"; "findR" has two steps (the numerical one used to ask twice)
+  const totalSteps=ex.sub==='findR'?2:1;
   const allDone=phase>=totalSteps;
+  const no=t=>{setFb('err');setTip(t);};
 
   const checkStep=()=>{
+    const r=ex.r,v=parseFloat((a1||'').replace(',','.').replace(/π$/,''));
     if(ex.sub==='calc'){
-      if(parseInt(a1)===ex.circCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');
+      if(v===ex.circCoeff){setFb('ok');setTimeout(advance,600);}
+      else no(v===r?`שכחתם לכפול ב-2: {2 · ${r}}.`:v===r*r?`{${r}²} שייך לשטח. בהיקף כופלים {2 · ${r}}.`:`{C = 2πr}: כופלים {2 · ${r}}, וה-π נשאר.`);
     } else if(ex.sub==='findR'){
-      if(parseInt(a1)===ex.circCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');
+      if(v===ex.circCoeff){setFb('ok');setTimeout(advance,600);}else no(`ההיקף הוא {2πr}, והוא נתון בשאלה: {${ex.circCoeff}π}.`);
     } else {
-      const expected=parseFloat((2*3.14*ex.r).toFixed(1));
-      const val=parseFloat(a1);
-      if(!isNaN(val)&&Math.abs(val-expected)<=0.1){setFb('ok');setTimeout(advance,600);}else setFb('err');
+      const expected=parseFloat((2*3.14*r).toFixed(1));
+      const near=x=>Math.abs(v-x)<=0.1;
+      if(!isNaN(v)&&near(expected)){setFb('ok');setTimeout(advance,600);}
+      else no(near(3.14*r)?'זה חצי מההיקף: שכחתם לכפול ב-2.':near(3.14*r*r)?`זה השטח ({πr²}). ההיקף הוא {2 × 3.14 × ${r}}.`
+        :v===2*r?'שכחתם לכפול ב-3.14.':`כופלים {2 × 3.14 × ${r}}. אפשר להיעזר במחשבון.`);
     }
   };
 
@@ -248,6 +260,7 @@ function Ch2(){
       </div>
       <p>היקף המעגל הוא אורך קו המעגל. הנוסחה:</p>
       <div className="formula-box">C = 2πr = πd</div>
+      <PiRoll/>
       <div className="center" style={{marginTop:6}}><button className="btn bp" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>
     </div>}
 
@@ -276,7 +289,7 @@ function Ch2(){
       </>}
 
       {!allDone&&!(ex.sub==='findR'&&phase===1)&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={checkStep}>✓ בדוק</button></div>}
-      <Fb fb={fb}/>
+      <Fb fb={fb}/><Tip fb={fb} t={tip}/>
     </div>
     {allDone?<div className="banner">✅ כל הכבוד!<div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>
       :<div className="center"><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
@@ -345,12 +358,14 @@ function Ch3(){
   const [a1,setA1]=useState('');
   const [showInfo,setShowInfo]=useState(true);
   const [why,setWhy]=useState(false);
+  const [tip,setTip]=useState(null);
 
-  const reset=()=>{setEx(genCh3());setFb(null);setDone(false);setA1('');};
+  const reset=()=>{setEx(genCh3());setFb(null);setDone(false);setA1('');setTip(null);};
   const check=()=>{
     const ok=ex.sub==='findR'?parseFloat((a1||'').replace(',','.'))===ex.r
       :piMatches(parsePiAns(a1),ex.sub==='calc'?ex.area:ex.sectorArea);
-    if(ok){setFb('ok');setDone(true);}else setFb('err');
+    if(ok){setFb('ok');setDone(true);setTip(null);return;}
+    setFb('err');setTip(ch3Tip(ex,a1));
   };
   const addPi=()=>{if(!done){setA1(v=>(v||'')+'π');setFb(null);}};
 
@@ -359,7 +374,7 @@ function Ch3(){
       <h3>📐 שטח המעגל</h3>
       <p>שטח המעגל הוא השטח הכלוא בתוכו.</p>
       <div className="formula-box">S = πr²</div>
-      <p style={{marginTop:6}}>שטח גזרה = (θ/360°) · πr²</p>
+      <p style={{marginTop:6}}>שטח גזרה = <bdi dir="ltr"><Frac n="θ" d="360°"/> · πr²</bdi></p>
       <div className="center" style={{marginTop:6}}><button className="btn bp" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>
     </div>}
 
@@ -391,11 +406,34 @@ function Ch3(){
       </div>
       {ex.sub!=='findR'&&<p className="area-note">אפשר לענות עם π (למשל 25π) או במספר (π ≈ 3.14)</p>}
       {!done&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={check}>✓ בדוק</button></div>}
-      <Fb fb={fb}/>
+      <Fb fb={fb}/><Tip fb={fb} t={tip}/>
     </div>
     {done?<div className="banner">✅ כל הכבוד!<div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>
       :<div className="center"><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
   </div>;
+}
+// What the typed area answer most likely mixed up (circumference, the diameter, a missing π, the whole circle).
+function ch3Tip(ex,str){
+  const r=ex.r,p=parsePiAns(str),q=r*r;
+  const fr=(a,b)=>{const g=gcd(a,b);return`[${a/g}|${b/g}]`;};
+  if(ex.sub==='findR'){
+    const v=parseFloat((str||'').replace(',','.'));
+    if(v===q)return`זה {r²}. איזה מספר כפול עצמו נותן ${q}?`;
+    if(v===q/2)return`לא מחלקים ב-2, מוציאים שורש: איזה מספר כפול עצמו נותן ${q}?`;
+    return`{πr² = ${q}π}, לכן {r² = ${q}}. איזה מספר כפול עצמו נותן ${q}?`;
+  }
+  const want=ex.sub==='calc'?q:ex.sectorArea;
+  if(p&&!p.pi&&p.v===want)return`שכחתם את π: כתבו {${want}π}.`;
+  const c=p?(p.pi?p.c:p.v/3.14):NaN, is=n=>Math.abs(c-n)<0.02;
+  if(ex.sub==='calc'){
+    if(is(2*r))return`זה ההיקף ({2πr}). השטח הוא π כפול r בריבוע: {π · ${r}²}.`;
+    if(is(4*q))return`זה הקוטר בריבוע. בנוסחה יש את הרדיוס: {π · ${r}²}.`;
+    if(is(r))return`צריך את r בריבוע: {${r} · ${r}}.`;
+    return`{S = πr²}: כופלים {${r} · ${r}}, וה-π נשאר.`;
+  }
+  const f=fr(ex.angle,360);
+  if(is(q))return`זה שטח כל המעגל. הגזרה היא רק ${f} ממנו.`;
+  return`שטח המעגל הוא {${q}π}. הזווית היא ${f} מסיבוב שלם, לכן הגזרה היא ${f} מהשטח.`;
 }
 
 /* ═══ Chapter 4: Arc ═══ */
@@ -421,36 +459,36 @@ function Ch4(){
   const totalSteps=ex.sub==='sectorPerim'?3:2;
   const allDone=phase>=totalSteps;
   const [round,setRound]=useState(0);
-  const reset=()=>{setEx(genCh4());setFb(null);setPhase(0);setA1('');setA2('');setRound(n=>n+1);};
-  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');};
+  const [tip,setTip]=useState(null);
+  const reset=()=>{setEx(genCh4());setFb(null);setPhase(0);setA1('');setA2('');setTip(null);setRound(n=>n+1);};
+  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setTip(null);};
+  const pass=()=>{setFb('ok');setTip(null);setTimeout(advance,600);};
+  const f=(()=>{const g=gcd(ex.angle,360);return`[${ex.angle/g}|${360/g}]`;})();
+  const circTip=v=>v===ex.r?`שכחתם לכפול ב-2: {2 · ${ex.r}}.`:`כופלים {2 · ${ex.r}}, וה-π נשאר.`;
+  const arcTip=v=>v===ex.fullCircCoeff?`זה ההיקף כולו. הקשת היא רק ${f} ממנו.`:`הזווית היא ${f} מסיבוב שלם, לכן הקשת היא ${f} מההיקף {${ex.fullCircCoeff}π}.`;
 
   const checkStep=()=>{
     const v=parseInt(a1);
-    if(ex.sub==='arcLen'){
-      if(phase===0){if(v===ex.fullCircCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}
-      else{if(v===ex.arcCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}
-    } else if(ex.sub==='findAngle'){
-      if(v===ex.fullCircCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');
-    } else {
-      if(phase===0){if(v===ex.fullCircCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}
-      else if(phase===1){if(v===ex.arcCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');}
-      else{if(v===ex.arcCoeff&&parseInt(a2)===2*ex.r){setFb('ok');setTimeout(advance,600);}
-        else if(v===ex.arcCoeff+2*ex.r||parseInt(a2)===ex.arcCoeff+2*ex.r){setFb('err');}
-        else setFb('err');}
-    }
+    const want=phase===0?ex.fullCircCoeff:ex.arcCoeff;
+    if(v===want)pass();else{setFb('err');setTip(phase===0?circTip(v):arcTip(v));}
   };
 
   // For sector perimeter step 3, check both values
   const checkPerim=()=>{
-    const vArc=parseInt(a1),vR=parseInt(a2);
-    if(vArc===ex.arcCoeff&&vR===2*ex.r){setFb('ok');setTimeout(advance,600);}else setFb('err');
+    const vArc=parseInt(a1),vR=parseInt(a2),c=2*ex.r;
+    if(vArc===ex.arcCoeff&&vR===c){pass();return;}
+    setFb('err');
+    setTip(vArc===ex.arcCoeff+c||vR===ex.arcCoeff+c?`π ומספר רגיל לא מתחברים: כותבים את הקשת ואת {2r} בנפרד.`
+      :vArc!==ex.arcCoeff?`את הקשת מצאנו בשלב 2: {${ex.arcCoeff===1?'':ex.arcCoeff}π}.`
+      :vR===ex.r?`בגזרה יש שני רדיוסים: {2 · ${ex.r}}.`:`שני הרדיוסים יחד: {2 · ${ex.r}}.`);
   };
 
   return <div className="content">
     {showInfo&&<div className="info-box">
       <h3>🌙 קשת</h3>
       <p>קשת היא חלק מהיקף המעגל.</p>
-      <div className="formula-box">L = (θ/360°) · 2πr</div>
+      <ArcSlider/>
+      <div className="formula-box">L = <Frac n="θ" d="360°"/> · 2πr</div>
       <p style={{marginTop:6}}>היקף גזרה = אורך קשת + 2r</p>
       <div className="ex-card">
         <h3>דוגמה פתורה</h3>
@@ -476,9 +514,9 @@ function Ch4(){
         {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ 2πr = {ex.fullCircCoeff}π</div></div>}
         {phase===0&&<div className="step-card"><div className="step-label">שלב 1 — היקף המעגל</div>
           <div className="eq-row"><span>2π·{ex.r} =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}
-        {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ L = ({ex.angle}/360)·{ex.fullCircCoeff}π = {ex.arcCoeff}π</div></div>}
+        {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ L = <Frac n={ex.angle} d={360}/> · {ex.fullCircCoeff}π = {ex.arcCoeff===1?'':ex.arcCoeff}π</div></div>}
         {phase===1&&<div className="step-card"><div className="step-label">שלב 2 — אורך הקשת</div>
-          <div className="eq-row"><span>({ex.angle}/360)·{ex.fullCircCoeff}π =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}
+          <div className="eq-row"><span><Frac n={ex.angle} d={360}/> · {ex.fullCircCoeff}π =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}
       </>}
 
       {ex.sub==='findAngle'&&<>
@@ -488,7 +526,7 @@ function Ch4(){
           <div className="eq-row"><span>2π·{ex.r} =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}
         {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ θ = {ex.angle}°</div></div>}
         {phase===1&&<div className="step-card"><div className="step-label">שלב 2 — פתור</div>
-          <p className="hint" dir="ltr">(θ/360)·{ex.fullCircCoeff}π = {ex.arcCoeff}π</p>
+          <p className="hint" dir="ltr"><Frac n="θ" d={360}/> · {ex.fullCircCoeff}π = {ex.arcCoeff===1?'':ex.arcCoeff}π</p>
           <CircEq key={round} spec={{a:ex.fullCircCoeff,x:'θ',pow:1,q:360,rhs:ex.arcCoeff}} onDone={()=>{setFb('ok');setTimeout(advance,900);}}/></div>}
       </>}
 
@@ -497,17 +535,17 @@ function Ch4(){
         {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ 2πr = {ex.fullCircCoeff}π</div></div>}
         {phase===0&&<div className="step-card"><div className="step-label">שלב 1 — היקף המעגל</div>
           <div className="eq-row"><span>2π·{ex.r} =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}
-        {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ L = {ex.arcCoeff}π</div></div>}
+        {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ L = {ex.arcCoeff===1?'':ex.arcCoeff}π</div></div>}
         {phase===1&&<div className="step-card"><div className="step-label">שלב 2 — אורך קשת</div>
-          <div className="eq-row"><span>({ex.angle}/360)·{ex.fullCircCoeff}π =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}
-        {phase>2&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ P = {ex.arcCoeff}π + {2*ex.r}</div></div>}
+          <div className="eq-row"><span><Frac n={ex.angle} d={360}/> · {ex.fullCircCoeff}π =</span> <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> <span>π</span></div></div>}
+        {phase>2&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ P = {ex.arcCoeff===1?'':ex.arcCoeff}π + {2*ex.r}</div></div>}
         {phase===2&&<div className="step-card"><div className="step-label">שלב 3 — היקף גזרה = קשת + 2r</div>
           <div className="ans-row"><span>P =</span><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:45}}/><span>π +</span>
-            <input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:45}}/></div></div>}
+            <input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:45}} onKeyDown={e=>e.key==='Enter'&&checkPerim()}/></div></div>}
       </>}
 
       {!allDone&&!(ex.sub==='findAngle'&&phase===1)&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={phase===2&&ex.sub==='sectorPerim'?checkPerim:checkStep}>✓ בדוק</button></div>}
-      <Fb fb={fb}/>
+      <Fb fb={fb}/><Tip fb={fb} t={tip}/>
     </div>
     {allDone?<div className="banner">✅ כל הכבוד!<div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>
       :<div className="center"><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
@@ -585,8 +623,14 @@ function ch5StepOk(st,a1,a2){
 }
 // ch5-more:end
 function Fx({t}){
-  return String(t).split(/(\[[^|\]]+\|[^\]]+\])/).map((s,i)=>{const m=s.match(/^\[([^|]+)\|(.+)\]$/);return m?<Frac key={i} n={m[1]} d={m[2]}/>:s;});
+  // "[a|b]" = a stacked fraction, "√36" = a real root sign (board #65)
+  return String(t).split(/(\[[^|\]]+\|[^\]]+\]|√\d+)/).map((s,i)=>{const m=s.match(/^\[([^|]+)\|(.+)\]$/);
+    return m?<Frac key={i} n={m[1]} d={m[2]}/>:s[0]==='√'?<Root key={i}>{s.slice(1)}</Root>:s;});
 }
+// a tip after a wrong answer, in the same look as chapter 6's tips
+function Tip({fb,t}){return fb==='err'&&t?<p className="hint ch5-tip">💡 <Mx t={t}/></p>:null;}
+// nπ over d, stacked: π, 2π, π/3 as a real fraction
+function PiFrac({n,d}){const top=n===1?'π':n+'π';return d===1?<bdi dir="ltr">{top}</bdi>:<Frac n={top} d={d}/>;}
 function Mx({t}){
   return String(t).split(/(\{[^}]*\})/).map((s,i)=>s[0]==='{'?<bdi key={i} dir="ltr"><Fx t={s.slice(1,-1)}/></bdi>:<Fx key={i} t={s}/>);
 }
@@ -615,23 +659,28 @@ function Ch5(){
   const [eqDone,setEqDone]=useState(false);   // the step's equation is solved; its last box is still open
   const totalSteps=ex.steps?ex.steps.length:ex.sub==='annulus'?3:2;
   const allDone=phase>=totalSteps;
-  const reset=()=>{setEx(genCh5(ex.sub));setFb(null);setPhase(0);setA1('');setA2('');setEqDone(false);setRound(n=>n+1);};
-  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setEqDone(false);};
+  const reset=()=>{setEx(genCh5(ex.sub));setFb(null);setPhase(0);setA1('');setA2('');setEqDone(false);setTip(null);setRound(n=>n+1);};
+  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setEqDone(false);setTip(null);};
   const solved=()=>{setFb('ok');setTimeout(advance,900);};
   const cur=ex.steps&&ex.steps[phase];
   const eqStep=ex.steps?!!(cur&&cur.solve&&!(cur.ans!=null&&eqDone)):(phase===0&&(ex.sub==='circToArea'||ex.sub==='sectorToR'));
 
+  const [tip,setTip]=useState(null);
+  const no=t=>{setFb('err');setTip(t);};
   const checkStep=()=>{
     if(ex.steps){if(ch5StepOk(ex.steps[phase],a1,a2)){setFb('ok');setTimeout(advance,600);}else setFb('err');return;}
     const v=parseInt(a1);
     if(ex.sub==='circToArea'){
-      if(v===ex.area){setFb('ok');setTimeout(advance,600);}else setFb('err');
+      if(v===ex.area){setFb('ok');setTimeout(advance,600);}
+      else no(v===2*ex.r?`זה ההיקף שוב. השטח הוא {π · ${ex.r}²}.`:`כופלים {${ex.r} · ${ex.r}}, וה-π נשאר.`);
     } else if(ex.sub==='sectorToR'){
-      if(v===ex.r){setFb('ok');setTimeout(advance,600);}else setFb('err');
+      if(v===ex.r){setFb('ok');setTimeout(advance,600);}
+      else no(v===ex.rSquared/2?`לא מחלקים ב-2, מוציאים שורש: איזה מספר כפול עצמו נותן ${ex.rSquared}?`:`איזה מספר כפול עצמו נותן ${ex.rSquared}?`);
     } else {
-      if(phase===0){if(v===ex.bigArea){setFb('ok');setTimeout(advance,600);}else setFb('err');}
-      else if(phase===1){if(v===ex.smallArea){setFb('ok');setTimeout(advance,600);}else setFb('err');}
-      else{if(v===ex.annulusArea){setFb('ok');setTimeout(advance,600);}else setFb('err');}
+      if(phase===0){if(v===ex.bigArea){setFb('ok');setTimeout(advance,600);}else no(v===2*ex.R?`זה היקף, לא שטח. כופלים {${ex.R} · ${ex.R}}.`:`כופלים {${ex.R} · ${ex.R}}, וה-π נשאר.`);}
+      else if(phase===1){if(v===ex.smallArea){setFb('ok');setTimeout(advance,600);}else no(v===2*ex.r?`זה היקף, לא שטח. כופלים {${ex.r} · ${ex.r}}.`:`כופלים {${ex.r} · ${ex.r}}, וה-π נשאר.`);}
+      else{if(v===ex.annulusArea){setFb('ok');setTimeout(advance,600);}
+        else no(v===ex.bigArea+ex.smallArea?'הטבעת היא המעגל הגדול בלי החור: מחסרים, לא מחברים.':v===(ex.R-ex.r)**2?`לא מחסרים את הרדיוסים לפני ההעלאה בריבוע: מחסרים את השטחים, {${ex.bigArea} − ${ex.smallArea}}.`:`מחסרים את השטחים: {${ex.bigArea} − ${ex.smallArea}}.`);}
     }
   };
 
@@ -708,7 +757,7 @@ function Ch5(){
         <p className="hint">שטח הגזרה הוא <bdi dir="ltr">{ex.sectorArea===1?'':ex.sectorArea}π</bdi>, <bdi dir="ltr">θ = {ex.angle}°</bdi>. מצא את הרדיוס.</p>
         {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ r² = {ex.rSquared}</div></div>}
         {phase===0&&<div className="step-card"><div className="step-label">שלב 1 — פתור</div>
-          <p className="hint" dir="ltr">({ex.angle}/360)·πr² = {ex.sectorArea}π</p>
+          <p className="hint" dir="ltr"><Frac n={ex.angle} d={360}/> · πr² = {ex.sectorArea===1?'':ex.sectorArea}π</p>
           <CircEq key={round} spec={(({p,q})=>({a:p,x:'r',pow:2,q,rhs:ex.sectorArea}))(turnPart(ex.angle))} goal="square" hint={`הכפל ב-${ex.mult}:`} onDone={solved}/></div>}
         {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ r = {ex.r}</div></div>}
         {phase===1&&<div className="step-card"><div className="step-label">שלב 2 — הוצא שורש</div>
@@ -730,7 +779,7 @@ function Ch5(){
       </>}
 
       {!allDone&&!eqStep&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={checkStep}>✓ בדוק</button></div>}
-      <Fb fb={fb}/>
+      <Fb fb={fb}/>{!ex.steps&&<Tip fb={fb} t={tip}/>}
     </div>
     {allDone?<div className="banner">✅ כל הכבוד!<div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>
       :<div className="center"><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
@@ -801,28 +850,41 @@ function RadPart({part}){
 
   const totalSteps=ex.sub==='degToRad'||ex.sub==='radToDeg'?2:1;
   const allDone=phase>=totalSteps;
-  const reset=()=>{setEx(genCh6(part));setFb(null);setPhase(0);setA1('');setA2('');};
-  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');};
+  const [tip,setTip]=useState(null);
+  const reset=()=>{setEx(genCh6(part));setFb(null);setPhase(0);setA1('');setA2('');setTip(null);};
+  const advance=()=>{setPhase(p=>p+1);setFb(null);setA1('');setA2('');setTip(null);};
+  const pass=()=>{setFb('ok');setTip(null);setTimeout(advance,600);};
+  const no=t=>{setFb('err');setTip(t);};
+  const fr=`[${ex.num}|${ex.den}]`;
 
   const checkStep=()=>{
     if(ex.sub==='degToRad'){
-      if(phase===0){if(parseInt(a1)===ex.deg){setFb('ok');setTimeout(advance,600);}else setFb('err');}
+      if(phase===0){if(parseInt(a1)===ex.deg)pass();else no(`מציבים את מספר המעלות במקום deg: {${ex.deg}}.`);}
       else{
         const n=parseInt(a1),d=parseInt(a2);
-        if(!isNaN(n)&&!isNaN(d)&&d>0&&n*ex.den===d*ex.num){setFb('ok');setTimeout(advance,600);}else setFb('err');
+        // "פשט": only the fully reduced fraction finishes the step; an equal, unreduced one gets a nudge
+        if(n===ex.num&&d===ex.den)pass();
+        else if(!isNaN(n)&&!isNaN(d)&&d>0&&n*ex.den===d*ex.num)no(`השבר שווה, אבל אפשר לצמצם עוד: מחלקים את ${n} ואת ${d} ב-${gcd(n,d)}.`);
+        else no(`מצמצמים את [${ex.deg}|180]: מחלקים את המונה ואת המכנה באותו מספר.`);
       }
     } else if(ex.sub==='radToDeg'){
-      if(phase===0){if(parseInt(a1)===ex.num&&parseInt(a2)===ex.den){setFb('ok');setTimeout(advance,600);}else setFb('err');}
-      else{if(parseInt(a1)===ex.deg){setFb('ok');setTimeout(advance,600);}else setFb('err');}
+      if(phase===0){if(parseInt(a1)===ex.num&&parseInt(a2)===ex.den)pass();
+        else no(ex.den===1?`π הוא {1π}: במונה ${ex.num} ובמכנה 1.`:`מציבים את השבר שליד π: במונה ${ex.num} ובמכנה ${ex.den}.`);}
+      else{if(parseInt(a1)===ex.deg)pass();
+        else no(ex.den===1?`כופלים: {${ex.num} · 180}.`:`מחלקים {180 : ${ex.den} = ${180/ex.den}}, ואז כופלים ב-${ex.num}.`);}
     } else if(ex.sub==='arcRad'){
-      if(parseInt(a1)===ex.arcCoeff){setFb('ok');setTimeout(advance,600);}else setFb('err');
+      if(parseInt(a1)===ex.arcCoeff)pass();
+      else no(parseInt(a1)===ex.r?`צריך לכפול את ${ex.r} גם ב-${fr}.`:`{L = r · θ}: כופלים ${ex.r} ב-${fr}, וה-π נשאר.`);
     } else if(ex.sub==='fracToDeg'){
-      if(parseInt(a1)===ex.deg){setFb('ok');setTimeout(advance,600);}else setFb('err');
+      const v=parseInt(a1);
+      if(v===ex.deg)pass();
+      else no(ex.num>1&&v===360/ex.den?`זה רק [1|${ex.den}] מסיבוב. צריך ${fr}: כפול ${ex.num}.`:`כופלים את החלק ב-360: {360 : ${ex.den}}${ex.num>1?`, ואז כפול ${ex.num}`:''}.`);
     } else if(ex.sub==='degToFrac'){
-      if(a1===String(ex.deg)){setFb('ok');setTimeout(advance,600);}else setFb('err');
+      if(a1===String(ex.deg))pass();else no(`כמה מתוך 360? כותבים [${ex.deg}|360] ומצמצמים.`);
     } else {
       const v=parseFloat((a1||'').replace(',','.'));
-      if(!isNaN(v)&&Math.abs(v-ex.theta)<1e-9){setFb('ok');setTimeout(advance,600);}else setFb('err');
+      if(!isNaN(v)&&Math.abs(v-ex.theta)<1e-9)pass();
+      else no(Math.abs(v-ex.L*ex.r)<1e-9?`מחלקים, לא כופלים: [${ex.L}|${ex.r}].`:Math.abs(v-ex.r/ex.L)<1e-9?`הפוך: אורך הקשת חלקי הרדיוס, [${ex.L}|${ex.r}].`:`זווית ברדיאנים = אורך הקשת חלקי הרדיוס: [${ex.L}|${ex.r}].`);
     }
   };
 
@@ -855,10 +917,10 @@ function RadPart({part}){
     {showInfo&&part===2&&<div className="info-box">
       <h3>🔄 הקשר בין מעלות לרדיאנים</h3>
       <p>חצי סיבוב הוא 180°, והוא גם π רדיאנים. לכן: <b><bdi dir="ltr">π rad = 180°</bdi></b></p>
-      <div className="formula-box" style={{fontSize:16}}>rad = deg · π/180 &nbsp;|&nbsp; deg = rad · 180/π</div>
+      <div className="formula-box" style={{fontSize:16}}>rad = deg · <Frac n="π" d={180}/> &nbsp;|&nbsp; deg = rad · <Frac n={180} d="π"/></div>
       <table className="rad-table" style={{marginTop:10}}>
         <thead><tr><th>מעלות</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>360°</th></tr></thead>
-        <tbody><tr><td><strong>רדיאנים</strong></td><td>0</td><td>π/6</td><td>π/4</td><td>π/3</td><td>π/2</td><td>π</td><td>2π</td></tr></tbody>
+        <tbody><tr><td><strong>רדיאנים</strong></td><td>0</td><td><PiFrac n={1} d={6}/></td><td><PiFrac n={1} d={4}/></td><td><PiFrac n={1} d={3}/></td><td><PiFrac n={1} d={2}/></td><td>π</td><td>2π</td></tr></tbody>
       </table>
       <div className="center" style={{marginTop:6}}><button className="btn bp" onClick={()=>setShowInfo(false)} style={{fontSize:12}}>הבנתי ✓</button></div>
     </div>}
@@ -869,7 +931,7 @@ function RadPart({part}){
       {ex.sub==='fracToDeg'&&<>
         <div className="graph-wrap"><CircleSVG sectorAngle={ex.deg} sectorColor="rgba(234,88,12,0.18)"/></div>
         <p className="hint" style={{fontSize:16}}>הזווית המסומנת היא <Frac n={ex.num} d={ex.den}/> מסיבוב שלם. כמה מעלות היא?</p>
-        {phase>0?<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ <bdi dir="ltr">360 · {ex.num}/{ex.den} = {ex.deg}°</bdi></div></div>
+        {phase>0?<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ <bdi dir="ltr">360 · <Frac n={ex.num} d={ex.den}/> = {ex.deg}°</bdi></div></div>
           :<div className="ans-row"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:60}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/><span>°</span></div>}
       </>}
 
@@ -891,22 +953,21 @@ function RadPart({part}){
 
       {ex.sub==='degToRad'&&<>
         <p className="hint" style={{fontSize:16}}>המר <bdi dir="ltr">{ex.deg}°</bdi> לרדיאנים</p>
-        {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.deg} · π/180</div></div>}
+        {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.deg} · <Frac n="π" d={180}/></div></div>}
         {phase===0&&<div className="step-card"><div className="step-label">שלב 1 — כתוב נוסחה</div>
-          <div className="eq-row"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:50}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> · π/180</div></div>}
-        {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {fmtFrac(ex.num,ex.den)}</div></div>}
+          <div className="eq-row"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:50}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> · <Frac n="π" d={180}/></div></div>}
+        {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ <PiFrac n={ex.num} d={ex.den}/></div></div>}
         {phase===1&&<div className="step-card"><div className="step-label">שלב 2 — פשט</div>
-          <div className="ans-row"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:40}} placeholder="מונה"/>
-            <span style={{fontSize:18}}>π /</span>
-            <input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:40}} placeholder="מכנה" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></div>
-          <p className="hint">(למשל: π/3 → מונה=1, מכנה=3)</p></div>}
+          <div className="ans-row"><span className="circ-ifrac"><span className="circ-ifrac-n"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:44}} placeholder="מונה" aria-label="מונה"/><span>π</span></span>
+            <span className="circ-ifrac-d"><input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:44}} placeholder="מכנה" aria-label="מכנה" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></span></span></div>
+          <p className="hint">(למשל: <PiFrac n={1} d={3}/> → מונה=1, מכנה=3)</p></div>}
       </>}
 
       {ex.sub==='radToDeg'&&<>
-        <p className="hint" style={{fontSize:16}}>המר <bdi dir="ltr">{fmtFrac(ex.num,ex.den)}</bdi> רדיאנים למעלות</p>
-        {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ ({ex.num}/{ex.den}) · 180</div></div>}
+        <p className="hint" style={{fontSize:16}}>המר <PiFrac n={ex.num} d={ex.den}/> רדיאנים למעלות</p>
+        {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ <Frac n={ex.num} d={ex.den}/> · 180</div></div>}
         {phase===0&&<div className="step-card"><div className="step-label">שלב 1 — הצב בנוסחה</div>
-          <div className="eq-row">(<input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:35}}/>/<input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:35}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/>) · 180</div></div>}
+          <div className="eq-row"><span className="circ-ifrac"><span className="circ-ifrac-n"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:40}} aria-label="מונה"/></span><span className="circ-ifrac-d"><input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:40}} aria-label="מכנה" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></span></span> · 180</div></div>}
         {phase>1&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.deg}°</div></div>}
         {phase===1&&<div className="step-card"><div className="step-label">שלב 2 — חשב</div>
           <div className="ans-row"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/><span>°</span></div></div>}
@@ -914,15 +975,15 @@ function RadPart({part}){
 
       {ex.sub==='arcRad'&&<>
         <div className="graph-wrap"><CircleSVG rVal={ex.r} arcHighlight={[0,ex.deg]} sectorAngle={ex.deg} sectorColor="rgba(3,105,161,0.08)" label={fmtFrac(ex.num,ex.den)}/></div>
-        <p className="hint"><bdi dir="ltr">r = {ex.r}, θ = {fmtFrac(ex.num,ex.den)} rad</bdi>. חשב אורך קשת.</p>
-        <div className="formula-box" style={{fontSize:16}}>L = r · θ = {ex.r} · {fmtFrac(ex.num,ex.den)}</div>
-        {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ L = {ex.arcCoeff}π</div></div>}
+        <p className="hint"><bdi dir="ltr">r = {ex.r}, θ = <PiFrac n={ex.num} d={ex.den}/> rad</bdi>. חשב אורך קשת.</p>
+        <div className="formula-box" style={{fontSize:16}}>L = r · θ = {ex.r} · <PiFrac n={ex.num} d={ex.den}/></div>
+        {phase>0&&<div className="step-card done"><div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ L = {ex.arcCoeff===1?'':ex.arcCoeff}π</div></div>}
         {phase===0&&<div className="step-card"><div className="step-label">חשב</div>
           <div className="eq-row">L = <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:55}} onKeyDown={e=>e.key==='Enter'&&checkStep()}/> π</div></div>}
       </>}
 
       {!allDone&&<div className="center" style={{marginTop:8}}><button className="btn bg" onClick={checkStep}>✓ בדוק</button></div>}
-      <Fb fb={fb}/>
+      <Fb fb={fb}/><Tip fb={fb} t={tip}/>
     </div>
     {allDone?<div className="banner">✅ כל הכבוד!<div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div></div>
       :<div className="center"><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
@@ -950,4 +1011,105 @@ function App(){
 }
 
 // ===== END ORIGINAL =====
+
+/* ═══ Two "see it" moments (improve pass 2026-12-11, Abed: "more creative and more understandable") ═══
+   Plain SVG + one requestAnimationFrame loop, no library; with reduced motion the roll jumps to its end.
+   Styles: src/styles/topic-fixes.css, prefix circ-. */
+const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const reducedMotion = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; } };
+
+// היקף: roll the circle one full turn. Its orange rim is laid down on the ground as it rolls, and the
+// ground line comes out exactly π diameters long: three diameters and a bit.
+function PiRoll() {
+  const R = 30, D = 2 * R, X0 = 34, G = 104, LEN = Math.PI * D;   // X0 = where the wheel touches the ground at the start
+  const [t, setT] = React.useState(0);           // 0 … 1 = part of the full turn
+  const [playing, setPlaying] = React.useState(false);
+  const raf = React.useRef(0);
+  React.useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  const play = () => {
+    cancelAnimationFrame(raf.current);
+    if (reducedMotion()) { setT(1); return; }
+    const from = t >= 1 ? 0 : t, ms = 2400 * (1 - from), t0 = performance.now();
+    setPlaying(true);
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / ms);
+      setT(from + (1 - from) * easeIO(k));
+      if (k < 1) raf.current = requestAnimationFrame(step); else setPlaying(false);
+    };
+    raf.current = requestAnimationFrame(step);
+  };
+  const th = 360 * t, cx = X0 + LEN * t, cy = G - R;
+  const rest = 360 - th;                         // rim still painted: from the touching point, counter-clockwise
+  const startPt = pt(cx, cy, R, -90 - th);       // the rim point that touched the ground first
+  const done = t >= 0.999;
+  return <div className="circ-roll">
+    <svg viewBox="0 0 300 168" role="img" aria-label="מעגל מתגלגל סיבוב שלם, וקו המעגל נפרש על הקרקע: אורכו שלושה קטרים ועוד קצת">
+      <line x1="14" y1={G} x2="290" y2={G} stroke="#cbd5e1" strokeWidth="2" strokeLinecap="round"/>
+      {/* three diameters laid along the ground, to compare */}
+      {[0, 1, 2].map((k) => <g key={k} className={done ? 'circ-roll-d on' : 'circ-roll-d'}>
+        <rect x={X0 + k * D + 1} y={G + 10} width={D - 2} height="7" rx="3.5" fill={k % 2 ? '#4ade80' : '#16a34a'}/>
+        <text x={X0 + k * D + D / 2} y={G + 32} textAnchor="middle" fontSize="13" fontWeight="700" fill="#15803d">d</text>
+      </g>)}
+      {done && <g className="circ-roll-pi">
+        <line x1={X0 + LEN} y1={G - 4} x2={X0 + LEN} y2={G + 40} stroke="#ea580c" strokeWidth="1.5" strokeDasharray="3 3"/>
+        <text x={X0 + LEN} y={G + 56} textAnchor="middle" fontSize="13" fontWeight="800" fill="#c2410c">πd ≈ 3.14d</text>
+      </g>}
+      {/* the unrolled rim */}
+      {t > 0.002 && <line x1={X0} y1={G} x2={cx} y2={G} stroke="#ea580c" strokeWidth="5" strokeLinecap="round"/>}
+      <line x1={X0} y1={G - 7} x2={X0} y2={G + 7} stroke="#64748b" strokeWidth="1.5"/>
+      {/* the wheel */}
+      <circle cx={cx} cy={cy} r={R} fill="#f0f9ff" stroke="#bfdbfe" strokeWidth="2"/>
+      {rest > 359.5 ? <circle cx={cx} cy={cy} r={R} fill="none" stroke="#ea580c" strokeWidth="4"/>
+        : rest > 0.5 && <path d={arcD(cx, cy, R, -90, -90 + rest)} fill="none" stroke="#ea580c" strokeWidth="4" strokeLinecap="round"/>}
+      <g transform={`rotate(${th} ${cx} ${cy})`}>
+        <line x1={cx - R} y1={cy} x2={cx + R} y2={cy} stroke="#16a34a" strokeWidth="2.5"/>
+      </g>
+      {/* "d" stays upright, beside the turning diameter on its upper side */}
+      {(() => { const f = th * Math.PI / 180, s = Math.cos(f) >= 0 ? 1 : -1;
+        return <text x={cx + 11 * s * Math.sin(f)} y={cy - 11 * s * Math.cos(f)} textAnchor="middle" dominantBaseline="central" fontSize="13" fontWeight="700" fill="#15803d">d</text>; })()}
+      <circle cx={cx} cy={cy} r="2.5" fill="#334155"/>
+      <circle cx={startPt.x} cy={startPt.y} r="4" fill="#dc2626" stroke="#fff" strokeWidth="1.5"/>
+    </svg>
+    <div className="circ-roll-ctl">
+      <button type="button" className="circ-roll-btn" onClick={play} disabled={playing}>
+        {done ? '↺ לגלגל שוב' : t > 0 ? '▶ להמשיך לגלגל' : '▶ לגלגל את המעגל'}</button>
+      <input type="range" min="0" max="1000" value={Math.round(t * 1000)} dir="ltr" aria-label="כמה המעגל התגלגל"
+        onChange={(e) => { cancelAnimationFrame(raf.current); setPlaying(false); setT(+e.target.value / 1000); }}/>
+    </div>
+    <p className={'circ-roll-say' + (done ? ' on' : '')}>{done
+      ? <>סיבוב שלם פורש את כל קו המעגל: שלושה קטרים ועוד קצת, בדיוק <b>π</b> קטרים. לכן <bdi dir="ltr">C = πd = 2πr</bdi>.</>
+      : <>גלגלו את המעגל סיבוב שלם: הקו הכתום שעל המעגל נפרש על הקרקע. כמה קטרים ייכנסו בו?</>}</p>
+  </div>;
+}
+
+// קשת: drag the angle; the sector grows, and the orange arc is the same part of the whole circumference
+// (the bar under the circle is the circumference unrolled).
+function ArcSlider() {
+  const [a, setA] = React.useState(90);
+  const cx = 150, cy = 80, r = 62, X1 = 30, X2 = 270, BY = 182;
+  const g = gcd(a, 360), part = (X2 - X1) * a / 360;
+  const pa = pt(cx, cy, r, a);
+  return <div className="circ-arc">
+    <svg viewBox="0 0 300 200" role="img" aria-label={`גזרה של ${a} מעלות; הקשת שלה היא אותו חלק מההיקף`}>
+      <path d={secD(cx, cy, r, 0, a)} fill="rgba(3,105,161,0.16)"/>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke="#2563eb" strokeWidth="2.5"/>
+      <path d={arcD(cx, cy, r, 0, a)} fill="none" stroke="#ea580c" strokeWidth="5" strokeLinecap="round"/>
+      <line x1={cx} y1={cy} x2={cx + r} y2={cy} stroke="#dc2626" strokeWidth="2"/>
+      <line x1={cx} y1={cy} x2={pa.x} y2={pa.y} stroke="#dc2626" strokeWidth="2"/>
+      <circle cx={cx} cy={cy} r="3" fill="#334155"/>
+      {/* the circumference, unrolled */}
+      <rect x={X1} y={BY - 5} width={X2 - X1} height="10" rx="5" fill="#dbeafe"/>
+      <rect x={X1} y={BY - 5} width={Math.max(part, 10)} height="10" rx="5" fill="#ea580c"/>
+      <text x={X1 + Math.max(part, 10) / 2} y={BY - 12} textAnchor="middle" fontSize="13" fontWeight="800" fill="#c2410c">L</text>
+      <text x={X2} y={BY - 12} textAnchor="end" fontSize="12" fontWeight="700" fill="#1d4ed8">2πr</text>
+    </svg>
+    <input type="range" min="15" max="345" step="15" value={a} dir="ltr" aria-label="הזווית המרכזית"
+      onChange={(e) => setA(+e.target.value)}/>
+    <p className="circ-arc-say">
+      <bdi dir="ltr">θ = {a}°</bdi>: הזווית היא <bdi dir="ltr"><Frac n={a} d={360}/>{g > 1 && a / g !== a ? <> = <Frac n={a / g} d={360 / g}/></> : null}</bdi> מסיבוב שלם,
+      ולכן הקשת <b>L</b> היא <bdi dir="ltr"><Frac n={a / g} d={360 / g}/></bdi> מההיקף.
+    </p>
+  </div>;
+}
+
 export default App;
