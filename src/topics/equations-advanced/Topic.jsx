@@ -130,7 +130,7 @@ function makeLinearEq(level) {
 
 // ─── Section 1 interactive-solver helpers ─────
 function checkLCDStr(inp, p) {
-  const s = inp.replace(/\s/g,'').replace(/^\(|\)$/g,'');
+  const s = inp.replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\(|\)$/g,'');
   const exp = p>=0 ? `x+${p}` : `x-${Math.abs(p)}`;
   return s===exp || (p===0 && s==='x');
 }
@@ -184,7 +184,7 @@ function parseExprToTerms2(s) {
   return terms.length?terms:null;
 }
 function checkLCDQuad(inp, p, q) {
-  const s=inp.replace(/\s/g,'');
+  const s=inp.replace(/\s/g,'').replace(/[−–]/g,'-');
   const fmt=(v)=>v>=0?`(x-${v})`:`(x+${Math.abs(v)})`;
   const d1=fmt(p),d2=fmt(q);
   return s===d1+d2||s===d2+d1;
@@ -242,7 +242,7 @@ function makeQuadEq(level) {
     const p3=randNonZero(-4,4); let q3; do{q3=randNonZero(-4,4);}while(q3===p3);
     const a3=randNonZero(-3,3), b3=randNonZero(-3,3), c3=randNonZero(-2,2);
     const A=c3, B=-(c3*(p3+q3)+a3+b3), C3=c3*p3*q3+a3*q3+b3*p3;
-    const disc=B*B-4*A*C3; if(disc<0) continue;
+    const disc=B*B-4*A*C3; if(disc<=0) continue;   // two different solutions (the page asks for x₁ and x₂)
     const sqd=Math.round(Math.sqrt(disc)); if(sqd*sqd!==disc) continue;
     const r1f=(-B+sqd)/(2*A), r2f=(-B-sqd)/(2*A);
     if(!Number.isInteger(r1f)||!Number.isInteger(r2f)) continue;
@@ -268,23 +268,26 @@ function makeQuadEq(level) {
 }
 
 // ─── Section 1 & 2 renderers ──────────────────
+// a real minus sign for shown numbers, and "+ 3" / "− 3" for a term (improve 2026-12-11: "+0", "-3" with a hyphen)
+const mn = (v) => (v<0 ? '−'+Math.abs(v) : String(v));
+const sgnTerm = (v) => (v<0 ? '− '+Math.abs(v) : '+ '+v);
 function renderLinearEq(display) {
   const {type,a,b,c,p,d} = display;
   if (type==='xOverA_plus_b_eq_c') return (
     <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>
-      <Frac num="x" den={String(a)} big/><span style={{color:'#555'}}>{b>=0?'+':''}{b}</span><span style={{color:'#c62828'}}>=</span><span>{c}</span>
+      <Frac num="x" den={String(a)} big/>{b!==0&&<span style={{color:'#555'}}>{sgnTerm(b)}</span>}<span style={{color:'#c62828'}}>=</span><span>{mn(c)}</span>
     </span>);
   if (type==='axPlusB_overD_eq_c') return (
     <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>
-      <Frac num={<span>{a===1?'':a}x {b>=0?'+ '+b:'− '+Math.abs(b)}</span>} den={String(d)} big/><span style={{color:'#c62828'}}>=</span><span>{c}</span>
+      <Frac num={<span>{a===1?'':a}x{b!==0?' '+sgnTerm(b):''}</span>} den={String(d)} big/><span style={{color:'#c62828'}}>=</span><span>{mn(c)}</span>
     </span>);
   if (type==='a_over_xPlusP_plus_b_eq_c') {
-    const denStr = p>=0?`x + ${p}`:`x − ${Math.abs(p)}`;
+    const denStr = p===0?'x':p>0?`x + ${p}`:`x − ${Math.abs(p)}`;
     return (
       <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>
-        <Frac num={String(a)} den={denStr} big/>
-        {b!==0&&<span style={{color:'#555'}}>{b>0?'+':''}{b}</span>}
-        <span style={{color:'#c62828'}}>=</span><span>{c}</span>
+        <Frac num={mn(a)} den={denStr} big/>
+        {b!==0&&<span style={{color:'#555'}}>{sgnTerm(b)}</span>}
+        <span style={{color:'#c62828'}}>=</span><span>{mn(c)}</span>
       </span>);
   }
   if (type==='xPlusR_over_xPlusP_eq_s_over_xPlusP_plus_b') {
@@ -295,7 +298,7 @@ function renderLinearEq(display) {
       <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>
         <Frac num={numStr} den={denStr} big/>
         <span style={{color:'#c62828'}}>=</span>
-        <Frac num={String(s)} den={denStr} big/>
+        <Frac num={mn(s)} den={denStr} big/>
         <span style={{color:'#555'}}>{b>0?'+ '+b:'− '+Math.abs(b)}</span>
       </span>);
   }
@@ -307,7 +310,7 @@ function renderQuadEq(display) {
   if (type==='x_plus_a_over_x_eq_b') {
     const {a,b}=display; return (
     <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>
-      <span>x</span><span style={{color:'#555'}}>+</span><Frac num={String(a)} den="x" big/><span style={{color:'#c62828'}}>=</span><span>{b}</span>
+      <span>x</span><span style={{color:'#555'}}>{a<0?'−':'+'}</span><Frac num={String(Math.abs(a))} den="x" big/><span style={{color:'#c62828'}}>=</span><span>{mn(b)}</span>
     </span>);}
   if (type==='ax_plus_b_over_x_eq_c') {
     const {a,b,c}=display; return (
@@ -321,7 +324,7 @@ function renderQuadEq(display) {
     return (
     <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>
       <span>{k}x</span><span style={{color:'#555'}}>{aSign}</span>
-      <Frac num={String(Math.abs(a))} den={denStr} big/><span style={{color:'#c62828'}}>=</span><span>{b}</span>
+      <Frac num={String(Math.abs(a))} den={denStr} big/><span style={{color:'#c62828'}}>=</span><span>{mn(b)}</span>
     </span>);}
   if (type==='a_over_xMinusP_plus_b_over_xMinusQ_eq_c') {
     const {a,b,p,q,c}=display;
@@ -330,8 +333,8 @@ function renderQuadEq(display) {
     const bSign=b>=0?'+':'−';
     return (
     <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>
-      <Frac num={String(a)} den={d1} big/><span style={{color:'#555'}}>{bSign}</span>
-      <Frac num={String(Math.abs(b))} den={d2} big/><span style={{color:'#c62828'}}>=</span><span>{c}</span>
+      <Frac num={mn(a)} den={d1} big/><span style={{color:'#555'}}>{bSign}</span>
+      <Frac num={String(Math.abs(b))} den={d2} big/><span style={{color:'#c62828'}}>=</span><span>{mn(c)}</span>
     </span>);}
   return null;
 }
@@ -544,12 +547,12 @@ function Section2() {
     else if(lv===2){
       const {p}=eq.display;
       const exp=p>=0?`x+${p}`:`x-${Math.abs(p)}`;
-      ok=lcmInp.replace(/\s/g,'')===exp;
+      ok=lcmInp.replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\((.*)\)$/,'$1')===exp;
     } else {
       ok=checkLCDQuad(lcmInp,eq.p3,eq.q3);
     }
     if(ok){setPhase(lv===3?1:3);setFb('');}
-    else setFb(lv===3?'✗ לא נכון. כתוב למשל: (x-2)(x+3)':'✗ לא נכון — נסה שוב');
+    else setFb(lv===3?'✗ לא נכון. כתוב למשל: (x-2)(x+3)':lv===1?'✗ לא נכון: מהו המכנה של השבר?':'✗ לא נכון — נסה שוב');
   }
 
   function checkParen() {
@@ -601,6 +604,8 @@ function Section2() {
     <div className="section-wrapper">
       <div className="section-title">תת-פרק 5 — משוואה ריבועית עם נעלם במכנה</div>
       <div className="difficulty-row">
+        {[[1,'מכנה x'],[2,'מכנה עם x ומספר'],[3,'שני שברים']].map(([k,l])=>(
+          <button key={k} className={`diff-btn${level===k?' active':''}`} onClick={()=>{setLevel(k);reset(k);}}>{l}</button>))}
         <button className="btn btn-new" style={{marginRight:'auto'}} onClick={()=>reset()}>משוואה חדשה ↺</button>
       </div>
 
@@ -773,7 +778,7 @@ function makeFactoring(level) {
   const n = level>=3 ? pick([2,3]) : level>=2 ? pick([1,1,2]) : 1;
   let b;
   // with a coefficient on x, keep n and b coprime: 4x²+16x+16 would really be 4(x+2)², a common-factor question
-  do { b = level>=3 ? pick([3,4,5,6]) : pick([2,3,4,5]); } while (gcd(n,b)!==1);
+  do { b = level>=3 ? pick([3,4,5,6,7,8,9]) : pick([2,3,4,5,6,7,8,9]); } while (gcd(n,b)!==1);
   let expr;
   if(type==='sq_plus')  expr={x2:n*n, x1:2*n*b,  x0:b*b};
   else if(type==='sq_minus') expr={x2:n*n, x1:-2*n*b, x0:b*b};
@@ -790,7 +795,7 @@ function makeLinearSM(level) {
   let a,b,x,c; let tries=0;
   do {
     tries++; if(tries>300) break;
-    a=rand(-5,5); b=rand(-5,5);
+    a=randNonZero(-5,5); b=randNonZero(-5,5);   // never (x + 0)²
     if(a===b) continue;
     x=rand(-8,8);
     c=2*(a-b)*x+(a*a-b*b);
@@ -1095,7 +1100,7 @@ function checkEQuad(inp, a, b) {
 }
 
 // ── Simplify Step: student writes expanded equation (constant still on left) ──
-function SimplifyStep({ xCoeff, constant, rhs, onDone }) {
+function SimplifyStep({ xCoeff, constant, rhs, onDone, minusOf }) {
   const [inp, setInp] = useState('');
   const [fb, setFb] = useState('');
   const [done, setDone] = useState(false);
@@ -1114,7 +1119,10 @@ function SimplifyStep({ xCoeff, constant, rhs, onDone }) {
     // Accept: xCoeff·x + constant = rhs  (constant still on left)
     // Also accept if constant=0: xCoeff·x = rhs
     const ok = p.xC === xCoeff && p.kC === constant && rightVal === rhs;
-    if(ok){ setDone(true); setFb(''); onDone(); }
+    if(ok){ setDone(true); setFb(''); onDone(); return; }
+    // (x+a)² − (x+b)²: the minus before the second bracket was not applied to every term
+    const [ma,mb]=minusOf||[];
+    if(minusOf && (p.xC===2*(ma+mb) || p.kC===ma*ma+mb*mb)) setFb('✗ שים לב למינוס שלפני הסוגריים השניים: הוא הופך את הסימן של כל איבר בתוכם');
     else setFb('✗ לא נכון — פתח את הסוגריים ואסוף איברים');
   }
 
@@ -1128,7 +1136,7 @@ function SimplifyStep({ xCoeff, constant, rhs, onDone }) {
             background:done?'#f5f5f5':'#fff'}}
             value={inp} onChange={e=>setInp(e.target.value)}
             onKeyDown={e=>e.key==='Enter'&&!done&&check()}
-            disabled={done} placeholder={`${xLabel(xCoeff)} = ?`}/>
+            disabled={done}/>
           {!done && <button className="btn btn-primary" onClick={check}>✓ אשר</button>}
         </div>
         {fb && <div className="feedback-err" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}
@@ -1148,7 +1156,6 @@ function SimplifyStep({ xCoeff, constant, rhs, onDone }) {
           value={inp} onChange={e=>setInp(e.target.value)}
           onKeyDown={e=>e.key==='Enter'&&!done&&check()}
           disabled={done}
-          placeholder={`${xLabel(xCoeff)}x ${constant>=0?'+':''}${constant} = ${rhs}`}
         />
         {!done && <button className="btn btn-primary" onClick={check}>✓ אשר</button>}
       </div>
@@ -1168,11 +1175,12 @@ function SubSection3G_Linear() {
   const [phase, setPhase] = useState(0);
   const [chosen, setChosen] = useState(null);
   const [wrongPick, setWrongPick] = useState(null);
-  const [factInp, setFactInp] = useState('');
+  const [abA, setAbA] = useState('');   // step 2: a = x + a, b = x + b (improve 2026-12-11: it was the same line typed twice)
+  const [abB, setAbB] = useState('');
   const [factInp2, setFactInp2] = useState('');
   const [fb, setFb] = useState('');
 
-  function reset() { setEx(makeLinearSM()); setPhase(0); setChosen(null); setWrongPick(null); setFactInp(''); setFactInp2(''); setFb(''); }
+  function reset() { setEx(makeLinearSM()); setPhase(0); setChosen(null); setWrongPick(null); setAbA(''); setAbB(''); setFactInp2(''); setFb(''); }
 
   const smOpts=[{k:'sq_plus',label:'a² + 2ab + b²'},{k:'sq_minus',label:'a² − 2ab + b²'},{k:'diff_sq',label:'a² − b²'}];
 
@@ -1180,9 +1188,13 @@ function SubSection3G_Linear() {
     if(f==='diff_sq'){setChosen(f);setWrongPick(null);setPhase(1);setFb('');}
     else{setWrongPick(f);setFb('✗ לא נכון — שים לב לצורת הביטוי');}
   }
-  function checkFactored() {
-    if(checkGLinear(factInp,ex.a,ex.b)){setPhase(2);setFb('');}
-    else setFb('✗ לא נכון — נסה שוב');
+  // Step 2: a and b of a² − b² are the two bracket expressions, in order
+  function checkAB() {
+    const is=(v,k)=>{const q=parseExpr(String(v).replace(/[()]/g,'').replace(/[−–]/g,'-'));return !!q&&q.xC===1&&q.kC===k;};
+    const okA=is(abA,ex.a), okB=is(abB,ex.b);
+    if(okA&&okB){setPhase(2);setFb('');}
+    else if(is(abA,ex.b)&&is(abB,ex.a)) setFb('✗ הפוך: a הוא מה שבריבוע הראשון, b מה שבריבוע שאחרי המינוס');
+    else setFb(!okA?'✗ a לא נכון: מה נמצא בתוך הריבוע הראשון?':'✗ b לא נכון: מה נמצא בתוך הריבוע השני?');
   }
   // Step 3: accept clean simplified factored form e.g. (2x+1)(9)=45
   function checkFactored2() {
@@ -1192,6 +1204,7 @@ function SubSection3G_Linear() {
 
   const e1Str=ex.a>=0?`(x + ${ex.a})²`:`(x − ${Math.abs(ex.a)})²`;
   const e2Str=ex.b>=0?`(x + ${ex.b})²`:`(x − ${Math.abs(ex.b)})²`;
+  const e1In=e1Str.slice(0,-1), e2In=e2Str.slice(0,-1);   // (x + 3) without the square
   return (
     <div>
       <div className="eq-card">
@@ -1211,20 +1224,17 @@ function SubSection3G_Linear() {
       </div>
       {phase>=1&&(
         <div className="eq-card" style={{opacity:phase>1?0.5:1,pointerEvents:phase>1?'none':'auto'}}>
-          <div className="phase-title">שלב 2 — פרק את הצד השמאל לגורמים וכתוב את המשוואה:</div>
-          <div style={{fontSize:12,color:'#888',textAlign:'center',marginBottom:6,direction:'rtl'}}>
-            השתמש בנוסחה: (a+b)(a−b) = a²−b²
-          </div>
-          <div style={{display:'flex',alignItems:'center',gap:10,justifyContent:'center',direction:'ltr',marginTop:6}}>
-            <input style={{width:300,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,
-              fontSize:17,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',
-              background:phase>1?'#f5f5f5':'#fff'}}
-              value={factInp} onChange={e=>setFactInp(e.target.value)}
-              onKeyDown={e=>e.key==='Enter'&&phase===1&&checkFactored()}
-              disabled={phase>1}/>
-            {phase===1&&<button className="btn btn-primary" onClick={checkFactored}>✓ אשר</button>}
+          <div className="phase-title">שלב 2 — מה a ומה b?</div>
+          <div className="ea-hintline">בנוסחה <bdi dir="ltr">a² − b² = (a + b)(a − b)</bdi>, כל ריבוע הוא ביטוי שלם בתוך סוגריים.</div>
+          <div className="ab-row" dir="ltr">
+            <label>a =<input className="math-input" style={{width:96}} value={abA} onChange={e=>setAbA(e.target.value)} disabled={phase>1}/></label>
+            <label>b =<input className="math-input" style={{width:96}} value={abB} onChange={e=>setAbB(e.target.value)} onKeyDown={e=>e.key==='Enter'&&phase===1&&checkAB()} disabled={phase>1}/></label>
+            {phase===1&&<button className="btn btn-primary" onClick={checkAB}>✓ אשר</button>}
           </div>
           {fb&&phase===1&&<div className="feedback-err" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}
+          {phase>1&&<div className="ea-subst" dir="ltr">
+            <span>[{e1In} + {e2In}]</span><span>·</span><span>[{e1In} − {e2In}]</span><span className="ea-eqs">=</span><span>{mn(ex.c)}</span>
+          </div>}
         </div>)}
       {phase>=2&&(
         <div className="eq-card" style={{opacity:phase>2?0.5:1,pointerEvents:phase>2?'none':'auto'}}>
@@ -1347,25 +1357,34 @@ function SubSection3E_Linear() {
   const [phase, setPhase] = useState(0);
   const [ch1, setCh1] = useState(null); const [wp1, setWp1] = useState(null);
   const [ch2, setCh2] = useState(null); const [wp2, setWp2] = useState(null);
-  const [exprInp, setExprInp] = useState('');
+  const [sq1, setSq1] = useState('');   // step 3: each square expanded on its own (improve 2026-12-11)
+  const [sq2, setSq2] = useState('');
   const [fb, setFb] = useState('');
 
   function reset() {
     setEx(makeLinearSM()); setPhase(0);
     setCh1(null); setWp1(null); setCh2(null); setWp2(null);
-    setExprInp(''); setFb('');
+    setSq1(''); setSq2(''); setFb('');
   }
   const et1=ex.a>=0?'sq_plus':'sq_minus', et2=ex.b>=0?'sq_plus':'sq_minus';
   function pickF1(f){ if(f===et1){setCh1(f);setWp1(null);setPhase(1);setFb('');}else{setWp1(f);setFb('✗ לא נכון');} }
   function pickF2(f){ if(f===et2){setCh2(f);setWp2(null);setPhase(2);setFb('');}else{setWp2(f);setFb('✗ לא נכון');} }
-  function checkExpr() {
-    if(checkELinear(exprInp,ex.a,ex.b)){setPhase(3);setFb('');}
-    else setFb('✗ לא נכון — נסה שוב');
+  function checkSquares() {
+    const ok=(v,k)=>{const q=parseExpr2(v);return !!q&&q.x2C===1&&q.xC===2*k&&q.kC===k*k;};
+    const o1=ok(sq1,ex.a), o2=ok(sq2,ex.b);
+    if(o1&&o2){setPhase(3);setFb('');return;}
+    const iso=(t)=>'\u2066'+t+'\u2069';   // keeps the math left-to-right inside the Hebrew message
+    const bad=!o1?{v:sq1,k:ex.a,s:iso(e1Str)}:{v:sq2,k:ex.b,s:iso(e2Str)};
+    const q=parseExpr2(bad.v);
+    setFb(q&&q.x2C===1&&q.xC===0&&q.kC===bad.k*bad.k
+      ?`✗ ${bad.s} לא נכון: חסר האיבר האמצעי 2ab`
+      :`✗ הפיתוח של ${bad.s} לא נכון — בדוק לפי הנוסחה`);
   }
 
   const e1Str=ex.a>=0?`(x + ${ex.a})²`:`(x − ${Math.abs(ex.a)})²`;
   const e2Str=ex.b>=0?`(x + ${ex.b})²`:`(x − ${Math.abs(ex.b)})²`;
   const smOpts=[{k:'sq_plus',label:'a² + 2ab + b²'},{k:'sq_minus',label:'a² − 2ab + b²'},{k:'diff_sq',label:'a² − b²'}];
+  const tri=(k)=>`x² ${k>0?'+':'−'} ${2*Math.abs(k)}x + ${k*k}`;   // (x + k)² expanded
 
   return (
     <div>
@@ -1377,7 +1396,7 @@ function SubSection3E_Linear() {
         </div>
       </div>
       <div className="eq-card" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>
-        <div className="phase-title">שלב 1 — {e1Str} דומה ל...?</div>
+        <div className="phase-title">שלב 1 — <bdi dir="ltr">{e1Str}</bdi> דומה ל...?</div>
         <div style={{display:'flex',gap:10,flexWrap:'wrap',direction:'ltr',margin:'12px 0'}}>
           {smOpts.map(o=><button key={o.k} className={`btn-formula${ch1===o.k?' selected':''}${wp1===o.k?' wrong-pick':''}`}
             onClick={()=>!phase&&pickF1(o.k)} style={{opacity:phase&&ch1!==o.k?0.45:1,fontSize:16}}>{o.label}</button>)}
@@ -1386,7 +1405,7 @@ function SubSection3E_Linear() {
       </div>
       {phase>=1&&(
         <div className="eq-card" style={{opacity:phase>1?0.5:1,pointerEvents:phase>1?'none':'auto'}}>
-          <div className="phase-title">שלב 2 — {e2Str} דומה ל...?</div>
+          <div className="phase-title">שלב 2 — <bdi dir="ltr">{e2Str}</bdi> דומה ל...?</div>
           <div style={{display:'flex',gap:10,flexWrap:'wrap',direction:'ltr',margin:'12px 0'}}>
             {smOpts.map(o=><button key={o.k} className={`btn-formula${ch2===o.k?' selected':''}${wp2===o.k?' wrong-pick':''}`}
               onClick={()=>phase===1&&pickF2(o.k)} style={{opacity:phase>1&&ch2!==o.k?0.45:1,fontSize:16}}>{o.label}</button>)}
@@ -1395,23 +1414,19 @@ function SubSection3E_Linear() {
         </div>)}
       {phase>=2&&(
         <div className="eq-card" style={{opacity:phase>2?0.5:1,pointerEvents:phase>2?'none':'auto'}}>
-          <div className="phase-title">שלב 3 — כתוב את המשוואה המפותחת הפשוטה (צד שמאל בלבד):</div>
-          <div style={{display:'flex',alignItems:'center',gap:10,justifyContent:'center',direction:'ltr',marginTop:10}}>
-            <input style={{width:200,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,
-              fontSize:17,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',
-              background:phase>2?'#f5f5f5':'#fff'}}
-              value={exprInp} onChange={e=>setExprInp(e.target.value)}
-              onKeyDown={e=>e.key==='Enter'&&phase===2&&checkExpr()}
-              disabled={phase>2}/>
-            <span style={{fontWeight:'bold',fontSize:18,color:'#c62828'}}> = {ex.c}</span>
-            {phase===2&&<button className="btn btn-primary" onClick={checkExpr}>✓ אשר</button>}
+          <div className="phase-title">שלב 3 — פתח כל ריבוע לפי הנוסחה:</div>
+          <div className="ea-sqrows" dir="ltr">
+            <label><span>{e1Str} =</span><input className="math-input" value={sq1} onChange={e=>setSq1(e.target.value)} disabled={phase>2}/></label>
+            <label><span>{e2Str} =</span><input className="math-input" value={sq2} onChange={e=>setSq2(e.target.value)} onKeyDown={e=>e.key==='Enter'&&phase===2&&checkSquares()} disabled={phase>2}/></label>
           </div>
+          {phase===2&&<div style={{textAlign:'center',marginTop:12}}><button className="btn btn-primary" onClick={checkSquares}>✓ אשר</button></div>}
           {fb&&phase===2&&<div className="feedback-err" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}
         </div>)}
       {phase>=3&&(
         <div className="eq-card" style={{opacity:phase>3?0.5:1,pointerEvents:phase>3?'none':'auto'}}>
           <div className="phase-title">שלב 4 — פתח סוגריים וכתוב את המשוואה המלאה:</div>
-          <SimplifyStep xCoeff={ex.xCoeff} constant={ex.constant} rhs={ex.c} onDone={()=>setPhase(4)}/>
+          <div className="ea-subst" dir="ltr"><span>({tri(ex.a)})</span><span>−</span><span>({tri(ex.b)})</span><span className="ea-eqs">=</span><span>{mn(ex.c)}</span></div>
+          <SimplifyStep xCoeff={ex.xCoeff} constant={ex.constant} rhs={ex.c} minusOf={[ex.a,ex.b]} onDone={()=>setPhase(4)}/>
         </div>)}
       {phase>=4&&(
         <div className="eq-card">
@@ -1464,7 +1479,7 @@ function SubSection3E_Quad() {
         <div className="eq-row" style={{fontSize:22,direction:'ltr'}}>{eqDisp}</div>
       </div>
       <div className="eq-card" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>
-        <div className="phase-title">שלב 1 — {sqStr} דומה ל...?</div>
+        <div className="phase-title">שלב 1 — <bdi dir="ltr">{sqStr}</bdi> דומה ל...?</div>
         <div style={{display:'flex',gap:10,flexWrap:'wrap',direction:'ltr',margin:'12px 0'}}>
           {smOpts.map(o=><button key={o.k} className={`btn-formula${chosen===o.k?' selected':''}${wrongPick===o.k?' wrong-pick':''}`}
             onClick={()=>!phase&&pickFormula(o.k)} style={{opacity:phase&&chosen!==o.k?0.45:1,fontSize:16}}>{o.label}</button>)}
@@ -1706,28 +1721,23 @@ function makeCombinedEq(level) {
     // Algebraic denominator: x
     // Type D: (x+a)²/x = c   → after ×x: x²+(2a-c)x+a²=0
     // Type E: (x+a)(x-a)/x=c → after ×x: x²-cx-a²=0
-    const casesD=[
-      {a:2,c:9, sols:[1,4]},
-      {a:3,c:16,sols:[1,9]},
-      {a:4,c:25,sols:[1,16]},
-      {a:6,c:25,sols:[4,9]},
-      {a:5,c:36,sols:[1,25]},
-      {a:8,c:36,sols:[4,16]},
-    ];
-    const casesE=[
-      {a:3,c:8, sols:[-1,9]},
-      {a:4,c:6, sols:[-2,8]},
-      {a:6,c:9, sols:[-3,12]},
-      {a:6,c:5, sols:[-4,9]},
-      {a:6,c:16,sols:[-2,18]},
-    ];
-    if(Math.random()<0.5){
-      const {a,c,sols}=pick(casesD);
-      return {template:'D',a,c,solutions:sols,qA:1,qB:2*a-c,qC:a*a};
-    } else {
-      const {a,c,sols}=pick(casesE);
-      return {template:'E',a,c,solutions:sols,qA:1,qB:-c,qC:-(a*a)};
+    // improve 2026-12-11: generated (it was 11 fixed equations). Same two shapes, two different whole roots, x ≠ 0.
+    // D: (x+a)²/x = c → x² + (2a−c)x + a² = 0 → the roots multiply to a², add to c − 2a
+    // E: (x+a)(x−a)/x = c → x² − cx − a² = 0 → the roots multiply to −a², add to c
+    const D = Math.random()<0.5;
+    for(let t=0;t<500;t++){
+      const a = D ? randNonZero(-6,6) : rand(2,6);
+      if(D&&Math.abs(a)<2) continue;
+      const P = D ? a*a : -a*a;
+      const r1 = randNonZero(-18,18); if(P%r1!==0) continue;
+      const r2 = P/r1; if(r1===r2||Math.abs(r2)>18) continue;
+      const c = D ? r1+r2+2*a : r1+r2;
+      if(c===0||Math.abs(c)>30) continue;
+      const sols=[r1,r2].sort((u,v)=>u-v);
+      return D ? {template:'D',a,c,solutions:sols,qA:1,qB:2*a-c,qC:a*a}
+               : {template:'E',a,c,solutions:sols,qA:1,qB:-c,qC:-(a*a)};
     }
+    return {template:'D',a:2,c:9,solutions:[1,4],qA:1,qB:-5,qC:4};
   }
   // level 3 — (x+a)²/d + k·x = c  where c=a²/d (ensures quadratic has root 0)
   // After ×d: (x+a)²+k·d·x = a²  →  x²+(2a+kd)x=0  →  x(x+(2a+kd))=0
@@ -1788,48 +1798,35 @@ function Section5() {
       s = s.slice(0,m.index) + `(${iv*iv})` + s.slice(m.index+m[0].length);
     }
     if(s.includes('NaN')) return NaN;
+    // x in brackets first (so −x and x(x + 1) work for negative x too), then the hidden "·"
+    s = s.replace(/x\u00b2/g, `(${xv*xv})`);
+    s = s.replace(/x/g, `(${xv})`);
     s = s.replace(/\)\s*\(/g,')*(');  // (a)(b) → (a)*(b)
     s = s.replace(/(\d)\(/g,'$1*(');   // 4( → 4*(
     s = s.replace(/\)(\d)/g,')*$1');   // )4 → )*4
-    s = s.replace(/(\d*)x\u00b2/g, (_,p)=>`(${p===''?1:+p}*${xv*xv})`);
-    s = s.replace(/(\d+)x/g,       (_,p)=>`(${+p*xv})`);
-    s = s.replace(/x/g, String(xv));
     try { return +new Function(`return (${s})`)(); } catch(e) { return NaN; }
   }
 
+  // improve 2026-12-11: exact check at five points. The old one compared two points with 2% slack, so it took
+  // x² + 16 = −25x for x² − 8x + 16 = −25x, and an identity like x² − 1 = x² − 1 (0 = 0 everywhere).
+  // The typed line (left − right) must be the expected expression times one number k ≠ 0.
   function checkEquivNumerical(inp) {
     const s = inp.replace(/\s/g,'').replace(/\u2212/g,'-');
     const ei = s.indexOf('=');
-    if(ei<0) return false;
+    if(ei<0||s.indexOf('=',ei+1)>=0) return false;
     const L=s.slice(0,ei), R=s.slice(ei+1);
-    if(isLinear) {
-      const pts = [1,2,3,4,5,-1,-2,-3].filter(t=>Math.abs(t-ex.solution)>0.4);
-      const [t1,t2] = pts;
-      const d1=evalAt(L,t1)-evalAt(R,t1), d2=evalAt(L,t2)-evalAt(R,t2);
-      if(isNaN(d1)||isNaN(d2)) return false;
-      const e1=ex.xCoeff*t1-ex.rhsVal, e2=ex.xCoeff*t2-ex.rhsVal;
-      if(Math.abs(e1)<0.001||Math.abs(e2)<0.001) return false;
-      return Math.abs(d1*e2-d2*e1) < 0.02*(Math.abs(d1*e2)+Math.abs(d2*e1)+1);
+    const want = isLinear ? (t)=>ex.xCoeff*t-ex.rhsVal
+      : (template==='D'||template==='E') ? (t)=>t*t+ex.qB*t+ex.qC
+      : (t)=>t*t+ex.qXCoeff*t;
+    const pts=[1,2,3,4,5,-1,-2,-3,6,-4,7,-5].filter(t=>Math.abs(want(t))>1e-9).slice(0,5);
+    let k=null;
+    for(const t of pts){
+      const d=evalAt(L,t)-evalAt(R,t);
+      if(!Number.isFinite(d)) return false;
+      if(k===null){ k=d/want(t); if(Math.abs(k)<1e-9) return false; continue; }
+      if(Math.abs(d-k*want(t))>1e-6*(1+Math.abs(d))) return false;
     }
-    if(template==='D'||template==='E') {
-      const sols=ex.solutions;
-      const pts=[5,7,-3,11,-5,13,-7].filter(t=>t!==0&&!sols.includes(t));
-      const [t1,t2]=pts;
-      const d1=evalAt(L,t1)-evalAt(R,t1), d2=evalAt(L,t2)-evalAt(R,t2);
-      if(isNaN(d1)||isNaN(d2)) return false;
-      const e1=t1*t1+ex.qB*t1+ex.qC, e2=t2*t2+ex.qB*t2+ex.qC;
-      if(Math.abs(e1)<0.001||Math.abs(e2)<0.001) return false;
-      return Math.abs(d1*e2-d2*e1) < 0.02*(Math.abs(d1*e2)+Math.abs(d2*e1)+1);
-    }
-    // template C
-    const q=ex.qXCoeff;
-    const pts=[1,2,3,-1,-2].filter(t=>t!==0&&t!==-q);
-    const [t1,t2]=pts;
-    const d1=evalAt(L,t1)-evalAt(R,t1), d2=evalAt(L,t2)-evalAt(R,t2);
-    if(isNaN(d1)||isNaN(d2)) return false;
-    const e1=t1*t1+q*t1, e2=t2*t2+q*t2;
-    if(Math.abs(e1)<0.001||Math.abs(e2)<0.001) return false;
-    return Math.abs(d1*e2-d2*e1) < 0.02*(Math.abs(d1*e2)+Math.abs(d2*e1)+1);
+    return true;
   }
 
   function checkEquivClean(inp) {
@@ -1860,7 +1857,7 @@ function Section5() {
   }
 
   function isCleanStep(inp) {
-    return !/[()²/]/.test(inp.replace(/\s/g,''));
+    return !/[()²/^]/.test(inp.replace(/\s/g,''));   // "x^2" goes to the exact value check too
   }
 
   // ─── Reset ───────────────────────────────────────────────────────────────
@@ -1887,8 +1884,8 @@ function Section5() {
     const clean = isCleanStep(inp);
     const equiv = clean ? checkEquivClean(inp) : checkEquivNumerical(inp);
     if(!equiv) { setFb('✗ לא נכון — בדוק את החישוב ונסה שוב'); return; }
-    // Level 1, step 2: always proceed to step 3 (phase 2) — never skip it
-    if(isPhase1 && level===1) {
+    // Levels 1 and 3, step 2: always proceed to the EqBox step (phase 2) — never skip it
+    if(isPhase1 && (level===1||level===3)) {
       setSteps(prev=>[...prev,{text:inp,clean:clean}]);
       setStepInp(''); setFb(''); setShowInput(false);
       setPhase(2);
@@ -1926,9 +1923,10 @@ function Section5() {
   function onArranged(r) {
     if(r.kind!=='zero') return;
     setArranged(r);
-    setSteps(prev=>[...prev,{text:r.text,clean:true}]);
+    if(level===2) setSteps(prev=>[...prev,{text:r.text,clean:true}]);
     setFb(''); setPhase(3);
   }
+  const sgn = (v)=>(v<0?'-':'+')+Math.abs(v);   // "+5" / "-5" for EqBox strings
   // level 2, step 1 (round 2): EqBox's "× x" cleared the denominator → it joins the steps list (like the typed step did)
   function onCleared(r) {
     if(r.kind!=='clear') return;
@@ -1945,7 +1943,7 @@ function Section5() {
   function EqDisplay() {
     if(template==='A') return (<>
       <Frac num={sqLabel} den={String(d)} big/>
-      <span style={{color:'#555',margin:'0 6px'}}>&minus;</span><span>{c}</span>
+      <span style={{color:'#555',margin:'0 6px'}}>{c<0?'+':'\u2212'}</span><span>{Math.abs(c)}</span>
       <span style={{color:'#c62828',margin:'0 8px'}}>=</span>
       <Frac num={`x\u00b2 \u2212 ${a*a}`} den={String(d)} big/>
     </>);
@@ -1954,7 +1952,7 @@ function Section5() {
       return (<>
         <Frac num={sqLabel} den="x" big/>
         <span style={{color:'#c62828',margin:'0 8px'}}>=</span>
-        <span>{ex.c}</span>
+        <span>{mn(ex.c)}</span>
       </>);
     }
     if(template==='E') {
@@ -1965,7 +1963,7 @@ function Section5() {
       return (<>
         <Frac num={<span style={{direction:'ltr'}}>{plus}{minus}</span>} den="x" big/>
         <span style={{color:'#c62828',margin:'0 8px'}}>=</span>
-        <span>{ex.c}</span>
+        <span>{mn(ex.c)}</span>
       </>);
     }
     const kSign=ex.k>=0?'+':'\u2212';
@@ -1979,7 +1977,7 @@ function Section5() {
   }
 
   function afterMultHint() {
-    if(template==='A') return `(x${aSign})\u00b2 \u2212 ${c*d} = x\u00b2 \u2212 ${a*a}`;
+    if(template==='A') return `(x${aSign})\u00b2 ${c<0?'+':'\u2212'} ${Math.abs(c*d)} = x\u00b2 \u2212 ${a*a}`;
     if(template==='D') return `(x${aSign})\u00b2 = ${ex.c}x`;
     if(template==='E') {
       const absA=Math.abs(ex.a);
@@ -2032,18 +2030,29 @@ function Section5() {
     else setFb('✗ לא נכון — נסה שוב');
   }
 
-  const hintMap = {
-    lv1_0: `המכנה המשותף של כל השברים הוא ${d}. כפול כל איבר בו.`,
-    lv1_1: `פרק: ${sqLabel} = x\u00b2${a>=0?'+'+2*a+'\u200bx':'\u2212'+Math.abs(2*a)+'\u200bx'}+${a*a} \u00a0 ו-\u00a0 x\u00b2\u2212${a*a} = (x${aSign})(x\u2212${Math.abs(a)}).`,
-    lv1_2: `בטל x\u00b2 משני הצדדים, אסוף איברים דומים — ברגע שאין סוגריים תעבור לגרירה.`,
-    lv1_3: `גרור את האיבר הקבוע לצד ימין — הסימן יתהפך.`,
-    open_0: `הביטוי ${sqLabel} הוא ריבוע — ניתן לכתיבה כ-(x${aSign})(x${aSign}).`,
-    open_1: `כפול כל איבר ב-${d}. שברים עם מכנה ${d} יהפכו לשלמים.`,
-    open_2: `פתח סוגריים, בטל, פשט — ברגע שאין סוגריים ושברים תעבור אוטומטית.`,
+  // improve 2026-12-11: one hint per level and step (the old ones said "גרור", "ב-undefined", and called
+  // (x + a)(x − a) a square). Math pieces stay left-to-right inside the Hebrew line.
+  const L = (t)=><bdi dir="ltr" className="ea-m">{t}</bdi>;
+  const sqName = a>=0?'(a + b)² = a² + 2ab + b²':'(a − b)² = a² − 2ab + b²';
+  const lcdHint = <>מסתכלים על המכנים של כל השברים: מהו המספר הקטן ביותר שמתחלק בכולם? בו כופלים את שני האגפים.</>;
+  const sqHint = <>פותחים את {L(sqLabel)} לפי הנוסחה {L(sqName)}, ואת שאר האיברים מעתיקים כמו שהם.</>;
+  const hints = {
+    1: [lcdHint, sqHint,
+        <>האיבר {L('x²')} נמצא בשני האגפים: מחסירים אותו משני האגפים, ואז מבודדים את {L('x')}.</>],
+    2: [<>המכנה הוא {L('x')}: בכלי בוחרים את {L('x')} שליד ״כפל במכנה״ ולוחצים אישור.</>,
+        template==='E'
+          ? <>{L(`(x + ${Math.abs(a)})(x − ${Math.abs(a)})`)} הוא סכום כפול הפרש: {L('(a + b)(a − b) = a² − b²')}.</>
+          : sqHint,
+        <>מעבירים את כל האיברים לאגף אחד, כך שבאגף השני נשאר {L('0')}.</>,
+        <>{L('a')} הוא המקדם של {L('x²')}, {L('b')} המקדם של {L('x')}, ו-{L('c')} המספר החופשי. הסימן שייך למקדם.</>,
+        <>פותרים בנוסחת השורשים, או בפירוק לטרינום.</>],
+    3: [lcdHint, sqHint,
+        <>מעבירים את כל האיברים לאגף אחד. המספרים מתבטלים, ונשארת משוואה בלי מספר חופשי.</>,
+        <>בשני האיברים יש {L('x')}: מוציאים אותו מחוץ לסוגריים.</>,
+        <>בשני האיברים יש {L('x')}: מוציאים אותו מחוץ לסוגריים.</>,
+        <>מכפלה שווה 0 כשאחד הגורמים שווה 0: {L('x = 0')}, או שמה שבסוגריים שווה 0.</>],
   };
-  const curHint = level===1
-    ? (hintMap[`lv1_${Math.min(phase,3)}`]||hintMap.lv1_3)
-    : (hintMap[`open_${Math.min(phase,2)}`]||hintMap.open_2);
+  const curHint = hints[level][Math.min(phase, hints[level].length-1)];
 
   // Shared text input box — handler can be a boolean (for level 1 submitStep) or a function
   const inputBox = (handler) => {
@@ -2069,7 +2078,7 @@ function Section5() {
           borderBottom:i<steps.length-1?'1px solid #e8eaf6':'none'}}>
           <span style={{fontSize:12,color:'#aaa',minWidth:22,textAlign:'right'}}>{i+1}.</span>
           <span style={{fontWeight:'bold',fontSize:16,direction:'ltr',fontFamily:'monospace',
-            color:st.clean?'#2e7d32':'#1a237e'}}>{st.text}</span>
+            color:st.clean?'#2e7d32':'#1a237e'}}>{st.text.replace(/\^2/g,'²')}</span>
           {st.clean&&<span style={{fontSize:11,color:'#43a047',background:'#e8f5e9',
             padding:'2px 8px',borderRadius:6,marginRight:'auto',direction:'rtl'}}>נקי ✓</span>}
         </div>))}
@@ -2079,9 +2088,11 @@ function Section5() {
   const gcfPath = !isLinear&&(<>
     {phase>=3&&(
       <div className="eq-card" style={{opacity:phase>4?0.5:1}}>
-        <div className="phase-title">שלב — הוצא גורם משותף</div>
+        <div className="phase-title">שלב 4 — הוצא גורם משותף</div>
+        {arranged&&arranged.a!==1&&<div style={{fontSize:13,color:'#555',direction:'rtl',marginBottom:6}}>
+          מחלקים את שני האגפים ב-<bdi dir="ltr">{arranged.a}</bdi>:</div>}
         <div className="info-box" style={{marginBottom:8,direction:'ltr',textAlign:'center'}}>
-          x\u00b2 + {ex.qXCoeff}x = 0
+          {`x² ${ex.qXCoeff<0?'−':'+'} ${Math.abs(ex.qXCoeff)}x = 0`}
         </div>
         <div className="input-row" style={{justifyContent:'center'}}>
           <label>גורם משותף =</label>
@@ -2090,7 +2101,7 @@ function Section5() {
           {phase===3&&<button className="btn btn-primary" onClick={chkGCF}>✓</button>}
         </div>
         {phase>=4&&(
-          <div className="input-row" style={{marginTop:10,justifyContent:'center',alignItems:'center'}}>
+          <div className="input-row" style={{marginTop:10,justifyContent:'center',alignItems:'center',direction:'ltr'}}>
             <label style={{fontWeight:'bold',direction:'ltr',whiteSpace:'nowrap'}}>x · ( x +</label>
             <input className="math-input" value={brackInp}
               onChange={e=>setBrackInp(e.target.value)} disabled={phase>4} placeholder="?"/>
@@ -2102,9 +2113,9 @@ function Section5() {
       </div>)}
     {phase>=5&&(
       <div className="eq-card">
-        <div className="phase-title">שלב — מהם שני הפתרונות?</div>
+        <div className="phase-title">שלב 5 — מהם שני הפתרונות?</div>
         <div className="info-box" style={{marginBottom:8}}>
-          x · (x + {ex.qXCoeff}) = 0 &nbsp;&rarr;&nbsp; כל גורם בנפרד שווה לאפס
+          <bdi dir="ltr">{`x · (x ${ex.qXCoeff<0?'−':'+'} ${Math.abs(ex.qXCoeff)}) = 0`}</bdi> &nbsp;&larr;&nbsp; כל גורם בנפרד שווה לאפס
         </div>
         <div className="input-row" style={{justifyContent:'center'}}>
           <label>x&#8321; =</label>
@@ -2125,8 +2136,10 @@ function Section5() {
       <div className="section-sub">שילוב: נעלם במכנה · נוסחאות כפל מקוצר · גורם משותף</div>
       <FormulasRef/>
 
-      {/* New equation */}
+      {/* Level + new equation (improve 2026-12-11: levels 1 and 3 had no way in) */}
       <div className="difficulty-row">
+        {[[1,'מכנה מספרי'],[2,'x במכנה'],[3,'גורם משותף']].map(([k,l])=>(
+          <button key={k} className={`diff-btn${level===k?' active':''}`} onClick={()=>{setLevel(k);reset(k);}}>{l}</button>))}
         <button className="btn btn-new" style={{marginRight:'auto'}} onClick={()=>reset()}>משוואה חדשה ↺</button>
       </div>
 
@@ -2152,7 +2165,7 @@ function Section5() {
       {/* ══════════════════════════════════════════════════
           LEVEL 1 — Structured 4-step flow
           ══════════════════════════════════════════════════ */}
-      {level===1&&(<>
+      {(level===1||level===3)&&(<>
 
         {/* ── Step 1: Find LCD ── */}
         <div className="eq-card" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>
@@ -2178,10 +2191,10 @@ function Section5() {
         {/* ── Step 2: Apply formulas ── */}
         {phase>=1&&(
           <div className="eq-card" style={{opacity:phase>1?0.5:1,pointerEvents:phase>1?'none':'auto'}}>
-            <div className="phase-title">שלב 2 — פרק לפי נוסחאות כפל מקוצר</div>
+            <div className="phase-title">שלב 2 — פתח סוגריים לפי נוסחאות כפל מקוצר</div>
             <div className="info-box" style={{marginBottom:10}}>
               <span style={{direction:'rtl',display:'block',marginBottom:4,fontSize:13}}>
-                פרק כל ביטוי לפי הנוסחה המתאימה (אין חובה לפשט):
+                פתח כל ביטוי לפי הנוסחה המתאימה וכתוב את המשוואה (אין חובה לפשט):
               </span>
             </div>
             {phase===1&&(<>
@@ -2194,13 +2207,22 @@ function Section5() {
         {/* ── Steps history ── */}
         {stepsHistory}
 
-        {/* ── Step 3: arrange and solve in EqBox ── */}
-        {phase>=2&&steps.length>0&&(
+        {/* ── Step 3: arrange (and, level 1, solve) in EqBox ── */}
+        {level===1&&phase>=2&&steps.length>0&&(
           <div className="eq-card">
-            <div className="phase-title">שלב 3 — סדר את המשוואה</div>
-            <EqBox equation={eqbStart(steps[steps.length-1].text, `${ex.xCoeff}x=${ex.rhsVal}`)}
+            <div className="phase-title">שלב 3 — סדר ופתור את המשוואה</div>
+            <EqBox key={'s5a-'+round} equation={eqbStart(steps[steps.length-1].text, `${ex.xCoeff}x=${ex.rhsVal}`)}
               bare tone="topic" onSolved={onLinearSolved}/>
           </div>)}
+        {level===3&&phase>=2&&steps.length>0&&(
+          <div className="eq-card" style={{opacity:phase>2?0.5:1,pointerEvents:phase>2?'none':'auto'}}>
+            <div className="phase-title">שלב 3 — סדר את המשוואה</div>
+            <EqBox key={'s5c-'+round} equation={eqbStart(steps[steps.length-1].text, `x²${sgn(ex.qXCoeff)}x=0`)}
+              goal="zero" chips={['x²','x']} bare tone="topic" onSolved={onArranged}/>
+          </div>)}
+
+        {/* Level 3, steps 4–5: common factor → two solutions */}
+        {level===3&&gcfPath}
 
       </>)}
 
@@ -2213,7 +2235,7 @@ function Section5() {
         <div className="eq-card" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>
           <div className="phase-title">שלב 1 — הכפל במכנה המשותף</div>
           <div style={{fontSize:13,color:'#555',direction:'rtl',marginBottom:10}}>
-            המכנה הוא <strong>x</strong>. כפול את שני אגפי המשוואה ב-x וכתוב את התוצאה:
+            המכנה הוא <strong>x</strong>. כפול את שני אגפי המשוואה ב-x:
           </div>
           {/* EqBox (round 2): "× x" clears the denominator; its solved line stays as the step's result */}
           <EqBox key={'s5x-'+round} equation={template==='D'?`(x${a>=0?'+':''}${a})²/x=${ex.c}`:`(x+${Math.abs(a)})(x-${Math.abs(a)})/x=${ex.c}`}
@@ -2223,7 +2245,7 @@ function Section5() {
         {/* Step 2: Expand using formulas */}
         {phase>=1&&(
           <div className="eq-card" style={{opacity:phase>1?0.5:1,pointerEvents:phase>1?'none':'auto'}}>
-            <div className="phase-title">שלב 2 — פרק לפי נוסחאות כפל מקוצר</div>
+            <div className="phase-title">שלב 2 — פתח סוגריים לפי נוסחאות כפל מקוצר</div>
             <div style={{fontSize:13,color:'#555',direction:'rtl',marginBottom:10}}>
               פתח את הסוגריים בעזרת נוסחאות הכפל המקוצר:
             </div>
@@ -2237,7 +2259,7 @@ function Section5() {
         {phase>=2&&steps[1]&&(
           <div className="eq-card" style={{opacity:phase>2?0.5:1,pointerEvents:phase>2?'none':'auto'}}>
             <div className="phase-title">שלב 3 — סדר את המשוואה</div>
-            <EqBox equation={eqbStart(steps[1].text, template==='D'?`x²+${2*a}x+${a*a}=${ex.c}x`:`x²-${a*a}=${ex.c}x`)}
+            <EqBox equation={eqbStart(steps[1].text, template==='D'?`x²${sgn(2*a)}x+${a*a}=${ex.c}x`:`x²-${a*a}=${ex.c}x`)}
               goal="zero" chips={['x²','x']} bare tone="topic" onSolved={onArranged}/>
           </div>)}
 
@@ -2281,69 +2303,6 @@ function Section5() {
             </div>
             {fb&&phase===4&&<div className="feedback-err" style={{textAlign:'center',marginTop:6}}>{fb}</div>}
           </div>)}
-
-      </>)}
-
-      {/* ══════════════════════════════════════════════════
-          LEVEL 3 — Open-ended flow
-          ══════════════════════════════════════════════════ */}
-      {level===3&&(<>
-
-        {/* Phase 0: Identify squared expression */}
-        {phase===0&&(
-          <div className="eq-card">
-            <div className="phase-title">שלב 1 — זיהוי ריבוע ביטוי</div>
-            <div className="info-box" style={{direction:'ltr',fontSize:16,lineHeight:1.8}}>
-              <span style={{direction:'rtl',display:'block',marginBottom:6,fontSize:13,color:'#555'}}>
-                הביטוי בריבוע ניתן לכתיבה כמכפלה של הביטוי בעצמו:
-              </span>
-              <strong>{sqLabel}&nbsp;=&nbsp;(x{aSign})(x{aSign})</strong>
-            </div>
-            <div style={{textAlign:'center',marginTop:14}}>
-              <button className="btn btn-primary" onClick={handleIdentify}>✓ הבנתי — ממשיכים</button>
-            </div>
-          </div>)}
-
-        {/* Phase 1: Write after ×d */}
-        {phase===1&&(
-          <div className="eq-card">
-            <div className="phase-title">שלב 2 — כפול ב-{d} משני הצדדים</div>
-            <div className="info-box" style={{marginBottom:10}}>
-              <span style={{direction:'rtl',display:'block',marginBottom:4,fontSize:13}}>
-                הצורה הצפויה לאחר כפול ב-{d} (ניתן להשאיר סוגריים):
-              </span>
-              <code style={{direction:'ltr',display:'block',fontSize:15,color:'#1565c0',textAlign:'center'}}>
-                {afterMultHint()}
-              </code>
-            </div>
-            {inputBox(true)}
-            {fb&&<div className={fb.startsWith('✗')?'feedback-err':'feedback-ok'}
-              style={{marginTop:8,textAlign:'center'}}>{fb}</div>}
-          </div>)}
-
-        {/* Steps history */}
-        {stepsHistory}
-
-        {/* Phase 2: Open-ended simplification */}
-        {phase===2&&steps.length>0&&(
-          <div className="eq-card">
-            <div style={{display:'flex',alignItems:'center',gap:16,direction:'ltr',
-              justifyContent:'center',flexWrap:'wrap',padding:'6px 0'}}>
-              {!showInput&&(
-                <button className="btn btn-primary" onClick={()=>setShowInput(true)}>פשט ↓</button>)}
-              <span style={{fontWeight:'bold',fontSize:18,fontFamily:'monospace',color:'#2e7d32',
-                background:'#e8f5e9',padding:'8px 16px',borderRadius:8,border:'1.5px solid #a5d6a7'}}>
-                {steps[steps.length-1].text}
-              </span>
-            </div>
-            {showInput&&(<>
-              {inputBox(false)}
-              {fb&&<div className="feedback-err" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}
-            </>)}
-          </div>)}
-
-        {/* Phase 3+: quadratic GCF */}
-        {gcfPath}
 
       </>)}
 

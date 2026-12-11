@@ -2617,6 +2617,354 @@
       "old": "          {phase===0&&(<>\n            {inputBox(()=>submitLv2Step(0))}\n            {fb&&<div className=\"feedback-err\" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n          </>)}\n          {phase>0&&(\n            <div className=\"info-box\" style={{marginTop:6,direction:'ltr',textAlign:'center',fontSize:15}}>\n              <strong>{afterMultHint()}</strong>\n            </div>)}\n",
       "new": "          {/* EqBox (round 2): \"× x\" clears the denominator; its solved line stays as the step's result */}\n          <EqBox key={'s5x-'+round} equation={template==='D'?`(x${a>=0?'+':''}${a})²/x=${ex.c}`:`(x+${Math.abs(a)})(x-${Math.abs(a)})/x=${ex.c}`}\n            goal=\"clear\" cross={false} hint={false} bare tone=\"topic\" onSolved={onCleared}/>\n",
       "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  const s = inp.replace(/\\s/g,'').replace(/^\\(|\\)$/g,'');\n",
+      "new": "  const s = inp.replace(/\\s/g,'').replace(/[−–]/g,'-').replace(/^\\(|\\)$/g,'');\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  const s=inp.replace(/\\s/g,'');\n",
+      "new": "  const s=inp.replace(/\\s/g,'').replace(/[−–]/g,'-');\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    const disc=B*B-4*A*C3; if(disc<0) continue;\n",
+      "new": "    const disc=B*B-4*A*C3; if(disc<=0) continue;   // two different solutions (the page asks for x₁ and x₂)\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "function renderLinearEq(display) {\n",
+      "new": "// a real minus sign for shown numbers, and \"+ 3\" / \"− 3\" for a term (improve 2026-12-11: \"+0\", \"-3\" with a hyphen)\nconst mn = (v) => (v<0 ? '−'+Math.abs(v) : String(v));\nconst sgnTerm = (v) => (v<0 ? '− '+Math.abs(v) : '+ '+v);\nfunction renderLinearEq(display) {\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "      <Frac num=\"x\" den={String(a)} big/><span style={{color:'#555'}}>{b>=0?'+':''}{b}</span><span style={{color:'#c62828'}}>=</span><span>{c}</span>\n",
+      "new": "      <Frac num=\"x\" den={String(a)} big/>{b!==0&&<span style={{color:'#555'}}>{sgnTerm(b)}</span>}<span style={{color:'#c62828'}}>=</span><span>{mn(c)}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "      <Frac num={<span>{a===1?'':a}x {b>=0?'+ '+b:'− '+Math.abs(b)}</span>} den={String(d)} big/><span style={{color:'#c62828'}}>=</span><span>{c}</span>\n    </span>);\n  if (type==='a_over_xPlusP_plus_b_eq_c') {\n    const denStr = p>=0?`x + ${p}`:`x − ${Math.abs(p)}`;\n    return (\n      <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>\n        <Frac num={String(a)} den={denStr} big/>\n        {b!==0&&<span style={{color:'#555'}}>{b>0?'+':''}{b}</span>}\n        <span style={{color:'#c62828'}}>=</span><span>{c}</span>\n",
+      "new": "      <Frac num={<span>{a===1?'':a}x{b!==0?' '+sgnTerm(b):''}</span>} den={String(d)} big/><span style={{color:'#c62828'}}>=</span><span>{mn(c)}</span>\n    </span>);\n  if (type==='a_over_xPlusP_plus_b_eq_c') {\n    const denStr = p===0?'x':p>0?`x + ${p}`:`x − ${Math.abs(p)}`;\n    return (\n      <span style={{display:'inline-flex',alignItems:'center',gap:8,direction:'ltr',fontSize:22,fontWeight:'bold'}}>\n        <Frac num={mn(a)} den={denStr} big/>\n        {b!==0&&<span style={{color:'#555'}}>{sgnTerm(b)}</span>}\n        <span style={{color:'#c62828'}}>=</span><span>{mn(c)}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "        <Frac num={String(s)} den={denStr} big/>\n",
+      "new": "        <Frac num={mn(s)} den={denStr} big/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "      <span>x</span><span style={{color:'#555'}}>+</span><Frac num={String(a)} den=\"x\" big/><span style={{color:'#c62828'}}>=</span><span>{b}</span>\n",
+      "new": "      <span>x</span><span style={{color:'#555'}}>{a<0?'−':'+'}</span><Frac num={String(Math.abs(a))} den=\"x\" big/><span style={{color:'#c62828'}}>=</span><span>{mn(b)}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "      <Frac num={String(Math.abs(a))} den={denStr} big/><span style={{color:'#c62828'}}>=</span><span>{b}</span>\n",
+      "new": "      <Frac num={String(Math.abs(a))} den={denStr} big/><span style={{color:'#c62828'}}>=</span><span>{mn(b)}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "      <Frac num={String(a)} den={d1} big/><span style={{color:'#555'}}>{bSign}</span>\n      <Frac num={String(Math.abs(b))} den={d2} big/><span style={{color:'#c62828'}}>=</span><span>{c}</span>\n",
+      "new": "      <Frac num={mn(a)} den={d1} big/><span style={{color:'#555'}}>{bSign}</span>\n      <Frac num={String(Math.abs(b))} den={d2} big/><span style={{color:'#c62828'}}>=</span><span>{mn(c)}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "      ok=lcmInp.replace(/\\s/g,'')===exp;\n",
+      "new": "      ok=lcmInp.replace(/\\s/g,'').replace(/[−–]/g,'-').replace(/^\\((.*)\\)$/,'$1')===exp;\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    else setFb(lv===3?'✗ לא נכון. כתוב למשל: (x-2)(x+3)':'✗ לא נכון — נסה שוב');\n",
+      "new": "    else setFb(lv===3?'✗ לא נכון. כתוב למשל: (x-2)(x+3)':lv===1?'✗ לא נכון: מהו המכנה של השבר?':'✗ לא נכון — נסה שוב');\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "        <button className=\"btn btn-new\" style={{marginRight:'auto'}} onClick={()=>reset()}>משוואה חדשה ↺</button>\n      </div>\n\n      <div className=\"eq-card\">\n        <div className=\"phase-title\">המשוואה:</div>\n        <div className=\"eq-row\">{renderQuadEq(display)}</div>\n",
+      "new": "        {[[1,'מכנה x'],[2,'מכנה עם x ומספר'],[3,'שני שברים']].map(([k,l])=>(\n          <button key={k} className={`diff-btn${level===k?' active':''}`} onClick={()=>{setLevel(k);reset(k);}}>{l}</button>))}\n        <button className=\"btn btn-new\" style={{marginRight:'auto'}} onClick={()=>reset()}>משוואה חדשה ↺</button>\n      </div>\n\n      <div className=\"eq-card\">\n        <div className=\"phase-title\">המשוואה:</div>\n        <div className=\"eq-row\">{renderQuadEq(display)}</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  do { b = level>=3 ? pick([3,4,5,6]) : pick([2,3,4,5]); } while (gcd(n,b)!==1);\n",
+      "new": "  do { b = level>=3 ? pick([3,4,5,6,7,8,9]) : pick([2,3,4,5,6,7,8,9]); } while (gcd(n,b)!==1);\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    a=rand(-5,5); b=rand(-5,5);\n",
+      "new": "    a=randNonZero(-5,5); b=randNonZero(-5,5);   // never (x + 0)²\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "function SimplifyStep({ xCoeff, constant, rhs, onDone }) {\n",
+      "new": "function SimplifyStep({ xCoeff, constant, rhs, onDone, minusOf }) {\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    if(ok){ setDone(true); setFb(''); onDone(); }\n",
+      "new": "    if(ok){ setDone(true); setFb(''); onDone(); return; }\n    // (x+a)² − (x+b)²: the minus before the second bracket was not applied to every term\n    const [ma,mb]=minusOf||[];\n    if(minusOf && (p.xC===2*(ma+mb) || p.kC===ma*ma+mb*mb)) setFb('✗ שים לב למינוס שלפני הסוגריים השניים: הוא הופך את הסימן של כל איבר בתוכם');\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "            disabled={done} placeholder={`${xLabel(xCoeff)} = ?`}/>\n",
+      "new": "            disabled={done}/>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "          placeholder={`${xLabel(xCoeff)}x ${constant>=0?'+':''}${constant} = ${rhs}`}\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  const [factInp, setFactInp] = useState('');\n  const [factInp2, setFactInp2] = useState('');\n",
+      "new": "  const [abA, setAbA] = useState('');   // step 2: a = x + a, b = x + b (improve 2026-12-11: it was the same line typed twice)\n  const [abB, setAbB] = useState('');\n  const [factInp2, setFactInp2] = useState('');\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  function reset() { setEx(makeLinearSM()); setPhase(0); setChosen(null); setWrongPick(null); setFactInp(''); setFactInp2(''); setFb(''); }\n",
+      "new": "  function reset() { setEx(makeLinearSM()); setPhase(0); setChosen(null); setWrongPick(null); setAbA(''); setAbB(''); setFactInp2(''); setFb(''); }\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  function checkFactored() {\n    if(checkGLinear(factInp,ex.a,ex.b)){setPhase(2);setFb('');}\n    else setFb('✗ לא נכון — נסה שוב');\n",
+      "new": "  // Step 2: a and b of a² − b² are the two bracket expressions, in order\n  function checkAB() {\n    const is=(v,k)=>{const q=parseExpr(String(v).replace(/[()]/g,'').replace(/[−–]/g,'-'));return !!q&&q.xC===1&&q.kC===k;};\n    const okA=is(abA,ex.a), okB=is(abB,ex.b);\n    if(okA&&okB){setPhase(2);setFb('');}\n    else if(is(abA,ex.b)&&is(abB,ex.a)) setFb('✗ הפוך: a הוא מה שבריבוע הראשון, b מה שבריבוע שאחרי המינוס');\n    else setFb(!okA?'✗ a לא נכון: מה נמצא בתוך הריבוע הראשון?':'✗ b לא נכון: מה נמצא בתוך הריבוע השני?');\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  return (\n    <div>\n      <div className=\"eq-card\">\n        <div className=\"phase-title\">פתור את המשוואה:</div>\n        <div className=\"eq-row\" style={{fontSize:20,direction:'ltr'}}>\n          <span>{e1Str}</span><span style={{color:'#555',margin:'0 6px'}}>−</span><span>{e2Str}</span>\n          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{ex.c}</span>\n        </div>\n      </div>\n      <div className=\"eq-card\" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>\n        <div className=\"phase-title\">שלב 1 — למה הצד השמאל דומה?</div>\n",
+      "new": "  const e1In=e1Str.slice(0,-1), e2In=e2Str.slice(0,-1);   // (x + 3) without the square\n  return (\n    <div>\n      <div className=\"eq-card\">\n        <div className=\"phase-title\">פתור את המשוואה:</div>\n        <div className=\"eq-row\" style={{fontSize:20,direction:'ltr'}}>\n          <span>{e1Str}</span><span style={{color:'#555',margin:'0 6px'}}>−</span><span>{e2Str}</span>\n          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{ex.c}</span>\n        </div>\n      </div>\n      <div className=\"eq-card\" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>\n        <div className=\"phase-title\">שלב 1 — למה הצד השמאל דומה?</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "          <div className=\"phase-title\">שלב 2 — פרק את הצד השמאל לגורמים וכתוב את המשוואה:</div>\n          <div style={{fontSize:12,color:'#888',textAlign:'center',marginBottom:6,direction:'rtl'}}>\n            השתמש בנוסחה: (a+b)(a−b) = a²−b²\n          </div>\n          <div style={{display:'flex',alignItems:'center',gap:10,justifyContent:'center',direction:'ltr',marginTop:6}}>\n            <input style={{width:300,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,\n              fontSize:17,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',\n              background:phase>1?'#f5f5f5':'#fff'}}\n              value={factInp} onChange={e=>setFactInp(e.target.value)}\n              onKeyDown={e=>e.key==='Enter'&&phase===1&&checkFactored()}\n              disabled={phase>1}/>\n            {phase===1&&<button className=\"btn btn-primary\" onClick={checkFactored}>✓ אשר</button>}\n          </div>\n          {fb&&phase===1&&<div className=\"feedback-err\" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n",
+      "new": "          <div className=\"phase-title\">שלב 2 — מה a ומה b?</div>\n          <div className=\"ea-hintline\">בנוסחה <bdi dir=\"ltr\">a² − b² = (a + b)(a − b)</bdi>, כל ריבוע הוא ביטוי שלם בתוך סוגריים.</div>\n          <div className=\"ab-row\" dir=\"ltr\">\n            <label>a =<input className=\"math-input\" style={{width:96}} value={abA} onChange={e=>setAbA(e.target.value)} disabled={phase>1}/></label>\n            <label>b =<input className=\"math-input\" style={{width:96}} value={abB} onChange={e=>setAbB(e.target.value)} onKeyDown={e=>e.key==='Enter'&&phase===1&&checkAB()} disabled={phase>1}/></label>\n            {phase===1&&<button className=\"btn btn-primary\" onClick={checkAB}>✓ אשר</button>}\n          </div>\n          {fb&&phase===1&&<div className=\"feedback-err\" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n          {phase>1&&<div className=\"ea-subst\" dir=\"ltr\">\n            <span>[{e1In} + {e2In}]</span><span>·</span><span>[{e1In} − {e2In}]</span><span className=\"ea-eqs\">=</span><span>{mn(ex.c)}</span>\n          </div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  const [exprInp, setExprInp] = useState('');\n  const [fb, setFb] = useState('');\n\n  function reset() {\n",
+      "new": "  const [sq1, setSq1] = useState('');   // step 3: each square expanded on its own (improve 2026-12-11)\n  const [sq2, setSq2] = useState('');\n  const [fb, setFb] = useState('');\n\n  function reset() {\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    setExprInp(''); setFb('');\n",
+      "new": "    setSq1(''); setSq2(''); setFb('');\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  function checkExpr() {\n    if(checkELinear(exprInp,ex.a,ex.b)){setPhase(3);setFb('');}\n    else setFb('✗ לא נכון — נסה שוב');\n",
+      "new": "  function checkSquares() {\n    const ok=(v,k)=>{const q=parseExpr2(v);return !!q&&q.x2C===1&&q.xC===2*k&&q.kC===k*k;};\n    const o1=ok(sq1,ex.a), o2=ok(sq2,ex.b);\n    if(o1&&o2){setPhase(3);setFb('');return;}\n    const iso=(t)=>'\\u2066'+t+'\\u2069';   // keeps the math left-to-right inside the Hebrew message\n    const bad=!o1?{v:sq1,k:ex.a,s:iso(e1Str)}:{v:sq2,k:ex.b,s:iso(e2Str)};\n    const q=parseExpr2(bad.v);\n    setFb(q&&q.x2C===1&&q.xC===0&&q.kC===bad.k*bad.k\n      ?`✗ ${bad.s} לא נכון: חסר האיבר האמצעי 2ab`\n      :`✗ הפיתוח של ${bad.s} לא נכון — בדוק לפי הנוסחה`);\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  const smOpts=[{k:'sq_plus',label:'a² + 2ab + b²'},{k:'sq_minus',label:'a² − 2ab + b²'},{k:'diff_sq',label:'a² − b²'}];\n\n  return (\n    <div>\n      <div className=\"eq-card\">\n        <div className=\"phase-title\">פתור את המשוואה:</div>\n        <div className=\"eq-row\" style={{fontSize:20,direction:'ltr'}}>\n          <span>{e1Str}</span><span style={{color:'#555',margin:'0 6px'}}>−</span><span>{e2Str}</span>\n          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{ex.c}</span>\n        </div>\n      </div>\n      <div className=\"eq-card\" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>\n",
+      "new": "  const smOpts=[{k:'sq_plus',label:'a² + 2ab + b²'},{k:'sq_minus',label:'a² − 2ab + b²'},{k:'diff_sq',label:'a² − b²'}];\n  const tri=(k)=>`x² ${k>0?'+':'−'} ${2*Math.abs(k)}x + ${k*k}`;   // (x + k)² expanded\n\n  return (\n    <div>\n      <div className=\"eq-card\">\n        <div className=\"phase-title\">פתור את המשוואה:</div>\n        <div className=\"eq-row\" style={{fontSize:20,direction:'ltr'}}>\n          <span>{e1Str}</span><span style={{color:'#555',margin:'0 6px'}}>−</span><span>{e2Str}</span>\n          <span style={{color:'#c62828',margin:'0 6px'}}>=</span><span>{ex.c}</span>\n        </div>\n      </div>\n      <div className=\"eq-card\" style={{opacity:phase>0?0.5:1,pointerEvents:phase>0?'none':'auto'}}>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "        <div className=\"phase-title\">שלב 1 — {e1Str} דומה ל...?</div>\n",
+      "new": "        <div className=\"phase-title\">שלב 1 — <bdi dir=\"ltr\">{e1Str}</bdi> דומה ל...?</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "          <div className=\"phase-title\">שלב 2 — {e2Str} דומה ל...?</div>\n",
+      "new": "          <div className=\"phase-title\">שלב 2 — <bdi dir=\"ltr\">{e2Str}</bdi> דומה ל...?</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "          <div className=\"phase-title\">שלב 3 — כתוב את המשוואה המפותחת הפשוטה (צד שמאל בלבד):</div>\n          <div style={{display:'flex',alignItems:'center',gap:10,justifyContent:'center',direction:'ltr',marginTop:10}}>\n            <input style={{width:200,padding:'10px 14px',border:'2.5px solid #9fa8da',borderRadius:10,\n              fontSize:17,fontWeight:'bold',textAlign:'center',outline:'none',direction:'ltr',\n              background:phase>2?'#f5f5f5':'#fff'}}\n              value={exprInp} onChange={e=>setExprInp(e.target.value)}\n              onKeyDown={e=>e.key==='Enter'&&phase===2&&checkExpr()}\n              disabled={phase>2}/>\n            <span style={{fontWeight:'bold',fontSize:18,color:'#c62828'}}> = {ex.c}</span>\n            {phase===2&&<button className=\"btn btn-primary\" onClick={checkExpr}>✓ אשר</button>}\n          </div>\n",
+      "new": "          <div className=\"phase-title\">שלב 3 — פתח כל ריבוע לפי הנוסחה:</div>\n          <div className=\"ea-sqrows\" dir=\"ltr\">\n            <label><span>{e1Str} =</span><input className=\"math-input\" value={sq1} onChange={e=>setSq1(e.target.value)} disabled={phase>2}/></label>\n            <label><span>{e2Str} =</span><input className=\"math-input\" value={sq2} onChange={e=>setSq2(e.target.value)} onKeyDown={e=>e.key==='Enter'&&phase===2&&checkSquares()} disabled={phase>2}/></label>\n          </div>\n          {phase===2&&<div style={{textAlign:'center',marginTop:12}}><button className=\"btn btn-primary\" onClick={checkSquares}>✓ אשר</button></div>}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "          <SimplifyStep xCoeff={ex.xCoeff} constant={ex.constant} rhs={ex.c} onDone={()=>setPhase(4)}/>\n        </div>)}\n      {phase>=4&&(\n        <div className=\"eq-card\">\n          <div className=\"phase-title\">שלב 5 — פתור ל-x:</div>\n          <EqBox equation={linSMEq(ex)} bare tone=\"topic\" onSolved={r=>{if(r.kind==='value'){setPhase(6);setFb('');}}}/>\n        </div>)}\n      {phase===6&&(<><div className=\"success-banner\">✅ נכון! x = {ex.x}</div>\n        <div style={{textAlign:'center',marginTop:14}}><button className=\"btn btn-new\" onClick={reset}>תרגיל חדש ↺</button></div></>)}\n    </div>);\n}\n\n// ══ ד — פתרון עם פיתוח, קשה (ריבועי) ═════════\n",
+      "new": "          <div className=\"ea-subst\" dir=\"ltr\"><span>({tri(ex.a)})</span><span>−</span><span>({tri(ex.b)})</span><span className=\"ea-eqs\">=</span><span>{mn(ex.c)}</span></div>\n          <SimplifyStep xCoeff={ex.xCoeff} constant={ex.constant} rhs={ex.c} minusOf={[ex.a,ex.b]} onDone={()=>setPhase(4)}/>\n        </div>)}\n      {phase>=4&&(\n        <div className=\"eq-card\">\n          <div className=\"phase-title\">שלב 5 — פתור ל-x:</div>\n          <EqBox equation={linSMEq(ex)} bare tone=\"topic\" onSolved={r=>{if(r.kind==='value'){setPhase(6);setFb('');}}}/>\n        </div>)}\n      {phase===6&&(<><div className=\"success-banner\">✅ נכון! x = {ex.x}</div>\n        <div style={{textAlign:'center',marginTop:14}}><button className=\"btn btn-new\" onClick={reset}>תרגיל חדש ↺</button></div></>)}\n    </div>);\n}\n\n// ══ ד — פתרון עם פיתוח, קשה (ריבועי) ═════════\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "        <div className=\"phase-title\">שלב 1 — {sqStr} דומה ל...?</div>\n",
+      "new": "        <div className=\"phase-title\">שלב 1 — <bdi dir=\"ltr\">{sqStr}</bdi> דומה ל...?</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    const casesD=[\n      {a:2,c:9, sols:[1,4]},\n      {a:3,c:16,sols:[1,9]},\n      {a:4,c:25,sols:[1,16]},\n      {a:6,c:25,sols:[4,9]},\n      {a:5,c:36,sols:[1,25]},\n      {a:8,c:36,sols:[4,16]},\n    ];\n    const casesE=[\n      {a:3,c:8, sols:[-1,9]},\n      {a:4,c:6, sols:[-2,8]},\n      {a:6,c:9, sols:[-3,12]},\n      {a:6,c:5, sols:[-4,9]},\n      {a:6,c:16,sols:[-2,18]},\n    ];\n    if(Math.random()<0.5){\n      const {a,c,sols}=pick(casesD);\n      return {template:'D',a,c,solutions:sols,qA:1,qB:2*a-c,qC:a*a};\n    } else {\n      const {a,c,sols}=pick(casesE);\n      return {template:'E',a,c,solutions:sols,qA:1,qB:-c,qC:-(a*a)};\n    }\n",
+      "new": "    // improve 2026-12-11: generated (it was 11 fixed equations). Same two shapes, two different whole roots, x ≠ 0.\n    // D: (x+a)²/x = c → x² + (2a−c)x + a² = 0 → the roots multiply to a², add to c − 2a\n    // E: (x+a)(x−a)/x = c → x² − cx − a² = 0 → the roots multiply to −a², add to c\n    const D = Math.random()<0.5;\n    for(let t=0;t<500;t++){\n      const a = D ? randNonZero(-6,6) : rand(2,6);\n      if(D&&Math.abs(a)<2) continue;\n      const P = D ? a*a : -a*a;\n      const r1 = randNonZero(-18,18); if(P%r1!==0) continue;\n      const r2 = P/r1; if(r1===r2||Math.abs(r2)>18) continue;\n      const c = D ? r1+r2+2*a : r1+r2;\n      if(c===0||Math.abs(c)>30) continue;\n      const sols=[r1,r2].sort((u,v)=>u-v);\n      return D ? {template:'D',a,c,solutions:sols,qA:1,qB:2*a-c,qC:a*a}\n               : {template:'E',a,c,solutions:sols,qA:1,qB:-c,qC:-(a*a)};\n    }\n    return {template:'D',a:2,c:9,solutions:[1,4],qA:1,qB:-5,qC:4};\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    s = s.replace(/\\)\\s*\\(/g,')*(');  // (a)(b) → (a)*(b)\n",
+      "new": "    // x in brackets first (so −x and x(x + 1) work for negative x too), then the hidden \"·\"\n    s = s.replace(/x\\u00b2/g, `(${xv*xv})`);\n    s = s.replace(/x/g, `(${xv})`);\n    s = s.replace(/\\)\\s*\\(/g,')*(');  // (a)(b) → (a)*(b)\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    s = s.replace(/(\\d*)x\\u00b2/g, (_,p)=>`(${p===''?1:+p}*${xv*xv})`);\n    s = s.replace(/(\\d+)x/g,       (_,p)=>`(${+p*xv})`);\n    s = s.replace(/x/g, String(xv));\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  function checkEquivNumerical(inp) {\n",
+      "new": "  // improve 2026-12-11: exact check at five points. The old one compared two points with 2% slack, so it took\n  // x² + 16 = −25x for x² − 8x + 16 = −25x, and an identity like x² − 1 = x² − 1 (0 = 0 everywhere).\n  // The typed line (left − right) must be the expected expression times one number k ≠ 0.\n  function checkEquivNumerical(inp) {\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    if(ei<0) return false;\n    const L=s.slice(0,ei), R=s.slice(ei+1);\n    if(isLinear) {\n      const pts = [1,2,3,4,5,-1,-2,-3].filter(t=>Math.abs(t-ex.solution)>0.4);\n      const [t1,t2] = pts;\n      const d1=evalAt(L,t1)-evalAt(R,t1), d2=evalAt(L,t2)-evalAt(R,t2);\n      if(isNaN(d1)||isNaN(d2)) return false;\n      const e1=ex.xCoeff*t1-ex.rhsVal, e2=ex.xCoeff*t2-ex.rhsVal;\n      if(Math.abs(e1)<0.001||Math.abs(e2)<0.001) return false;\n      return Math.abs(d1*e2-d2*e1) < 0.02*(Math.abs(d1*e2)+Math.abs(d2*e1)+1);\n    }\n    if(template==='D'||template==='E') {\n      const sols=ex.solutions;\n      const pts=[5,7,-3,11,-5,13,-7].filter(t=>t!==0&&!sols.includes(t));\n      const [t1,t2]=pts;\n      const d1=evalAt(L,t1)-evalAt(R,t1), d2=evalAt(L,t2)-evalAt(R,t2);\n      if(isNaN(d1)||isNaN(d2)) return false;\n      const e1=t1*t1+ex.qB*t1+ex.qC, e2=t2*t2+ex.qB*t2+ex.qC;\n      if(Math.abs(e1)<0.001||Math.abs(e2)<0.001) return false;\n      return Math.abs(d1*e2-d2*e1) < 0.02*(Math.abs(d1*e2)+Math.abs(d2*e1)+1);\n    }\n    // template C\n    const q=ex.qXCoeff;\n    const pts=[1,2,3,-1,-2].filter(t=>t!==0&&t!==-q);\n    const [t1,t2]=pts;\n    const d1=evalAt(L,t1)-evalAt(R,t1), d2=evalAt(L,t2)-evalAt(R,t2);\n    if(isNaN(d1)||isNaN(d2)) return false;\n    const e1=t1*t1+q*t1, e2=t2*t2+q*t2;\n    if(Math.abs(e1)<0.001||Math.abs(e2)<0.001) return false;\n    return Math.abs(d1*e2-d2*e1) < 0.02*(Math.abs(d1*e2)+Math.abs(d2*e1)+1);\n",
+      "new": "    if(ei<0||s.indexOf('=',ei+1)>=0) return false;\n    const L=s.slice(0,ei), R=s.slice(ei+1);\n    const want = isLinear ? (t)=>ex.xCoeff*t-ex.rhsVal\n      : (template==='D'||template==='E') ? (t)=>t*t+ex.qB*t+ex.qC\n      : (t)=>t*t+ex.qXCoeff*t;\n    const pts=[1,2,3,4,5,-1,-2,-3,6,-4,7,-5].filter(t=>Math.abs(want(t))>1e-9).slice(0,5);\n    let k=null;\n    for(const t of pts){\n      const d=evalAt(L,t)-evalAt(R,t);\n      if(!Number.isFinite(d)) return false;\n      if(k===null){ k=d/want(t); if(Math.abs(k)<1e-9) return false; continue; }\n      if(Math.abs(d-k*want(t))>1e-6*(1+Math.abs(d))) return false;\n    }\n    return true;\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    return !/[()²/]/.test(inp.replace(/\\s/g,''));\n",
+      "new": "    return !/[()²/^]/.test(inp.replace(/\\s/g,''));   // \"x^2\" goes to the exact value check too\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    // Level 1, step 2: always proceed to step 3 (phase 2) — never skip it\n    if(isPhase1 && level===1) {\n",
+      "new": "    // Levels 1 and 3, step 2: always proceed to the EqBox step (phase 2) — never skip it\n    if(isPhase1 && (level===1||level===3)) {\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    setSteps(prev=>[...prev,{text:r.text,clean:true}]);\n    setFb(''); setPhase(3);\n  }\n",
+      "new": "    if(level===2) setSteps(prev=>[...prev,{text:r.text,clean:true}]);\n    setFb(''); setPhase(3);\n  }\n  const sgn = (v)=>(v<0?'-':'+')+Math.abs(v);   // \"+5\" / \"-5\" for EqBox strings\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "      <span style={{color:'#555',margin:'0 6px'}}>&minus;</span><span>{c}</span>\n",
+      "new": "      <span style={{color:'#555',margin:'0 6px'}}>{c<0?'+':'\\u2212'}</span><span>{Math.abs(c)}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "        <span>{ex.c}</span>\n      </>);\n    }\n    if(template==='E') {\n",
+      "new": "        <span>{mn(ex.c)}</span>\n      </>);\n    }\n    if(template==='E') {\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "        <span>{ex.c}</span>\n",
+      "new": "        <span>{mn(ex.c)}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "    if(template==='A') return `(x${aSign})\\u00b2 \\u2212 ${c*d} = x\\u00b2 \\u2212 ${a*a}`;\n",
+      "new": "    if(template==='A') return `(x${aSign})\\u00b2 ${c<0?'+':'\\u2212'} ${Math.abs(c*d)} = x\\u00b2 \\u2212 ${a*a}`;\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "  const hintMap = {\n    lv1_0: `המכנה המשותף של כל השברים הוא ${d}. כפול כל איבר בו.`,\n    lv1_1: `פרק: ${sqLabel} = x\\u00b2${a>=0?'+'+2*a+'\\u200bx':'\\u2212'+Math.abs(2*a)+'\\u200bx'}+${a*a} \\u00a0 ו-\\u00a0 x\\u00b2\\u2212${a*a} = (x${aSign})(x\\u2212${Math.abs(a)}).`,\n    lv1_2: `בטל x\\u00b2 משני הצדדים, אסוף איברים דומים — ברגע שאין סוגריים תעבור לגרירה.`,\n    lv1_3: `גרור את האיבר הקבוע לצד ימין — הסימן יתהפך.`,\n    open_0: `הביטוי ${sqLabel} הוא ריבוע — ניתן לכתיבה כ-(x${aSign})(x${aSign}).`,\n    open_1: `כפול כל איבר ב-${d}. שברים עם מכנה ${d} יהפכו לשלמים.`,\n    open_2: `פתח סוגריים, בטל, פשט — ברגע שאין סוגריים ושברים תעבור אוטומטית.`,\n  };\n  const curHint = level===1\n    ? (hintMap[`lv1_${Math.min(phase,3)}`]||hintMap.lv1_3)\n    : (hintMap[`open_${Math.min(phase,2)}`]||hintMap.open_2);\n",
+      "new": "  // improve 2026-12-11: one hint per level and step (the old ones said \"גרור\", \"ב-undefined\", and called\n  // (x + a)(x − a) a square). Math pieces stay left-to-right inside the Hebrew line.\n  const L = (t)=><bdi dir=\"ltr\" className=\"ea-m\">{t}</bdi>;\n  const sqName = a>=0?'(a + b)² = a² + 2ab + b²':'(a − b)² = a² − 2ab + b²';\n  const lcdHint = <>מסתכלים על המכנים של כל השברים: מהו המספר הקטן ביותר שמתחלק בכולם? בו כופלים את שני האגפים.</>;\n  const sqHint = <>פותחים את {L(sqLabel)} לפי הנוסחה {L(sqName)}, ואת שאר האיברים מעתיקים כמו שהם.</>;\n  const hints = {\n    1: [lcdHint, sqHint,\n        <>האיבר {L('x²')} נמצא בשני האגפים: מחסירים אותו משני האגפים, ואז מבודדים את {L('x')}.</>],\n    2: [<>המכנה הוא {L('x')}: בכלי בוחרים את {L('x')} שליד ״כפל במכנה״ ולוחצים אישור.</>,\n        template==='E'\n          ? <>{L(`(x + ${Math.abs(a)})(x − ${Math.abs(a)})`)} הוא סכום כפול הפרש: {L('(a + b)(a − b) = a² − b²')}.</>\n          : sqHint,\n        <>מעבירים את כל האיברים לאגף אחד, כך שבאגף השני נשאר {L('0')}.</>,\n        <>{L('a')} הוא המקדם של {L('x²')}, {L('b')} המקדם של {L('x')}, ו-{L('c')} המספר החופשי. הסימן שייך למקדם.</>,\n        <>פותרים בנוסחת השורשים, או בפירוק לטרינום.</>],\n    3: [lcdHint, sqHint,\n        <>מעבירים את כל האיברים לאגף אחד. המספרים מתבטלים, ונשארת משוואה בלי מספר חופשי.</>,\n        <>בשני האיברים יש {L('x')}: מוציאים אותו מחוץ לסוגריים.</>,\n        <>בשני האיברים יש {L('x')}: מוציאים אותו מחוץ לסוגריים.</>,\n        <>מכפלה שווה 0 כשאחד הגורמים שווה 0: {L('x = 0')}, או שמה שבסוגריים שווה 0.</>],\n  };\n  const curHint = hints[level][Math.min(phase, hints[level].length-1)];\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "            color:st.clean?'#2e7d32':'#1a237e'}}>{st.text}</span>\n",
+      "new": "            color:st.clean?'#2e7d32':'#1a237e'}}>{st.text.replace(/\\^2/g,'²')}</span>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "        <div className=\"phase-title\">שלב — הוצא גורם משותף</div>\n        <div className=\"info-box\" style={{marginBottom:8,direction:'ltr',textAlign:'center'}}>\n          x\\u00b2 + {ex.qXCoeff}x = 0\n",
+      "new": "        <div className=\"phase-title\">שלב 4 — הוצא גורם משותף</div>\n        {arranged&&arranged.a!==1&&<div style={{fontSize:13,color:'#555',direction:'rtl',marginBottom:6}}>\n          מחלקים את שני האגפים ב-<bdi dir=\"ltr\">{arranged.a}</bdi>:</div>}\n        <div className=\"info-box\" style={{marginBottom:8,direction:'ltr',textAlign:'center'}}>\n          {`x² ${ex.qXCoeff<0?'−':'+'} ${Math.abs(ex.qXCoeff)}x = 0`}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "          <div className=\"input-row\" style={{marginTop:10,justifyContent:'center',alignItems:'center'}}>\n",
+      "new": "          <div className=\"input-row\" style={{marginTop:10,justifyContent:'center',alignItems:'center',direction:'ltr'}}>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "        <div className=\"phase-title\">שלב — מהם שני הפתרונות?</div>\n        <div className=\"info-box\" style={{marginBottom:8}}>\n          x · (x + {ex.qXCoeff}) = 0 &nbsp;&rarr;&nbsp; כל גורם בנפרד שווה לאפס\n",
+      "new": "        <div className=\"phase-title\">שלב 5 — מהם שני הפתרונות?</div>\n        <div className=\"info-box\" style={{marginBottom:8}}>\n          <bdi dir=\"ltr\">{`x · (x ${ex.qXCoeff<0?'−':'+'} ${Math.abs(ex.qXCoeff)}) = 0`}</bdi> &nbsp;&larr;&nbsp; כל גורם בנפרד שווה לאפס\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "      {/* New equation */}\n      <div className=\"difficulty-row\">\n",
+      "new": "      {/* Level + new equation (improve 2026-12-11: levels 1 and 3 had no way in) */}\n      <div className=\"difficulty-row\">\n        {[[1,'מכנה מספרי'],[2,'x במכנה'],[3,'גורם משותף']].map(([k,l])=>(\n          <button key={k} className={`diff-btn${level===k?' active':''}`} onClick={()=>{setLevel(k);reset(k);}}>{l}</button>))}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "      {level===1&&(<>\n",
+      "new": "      {(level===1||level===3)&&(<>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "            <div className=\"phase-title\">שלב 2 — פרק לפי נוסחאות כפל מקוצר</div>\n            <div className=\"info-box\" style={{marginBottom:10}}>\n              <span style={{direction:'rtl',display:'block',marginBottom:4,fontSize:13}}>\n                פרק כל ביטוי לפי הנוסחה המתאימה (אין חובה לפשט):\n",
+      "new": "            <div className=\"phase-title\">שלב 2 — פתח סוגריים לפי נוסחאות כפל מקוצר</div>\n            <div className=\"info-box\" style={{marginBottom:10}}>\n              <span style={{direction:'rtl',display:'block',marginBottom:4,fontSize:13}}>\n                פתח כל ביטוי לפי הנוסחה המתאימה וכתוב את המשוואה (אין חובה לפשט):\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "        {/* ── Step 3: arrange and solve in EqBox ── */}\n        {phase>=2&&steps.length>0&&(\n          <div className=\"eq-card\">\n            <div className=\"phase-title\">שלב 3 — סדר את המשוואה</div>\n            <EqBox equation={eqbStart(steps[steps.length-1].text, `${ex.xCoeff}x=${ex.rhsVal}`)}\n              bare tone=\"topic\" onSolved={onLinearSolved}/>\n          </div>)}\n",
+      "new": "        {/* ── Step 3: arrange (and, level 1, solve) in EqBox ── */}\n        {level===1&&phase>=2&&steps.length>0&&(\n          <div className=\"eq-card\">\n            <div className=\"phase-title\">שלב 3 — סדר ופתור את המשוואה</div>\n            <EqBox key={'s5a-'+round} equation={eqbStart(steps[steps.length-1].text, `${ex.xCoeff}x=${ex.rhsVal}`)}\n              bare tone=\"topic\" onSolved={onLinearSolved}/>\n          </div>)}\n        {level===3&&phase>=2&&steps.length>0&&(\n          <div className=\"eq-card\" style={{opacity:phase>2?0.5:1,pointerEvents:phase>2?'none':'auto'}}>\n            <div className=\"phase-title\">שלב 3 — סדר את המשוואה</div>\n            <EqBox key={'s5c-'+round} equation={eqbStart(steps[steps.length-1].text, `x²${sgn(ex.qXCoeff)}x=0`)}\n              goal=\"zero\" chips={['x²','x']} bare tone=\"topic\" onSolved={onArranged}/>\n          </div>)}\n\n        {/* Level 3, steps 4–5: common factor → two solutions */}\n        {level===3&&gcfPath}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "            המכנה הוא <strong>x</strong>. כפול את שני אגפי המשוואה ב-x וכתוב את התוצאה:\n",
+      "new": "            המכנה הוא <strong>x</strong>. כפול את שני אגפי המשוואה ב-x:\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "            <div className=\"phase-title\">שלב 2 — פרק לפי נוסחאות כפל מקוצר</div>\n",
+      "new": "            <div className=\"phase-title\">שלב 2 — פתח סוגריים לפי נוסחאות כפל מקוצר</div>\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "            <EqBox equation={eqbStart(steps[1].text, template==='D'?`x²+${2*a}x+${a*a}=${ex.c}x`:`x²-${a*a}=${ex.c}x`)}\n",
+      "new": "            <EqBox equation={eqbStart(steps[1].text, template==='D'?`x²${sgn(2*a)}x+${a*a}=${ex.c}x`:`x²-${a*a}=${ex.c}x`)}\n",
+      "count": 1
+    },
+    {
+      "why": "improve: ch5/ch7 level pickers (ch7 levels 1+3 reachable, new hints without dragging), ch6 rebuilt a/b and expand-squares steps + minus tip, exact ch7 step checker, display fixes (+0, x+0, real minus, double roots, (x+0)²), more variety",
+      "old": "\n      </>)}\n\n      {/* ══════════════════════════════════════════════════\n          LEVEL 3 — Open-ended flow\n          ══════════════════════════════════════════════════ */}\n      {level===3&&(<>\n\n        {/* Phase 0: Identify squared expression */}\n        {phase===0&&(\n          <div className=\"eq-card\">\n            <div className=\"phase-title\">שלב 1 — זיהוי ריבוע ביטוי</div>\n            <div className=\"info-box\" style={{direction:'ltr',fontSize:16,lineHeight:1.8}}>\n              <span style={{direction:'rtl',display:'block',marginBottom:6,fontSize:13,color:'#555'}}>\n                הביטוי בריבוע ניתן לכתיבה כמכפלה של הביטוי בעצמו:\n              </span>\n              <strong>{sqLabel}&nbsp;=&nbsp;(x{aSign})(x{aSign})</strong>\n            </div>\n            <div style={{textAlign:'center',marginTop:14}}>\n              <button className=\"btn btn-primary\" onClick={handleIdentify}>✓ הבנתי — ממשיכים</button>\n            </div>\n          </div>)}\n\n        {/* Phase 1: Write after ×d */}\n        {phase===1&&(\n          <div className=\"eq-card\">\n            <div className=\"phase-title\">שלב 2 — כפול ב-{d} משני הצדדים</div>\n            <div className=\"info-box\" style={{marginBottom:10}}>\n              <span style={{direction:'rtl',display:'block',marginBottom:4,fontSize:13}}>\n                הצורה הצפויה לאחר כפול ב-{d} (ניתן להשאיר סוגריים):\n              </span>\n              <code style={{direction:'ltr',display:'block',fontSize:15,color:'#1565c0',textAlign:'center'}}>\n                {afterMultHint()}\n              </code>\n            </div>\n            {inputBox(true)}\n            {fb&&<div className={fb.startsWith('✗')?'feedback-err':'feedback-ok'}\n              style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n          </div>)}\n\n        {/* Steps history */}\n        {stepsHistory}\n\n        {/* Phase 2: Open-ended simplification */}\n        {phase===2&&steps.length>0&&(\n          <div className=\"eq-card\">\n            <div style={{display:'flex',alignItems:'center',gap:16,direction:'ltr',\n              justifyContent:'center',flexWrap:'wrap',padding:'6px 0'}}>\n              {!showInput&&(\n                <button className=\"btn btn-primary\" onClick={()=>setShowInput(true)}>פשט ↓</button>)}\n              <span style={{fontWeight:'bold',fontSize:18,fontFamily:'monospace',color:'#2e7d32',\n                background:'#e8f5e9',padding:'8px 16px',borderRadius:8,border:'1.5px solid #a5d6a7'}}>\n                {steps[steps.length-1].text}\n              </span>\n            </div>\n            {showInput&&(<>\n              {inputBox(false)}\n              {fb&&<div className=\"feedback-err\" style={{marginTop:8,textAlign:'center'}}>{fb}</div>}\n            </>)}\n          </div>)}\n\n        {/* Phase 3+: quadratic GCF */}\n        {gcfPath}\n",
+      "new": "",
+      "count": 1
     }
   ],
   "quadratic-solver": [
