@@ -80,7 +80,7 @@ export function checkExpand(src, want, expr = '') {
     // the right value, written differently: like terms already collected (or one product split in two)
     return got.length < want.length
       ? { ok: false, format: true, msg: 'כבר כינסתם איברים דומים. בשלב הזה כותבים את כל האיברים שמתקבלים מפתיחת הסוגריים, כל מכפלה בנפרד. את הכינוס עושים בשלב 2.' }
-      : { ok: false, format: true, msg: 'כתבו כל מכפלה כאיבר אחד, בדיוק כמו שהיא יוצאת מפתיחת הסוגריים.' };
+      : { ok: false, format: true, msg: 'הסכום נכון, אבל אלה לא בדיוק האיברים שיוצאים מפתיחת הסוגריים. בדקו כל מכפלה, וכתבו כל אחת כאיבר אחד.' };
   }
   // a sign error: every wrong term is a right one with the opposite sign
   if (extra.length && extra.length === missing.length && !minus(extra.map(([c, p]) => [-c, p]), missing).length) {
