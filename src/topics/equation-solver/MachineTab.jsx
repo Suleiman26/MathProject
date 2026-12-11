@@ -268,7 +268,8 @@ export default function MachineTab() {
     const m = deck.current();
     setMc(m); setX(m.start); setLog([m.start]); setStep(0); setVals(['', '']); setMsg(null); setTries(0); setShown([]); setGlow(false);
     first.current = true;
-    try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (err) {}
+    // the new exercise on screen: its card just under the top bar (scrolling to the page top hid it on phones, advisor)
+    setTimeout(() => { try { const p = document.querySelector('#root [role="tabpanel"]'); const y = p ? p.getBoundingClientRect().top + window.scrollY - 68 : 0; window.scrollTo({ top: Math.max(0, y), behavior: 'instant' }); } catch (err) {} }, 80);
   }
 
   const feedback = (s) => (step === s && msg
