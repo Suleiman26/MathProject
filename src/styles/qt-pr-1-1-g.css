@@ -1,0 +1,73 @@
+/* "בניין של ארבעות" (qtypes pr-1-1-g): src/topics/powers-roots/StoryPower.jsx.
+   Tab "תרגול נוסף" of chapter "1. הבנת חזקות". Prefix prg-. Display only, powers-roots page only.
+   The legacy CSS of this topic sets input{width:70px} (55px under 500px), so the boxes get explicit widths. */
+@layer page {
+  /* math inside text (Rich / M from src/topics/new/rich.jsx; the engine CSS is not loaded here).
+     No colour of its own: it takes the colour of the line it sits in (white-on-green safe in the banner). */
+  html[data-page="powers-roots"] .prg .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] .prg .nw-m sup { font-size: .68em; line-height: 0; vertical-align: .75em; margin-inline-start: 1px; }
+
+  /* the card: title, one intro line, the story */
+  html[data-page="powers-roots"] #root .prg-card { scroll-margin-top: 84px; animation: prg-rise 320ms var(--ease-out, ease) both; }
+  html[data-page="powers-roots"] .prg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .prg-tag { border: 0; padding: 0; margin: 0; }
+  html[data-page="powers-roots"] .prg-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] .prg-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2, #44423d); }
+
+  /* the story: reading size, quiet paper tone; the question bold on its own line */
+  html[data-page="powers-roots"] .prg-story { padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--a-50, #f5f3ff) 55%, var(--surface, #fff)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-500, #8b5cf6) 14%, transparent); }
+  html[data-page="powers-roots"] .prg-text { margin: 0; font-size: 1.12rem; line-height: 1.85; color: var(--ink, #1c1b19); text-wrap: pretty; }
+  html[data-page="powers-roots"] .prg-q { margin: 8px 0 0; font-size: 1.12rem; line-height: 1.6; font-weight: 700; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] .prg-how { margin: 4px 0 0; font-size: .92rem; color: var(--ink-3, #8a877f); }
+  /* numbers: the same before a right answer (no hint); then the counted ones get a tint, the rest grey */
+  html[data-page="powers-roots"] .prg-n { display: inline-block; unicode-bidi: isolate; direction: ltr; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; padding: 0 .18em; margin: 0 -.06em; border-radius: .3em; transition: background-color 320ms var(--ease-out, ease), color 320ms var(--ease-out, ease), box-shadow 320ms var(--ease-out, ease); }
+  html[data-page="powers-roots"] .prg-story.is-on .prg-n.is-c { background: color-mix(in srgb, var(--a-500, #8b5cf6) 16%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--a-500, #8b5cf6) 38%, transparent); color: var(--a-800, #5b21b6); }
+  html[data-page="powers-roots"] .prg-story.is-on .prg-n:not(.is-c) { color: var(--ink-3, #8a877f); font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] .prg-n { transition: none; } }
+
+  /* the answer, shaped like a power: a big base box and a small raised exponent box at its upper right */
+  html[data-page="powers-roots"] #root .prg-step { margin-top: 14px; }
+  html[data-page="powers-roots"] .prg-ask { display: flex; flex-direction: column; align-items: stretch; }
+  html[data-page="powers-roots"] .prg-pow { display: flex; direction: ltr; justify-content: center; align-items: flex-start; gap: 3px; padding-top: 30px; margin: 2px 0 0; }
+  html[data-page="powers-roots"] .prg-field { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  html[data-page="powers-roots"] .prg-fb-exp { margin-top: -30px; }
+  html[data-page="powers-roots"] .prg-fl { font-size: .82rem; font-weight: 700; color: var(--ink-2, #44423d); direction: rtl; }
+  html[data-page="powers-roots"] #root .prg-in { min-width: 0; direction: ltr; text-align: center; font-weight: 700; font-variant-numeric: lining-nums; border-radius: 12px; }
+  html[data-page="powers-roots"] #root .prg-fb-base .prg-in { width: 96px; height: 72px; min-height: 72px; padding: 0 8px; font-size: 2rem; }
+  html[data-page="powers-roots"] #root .prg-fb-exp .prg-in { width: 58px; height: 46px; min-height: 46px; padding: 0 6px; font-size: 1.15rem; border-radius: 10px; }
+  html[data-page="powers-roots"] #root .prg-in:disabled { opacity: 1; cursor: default; -webkit-text-fill-color: currentColor; }
+  html[data-page="powers-roots"] #root .prg-in.ok { --mp-in-b: var(--ok-500, #22c55e); border-color: var(--ok-500, #22c55e); background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); }
+  html[data-page="powers-roots"] #root .prg-in.bad { --mp-in-b: var(--bad-500, #ef4444); border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: prg-shake 300ms ease; }
+  html[data-page="powers-roots"] #root .prg-shown .prg-in:disabled { background: var(--surface, #fff); color: var(--ink, #1c1b19); }
+  @keyframes prg-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .prg-in.bad { animation: none; } }
+  html[data-page="powers-roots"] .prg-go { display: flex; justify-content: center; margin-top: 14px; }
+  html[data-page="powers-roots"] #root .prg-check { min-width: 140px; min-height: 44px; }
+  html[data-page="powers-roots"] #root .prg-msg { margin-top: 12px; line-height: 1.6; text-align: center; }
+  html[data-page="powers-roots"] #root .prg-show { display: block; margin: 10px auto 0; background: transparent; border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); }
+
+  /* the ladder after the answer: one row per counted level, the product growing */
+  html[data-page="powers-roots"] .prg-ladder { margin: 16px auto 0; max-width: 360px; display: grid; gap: 6px; }
+  html[data-page="powers-roots"] .prg-lh { font-size: .88rem; font-weight: 700; color: var(--ink-3, #8a877f); }
+  html[data-page="powers-roots"] .prg-lr { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 7px 14px; border-radius: 12px; background: var(--surface, #fff); box-shadow: inset 0 0 0 1px var(--line, #e7e5e0); font-size: 1.05rem; color: var(--ink-2, #44423d); animation: prg-rise 320ms var(--ease-out, ease) both; animation-delay: calc(var(--i, 0) * 110ms); }
+  html[data-page="powers-roots"] .prg-ll { font-weight: 600; white-space: nowrap; }
+  html[data-page="powers-roots"] .prg-lr .nw-m { margin-right: auto; } /* the math is LTR: its own "start" is the left, so a physical side */
+  html[data-page="powers-roots"] .prg-lr .nw-m { font-weight: 600; }
+  html[data-page="powers-roots"] .prg-lr.is-last { box-shadow: inset 0 0 0 1.5px var(--ok-200, #bbf7d0); color: var(--ok-800, #166534); font-size: 1.15rem; }
+  html[data-page="powers-roots"] .prg-lr.is-last :is(.prg-ll, .nw-m) { font-weight: 800; }
+  html[data-page="powers-roots"] .prg-shown .prg-lr.is-last { box-shadow: inset 0 0 0 1.5px var(--line-strong, #d6d3cc); color: var(--ink, #1c1b19); }
+  @keyframes prg-rise { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] :is(.prg-lr, #root .prg-card) { animation: none; } }
+
+  /* closing line */
+  html[data-page="powers-roots"] #root .prg-banner { font-size: 1.05rem; font-weight: 600; line-height: 1.7; }
+  html[data-page="powers-roots"] .prg-lesson { margin: 0 0 12px; }
+  html[data-page="powers-roots"] .prg-end .prg-lesson { line-height: 1.7; text-align: center; }
+  html[data-page="powers-roots"] .prg-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .prg-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; }
+
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] .prg-story { padding: 12px 12px; }
+    html[data-page="powers-roots"] .prg-text, html[data-page="powers-roots"] .prg-q { font-size: 1.05rem; }
+  }
+}
