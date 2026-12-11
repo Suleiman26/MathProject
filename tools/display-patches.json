@@ -5005,6 +5005,114 @@
       "old": "  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], formula:F_TRAP, askLabel:'b₂ =',\n",
       "new": "  return {b1,b2,h, answer:b2, requiredNums:[b1,h,S], eqx:`${S}=(${b1}+x)*${h}/2`, formula:F_TRAP, askLabel:'b₂ =',\n",
       "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "  return{x:letter.x+side*(7+w/2),y:letter.y-4,size:s};\n",
+      "new": "  let x=letter.x+side*(7+w/2);\n  if(x+w/2>298||x-w/2<2) x=letter.x-side*(7+w/2);   // would leave the drawing: the letter's other side\n  return{x,y:letter.y-4,size:s};\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "function RhombusShape({highlight,onPart,angleLabels={},sideLabels={},extra}){\n  return <QuadBase verts={RH_VERTS} order={RH_ORDER} highlight={highlight} onPart={onPart}\n",
+      "new": "function RhombusShape({highlight,onPart,angleLabels={},sideLabels={},extra,verts=RH_VERTS}){\n  return <QuadBase verts={verts} order={RH_ORDER} highlight={highlight} onPart={onPart}\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "  return {A, given:`זווית A = ${A}°`, visual:<RhombusShape angleLabels={{A:A+'°'}}/>,\n",
+      "new": "  return {A, given:`זווית A = ${A}°`, visual:<RhombusShape verts={rhombusVerts(A)} angleLabels={{A:A+'°'}}/>,\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "    example:{visual:<RhombusShape angleLabels={{A:'60°'}}/>,\n",
+      "new": "    example:{visual:<RhombusShape verts={rhombusVerts(60)} angleLabels={{A:'60°'}}/>,\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "function ParallelogramShape({highlight,onPart,angleLabels={},sideLabels={},extra,noDiag=false}){\n  return <QuadBase verts={PG_VERTS} order={PG_ORDER} highlight={highlight} onPart={onPart}\n",
+      "new": "function ParallelogramShape({highlight,onPart,angleLabels={},sideLabels={},extra,noDiag=false,verts=PG_VERTS}){\n  return <QuadBase verts={verts} order={PG_ORDER} highlight={highlight} onPart={onPart}\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "  return {A, given:`זווית A = ${A}°`, visual:<ParallelogramShape angleLabels={{A:A+'°'}}/>,\n",
+      "new": "  return {A, given:`זווית A = ${A}°`, visual:<ParallelogramShape verts={paraVerts(A)} angleLabels={{A:A+'°'}}/>,\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "    example:{visual:<ParallelogramShape angleLabels={{A:'45°'}}/>,\n",
+      "new": "    example:{visual:<ParallelogramShape verts={paraVerts(45)} angleLabels={{A:'45°'}}/>,\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "function TrapGeneralShape({highlight,onPart,angleLabels={},sideLabels={},extra}){\n  return <QuadBase verts={TG_VERTS} order={T_ORDER} highlight={highlight} onPart={onPart}\n",
+      "new": "function TrapGeneralShape({highlight,onPart,angleLabels={},sideLabels={},extra,verts=TG_VERTS}){\n  return <QuadBase verts={verts} order={T_ORDER} highlight={highlight} onPart={onPart}\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "function TrapIsoShape({highlight,onPart,angleLabels={},sideLabels={},extra,noDiag=false}){\n  return <QuadBase verts={TI_VERTS} order={T_ORDER} highlight={highlight} onPart={onPart}\n",
+      "new": "function TrapIsoShape({highlight,onPart,angleLabels={},sideLabels={},extra,noDiag=false,verts=TI_VERTS}){\n  return <QuadBase verts={verts} order={T_ORDER} highlight={highlight} onPart={onPart}\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "function TrapRightShape({highlight,onPart,angleLabels={},sideLabels={},extra}){\n  return <QuadBase verts={TR_VERTS} order={T_ORDER} highlight={highlight} onPart={onPart}\n",
+      "new": "function TrapRightShape({highlight,onPart,angleLabels={},sideLabels={},extra,verts=TR_VERTS}){\n  return <QuadBase verts={verts} order={T_ORDER} highlight={highlight} onPart={onPart}\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "function genTrapGenAngle(){\n  let a1,a2,a3,a4;\n  for(let i=0;i<200;i++){\n    a1=pick(ANGLES); a2=pick(ANGLES); a3=pick(ANGLES);\n    a4=360-a1-a2-a3;\n    if(a4>10&&a4<170) break;\n  }\n  const hidden=3;\n",
+      "new": "// angles audit (board #128): a real trapezoid. AD ∥ BC, so the angles on one leg add up to 180°\n// (A + B = C + D = 180°); a general one: not a parallelogram (A ≠ C), not isosceles (A ≠ D) and\n// no right angle (that is the right trapezoid). It is drawn from its angles.\nfunction genTrapGenAngle(){\n  let a1,a3;\n  do{ a1=pick(ANGLES_NO90); a3=pick(ANGLES_NO90); }while(a1===a3||a1+a3===180);\n  const a2=180-a1, a4=180-a3;\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "    visual:<TrapGeneralShape angleLabels={{A:a1+'°',B:a2+'°',C:a3+'°',D:'?'}}/>};\n",
+      "new": "    visual:<TrapGeneralShape verts={trapVerts(a1,a2,a3,a4)} angleLabels={{A:a1+'°',B:a2+'°',C:a3+'°',D:'?'}}/>};\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "    example:{visual:<TrapGeneralShape angleLabels={{A:'120°',B:'60°',C:'70°',D:'?'}}/>,\n",
+      "new": "    example:{visual:<TrapGeneralShape verts={trapVerts(120,60,70,110)} angleLabels={{A:'120°',B:'60°',C:'70°',D:'?'}}/>,\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "  return {A, given:`זווית בסיס A = ${A}°`, visual:<TrapIsoShape angleLabels={{A:A+'°'}}/>,\n",
+      "new": "  return {A, given:`זווית בסיס A = ${A}°`, visual:<TrapIsoShape verts={trapVerts(A,180-A,180-A,A)} angleLabels={{A:A+'°'}}/>,\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "    example:{visual:<TrapIsoShape noDiag angleLabels={{A:'120°'}}/>,\n",
+      "new": "    example:{visual:<TrapIsoShape noDiag verts={trapVerts(120,60,60,120)} angleLabels={{A:'120°'}}/>,\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "    visual:<TrapRightShape angleLabels={{A:given+'°',B:'?'}}/>};\n",
+      "new": "    visual:<TrapRightShape verts={trapVerts(given,180-given,90,90)} angleLabels={{A:given+'°',B:'?'}}/>};\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "    example:{visual:<TrapRightShape angleLabels={{A:'120°',B:'?'}}/>,\n",
+      "new": "    example:{visual:<TrapRightShape verts={trapVerts(120,60,90,90)} angleLabels={{A:'120°',B:'?'}}/>,\n",
+      "count": 1
+    },
+    {
+      "why": "angles audit: parallelogram, rhombus and trapezoid angle questions drawn from their angles; general trapezoid angles always a real trapezoid; side angle labels stay inside the drawing",
+      "old": "}\n\n/* ═══════════════════ KITE ═══════════════════ */\n",
+      "new": "}\n// angles audit (board #128): the angle questions of the parallelogram, rhombus and trapezoids are\n// drawn from their angles too (they used one fixed drawing for every number)\n// parallelogram A-B-C-D: AD on top, A at the top right; a sharp one gets longer slanted sides\nfunction paraVerts(A){\n  const k=Math.abs(A-90)>=45?1.3:0.75;\n  return fitVerts(quadVerts([A,180-A,A,180-A],k,1,90-A).verts,240,170);\n}\n// rhombus A-B-C-D standing on a corner: A at the top, the diagonal AC upright\nfunction rhombusVerts(A){\n  return quadVerts([A,180-A,A,180-A],1,1,-A/2).verts;\n}\n// trapezoid A-B-C-D, bases DA (top) and BC (bottom), so A + B = C + D = 180°; height 1, the shorter\n// base a bit longer than the height (shorter when the legs lean far out, so it doesn't get flat)\nfunction trapVerts(A,B,C,D){\n  const r=Math.PI/180, over=1/Math.tan(B*r)+1/Math.tan(C*r);   // bottom − top\n  const short=Math.max(0.95,1.3-0.25*Math.abs(over));\n  return fitVerts(quadVerts([A,B,C,D],1/Math.sin(B*r),over>=0?short+over:short,B-90).verts,250,170);\n}\n\n/* ═══════════════════ KITE ═══════════════════ */\n",
+      "count": 1
     }
   ],
   "pythagoras": [
