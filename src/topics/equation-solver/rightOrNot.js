@@ -119,7 +119,7 @@ function texts(kind, d) {
       const p = cs[0];
       if (!mis) why = `זה נכון: [[${L}]] לבדו הוא [[1${L}]], ו-[[${p} - 1 = ${p - 1}]].`;
       else if (mis === 'cancel') why = `זה לא נכון: [[${L}]] לא נעלם. [[${L}]] לבדו הוא [[1${L}]], ולכן [[${Lt} = ${P}]].`;
-      else why = `זה לא נכון: [[${L}]] לבדו הוא [[1${L}]], לא 0. לכן [[${Lt} = ${P}]].`;
+      else why = `זה לא נכון: [[${L}]] לבדו הוא [[1${L}]] ולא 0, לכן [[${Lt} = ${P}]].`;
       break;
     }
     case 'S1s':
@@ -227,7 +227,7 @@ export function cardDeck(rand = Math.random) {
 /** A long statement gets a smaller size (as CheckTab's note); + − = and the power marks count as width. */
 export function sizeClass(text) {
   const w = text.replace(/\^\d/g, '').length;
-  return w > 26 ? ' is-xlong' : w > 20 ? ' is-long' : '';
+  return w > 26 ? ' is-xlong' : w > 18 ? ' is-long' : '';
 }
 
 /** The line under a card that was not all right (k = rows judged right, 0–3). */
