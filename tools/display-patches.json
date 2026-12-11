@@ -929,6 +929,18 @@
       "old": "          m={q.m_n} px={q.x1} py={q.y1} b={q.b}\n",
       "new": "          m={q.m_n} px={q.x1} py={q.y1} b={q.b} learn={round===0}\n",
       "count": 1
+    },
+    {
+      "why": "labels of two points: the higher point's label above it, the lower one's below (they collided when B was just above A)",
+      "old": "          <DotPoint x={A.x} y={A.y} color=\"#0d9488\" r={7} label={`A(${A.x},${A.y})`} labelPos=\"top\"/>\n          <DotPoint x={B.x} y={B.y} color=\"#8b5cf6\" r={7} label={`B(${B.x},${B.y})`} labelPos=\"bottom\"/>\n",
+      "new": "          <DotPoint x={A.x} y={A.y} color=\"#0d9488\" r={7} label={`A(${A.x},${A.y})`} labelPos={A.y>=B.y?'top':'bottom'}/>\n          <DotPoint x={B.x} y={B.y} color=\"#8b5cf6\" r={7} label={`B(${B.x},${B.y})`} labelPos={A.y>=B.y?'bottom':'top'}/>\n",
+      "count": 1
+    },
+    {
+      "why": "labels of two points: the higher point's label above it, the lower one's below (they collided when B was just above A)",
+      "old": "          <DotPoint x={q.x1} y={q.y1} color=\"#0d9488\" r={8} label={`A(${q.x1},${q.y1})`}/>\n          <DotPoint x={q.x2} y={q.y2} color=\"#8b5cf6\" r={8} label={`B(${q.x2},${q.y2})`} labelPos=\"bottom\"/>\n",
+      "new": "          <DotPoint x={q.x1} y={q.y1} color=\"#0d9488\" r={8} label={`A(${q.x1},${q.y1})`} labelPos={q.y1>=q.y2?'top':'bottom'}/>\n          <DotPoint x={q.x2} y={q.y2} color=\"#8b5cf6\" r={8} label={`B(${q.x2},${q.y2})`} labelPos={q.y1>=q.y2?'bottom':'top'}/>\n",
+      "count": 1
     }
   ],
   "equation-solver": [

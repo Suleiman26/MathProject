@@ -901,8 +901,8 @@ function Chapter3(){
         <Grid>
           {solved&&<LineSeg x1={A.x} y1={A.y} x2={B.x} y2={B.y} color="#22c55e" width={2}/>}
           {solved&&<RiseRunGuides x1={A.x} y1={A.y} x2={B.x} y2={B.y}/>}
-          <DotPoint x={A.x} y={A.y} color="#0d9488" r={7} label={`A(${A.x},${A.y})`} labelPos="top"/>
-          <DotPoint x={B.x} y={B.y} color="#8b5cf6" r={7} label={`B(${B.x},${B.y})`} labelPos="bottom"/>
+          <DotPoint x={A.x} y={A.y} color="#0d9488" r={7} label={`A(${A.x},${A.y})`} labelPos={A.y>=B.y?'top':'bottom'}/>
+          <DotPoint x={B.x} y={B.y} color="#8b5cf6" r={7} label={`B(${B.x},${B.y})`} labelPos={A.y>=B.y?'bottom':'top'}/>
         </Grid>
       </div>
       <Task given={<><Pt name="A" x={A.x} y={A.y} cls="lf-c-a"/><Pt name="B" x={B.x} y={B.y} cls="lf-c-b"/></>}
@@ -1360,8 +1360,8 @@ function Chapter6(){
       <div className="task-title">שלב 9 — משוואת ישר דרך שתי נקודות</div>
       <div className="svg-wrap">
         <Grid>
-          <DotPoint x={q.x1} y={q.y1} color="#0d9488" r={8} label={`A(${q.x1},${q.y1})`}/>
-          <DotPoint x={q.x2} y={q.y2} color="#8b5cf6" r={8} label={`B(${q.x2},${q.y2})`} labelPos="bottom"/>
+          <DotPoint x={q.x1} y={q.y1} color="#0d9488" r={8} label={`A(${q.x1},${q.y1})`} labelPos={q.y1>=q.y2?'top':'bottom'}/>
+          <DotPoint x={q.x2} y={q.y2} color="#8b5cf6" r={8} label={`B(${q.x2},${q.y2})`} labelPos={q.y1>=q.y2?'bottom':'top'}/>
           {solved&&<LineSeg x1={q.x1} y1={q.y1} x2={q.x2} y2={q.y2} color="#22c55e" width={2.5}/>}
         </Grid>
       </div>
