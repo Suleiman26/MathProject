@@ -1,26 +1,31 @@
 /* סוגי שאלות (admin → סוגי שאלות, Abed 2026-12-11): the team's marks on the suggested question types and their
    own ideas. Database: supabase/migrations/20261211120000_qtypes.sql (admin_qtypes, admin_qtype_decide,
-   admin_qtype_idea_add / _set / _delete). Until those functions exist (preview mode, or a database without the
+   admin_qtype_idea_add / _set / _delete; change requests: 20261211200000_qtype_requests.sql, admin_qtype_req_set). Until those functions exist (preview mode, or a database without the
    migration) everything is kept in this browser and `shared` says so, so the screen can tell the truth.
    `run` = useAdmin().run (adds the PIN session; an expired one signs out). */
 
 const LS = "mp:qtypes-local";
 const missingFn = (e) => /is not a function|Could not find the function|PGRST202|schema cache/i.test(String((e && e.message) || e));
-const readLocal = () => { try { return JSON.parse(localStorage.getItem(LS)) || { marks: [], ideas: [] }; } catch { return { marks: [], ideas: [] }; } };
+const readLocal = () => { try { return { marks: [], ideas: [], requests: [], ...JSON.parse(localStorage.getItem(LS)) }; } catch { return { marks: [], ideas: [], requests: [] }; } };
 const writeLocal = (v) => { try { localStorage.setItem(LS, JSON.stringify(v)); } catch {} };
 
 export let shared = true;
+/* the change requests have their own flag: a database with the decisions but without 20261211200000 still shares
+   the decisions, and keeps only the requests in this browser */
+export let reqShared = true;
 const bad = (r) => { if (r && r.error) throw new Error(r.error); return r; };
 
-/** → { marks: [{sid, picked, note, author, updated_at}], ideas: [{id, topic, chapter, sub, body, picked, author, created_at}] } */
+/** → { marks: [{sid, picked, note, author, updated_at}], ideas: [{id, topic, chapter, sub, body, picked, author, created_at}],
+        requests: [{key, action, note, item, author, status, done_note, created_at, updated_at, done_at}] } */
 export async function loadAll(run) {
   try {
     const r = await run("admin_qtypes", {});
     shared = true;
-    return { marks: (r && r.marks) || [], ideas: (r && r.ideas) || [] };
+    reqShared = !!(r && Array.isArray(r.requests));
+    return { marks: (r && r.marks) || [], ideas: (r && r.ideas) || [], requests: reqShared ? r.requests : readLocal().requests };
   } catch (e) {
     if (!missingFn(e)) throw e;
-    shared = false;
+    shared = false; reqShared = false;
     return readLocal();
   }
 }
@@ -82,6 +87,31 @@ export async function deleteIdea(run, id) {
   d.ideas = d.ideas.filter((i) => i.id !== id);
   writeLocal(d);
   return { ok: true };
+}
+
+/** a change request on a question type that is on the site (key rule: ../qtypes/keys.js).
+    action "edit" | "hide" | "remove", or null = clear it. A new action on a done request opens a fresh one.
+    item = a readable label ("topic › chapter › unit › type"). → the row, or null when cleared.
+    (admin_qtype_req_set, 20261211200000_qtype_requests.sql; Claude marks it done from the command line) */
+export async function setRequest(run, { key, action, note, author, item }) {
+  const a0 = action || null;
+  if (reqShared) {
+    try {
+      const r = bad(await run("admin_qtype_req_set", { key, action: a0, note: note || "", author, item: item || "" }));
+      return r && r.cleared ? null : r;
+    } catch (e) { if (!missingFn(e)) throw e; reqShared = false; }
+  }
+  const d = readLocal();
+  const old = d.requests.find((q) => q.key === key);
+  d.requests = d.requests.filter((q) => q.key !== key);
+  const now = new Date().toISOString();
+  const row = a0 ? {
+    key, action: a0, note: (note || "").trim(), item: item || (old && old.item) || "", author, status: "open", done_note: "",
+    created_at: old && old.status === "open" ? old.created_at : now, updated_at: now, done_at: null,
+  } : null;
+  if (row) d.requests.push(row);
+  writeLocal(d);
+  return row;
 }
 
 /* the key of a sub-chapter (ideas are filed under it) */

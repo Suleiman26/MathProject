@@ -50,6 +50,8 @@ insert into t_allow values
   ('admin_qtype_idea_set(tok uuid, idea_id bigint, picked boolean, body text)'),
   ('admin_qtype_idea_delete(tok uuid, idea_id bigint)'),
   ('admin_qtype_decide(tok uuid, sid text, decision text, note text, author text)'),
+  ('admin_qtype_req_set(tok uuid, key text, action text, note text, author text, item text)'),
+  ('admin_qtype_req_done(tok uuid, key text, done_note text)'),
   ('admin_ideas(tok uuid)'),
   ('admin_idea_add(tok uuid, body text, author text)'),
   ('admin_idea_set(tok uuid, idea_id bigint, body text, done boolean)'),
