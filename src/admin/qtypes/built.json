@@ -73,6 +73,19 @@
    ],
    "level": "easy",
    "ref": "src/topics/systems/GuessTable.jsx, guess-table.js"
+  },
+  {
+   "id": "es-2-2-a",
+   "date": "2026-12-11",
+   "tab": "תרגול נוסף › שתי אותיות",
+   "href": "/topics/equation-solver?ch=2.%20%D7%9B%D7%99%D7%A0%D7%95%D7%A1%20%D7%90%D7%99%D7%91%D7%A8%D7%99%D7%9D%20%D7%93%D7%95%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=two-letters",
+   "type": "שתי אותיות",
+   "desc": "כינוס איברים דומים עם שתי אותיות ומספר חופשי (5 משפחות, כולל אות שמתבטלת). כותבים את הביטוי הקצר; המשוב אומר מה נכון ומה לבדוק שוב, ואזהרות כתיבה לא נספרות כטעות.",
+   "answer": [
+    "type-expr"
+   ],
+   "level": "mid",
+   "ref": "src/topics/equation-solver/TwoLettersTab.jsx, twoLetters.js, ChapterHost.jsx"
   }
  ]
 }

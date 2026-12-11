@@ -53,9 +53,26 @@ export default function TwoLettersTab() {
     if (!val.trim()) return;                 // nothing typed: the page points at the empty box
     const r = check(val, ex);
     if (r.ok) { setWon(true); setMsg(null); setCount((n) => n + 1); return; }
-    if (r.format) { setMsg({ kind: 'warn', text: r.msg }); try { box.current && box.current.focus(); } catch (e) {} return; }
+    if (r.format) { setMsg({ kind: 'warn', text: r.msg, n: Date.now() }); try { box.current && box.current.focus(); } catch (e) {} lift(); return; }
     setTries((n) => n + 1);
-    setMsg({ kind: 'err', text: r.msg });
+    setMsg({ kind: 'err', text: r.msg, n: Date.now() }); // a new element each try, so the page sees every wrong answer (advisor)
+    lift();
+  }
+  // phone with the site keypad open: scroll so the message (and "הצגת הפתרון" once it shows) end above the keypad.
+  // Instant, not smooth (Keypad.jsx: no smooth scroll on iPhone). Advisor fix.
+  function lift() {
+    setTimeout(() => {
+      try {
+        const c = cardRef.current, k = document.querySelector('.kp');
+        if (!c || !k || !document.documentElement.classList.contains('kp-open')) return;
+        const last = c.querySelector('.nw-actions') || c.querySelector('.feedback-warn, .fb.err');
+        if (!last) return;
+        const over = last.getBoundingClientRect().bottom + 12 - k.getBoundingClientRect().top;
+        const room = box.current ? box.current.getBoundingClientRect().top - 70 : over; // the box stays below the top bar
+        const by = Math.min(over, room);
+        if (by > 0) window.scrollBy(0, by);
+      } catch (e) {}
+    }, 60);
   }
   function fresh() {
     setEx(deck.current()); setVal(''); setMsg(null); setTries(0); setWon(false); setShown(false);
@@ -94,7 +111,7 @@ export default function TwoLettersTab() {
           />
         </div>
 
-        {msg && !over && <div className={msg.kind === 'err' ? 'fb err' : 'feedback-warn nw-warn'}><Rich text={msg.text} /></div>}
+        {msg && !over && <div key={msg.n} className={msg.kind === 'err' ? 'fb err' : 'feedback-warn nw-warn'}><Rich text={msg.text} /></div>}
 
         {!over && (
           <div className="action-row nw-actions">
