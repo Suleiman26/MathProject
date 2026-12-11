@@ -12,7 +12,7 @@
 }
 .la-box { position: relative; display: inline-block; padding: 2.15em .5em .15em .2em; line-height: 1.25; }
 .la-eq { display: inline-flex; align-items: center; white-space: nowrap; }
-.la-op { white-space: pre; }
+.la-op { white-space: pre; padding: 0 .12em; }
 .la-t { display: inline-flex; align-items: center; }
 
 /* the brackets stretch to the height of the tallest term (a stacked fraction) */
@@ -24,14 +24,15 @@
 .la-by {
   align-self: flex-start; margin: -.55em 0 0 .06em; font-size: .78em; font-weight: 800;
   color: #4338ca; background: #eef2ff; border-radius: .5em; padding: .02em .32em .06em;
+  position: relative; z-index: 1; box-shadow: 0 0 0 .12em #fff;
 }
 
 .la-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
 .la-a { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .la-a.la-c1 { stroke: var(--la-1); } .la-a.la-c2 { stroke: var(--la-2); } .la-a.la-c3 { stroke: var(--la-3); } .la-a.la-c4 { stroke: var(--la-4); }
 
-.la-res { display: inline-flex; align-items: center; gap: .5em; padding-bottom: .15em; white-space: nowrap; }
-.la-go { color: #4338ca; font-weight: 800; }
+.la-res { display: inline-flex; align-items: center; gap: .55em; margin-bottom: .6em; white-space: nowrap; }
+.la-go { color: #4338ca; font-weight: 800; font-size: 1.35em; line-height: 1; }
 .la-p { border-radius: .2em; padding: 0 .06em; background: linear-gradient(currentColor, currentColor) 50% 100% / calc(100% - .12em) .09em no-repeat; }
 .la-p.la-c1 { color: var(--la-1); } .la-p.la-c2 { color: var(--la-2); } .la-p.la-c3 { color: var(--la-3); } .la-p.la-c4 { color: var(--la-4); }
 

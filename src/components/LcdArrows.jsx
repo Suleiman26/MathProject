@@ -44,7 +44,7 @@ export default function LcdArrows({ by, sides, result }) {
           return { x: r.left + r.width / 2 - br.left, t: r.top - br.top };
         });
         if (pts.length !== count) return;
-        const sy = b.top - br.top + 0.05 * fs;                 // leave from the top of the raised "·3"
+        const sy = b.top - br.top + 0.02 * fs;                 // leave from the top edge of the raised "·3" (drawn above the arcs)
         const top = Math.min(sy, ...pts.map((p) => p.t));
         const off = 0.16 * fs;
         // the term nearest to the multiplier gets the lowest arc; farther terms arch higher (never crossing)
