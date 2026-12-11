@@ -1,0 +1,67 @@
+/* "הוציאו גורם משותף" (qtypes es-3-2-a), chapter "3. חוק הפילוג" › "תרגול נוסף".
+   Component: src/topics/equation-solver/FactorTab.jsx (imported there only). Prefix gcf-, every rule scoped
+   to the equation-solver page. The card, tag, feedback, buttons and banner are the chapter engine's own
+   (nw-*, src/topics/new/engine-css.js); this file draws the panel: the expression and the template
+   [ ]([ ]x + [ ]) as one left-to-right line on a computer; on a phone the template wraps under the
+   expression by itself (each part is unbreakable). Right boxes turn green and lock, wrong ones red. */
+@layer page {
+  html[data-page="equation-solver"] #root .gcf-stage { margin-top: 16px; padding: 22px 14px 20px; border-radius: 16px; background: color-mix(in srgb, var(--a-50) 75%, #fff); transition: background-color 200ms ease-out; }
+  html[data-page="equation-solver"] #root .gcf-stage.is-won { background: color-mix(in srgb, var(--ok-50) 70%, #fff); }
+  html[data-page="equation-solver"] #root .gcf-stage.is-shown { background: color-mix(in srgb, var(--ink, #1c1b19) 4%, #fff); }
+
+  html[data-page="equation-solver"] #root .gcf-eq { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 16px; direction: ltr; font-size: 1.9rem; line-height: 1.2; }
+  html[data-page="equation-solver"] #root .gcf-expr { white-space: nowrap; }
+  html[data-page="equation-solver"] #root .gcf-expr .nw-m { letter-spacing: .01em; }
+  /* the template: never breaks inside; the letter and the sign as in the expression */
+  html[data-page="equation-solver"] #root .gcf-tpl { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  html[data-page="equation-solver"] #root .gcf-l .nw-m, html[data-page="equation-solver"] #root .gcf-op .nw-m { display: block; }
+  html[data-page="equation-solver"] #root .gcf-op { padding-inline: 2px; }
+  html[data-page="equation-solver"] #root .gcf-br { display: block; font-size: 1.55em; font-weight: 300; line-height: 1; color: var(--ink-2); transform: translateY(-.05em); user-select: none; }
+
+  /* the boxes: one size for all three (the page's card-input rule gives min-width 96px: undone here) */
+  html[data-page="equation-solver"] #root .gcf-in { flex: 0 0 auto; box-sizing: border-box; width: 52px; min-width: 0; height: 52px; min-height: 0; padding: 0 2px; text-align: center; direction: ltr; font: inherit; font-weight: 700; font-size: 1.35rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); background: #fff; border: 1.5px solid var(--line-strong); border-radius: 14px; outline: 0; box-shadow: 0 1px 2px rgb(28 27 25 / .05); caret-color: var(--a-600); transition: border-color 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out; }
+  html[data-page="equation-solver"] #root .gcf-in:focus { border-color: var(--a-500); box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .gcf-in.ok { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); box-shadow: none; }
+  html[data-page="equation-solver"] #root .gcf-in.bad { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-800); }
+  html[data-page="equation-solver"] #root .gcf-in.bad:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad-500) 22%, transparent); }
+
+  /* solved: the boxes stay as green boxes; "הצגת הפתרון": plain numbers in the line (no box is left) */
+  html[data-page="equation-solver"] #root .gcf-num { display: inline-flex; align-items: center; justify-content: center; min-width: .6em; padding: 0 .04em; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  /* shown: the line reads as one plain expression, 6(5x + 7): brackets at text size, tight */
+  html[data-page="equation-solver"] #root .gcf-stage.is-shown .gcf-tpl { gap: .1em; }
+  html[data-page="equation-solver"] #root .gcf-stage.is-shown .gcf-br { font-size: 1.12em; font-weight: 400; transform: none; }
+  html[data-page="equation-solver"] #root .gcf-stage.is-shown .gcf-op { padding-inline: .16em; }
+  html[data-page="equation-solver"] #root .gcf-num.is-ok { box-sizing: border-box; width: 52px; height: 52px; padding: 0; font-size: 1.35rem; color: var(--ok-800); background: var(--ok-50); border: 1.5px solid var(--ok-500); border-radius: 14px; }
+
+  html[data-page="equation-solver"] #root .gcf-act { margin-top: 16px; }
+  html[data-page="equation-solver"] #root .gcf-go { min-height: 48px; min-width: 120px; }
+
+  /* math inside a message flows as text, so a comma after it never starts the next line.
+     !important: the engine's own rule is unlayered. */
+  html[data-page="equation-solver"] #root .gcf-card :is(.fb, .nw-warn) .nw-m { display: inline !important; }
+
+  /* phones: the template wraps under the expression; both sized from the screen */
+  @media (max-width: 560px) {
+    html[data-page="equation-solver"] #root .gcf-card { padding-inline: 12px; }
+    html[data-page="equation-solver"] #root .gcf-stage { padding: 18px 8px 16px; }
+    html.kp-open[data-page="equation-solver"] #root .gcf-stage { padding-top: 12px; padding-bottom: 12px; }
+    html[data-page="equation-solver"] #root .gcf-eq { font-size: clamp(1.5rem, calc((100vw - 96px) / 9), 1.9rem); gap: 10px 12px; }
+    html[data-page="equation-solver"] #root .gcf-tpl { gap: 4px; font-size: 1.5rem; }
+    html[data-page="equation-solver"] #root .gcf-br { font-size: 1.9em; }
+    html[data-page="equation-solver"] #root .gcf-op { padding-inline: 3px; }
+    html[data-page="equation-solver"] #root .gcf-act { margin-top: 12px; }
+    /* "בדיקה" and "הצגת הפתרון" share one row (stacked they would not both fit above the site keypad).
+       !important: the engine's .nw-actions rules are unlayered. */
+    html[data-page="equation-solver"] #root .gcf-act { flex-wrap: nowrap !important; gap: 8px; }
+    html[data-page="equation-solver"] #root .gcf-act .gcf-go { flex: 1 1 0 !important; min-width: 0; }
+    html[data-page="equation-solver"] #root .gcf-act .gcf-show { flex: 1 1 0; min-width: 0; padding-inline: 10px; white-space: nowrap; }
+  }
+  /* the smallest phones: three boxes, the letter, the sign and the brackets inside 246px */
+  @media (max-width: 359px) {
+    html[data-page="equation-solver"] #root .gcf-in, html[data-page="equation-solver"] #root .gcf-num.is-ok { width: 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root :is(.gcf-stage, .gcf-in) { transition: none; }
+  }
+}

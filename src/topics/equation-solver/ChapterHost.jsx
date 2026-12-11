@@ -14,6 +14,7 @@ import CoefTab from './CoefTab';
 import RightOrNotTab from './RightOrNotTab';
 import SortCollectTab from './SortCollectTab';
 import TilesTab from './TilesTab';
+import FactorTab from './FactorTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
@@ -23,6 +24,10 @@ const MORE = {
     { id: 'right-or-not', label: 'כינוס נכון או לא?', Comp: RightOrNotTab },
     { id: 'sort', label: 'ממיינים ומכנסים', Comp: SortCollectTab },
     { id: 'tiles', label: 'אריחים', Comp: TilesTab },
+  ],
+  // "3. חוק הפילוג" (link: ?ch=3. חוק הפילוג&sub=תרגול נוסף&type=factor)
+  distributive: [
+    { id: 'factor', label: 'הוציאו גורם משותף', Comp: FactorTab },
   ],
 };
 
