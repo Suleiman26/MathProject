@@ -56,11 +56,11 @@ function Grid({children,onClick,onMouseMove,highlight,hideNumbers,axisNames,hide
     const [lx]=toSvg(v,0);
     labels.push(<line key={'tx'+v} x1={lx} y1={oy-3.5} x2={lx} y2={oy+3.5} stroke="#134e4a" strokeWidth={1.4}/>);
     labels.push(<text key={'lx'+v} x={lx} y={oy+17} textAnchor="middle"
-      fontSize="11.5" fontWeight="600" fill="#475569" style={ltr}>{fmtN(v)}</text>);
+      fontSize="12.5" fontWeight="600" fill="#475569" style={ltr}>{fmtN(v)}</text>);
     const [,ly]=toSvg(0,v);
     labels.push(<line key={'ty'+v} x1={ox-3.5} y1={ly} x2={ox+3.5} y2={ly} stroke="#134e4a" strokeWidth={1.4}/>);
-    labels.push(<text key={'ly'+v} x={ox-7} y={ly+4} textAnchor="end"
-      fontSize="11.5" fontWeight="600" fill="#475569" style={ltr}>{fmtN(v)}</text>);
+    labels.push(<text key={'ly'+v} x={ox-7} y={ly+4.5} textAnchor="end"
+      fontSize="12.5" fontWeight="600" fill="#475569" style={ltr}>{fmtN(v)}</text>);
   }
   const axLabels=axisNames===undefined?['x','y']:axisNames;
   return(
@@ -88,13 +88,16 @@ function Grid({children,onClick,onMouseMove,highlight,hideNumbers,axisNames,hide
 function fmtLbl(s){return String(s).replace(/-(?=\d)/g,'−').replace(/,(?=\S)/g,', ');}
 function DotPoint({x,y,color='#0d9488',r=6,label,labelPos='top',badge,side}){
   const [sx,sy]=toSvg(x,y);
-  const ly=labelPos==='top'?sy-12:sy+20;
+  // (improve2) a label under a point on the row y = −7 would sit on the frame line: it goes above the point;
+  // "mid" puts it beside the point, at its height
+  const pos=labelPos==='bottom'&&y===GRID_MIN+1?'top':labelPos;
+  const ly=pos==='top'?sy-12:pos==='mid'?sy+5:sy+20;
   const right=side?side==="right":(x>=0&&x<4)||x<=-5;   // keep the label inside the drawing and off the y-axis numbers
   return(
     <>
       <circle cx={sx} cy={sy} r={r} fill={color} stroke="#fff" strokeWidth={2}/>
       {badge!=null&&<text x={sx} y={sy+4} textAnchor="middle" fontSize="11" fontWeight="bold" fill="#fff" stroke="none" style={{direction:'ltr'}}>{badge}</text>}
-      {label&&<text x={right?sx+8:sx-8} y={ly} textAnchor={right?'start':'end'} fontSize="13.5" fill={color} fontWeight="bold"
+      {label&&<text x={right?sx+(pos==='mid'?12:8):sx-(pos==='mid'?12:8)} y={ly} textAnchor={right?'start':'end'} fontSize="13.5" fill={color} fontWeight="bold"
         stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" paintOrder="stroke" style={{direction:'ltr',unicodeBidi:'bidi-override'}}>{fmtLbl(label)}</text>}
     </>
   );
@@ -253,6 +256,16 @@ function Task({given,find,note,lbl='מצאו'}){
   );
 }
 function Score({n}){return<span className="lf-score">ניקוד: {n}</span>;}
+// (improve2 2026-12-11) a solved example the student can fold: open on the first exercise, folded after it
+function Worked({open,title='דוגמה פתורה',children}){
+  return<details className="lf-ex" open={open}><summary>{title}</summary><div className="lf-ex-body">{children}</div></details>;
+}
+// one line of a solved example: the equation (left to right), then what we do to get the next line
+function ExRow({eq,op,end}){
+  return<><div className="lf-ex-eq lf-m" dir="ltr">{eq}</div>{op&&<div className="lf-ex-op">{op}</div>}{end&&<div className="lf-ex-end">{end}</div>}</>;
+}
+// "-3x+y=4" → "−3x + y = 4"
+function prettyEq(s){return String(s).replace(/([^=])([+-])/g,'$1 $2 ').replace('=',' = ').replace(/-/g,'−');}
 
 function LineSeg({x1,y1,x2,y2,color='#ef4444',width=2.5}){
   // extend to grid edges
@@ -281,18 +294,20 @@ function rndNonZero(a,b){let v;do{v=rnd(a,b);}while(v===0);return v;}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 
 // ── input parsing helpers (accept a plain number OR a "a-b"/"a/b" expression) ─
+// (improve2 2026-12-11) also "+3", and a subtraction written the way the page itself writes it: "5 − (−1)"
 function parseDeltaInput(str){
-  const s=String(str).trim().replace(/−/g,'-');
-  if(/^-?\d+$/.test(s))return parseInt(s,10);
-  const m=s.match(/^(-?\d+)\s*-\s*(-?\d+)$/);
-  if(m)return parseInt(m[1],10)-parseInt(m[2],10);
-  return NaN;
+  const s=String(str).replace(/[−–]/g,'-').replace(/\s+/g,'');
+  const N='(?:\\(([+-]?\\d+)\\)|([+-]?\\d+))';
+  const m=s.match(new RegExp(`^${N}(?:-${N})?$`));
+  if(!m)return NaN;
+  const a=parseInt(m[1]??m[2],10);
+  return m[3]===undefined&&m[4]===undefined?a:a-parseInt(m[3]??m[4],10);
 }
 function parseSlopeInput(str){
-  const s=String(str).trim().replace(/−/g,'-').replace(',','.');
-  if(/^-?\d+(\.\d+)?$/.test(s))return parseFloat(s);
-  const m=s.match(/^(-?\d+)\s*\/\s*(-?\d+)$/);
-  if(m)return parseInt(m[1],10)/parseInt(m[2],10);
+  const s=String(str).trim().replace(/[−–]/g,'-').replace(',','.').replace(/\s+/g,'');
+  if(/^[+-]?(\d+(\.\d+)?|\.\d+)$/.test(s))return parseFloat(s);
+  const m=s.match(/^\(?([+-]?\d+)\)?\/\(?([+-]?\d+)\)?$/);
+  if(m&&+m[2]!==0)return parseInt(m[1],10)/parseInt(m[2],10);
   return NaN;
 }
 
@@ -382,19 +397,20 @@ function PointGuides({x,y,color='#0d9488'}){
   );
 }
 
-function RiseRunGuides({x1,y1,x2,y2,color='#0d9488'}){
+function RiseRunGuides({x1,y1,x2,y2,color='#0d9488',dxIn}){
   const [sx1,sy1]=toSvg(x1,y1);
   const [sx2,sy2]=toSvg(x2,y2);
   const [scx,scy]=toSvg(x2,y1); // corner point (x2,y1)
-  const dxLabelY=scy+(y2>=y1?16:-8);
+  const dxLabelY=scy+((y2>=y1)!==!!dxIn?18:-8);
+  const halo={stroke:'#fff',strokeWidth:4,strokeLinejoin:'round',paintOrder:'stroke'};   // improve2: readable over the grid
   const dyAnchor=x2>=x1?'start':'end';
   const dyLabelX=scx+(x2>=x1?8:-8);
   return(
     <>
       <line x1={sx1} y1={sy1} x2={scx} y2={scy} stroke={color} strokeWidth={1.5} strokeDasharray="4,3"/>
       <line x1={scx} y1={scy} x2={sx2} y2={sy2} stroke={color} strokeWidth={1.5} strokeDasharray="4,3"/>
-      <text x={(sx1+scx)/2} y={dxLabelY} textAnchor="middle" fontSize="11" fontWeight="bold" fill={color} style={{direction:'ltr'}}>Δx = {x2-x1}</text>
-      <text x={dyLabelX} y={(scy+sy2)/2} textAnchor={dyAnchor} dominantBaseline="middle" fontSize="11" fontWeight="bold" fill={color} style={{direction:'ltr'}}>Δy = {y2-y1}</text>
+      <text x={(sx1+scx)/2} y={dxLabelY} textAnchor="middle" fontSize="13" fontWeight="bold" fill={color} {...halo} style={{direction:'ltr',unicodeBidi:'bidi-override'}}>Δx = {fmtN(x2-x1)}</text>
+      <text x={dyLabelX} y={(scy+sy2)/2} textAnchor={dyAnchor} dominantBaseline="middle" fontSize="13" fontWeight="bold" fill={color} {...halo} style={{direction:'ltr',unicodeBidi:'bidi-override'}}>Δy = {fmtN(y2-y1)}</text>
     </>
   );
 }
@@ -749,7 +765,7 @@ function ChapterSlopeIntro(){
         <div className="svg-wrap" style={{marginTop:10}}>
           <Grid>
             <LineSeg x1={lineDemo.x1} y1={lineDemo.y1} x2={lineDemo.x2} y2={lineDemo.y2} color="#0d9488" width={2}/>
-            <DotPoint x={lineDemo.x1} y={lineDemo.y1} r={7} label={`(${lineDemo.x1}, ${lineDemo.y1})`}/>
+            <DotPoint x={lineDemo.x1} y={lineDemo.y1} r={7} label={`(${lineDemo.x1}, ${lineDemo.y1})`} labelPos="mid" side="left"/>
             <DotPoint x={lineDemo.x2} y={lineDemo.y2} r={7} label={`(${lineDemo.x2}, ${lineDemo.y2})`} labelPos="top" side="left"/>
           </Grid>
         </div>
@@ -764,8 +780,8 @@ function ChapterSlopeIntro(){
         <div className="svg-wrap" style={{marginTop:10}}>
           <Grid>
             <LineSeg x1={slopeDemo.x1} y1={slopeDemo.y1} x2={slopeDemo.x2} y2={slopeDemo.y2} color="#94a3b8" width={1.5}/>
-            <RiseRunGuides x1={slopeDemo.x1} y1={slopeDemo.y1} x2={slopeDemo.x2} y2={slopeDemo.y2}/>
-            <DotPoint x={slopeDemo.x1} y={slopeDemo.y1} r={7} label={`(${slopeDemo.x1}, ${slopeDemo.y1})`} labelPos="top" side="left"/>
+            <RiseRunGuides x1={slopeDemo.x1} y1={slopeDemo.y1} x2={slopeDemo.x2} y2={slopeDemo.y2} dxIn/>
+            <DotPoint x={slopeDemo.x1} y={slopeDemo.y1} r={7} label={`(${slopeDemo.x1}, ${slopeDemo.y1})`} labelPos="bottom" side="right"/>
             <DotPoint x={slopeDemo.x2} y={slopeDemo.y2} r={7} label={`(${slopeDemo.x2}, ${slopeDemo.y2})`} labelPos="top"/>
           </Grid>
         </div>
@@ -826,6 +842,8 @@ function SlopeWork({A,B,mN,mD,okMsg,onSolved}){
       return;
     }
     const correctM=mN/mD;
+    // (improve2) "x", "2x", "½"… used to pass (NaN is never "> 0.01"): the slope must be a number
+    if(!Number.isFinite(m)){setFb({type:'err',msg:<>השיפוע הוא מספר (בלי <M>x</M>): כותבים למשל <M>2</M>, <M>−3</M> או <M>1.5</M>.</>});return;}
     if(Math.abs(m-correctM)>0.01){
       const [sn,sd]=rqSimpFrac(mN,mD);   // the right slope, in lowest terms
       const mDisp=sd===1?<b>{fmtN(sn)}</b>:<Frac n={fmtN(sn)} d={sd}/>;
@@ -899,7 +917,7 @@ function Chapter3(){
 
 // ── PointSlopeEditor: substitute, open brackets, then EqBox to y = mx + b ────
 // (EqBox phase 2, 2026-12-07: the old "drag the marked number" step is now the shared EqBox tool)
-function PointSlopeEditor({m, px, py, b, onSolved}){
+function PointSlopeEditor({m, px, py, b, onSolved, learn}){
   // Equation after expansion: y + leftC = m*x + rightC
   // leftC = -py,  rightC = -m*px
   // Goal (EqBox goal 'slope'): y = m*x + (rightC - leftC) = y = m*x + b
@@ -916,11 +934,15 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
   useEffect(()=>()=>clearTimeout(R.current.t),[]);
 
   function checkSub(){
-    const nv=t=>t.trim().replace(/[−–]/g,'-').replace(',','.'); // a typed "−" counts as minus
-    const y1v=Number(nv(inp.y1)),mv=parseFloat(nv(inp.m)),x1v=Number(nv(inp.x1));
-    if(y1v!==py){setSubFb({type:'err',msg:<><M>y₁</M> אמור להיות <M>{fmtN(py)}</M></>});return;}
-    if(Math.abs(mv-m)>0.01){setSubFb({type:'err',msg:<><M>m</M> אמור להיות <M>{fmtN(m)}</M></>});return;}
-    if(x1v!==px){setSubFb({type:'err',msg:<><M>x₁</M> אמור להיות <M>{fmtN(px)}</M></>});return;}
+    // (improve2) "+3", "3/1" count; "2abc" no longer counts as 2
+    const y1v=parseSlopeInput(inp.y1),mv=parseSlopeInput(inp.m),x1v=parseSlopeInput(inp.x1);
+    // the classic mistakes get their reason: x₁ and y₁ swapped, or the sign of the point flipped
+    // because the formula already has a minus ("y − (−3)" → typed 3)
+    if(y1v===px&&x1v===py&&px!==py){setSubFb({type:'err',msg:<>החלפתם בין <M>x₁</M> ל-<M>y₁</M>: בנקודה <M>(x₁, y₁)</M> המספר הראשון הוא <M>x₁</M> והשני הוא <M>y₁</M>.</>});return;}
+    const flip=(n,v)=><>שימו לב לסימן: <M>{n}</M> הוא המספר מהנקודה כמו שהוא, <M>{n} = {fmtN(v)}</M>. את המינוס שלפניו כבר כתוב בנוסחה.</>;
+    if(y1v!==py){setSubFb({type:'err',msg:py!==0&&y1v===-py?flip('y₁',py):<><M>y₁</M> הוא שיעור ה-y של הנקודה: <M>y₁ = {fmtN(py)}</M></>});return;}
+    if(!(Math.abs(mv-m)<=0.01)){setSubFb({type:'err',msg:<><M>m</M> הוא השיפוע: <M>m = {fmtN(m)}</M></>});return;}
+    if(x1v!==px){setSubFb({type:'err',msg:px!==0&&x1v===-px?flip('x₁',px):<><M>x₁</M> הוא שיעור ה-x של הנקודה: <M>x₁ = {fmtN(px)}</M></>});return;}
     setSubFb({type:'ok',msg:'הצבה נכונה!'});
     // (improve 2026-12-11) also when y₁ = 0: the opened equation is shown (EqBox finds it already in the form)
     setTimeout(()=>setPhase('solve'),700);
@@ -950,6 +972,16 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
 
   if(phase==='sub'){
     return(<div className="lf-ps">
+      <Worked open={learn} title="מאיפה הנוסחה? דוגמה פתורה">
+        <div className="lf-ex-say"><M>(x₁, y₁)</M> היא הנקודה הנתונה, <span className="lf-nb">ו-<M>(x, y)</M></span> היא כל נקודה אחרת על הישר. השיפוע בין שתי הנקודות הוא <M>m</M>:</div>
+        <div className="lf-formula" dir="ltr"><i>m</i><span className="lf-op">=</span><Frac n={<>y − y₁</>} d={<>x − x₁</>}/></div>
+        <div className="lf-ex-say">כופלים את שני האגפים <span className="lf-nb">ב-<M>(x − x₁)</M></span> ומקבלים את הנוסחה <M>y − y₁ = m · (x − x₁)</M>.</div>
+        <div className="lf-ex-gap"/>
+        <div className="lf-ex-say">לדוגמה, <M>m = 2</M> והישר עובר דרך <Pt x={1} y={3}/>, כלומר <M>x₁ = 1</M> <span className="lf-nb">ו-<M>y₁ = 3</M>:</span></div>
+        <ExRow eq="y − 3 = 2 · (x − 1)" op="פותחים סוגריים"/>
+        <ExRow eq="y − 3 = 2x − 2" op={<>מוסיפים <M>3</M> לשני האגפים</>}/>
+        <ExRow eq="y = 2x + 1" end={<><M>m = 2</M> ו-<M>b = 1</M></>}/>
+      </Worked>
       <div className="lf-ps-say">הציבו את הנתונים בנוסחה:</div>
       <div className="lf-formula lf-ps-rule"><M>y − y₁ = m · (x − x₁)</M></div>
       <div className="lf-ansrow lf-ps-row" dir="ltr">
@@ -971,6 +1003,27 @@ function PointSlopeEditor({m, px, py, b, onSolved}){
       showDone={false} onSolved={solvedBox}/>
     {moved&&<div className="feedback ok"><M>y = {mxTxt}{cs(newRightC)}</M> ✓</div>}
   </div>);
+}
+
+// (improve2 2026-12-11) the forms the practice really uses: m written last, −x, no b, x alone
+const LINE_FORMS=[
+  {eq:'y = 4 − 2x',m:-2,b:4,why:<><M>m</M> כתוב אחרי המספר, ועדיין זה המספר שכופל את <M>x</M>, עם המינוס.</>},
+  {eq:'y = −x + 5',m:-1,b:5,why:<><M>−x</M> פירושו <M>−1 · x</M>.</>},
+  {eq:'y = 3x',m:3,b:0,why:<>אין מספר שעומד לבד, לכן <M>b = 0</M>: הישר עובר בראשית הצירים.</>},
+  {eq:'y = x − 6',m:1,b:-6,why:<><M>x</M> לבד פירושו <M>1 · x</M>, ו-<M>b</M> כולל את המינוס.</>},
+];
+function LineFormsTable(){
+  return(
+    <div className="lf-forms" role="table" aria-label="דוגמאות לזיהוי m ו-b">
+      {LINE_FORMS.map(f=>(
+        <div key={f.eq} className="lf-form" role="row">
+          <span className="lf-form-eq lf-m" dir="ltr" role="cell">{f.eq}</span>
+          <span className="lf-form-vals" dir="ltr" role="cell"><b className="lf-form-m">m = {fmtN(f.m)}</b><b className="lf-form-b">b = {fmtN(f.b)}</b></span>
+          <span className="lf-form-why" role="cell">{f.why}</span>
+        </div>
+      ))}
+    </div>
+  );
 }
 
 // ── Sub-chapter: The line equation y = mx + b (pure explanation) ─────────────
@@ -1030,7 +1083,17 @@ function ChapterLineEqIntro(){
       </div>
 
       <div style={{marginTop:26}}>
-        <div className="sec-title">5. נסו בעצמכם</div>
+        <div className="sec-title">5. איך מזהים את m ואת b?</div>
+        <div className="def-box">
+          <M>m</M> הוא המספר שכופל את <M>x</M>, יחד עם הסימן שלפניו, ו-<M>b</M> הוא המספר שעומד לבד, יחד עם הסימן שלפניו.
+          הסדר במשוואה לא משנה.
+        </div>
+        <LineFormsTable/>
+        <div className="lf-task-note">בפרק 3 כתבנו <M>y = ax + b</M>: ה-<M>a</M> שם הוא ה-<M>m</M> כאן, השיפוע (קצב השינוי).</div>
+      </div>
+
+      <div style={{marginTop:26}}>
+        <div className="sec-title">6. נסו בעצמכם</div>
         <div className="lf-try">גררו את הנקודה הכתומה על ציר y (היא <M>b</M>) ואת הנקודה הסגולה (היא קובעת את <M>m</M>), או לחצו על − ו-+.</div>
         <LinePlay mode="mb" Grid={Grid} toSvg={toSvg}/>
       </div>
@@ -1057,6 +1120,16 @@ function mbHint(mv,bv,m,b){
   if(mv===m&&bv===-b&&b!==0)return'שימו לב לסימן: b כולל את הסימן שלפניו.';
   return null;
 }
+// (improve2) what the student typed is not a number at all: "2x" in m, "(0, −3)" in b — say what goes in the box
+function mbInputHint(vals){
+  const t=v=>String(v).replace(/[−–]/g,'-').replace(/\s+/g,'');
+  const m=t(vals.m),b=t(vals.b);
+  if(/x/i.test(m))return<>כותבים ב-<M>m</M> רק את המספר שכופל את <M>x</M>, בלי <M>x</M>. כש-<M>x</M> עומד לבד, <M>m = 1</M>, וכשכתוב <M>−x</M>, <M>m = −1</M>.</>;
+  const pt=b.match(/^\(?([+-]?\d+),([+-]?\d+)\)?$/);
+  if(pt)return<>ב-<M>b</M> כותבים מספר אחד: ה-<M>y</M> של נקודת החיתוך <M>(0, b)</M>. למשל, אם הנקודה היא <M>({fmtN(+pt[1])}, {fmtN(+pt[2])})</M>, אז <M>b = {fmtN(+pt[2])}</M>.</>;
+  if(/x/i.test(b))return<>ב-<M>b</M> כותבים רק את המספר שעומד לבד, בלי <M>x</M>.</>;
+  return null;
+}
 function ChapterIdEq(){
   // 30% of the lines are written "y = b + mx" (e.g. y = 4 − 2x): m is the number with x, wherever it stands
   function eqStr(m,b,flip){
@@ -1076,6 +1149,8 @@ function ChapterIdEq(){
   const [feedback,setFeedback]=useState(null);
   function setV(k,v){setVals(p=>({...p,[k]:v}));setFeedback(null);}
   function check(){
+    const ih=mbInputHint(vals);
+    if(ih){setFeedback({type:'err',msg:ih});return;}
     const mv=parseSlopeInput(vals.m), bv=parseDeltaInput(vals.b);
     const h=mbHint(mv,bv,q.m,q.b);
     if(h){setFeedback({type:'err',msg:h});return;}
@@ -1088,7 +1163,7 @@ function ChapterIdEq(){
     <div className="card">
       <div className="task-title">שלב 6 — זיהוי שיפוע וחיתוך ממשוואה</div>
       <Task given={<span>משוואת ישר: <span className="lf-eqbig lf-m" dir="ltr">{eqStr(q.m,q.b,q.flip).replace(/-/g,'−')}</span></span>}
-        lbl="זהו" find={<span>את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y</span>}/>
+        lbl="זהו" find={<span>את השיפוע <M>m</M> ואת <M>b</M> (הישר חותך את ציר ה-y בנקודה <M>(0, b)</M>)</span>}/>
       <MBFields vals={vals} setV={setV} disabled={feedback?.type==='ok'}/>
       {feedback&&<div className={`feedback ${feedback.type}`}>{feedback.msg}</div>}
       {feedback?.type==='ok'&&<LinePlay mode="view" Grid={Grid} toSvg={toSvg} m={q.m} b={q.b}/>}
@@ -1132,6 +1207,8 @@ function ChapterRearrangeIdEq(){
 
   function setV(k,v){setVals(p=>({...p,[k]:v}));setFeedback(null);}
   function check(){
+    const ih=mbInputHint(vals);
+    if(ih){setFeedback({type:'err',msg:ih});return;}
     const mv=parseSlopeInput(vals.m), bv=parseDeltaInput(vals.b);
     const h=mbHint(mv,bv,q.m,q.b);
     if(h){setFeedback({type:'err',msg:h});return;}
@@ -1147,9 +1224,16 @@ function ChapterRearrangeIdEq(){
   return(
     <div className="card">
       <div className="task-title">שלב 7 — סידור משוואה וזיהוי שיפוע וחיתוך</div>
-      <Task given={<span>המשוואה הבאה אינה בצורה <M>y = mx + b</M>.</span>}
+      <Task given={<span>המשוואה <span className="lf-eqbig lf-m" dir="ltr">{prettyEq(eqIn)}</span> אינה בצורה <M>y = mx + b</M>.</span>}
         lbl="משימה" find={<span>בצעו את אותה פעולה על שני האגפים (בדיוק כמו בפתרון
         משוואות) עד שתגיעו לצורה הזו, ואז זהו את השיפוע <M>m</M> ואת נקודת החיתוך עם ציר ה-y.</span>}/>
+      <Worked open={run===0}>
+        <ExRow eq="2x + y = 5" op={<>מחסירים <M>2x</M> משני האגפים</>}/>
+        <ExRow eq="y = −2x + 5" end={<>זו הצורה <M>y = mx + b</M>, לכן <M>m = −2</M> ו-<M>b = 5</M></>}/>
+        <div className="lf-ex-gap"/>
+        <ExRow eq="3y = 6x − 9" op={<>מחלקים את שני האגפים <span className="lf-nb">ב-<M>3</M></span> (כל איבר מתחלק <span className="lf-nb">ב-<M>3</M></span>)</>}/>
+        <ExRow eq="y = 2x − 3" end={<><M>m = 2</M> ו-<M>b = −3</M></>}/>
+      </Worked>
 
       <EqBox key={run} equation={eqIn} goal="slope" chips={['y','x']} bare tone="topic"
         showDone={false} onSolved={()=>setSolved(true)}/>
@@ -1188,6 +1272,7 @@ function Chapter5(){
   const [pt,setPt]=useState(null);
   const [ptFb,setPtFb]=useState(null);
   const [hover,setHover]=useState(null);
+  const [round,setRound]=useState(0);   // improve2: the solved example is open on the first exercise only
 
   function handleClick(e){
     if(ptFb?.type==='ok')return;
@@ -1195,7 +1280,7 @@ function Chapter5(){
     const [rx,ry]=fromSvg((e.clientX-rect.left)*SVG_W/rect.width,(e.clientY-rect.top)*SVG_H/rect.height);
     const cx=snap(rx),cy=snap(ry);
     if(cx<GRID_MIN||cx>GRID_MAX||cy<GRID_MIN||cy>GRID_MAX)return;
-    if(cx===q.px&&cy===q.py)return;
+    if(cx===q.px&&cy===q.py){setPt(null);setPtFb({type:'info',msg:<>זו הנקודה הנתונה <Pt x={q.px} y={q.py}/>. לחצו על נקודה אחרת על הישר.</>});return;}
     setPt({x:cx,y:cy});setPtFb(null);
   }
   function handleMove(e){
@@ -1217,7 +1302,7 @@ function Chapter5(){
         {' '}<M>y = {fmtN(q.m_n)} · {inSub(pt.x)}{bT} = {fmtN(yv)}</M>, ולא <M>{fmtN(pt.y)}</M>.</>});
     }
   }
-  function next(){setQ(genQ());setStep(1);setPt(null);setPtFb(null);}
+  function next(){setQ(genQ());setStep(1);setPt(null);setPtFb(null);setRound(r=>r+1);}
 
   return(
     <div className="card">
@@ -1226,7 +1311,7 @@ function Chapter5(){
         <Task given={<><span>שיפוע: <M>m = {fmtN(q.m_n)}</M></span><span>עובר דרך: <Pt x={q.px} y={q.py}/></span></>}
           lbl="משימה א" find={<span>כתבו את משוואת הישר</span>}/>
         <PointSlopeEditor key={`${q.px},${q.py},${q.m_n}`}
-          m={q.m_n} px={q.px} py={q.py} b={q.b}
+          m={q.m_n} px={q.px} py={q.py} b={q.b} learn={round===0}
           onSolved={()=>setStep(2)}/>
       </>}
       {step===2&&<>
@@ -1266,8 +1351,9 @@ function Chapter6(){
   const [q,setQ]=useState(genQ);
   const [slopeOk,setSlopeOk]=useState(false);
   const [solved,setSolved]=useState(false);
+  const [round,setRound]=useState(0);   // improve2: the solved example is open on the first exercise only
 
-  function next(){setQ(genQ());setSlopeOk(false);setSolved(false);}
+  function next(){setQ(genQ());setSlopeOk(false);setSolved(false);setRound(r=>r+1);}
 
   return(
     <div className="card">
@@ -1294,7 +1380,7 @@ function Chapter6(){
           ב. כתבו את משוואת הישר — השתמשו בנקודה <Pt name="A" x={q.x1} y={q.y1}/>
         </div>
         <PointSlopeEditor key={`${q.x1},${q.y1},${q.m_n}`}
-          m={q.m_n} px={q.x1} py={q.y1} b={q.b}
+          m={q.m_n} px={q.x1} py={q.y1} b={q.b} learn={round===0}
           onSolved={()=>setSolved(true)}/>
         {solved&&<>
           <div className="feedback ok" style={{marginTop:8}}>
