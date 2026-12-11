@@ -1,0 +1,75 @@
+/* "איזו תשובה נכונה?" (qtypes pr-2-1-a): src/topics/powers-roots/WhichRight.jsx.
+   Tab "תרגול נוסף" of chapter "2. חוקי חזקות". Prefix pmc-. Display only, powers-roots page only.
+   The exercise big in its box, the four answers always a 2×2 grid (also at 320px: the widest, 100⁸¹,
+   fits), a wrong answer stays red at full strength, the revealed answer gets a green dashed outline
+   (never the "correct" fill: it was not solved). */
+@layer page {
+  /* math inside text (M / Rich from src/topics/new/rich.jsx; the engine CSS is not loaded here).
+     No colour of its own: it takes the colour of the line it sits in (white-on-green safe in the banner). */
+  html[data-page="powers-roots"] #root .pmc .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .pmc .nw-m sup { font-size: .68em; line-height: 0; vertical-align: .75em; margin-inline-start: 1px; }
+  html[data-page="powers-roots"] #root .pmc .nw-slot { display: inline-block; width: 1.3em; height: 1.2em; vertical-align: -.22em; margin: 0 .12em; border-radius: 9px; border: 2px dashed var(--a-300, #c4b5fd); background: var(--a-50, #f5f3ff); }
+
+  /* the card */
+  html[data-page="powers-roots"] #root .pmc-card { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .pmc-card:focus { outline: none; }
+  html[data-page="powers-roots"] #root .pmc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .pmc-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pmc-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pmc-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2, #44423d); }
+  html[data-page="powers-roots"] #root .pmc-step { margin-top: 0; }
+  html[data-page="powers-roots"] #root .pmc-label { margin-bottom: 10px; }
+
+  /* the exercise, big (Rubik, never the legacy Courier) */
+  html[data-page="powers-roots"] #root .pmc-eq { margin: 0 0 14px; padding: 18px 8px; font-family: var(--font); font-size: clamp(1.9rem, 9vw, 2.5rem); line-height: 1.2; overflow: visible; overflow-wrap: normal; }
+  html[data-page="powers-roots"] #root .pmc-x { font-weight: 700; letter-spacing: .01em; }
+  html[data-page="powers-roots"] #root .pmc-x sup { font-size: .6em; vertical-align: .85em; }
+
+  /* the four answers: always 2×2 (never the shared choice-row grid, which gives 3+1 at 320) */
+  html[data-page="powers-roots"] #root .pmc-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 440px; margin: 0 auto; }
+  html[data-page="powers-roots"] #root .pmc-opt {
+    margin: 0; min-width: 0; min-height: 60px; padding: 8px 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(1.3rem, 5.6vw, 1.5rem); line-height: 1.1; color: var(--ink, #1c1b19);
+    border-radius: 16px; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  html[data-page="powers-roots"] #root .pmc-opt .nw-m sup { font-size: .64em; vertical-align: .8em; }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="powers-roots"] #root .pmc-opt:not(:disabled):hover { transform: translateY(-1px); }
+  }
+  html[data-page="powers-roots"] #root .pmc-opt:not(:disabled):active { transform: scale(.97); }
+  html[data-page="powers-roots"] #root .pmc-opt:disabled { cursor: default; opacity: 1; }
+  html[data-page="powers-roots"] #root .pmc-opt.wrong { color: var(--bad-800, #991b1b); }
+  html[data-page="powers-roots"] #root .pmc-opt.correct { color: var(--ok-800, #166534); }
+  /* after the answer the rest steps back */
+  html[data-page="powers-roots"] #root .pmc-opt.pmc-off { opacity: .55; box-shadow: none; }
+  /* three wrong taps: the right answer is shown, outlined (not filled: not solved) */
+  html[data-page="powers-roots"] #root .pmc-opt.pmc-reveal { background: var(--surface, #fff); border: 2px dashed var(--ok-500, #22c55e); color: var(--ok-800, #166534); box-shadow: none; }
+
+  /* a math piece with the "ב-" / "(" before it and the punctuation after it never splits across lines */
+  html[data-page="powers-roots"] #root .pmc-glue { white-space: nowrap; }
+
+  /* the message of a wrong tap, inside the step (the page's own red box with its icon) */
+  html[data-page="powers-roots"] #root .pmc-fb { margin-top: 12px; font-size: 1rem; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pmc-fb .nw-m { color: inherit; }
+
+  /* after the answer: the solved line */
+  html[data-page="powers-roots"] #root .pmc-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .3em; margin: 14px 0 0; direction: ltr; font-size: 1.3rem; line-height: 1.6; color: var(--ok-800, #166534); animation: pmc-in 320ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pmc-shown .pmc-line { color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .pmc-step.pmc-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
+
+  /* closing line (banner when solved, a plain card after three wrong taps) */
+  html[data-page="powers-roots"] #root .pmc-banner { font-size: 1.1rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .pmc-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pmc-end { scroll-margin-bottom: 16px; }
+  html[data-page="powers-roots"] #root .pmc-end .pmc-lesson { font-size: 1.05rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .pmc-end .btn, html[data-page="powers-roots"] #root .pmc-banner .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="powers-roots"] #root .pmc-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .pmc-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+
+  @keyframes pmc-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="powers-roots"] #root :is(.pmc-fb, .pmc-line) { animation: none; }
+    html[data-page="powers-roots"] #root .pmc-opt { transform: none !important; }
+  }
+}

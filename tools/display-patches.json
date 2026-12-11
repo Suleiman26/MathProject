@@ -2267,6 +2267,18 @@
       "old": "    </div>\n    {sub===0?<BaseExp key=\"be\"/>:<Ch1Calc key=\"calc\"/>}\n",
       "new": "      <button className={`sub-btn ${sub===2?'active':''}`} onClick={()=>setSub(2)}>תרגול נוסף</button>\n    </div>\n    {sub===0?<BaseExp key=\"be\"/>:sub===1?<Ch1Calc key=\"calc\"/>:<Ch1More key=\"more\"/>}\n",
       "count": 1
+    },
+    {
+      "why": "qtypes pr-2-1-a: tab תרגול נוסף in ch. 2",
+      "old": "    </div>\n    <div className=\"law-card\">\n",
+      "new": "      <button className={`sub-btn ${lawIdx===6?'active':''}`} onClick={()=>setLawIdx(6)}>תרגול נוסף</button>\n    </div>\n    {lawIdx===6?<Ch2More key=\"more\"/>:<>\n    <div className=\"law-card\">\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes pr-2-1-a: tab תרגול נוסף in ch. 2",
+      "old": "  </div>;\n}\n\n/* ═══════════════════════════════════════\n   CHAPTER 3 — Power Laws (Parametric)\n",
+      "new": "    </>}\n  </div>;\n}\n\n/* ═══════════════════════════════════════\n   CHAPTER 3 — Power Laws (Parametric)\n",
+      "count": 1
     }
   ],
   "equations-advanced": [

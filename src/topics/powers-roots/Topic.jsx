@@ -7,8 +7,8 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // The root sign that covers everything under it (fixes board #65).
 import { Root, RootText } from '@/components/Root';
-// Tab "תרגול נוסף" of chapter 1 (qtypes pr-1-1-b): ./more.jsx
-import { Ch1More } from './more';
+// Tab "תרגול נוסף" of chapters 1 and 2 (qtypes): ./more.jsx
+import { Ch1More, Ch2More } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useRef,useCallback,useMemo}=React;
@@ -376,7 +376,9 @@ function Ch2(){
   return <div className="content">
     <div className="sub-btns">
       {lawNames.map((l,i)=><button key={i} className={`sub-btn ${lawIdx===i?'active':''}`} onClick={()=>switchLaw(i)}>{i+1}. {l}</button>)}
+      <button className={`sub-btn ${lawIdx===6?'active':''}`} onClick={()=>setLawIdx(6)}>תרגול נוסף</button>
     </div>
+    {lawIdx===6?<Ch2More key="more"/>:<>
     <div className="law-card">
       <div className="law-title">חוק {lawIdx+1}: {lawNames[lawIdx]}</div>
       <div className="law-formula"><MxQ s={lawFormulas[lawIdx]}/></div>
@@ -434,6 +436,7 @@ function Ch2(){
     {step>=3?<div className="banner">✅ כל הכבוד!
       <div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div>
     </div>:<div className="center" style={{marginTop:8}}><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
+    </>}
   </div>;
 }
 

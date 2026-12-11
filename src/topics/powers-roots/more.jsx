@@ -1,12 +1,14 @@
 'use client';
-/* Tab "תרגול נוסף" of chapter "1. הבנת חזקות" (qtypes): the chapter's extra question types, one chip each
-   (shared chip row: src/components/MoreTab.jsx). Mounted from Topic.jsx (one display patch in the
-   chapter-1 sub-tab row, tools/display-patches.json). A new type = one more entry in MORE. */
+/* Tab "תרגול נוסף" of chapters "1. הבנת חזקות" and "2. חוקי חזקות" (qtypes): each chapter's extra question
+   types, one chip each (shared chip row: src/components/MoreTab.jsx). Mounted from Topic.jsx (display patches
+   in the chapter-1 sub-tab row and the chapter-2 law row, tools/display-patches.json).
+   A new type = one more entry in MORE (chapter 1) or MORE2 (chapter 2). */
 import React, { useState } from 'react';
 import MoreTab from '@/components/MoreTab';
 import BaseSign from './BaseSign';
 import StoryPower from './StoryPower';
 import SpecialBases from './SpecialBases';
+import WhichRight from './WhichRight';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -20,4 +22,16 @@ export function Ch1More() {
   const [type, setType] = useState(() => lastType || MORE[0].id);
   const pick = (id) => { lastType = id; setType(id); };
   return <MoreTab types={MORE} active={type} onPick={pick} />;
+}
+
+const MORE2 = [
+  { id: 'pr-2-1-a', label: 'איזו תשובה נכונה?', Comp: WhichRight },
+];
+
+let lastType2 = null; // chapter 2: the chip chosen last, kept while the page is open
+
+export function Ch2More() {
+  const [type, setType] = useState(() => lastType2 || MORE2[0].id);
+  const pick = (id) => { lastType2 = id; setType(id); };
+  return <MoreTab types={MORE2} active={type} onPick={pick} />;
 }
