@@ -196,6 +196,20 @@
    ],
    "level": "medium",
    "ref": "src/topics/systems/Multipliers.jsx, find-multipliers.js"
+  },
+  {
+   "id": "es-2-2-d",
+   "date": "2026-12-12",
+   "tab": "2. כינוס איברים דומים › תרגול נוסף › ממיינים ומכנסים",
+   "href": "/topics/equation-solver?ch=2.%20%D7%9B%D7%99%D7%A0%D7%95%D7%A1%20%D7%90%D7%99%D7%91%D7%A8%D7%99%D7%9D%20%D7%93%D7%95%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=sort",
+   "type": "ממיינים ומכנסים",
+   "desc": "ממיינים כרטיסי איברים לשלוש קופסאות (x בריבוע, x, מספרים חופשיים) ורואים את הסכום של כל קופסה, ואז כותבים את הביטוי המכונס.",
+   "answer": [
+    "tap-sort",
+    "type-expression"
+   ],
+   "level": "medium",
+   "ref": "src/topics/equation-solver/SortCollectTab.jsx, sortCollect.js"
   }
  ]
 }
