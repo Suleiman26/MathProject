@@ -1,25 +1,24 @@
 // Tests for ratio-percent fixes board #92. Run: node --test src/topics/ratio-percent/flip.test.mjs
-// 1) After "הפוך את השברים" the student goes on with the inverse operation; cross-multiplying is
-//    not offered any more. 2) The half-coloured pictures by the question are gone (chapter 2, both parts).
+// 1) After "הפוך את השברים" the student goes on with the inverse operation in EqBox; cross-multiplying
+//    is not offered any more (EqBox gets cross={false}). 2) The half-coloured pictures by the question are gone (chapter 2, both parts).
 // Loads Sulaiman's Topic.jsx code (between BEGIN/END ORIGINAL) with Next's own SWC, like ratio.test.mjs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import * as C from '../../components/eqbox/eq-core.js';
 
 const require = createRequire(import.meta.url);
 const here = fileURLToPath(new URL('.', import.meta.url));
 const src = readFileSync(here + 'Topic.jsx', 'utf8');
 const mid = src.split('// ===== BEGIN ORIGINAL =====')[1].split('// ===== END ORIGINAL =====')[0];
-const names = ['genProportion', 'genPctCalc', 'pqCheckProportion', 'pqFlip', 'pqXDown', 'pqCross', 'pqAsFracs',
-  'pqDoOperate', 'pqDoSimplify', 'pqCanSimp', 'pqCheckSolved', 'PqStart', 'PqTermPill'];
+const names = ['genProportion', 'genPctCalc', 'pqCheckProportion', 'pqFlip', 'pqXDown'];
 const swc = require('next/dist/build/swc/index.js');
 await swc.loadBindings();
 const { code } = await swc.transform(mid + `\n;module.exports={${names.join(',')}};`,
   { jsc: { parser: { syntax: 'ecmascript', jsx: true }, transform: { react: { runtime: 'classic' } } }, module: { type: 'commonjs' } });
 const React = require('react');
-const { renderToStaticMarkup: html } = require('react-dom/server');
 const mod = { exports: {} };
 new Function('React', 'ReactDOM', 'module', 'exports', 'require', code)(React, {}, mod, mod.exports, require);
 const T = mod.exports;
@@ -35,25 +34,35 @@ function acceptedForms(known, ans) {
   rec(items, []);
   return out.map(p => T.pqCheckProportion(p, known, ans)).filter(r => r.ok).map(r => r.slots);
 }
-const xTerm = eq => [...eq.left, ...eq.right].find(t => t.type === 'x');
-// the student's inverse operation: multiply both sides by x's denominator, then divide by what is left
-function solveInverse(eq) {
+// the same parse as the page's EqBox: cross={false} after a flip, cross on before it
+const eqText = s => `${s[0]}/${s[1]}=${s[2]}/${s[3]}`;
+const parseFlipped = s => { const r = C.parseEquation(eqText(s), { noRatio: true }); assert.ok(r.ok, eqText(s)); return r.eq; };
+const xTerm = eq => [...eq.left, ...eq.right].find(t => C.isTerm(t) && t.p === 1);
+const solved = eq => { const g = C.checkGoal(eq); return g && g.kind === 'value' ? C.resultOf(g).value : null; };
+const op = (eq, o, k) => C.applyOp(eq, o, C.readOperand(o, String(k)));
+// the student's inverse operation on the flipped proportion: × x's denominator, then ÷ what is left
+function solveInverse(f) {
+  let eq = parseFlipped(f);
+  eq = op(eq, '×', f[0] === 'x' ? f[1] : f[3]).eq;
   const x = xTerm(eq);
-  if (x.den !== 1) eq = T.pqDoOperate(eq, '×', x.den, false);
-  const x2 = xTerm(eq);
-  if (x2.num !== 1 || x2.den !== 1) eq = T.pqDoOperate(eq, '÷', x2.num, false);
-  return { eq, ans: T.pqCheckSolved(eq) };
+  if (!(x.c.n === 1 && x.c.d === 1)) eq = op(eq, '÷', x.c.n / x.c.d).eq;
+  return solved(eq);
+}
+// without flipping: "הכפלה בהצלבה" then ÷ the x coefficient
+function solveCross(slots) {
+  let eq = C.crossMultiply(C.parseEquation(eqText(slots), { keep: true }).eq).eq;
+  const x = xTerm(eq);
+  if (!(x.c.n === 1 && x.c.d === 1)) eq = op(eq, '÷', x.c.n / x.c.d).eq;
+  return solved(eq);
 }
 // random legal moves: whatever the student does, a "solved" screen can only ever show the true x
 function randomMoves(eq, ans, rnd) {
   for (let m = 0; m < 6; m++) {
-    const op = ['+', '−', '×', '÷'][Math.floor(rnd() * 4)];
-    const k = 1 + Math.floor(rnd() * 12);
-    const isX = (op === '+' || op === '−') && rnd() < 0.3;
-    eq = T.pqDoOperate(eq, op, k, isX);
-    if (T.pqCanSimp(eq.left) || T.pqCanSimp(eq.right))
-      eq = { left: T.pqCanSimp(eq.left) ? T.pqDoSimplify(eq.left) : eq.left, right: T.pqCanSimp(eq.right) ? T.pqDoSimplify(eq.right) : eq.right };
-    const s = T.pqCheckSolved(eq);
+    const o = ['+', '−', '×', '÷'][Math.floor(rnd() * 4)];
+    const r = op(eq, o, 1 + Math.floor(rnd() * 12));
+    if (r.err) continue;
+    eq = r.eq;
+    const s = solved(eq);
     if (s !== null) assert.equal(s, ans, 'a wrong answer can never show as solved');
   }
 }
@@ -62,29 +71,17 @@ let seed = 92; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 21474836
 function checkFlipPath(known, ans) {
   let flips = 0;
   for (const slots of acceptedForms(known, ans)) {
-    if (!T.pqXDown(slots)) {
-      // x already on top: no flip button, cross-multiplying works as before (path unchanged)
-      const c = T.pqCross(slots), x = xTerm(c);
-      assert.equal(T.pqCheckSolved(T.pqDoOperate(c, '÷', x.num, false)), ans, 'cross path ' + slots);
-      continue;
-    }
+    // cross-multiplying (always offered before flipping) solves every accepted order
+    assert.equal(solveCross(slots), ans, 'cross path ' + slots);
+    if (!T.pqXDown(slots)) continue;
     flips++;
     const f = T.pqFlip(slots);
     assert.ok(!T.pqXDown(f), 'after flipping x is in a numerator');
-    const eq = T.pqAsFracs(f);
-    // each fraction is ONE term, kept as written (not cross-multiplied, not reduced)
-    assert.equal(eq.left.length, 1); assert.equal(eq.right.length, 1);
-    const sides = [[eq.left[0], f[0], f[1]], [eq.right[0], f[2], f[3]]];
-    for (const [t, n, d] of sides) {
-      if (n === 'x') { assert.equal(t.type, 'x'); assert.equal(t.num, 1); assert.equal(t.den, d); }
-      else { assert.equal(t.type, 'const'); assert.equal(t.num, n); assert.equal(t.den, d); }
-    }
-    // not already "solved" before the student does anything
-    assert.equal(T.pqCheckSolved(eq), null);
-    // the inverse operation (× x's denominator) gives the right answer
-    const r = solveInverse(eq);
-    assert.equal(r.ans, ans, 'inverse operation ' + f.join('|'));
-    // and no sequence of moves ever shows a wrong answer as solved
+    const v = f.map(t => (t === 'x' ? ans : Number(t)));
+    assert.equal(v[0] * v[3], v[1] * v[2], 'the flipped proportion is still true');
+    const eq = parseFlipped(f);
+    assert.equal(solved(eq), null, 'not already solved before the student does anything');
+    assert.equal(solveInverse(f), ans, 'inverse operation ' + f.join('|'));
     randomMoves(eq, ans, rnd);
   }
   return flips;
@@ -112,39 +109,21 @@ test('#92 percent (2ב): flip → inverse operation solves every exercise, never
 test('#92 hand example: 3/12 = 5/x → flip 12/3 = x/5 → × 5 → x = 20', () => {
   const f = T.pqFlip([3, 12, 5, 'x']);
   assert.deepEqual(f, [12, 3, 'x', 5]);
-  let eq = T.pqAsFracs(f);
-  eq = T.pqDoOperate(eq, '×', 5, false);
-  assert.equal(T.pqCheckSolved(eq), 20);
-  // x/5 is shown as a fraction with x on top
-  const pill = html(React.createElement(T.PqTermPill, { term: T.pqAsFracs(f).right[0], index: 0 }));
-  assert.match(pill, /frac-num"><span class="tv-x"[^>]*>x<\/span><\/span><span class="frac-den">5</);
-  const c = html(React.createElement(T.PqTermPill, { term: T.pqAsFracs(f).left[0], index: 0 }));
-  assert.match(c, /frac-num">12<\/span><span class="frac-den">3</, '12/3 kept as written');
+  assert.equal(solved(op(parseFlipped(f), '×', 5).eq), 20);
 });
 
-// the two exercise screens (Ch2 = 2א, Ch4 = 2ב)
-const body = name => { const i = mid.indexOf(`function ${name}(){`); return mid.slice(i, mid.indexOf('\nfunction ', i + 10)); };
+// the two exercise screens (Ch2 = 2א, Ch4 = 2ב) and their shared solving step PqSolve
+const body = name => { const i = mid.indexOf(`function ${name}(`); return mid.slice(i, mid.indexOf('\nfunction ', i + 10)); };
 
 test('#92 no cross-multiplication after a flip (both screens)', () => {
-  for (const name of ['Ch2', 'Ch4']) {
-    const b = body(name);
-    // the flip button goes straight into solving with the fractions as they are
-    const flip = b.match(/const doFlip=\(\)=>\{([\s\S]*?)\};/);
-    assert.ok(flip, name + ' has doFlip');
-    assert.match(flip[1], /setCur\(pqAsFracs\(pqFlip\(eq\)\)\)/);
-    assert.match(flip[1], /setCrossed\(true\)/);
-    assert.doesNotMatch(flip[1], /pqCross\(/, name + ': flipping never cross-multiplies');
-    assert.match(b, /<PqStart slots=\{eqNow\} onFlip=\{doFlip\} onCross=\{doCrossMultiply\}\/>/);
-    // the cross-multiply button lives only inside PqStart, which is shown only before solving starts
-    assert.match(b, /\{!crossed\?<PqStart/);
-    assert.doesNotMatch(b, /הכפלה בהצלבה<\/button>/, name + ': no cross button in the solving part');
-  }
-  // before choosing (x in a denominator): both buttons are offered
-  const start = html(React.createElement(T.PqStart, { slots: [3, 12, 5, 'x'], onFlip() {}, onCross() {} }));
-  assert.ok(start.includes('הפוך את השברים') && start.includes('בצע הכפלה בהצלבה'));
-  // x already on top: only cross-multiplying (unchanged)
-  const top = html(React.createElement(T.PqStart, { slots: ['x', 5, 12, 3], onFlip() {}, onCross() {} }));
-  assert.ok(!top.includes('הפוך את השברים') && top.includes('בצע הכפלה בהצלבה'));
+  for (const name of ['Ch2', 'Ch4']) assert.match(body(name), /<PqSolve slots=\{eq\} onSolved=\{setSolved\}\/>/, name);
+  const b = body('PqSolve');
+  // EqBox offers "הכפלה בהצלבה" only while the fractions are not flipped
+  assert.match(b, /<EqBox key=\{eqStr\} equation=\{eqStr\} cross=\{!flipped\}/);
+  assert.match(b, /pqEqText\(flipped\?f:slots\)/);
+  // the flip offer shows only when x is in a denominator, before flipping, before the first move
+  assert.match(b, /\{down&&!flipped&&!started&&<div className="pq-flip">/);
+  assert.match(b, /onClick=\{\(\)=>setFlipped\(true\)\}>⇅ הפוך את השברים<\/button>/);
 });
 
 test('#92 the half-coloured pictures by the question are gone (2א and 2ב)', () => {

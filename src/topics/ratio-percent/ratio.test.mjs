@@ -5,13 +5,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import * as C from '../../components/eqbox/eq-core.js';
 
 const require = createRequire(import.meta.url);
 const here = fileURLToPath(new URL('.', import.meta.url));
 const src = readFileSync(here + 'Topic.jsx', 'utf8');
 const mid = src.split('// ===== BEGIN ORIGINAL =====')[1].split('// ===== END ORIGINAL =====')[0];
-const names = ['genProportion', 'genPctCalc', 'genRatio', 'pqCheckProportion', 'pqFlip', 'pqXDown', 'pqCross',
-  'pqDoOperate', 'pqDoSimplify', 'pqCanSimp', 'pqCheckSolved', 'RATIO_CTXS', 'RatioVis', 'genRatioAmount', 'RatioIcon', 'PackVis', 'gcd',
+const names = ['genProportion', 'genPctCalc', 'genRatio', 'pqCheckProportion', 'pqFlip', 'pqXDown',
+  'RATIO_CTXS', 'RatioVis', 'genRatioAmount', 'RatioIcon', 'PackVis', 'gcd',
   'makeRatioSeq', 'RP_ICON'];
 const swc = require('next/dist/build/swc/index.js');
 await swc.loadBindings();
@@ -37,12 +38,15 @@ function placements(nums) {
 }
 // exact fraction truth: tl/bl = tr/br with x = ans  <=>  tl·br = bl·tr (all positive)
 const isTrue = (s, ans) => { const v = s.map(t => (t === 'x' ? ans : Number(t))); return v[0] * v[3] === v[1] * v[2]; };
-// solve the cross-multiplied equation with the operation box like a student: divide by the x coefficient
+// solve it in the shared EqBox model, like the student: "הכפלה בהצלבה", then ÷ the x coefficient
+// (since 2026-12-07 the proportion is solved in EqBox; its own engine is tested in eq-core.test.mjs)
 function solveLikeStudent(slots) {
-  let eq = T.pqCross(slots);
-  const xt = [...eq.left, ...eq.right].find(t => t.type === 'x');
-  eq = T.pqDoOperate(eq, '÷', xt.num, false);
-  return T.pqCheckSolved(eq);
+  let eq = C.parseEquation(`${slots[0]}/${slots[1]}=${slots[2]}/${slots[3]}`, { keep: true }).eq;
+  eq = C.crossMultiply(eq).eq;
+  const xt = [...eq.left, ...eq.right].find(t => C.isTerm(t) && t.p === 1);
+  if (!(xt.c.n === 1 && xt.c.d === 1)) eq = C.applyOp(eq, '÷', C.readOperand('÷', String(xt.c.n / xt.c.d))).eq;
+  const g = C.checkGoal(eq);
+  return g && g.kind === 'value' ? C.resultOf(g).value : null;
 }
 const key = s => s.join('|');
 function checkExercise(known, ans) {
