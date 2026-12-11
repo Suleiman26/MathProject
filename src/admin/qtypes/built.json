@@ -100,6 +100,20 @@
    ],
    "level": "easy",
    "ref": "src/topics/powers-roots/StoryPower.jsx, story-power.js"
+  },
+  {
+   "id": "es-1-2-f",
+   "date": "2026-12-11",
+   "tab": "תרגול נוסף › פסים",
+   "href": "/topics/equation-solver?ch=1.%20%D7%91%D7%99%D7%98%D7%95%D7%99%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=bars",
+   "type": "פסים לסיפור",
+   "desc": "סיפור השוואה (יותר / פחות / פי). בונים בהקשה את הפס של הדמות השנייה מחלקים (x, מספר, חיתוך), ואז כותבים את הביטוי האלגברי.",
+   "answer": [
+    "tap-build",
+    "type-expression"
+   ],
+   "level": "medium",
+   "ref": "src/topics/equation-solver/BarsTab.jsx, bars.js"
   }
  ]
 }
