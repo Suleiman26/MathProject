@@ -46,8 +46,8 @@ const ICH = (p) => [ISO(p), TRAP(p), PG(p)];
 const LINES = figure({ points: { A: [0, 6], E: [6, 6], B: [12, 6], C: [0, 0], F: [3, 0], D: [12, 0], G: [7.5, 9], H: [1.5, -3] },
   draw: ['AEB', 'CFD', 'GEFH'], angles: ['AEF', 'EFD', 'GEB'] });
 const T_CARD = figure({ points: tz(11, 3, 2.2, 4.4), draw: ['ABCDA'] });
-const I_CARD = figure({ points: { ...itz(11, 2.6, 4.4), O: meet([0, 0], [11 - 2.6, 4.4], [11, 0], [2.6, 4.4]) }, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['ABD', 'BAC'] });
-const I_SIDE = figure({ points: itz(11, 2.6, 4.4), draw: ['ABCDA'], tris: ['DAB', 'CBA'] });
+const I_CARD = figure({ points: { ...itz(11, 3, 4), O: meet([0, 0], [11 - 3, 4], [11, 0], [3, 4]) }, draw: ['ABCDA', 'AOC', 'BOD'], tris: ['ABD', 'BAC'] });
+const I_SIDE = figure({ points: itz(11, 3, 4), draw: ['ABCDA'], tris: ['DAB', 'CBA'] });
 export const CARDS = [
   {
     id: 'trap', kind: 'shape', short: 'טרפז', gender: 'm', group: 'shape', src: 'H1, B7, B8',

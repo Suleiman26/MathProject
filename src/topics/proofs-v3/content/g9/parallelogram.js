@@ -135,8 +135,9 @@ const A1F = turned(figure({ points: A1P, draw: ['AB', 'BEC', 'CD', 'DFA', 'AE', 
 // לבד 2: the diagonal BD lies flat; the heights from A and C fall on it (∢ABD = 40°, AB = 7, BD = 16)
 const A2P = (() => { const c = Math.cos(40 * RAD) * 7, h = Math.sin(40 * RAD) * 7; return { B: [0, 0], D: [16, 0], A: [c, -h], C: [16 - c, h], E: [c, 0], F: [16 - c, 0] }; })();
 const A2F = figure({ points: A2P, draw: ['AB', 'BC', 'CD', 'DA', 'BEFD', 'AE', 'CF'], tris: ['ABE', 'CDF'] });
-// לבד 3 (calc): △ABD with ∢ABD = 47°, ∢ADB = 38° on AB = 8 (law of sines), C = B + D
-const A3P = (() => { const AD = (8 * Math.sin(47 * RAD)) / Math.sin(38 * RAD), D = [AD * Math.cos(95 * RAD), AD * Math.sin(95 * RAD)]; return { A: [0, 0], B: [8, 0], C: [8 + D[0], D[1]], D }; })();
+// לבד 3 (calc): △ABD with ∢ABD = 47°, ∢ADB = 58° on AB = 8 (law of sines), C = B + D. ∢A = 75°: far from 90°, so the
+// parallelogram never looks like a rectangle (it was 95° with ∢ADB = 38°: angles audit 2026-12-11)
+const A3P = (() => { const AD = (8 * Math.sin(47 * RAD)) / Math.sin(58 * RAD), D = [AD * Math.cos(75 * RAD), AD * Math.sin(75 * RAD)]; return { A: [0, 0], B: [8, 0], C: [8 + D[0], D[1]], D }; })();
 const A3F = figure({ points: A3P, draw: ['ABCDA', 'BD'], tris: ['ABD', 'CDB'] });
 const L1 = {
   id: 'props', n: 1, name: 'תכונות המקבילית: צלעות וזוויות', theorem: 'pgram-sides', introduces: ['pgram', 'pgram-def', 'pgram-sides', 'pgram-angles', 'pgram-adjacent'],
@@ -238,11 +239,11 @@ const L1 = {
           { claim: eq('AE', 'CF'), reason: 'cp-sides' },
         ] },
       ] },
-    { kind: 'num', id: 'g-a3', fig: A3F, given: `${PGT('ABCD')}. ∢ADB = 38° ו־∢ABD = 47°.`,
-      facts: [...PGF('ABCD'), val(ang('ADB'), 38, '°'), val(ang('ABD'), 47, '°')], marks: [par('AB', 'DC'), val(ang('ADB'), 38, '°'), val(ang('ABD'), 47, '°')],
+    { kind: 'num', id: 'g-a3', fig: A3F, given: `${PGT('ABCD')}. ∢ADB = 58° ו־∢ABD = 47°.`,
+      facts: [...PGF('ABCD'), val(ang('ADB'), 58, '°'), val(ang('ABD'), 47, '°')], marks: [par('AB', 'DC'), val(ang('ADB'), 58, '°'), val(ang('ABD'), 47, '°')],
       ask: 'חשבו את ∢BDC.', of: ang('BDC'), answer: 47, unit: '°',
       look: ['∢ABD', '∢BDC', 'AB', 'DC'], lookAsk: 'AB ∥ DC, והאלכסון BD חותך את שתיהן. איזו זווית "בצורת Z" שווה ל־∢BDC?',
-      wrong: { 38: 'זו ∢ADB. ∢BDC נמצאת בצד השני של האלכסון — בין BD ל־DC.', 95: 'זו ∢A, הזווית השלישית במשולש ABD. מחפשים זווית בקודקוד D.' },
+      wrong: { 58: 'זו ∢ADB. ∢BDC נמצאת בצד השני של האלכסון — בין BD ל־DC.', 75: 'זו ∢A, הזווית השלישית במשולש ABD. מחפשים זווית בקודקוד D.' },
       steps: [
         { text: 'AB ∥ DC (ABCD מקבילית)', claim: par('AB', 'DC'), reason: 'pgram-def' },
         { text: '∢BDC = ∢ABD (זוויות מתחלפות בין מקבילים)', claim: eq(ang('BDC'), ang('ABD')), reason: 'alternate' },

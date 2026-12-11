@@ -76,7 +76,7 @@ function altFoot(b, c) {
 const T60 = tri3(6, 8, Math.sqrt(52));        // AB = 6, BC = 8, ∢B = 60°
 const T12 = tri3(12, 10, 9);                  // 12 · 10 · 9
 const T58 = tri3(5, 7, 8);                    // 5 · 7 · 8
-const T47 = tri3(4, 7, 5.6);
+const T47 = tri3(4, 7, 5);                    // 4 · 7 · 5: ∢A ≈ 101° (5.6 gave 92°, which looked right)
 
 /* ── the chapter's cards ───────────────────────────────────────────────── */
 const DEF_FIG = pair('ABC', 'DEF', T60, 1.5, 0, false, [13, 0]);
@@ -200,7 +200,7 @@ const L2 = {
       why: 'שני זוגות מספיקים: אז גם הזווית השלישית שווה. בדמיון לא צריך אף צלע.' },
     { id: 'z-p2', wrongText: { 0: "ז.ז צריך **שני** זוגות של זוויות שוות. כאן יש רק אחד." }, kind: 'enough', q: 'בשני משולשים יש רק זוג אחד של זוויות שוות. האם המשולשים בטוח דומים?', choices: ['כן, לפי ז.ז', 'לא בהכרח'], answer: 1,
       why: 'זווית אחת לא מספיקה — צריך שני זוגות.',
-      counter: { fig: onePair('ABC', 'DEF', 6, 4, 50, 5, 7, [10, 0]), marks: [eq(ang('BAC'), ang('EDF'))], note: '∢A = ∢D, אבל הצורות שונות לגמרי: המשולשים לא דומים.' } },
+      counter: { fig: onePair('ABC', 'DEF', 6, 5.5, 50, 4, 8, [10, 0]), marks: [eq(ang('BAC'), ang('EDF'))], note: '∢A = ∢D, אבל הצורות שונות לגמרי: המשולשים לא דומים.' } },
   ],
   complete: [
     { id: 'z-c1', fig: bow(4.5, 3, 1.5, 150, 45), given: 'AB ∥ CD. הקטעים AD ו־BC נחתכים בנקודה O.',
