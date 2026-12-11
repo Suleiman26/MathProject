@@ -1,0 +1,32 @@
+'use client';
+/* The chapter engine (../new/Mount.jsx) as the equation-solver topic mounts it, plus the topic's own
+   "תרגול נוסף" tab for chapters that have extra question types (qtypes). Topic.jsx imports this file
+   instead of ../new/Mount, so nothing between its BEGIN / END ORIGINAL markers changes.
+   The tab goes into the engine's existing `extra` slot (a .sub-tab after "תרגול", so ?sub= links and the
+   answer stats work); its chips come from src/components/MoreTab.jsx.
+   MORE: chapter id → its extra types [{ id, label, Comp }]. A new type = one more entry.
+   A chapter without an entry is mounted exactly as before. */
+import React, { useState } from 'react';
+import NewChapter from '../new/Mount';
+import MoreTab from '../../components/MoreTab';
+import TwoLettersTab from './TwoLettersTab';
+
+const MORE = {
+  // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
+  'like-terms': [{ id: 'two-letters', label: 'שתי אותיות', Comp: TwoLettersTab }],
+};
+
+const lastType = {}; // the chip chosen last in each chapter, kept while the page is open
+
+function More({ chId, types }) {
+  const [type, setType] = useState(() => lastType[chId] || types[0].id);
+  const pick = (id) => { lastType[chId] = id; setType(id); };
+  return <MoreTab types={types} active={type} onPick={pick} />;
+}
+
+export default function ChapterHost({ ch, extra = [] }) {
+  const types = MORE[ch.id];
+  if (!types) return <NewChapter ch={ch} extra={extra} />;
+  const tab = { id: 'more', name: 'תרגול נוסף', render: () => <More chId={ch.id} types={types} /> };
+  return <NewChapter ch={ch} extra={[...extra, tab]} />;
+}

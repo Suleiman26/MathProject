@@ -12,7 +12,8 @@ import WordsChapter from './WordsChapter';
 // Chapter 2's explanation before the practice (fixes board #90) lives in ./EqLesson.jsx.
 import EqLesson from './EqLesson';
 // Chapters 2, 3 and 5 (fixes board #84, Sulaiman 2026-11-21) come from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/).
-import NewChapter from '../new/Mount';
+// ./ChapterHost.jsx mounts them through ../new/Mount and adds the "תרגול נוסף" tab (qtypes) to chapter 2.
+import NewChapter from './ChapterHost';
 import likeTerms from '../new/chapters/algebra/like-terms.js';
 import distributive from '../new/chapters/algebra/distributive.js';
 import { wordsLinear } from '../new/chapters/equations/word-problems.js';
