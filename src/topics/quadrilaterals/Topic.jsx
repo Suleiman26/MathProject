@@ -85,7 +85,9 @@ function fitAngleLabel(vert,p1,p2,arcR,txt,size,maxD,centroid,diagTo,letter){
   // no room inside: right beside the corner letter, on its outer side ("B 60°")
   const s=Math.max(9,size*0.9),w=txt.length*s*0.6;
   const side=vert.x>=centroid.x?1:-1;
-  return{x:letter.x+side*(7+w/2),y:letter.y-4,size:s};
+  let x=letter.x+side*(7+w/2);
+  if(x+w/2>298||x-w/2<2) x=letter.x-side*(7+w/2);   // would leave the drawing: the letter's other side
+  return{x,y:letter.y-4,size:s};
 }
 
 function QuadBase({verts, order, highlight, onPart, sideLabels={}, angleLabels={}, ticks={}, parallelArrows={}, rightAngleAt=[], diagonals=[], letterOut=false, extra=null}){
@@ -745,8 +747,8 @@ function Ch2Rectangle(){
 /* ═══════════════════ RHOMBUS ═══════════════════ */
 const RH_VERTS={A:{x:150,y:40},B:{x:230,y:130},C:{x:150,y:220},D:{x:70,y:130}};
 const RH_ORDER=['A','B','C','D'];
-function RhombusShape({highlight,onPart,angleLabels={},sideLabels={},extra}){
-  return <QuadBase verts={RH_VERTS} order={RH_ORDER} highlight={highlight} onPart={onPart}
+function RhombusShape({highlight,onPart,angleLabels={},sideLabels={},extra,verts=RH_VERTS}){
+  return <QuadBase verts={verts} order={RH_ORDER} highlight={highlight} onPart={onPart}
     sideLabels={sideLabels} angleLabels={angleLabels}
     ticks={{AB:1,BC:1,CD:1,DA:1}} parallelArrows={{AB:1,CD:1,BC:2,DA:2}}
     rightAngleAt={[]} diagonals={[['A','C'],['B','D']]} extra={extra}/>;
@@ -779,7 +781,7 @@ function genRhombusSide(){
 }
 function genRhombusAngle(){
   const A=pick(ANGLES_NO90);
-  return {A, given:`זווית A = ${A}°`, visual:<RhombusShape angleLabels={{A:A+'°'}}/>,
+  return {A, given:`זווית A = ${A}°`, visual:<RhombusShape verts={rhombusVerts(A)} angleLabels={{A:A+'°'}}/>,
     targets:[
       {vertex:'C', name:'זווית C', value:A, reason:'opposite'},
       {vertex:'B', name:'זווית B', value:180-A, reason:'adjacent'},
@@ -794,7 +796,7 @@ const RH_O={x:150,y:130};
 const RHOMBUS_SUBS=[
   {tab:'זווית',
     explain:<>במעוין <b>זוויות נגדיות שוות</b> זו לזו, ו<b>זוויות סמוכות</b> (שתי זוויות ליד אותה צלע) משלימות זו את זו ל-180°. לכן מספיק לדעת זווית אחת כדי למצוא את כולן.</>,
-    example:{visual:<RhombusShape angleLabels={{A:'60°'}}/>,
+    example:{visual:<RhombusShape verts={rhombusVerts(60)} angleLabels={{A:'60°'}}/>,
       given:<>נתון מעוין ABCD שבו הזווית <bdi>A = 60°</bdi>. נמצא את שאר הזוויות.</>,
       steps:[
         {text:<>הזווית C נמצאת מול הזווית A. זוויות נגדיות שוות.</>, math:<>C = 60°</>},
@@ -859,8 +861,8 @@ function Ch3Rhombus(){
 /* ═══════════════════ PARALLELOGRAM ═══════════════════ */
 const PG_VERTS={A:{x:230,y:70},B:{x:190,y:170},C:{x:70,y:170},D:{x:110,y:70}};
 const PG_ORDER=['A','B','C','D'];
-function ParallelogramShape({highlight,onPart,angleLabels={},sideLabels={},extra,noDiag=false}){
-  return <QuadBase verts={PG_VERTS} order={PG_ORDER} highlight={highlight} onPart={onPart}
+function ParallelogramShape({highlight,onPart,angleLabels={},sideLabels={},extra,noDiag=false,verts=PG_VERTS}){
+  return <QuadBase verts={verts} order={PG_ORDER} highlight={highlight} onPart={onPart}
     sideLabels={sideLabels} angleLabels={angleLabels}
     ticks={{AB:1,CD:1,BC:2,DA:2}} parallelArrows={{AB:1,CD:1,BC:2,DA:2}}
     rightAngleAt={[]} diagonals={noDiag?[]:[['A','C'],['B','D']]} extra={extra}/>;
@@ -893,7 +895,7 @@ function genParaSide(){
 }
 function genParaAngle(){
   const A=pick(ANGLES_NO90);
-  return {A, given:`זווית A = ${A}°`, visual:<ParallelogramShape angleLabels={{A:A+'°'}}/>,
+  return {A, given:`זווית A = ${A}°`, visual:<ParallelogramShape verts={paraVerts(A)} angleLabels={{A:A+'°'}}/>,
     targets:[
       {vertex:'C', name:'זווית C', value:A, reason:'opposite'},
       {vertex:'B', name:'זווית B', value:180-A, reason:'adjacent'},
@@ -904,7 +906,7 @@ const PG_F={x:110,y:170};
 const PARA_SUBS=[
   {tab:'זווית',
     explain:<>במקבילית <b>זוויות נגדיות שוות</b> זו לזו, ו<b>זוויות סמוכות</b> (שתי זוויות ליד אותה צלע) משלימות זו את זו ל-180°. לכן מספיק לדעת זווית אחת כדי למצוא את כולן.</>,
-    example:{visual:<ParallelogramShape angleLabels={{A:'45°'}}/>,
+    example:{visual:<ParallelogramShape verts={paraVerts(45)} angleLabels={{A:'45°'}}/>,
       given:<>נתונה מקבילית ABCD שבה הזווית <bdi>A = 45°</bdi>. נמצא את שאר הזוויות.</>,
       steps:[
         {text:<>הזווית C נמצאת מול הזווית A. זוויות נגדיות שוות.</>, math:<>C = 45°</>},
@@ -964,18 +966,18 @@ const TI_VERTS={A:{x:190,y:70},B:{x:230,y:180},C:{x:70,y:180},D:{x:110,y:70}};
 const TR_VERTS={A:{x:190,y:70},B:{x:210,y:180},C:{x:90,y:180},D:{x:90,y:70}};
 const T_ORDER=['A','B','C','D'];
 
-function TrapGeneralShape({highlight,onPart,angleLabels={},sideLabels={},extra}){
-  return <QuadBase verts={TG_VERTS} order={T_ORDER} highlight={highlight} onPart={onPart}
+function TrapGeneralShape({highlight,onPart,angleLabels={},sideLabels={},extra,verts=TG_VERTS}){
+  return <QuadBase verts={verts} order={T_ORDER} highlight={highlight} onPart={onPart}
     sideLabels={sideLabels} angleLabels={angleLabels}
     ticks={{}} parallelArrows={{BC:1,DA:1}} rightAngleAt={[]} diagonals={[]} extra={extra}/>;
 }
-function TrapIsoShape({highlight,onPart,angleLabels={},sideLabels={},extra,noDiag=false}){
-  return <QuadBase verts={TI_VERTS} order={T_ORDER} highlight={highlight} onPart={onPart}
+function TrapIsoShape({highlight,onPart,angleLabels={},sideLabels={},extra,noDiag=false,verts=TI_VERTS}){
+  return <QuadBase verts={verts} order={T_ORDER} highlight={highlight} onPart={onPart}
     sideLabels={sideLabels} angleLabels={angleLabels}
     ticks={{AB:1,CD:1}} parallelArrows={{BC:1,DA:1}} rightAngleAt={[]} diagonals={noDiag?[]:[['A','C'],['B','D']]} extra={extra}/>;
 }
-function TrapRightShape({highlight,onPart,angleLabels={},sideLabels={},extra}){
-  return <QuadBase verts={TR_VERTS} order={T_ORDER} highlight={highlight} onPart={onPart}
+function TrapRightShape({highlight,onPart,angleLabels={},sideLabels={},extra,verts=TR_VERTS}){
+  return <QuadBase verts={verts} order={T_ORDER} highlight={highlight} onPart={onPart}
     sideLabels={sideLabels} angleLabels={angleLabels}
     ticks={{}} parallelArrows={{BC:1,DA:1}} rightAngleAt={['C','D']} diagonals={[]} extra={extra}/>;
 }
@@ -1028,26 +1030,25 @@ function genTrapGenSide(){
     given:`שטח S = ${S}, גובה h = ${h}, בסיס עליון b₁ = ${b1}`,
     visual:<TrapGeneralShape sideLabels={{DA:b1}}/>};
 }
+// angles audit (board #128): a real trapezoid. AD ∥ BC, so the angles on one leg add up to 180°
+// (A + B = C + D = 180°); a general one: not a parallelogram (A ≠ C), not isosceles (A ≠ D) and
+// no right angle (that is the right trapezoid). It is drawn from its angles.
 function genTrapGenAngle(){
-  let a1,a2,a3,a4;
-  for(let i=0;i<200;i++){
-    a1=pick(ANGLES); a2=pick(ANGLES); a3=pick(ANGLES);
-    a4=360-a1-a2-a3;
-    if(a4>10&&a4<170) break;
-  }
-  const hidden=3;
+  let a1,a3;
+  do{ a1=pick(ANGLES_NO90); a3=pick(ANGLES_NO90); }while(a1===a3||a1+a3===180);
+  const a2=180-a1, a4=180-a3;
   const vals=[a1,a2,a3,a4];
   return {vals, answer:a4,
     given:`זווית A=${a1}°, זווית B=${a2}°, זווית C=${a3}°`,
     formula:'סכום זוויות מרובע = 360°', askLabel:'זווית D =',
-    visual:<TrapGeneralShape angleLabels={{A:a1+'°',B:a2+'°',C:a3+'°',D:'?'}}/>};
+    visual:<TrapGeneralShape verts={trapVerts(a1,a2,a3,a4)} angleLabels={{A:a1+'°',B:a2+'°',C:a3+'°',D:'?'}}/>};
 }
 const TG_F={x:120,y:180};
 const TRAP_GEN_SUBS=[
   {tab:'זווית',
     explain:<>סכום הזוויות בכל מרובע הוא <b>360°</b>. כשנתונות שלוש זוויות, מחברים אותן ומחסרים את הסכום מ-360°.</>,
     formula:<>A + B + C + D = 360°</>,
-    example:{visual:<TrapGeneralShape angleLabels={{A:'120°',B:'60°',C:'70°',D:'?'}}/>,
+    example:{visual:<TrapGeneralShape verts={trapVerts(120,60,70,110)} angleLabels={{A:'120°',B:'60°',C:'70°',D:'?'}}/>,
       given:<>נתון טרפז ABCD שבו שלוש זוויות נתונות: <bdi>A = 120°</bdi>, <bdi>B = 60°</bdi>, <bdi>C = 70°</bdi>. נמצא את הזווית D.</>,
       steps:[
         {text:<>מחברים את שלוש הזוויות הנתונות.</>, math:<>120° + 60° + 70° = 250°</>},
@@ -1129,7 +1130,7 @@ function genTrapIsoSide(){
 }
 function genTrapIsoAngle(){
   const A=pick(ANGLES_NO90);
-  return {A, given:`זווית בסיס A = ${A}°`, visual:<TrapIsoShape angleLabels={{A:A+'°'}}/>,
+  return {A, given:`זווית בסיס A = ${A}°`, visual:<TrapIsoShape verts={trapVerts(A,180-A,180-A,A)} angleLabels={{A:A+'°'}}/>,
     targets:[
       {vertex:'D', name:'זווית D', value:A, reason:'baseEqual'},
       {vertex:'B', name:'זווית B', value:180-A, reason:'coInterior'},
@@ -1144,7 +1145,7 @@ const TI_F={x:110,y:180};
 const TRAP_ISO_SUBS=[
   {tab:'זווית',
     explain:<>בטרפז שווה-שוקיים <b>זוויות הבסיס שוות</b>: שתי הזוויות שליד אותו בסיס שוות זו לזו. שתי זוויות שליד אותה שוק (זוויות חד-צדדיות) <b>משלימות ל-180°</b>.</>,
-    example:{visual:<TrapIsoShape noDiag angleLabels={{A:'120°'}}/>,
+    example:{visual:<TrapIsoShape noDiag verts={trapVerts(120,60,60,120)} angleLabels={{A:'120°'}}/>,
       given:<>נתון טרפז שווה-שוקיים ABCD שבו זווית הבסיס <bdi>A = 120°</bdi>. נמצא את שאר הזוויות.</>,
       steps:[
         {text:<>הזוויות A ו-D נמצאות ליד אותו בסיס (AD). זוויות בסיס שוות.</>, math:<>D = 120°</>},
@@ -1235,13 +1236,13 @@ function genTrapRightAngle(){
   const given=pick([60,120,150,30,45]);
   return {given, answer:180-given, formula:'זוויות חד-צדדיות בין הבסיסים משלימות ל-180°', askLabel:'הזווית השלישית =',
     given:`שתי הזוויות הישרות (90°) ידועות; הזווית הנוספת = ${given}°`,
-    visual:<TrapRightShape angleLabels={{A:given+'°',B:'?'}}/>};
+    visual:<TrapRightShape verts={trapVerts(given,180-given,90,90)} angleLabels={{A:given+'°',B:'?'}}/>};
 }
 const TR_F={x:190,y:180};
 const TRAP_RIGHT_SUBS=[
   {tab:'זווית',
     explain:<>בטרפז ישר-זווית <b>שתי זוויות הן ישרות (90°)</b>. שתי הזוויות האחרות נמצאות ליד אותה שוק, ולכן הן <b>משלימות זו את זו ל-180°</b>.</>,
-    example:{visual:<TrapRightShape angleLabels={{A:'120°',B:'?'}}/>,
+    example:{visual:<TrapRightShape verts={trapVerts(120,60,90,90)} angleLabels={{A:'120°',B:'?'}}/>,
       given:<>נתון טרפז ישר-זווית ABCD. הזוויות C ו-D ישרות, והזווית <bdi>A = 120°</bdi>. נמצא את הזווית B.</>,
       steps:[
         {text:<>הזוויות A ו-B נמצאות ליד אותה שוק (AB), בין שני הבסיסים. הן משלימות ל-180°.</>, math:<>B = 180° − 120° = 60°</>},
@@ -1346,6 +1347,24 @@ function quadVerts(ang, l1, l2, tilt=0){
   if(!(l3>0&&l4>0)) return null;
   const A={x:0,y:0}, B={x:l1*u[0].x,y:l1*u[0].y}, C={x:B.x+l2*u[1].x,y:B.y+l2*u[1].y}, D={x:C.x+l3*u[2].x,y:C.y+l3*u[2].y};
   return {verts:fitVerts({A,B,C,D},210,180), sides:[l1,l2,l3,l4]};
+}
+// angles audit (board #128): the angle questions of the parallelogram, rhombus and trapezoids are
+// drawn from their angles too (they used one fixed drawing for every number)
+// parallelogram A-B-C-D: AD on top, A at the top right; a sharp one gets longer slanted sides
+function paraVerts(A){
+  const k=Math.abs(A-90)>=45?1.3:0.75;
+  return fitVerts(quadVerts([A,180-A,A,180-A],k,1,90-A).verts,240,170);
+}
+// rhombus A-B-C-D standing on a corner: A at the top, the diagonal AC upright
+function rhombusVerts(A){
+  return quadVerts([A,180-A,A,180-A],1,1,-A/2).verts;
+}
+// trapezoid A-B-C-D, bases DA (top) and BC (bottom), so A + B = C + D = 180°; height 1, the shorter
+// base a bit longer than the height (shorter when the legs lean far out, so it doesn't get flat)
+function trapVerts(A,B,C,D){
+  const r=Math.PI/180, over=1/Math.tan(B*r)+1/Math.tan(C*r);   // bottom − top
+  const short=Math.max(0.95,1.3-0.25*Math.abs(over));
+  return fitVerts(quadVerts([A,B,C,D],1/Math.sin(B*r),over>=0?short+over:short,B-90).verts,250,170);
 }
 
 /* ═══════════════════ KITE ═══════════════════ */

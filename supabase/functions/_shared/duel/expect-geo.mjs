@@ -65,6 +65,7 @@ export const EXPECT_GEO = {
       assert.equal(degrees(q).length, 3, q.prompt);
       const D = 360 - A - B - C;
       assert.equal(A + B, 180, 'not a trapezoid: ' + q.prompt); // the first two angles sit on one leg
+      assert.notEqual(A, C, 'a parallelogram, not a trapezoid: ' + q.prompt); // A = C → B = D
       [A, B, C, D].forEach((x) => assert.ok(angleOk(x), q.prompt));
       ans.value = D;
     }

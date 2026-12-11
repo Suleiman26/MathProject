@@ -201,8 +201,9 @@ export function trapezoid(r, want) {
   if (v === 'angle') { // genTrapGenAngle() L789 — a real trapezoid: A + B = 180° (AB is a leg), D = 180° − C
     // his question: "סכום זוויות מרובע = 360°" — three angles, find the fourth (printed in the order A, B, C)
     let A, C;
-    // duel limit (choices): D is not one of the printed angles
-    do { A = pick(r, ANGLES); C = pick(r, ANGLES); } while ((A === 90 && C === 90) || (want !== 'number' && [A, 180 - A, C].includes(180 - C)));
+    // duel limit (choices): D is not one of the printed angles; never A = C (that would be a
+    // parallelogram, all four angles in two equal pairs — angles audit 2026-12-11)
+    do { A = pick(r, ANGLES); C = pick(r, ANGLES); } while ((A === 90 && C === 90) || A === C || (want !== 'number' && [A, 180 - A, C].includes(180 - C)));
     const B = 180 - A, D = 180 - C;
     return q(r, want, `בטרפז שלוש זוויות הן $${A}°$, $${B}°$, $${C}°$. מה גודל הזווית הרביעית?`,
       D, [C, A, 360 - A - C], { v, A, B, C });
