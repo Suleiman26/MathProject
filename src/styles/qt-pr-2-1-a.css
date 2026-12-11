@@ -21,7 +21,7 @@
   html[data-page="powers-roots"] #root .pmc-label { margin-bottom: 10px; }
 
   /* the exercise, big (Rubik, never the legacy Courier) */
-  html[data-page="powers-roots"] #root .pmc-eq { margin: 0 0 14px; padding: 18px 8px; font-family: var(--font); font-size: clamp(1.9rem, 9vw, 2.5rem); line-height: 1.2; overflow: visible; overflow-wrap: normal; }
+  html[data-page="powers-roots"] #root .pmc-eq { margin: 0 0 14px; padding: 18px 8px; font-family: var(--font); font-size: clamp(1.65rem, 8.2vw, 2.5rem); line-height: 1.2; overflow: visible; overflow-wrap: normal; }
   html[data-page="powers-roots"] #root .pmc-x { font-weight: 700; letter-spacing: .01em; }
   html[data-page="powers-roots"] #root .pmc-x sup { font-size: .6em; vertical-align: .85em; }
 
