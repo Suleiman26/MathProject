@@ -319,6 +319,19 @@
    ],
    "level": "medium",
    "ref": "src/topics/powers-roots/SplitTiles.jsx, split-tiles.js"
+  },
+  {
+   "id": "es-3-1-a",
+   "date": "2026-12-12",
+   "tab": "3. חוק הפילוג › תרגול נוסף › מלבן מחולק",
+   "href": "/topics/equation-solver?ch=3.%20%D7%97%D7%95%D7%A7%20%D7%94%D7%A4%D7%99%D7%9C%D7%95%D7%92&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=rectangle",
+   "type": "מלבן מחולק",
+   "desc": "חוק הפילוג דרך שטח: מלבן שרוחבו מספר ואורכו x ועוד מספר מחולק לשני חלקים. כותבים את השטח של כל חלק, ואז את השטח של המלבן כולו.",
+   "answer": [
+    "type-expressions"
+   ],
+   "level": "medium",
+   "ref": "src/topics/equation-solver/RectTab.jsx, rect.js"
   }
  ]
 }
