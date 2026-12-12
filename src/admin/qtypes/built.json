@@ -265,6 +265,21 @@
    ],
    "level": "easy",
    "ref": "src/topics/equation-solver/TilesTab.jsx, cancelTiles.js"
+  },
+  {
+   "id": "pr-2-1-d",
+   "date": "2026-12-12",
+   "tab": "2. חוקי חזקות › תרגול נוסף › פותחים ובודקים",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-1-d",
+   "type": "פותחים ובודקים",
+   "desc": "שלושה תרגילי כפל חזקות: פותחים כל חזקה לכפל של גורמים, ובודקים אם אפשר לסגור את הכל לחזקה אחת. אם כן, כותבים אותה; אם לא, לוחצים \"אי אפשר לסגור\".",
+   "answer": [
+    "tap-open",
+    "type-power",
+    "tap-cannot"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/OpenClose.jsx, open-close.js"
   }
  ]
 }
