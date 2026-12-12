@@ -251,6 +251,20 @@
    ],
    "level": "medium",
    "ref": "src/topics/powers-roots/KiloMega.jsx, kilo-mega.js"
+  },
+  {
+   "id": "es-2-2-e",
+   "date": "2026-12-12",
+   "tab": "2. כינוס איברים דומים › תרגול נוסף › אריחים",
+   "href": "/topics/equation-solver?ch=2.%20%D7%9B%D7%99%D7%A0%D7%95%D7%A1%20%D7%90%D7%99%D7%91%D7%A8%D7%99%D7%9D%20%D7%93%D7%95%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tiles",
+   "type": "אריחים",
+   "desc": "לוח של אריחי x ואריחי 1, חיוביים ושליליים: מבטלים זוגות שמבטלים זה את זה (x עם x−, 1 עם 1−), ואז כותבים את הביטוי שנשאר.",
+   "answer": [
+    "tap-pairs",
+    "type-expression"
+   ],
+   "level": "easy",
+   "ref": "src/topics/equation-solver/TilesTab.jsx, cancelTiles.js"
   }
  ]
 }
