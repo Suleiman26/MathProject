@@ -1,0 +1,84 @@
+/* "חשבון בראש" (qtypes es-3-1-b), chapter "3. חוק הפילוג" › "תרגול נוסף".
+   Component: src/topics/equation-solver/MentalTab.jsx (imported there only). Prefix mm-, every rule scoped
+   to the equation-solver page. The card, tag, feedback, buttons and banner are the chapter engine's own
+   (nw-*, src/topics/new/engine-css.js); this file draws the panel: a notebook chain
+       7 · 98
+       = 7 · 100 − 7 · [ ]
+       = [ ]
+   Every math line sits in one centred track with one left edge, so the "=" signs stand under each other; the
+   step names sit small above their line at the track's right edge. The messages use the panel's full width.
+   A step here is a notebook line, not the site's lifted white step-card (mp.css): no card, no spine. */
+@layer page {
+  html[data-page="equation-solver"] #root .mm-card { --mm-fs: 1.6rem; --mm-w: 15.5rem; }
+
+  html[data-page="equation-solver"] #root .mm-pad { margin-top: 16px; padding: 22px 16px 20px; border-radius: 16px; background: color-mix(in srgb, var(--a-50) 75%, #fff); transition: background-color 200ms ease-out; }
+  html[data-page="equation-solver"] #root .mm-pad.is-won { background: color-mix(in srgb, var(--ok-50) 70%, #fff); }
+
+  /* the track: the exercise, the step names, the lines and the closing line share it */
+  html[data-page="equation-solver"] #root :is(.mm-l0, .mm-lbl, .mm-line, .mm-fin) { box-sizing: border-box; width: min(100%, var(--mm-w)); margin-inline: auto; }
+  html[data-page="equation-solver"] #root .mm-l0 { direction: ltr; text-align: left; font-size: 2rem; line-height: 1.2; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  html[data-page="equation-solver"] #root :is(.mm-l0, .mm-line) .nw-m { letter-spacing: .01em; }
+
+  /* a step = a notebook line (the site paints every .step-card as a lifted white card, done = green card) */
+  html[data-page="equation-solver"] #root .mm-step,
+  html[data-page="equation-solver"] #root .mm-step.done { margin: 14px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; animation: none; }
+  html[data-page="equation-solver"] #root .mm-step + .mm-step { animation: mm-in 240ms cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes mm-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  html[data-page="equation-solver"] #root .mm-lbl { display: block; margin-bottom: 4px; padding: 0; border-radius: 0; background: none; direction: rtl; text-align: right; font-size: .84rem; font-weight: 600; line-height: 1.3; color: var(--ink-3); }
+  html[data-page="equation-solver"] #root .mm-step.done .mm-lbl { color: var(--ok-700); }
+
+  html[data-page="equation-solver"] #root .mm-line { display: flex; align-items: center; justify-content: flex-start; gap: .28em; min-height: 52px; direction: ltr; white-space: nowrap; font-size: var(--mm-fs); line-height: 1.2; color: var(--ink); }
+  html[data-page="equation-solver"] #root .mm-line > .nw-m { flex: 0 0 auto; }
+
+  /* the boxes (the page's card-input rule gives min-width 96px: undone here) */
+  html[data-page="equation-solver"] #root .mm-in { flex: 0 0 auto; box-sizing: border-box; width: 64px; min-width: 0; height: 52px; min-height: 0; padding: 0 2px; text-align: center; direction: ltr; font: inherit; font-weight: 700; font-size: 1.35rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); background: #fff; border: 1.5px solid var(--line-strong); border-radius: 14px; outline: 0; box-shadow: 0 1px 2px rgb(28 27 25 / .05); caret-color: var(--a-600); transition: border-color 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out; }
+  html[data-page="equation-solver"] #root .mm-in2 { width: 96px; }
+  html[data-page="equation-solver"] #root .mm-in:focus { border-color: var(--a-500); box-shadow: var(--ring); }
+
+  /* a solved / shown step: the number in the line (no box is left), solved = green + a tick */
+  html[data-page="equation-solver"] #root .mm-num { flex: 0 0 auto; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+  html[data-page="equation-solver"] #root .mm-step.done .mm-num { color: var(--ok-700); }
+  html[data-page="equation-solver"] #root .mm-tick { flex: 0 0 auto; width: .78em; height: .78em; margin-left: .12em; color: var(--ok-600); }
+  html[data-page="equation-solver"] #root .mm-fin { margin-top: 2px; direction: rtl; text-align: right; font-size: .95rem; font-weight: 600; color: var(--ok-700); }
+
+  /* the message of the open step: the panel's full width */
+  html[data-page="equation-solver"] #root .mm-card :is(.fb, .nw-warn).mm-msg { margin-top: 12px; }
+  /* math inside a message flows as text, so a comma after it never starts the next line.
+     !important: the engine's own rule is unlayered. */
+  html[data-page="equation-solver"] #root .mm-card :is(.fb, .nw-warn) .nw-m { display: inline !important; }
+
+  html[data-page="equation-solver"] #root .mm-act { margin-top: 16px; }
+  html[data-page="equation-solver"] #root .mm-go { min-height: 48px; min-width: 120px; }
+
+  /* phones: "בדיקה" and "הצגת התשובה" share one row (stacked they would not both fit above the site keypad).
+     !important: the engine's .nw-actions rules are unlayered. */
+  @media (max-width: 560px) {
+    html[data-page="equation-solver"] #root .mm-card { padding-inline: 12px; --mm-fs: 1.55rem; --mm-w: 15rem; }
+    html[data-page="equation-solver"] #root .mm-pad { padding: 18px 10px 16px; }
+    html.kp-open[data-page="equation-solver"] #root .mm-pad { padding-top: 12px; padding-bottom: 8px; }
+    html.kp-open[data-page="equation-solver"] #root .mm-step { margin-top: 10px; }
+    /* with the site keypad open the room above it is short (320x568: 231px from the box to the keypad):
+       the message a little wider and tighter, so a 4-line message, the box, "בדיקה" and "הצגת התשובה"
+       all end above the keypad with the box ≥ 70px from the top. !important: the engine's margins are unlayered. */
+    html.kp-open[data-page="equation-solver"] #root .mm-card :is(.fb, .nw-warn).mm-msg { margin: 8px -6px 0 !important; padding: 8px 38px 8px 12px; line-height: 1.36; }
+    html.kp-open[data-page="equation-solver"] #root .mm-card .nw-warn.mm-msg { padding-inline: 12px; }
+    html.kp-open[data-page="equation-solver"] #root .mm-act { margin-top: 8px !important; }
+    html.kp-open[data-page="equation-solver"] #root .mm-line { min-height: 48px; }
+    html.kp-open[data-page="equation-solver"] #root .mm-in { height: 48px; }
+    html[data-page="equation-solver"] #root .mm-l0 { font-size: 1.85rem; }
+    html[data-page="equation-solver"] #root .mm-act { margin-top: 12px; flex-wrap: nowrap !important; gap: 8px; }
+    html[data-page="equation-solver"] #root .mm-act .mm-go { flex: 1 1 0 !important; min-width: 0; }
+    html[data-page="equation-solver"] #root .mm-act .mm-show { flex: 1 1 0; min-width: 0; padding-inline: 10px; white-space: nowrap; }
+  }
+  /* the smallest phones: the longest line "= 4 · 200 − 4 · [ ]" on one line */
+  @media (max-width: 359px) {
+    html[data-page="equation-solver"] #root .mm-card { --mm-fs: 1.45rem; --mm-w: 100%; }
+    html[data-page="equation-solver"] #root .mm-line { gap: .24em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root :is(.mm-pad, .mm-in) { transition: none; }
+    html[data-page="equation-solver"] #root .mm-step + .mm-step { animation: none; }
+  }
+}

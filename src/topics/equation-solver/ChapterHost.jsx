@@ -15,6 +15,7 @@ import RightOrNotTab from './RightOrNotTab';
 import SortCollectTab from './SortCollectTab';
 import TilesTab from './TilesTab';
 import FactorTab from './FactorTab';
+import MentalTab from './MentalTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
@@ -28,6 +29,7 @@ const MORE = {
   // "3. חוק הפילוג" (link: ?ch=3. חוק הפילוג&sub=תרגול נוסף&type=factor)
   distributive: [
     { id: 'factor', label: 'הוציאו גורם משותף', Comp: FactorTab },
+    { id: 'mental', label: 'חשבון בראש', Comp: MentalTab },
   ],
 };
 
