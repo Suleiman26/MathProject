@@ -311,7 +311,7 @@ export default function SortCollectTab() {
           </div>
         )}
 
-        {sorted === 'done' && <div className="step-card done srt-strip srt-ok">{SORT_OK}</div>}
+        {sorted === 'done' && <div className="step-card done srt-strip srt-ok"><span className="step-label" style={{ display: 'none' }}>ממיינים ומכנסים</span>{SORT_OK}</div>}
         {sorted === 'shown' && <div className="step-card srt-strip srt-shown">{SORT_SHOWN}</div>}
 
         {locked && (
