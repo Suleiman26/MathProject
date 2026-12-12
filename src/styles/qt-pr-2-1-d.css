@@ -1,0 +1,127 @@
+/* "פותחים ובודקים" (qtypes pr-2-1-d): src/topics/powers-roots/OpenClose.jsx.
+   Tab "תרגול נוסף" of chapter "2. חוקי חזקות". Prefix poc-. Display only, powers-roots page only.
+   Each row: the exercise as chips; a closed power is a dashed button; an opened power is a soft pill of chips
+   (5 · 5 · 5) that never breaks inside (the row wraps only between groups). Then = □^□ (base box, the exponent
+   box raised at its upper right) with "בדיקה" and "אי אפשר לסגור".
+   The wrapper is not the class "card" (see the component), so .poc-card / .poc-end draw the card surface
+   themselves. The legacy CSS of this topic sets input{width:70px} (55px under 500px) and mp.css gives card
+   inputs a 96px minimum, so the boxes get explicit widths and min-width: 0. Box colours only through
+   .poc-in.ok / .poc-in.bad (mp-runtime skips boxes with those classes). */
+@layer page {
+  /* math inside text (M from src/topics/new/rich.jsx; the engine CSS is not loaded here) */
+  html[data-page="powers-roots"] #root .poc .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .poc .nw-m sup { font-size: .68em; line-height: 0; vertical-align: .75em; margin-inline-start: 1px; }
+  html[data-page="powers-roots"] #root .poc .poc-glue { white-space: nowrap; }
+
+  /* the card (the surface of .card, without the class) */
+  html[data-page="powers-roots"] #root .poc :is(.poc-card, .poc-end) { background: var(--surface, #fff); border: 1px solid var(--line, #e7e5e0); border-radius: var(--r-xl, 20px); box-shadow: var(--sh-2); padding: 18px; margin-bottom: 14px; animation: poc-rise 260ms var(--ease-out, ease-out) backwards; }
+  html[data-page="powers-roots"] #root .poc .poc-card { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .poc .poc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .poc .poc-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .poc .poc-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .poc .poc-intro { margin: 0 0 4px; line-height: 1.6; color: var(--ink-2, #44423d); text-wrap: pretty; }
+
+  /* a row */
+  html[data-page="powers-roots"] #root .poc .poc-row { margin-top: 12px; }
+  html[data-page="powers-roots"] #root .poc .poc-label { margin-bottom: 8px; }
+  html[data-page="powers-roots"] #root .poc .poc-row.poc-was-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
+
+  /* the exercise: left to right, centred; wraps only between factors ("· group" is one unit) */
+  html[data-page="powers-roots"] #root .poc .poc-ex { display: flex; direction: ltr; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 8px; font-size: 1.5rem; line-height: 1.2; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .poc .poc-unit { display: inline-flex; align-items: center; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .poc .poc-dot { margin: 0 6px; color: var(--ink-2, #44423d); font-weight: 700; }
+
+  /* a closed power: tap to open */
+  html[data-page="powers-roots"] #root .poc .poc-pow { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 48px; margin: 0; padding: 2px 12px 4px; background: var(--surface, #fff); border: 1.5px dashed var(--a-400, #2dd4bf); border-radius: 12px; box-shadow: none; color: var(--ink, #1c1b19); font: inherit; font-size: 1.5rem; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--ease-out, ease-out), box-shadow 160ms ease, border-color 160ms ease; }
+  html[data-page="powers-roots"] #root .poc .poc-pow:focus-visible { outline: 2px solid var(--a-600, #0d9488); outline-offset: 2px; }
+  html[data-page="powers-roots"] #root .poc .poc-pow:active { transform: scale(.96); }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="powers-roots"] #root .poc .poc-pow:hover { transform: translateY(-2px); border-color: var(--a-500, #14b8a6); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--a-700, #0f766e) 45%, transparent); }
+  }
+
+  /* an opened power: its chips in a soft pill (never broken across lines) */
+  html[data-page="powers-roots"] #root .poc .poc-grp { display: inline-flex; align-items: center; padding: 3px; border: 1.5px solid var(--a-200, #99f6e4); border-radius: 12px; white-space: nowrap; transition: border-color 200ms ease; }
+  html[data-page="powers-roots"] #root .poc .poc-grp.t2 { border-color: #fcd34d; }
+  html[data-page="powers-roots"] #root .poc .poc-grp.is-closed { border-color: var(--a-400, #2dd4bf); }
+  html[data-page="powers-roots"] #root .poc .poc-in-dot { margin: 0 3px; font-size: .8em; font-weight: 700; color: var(--ink-2, #44423d); }
+  html[data-page="powers-roots"] #root .poc .poc-f { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 30px; height: 36px; padding: 0 4px; border-radius: 8px; font-size: 1.15rem; font-weight: 700; font-variant-numeric: lining-nums; line-height: 1; }
+  /* the row's first base / a second base: other colour AND other digits (never colour alone) */
+  html[data-page="powers-roots"] #root .poc :is(.poc-f.t1, .t1 .poc-f) { background: var(--a-100, #ccfbf1); color: var(--a-800, #115e59); }
+  html[data-page="powers-roots"] #root .poc :is(.poc-f.t2, .t2 .poc-f) { background: #fef3c7; color: #92400e; }
+  html[data-page="powers-roots"] #root .poc .poc-grp .poc-f { animation: poc-pop 220ms var(--ease-out, cubic-bezier(.22, 1, .36, 1)) both; animation-delay: calc(var(--i, 0) * 35ms); }
+  html[data-page="powers-roots"] #root .poc .poc-hint { margin: 10px 0 0; text-align: center; font-size: .9rem; color: var(--ink-2, #44423d); }
+
+  /* the answer: = □^□ */
+  html[data-page="powers-roots"] #root .poc .poc-ans { display: flex; flex-direction: column; align-items: stretch; margin-top: 12px; animation: poc-rise 260ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .poc .poc-close { display: flex; direction: ltr; justify-content: center; align-items: flex-end; gap: 10px; font-size: 1.6rem; line-height: 1.2; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .poc .poc-eq { font-weight: 700; padding-bottom: 8px; }
+  html[data-page="powers-roots"] #root .poc .poc-pw { display: inline-flex; align-items: flex-start; direction: ltr; gap: 3px; }
+  html[data-page="powers-roots"] #root .poc .poc-in { box-sizing: border-box; min-width: 0; margin: 0; padding: 0 4px; direction: ltr; text-align: center; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; border-radius: 10px; }
+  html[data-page="powers-roots"] #root .poc .poc-in.poc-b { width: 56px; height: 48px; min-height: 48px; margin-top: 22px; font-size: 1.35rem; border-radius: 12px; }
+  html[data-page="powers-roots"] #root .poc .poc-in.poc-e { width: 46px; height: 40px; min-height: 40px; font-size: 1.1rem; }
+  html[data-page="powers-roots"] #root .poc .poc-in.ok { --mp-in-b: var(--ok-500, #22c55e); border-color: var(--ok-500, #22c55e); background: var(--ok-50, #f0fdf4); }
+  html[data-page="powers-roots"] #root .poc .poc-in.bad { --mp-in-b: var(--bad-500, #ef4444); border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: poc-shake 300ms ease; }
+
+  /* "בדיקה" and "אי אפשר לסגור" (one line when it fits; two at 320) */
+  html[data-page="powers-roots"] #root .poc .poc-go { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
+  html[data-page="powers-roots"] #root .poc .poc-go .btn { min-height: 44px; margin: 0; }
+  html[data-page="powers-roots"] #root .poc .poc-check { min-width: 112px; }
+  html[data-page="powers-roots"] #root .poc .poc-cant { padding-inline: 14px; white-space: nowrap; background: var(--surface, #fff); border: 1.5px solid var(--a-500, #14b8a6); color: var(--a-800, #115e59); box-shadow: none; }
+  /* a wrong "אי אפשר לסגור": red outline at full opacity (the legacy .btn:disabled fades it to .4) */
+  html[data-page="powers-roots"] #root .poc .poc-cant.is-wrong:disabled { opacity: 1; cursor: default; background: var(--bad-50, #fef2f2); border-color: var(--bad-500, #ef4444); color: var(--bad-700, #b91c1c); transform: none; }
+  html[data-page="powers-roots"] #root .poc .poc-showrow { display: flex; justify-content: center; margin-top: 10px; }
+  html[data-page="powers-roots"] #root .poc .poc-show { min-height: 44px; margin: 0; padding-inline: 16px; white-space: nowrap; background: transparent; border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); box-shadow: none; }
+
+  /* the row's one message */
+  html[data-page="powers-roots"] #root .poc :is(.poc-fb, .poc-warn) { margin-top: 12px; font-size: 1rem; font-weight: 600; line-height: 1.7; text-align: center; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .poc :is(.poc-fb, .poc-warn) .nw-m { color: inherit; }
+
+  /* a finished row: ✓ and the solved line; a shown row: the same line without ✓, in ink (not solved) */
+  html[data-page="powers-roots"] #root .poc :is(.poc-done, .poc-shown) { display: flex; justify-content: center; align-items: baseline; gap: .4em; margin: 12px 0 0; font-size: clamp(1.1rem, 5.2vw, 1.3rem); line-height: 1.6; text-align: center; animation: poc-rise 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .poc .poc-done { color: var(--ok-800, #166534); }
+  html[data-page="powers-roots"] #root .poc .poc-shown { color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .poc .poc-tick { font-weight: 800; flex: none; }
+  html[data-page="powers-roots"] #root .poc .poc-cantline { font-size: .85em; font-weight: 600; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .poc .poc-chain { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .3em; direction: ltr; min-width: 0; }
+
+  /* the end of a card */
+  html[data-page="powers-roots"] #root .poc .poc-banner { font-size: 1.05rem; font-weight: 600; line-height: 1.75; }
+  html[data-page="powers-roots"] #root .poc .poc-sum { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .poc .poc-end .poc-sum { font-size: 1.05rem; font-weight: 600; line-height: 1.75; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .poc :is(.poc-end, .poc-banner) .btn { min-height: 48px; min-width: 180px; }
+  html[data-page="powers-roots"] #root .poc .poc-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .poc .poc-other { background: transparent; border: 0; color: var(--ink-2, #44423d); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+
+  /* narrow phones: a 5-chip group with its dot fits the row (inner width 239px at 320) */
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .poc :is(.poc-card, .poc-end) { padding: 14px 12px; }
+    html[data-page="powers-roots"] #root .poc .poc-row { padding: 14px 10px; }
+    html[data-page="powers-roots"] #root .poc .poc-f { min-width: 28px; }
+    html[data-page="powers-roots"] #root .poc .poc-dot { margin: 0 3px; }
+    html[data-page="powers-roots"] #root .poc .poc-in-dot { margin: 0 2px; }
+    html[data-page="powers-roots"] #root .poc :is(.poc-fb, .poc-warn) { margin-top: 8px; padding-block: 6px; font-size: .95rem; line-height: 1.45; }
+    /* "בדיקה" and "אי אפשר לסגור" stay on one line (two lines would push the message under the keypad) */
+    html[data-page="powers-roots"] #root .poc .poc-go { margin-top: 8px; flex-wrap: nowrap; gap: 6px; }
+    html[data-page="powers-roots"] #root .poc .poc-check { min-width: 0; flex: 1 1 auto; max-width: 112px; padding-inline: 12px; }
+    html[data-page="powers-roots"] #root .poc .poc-cant { flex: 0 1 auto; padding-inline: 10px; }
+  }
+  /* short phones (the keypad takes half the screen): tighter, so chips + boxes + buttons + message fit above it */
+  @media (max-height: 700px) and (max-width: 500px) {
+    html[data-page="powers-roots"] #root .poc .poc-label { margin-bottom: 4px; }
+    html[data-page="powers-roots"] #root .poc .poc-ex { row-gap: 4px; }
+    html[data-page="powers-roots"] #root .poc .poc-f { height: 32px; }
+    html[data-page="powers-roots"] #root .poc .poc-ans { margin-top: 6px; }
+    html[data-page="powers-roots"] #root .poc .poc-in.poc-b { margin-top: 14px; height: 46px; min-height: 46px; }
+    html[data-page="powers-roots"] #root .poc .poc-go { margin-top: 6px; }
+    html[data-page="powers-roots"] #root .poc :is(.poc-fb, .poc-warn) { margin-top: 6px; padding-block: 4px; line-height: 1.35; }
+    html[data-page="powers-roots"] #root .poc .poc-showrow { margin-top: 6px; }
+  }
+
+  @keyframes poc-pop { from { opacity: 0; transform: scale(.6); } }
+  @keyframes poc-rise { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes poc-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="powers-roots"] #root .poc :is(.poc-grp .poc-f, .poc-ans, .poc-done, .poc-shown, .poc-card, .poc-end, .poc-in.bad) { animation: none; }
+    html[data-page="powers-roots"] #root .poc .poc-pow { transition: none; }
+  }
+}
