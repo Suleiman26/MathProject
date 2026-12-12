@@ -197,7 +197,7 @@ export function lesson(it) {
   const [p, q] = it.r;
   if (it.c.t === 'V') {
     const { k } = it.c; const o = N - k;
-    return `[[${Pw(a, N)} = ${Pw(a, k)} · ${Pw(a, o)}]]. [[${th(P(a, k))}]] הוא [[${Pw(a, k)}]], ולכן המעריך של הגורם השני הוא [[${N} - ${k} = ${o}]].`;
+    return `[[${th(P(a, k))}]] הוא [[${Pw(a, k)}]], ולכן המעריך של הגורם השני הוא [[${N} - ${k} = ${o}]], כלומר [[${Pw(a, N)} = ${Pw(a, k)} · ${Pw(a, o)}]].`;
   }
   if (it.c.t === 'E') return `[[${Pw(a, N)} = ${Pw(a, p)} · ${Pw(a, q)}]]: שני גורמים שווים, כי [[${p} + ${q} = ${N}]].`;
   if (it.c.t === 'I') return `[[${Pw(a, N)} = ${a}^1 · ${Pw(a, q)}]]: [[${a}]] עצמו הוא [[${a}^1]], ו-[[1 + ${q} = ${N}]].`;

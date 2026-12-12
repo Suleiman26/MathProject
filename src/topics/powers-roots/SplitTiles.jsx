@@ -91,6 +91,8 @@ function Step({ it, step, status, opened, onRight, onShow, reg }) {
   const seq = useRef(0);
   const born = useRef(now());
   const hold = useRef(0);                      // after a right way: a quick second "בדיקה" is ignored
+  const holdTile = useRef(0);                  // after a right way the list above may grow a line (320px): the second
+                                               // tap of a double tap on "בדיקה" must not land on a tile
   const flipFrom = useRef(null);
   const cardRef = useRef(null);
   const tplRef = useRef(null);
@@ -153,7 +155,7 @@ function Step({ it, step, status, opened, onRight, onShow, reg }) {
   function calm() { setRing(false); if (msg && msg.kind === 'warn') setMsg(null); }
 
   function tapTile(v) {
-    if (!open || quiet()) return;
+    if (!open || quiet() || now() < holdTile.current) return;
     let s; let at; let m;
     if (armed) { s = [v, null]; at = 0; m = 1; setArmed(false); }
     else {
@@ -193,7 +195,7 @@ function Step({ it, step, status, opened, onRight, onShow, reg }) {
       setFound([...found, [p, q]]);
       if (r.last) { setMsg(null); onRight(1); return; }
       setSlots([null, null]); setMark(0); setArmed(false);
-      hold.current = now() + GUARD;
+      hold.current = holdTile.current = now() + GUARD;
       say('ok', r.ok);
       return;
     }

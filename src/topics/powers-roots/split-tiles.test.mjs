@@ -68,7 +68,7 @@ test("the idea's example first (first visit only): 2^10, then one factor equals 
   for (const [p, q] of [[3, 7], [4, 6], [1, 9]]) { assert.equal(check1(2, 10, f, p, q).kind, "right"); f.push([p, q]); }
   assert.equal(done1(2, 10, f), "2^{10} = 2^3 · 2^7 = 2^4 · 2^6 = 2^1 · 2^9");
   assert.equal(check2(IDEA, 5, 5).kind, "right");
-  assert.equal(lesson(IDEA), "[[2^{10} = 2^5 · 2^5]]. [[32]] הוא [[2^5]], ולכן המעריך של הגורם השני הוא [[10 - 5 = 5]].");
+  assert.equal(lesson(IDEA), "[[32]] הוא [[2^5]], ולכן המעריך של הגורם השני הוא [[10 - 5 = 5]], כלומר [[2^{10} = 2^5 · 2^5]].");
   // a later visit: never forced
   let forced = 0;
   for (let s = 1; s <= 200; s++) if (makeDeck(seeded(s), { idea: false })() === IDEA) forced++;

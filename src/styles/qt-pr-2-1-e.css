@@ -98,7 +98,8 @@
     html[data-page="powers-roots"] #root .ptl :is(.ptl-card, .ptl-end) { padding: 14px 12px; }
     html[data-page="powers-roots"] #root .ptl .ptl-step { padding: 14px 10px; }
     html[data-page="powers-roots"] #root .ptl .ptl-tray { gap: 4px; max-width: calc(5 * 44px + 4 * 4px); }
-    html[data-page="powers-roots"] #root .ptl .ptl-way { padding-inline: 8px; }
+    html[data-page="powers-roots"] #root .ptl .ptl-found { gap: 6px 4px; }
+    html[data-page="powers-roots"] #root .ptl .ptl-way { padding-inline: 8px; min-width: 54px; }
     html[data-page="powers-roots"] #root .ptl .ptl-way.is-found { font-size: .95rem; padding-inline: 7px; }
     html[data-page="powers-roots"] #root .ptl :is(.ptl-fb, .ptl-warn) { margin-top: 8px; padding-block: 6px; font-size: .95rem; line-height: 1.5; }
     html[data-page="powers-roots"] #root .ptl .ptl-go { margin-top: 10px; }
