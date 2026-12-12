@@ -25,11 +25,16 @@ const kpOpen = () => { try { return document.documentElement.classList.contains(
 const BOX = { type: 'text', dir: 'ltr', autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellCheck: false, 'data-kp-mode': 'num' };
 const NO = { 1: 0, 2: 0 };
 
+// a long solution line ("7 · (100 − 2) = 7 · 100 − 7 · 2") on a narrow phone may break only before an "=":
+// inside the math every other space is a no-break space (never "3 ·" at a line's end or "−" alone at its start)
+const NB = '\u00a0';
+const tidy = (s) => String(s).replace(/\[\[(.*?)\]\]/g, (m, x) => `[[${x.split(' = ').map((p) => p.replace(/ /g, NB)).join(` =${NB}`)}]]`);
+
 function Steps({ steps }) {
   return (
     <div className="nw-sol">
       <div className="nw-sol-t">דרך הפתרון</div>
-      <ol className="nw-steps">{steps.map((s, i) => <li key={i}><span><Rich text={s} /></span></li>)}</ol>
+      <ol className="nw-steps">{steps.map((s, i) => <li key={i}><span><Rich text={tidy(s)} /></span></li>)}</ol>
     </div>
   );
 }
@@ -104,6 +109,7 @@ export default function MentalTab() {
       setMsg(null);
       setRes((o) => ({ ...o, [s]: 'done' }));
       if (s === 2 && res[1] === 'done') setCount((n) => n + 1);
+      if (s === 2) clearBar();
       return;
     }
     if (r.kind === 'warn') {
@@ -122,7 +128,21 @@ export default function MentalTab() {
     const s = step;
     setMsg(null);
     setRes((o) => ({ ...o, [s]: 'shown' }));
-    if (s === 2) { try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {} }
+    if (s === 2) { try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {} clearBar(); }
+  }
+  // the exercise is over: the keypad closes and the top bar slides back in; the panel (the exercise line on
+  // top) must not end up under it (while typing on a phone the box sits near the screen top, see lift)
+  function clearBar() {
+    setTimeout(() => {
+      try {
+        const pad = workRef.current && workRef.current.querySelector('.mm-pad');
+        if (!pad) return;
+        const tb = document.querySelector('.mp-topbar');
+        const limit = (tb ? tb.getBoundingClientRect().height : 0) + 12;
+        const t = pad.getBoundingClientRect().top;
+        if (t < limit) window.scrollBy(0, t - limit);
+      } catch (e) {}
+    }, 80);
   }
   // keypad open: the message, "בדיקה" and "הצגת התשובה" end above the keypad, the open box stays ≥ 70px from
   // the top (instant, as TwoLettersTab.jsx). Keypad closed: a message born below the screen comes into view.
