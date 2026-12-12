@@ -280,6 +280,19 @@
    ],
    "level": "medium",
    "ref": "src/topics/powers-roots/OpenClose.jsx, open-close.js"
+  },
+  {
+   "id": "es-3-2-a",
+   "date": "2026-12-12",
+   "tab": "3. חוק הפילוג › תרגול נוסף › הוציאו גורם משותף",
+   "href": "/topics/equation-solver?ch=3.%20%D7%97%D7%95%D7%A7%20%D7%94%D7%A4%D7%99%D7%9C%D7%95%D7%92&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=factor",
+   "type": "הוציאו גורם משותף",
+   "desc": "חוק הפילוג הפוך: מביטוי כמו 6x + 15 כותבים לפני הסוגריים את המספר הגדול ביותר שמחלק את שני האיברים, ומשלימים את מה שבתוך הסוגריים.",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "medium",
+   "ref": "src/topics/equation-solver/FactorTab.jsx, factor.js"
   }
  ]
 }
