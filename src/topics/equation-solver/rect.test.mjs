@@ -159,14 +159,14 @@ test("step 2: right first, traps, notes (advisor: brackets read again, merge onl
   E(S1, "3x + 1", "gen", "השטח כולו הוא סכום השטחים של שני החלקים: [[3x]] ו-[[12]].");
   E(S3, "5x + 1", "gen", "השטח כולו הוא סכום השטחים של שני החלקים: [[15]] ו-[[5x]].");
   const W = (it, s, why, msg) => { const r = c(it, s); assert.equal(r.kind, "warn", s); assert.equal(r.why, why, s); if (msg) assert.equal(r.msg, msg); };
-  W(S1, "3(x + 4)", "brackets", NOTE2.brackets); W(S1, "(x + 4)*3", "brackets"); W(S1, "(x+4)3", "parse");   // words.js: no number after a bracket
+  W(S1, "3(x + 4)", "brackets", NOTE2.brackets); W(S1, "(x + 4)*3", "brackets"); W(S1, "(x+4)3", "brackets", NOTE2.brackets); W(S1, "3x + 3(4)", "noBrackets", NOTE2.noBrackets);
   W(S1, "3(x + 1)", "noBrackets", "כאן כותבים את השטח בלי סוגריים.");
   W(S1, "(3x + 12)", "rightInBrackets", "הביטוי נכון. כתבו אותו בלי סוגריים.");
   W(S1, "(3x) + 12", "rightInBrackets"); W(S1, "3x + (12)", "rightInBrackets"); W(S1, "[3x+12]", "parse");
   W(S1, "(3x + 4) + 8", "noBrackets");                    // equal, not a product: never "length times width"
   W(S1, "3(x + 4", "parse");
   W(S1, "3x+12=", "equals"); W(S1, "3y+12", "letter"); W(S1, "3x²+12", "chars", "כאן כותבים רק מספרים שלמים, [[x]] והסימן [[+]].");
-  W(S1, "3x 12", "glued", "חסר הסימן + בין האיברים."); W(S1, "x3+12", "xnum");
+  W(S1, "3x 12", "glued", "חסר הסימן + בין האיברים."); W(S1, "3x12", "glued", "חסר הסימן + בין האיברים."); W(S1, "x3+12", "xnum");
   W(S1, "x+x+x+12", "shorter"); W(S1, "3x + 4 + 8", "shorter");
   assert.equal(c(S1, "").kind, "empty"); assert.equal(c(S1, "  ").kind, "empty");
 });

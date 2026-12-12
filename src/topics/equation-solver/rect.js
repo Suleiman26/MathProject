@@ -112,6 +112,7 @@ export function readTerms(raw) {
         let k = i + 1; while (/\d/.test(s[k] || '')) k++; after = s.slice(i + 1, k); i = k;
         if (s[i] === 'x' || s[i] === '*') return { note: 'syntax' };
       } else if (/\d/.test(s[i] || '')) {
+        if (digits) return { note: 'glued' };                             // "3x12": a sign is missing, not "x12"
         let k = i; while (/\d/.test(s[k] || '')) k++; return { note: 'xnum', d: s.slice(i, k) };
       }
       if (s[i] === '*') return { note: 'syntax' };
@@ -234,6 +235,7 @@ export const ERR2 = {
 const ans = (it) => parse(`${it.k}*(${it.b}x+${it.a})`).ast;
 const same = (p, q) => [0, 1, 2, 5, -3, 7.5].every((x) => Math.abs(evalAst(p, x) - evalAst(q, x)) < 1e-9);
 const PRODUCT = /\d\s*\*?\s*\(|\)\s*\*?\s*\d|\)\s*\*?\s*\(/;   // a number (or a bracket) times a bracket
+const SUM_IN = /\([^()]*\+[^()]*\)/;                             // … and a sum inside a bracket ("3x + 3(4)" is not the printed form)
 /** the open form: exactly one x term AX·x and one number AN, either order */
 function openRight(terms, it) {
   const { gx, gn, cx, cn } = tally(terms);
@@ -245,13 +247,13 @@ export function check2(raw, it) {
   if (r.empty) return { kind: 'empty' };
   if (r.note === 'brackets') {
     const cr = clean(raw);
-    const p = parse(cr);
+    const p = parse(cr.replace(/\)\s*(\d)/g, ')*$1'));               // "(x + 4)3" is read as (x + 4) * 3
     if (!p.ok) return { kind: 'warn', why: 'parse', msg: errText(p.err) };
     if (!same(p.ast, ans(it))) return { kind: 'warn', why: 'noBrackets', msg: NOTE2.noBrackets };
     // equal: read again without the brackets ("(3x + 12)", "3x + (12)" are the right answer in brackets)
     const bare = readTerms(cr.replace(/[()[\]{}]/g, ''));
     if (bare.terms && openRight(bare.terms, it)) return { kind: 'warn', why: 'rightInBrackets', msg: NOTE2.rightInBrackets };
-    return PRODUCT.test(cr)
+    return PRODUCT.test(cr) && SUM_IN.test(cr)
       ? { kind: 'warn', why: 'brackets', msg: NOTE2.brackets }
       : { kind: 'warn', why: 'noBrackets', msg: NOTE2.noBrackets };
   }

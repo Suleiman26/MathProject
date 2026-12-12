@@ -54,6 +54,8 @@
   /* a solved / shown step: the area where its box was (solved = green, shown = plain ink) */
   html[data-page="equation-solver"] #root .rct-area { display: inline-block; font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: var(--ok-700); white-space: nowrap; animation: rct-pop 180ms cubic-bezier(.22, 1, .36, 1) both; }
   html[data-page="equation-solver"] #root .rct-shown .rct-area { color: var(--ink); }
+  /* the engine paints math dark teal and x in the accent (unlayered, so !important): the area takes its state colour */
+  html[data-page="equation-solver"] #root .rct-area :is(.nw-m, .nw-v) { color: inherit !important; }
   @keyframes rct-pop { from { opacity: .3; transform: scale(.82); } to { opacity: 1; transform: none; } }
 
   /* ── step 2 ── */

@@ -127,6 +127,9 @@ export default function RectTab() {
   function verify() {
     if (over) return;
     const s = step;
+    // Enter twice (or held) after a wrong try, nothing changed: the same press, not one more wrong answer
+    const g = again.current;
+    if (g && performance.now() - g.at < AGAIN_MS && g.key === valKey(s, vals)) return;
     if (s === 1) {
       const r = check1(vals, ex);
       if (r.kind === 'partial') return;
@@ -272,7 +275,7 @@ export default function RectTab() {
         className={`rct-in rct-in${b.toLowerCase()}${lock[b] ? ' ok' : bad[b] ? ' bad' : ''}`}
         value={vals[b]} readOnly={!!lock[b]} maxLength={MAX[b]} aria-label={ARIA[b]} data-kp-mode={MODE[b]}
         onChange={(e) => type(b, e.target.value)}
-        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); enter(b); } }}
+        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) enter(b); } }}
       />
     );
   };
