@@ -92,7 +92,7 @@ export default function MixFactor({ level, makeFormula }) {
       {end === 'shown' && (
         <div className="eq-card ea-mix-sol">
           <div className="phase-title">הפתרון</div>
-          {solution(ex).map((s, i) => <p key={i}>{s}</p>)}
+          {solution(ex).map((s, i) => <p key={i}>{s.split(/[\u2066\u2069]/).map((t, k) => (k % 2 ? <L key={k}>{t}</L> : t))}</p>)}
           <p className="ea-mix-ans"><bdi dir="ltr">{exprText(ex.c)} = {ex.answer}</bdi></p>
         </div>)}
       {end && <div style={{ textAlign: 'center', marginTop: 14 }}><button type="button" className="btn btn-new" onClick={next}>תרגיל חדש ↺</button></div>}

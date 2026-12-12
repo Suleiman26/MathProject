@@ -2418,3 +2418,9 @@ html[data-page="equations-advanced"] #root .ea-mix-in { flex: 0 1 260px; width: 
 html[data-page="equations-advanced"] #root .ea-mix-show { display: flex; justify-content: center; margin-top: 12px; }
 html[data-page="equations-advanced"] #root .ea-mix-sol { text-align: center; line-height: 1.8; }
 html[data-page="equations-advanced"] #root .ea-mix-ans { font-size: 1.2rem; font-weight: 800; color: var(--a-800, #283593); margin-top: 4px; }
+@media (max-width: 480px) {
+  html[data-page="equations-advanced"] #root .ea-mix-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }   /* the three methods on one row */
+  html[data-page="equations-advanced"] #root .ea-mix-opts .btn-formula { width: 100%; min-width: 0; padding-inline: 4px; white-space: nowrap; }
+  html[data-page="equations-advanced"] #root .ea-mix-line { flex-direction: column; align-items: stretch; }   /* a whole factorisation needs the full width */
+  html[data-page="equations-advanced"] #root .ea-mix-in { flex: none; width: 100%; }
+}
