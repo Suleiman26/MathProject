@@ -12,6 +12,7 @@ import WhichRight from './WhichRight';
 import HiddenBase from './HiddenBase';
 import KiloMega from './KiloMega';
 import OpenClose from './OpenClose';
+import SplitTiles from './SplitTiles';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -32,6 +33,7 @@ const MORE2 = [
   { id: 'pr-2-1-b', label: 'בסיס מוסתר', Comp: HiddenBase },
   { id: 'pr-2-1-g', label: 'קילו, מגה, גיגה', Comp: KiloMega },
   { id: 'pr-2-1-d', label: 'פותחים ובודקים', Comp: OpenClose },
+  { id: 'pr-2-1-e', label: 'מפרקים לשני גורמים', Comp: SplitTiles },
 ];
 
 let lastType2 = null; // chapter 2: the chip chosen last, kept while the page is open
