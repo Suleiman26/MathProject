@@ -25,13 +25,10 @@
   html[data-page="equation-solver"] #root .gcf-in.bad { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-800); }
   html[data-page="equation-solver"] #root .gcf-in.bad:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad-500) 22%, transparent); }
 
-  /* solved: the boxes stay as green boxes; "הצגת הפתרון": plain numbers in the line (no box is left) */
-  html[data-page="equation-solver"] #root .gcf-num { display: inline-flex; align-items: center; justify-content: center; min-width: .6em; padding: 0 .04em; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
-  /* shown: the line reads as one plain expression, 6(5x + 7): brackets at text size, tight */
-  html[data-page="equation-solver"] #root .gcf-stage.is-shown .gcf-tpl { gap: .1em; }
-  html[data-page="equation-solver"] #root .gcf-stage.is-shown .gcf-br { font-size: 1.12em; font-weight: 400; transform: none; }
-  html[data-page="equation-solver"] #root .gcf-stage.is-shown .gcf-op { padding-inline: .16em; }
-  html[data-page="equation-solver"] #root .gcf-num.is-ok { box-sizing: border-box; width: 52px; height: 52px; padding: 0; font-size: 1.35rem; color: var(--ok-800); background: var(--ok-50); border: 1.5px solid var(--ok-500); border-radius: 14px; }
+  /* solved and "הצגת הפתרון": no input is left, the numbers sit in the same boxes (green when solved, plain
+     when shown), so the [[1]] before a lone letter reads as the box's number, not as "1x" in a written answer */
+  html[data-page="equation-solver"] #root .gcf-num { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 52px; height: 52px; padding: 0; font-weight: 700; font-size: 1.35rem; font-variant-numeric: tabular-nums; color: var(--ink); background: #fff; border: 1.5px solid var(--line-strong); border-radius: 14px; }
+  html[data-page="equation-solver"] #root .gcf-num.is-ok { color: var(--ok-800); background: var(--ok-50); border-color: var(--ok-500); }
 
   html[data-page="equation-solver"] #root .gcf-act { margin-top: 16px; }
   html[data-page="equation-solver"] #root .gcf-go { min-height: 48px; min-width: 120px; }
@@ -58,7 +55,7 @@
   }
   /* the smallest phones: three boxes, the letter, the sign and the brackets inside 246px */
   @media (max-width: 359px) {
-    html[data-page="equation-solver"] #root .gcf-in, html[data-page="equation-solver"] #root .gcf-num.is-ok { width: 48px; }
+    html[data-page="equation-solver"] #root .gcf-in, html[data-page="equation-solver"] #root .gcf-num { width: 48px; }
   }
 
   @media (prefers-reduced-motion: reduce) {

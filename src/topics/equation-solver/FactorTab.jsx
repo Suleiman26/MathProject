@@ -91,6 +91,7 @@ export default function FactorTab() {
     if (r.kind === 'partial') return;
     if (r.kind === 'ok') {
       setMsg(null); setLock({ K: true, X: true, N: true }); setBad(NONE); setWon(true); setCount((n) => n + 1);
+      clearBar();
       return;
     }
     if (r.kind === 'warn') {
@@ -154,6 +155,21 @@ export default function FactorTab() {
   function reveal() {
     setShown(true); setMsg(null);
     try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+    clearBar();
+  }
+  // solved or shown: the keypad closes and the top bar slides back in; the exercise line must not end up
+  // under it (while typing on a short phone the boxes sit near the screen top, see lift)
+  function clearBar() {
+    setTimeout(() => {
+      try {
+        const st = workRef.current && workRef.current.querySelector('.gcf-stage');
+        if (!st) return;
+        const tb = document.querySelector('.mp-topbar');
+        const limit = (tb ? tb.getBoundingClientRect().height : 0) + 12;
+        const t = st.getBoundingClientRect().top;
+        if (t < limit) window.scrollBy(0, t - limit);
+      } catch (e) {}
+    }, 80);
   }
   // a new exercise: its card just under the top bar (never the page top)
   function fresh() {
