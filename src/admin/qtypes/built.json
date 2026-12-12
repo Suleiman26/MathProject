@@ -238,6 +238,19 @@
    ],
    "level": "medium",
    "ref": "src/topics/systems/Balances.jsx, two-balances.js"
+  },
+  {
+   "id": "pr-2-1-g",
+   "date": "2026-12-12",
+   "tab": "2. חוקי חזקות › תרגול נוסף › קילו, מגה, גיגה",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-1-g",
+   "type": "קילו, מגה, גיגה",
+   "desc": "סיפורים על קבצים ומכשירים עם יחידות זיכרון (קילו = 10³, מגה = 10⁶, גיגה = 10⁹): כותבים כמה בייט יש בכולם יחד כחזקה של 10, בעזרת כפל חזקות.",
+   "answer": [
+    "type-exponent"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/KiloMega.jsx, kilo-mega.js"
   }
  ]
 }
