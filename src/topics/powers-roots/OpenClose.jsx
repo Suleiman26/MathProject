@@ -64,7 +64,9 @@ function bringUp(el, keep) {
 }
 
 /* Hebrew with [[math]]: a math piece stays on one line with the "ב-" / "וב-" / "כ-" / "מ-" / "ש-" / "ל-"
-   before it and the punctuation after it, so no line starts with a comma or ends with a lone prefix. */
+   before it and the punctuation after it, so no line starts with a comma or ends with a lone prefix.
+   The closing line's "א ו-ג." also stays in one piece (iPhone Safari breaks a line after the "-"). */
+const pair = (s) => s.split(/([אבג] ו-[אבג][.,]?)/).map((p, i) => (i % 2 ? <span className="poc-glue" key={i}>{p}</span> : p));
 function Glued({ text }) {
   const seg = String(text).split(/(\[\[.*?\]\])/);
   const out = [];
@@ -79,7 +81,7 @@ function Glued({ text }) {
     if (post) seg[i + 1] = seg[i + 1].slice(post.length);
     out.push(<span className="poc-glue" key={i}>{pre}<M s={s.slice(2, -2)} />{post}</span>);
   }
-  return out.map((x, k) => (typeof x === 'string' ? <React.Fragment key={`t${k}`}>{x}</React.Fragment> : x));
+  return out.map((x, k) => (typeof x === 'string' ? <React.Fragment key={`t${k}`}>{pair(x)}</React.Fragment> : x));
 }
 
 /* a solved / shown line: one piece per "=", so it wraps only before an "=" (and stays left to right) */
