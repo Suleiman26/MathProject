@@ -1,0 +1,114 @@
+/* "מלבן מחולק" (qtypes es-3-1-a), chapter "3. חוק הפילוג" › "תרגול נוסף".
+   Component: src/topics/equation-solver/RectTab.jsx (imported there only). Prefix rct-, every rule scoped
+   to the equation-solver page. The card, tag, feedback, buttons and banner are the chapter engine's own
+   (nw-*, src/topics/new/engine-css.js); this file draws the two notebook steps:
+     step 1: a tinted panel with the rectangle: the width on a dimension line at its left, each part's length
+             on a dimension line above it, the cut between the parts in the accent colour, one box (later the
+             area) in the middle of each part. The drawing is fluid: 246px on a 320 phone, up to 340px.
+     step 2: the question, a quiet recap of the parts' areas, and the line "3(x + 4) = [ ]".
+   A step here is a notebook line, not the site's lifted white step-card (mp.css): no card, no spine. */
+@layer page {
+  html[data-page="equation-solver"] #root .rct-card { --rct-H: 96px; --rct-bg: color-mix(in srgb, var(--a-50) 75%, #fff); }
+
+  /* a step = a notebook block (the site paints every .step-card as a lifted white card, done = green card) */
+  html[data-page="equation-solver"] #root .rct-step,
+  html[data-page="equation-solver"] #root .rct-step.done { margin: 16px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; animation: none; }
+  html[data-page="equation-solver"] #root .rct-step2 { animation: rct-in 240ms cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes rct-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  html[data-page="equation-solver"] #root .rct-lbl { display: block; width: auto; margin: 0 0 6px; padding: 0; border-radius: 0; background: none; direction: rtl; text-align: right; font-size: .84rem; font-weight: 600; line-height: 1.3; color: var(--ink-3); }
+  html[data-page="equation-solver"] #root .rct-step.done .rct-lbl { color: var(--ok-700); }
+
+  /* ── step 1: the drawing ── */
+  html[data-page="equation-solver"] #root .rct-stage { padding: 14px 14px 16px; border-radius: 16px; background: var(--rct-bg); }
+  html[data-page="equation-solver"] #root .rct-fig { display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: 28px var(--rct-H); column-gap: 8px; max-width: 340px; margin-inline: auto; direction: ltr; }
+  html[data-page="equation-solver"] #root .rct-rect { grid-column: 2; grid-row: 2; display: flex; box-sizing: border-box; width: 100%; height: var(--rct-H); border: 2px solid var(--ink-2); border-radius: 4px; overflow: hidden; background: #fff; }
+  html[data-page="equation-solver"] #root .rct-part { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 0; }
+  html[data-page="equation-solver"] #root .rct-px { flex: 1 1 0; min-width: 92px; background: color-mix(in srgb, var(--a-500) 14%, #fff); }
+  html[data-page="equation-solver"] #root .rct-pn { flex: 0 0 max(76px, calc(var(--f) * 100%)); background: color-mix(in srgb, var(--a-500) 5%, #fff); }
+  /* the cut: the line of the idea */
+  html[data-page="equation-solver"] #root .rct-part + .rct-part { border-left: 2px solid var(--a-600); }
+
+  /* dimension lines: a thin line with end ticks, the number on it (the panel's colour behind the number) */
+  html[data-page="equation-solver"] #root .rct-top { grid-column: 2; grid-row: 1; display: flex; box-sizing: border-box; padding-inline: 2px; }
+  html[data-page="equation-solver"] #root .rct-dim { position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 0; }
+  html[data-page="equation-solver"] #root .rct-dx { flex: 1 1 0; min-width: 92px; }
+  html[data-page="equation-solver"] #root .rct-dn { flex: 0 0 max(76px, calc(var(--f) * 100%)); }
+  html[data-page="equation-solver"] #root .rct-dim::before { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 1.5px; margin-top: -.75px; background: var(--ink-3); }
+  html[data-page="equation-solver"] #root .rct-dim::after { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 8px; margin-top: -4px; border-inline: 1.5px solid var(--ink-3); }
+  html[data-page="equation-solver"] #root .rct-side { grid-column: 1; grid-row: 2; position: relative; display: flex; align-items: center; justify-content: center; }
+  html[data-page="equation-solver"] #root .rct-side::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 50%; width: 1.5px; margin-left: -.75px; background: var(--ink-3); }
+  html[data-page="equation-solver"] #root .rct-side::after { content: ""; position: absolute; top: 3px; bottom: 3px; left: 50%; width: 8px; margin-left: -4px; border-block: 1.5px solid var(--ink-3); }
+  html[data-page="equation-solver"] #root .rct-dl { position: relative; z-index: 1; padding: 1px 5px; background: var(--rct-bg); font-size: 1rem; font-weight: 700; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+  html[data-page="equation-solver"] #root .rct-side .rct-dl { padding: 4px 1px; }
+
+  /* the boxes (the page's card-input rule gives min-width 96px, min-height 52px and padding 12px: undone here) */
+  html[data-page="equation-solver"] #root .rct-in { flex: 0 0 auto; box-sizing: border-box; min-width: 0; min-height: 0; height: 48px; padding: 0 2px; text-align: center; direction: ltr; font: inherit; font-weight: 700; font-size: 1.3rem; line-height: 1; color: var(--ink); background: #fff; border: 1.5px solid var(--line-strong); border-radius: 12px; outline: 0; box-shadow: 0 1px 2px rgb(28 27 25 / .06); caret-color: var(--a-600); transition: border-color 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out; }
+  html[data-page="equation-solver"] #root .rct-inx { width: 76px; }
+  html[data-page="equation-solver"] #root .rct-inn { width: 60px; }
+  html[data-page="equation-solver"] #root .rct-inw { width: 124px; }
+  html[data-page="equation-solver"] #root .rct-in:focus { border-color: var(--a-500); box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .rct-in.ok { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); box-shadow: none; }
+  html[data-page="equation-solver"] #root .rct-in.bad { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-800); }
+  html[data-page="equation-solver"] #root .rct-in.bad:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad-500) 22%, transparent); }
+
+  /* a solved / shown step: the area where its box was (solved = green, shown = plain ink) */
+  html[data-page="equation-solver"] #root .rct-area { display: inline-block; font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: var(--ok-700); white-space: nowrap; animation: rct-pop 180ms cubic-bezier(.22, 1, .36, 1) both; }
+  html[data-page="equation-solver"] #root .rct-shown .rct-area { color: var(--ink); }
+  @keyframes rct-pop { from { opacity: .3; transform: scale(.82); } to { opacity: 1; transform: none; } }
+
+  /* ── step 2 ── */
+  html[data-page="equation-solver"] #root .rct-q { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
+  html[data-page="equation-solver"] #root .rct-recap { margin: 2px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-2); }
+  html[data-page="equation-solver"] #root .rct-recap .nw-m { display: inline; color: var(--ink); font-weight: 700; }
+  html[data-page="equation-solver"] #root .rct-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; min-height: 52px; margin-top: 10px; padding: 6px 8px; border-radius: 16px; background: var(--rct-bg); direction: ltr; font-size: 1.35rem; line-height: 1.2; color: var(--ink); }
+  html[data-page="equation-solver"] #root .rct-pre { white-space: nowrap; font-weight: 600; }
+  html[data-page="equation-solver"] #root .rct-pre .nw-m { letter-spacing: .01em; }
+  html[data-page="equation-solver"] #root .rct-line .rct-area { font-size: 1em; }
+  html[data-page="equation-solver"] #root .rct-fin { margin: 8px 0 0; font-size: .95rem; font-weight: 600; color: var(--ok-700); }
+
+  /* the message of the open step */
+  html[data-page="equation-solver"] #root .rct-card :is(.fb, .nw-warn).rct-msg { margin-top: 12px; }
+  /* math inside a message flows as text, so a comma after it never starts the next line.
+     !important: the engine's own rule is unlayered. */
+  html[data-page="equation-solver"] #root .rct-card :is(.fb, .nw-warn) .nw-m { display: inline !important; }
+
+  html[data-page="equation-solver"] #root .rct-act { margin-top: 14px; }
+  html[data-page="equation-solver"] #root .rct-go { min-height: 48px; min-width: 120px; }
+
+  /* wide screens: a bigger drawing and bigger boxes */
+  @media (min-width: 400px) {
+    html[data-page="equation-solver"] #root .rct-card { --rct-H: 112px; }
+    html[data-page="equation-solver"] #root .rct-in { height: 52px; }
+    html[data-page="equation-solver"] #root .rct-inx { width: 84px; }
+    html[data-page="equation-solver"] #root .rct-inn { width: 68px; }
+    html[data-page="equation-solver"] #root .rct-inw { width: 160px; }
+  }
+
+  /* phones: "בדיקה" and "הצגת התשובה" share one row (stacked they would not both fit above the site keypad).
+     !important: the engine's .nw-actions rules are unlayered. */
+  @media (max-width: 560px) {
+    html[data-page="equation-solver"] #root .rct-card { padding-inline: 12px; }
+    html[data-page="equation-solver"] #root .rct-act { margin-top: 12px; flex-wrap: nowrap !important; gap: 8px; }
+    html[data-page="equation-solver"] #root .rct-act .rct-go { flex: 1 1 0 !important; min-width: 0; }
+    html[data-page="equation-solver"] #root .rct-act .rct-show { flex: 1 1 0; min-width: 0; padding-inline: 10px; white-space: nowrap; }
+  }
+  /* small phones: the drawing 246px wide (26 + 6 + 214) inside an 8px panel padding */
+  @media (max-width: 399px) {
+    html[data-page="equation-solver"] #root .rct-stage { padding: 8px; }
+    html[data-page="equation-solver"] #root .rct-fig { grid-template-columns: 26px minmax(0, 1fr); column-gap: 6px; max-width: 246px; }
+    /* with the site keypad open the room above it is short (320x568: 313px): tighter gaps */
+    html.kp-open[data-page="equation-solver"] #root .rct-step { margin-top: 10px; }
+    html.kp-open[data-page="equation-solver"] #root .rct-lbl { margin-bottom: 4px; }
+    html.kp-open[data-page="equation-solver"] #root .rct-card :is(.fb, .nw-warn).rct-msg { margin: 8px -6px 0 !important; padding: 8px 38px 8px 12px; line-height: 1.36; }
+    html.kp-open[data-page="equation-solver"] #root .rct-card .nw-warn.rct-msg { padding-inline: 12px; }
+    html.kp-open[data-page="equation-solver"] #root .rct-act { margin-top: 8px !important; }
+    html.kp-open[data-page="equation-solver"] #root .rct-line { margin-top: 6px; }
+  }
+  @media (max-width: 359px) {
+    html[data-page="equation-solver"] #root .rct-line { font-size: 1.25rem; padding-inline: 4px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root :is(.rct-in, .rct-area, .rct-step2) { transition: none; animation: none; }
+  }
+}

@@ -16,6 +16,7 @@ import SortCollectTab from './SortCollectTab';
 import TilesTab from './TilesTab';
 import FactorTab from './FactorTab';
 import MentalTab from './MentalTab';
+import RectTab from './RectTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
@@ -30,6 +31,7 @@ const MORE = {
   distributive: [
     { id: 'factor', label: 'הוציאו גורם משותף', Comp: FactorTab },
     { id: 'mental', label: 'חשבון בראש', Comp: MentalTab },
+    { id: 'rectangle', label: 'מלבן מחולק', Comp: RectTab },
   ],
 };
 
