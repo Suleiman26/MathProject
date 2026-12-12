@@ -4,7 +4,8 @@
    link ?ch=2. חוקי חזקות&sub=תרגול נוסף&type=pr-2-1-g).
    Memory units as powers of 10 (each unit is 10³ of the one below it). A short story, then two questions;
    the second builds on the first. Each answer is a power of 10: the student types only its exponent
-   (10^□ followed by the unit word). The first exercise is always Sulaiman's own example.
+   (10^□ followed by the unit word). On the first visit of the chip the first exercise is Sulaiman's
+   own example.
    Both questions are step-cards inside ONE card, so the site keypad moves on to the next box by itself.
    A solved or shown question keeps no box: its row becomes a plain line (a box left there would be painted
    green by mp-runtime on the next right step).
@@ -193,9 +194,13 @@ function Step({ it, step, status, opened, onRight, onShow }) {
   );
 }
 
+/* the idea's example opens only the FIRST visit of this chip in a page session (a later visit of the chip
+   or the tab starts a normal deck: a known 6 and 9 would be an easy solve) */
+let ideaShown = false;
+
 export default function KiloMega() {
   const deck = useRef(null);
-  if (!deck.current) deck.current = makeDeck();
+  if (!deck.current) deck.current = makeDeck(Math.random, { idea: !ideaShown });
   const [it, setIt] = useState(() => deck.current());
   const [round, setRound] = useState(0);
   const [cur, setCur] = useState(1);        // the open question
@@ -204,6 +209,9 @@ export default function KiloMega() {
   const top = useRef(null);
   const end = useRef(null);
   const next = useRef(null);
+
+  // set after the first mount (not during render: a render may run twice in development)
+  useEffect(() => { ideaShown = true; }, []);
 
   const finished = !!res[2];
   const anyShown = Object.values(res).includes('shown');

@@ -88,6 +88,11 @@ test("the idea's example is the first exercise, word for word", () => {
   }
 });
 
+test("a later visit: no idea's example", () => {
+  const deck = makeDeck(seeded(3), { idea: false });
+  for (let n = 0; n < 200; n++) assert.notEqual(deck().fam, "L");
+});
+
 test("deck: F 60%, no item twice within 10, never the same thing twice in a row, answers spread", () => {
   const N = 5000, SEEDS = 20;
   let tot = 0, F = 0, plus3 = 0, nameRow = 0;

@@ -63,13 +63,14 @@ export const IDEA = { id: 'L', fam: 'L', key: 'idea', j: 2, from: 2, to: 0, x1: 
 // The idea's example first; then shuffled bags of 5 (F ×3, D ×2). In a family a thing uniformly, never the
 // thing of the exercise before; in F then j = 2 (60%) or 1 when the thing has both; then an item uniformly.
 // No item twice within 10. A name (when the story has one) never twice in a row.
+// idea = false: no idea's example (a later visit of the chip in the same page session).
 export const BAG = ['F', 'F', 'F', 'D', 'D'];
-export function makeDeck(rand = Math.random) {
+export function makeDeck(rand = Math.random, { idea = true } = {}) {
   const pick = (n) => Math.floor(rand() * n) % n;
   let bag = [];
   let lastKey = null;
   let lastName = null;
-  let first = true;
+  let first = idea;
   const recent = [];
   const named = (it) => {
     const names = NAMES.filter((n) => n !== lastName);

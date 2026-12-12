@@ -67,7 +67,9 @@
   html[data-page="powers-roots"] #root .pkg-done { color: var(--ok-800, #166534); }
   html[data-page="powers-roots"] #root .pkg-shown { color: var(--ink, #1c1b19); }
   html[data-page="powers-roots"] #root :is(.pkg-done, .pkg-shown) .pkg-unit { font-size: .85em; }
-  html[data-page="powers-roots"] #root .pkg-tick { font-weight: 800; flex: none; }
+  html[data-page="powers-roots"] #root .pkg-tick { font-weight: 800; flex: none; align-self: baseline; }
+  /* a line that wraps: the unit word sits beside the result (the last line), not beside the first line */
+  html[data-page="powers-roots"] #root :is(.pkg-done, .pkg-shown) > .pkg-unit { align-self: last baseline; }
   html[data-page="powers-roots"] #root .pkg-chain { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .3em; direction: ltr; min-width: 0; }
   html[data-page="powers-roots"] #root .pkg-step.pkg-was-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
 
@@ -87,6 +89,13 @@
   @media (max-width: 360px) {
     html[data-page="powers-roots"] #root .pkg-step { padding: 14px 12px; }
     html[data-page="powers-roots"] #root .pkg-units { padding-inline: 12px; }
+    /* short phones with the keypad open: the question line stays on screen above a 4-line message */
+    html[data-page="powers-roots"] #root :is(.pkg-fb, .pkg-warn) { margin-top: 8px; padding-block: 8px; font-size: .95rem; line-height: 1.5; }
+    html[data-page="powers-roots"] #root .pkg-go { margin-top: 6px; }
+    /* a 3-line question (the drive's question 2) above a 4-line message: a slightly tighter question */
+    html[data-page="powers-roots"] #root .pkg-label { margin-bottom: 2px; }
+    html[data-page="powers-roots"] #root .pkg-q { line-height: 1.45; }
+    html[data-page="powers-roots"] #root .pkg-row { margin-top: 2px; }
   }
 
   @keyframes pkg-in { from { opacity: 0; transform: translateY(4px); } }
