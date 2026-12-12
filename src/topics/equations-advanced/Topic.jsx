@@ -16,6 +16,8 @@ import EqBox from '../../components/eqbox/EqBox';
 // Board #164: ch. 4 example = the whole equation in brackets × the common denominator, curved arrows to every term.
 import LcdArrows from '../../components/LcdArrows';
 import DistributeArrows from '../../components/DistributeArrows';
+// Board #177: ch. 2's mixed practice = factoring only (common factor, trinomial, formula).
+import MixFactor from './MixFactor';
 import { parseEquation as eqbParse } from '../../components/eqbox/eq-core';
 // ===== BEGIN ORIGINAL =====
 
@@ -1034,16 +1036,6 @@ function SMExamples({ kind }) {
         </ol>
       </div>}
     </div>);
-}
-
-// ══ Mixed practice: factoring and expansion, in random order ═
-function SubSection3Mix({ level }) {
-  const [kind, setKind] = useState(()=>pick(['a','b']));
-  const [n, setN] = useState(0);
-  const next = ()=>{ setKind(pick(['a','b'])); setN(v=>v+1); };
-  return kind==='a'
-    ? <SubSection3A key={'a'+n} level={level} onNext={next}/>
-    : <SubSection3B key={'b'+n} level={level} onNext={next}/>;
 }
 
 // ══ Sub-section א ─ פירוק לגורמים ═
@@ -2499,7 +2491,7 @@ function App() {
    - expansion (its "ב — פיתוח")         → ch. 1, tab "מקרים מיוחדים": one part per formula, the same three levels
    - factoring + mixed ("א", "ג")         → ch. 2, two more sub-chapters
    - solving with factoring / expansion   → ch. 6 "הכל יחד", two more tabs ("ד", "ה"; the chapter had no such equations)
-   The pieces (FormulasRef, SMExamples, SubSection3A/B/Mix/G/E) are the topic's own code above. */
+   The pieces (FormulasRef, SMExamples, SubSection3A/B/G/E) are the topic's own code above. */
 const SC_PARTS = [{ k:'sq_plus', label:'(a+b)²' }, { k:'sq_minus', label:'(a−b)²' }, { k:'diff_sq', label:'(a+b)(a−b)' }];
 const LEVELS3 = [[1,'קל'],[2,'בינוני'],[3,'קשה']];
 
@@ -2535,7 +2527,7 @@ function SpecialCases() {
     </div>);
 }
 
-// ch. 2 › factoring by the formulas, and the mixed practice (factoring and expansion in random order)
+// ch. 2 › factoring by the formulas, and the mixed practice (board #177: factoring only, the chapter's three kinds)
 function FactorSM() {
   const [level, setLevel] = useState(1);
   return (
@@ -2552,14 +2544,14 @@ function MixSM() {
     <div className="ea-moved">
       <FormulasRef/>
       <LevelRow level={level} onPick={setLevel}/>
-      <SubSection3Mix key={'m'+level} level={level}/>
+      <MixFactor key={'m'+level} level={level} makeFormula={makeFactoring}/>
     </div>);
 }
 
 const CH1_EXTRA = [{ id:'special', name:'מקרים מיוחדים', render:()=><SpecialCases/> }];
 const CH2_EXTRA = [
-  { id:'factor-sm', name:'פירוק בעזרת כפל מקוצר', render:()=><FactorSM/> },
-  { id:'mix-sm', name:'מעורב: פירוק ופיתוח', render:()=><MixSM/> },
+  { id:'factor-sm', name:'פירוק בעזרת כפל מקוצר', before:'factor-which', render:()=><FactorSM/> },   // board #177: before "which method fits"
+  { id:'mix-sm', name:'מעורב: פירוק לגורמים', render:()=><MixSM/> },
 ];
 
 // ch. 6 › the tabs: the chapter's own equations, and solving with factoring / expansion (from the old ch. 6)

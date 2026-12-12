@@ -136,7 +136,8 @@ const which = {
 /* Board #163 (Sulaiman, 2026-12-11): every kind of factorisation is its own sub-chapter with explanation,
    worked example and practice (SubFlow). Board #166: the short-multiplication factorisations were removed
    from these generators. Board #176: the old ch. 6's factoring and mixed practice are two more sub-chapters of this
-   chapter, drawn by the topic itself (src/topics/equations-advanced/Topic.jsx, CH2_EXTRA). */
+   chapter, drawn by the topic itself (src/topics/equations-advanced/Topic.jsx, CH2_EXTRA). Board #177: the formula one comes
+   before "איזו שיטה מתאימה?", and the mixed one is factoring only. */
 const SUB = { grade: 'ט׳', place: 'הנושא "משוואות מתקדמות" ← "2 — פירוק לגורמים"' };
 
 export const commonSub = {

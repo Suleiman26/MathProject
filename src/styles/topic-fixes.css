@@ -2409,3 +2409,12 @@ html[data-page="equations-advanced"] #root .fr-res {
 }
 @keyframes fr-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { html[data-page="equations-advanced"] #root .fr-proof { animation: none; } }
+
+/* equations-advanced ch. 2 › mixed factoring (board #177, src/topics/equations-advanced/MixFactor.jsx) */
+html[data-page="equations-advanced"] #root .ea-mix-opts { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 4px; }
+html[data-page="equations-advanced"] #root .ea-mix-opts .btn-formula:disabled:not(.selected) { opacity: .5; cursor: default; }
+html[data-page="equations-advanced"] #root .ea-mix-line { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+html[data-page="equations-advanced"] #root .ea-mix-in { flex: 0 1 260px; width: 260px; min-width: 0; font-size: 18px; font-weight: 700; text-align: center; }
+html[data-page="equations-advanced"] #root .ea-mix-show { display: flex; justify-content: center; margin-top: 12px; }
+html[data-page="equations-advanced"] #root .ea-mix-sol { text-align: center; line-height: 1.8; }
+html[data-page="equations-advanced"] #root .ea-mix-ans { font-size: 1.2rem; font-weight: 800; color: var(--a-800, #283593); margin-top: 4px; }

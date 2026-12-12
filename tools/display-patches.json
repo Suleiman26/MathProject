@@ -3847,6 +3847,12 @@
       "old": "      {tab===3&&<Section3/>}\n      {tab===4&&<Section4/>}\n      {tab===5&&<Section5/>}\n      {tab===6&&<NewChapter ch={shortMult}/>}\n      {tab===7&&<NewChapter ch={factoring}/>}\n",
       "new": "      {tab===4&&<Section4/>}\n      {tab===5&&<Section5/>}\n      {tab===6&&<NewChapter ch={shortMult} extra={CH1_EXTRA}/>}\n      {tab===7&&<NewChapter ch={factoring} extra={CH2_EXTRA}/>}\n",
       "count": 1
+    },
+    {
+      "why": "Fixes board item #177: ch. 2 mixed practice is factoring only (MixFactor.jsx), the old factoring/expansion mix removed",
+      "old": "}\n\n// ══ Mixed practice: factoring and expansion, in random order ═\nfunction SubSection3Mix({ level }) {\n  const [kind, setKind] = useState(()=>pick(['a','b']));\n  const [n, setN] = useState(0);\n  const next = ()=>{ setKind(pick(['a','b'])); setN(v=>v+1); };\n  return kind==='a'\n    ? <SubSection3A key={'a'+n} level={level} onNext={next}/>\n    : <SubSection3B key={'b'+n} level={level} onNext={next}/>;\n",
+      "new": "",
+      "count": 1
     }
   ],
   "quadratic-solver": [

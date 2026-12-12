@@ -54,9 +54,10 @@ function SubBody({ sub, next, onNext }) {
 }
 
 /* extra (board #176): sub-chapters drawn by the host topic itself, after the chapter's own: [{ id, name, render }]
-   (equations-advanced ch. 2: factoring by the short-multiplication formulas, and the mixed practice) */
+   (equations-advanced ch. 2: factoring by the short-multiplication formulas, and the mixed practice).
+   before: '<sub id>' (board #177) puts one ahead of that sub-chapter instead of at the end. */
 export default function SubFlow({ ch, extra = [] }) {
-  const subs = [...ch.subs, ...extra];
+  const subs = [...ch.subs.flatMap((s) => [...extra.filter((x) => x.before === s.id), s]), ...extra.filter((x) => !ch.subs.some((s) => s.id === x.before))];
   const key = `mp-new-sub-${ch.id}`;
   const [cur, setCur] = useState(() => {
     try { const v = Number(localStorage.getItem(key)); return Number.isInteger(v) && v >= 0 && v < subs.length ? v : 0; } catch (e) { return 0; }
