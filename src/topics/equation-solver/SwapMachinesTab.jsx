@@ -6,7 +6,7 @@
    at every x (12: the multiplication works on the added number too, which is the whole law). P2 subtracts,
    P3 is the other way round (א multiplies then adds 12, ב adds [ ] then multiplies → 4).
    One grid holds both machines, so the two output windows sit one under the other; the slider is under them
-   (as chapter 1's "מכונת הכלל"). On the first two exercises of a visit machine ב's window follows the typed
+   (as chapter 1's "מכונת הכלל"). On the first two exercises of a page load machine ב's window follows the typed
    number at once (the discovery); later it shows "?" until "בדיקה" (then the checked number's output).
    A win runs x once 0 → 10 and back, both outputs rolling together and equal at every step.
    It looks and talks like the chapter's own practice (src/topics/new/Engine.jsx: nw-card, nw-tag, fb err,
@@ -27,6 +27,9 @@ const BOX = { type: 'text', dir: 'ltr', autoComplete: 'off', autoCapitalize: 'of
 const AGAIN_MS = 400;   // a second "בדיקה" this soon after a wrong try, nothing changed = the same tap twice
 const RUN_WAIT = 300;   // the win's x run starts after the keypad slid away
 const RUN_STEP = 90;
+// How many exercises of this page load still get the live machine-ב window. Kept outside the component, so
+// switching to another chip and back does not hand out two more live exercises (the chip is mounted afresh).
+let liveLeft = LIVE_N;
 /** a number with a real minus sign */
 const num = (v) => (v < 0 ? `−${-v}` : String(v));
 const say = (v) => (v < 0 ? `מינוס ${-v}` : String(v));
@@ -125,6 +128,7 @@ export default function SwapMachinesTab() {
   const [round, setRound] = useState(0);
   const [running, setRunning] = useState(false); // the win's x run
   const [srWin, setSrWin] = useState(false);    // after the run the live line says it once
+  const [liveWin, setLiveWin] = useState(() => liveLeft > 0); // machine ב's window follows the typed number
   const seq = useRef(0);                        // every message is a new element (the page counts each one)
   const boxRef = useRef(null);
   const cardRef = useRef(null);
@@ -133,7 +137,6 @@ export default function SwapMachinesTab() {
   const live = useRef({});
   const runT = useRef(null);                    // the one timer of the x run
   const over = won || shown;
-  const liveWin = ex.n <= LIVE_N;
   live.current = { val };
 
   // The same tap twice on "בדיקה" (or the keypad's ✓ twice) after a wrong try: the second press is swallowed
@@ -301,6 +304,7 @@ export default function SwapMachinesTab() {
   function fresh() {
     if (runT.current) { clearTimeout(runT.current); runT.current = null; }
     const it = deck.current();
+    liveLeft = Math.max(0, liveLeft - 1); setLiveWin(liveLeft > 0);
     setEx(it); setX(it.start); setVal(''); setBad(false); setOff(false); setChecked(null);
     setMsg(null); setTries(0); setWon(false); setShown(false); setRunning(false); setSrWin(false);
     again.current = null;
