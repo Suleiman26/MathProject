@@ -332,6 +332,20 @@
    ],
    "level": "medium",
    "ref": "src/topics/equation-solver/RectTab.jsx, rect.js"
+  },
+  {
+   "id": "es-3-2-d",
+   "date": "2026-12-12",
+   "tab": "3. חוק הפילוג › תרגול נוסף › מכונות מתחלפות",
+   "href": "/topics/equation-solver?ch=3.%20%D7%97%D7%95%D7%A7%20%D7%94%D7%A4%D7%99%D7%9C%D7%95%D7%92&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=machines",
+   "type": "מכונות מתחלפות",
+   "desc": "שתי מכונות: אחת מוסיפה ואז כופלת, השנייה כופלת ואז מוסיפה. מוצאים את המספר שגורם לשתיהן להוציא את אותה תוצאה בכל x, ובודקים עם המחוון.",
+   "answer": [
+    "type-number",
+    "slider"
+   ],
+   "level": "medium",
+   "ref": "src/topics/equation-solver/SwapMachinesTab.jsx, swapMachines.js"
   }
  ]
 }
