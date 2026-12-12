@@ -293,6 +293,19 @@
    ],
    "level": "medium",
    "ref": "src/topics/equation-solver/FactorTab.jsx, factor.js"
+  },
+  {
+   "id": "es-3-1-b",
+   "date": "2026-12-12",
+   "tab": "3. חוק הפילוג › תרגול נוסף › חשבון בראש",
+   "href": "/topics/equation-solver?ch=3.%20%D7%97%D7%95%D7%A7%20%D7%94%D7%A4%D7%99%D7%9C%D7%95%D7%92&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=mental",
+   "type": "חשבון בראש",
+   "desc": "כפל בראש בעזרת חוק הפילוג: מפרקים מספר כמו 98 ל-100 − 2, ואז מחשבים 7 · 100 − 7 · 2 בשני שלבים.",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "medium",
+   "ref": "src/topics/equation-solver/MentalTab.jsx, mental.js"
   }
  ]
 }
