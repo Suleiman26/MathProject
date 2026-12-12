@@ -32,7 +32,7 @@
   html[data-page="powers-roots"] #root .poc .poc-dot { margin: 0 6px; color: var(--ink-2, #44423d); font-weight: 700; }
 
   /* a closed power: tap to open */
-  html[data-page="powers-roots"] #root .poc .poc-pow { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 48px; margin: 0; padding: 2px 12px 4px; background: var(--surface, #fff); border: 1.5px dashed var(--a-400, #2dd4bf); border-radius: 12px; box-shadow: none; color: var(--ink, #1c1b19); font: inherit; font-size: 1.5rem; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--ease-out, ease-out), box-shadow 160ms ease, border-color 160ms ease; }
+  html[data-page="powers-roots"] #root .poc .poc-pow { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 48px; margin: 0; padding: 2px 12px 4px; background: var(--surface, #fff); border: 1.5px dashed var(--a-300, #5eead4); border-radius: 12px; box-shadow: none; color: var(--ink, #1c1b19); font: inherit; font-size: 1.5rem; line-height: 1.2; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--ease-out, ease-out), box-shadow 160ms ease, border-color 160ms ease; }
   html[data-page="powers-roots"] #root .poc .poc-pow:focus-visible { outline: 2px solid var(--a-600, #0d9488); outline-offset: 2px; }
   html[data-page="powers-roots"] #root .poc .poc-pow:active { transform: scale(.96); }
   @media (hover: hover) and (pointer: fine) {
@@ -42,7 +42,7 @@
   /* an opened power: its chips in a soft pill (never broken across lines) */
   html[data-page="powers-roots"] #root .poc .poc-grp { display: inline-flex; align-items: center; padding: 3px; border: 1.5px solid var(--a-200, #99f6e4); border-radius: 12px; white-space: nowrap; transition: border-color 200ms ease; }
   html[data-page="powers-roots"] #root .poc .poc-grp.t2 { border-color: #fcd34d; }
-  html[data-page="powers-roots"] #root .poc .poc-grp.is-closed { border-color: var(--a-400, #2dd4bf); }
+  html[data-page="powers-roots"] #root .poc .poc-grp.is-closed { border-color: var(--a-500, #14b8a6); }
   html[data-page="powers-roots"] #root .poc .poc-in-dot { margin: 0 3px; font-size: .8em; font-weight: 700; color: var(--ink-2, #44423d); }
   html[data-page="powers-roots"] #root .poc .poc-f { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 30px; height: 36px; padding: 0 4px; border-radius: 8px; font-size: 1.15rem; font-weight: 700; font-variant-numeric: lining-nums; line-height: 1; }
   /* the row's first base / a second base: other colour AND other digits (never colour alone) */
