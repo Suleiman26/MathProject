@@ -23,6 +23,7 @@ const fine = () => { try { return window.matchMedia('(pointer: fine)').matches; 
 const still = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 const FADE = 240;   // ms a cancelled pair takes to vanish
 const STAGGER = 80; // ms between the pairs "הצגת הפתרון" cancels
+const LET_GO = 300; // ms after choosing a tile in which a second tap on it is ignored (a fast double tap keeps it chosen)
 
 function Steps({ steps }) {
   return (
@@ -53,6 +54,7 @@ export default function TilesTab() {
   const seq = useRef(0);                                 // every message is a new element (the page counts each one)
   const timers = useRef([]);
   const focusTo = useRef(null);
+  const chosenAt = useRef(-1e9);
   const cardRef = useRef(null);
   const boardRef = useRef(null);
   const actRef = useRef(null);
@@ -128,8 +130,8 @@ export default function TilesTab() {
     if (locked || gone.has(id)) return;
     // a yellow warning goes away on the next tile tap
     if (msg1 && msg1.kind === 'warn') setMsg1(null);
-    if (sel == null) { setSel(id); return; }
-    if (sel === id) { setSel(null); return; }
+    if (sel == null) { setSel(id); chosenAt.current = performance.now(); return; }
+    if (sel === id) { if (performance.now() - chosenAt.current >= LET_GO) setSel(null); return; }
     const a = ex.tiles[sel], b = ex.tiles[id];
     const r = tapPair(a, b, L);
     setSel(null);
@@ -238,7 +240,7 @@ export default function TilesTab() {
         <p className="nw-ask til-ask">{ASK}</p>
         <div className="til-q"><M s={ex.question} /></div>
 
-        <div className="til-board" dir="ltr" ref={boardRef} role="group" aria-label="הלוח">
+        <div key={ex.n} className="til-board" dir="ltr" ref={boardRef} role="group" aria-label="הלוח">
           {ex.terms.map((tm, g) => (
             <div key={g} className="til-grp">
               <div className="til-tiles">{ex.tiles.filter((t) => t.g === g).map(tile)}</div>
@@ -261,7 +263,7 @@ export default function TilesTab() {
           </div>
         )}
 
-        {board && board.kind === 'done' && <div className="step-card done til-strip til-ok"><Rich text={board.text} /></div>}
+        {board && board.kind === 'done' && <div className="step-card done til-strip til-ok"><span className="step-label" style={{ display: 'none' }}>{TAG}</span><Rich text={board.text} /></div>}
         {board && board.kind === 'shown' && <div className="step-card til-strip til-shown">{SHOWN1}</div>}
 
         {locked && (

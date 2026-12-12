@@ -118,7 +118,13 @@
   @media (max-width: 559px) {
     html[data-page="equation-solver"] #root .til-card { padding-inline: 12px; }
     /* !important: the engine's own margins and line height are unlayered */
-    html[data-page="equation-solver"] #root .til-card .nw-top { margin-bottom: 8px !important; }
+    html[data-page="equation-solver"] #root .til-card .nw-top { margin-bottom: 8px !important; gap: 8px !important; }
+    /* the long tag stays one line and "פתרתם N תרגילים" folds into two small lines beside it, so the first solved
+       exercise never makes the top row taller (WebKit, advisor round) */
+    html[data-page="equation-solver"] #root .til-card .nw-tag { flex: none; white-space: nowrap; }
+    html[data-page="equation-solver"] #root .til-card .nw-count {
+      flex: 0 1 auto; min-width: 0; max-width: 76px; font-size: .72rem !important; line-height: 1.15; text-align: end; color: var(--ink-2) !important;
+    }
     html[data-page="equation-solver"] #root .til-ask { line-height: 1.6 !important; }
     html[data-page="equation-solver"] #root .til-q { font-size: 1.3rem; margin-top: 2px; }
     html[data-page="equation-solver"] #root .til-board { margin-top: 8px; padding: 9px 3px 5px; row-gap: 8px; }
@@ -146,7 +152,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     html[data-page="equation-solver"] #root :is(.til-t, .til-eq, .til-in) { transition: none; }
-    html[data-page="equation-solver"] #root .til-t.is-sel { transform: none; }
+    html[data-page="equation-solver"] #root .til-t.is-sel,
+    html[data-page="equation-solver"] #root button.til-t:not(:disabled):active,
+    html[data-page="equation-solver"] #root button.til-t.is-sel:not(:disabled):active { transform: none; }
     html[data-page="equation-solver"] #root .til-t.is-go { animation: none; opacity: 0; }
   }
 }
