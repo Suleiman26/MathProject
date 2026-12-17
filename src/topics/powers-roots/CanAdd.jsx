@@ -30,6 +30,7 @@ const now = () => (typeof performance !== 'undefined' ? performance.now() : Date
 const focusQuiet = (el) => { if (el && el.isConnected) { try { el.focus({ preventScroll: true }); } catch (e) {} } };
 const GUARD = 250;       // ms after a landing in which a box tap is ignored
 const MOVE_GUARD = 400;  // ms after a landing in which a tap on a card in a box is ignored
+const AGAIN_MS = 400;    // "בדיקה" again this soon, nothing moved = the same tap twice
 const SIDES = [true, false]; // "אפשר" first: the right box in a right-to-left page
 
 /* the highest a kept element may sit: under the top bar (+12) */
@@ -93,6 +94,7 @@ export default function CanAdd() {
   const flip = useRef(null);
   const refocus = useRef(null);
   const winT = useRef(null);
+  const again = useRef(null);                   // { at, clk } of the last counted wrong check
   const top = useRef(null);
   const boxesRef = useRef(null);
   const goRef = useRef(null);
@@ -165,6 +167,24 @@ export default function CanAdd() {
     return () => clearTimeout(t);
   }, [state]);
 
+  // The same tap twice on "בדיקה" after a wrong check (nothing moved), or a second tap on "תרגיל חדש":
+  // swallowed before mp-runtime sees it (it would count one more wrong answer / play a second sound).
+  useEffect(() => {
+    const guard = (e) => {
+      const t = e.target && e.target.closest && e.target.closest('.pce-check, .pce-next');
+      if (!t || !top.current || !top.current.contains(t)) return;
+      const n = now();
+      let block;
+      if (t.classList.contains('pce-check')) {
+        const g = again.current;
+        block = !!g && n - g.at < AGAIN_MS && g.clk === clock.current;
+      } else block = n - endAt.current < MOVE_GUARD;
+      if (block) { e.stopPropagation(); e.preventDefault(); }
+    };
+    window.addEventListener('click', guard, true);
+    return () => window.removeEventListener('click', guard, true);
+  }, []);
+
   function say(kind, text) { seq.current += 1; setMsg({ kind, text, seq: seq.current }); }
 
   /* a tap on a box while a card waits: the card goes there */
@@ -205,6 +225,8 @@ export default function CanAdd() {
 
   function verify() {
     if (!open) return;
+    const g = again.current;
+    if (g && now() - g.at < AGAIN_MS && g.clk === clock.current) return;
     const r = check(cards, place.map((p) => p.b));
     setRing(null);
     if (r.kind === 'left') { say('warn', r.warn); return; }
@@ -216,6 +238,7 @@ export default function CanAdd() {
       winT.current = setTimeout(() => { setWin(true); setCount((n) => n + 1); }, 120);
       return;
     }
+    again.current = { at: now(), clk: clock.current };
     setTries((n) => n + 1);
     setRing(r.ring);
     say('err', r.err);
@@ -237,7 +260,7 @@ export default function CanAdd() {
     const nx = deck.current();
     setCards(nx); setPlace(freshPlace(nx)); setRound((n) => n + 1);
     setRing(null); setMoved([]); setMsg(null); setTries(0); setStatus('open'); setWin(false); setSaid('');
-    landAt.current = -1e9;
+    landAt.current = -1e9; again.current = null;
     // the new cards just under the top bar (never the page top)
     setTimeout(() => {
       try {
@@ -340,13 +363,13 @@ export default function CanAdd() {
       {state === 'done' && (
         <div className="banner pce-banner" ref={end}>
           <p className="pce-lesson">{TEXT.win}</p>
-          <button type="button" className="btn bp" ref={next} onClick={fresh}>{TEXT.next}</button>
+          <button type="button" className="btn bp pce-next" ref={next} onClick={fresh}>{TEXT.next}</button>
         </div>
       )}
       {state === 'shown' && (
         <div className="card pce-end" ref={end}>
           <p className="pce-lesson">{TEXT.end}</p>
-          <div className="center"><button type="button" className="btn bp" ref={next} onClick={fresh}>{TEXT.next}</button></div>
+          <div className="center"><button type="button" className="btn bp pce-next" ref={next} onClick={fresh}>{TEXT.next}</button></div>
         </div>
       )}
       {state === 'open' && (
