@@ -1,0 +1,75 @@
+/* The typed chapter-4 types of tab "תרגול נוסף" in "4. שורשים" (qtypes pr-4-1-a, pr-4-2-g, pr-4-3-b):
+   src/topics/powers-roots/RootSteps.jsx. Prefix prt- (one modifier per type: .prt--<id>). Display only, powers-roots
+   page only. The answer row is the question: fixed math, boxes, boxes under a root bar (the shared <Root row>,
+   src/styles/root.css; this file only sizes it) and a fraction of two boxes. */
+@layer page {
+  html[data-page="powers-roots"] #root .prt .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .prt .nw-m sup { font-size: .64em; line-height: 0; vertical-align: .8em; margin-inline: 1px .1em; }
+  html[data-page="powers-roots"] #root .prt .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .12em; }
+  html[data-page="powers-roots"] #root .prt .nw-fr > span { padding: 0 .2em; line-height: 1.25; }
+  html[data-page="powers-roots"] #root .prt .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: .08em; }
+  html[data-page="powers-roots"] #root .prt .nw-fr > span:last-child { padding-top: .12em; }
+  html[data-page="powers-roots"] #root .prt .nw-slot { display: inline-block; width: 1.3em; height: 1.2em; vertical-align: -.22em; margin: 0 .12em; border-radius: 9px; border: 2px dashed var(--a-300, #c4b5fd); background: var(--a-50, #f5f3ff); }
+  html[data-page="powers-roots"] #root .prt sup .nw-slot { width: 1em; height: 1em; border-radius: 6px; border-width: 1.5px; vertical-align: 0; }
+  html[data-page="powers-roots"] #root .prt :is(.nw-m, .nw-v) { color: inherit !important; }
+
+  html[data-page="powers-roots"] #root .prt-card { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .prt-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .prt-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .prt-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .prt-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .prt-label { margin-bottom: 10px; }
+
+  html[data-page="powers-roots"] #root .prt-row { display: flex; justify-content: center; align-items: center; flex-wrap: nowrap; gap: .3em; margin: 4px 0; font-size: clamp(1.45rem, 7.4vw, 2rem); line-height: 1.2; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .prt-pow { display: inline-flex; align-items: flex-start; direction: ltr; gap: 2px; }
+  html[data-page="powers-roots"] #root .prt-b { padding-top: .72em; line-height: 1.2; }
+  html[data-page="powers-roots"] #root .prt .prt-in { box-sizing: border-box; width: 56px; height: 46px; min-width: 0; min-height: 0; margin: 0; padding: 0 2px; direction: ltr; text-align: center; font-family: var(--font); font-size: 1.2rem; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums tabular-nums; border-radius: 10px; }
+  html[data-page="powers-roots"] #root .prt .prt-in.prt-wide { width: 64px; height: 50px; font-size: 1.3rem; }
+  html[data-page="powers-roots"] #root .prt .prt-in.bad { border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: prt-shake 300ms ease; }
+  html[data-page="powers-roots"] #root .prt-go { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
+  html[data-page="powers-roots"] #root .prt-go .btn { min-height: 48px; min-width: 120px; margin: 0; }
+  html[data-page="powers-roots"] #root .prt-show { background: var(--surface, #fff); border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); box-shadow: none; }
+  html[data-page="powers-roots"] #root :is(.prt-fb, .prt-warn) { margin-top: 12px; font-size: .98rem; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .prt-glue { white-space: nowrap; }
+  html[data-page="powers-roots"] #root .prt-solved { text-align: center; color: var(--ok-800, #166534); animation: prt-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .prt-solved.is-shown { color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .prt-line { margin: 6px 0; font-size: clamp(1.1rem, 5.4vw, 1.35rem); line-height: 1.6; }
+  html[data-page="powers-roots"] #root .prt-line .nw-m { white-space: normal; }
+  html[data-page="powers-roots"] #root .prt-step.prt-was-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
+
+  html[data-page="powers-roots"] #root .prt-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .prt-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .prt-end .prt-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root :is(.prt-end, .prt-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="powers-roots"] #root .prt-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .prt-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+  @keyframes prt-in { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes prt-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root :is(.prt-solved, .prt .prt-in.bad) { animation: none; } }
+  /* the answer row is the question: a soft panel, big LTR math */
+  html[data-page="powers-roots"] #root .prt-rows { margin: 2px 0 0; padding: 14px 8px; border-radius: 16px; background: var(--a-50, #f5f3ff); }
+  html[data-page="powers-roots"] #root .prt-row { align-items: center; flex-wrap: wrap; row-gap: 8px; column-gap: .28em; font-weight: 700; }
+  html[data-page="powers-roots"] #root .prt-fix { line-height: 1.3; }
+  html[data-page="powers-roots"] #root .prt .prt-in.prt-wide { width: 84px; height: 52px; font-size: 1.3rem; }
+  html[data-page="powers-roots"] #root .prt .prt-rad { font-size: 1em; }
+  html[data-page="powers-roots"] #root .prt .prt-rad > .mp-rad-b { padding: 5px 4px 2px 6px; }
+  html[data-page="powers-roots"] #root .prt .prt-rad .prt-in { width: 72px; height: 50px; font-size: 1.3rem; }
+  /* a fraction of two boxes */
+  html[data-page="powers-roots"] #root .prt-frac { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; vertical-align: middle; }
+  html[data-page="powers-roots"] #root .prt .prt-frac .prt-in { width: 60px; height: 46px; }
+  html[data-page="powers-roots"] #root .prt-bar { display: block; width: 72px; height: 2.5px; border-radius: 2px; background: currentColor; }
+  /* fractions in the question and in the lines */
+  html[data-page="powers-roots"] #root .prt .nw-fr > span { padding: 0 .25em; }
+  html[data-page="powers-roots"] #root .prt .mp-rad .nw-fr { margin: .08em .05em; }
+  html[data-page="powers-roots"] #root .prt-line .nw-fr { font-size: .92em; }
+  html[data-page="powers-roots"] #root .prt-lesson .nw-fr { font-size: .9em; }
+  html[data-page="powers-roots"] #root .prt-chain { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: .35em; row-gap: 4px; direction: ltr; }
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .prt-row { font-size: 1.35rem; }
+    html[data-page="powers-roots"] #root .prt .prt-in.prt-wide { width: 76px; }
+  }
+}
+/* a long chain inside a sentence (lesson, messages): wraps only before an "=" */
+@layer page {
+  html[data-page="powers-roots"] #root .prt .prt-glue.prt-chainx { white-space: normal; display: inline-flex; flex-wrap: wrap; column-gap: .3em; row-gap: 0; justify-content: center; max-width: 100%; vertical-align: baseline; }
+}

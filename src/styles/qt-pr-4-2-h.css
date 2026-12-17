@@ -1,0 +1,85 @@
+/* "מפושט עד הסוף?": src/topics/powers-roots/SimplestRoot.jsx. Tab "תרגול נוסף" of chapter "4. שורשים". Prefix pfd-.
+   Display only, powers-roots page only. Roots are the shared <Root> (src/styles/root.css); this file only sizes them.
+   Four toggle tiles (2 × 2), then rows "c√R = [ ]√[ ]". A revealed answer gets a green dashed outline (never the
+   "correct" fill: it was not found by the student). */
+@layer page {
+  html[data-page="powers-roots"] #root .pfd .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .pfd .nw-m sup { font-size: .64em; line-height: 0; vertical-align: .8em; margin-inline: 1px .1em; }
+  html[data-page="powers-roots"] #root .pfd :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="powers-roots"] #root .pfd-glue { white-space: nowrap; }
+
+  html[data-page="powers-roots"] #root .pfd-card { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .pfd-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .pfd-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pfd-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pfd-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pfd-label { margin-bottom: 10px; }
+
+  /* step 1: four tiles */
+  html[data-page="powers-roots"] #root .pfd-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 520px; margin: 0 auto; }
+  @media (min-width: 720px) { html[data-page="powers-roots"] #root .pfd-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 640px; } }
+  html[data-page="powers-roots"] #root .pfd-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 84px; margin: 0; padding: 14px 8px 12px;
+    font: inherit; color: var(--ink, #1c1b19); background: var(--surface, #fff); border: 2px solid var(--line, #e7e5e0); border-radius: 18px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: border-color 160ms var(--ease-out, ease-out), background-color 160ms var(--ease-out, ease-out), transform 120ms var(--ease-out, ease-out); }
+  html[data-page="powers-roots"] #root .pfd-tile:active:not(:disabled) { transform: scale(.97); }
+  html[data-page="powers-roots"] #root .pfd-tile:focus-visible { outline: 3px solid var(--a-300, #c4b5fd); outline-offset: 2px; }
+  html[data-page="powers-roots"] #root .pfd-tile:disabled { cursor: default; opacity: 1; }
+  html[data-page="powers-roots"] #root .pfd-expr { font-size: clamp(1.55rem, 7.6vw, 1.95rem); line-height: 1.3; }
+  /* the tick: an empty ring, filled when the tile is marked */
+  html[data-page="powers-roots"] #root .pfd-tick { position: absolute; top: 8px; inset-inline-start: 8px; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line-strong, #d6d3cc); background: var(--surface, #fff); transition: background-color 160ms, border-color 160ms; }
+  html[data-page="powers-roots"] #root .pfd-tick::after { content: ""; position: absolute; left: 5px; top: 1.5px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); opacity: 0; }
+  html[data-page="powers-roots"] #root .pfd-tile.is-on { border-color: var(--a-500, #8b5cf6); background: var(--a-50, #f5f3ff); }
+  html[data-page="powers-roots"] #root .pfd-tile.is-on .pfd-tick { background: var(--a-600, #7c3aed); border-color: var(--a-600, #7c3aed); }
+  html[data-page="powers-roots"] #root .pfd-tile.is-on .pfd-tick::after { opacity: 1; }
+  /* after step 1 */
+  html[data-page="powers-roots"] #root .pfd-tile.is-simple { border-color: var(--ok-500, #22c55e); background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); }
+  html[data-page="powers-roots"] #root .pfd-tile.is-simple .pfd-tick { background: var(--ok-600, #16a34a); border-color: var(--ok-600, #16a34a); }
+  html[data-page="powers-roots"] #root .pfd-tile.is-simple .pfd-tick::after { opacity: 1; }
+  html[data-page="powers-roots"] #root .pfd-tile.pfd-reveal { border-style: dashed; background: var(--surface, #fff); }
+  html[data-page="powers-roots"] #root .pfd-tile.is-todo { color: var(--ink-2, #44423d); background: var(--surface, #fff); }
+  html[data-page="powers-roots"] #root .pfd-tile.is-todo .pfd-tick { display: none; }
+  html[data-page="powers-roots"] #root .pfd-cap { font-size: .8rem; font-weight: 700; padding: 1px 10px; border-radius: 999px; background: var(--ok-100, #dcfce7); animation: pfd-in 240ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pfd-tile.is-todo .pfd-cap { background: var(--a-100, #ede9fe); color: var(--a-700, #6d28d9); }
+
+  /* buttons, messages */
+  html[data-page="powers-roots"] #root .pfd-go { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
+  html[data-page="powers-roots"] #root .pfd-go .btn { min-height: 48px; min-width: 120px; margin: 0; }
+  html[data-page="powers-roots"] #root .pfd-show { background: var(--surface, #fff); border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); box-shadow: none; }
+  html[data-page="powers-roots"] #root :is(.pfd-fb, .pfd-warn) { margin-top: 12px; font-size: .98rem; font-weight: 600; line-height: 1.75; text-align: center; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pfd-was-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
+
+  /* step 2: c√R = [ ]√[ ] */
+  html[data-page="powers-roots"] #root .pfd-step2 { margin-top: 14px; animation: pfd-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pfd-rows { display: grid; gap: 10px; justify-items: center; }
+  html[data-page="powers-roots"] #root .pfd-row { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; border-radius: 14px; background: var(--a-50, #f5f3ff);
+    font-family: var(--font); font-size: clamp(1.4rem, 7vw, 1.8rem); font-weight: 700; line-height: 1.2; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .pfd-row.is-bad { background: var(--bad-50, #fef2f2); }
+  html[data-page="powers-roots"] #root .pfd-q { margin-inline-end: 2px; }
+  html[data-page="powers-roots"] #root .pfd .pfd-in { box-sizing: border-box; flex: none; width: 54px; height: 48px; min-width: 0; min-height: 0; margin: 0; padding: 0 2px; direction: ltr; text-align: center;
+    font-family: var(--font); font-size: 1.25rem; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums tabular-nums; border-radius: 12px; }
+  html[data-page="powers-roots"] #root .pfd .pfd-in.bad { border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: pfd-shake 300ms ease; }
+  html[data-page="powers-roots"] #root .pfd .pfd-rad { font-size: 1em; }
+  html[data-page="powers-roots"] #root .pfd .pfd-rad > .mp-rad-b { padding: 5px 4px 2px 6px; }
+  html[data-page="powers-roots"] #root .pfd-done { text-align: center; color: var(--ink, #1c1b19); animation: pfd-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pfd-done.is-ok { color: var(--ok-800, #166534); }
+  html[data-page="powers-roots"] #root .pfd-line { margin: 4px 0; font-size: clamp(1.3rem, 6.4vw, 1.6rem); line-height: 1.5; }
+
+  /* the end */
+  html[data-page="powers-roots"] #root .pfd-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .pfd-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pfd-end .pfd-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root :is(.pfd-end, .pfd-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="powers-roots"] #root .pfd-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .pfd-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+  @keyframes pfd-in { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes pfd-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .pfd-row { gap: 4px; padding: 8px 6px; font-size: 1.3rem; }
+    html[data-page="powers-roots"] #root .pfd .pfd-in { width: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root :is(.pfd-cap, .pfd-step2, .pfd-done, .pfd .pfd-in.bad, .pfd-tile) { animation: none; transition: none; } }
+}
+/* after a wrong check, a row that was right keeps a calm green edge (mp-runtime leaves boxes with .ok alone) */
+@layer page {
+  html[data-page="powers-roots"] #root .pfd .pfd-in.ok { border-color: var(--ok-500, #22c55e); }
+}

@@ -39,6 +39,10 @@ import TwoBrackets from './TwoBrackets';
 import SignCoef from './SignCoef';
 import ZeroSub from './ZeroSub';
 import ThreeLetters from './ThreeLetters';
+import ExactRoots from './ExactRoots';
+import IntoRoot from './IntoRoot';
+import SimplestRoot from './SimplestRoot';
+import CoefRoots from './CoefRoots';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -100,9 +104,13 @@ export function Ch3More() {
 }
 
 const MORE4 = [
+  { id: 'pr-4-1-a', label: 'שורשים של שברים ועשרוניים', Comp: ExactRoots, group: 'א. שורשים מדויקים' },
   { id: 'pr-4-1-b', label: 'בין אילו מספרים?', Comp: BetweenRoots, group: 'א. שורשים מדויקים' },
   { id: 'pr-4-2-b', label: 'מה יצא מהשורש?', Comp: RootOut, group: 'ב. פישוט שורשים' },
+  { id: 'pr-4-2-g', label: 'מכניסים לשורש', Comp: IntoRoot, group: 'ב. פישוט שורשים' },
+  { id: 'pr-4-2-h', label: 'מפושט עד הסוף?', Comp: SimplestRoot, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-3-a', label: 'שורש של סכום', Comp: RootSum, group: 'ג. פעולות עם שורשים' },
+  { id: 'pr-4-3-b', label: 'מקדמים וריבוע', Comp: CoefRoots, group: 'ג. פעולות עם שורשים' },
 ];
 
 let lastType4 = null; // chapter 4: the chip chosen last, kept while the page is open
