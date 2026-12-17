@@ -15,6 +15,7 @@ import OpenClose from './OpenClose';
 import SplitTiles from './SplitTiles';
 import CanAdd from './CanAdd';
 import MissingExp from './MissingExp';
+import MulDiv from './MulDiv';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -38,6 +39,7 @@ const MORE2 = [
   { id: 'pr-2-1-e', label: 'מפרקים לשני גורמים', Comp: SplitTiles },
   { id: 'pr-2-1-f', label: 'אפשר לחבר מעריכים?', Comp: CanAdd },
   { id: 'pr-2-2-b', label: 'המעריך החסר', Comp: MissingExp },
+  { id: 'pr-2-2-g', label: 'כפל וחילוק יחד', Comp: MulDiv },
 ];
 
 let lastType2 = null; // chapter 2: the chip chosen last, kept while the page is open
