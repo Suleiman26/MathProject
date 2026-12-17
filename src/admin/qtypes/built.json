@@ -849,6 +849,72 @@
    ],
    "level": "mid",
    "ref": "src/topics/equation-solver/AgesTab.jsx, ages.js"
+  },
+  {
+   "id": "pr-3-1-a",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › א. כפל פשוט › כפל עם מקדמים",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-1-a",
+   "type": "כפל עם מקדמים",
+   "desc": "שני חד-איברים עם מקדמים (למשל 3x² · 4x⁵). מקלידים את המקדם ואת המעריך של המכפלה; על טעות (חיבור מקדמים, כפל מעריכים) מוצג רמז משלה.",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/CoefMul.jsx, coef-mul.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-2-g",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ב. חזקה של חזקה + כפל › שני סוגריים",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-2-g",
+   "type": "שני סוגריים",
+   "desc": "מכפלה של שתי חזקות של חזקה, כמו (x²)³ · (x⁴)². מקלידים את המעריך הסופי; תרגילים שבהם טעות נפוצה נותנת את המספר הנכון לא מופיעים.",
+   "answer": [
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/TwoBrackets.jsx, two-brackets.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-3-a",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ג. חזקה עם מקדם › מקדם שלילי",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-3-a",
+   "type": "מקדם שלילי",
+   "desc": "מינוס בתוך הסוגריים (זוגי/אי-זוגי), מחוץ להם, או גם וגם, כמו (−2x³)³ או −(2x³)². מקלידים מקדם עם סימן ומעריך.",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/SignCoef.jsx, sign-coef.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-5-c",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ה. חזקה אפס › פשטו ואז הציבו",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-5-c",
+   "type": "פשטו ואז הציבו",
+   "desc": "שני שלבים: מפשטים ביטוי עם חזקה אפס (למשל x⁴ · x⁰ ÷ x²) ומקלידים את המעריך, ואז מציבים מספר ומקלידים את הערך.",
+   "answer": [
+    "type-number",
+    "type-number"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/ZeroSub.jsx, zero-sub.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-7-g",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ז. ביטוי מעורב › שלוש אותיות",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-7-g",
+   "type": "שלוש אותיות",
+   "desc": "שבר עם שלוש אותיות, כמו (x²y)³ · z חלקי x⁴yz, שאחת מהן מתבטלת. מקלידים את המעריך של כל אות (0 לאות שנעלמת).",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/ThreeLetters.jsx, three-letters.js, PowSteps.jsx"
   }
  ]
 }
