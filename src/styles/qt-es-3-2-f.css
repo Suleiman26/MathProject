@@ -1,0 +1,80 @@
+/* "המכפיל נכנס פנימה" (qtypes es-3-2-f), chapter "3. חוק הפילוג" › "תרגול נוסף".
+   Component: src/topics/equation-solver/NegMulTab.jsx (imported there only). Prefix dst-, every rule scoped
+   to the equation-solver page. The card, tag, feedback, buttons and banner are the chapter engine's own
+   (nw-*, src/topics/new/engine-css.js); this file draws:
+     the stage: a tinted panel, the expression (the multiplier, its brackets, the current term in a soft pill)
+                with an arc from the multiplier to the current term, and the result line filling in place;
+     a step per term: a notebook block (no lifted card), its prompt and a tray of four tiles (2 × 2 on phones,
+                one row of 4 from 400px), then one line with the product (green: solved, ink: shown). */
+@layer page {
+  html[data-page="equation-solver"] #root .dst-card { --dst-bg: color-mix(in srgb, var(--a-50) 75%, #fff); }
+
+  /* ── the stage ── */
+  html[data-page="equation-solver"] #root .dst-stage { position: relative; margin-top: 14px; padding: 34px 12px 12px; border-radius: 16px; background: var(--dst-bg); direction: ltr; transition: background-color 200ms ease-out; }
+  html[data-page="equation-solver"] #root .dst-stage :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .dst-expr { display: flex; justify-content: center; align-items: center; flex-wrap: nowrap; font-size: 1.5rem; line-height: 1.25; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  html[data-page="equation-solver"] #root .dst-k { font-weight: 700; color: var(--a-700); }
+  html[data-page="equation-solver"] #root .dst-p { color: var(--ink-2); padding-inline: .04em; }
+  html[data-page="equation-solver"] #root .dst-t { padding: .06em .24em; margin-inline: .02em; border-radius: 8px; transition: background-color 200ms ease-out, color 200ms ease-out; }
+  html[data-page="equation-solver"] #root .dst-t.is-now { background: var(--a-100); }
+  html[data-page="equation-solver"] #root .dst-t.is-done { color: var(--ok-700); }
+  html[data-page="equation-solver"] #root .dst-t.is-shown { color: var(--ink); }
+
+  /* the arc: drawn in once per term */
+  html[data-page="equation-solver"] #root .dst-arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  html[data-page="equation-solver"] #root .dst-arc path { fill: none; stroke: var(--a-600); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  html[data-page="equation-solver"] #root .dst-arc-l { stroke-dasharray: 1; stroke-dashoffset: 1; animation: dst-draw 240ms cubic-bezier(.22, 1, .36, 1) forwards; }
+  html[data-page="equation-solver"] #root .dst-arc-h { opacity: 0; animation: dst-fade 120ms ease-out 200ms forwards; }
+  @keyframes dst-draw { to { stroke-dashoffset: 0; } }
+  @keyframes dst-fade { to { opacity: 1; } }
+
+  /* the result line: "=" then one slot per term */
+  html[data-page="equation-solver"] #root .dst-res { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 40px; margin-top: 8px; font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: var(--ink); white-space: nowrap; }
+  html[data-page="equation-solver"] #root .dst-eq { color: var(--ink-2); font-weight: 600; }
+  html[data-page="equation-solver"] #root .dst-slot { display: inline-block; box-sizing: border-box; width: 52px; height: 36px; border: 2px dashed var(--line-strong); border-radius: 8px; }
+  html[data-page="equation-solver"] #root .dst-slot.is-now { border-color: var(--a-500); }
+  html[data-page="equation-solver"] #root .dst-fill { color: var(--ink); animation: dst-pop 200ms cubic-bezier(.22, 1, .36, 1) both; }
+  html[data-page="equation-solver"] #root .dst-fill.is-done { color: var(--ok-700); }
+  @keyframes dst-pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* ── a step = a notebook block (the site paints every .step-card as a lifted white card, done = green card) ── */
+  html[data-page="equation-solver"] #root .dst-step,
+  html[data-page="equation-solver"] #root .dst-step.done { margin: 14px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; animation: none; }
+  html[data-page="equation-solver"] #root .dst-step + .dst-step { animation: dst-in 240ms cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes dst-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  html[data-page="equation-solver"] #root .dst-lbl { display: block; width: auto; margin: 0 0 4px; padding: 0; border-radius: 0; background: none; direction: rtl; text-align: right; font-size: .84rem; font-weight: 600; line-height: 1.3; color: var(--ink-3); }
+  html[data-page="equation-solver"] #root .dst-step.done .dst-lbl { color: var(--ok-700); }
+  html[data-page="equation-solver"] #root .dst-q { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
+
+  /* the tray: four tiles */
+  html[data-page="equation-solver"] #root .dst-tray { display: grid; grid-template-columns: repeat(4, minmax(72px, 1fr)); gap: 8px; margin-top: 10px; direction: ltr; }
+  html[data-page="equation-solver"] #root .dst-tile { display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 0; min-height: 52px; margin: 0; padding: 4px 6px; font: inherit; font-size: 1.35rem; font-weight: 700; line-height: 1; color: var(--ink); background: #fff; border: 1.5px solid var(--line-strong); border-radius: 14px; box-shadow: 0 1px 2px rgb(28 27 25 / .05); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: border-color 160ms ease-out, background-color 160ms ease-out, transform 120ms ease-out; }
+  html[data-page="equation-solver"] #root .dst-tile :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .dst-tile:active:not(:disabled) { transform: scale(.97); }
+  html[data-page="equation-solver"] #root .dst-tile:focus-visible { outline: 0; border-color: var(--a-500); box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .dst-tile.is-miss { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-700); cursor: default; opacity: 1; }
+
+  /* the product line of a finished step (green: solved; ink: shown) */
+  html[data-page="equation-solver"] #root .dst-line { margin: 0; direction: rtl; text-align: right; font-size: 1.2rem; font-weight: 700; line-height: 1.4; color: var(--ok-700); }
+  html[data-page="equation-solver"] #root .dst-line :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .dst-shown .dst-line { color: var(--ink); }
+
+  /* messages: math flows as text (a comma after it never starts the next line); the engine's rule is unlayered */
+  html[data-page="equation-solver"] #root .dst-card .fb.dst-msg { margin-top: 10px; }
+  html[data-page="equation-solver"] #root .dst-card :is(.fb, .nw-warn) .nw-m { display: inline !important; }
+  html[data-page="equation-solver"] #root .dst-fin { margin: 12px 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink-2); }
+
+  @media (max-width: 399px) {
+    html[data-page="equation-solver"] #root .dst-tray { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    html[data-page="equation-solver"] #root .dst-stage { padding: 32px 8px 8px; }
+  }
+  @media (max-width: 359px) {
+    html[data-page="equation-solver"] #root .dst-expr { font-size: 1.35rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root .dst-arc-l { animation: none; stroke-dashoffset: 0; }
+    html[data-page="equation-solver"] #root .dst-arc-h { animation: none; opacity: 1; }
+    html[data-page="equation-solver"] #root :is(.dst-fill, .dst-step + .dst-step) { animation: none; }
+    html[data-page="equation-solver"] #root .dst-tile { transition: none; }
+  }
+}
