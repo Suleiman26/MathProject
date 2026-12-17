@@ -1,0 +1,6 @@
+/* "הסתברות מטבלת סקר" (qtypes st-3-1-g): src/topics/statistics/SurveyProb.jsx. Prefix ssp-. Statistics page only.
+   The survey table is the module's own table drawing; here it only gets its spacing. */
+@layer page {
+  html[data-page="statistics"] #root .ssp-table { margin: 0 0 12px; display: flex; justify-content: center; }
+  html[data-page="statistics"] #root .ssp-table > * { margin-block: 0; }
+}

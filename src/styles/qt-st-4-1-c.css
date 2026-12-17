@@ -1,0 +1,20 @@
+/* "איזה סכום סביר יותר?" (qtypes st-4-1-c): src/topics/statistics/DiceSums.jsx. Prefix sds-. Statistics page only.
+   The 6 × 6 table of sums (left to right, like the chapter's own table); after step 2 the cells of the first sum
+   turn orange (accent), the second violet, the rest fade. Fits 320px (7 columns of ≥ 36px). */
+@layer page {
+  html[data-page="statistics"] #root .sds-wrap { margin: 12px 0 0; }
+  html[data-page="statistics"] #root .sds-table { width: 100%; max-width: 380px; margin: 0 auto; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  html[data-page="statistics"] #root .sds-table :is(th, td) { height: 36px; padding: 0; text-align: center; border-radius: 8px; font-weight: 700; font-size: 1rem; }
+  html[data-page="statistics"] #root .sds-table th { background: var(--surface-3, #f2f1ee); color: var(--ink-3, #8a877f); font-weight: 800; }
+  html[data-page="statistics"] #root .sds-table th.sds-corner { background: transparent; color: var(--ink-2, #44423d); }
+  html[data-page="statistics"] #root .sds-cell { background: var(--surface, #fff); border: 1px solid var(--line, #e7e5e0); color: var(--ink, #1c1b19); transition: background-color 300ms ease, color 300ms ease, opacity 300ms ease; }
+  html[data-page="statistics"] #root .sds-cell.is-a { background: var(--a-500, #f97316); border-color: transparent; color: #fff; }
+  html[data-page="statistics"] #root .sds-cell.is-b { background: #7c3aed; border-color: transparent; color: #fff; }
+  html[data-page="statistics"] #root .sds-cell.is-dim { opacity: .45; }
+  html[data-page="statistics"] #root .sds-keys { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; font-weight: 700; color: var(--ink-2, #44423d); }
+  html[data-page="statistics"] #root .sds-keys li { display: inline-flex; align-items: center; gap: 6px; }
+  html[data-page="statistics"] #root .sds-keys i { width: 12px; height: 12px; border-radius: 4px; }
+  html[data-page="statistics"] #root .sds-keys .is-a i { background: var(--a-500, #f97316); }
+  html[data-page="statistics"] #root .sds-keys .is-b i { background: #7c3aed; }
+  html[data-page="statistics"] #root .sds .srn-numwrap .stn-step { margin-top: 12px; }
+}

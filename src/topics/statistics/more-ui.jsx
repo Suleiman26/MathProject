@@ -9,6 +9,8 @@
      (onEnd('shown'), nothing sent). Double taps: "בדיקה" again within 400ms with the same values after a wrong try
      = the same try; "הצגת התשובה" ignores taps for 400ms after it appears (window capture listener: mp-runtime
      listens on the document in the capture phase). Held Enter = one check.
+   A row with `frac: true` (qtypes st-3-1-g, st-3-1-c, st-4-1-c) is a stacked fraction: two boxes (numerator over
+   denominator, one bar); its value in `vals` is [n, d] (num-check.js checkMixed reads it).
    Styles: src/styles/qt-st-num.css (classes stn-*). */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-st-num.css';
@@ -82,7 +84,7 @@ const BOX = { type: 'text', dir: 'ltr', autoComplete: 'off', autoCapitalize: 'of
 
 /** rows: [{ name, unit }]; check(vals) → { empty } | { missing, note } | { ok: [bool], msgs: [text] } */
 export function NumStep({ label, rows, check, solved, onEnd, texts }) {
-  const [vals, setVals] = useState(() => rows.map(() => ''));
+  const [vals, setVals] = useState(() => rows.map((r) => (r.frac ? ['', ''] : '')));
   const [oks, setOks] = useState(() => rows.map(() => false));
   const [bad, setBad] = useState(() => rows.map(() => false));
   const [msg, setMsg] = useState(null);         // { kind: 'err' | 'warn', lines, seq }
@@ -97,7 +99,8 @@ export function NumStep({ label, rows, check, solved, onEnd, texts }) {
   const goRef = useRef(null);
   const msgRef = useRef(null);
   const ins = useRef([]);
-  live.current = vals.join('|');
+  const dens = useRef([]); // the denominator box of a fraction row
+  live.current = vals.map((v) => (Array.isArray(v) ? v.join('/') : v)).join('|');
 
   useEffect(() => {
     const guard = (e) => {
@@ -142,13 +145,16 @@ export function NumStep({ label, rows, check, solved, onEnd, texts }) {
     if (tries + 1 === 3) showAt.current = now();
     setTries((n) => n + 1);
     // the same wrong value again: the shake plays again
-    r.ok.forEach((x, i) => { const el = ins.current[i]; if (!x && el && bad[i]) { el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); } });
+    r.ok.forEach((x, i) => {
+      if (x || !bad[i]) return;
+      [ins.current[i], rows[i].frac && dens.current[i]].forEach((el) => { if (el) { el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad'); } });
+    });
     setBad(r.ok.map((x) => !x));
     say('err', r.msgs);
     if (fine()) focusQuiet(ins.current[r.ok.findIndex((x) => !x)], true);
   }
-  function edit(i, v) {
-    setVals((vs) => vs.map((o, k) => (k === i ? v : o)));
+  function edit(i, v, part) {
+    setVals((vs) => vs.map((o, k) => (k !== i ? o : part == null ? v : o.map((x, j) => (j === part ? v : x)))));
     setBad((b) => b.map((o, k) => (k === i ? false : o)));
     if (msg && msg.kind === 'warn') setMsg(null);
   }
@@ -165,6 +171,22 @@ export function NumStep({ label, rows, check, solved, onEnd, texts }) {
         <div className="stn-ask" data-kp-scope="" ref={ask}>
           <div className="stn-rows">
             {rows.map((row, i) => (
+              row.frac ? (
+                <label className={`stn-row stn-row--fr${oks[i] ? ' is-ok' : ''}`} key={i}>
+                  <span className="stn-name">{row.name}</span>
+                  <span className="stn-frac" dir="ltr">
+                    {[0, 1].map((k) => (
+                      <input
+                        {...BOX} key={k} ref={(el) => { (k ? dens : ins).current[i] = el; }} value={vals[i][k]} maxLength={4} readOnly={oks[i]}
+                        className={`stn-in stn-in--fr${oks[i] ? ' ok' : ''}${bad[i] ? ' bad' : ''}`}
+                        onChange={(x) => edit(i, x.target.value, k)}
+                        onKeyDown={(x) => { if (x.key === 'Enter') { x.preventDefault(); if (!x.repeat) verify(); } }}
+                        aria-label={`${row.name}: ${k ? 'מכנה' : 'מונה'}`} data-kp-mode="num"
+                      />
+                    )).reduce((a, el) => (a.length ? [...a, <span className="stn-bar" aria-hidden="true" key="bar" />, el] : [el]), [])}
+                  </span>
+                </label>
+              ) : (
               <label className={`stn-row${oks[i] ? ' is-ok' : ''}`} key={i}>
                 <span className="stn-name">{row.name}</span>
                 <input
@@ -176,6 +198,7 @@ export function NumStep({ label, rows, check, solved, onEnd, texts }) {
                 />
                 {row.unit ? <span className="stn-unit">{row.unit}</span> : <span className="stn-unit" aria-hidden="true" />}
               </label>
+              )
             ))}
           </div>
           <div className={`stn-go${tries >= 3 ? ' has-show' : ''}`} ref={goRef}>

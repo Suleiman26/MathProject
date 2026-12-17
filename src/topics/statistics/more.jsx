@@ -4,12 +4,19 @@
    is not a display patch: ./Topic.jsx passes `more={{ central: CentralMore }}` to ModuleApp, and the engine adds a
    "תרגול נוסף" step at the end of the chapter's sub-chapter track (src/topics/new/Engine.jsx).
    GROUPED by the chapter's own sub-chapters (`group` = the name on its track: הקדמה, שכיח, ממוצע, חציון, טווח).
-   A new type = one more entry in MORE_CENTRAL. */
+   A new type = one more entry in MORE_CENTRAL.
+   Chapters 1, 3, 4 (qtypes batch stats-b): MORE_FREQ / MORE_PROB / MORE_PROB2, no `group` (those chapters have no
+   sub-chapters); their types share the frame ./more-run.jsx. */
 import React, { useState } from 'react';
 import MoreTab from '@/components/MoreTab';
 import MeanTF from './MeanTF';
 import BossPay from './BossPay';
 import PlusAll from './PlusAll';
+import PartWhole from './PartWhole';
+import SurveyProb from './SurveyProb';
+import BuildBag from './BuildBag';
+import HalfHalf from './HalfHalf';
+import DiceSums from './DiceSums';
 
 const MORE_CENTRAL = [
   { id: 'st-2-3-g', label: 'נכון או לא נכון על ממוצע', Comp: MeanTF, group: 'ממוצע' },
@@ -24,3 +31,27 @@ export function CentralMore() {
   const pick = (id) => { lastType = id; setType(id); };
   return <MoreTab types={MORE_CENTRAL} active={type} onPick={pick} />;
 }
+
+const MORE_FREQ = [
+  { id: 'st-1-1-g', label: 'מהחלק לשלם', Comp: PartWhole },
+];
+const MORE_PROB = [
+  { id: 'st-3-1-g', label: 'הסתברות מטבלת סקר', Comp: SurveyProb },
+  { id: 'st-3-1-b', label: 'בנו את השקית', Comp: BuildBag },
+  { id: 'st-3-1-c', label: 'חצי-חצי של יוסי', Comp: HalfHalf },
+];
+const MORE_PROB2 = [
+  { id: 'st-4-1-c', label: 'איזה סכום סביר יותר?', Comp: DiceSums },
+];
+/* one chapter's tab: the chip chosen last is kept while the page is open */
+function moreOf(types) {
+  let last = null;
+  return function ChapterMore() {
+    const [type, setType] = useState(() => last || types[0].id);
+    const pick = (id) => { last = id; setType(id); };
+    return <MoreTab types={types} active={type} onPick={pick} />;
+  };
+}
+export const FreqMore = moreOf(MORE_FREQ);
+export const ProbMore = moreOf(MORE_PROB);
+export const Prob2More = moreOf(MORE_PROB2);

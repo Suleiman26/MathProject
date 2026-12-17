@@ -1,7 +1,8 @@
 /* The number step shared by the statistics "תרגול נוסף" types st-2-4-b and st-2-5-b:
    src/topics/statistics/more-ui.jsx NumStep. Prefix stn-. Display only, statistics page only.
    Phone: one row per box (name, box, unit) in one aligned column. Wide: the boxes side by side.
-   Box colours only through .stn-in.ok / .stn-in.bad (mp-runtime leaves boxes with those classes alone). */
+   Box colours only through .stn-in.ok / .stn-in.bad (mp-runtime leaves boxes with those classes alone).
+   Fraction rows (.stn-row--fr, st-3-1-g / st-3-1-c / st-4-1-c): the name, then numerator over a bar over denominator. */
 @layer page {
   html[data-page="statistics"] #root .stn-glue { white-space: nowrap; }
   html[data-page="statistics"] #root :is(.stn-step, .stn-fb) :is(.nw-m, .nw-v) { color: inherit !important; }
@@ -21,9 +22,16 @@
   html[data-page="statistics"] #root .stn-solved { animation: stn-in 280ms var(--ease-out, ease-out) both; }
   html[data-page="statistics"] #root .stn-solved p { margin: 0 0 6px; line-height: 1.75; }
   html[data-page="statistics"] #root .stn-tick { float: inline-start; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-inline-end: 8px; border-radius: 999px; background: var(--ok-100, #dcfce7); color: var(--ok-800, #166534); font-weight: 800; font-size: .85rem; }
+  html[data-page="statistics"] #root .stn-row--fr { grid-template-columns: minmax(4.5em, 9.5em) auto; gap: 14px; }
+  html[data-page="statistics"] #root .stn-row--fr .stn-name { line-height: 1.4; text-wrap: balance; }
+  html[data-page="statistics"] #root .stn-frac { display: inline-grid; grid-template-rows: auto 3px auto; justify-items: center; gap: 5px; }
+  html[data-page="statistics"] #root .stn-in.stn-in--fr { width: 78px; height: 46px; font-size: 1.15rem; }
+  html[data-page="statistics"] #root .stn-bar { width: 92px; height: 3px; border-radius: 2px; background: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .stn-row--fr.is-ok .stn-bar { background: var(--ok-600, #16a34a); }
   @media (min-width: 640px) {
     html[data-page="statistics"] #root .stn-rows { grid-auto-flow: column; grid-auto-columns: max-content; gap: 10px 22px; }
     html[data-page="statistics"] #root .stn-row { grid-template-columns: auto 112px auto; gap: 8px; }
+    html[data-page="statistics"] #root .stn-row--fr { grid-template-columns: auto auto; gap: 12px; }
   }
   @keyframes stn-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
   @keyframes stn-in { from { opacity: 0; transform: translateY(4px); } }

@@ -35,3 +35,36 @@ export function checkBoxes(answers, vals, msgFor, names) {
   const ok = nums.map((v, i) => same(v, answers[i]));
   return { ok, msgs: ok.map((x, i) => (x ? null : msgFor(i, nums[i]))).filter(Boolean) };
 }
+
+/* ── fractions (qtypes st-3-1-g, st-3-1-c, st-4-1-c: a NumStep row with `frac: true` gives [numerator, denominator]) ── */
+const whole = (s) => { const v = readNum(s); return v !== null && Number.isInteger(v) ? v : null; };
+/** [n, d] typed → { n, d } (whole numbers, d ≠ 0), or null */
+export function readFrac(v) {
+  if (!Array.isArray(v)) return null;
+  const n = whole(v[0]), d = whole(v[1]);
+  return n === null || d === null || d === 0 ? null : { n, d };
+}
+/** f (from readFrac) equals n/d exactly: cross multiplication of whole numbers, no floats */
+export const sameQ = (f, n, d) => !!f && f.n * d === n * f.d;
+const blankBox = (v) => (Array.isArray(v) ? v.every((x) => !String(x || '').trim()) : !String(v || '').trim());
+const partBlank = (v) => (Array.isArray(v) ? v.some((x) => !String(x || '').trim()) : !String(v || '').trim());
+
+/**
+ * Like checkBoxes, for rows of numbers AND fractions. answers[i]: a number, or [n, d] for a fraction row.
+ * names[i]: the box's full name for the notes (e.g. 'ההסתברות לכדורסל'). msgFor(i, v, all) → the message for a
+ * wrong box (v = a number, or { n, d }; all = every box read). Returns { empty } | { missing, note } | { ok, msgs }.
+ */
+export function checkMixed(answers, vals, msgFor, names) {
+  if (vals.every(blankBox)) return { empty: true };
+  const read = vals.map((v, i) => (Array.isArray(answers[i]) ? readFrac(v) : readNum(v)));
+  const missing = read.map((v, i) => (v === null ? i : -1)).filter((i) => i >= 0);
+  if (missing.length) {
+    const list = missing.map((i) => names[i]);
+    const what = list.length < 2 ? list[0] : `${list.slice(0, -1).join(', ')} ו${list[list.length - 1]}`;
+    if (missing.every((i) => partBlank(vals[i]))) return { missing, note: `השלימו גם את ${what}.` };
+    const fr = missing.some((i) => Array.isArray(answers[i]));
+    return { missing, note: fr ? `בתיבות של ${what} כתבו מספרים שלמים (המכנה לא [[0]]).` : `בתיבה של ${what} כתבו מספר בלבד.` };
+  }
+  const ok = read.map((v, i) => (Array.isArray(answers[i]) ? sameQ(v, answers[i][0], answers[i][1]) : same(v, answers[i])));
+  return { ok, read, msgs: ok.map((x, i) => (x ? null : msgFor(i, read[i], read))).filter(Boolean) };
+}

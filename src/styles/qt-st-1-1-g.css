@@ -1,0 +1,22 @@
+/* "מהחלק לשלם" (qtypes st-1-1-g): src/topics/statistics/PartWhole.jsx. Prefix spw-. Statistics page only.
+   The 100% strip: A's part in the accent colour, B's part (after solving) in violet, the rest a soft hatch. */
+@layer page {
+  html[data-page="statistics"] #root .spw-strip { margin: 0 0 14px; }
+  html[data-page="statistics"] #root .spw-bar { display: flex; height: 22px; border-radius: 999px; overflow: hidden; background: repeating-linear-gradient(135deg, var(--surface-3, #f2f1ee) 0 7px, var(--surface-2, #f7f6f3) 7px 14px); border: 1px solid var(--line, #e7e5e0); }
+  html[data-page="statistics"] #root .spw-seg { display: block; height: 100%; transition: inline-size 600ms var(--ease-out, ease-out); }
+  html[data-page="statistics"] #root .spw-seg.is-a { background: var(--a-500, #f97316); }
+  html[data-page="statistics"] #root .spw-seg.is-b { background: #7c3aed; }
+  html[data-page="statistics"] #root .spw-keys { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .95rem; font-weight: 600; color: var(--ink-2, #44423d); }
+  html[data-page="statistics"] #root .spw-key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  html[data-page="statistics"] #root .spw-key i { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+  html[data-page="statistics"] #root .spw-key.is-a i { background: var(--a-500, #f97316); }
+  html[data-page="statistics"] #root .spw-key.is-b i { background: #7c3aed; }
+  html[data-page="statistics"] #root .spw-key.is-all { color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .spw-q { display: inline-grid; place-items: center; min-width: 1.6em; padding: 0 4px; border-radius: 6px; background: var(--surface-3, #f2f1ee); color: var(--ink-3, #8a877f); font-weight: 800; }
+  html[data-page="statistics"] #root .spw .stn-row { grid-template-columns: minmax(4.2em, 6.5em) 112px 1.6em; }
+  html[data-page="statistics"] #root .spw .stn-name { overflow-wrap: anywhere; line-height: 1.3; }
+  @media (min-width: 640px) {
+    html[data-page="statistics"] #root .spw .stn-row { grid-template-columns: auto 112px auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root .spw-seg { transition: none; } }
+}
