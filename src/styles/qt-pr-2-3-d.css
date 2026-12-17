@@ -1,0 +1,19 @@
+/* "מלבן של גורמים" (qtypes pr-2-3-d): src/topics/powers-roots/FactorGrid.jsx (+ the kit qt-pr-2-kit.css).
+   Prefix pfg-. The figure: r rows × a tiles; the tile size follows the figure's own width (container units), so
+   12 × 12 fits a 320px phone. Bracket labels sit outside the brackets, never on a line. Powers-roots page only. */
+@layer page {
+  html[data-page="powers-roots"] #root .pfg-fig { container-type: inline-size; margin: 4px 0 2px; padding: 12px 6px; border-radius: 14px; background: color-mix(in srgb, var(--a-50) 70%, var(--surface)); }
+  html[data-page="powers-roots"] #root .pfg-wrap { --t: min(20px, calc((100cqw - 30px - 11 * 2px) / 12)); display: grid; grid-template-columns: 24px auto; grid-template-rows: 26px auto; justify-content: center; column-gap: 6px; row-gap: 4px; min-height: calc(12 * var(--t) + 11 * 2px + 30px); align-content: center; }
+  html[data-page="powers-roots"] #root .pfg-corner { grid-area: 1 / 1; }
+  html[data-page="powers-roots"] #root .pfg-topb { grid-area: 1 / 2; position: relative; border: 2px solid var(--a-600); border-bottom: 0; border-radius: 6px 6px 0 0; height: 8px; align-self: end; }
+  html[data-page="powers-roots"] #root .pfg-topb span { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font-weight: 800; font-size: .95rem; color: var(--a-800); line-height: 1.2; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .pfg-sideb { grid-area: 2 / 1; position: relative; justify-self: end; width: 8px; border: 2px solid var(--a-600); border-inline-end: 0; border-radius: 6px 0 0 6px; height: calc(var(--r) * var(--t) + (var(--r) - 1) * 2px); }
+  html[data-page="powers-roots"] #root .pfg-sideb span { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-weight: 800; font-size: .95rem; color: var(--a-800); line-height: 1.2; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .pfg-grid { grid-area: 2 / 2; display: grid; gap: 2px; align-content: start; }
+  html[data-page="powers-roots"] #root .pfg-row { display: grid; grid-template-columns: repeat(var(--a), var(--t)); gap: 2px; }
+  html[data-page="powers-roots"] #root .pfg-t { width: var(--t); height: var(--t); display: grid; place-items: center; border-radius: max(3px, calc(var(--t) * .22)); background: var(--a-600); color: #fff; font-weight: 800; font-size: calc(var(--t) * .58); line-height: 1; font-variant-numeric: lining-nums; transition: background-color 260ms ease; }
+  html[data-page="powers-roots"] #root .pfg-row.is-odd .pfg-t { background: var(--a-500); }
+  html[data-page="powers-roots"] #root .pfg-fig.is-done .pfg-t { background: var(--ok-600); }
+  html[data-page="powers-roots"] #root .pfg-fig.is-done .pfg-row.is-odd .pfg-t { background: var(--ok-500); }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .pfg-t { transition: none; } }
+}

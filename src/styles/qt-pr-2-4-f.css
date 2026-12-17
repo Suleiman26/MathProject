@@ -1,0 +1,27 @@
+/* "כמה אפסים בסוף?" (qtypes pr-2-4-f): src/topics/powers-roots/TenZeros.jsx (+ the kit qt-pr-2-kit.css).
+   Prefix ptz-. The figure: columns of 2 over 5; a joined pair is one capsule with "10" under it. The live number's
+   trailing zeros take the accent colour. Powers-roots page only. */
+@layer page {
+  html[data-page="powers-roots"] #root .ptz-conds { margin: -4px 0 14px; padding: 0; list-style: none; counter-reset: ptz; display: grid; gap: 6px; }
+  html[data-page="powers-roots"] #root .ptz-conds li { counter-increment: ptz; display: flex; align-items: baseline; gap: 10px; font-size: 1.08rem; font-weight: 700; color: var(--ink); line-height: 1.5; }
+  html[data-page="powers-roots"] #root .ptz-conds li::before { content: counter(ptz); flex: none; width: 26px; height: 26px; display: inline-grid; place-items: center; border-radius: 50%; background: var(--a-100); color: var(--a-800); font-size: .85rem; font-weight: 800; transform: translateY(-1px); }
+  html[data-page="powers-roots"] #root .ptz-ask { margin-bottom: 8px; }
+
+  html[data-page="powers-roots"] #root .ptz-fig { container-type: inline-size; margin: 4px 0 2px; padding: 12px 6px 8px; border-radius: 14px; background: color-mix(in srgb, var(--a-50) 70%, var(--surface)); }
+  html[data-page="powers-roots"] #root .ptz-cols { --t: min(30px, calc((100cqw - 8 * 5px) / 9)); display: flex; justify-content: center; gap: 5px; min-height: calc(2 * var(--t) + 34px); }
+  html[data-page="powers-roots"] #root .ptz-col { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px 0 0; border-radius: 10px; width: calc(var(--t) + 6px); }
+  html[data-page="powers-roots"] #root .ptz-col.is-pair { background: var(--surface); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--a-500) 55%, transparent); }
+  html[data-page="powers-roots"] #root .ptz-t { width: var(--t); height: var(--t); display: grid; place-items: center; border-radius: 8px; font-weight: 800; font-size: calc(var(--t) * .55); font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .ptz-two { background: var(--a-600); color: #fff; }
+  html[data-page="powers-roots"] #root .ptz-five { background: var(--warn-500); color: #fff; }
+  html[data-page="powers-roots"] #root .ptz-t.is-none { background: transparent; }
+  html[data-page="powers-roots"] #root .ptz-ten { min-height: 22px; font-size: .78rem; font-weight: 800; color: var(--a-800); line-height: 22px; }
+  html[data-page="powers-roots"] #root .ptz-fig.is-done .ptz-col.is-pair { box-shadow: inset 0 0 0 1.5px var(--ok-500); }
+  html[data-page="powers-roots"] #root .ptz-fig.is-done .ptz-ten { color: var(--ok-700); }
+
+  html[data-page="powers-roots"] #root .ptz-read { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: 0 .35em; }
+  html[data-page="powers-roots"] #root .ptz-eq { font-weight: 700; }
+  html[data-page="powers-roots"] #root .ptz-num { direction: ltr; unicode-bidi: isolate; font-weight: 800; letter-spacing: .02em; font-variant-numeric: lining-nums tabular-nums; }
+  html[data-page="powers-roots"] #root .ptz-z { color: var(--a-600); }
+  html[data-page="powers-roots"] #root .pk-step-card.done .ptz-z { color: var(--ok-600); }
+}

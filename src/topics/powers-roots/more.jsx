@@ -59,6 +59,10 @@ import TwoLetDiv from './TwoLetDiv';
 import ZeroEnd from './ZeroEnd';
 import WhichWrite from './WhichWrite';
 import ThreeSubs from './ThreeSubs';
+import SameQuot from './SameQuot';
+import FactorGrid from './FactorGrid';
+import TenZeros from './TenZeros';
+import PowLine from './PowLine';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -88,16 +92,20 @@ const MORE2 = [
   { id: 'pr-2-1-f', label: 'אפשר לחבר מעריכים?', Comp: CanAdd, group: '1. כפל חזקות' },
   { id: 'pr-2-2-b', label: 'המעריך החסר', Comp: MissingExp, group: '2. חילוק חזקות' },
   { id: 'pr-2-2-g', label: 'כפל וחילוק יחד', Comp: MulDiv, group: '2. חילוק חזקות' },
+  { id: 'pr-2-2-e', label: 'אותה מנה, שלוש דרכים', Comp: SameQuot, group: '2. חילוק חזקות' },
   { id: 'pr-2-3-a', label: 'מי גדולה יותר?', Comp: BiggerPower, group: '3. חזקה של חזקה' },
   { id: 'pr-2-3-g', label: 'כופלים או מחברים?', Comp: PowOrMul, group: '3. חזקה של חזקה' },
+  { id: 'pr-2-3-d', label: 'מלבן של גורמים', Comp: FactorGrid, group: '3. חזקה של חזקה' },
   { id: 'pr-2-4-a', label: 'חשבון מהיר הפוך', Comp: QuickJoin, group: '4. חזקה של מכפלה' },
   { id: 'pr-2-4-b', label: 'שבר וסימן מינוס', Comp: FracSign, group: '4. חזקה של מכפלה' },
   { id: 'pr-2-4-c', label: 'מכפלה כן, סכום לא', Comp: ProdNotSum, group: '4. חזקה של מכפלה' },
+  { id: 'pr-2-4-f', label: 'כמה אפסים בסוף?', Comp: TenZeros, group: '4. חזקה של מכפלה' },
   { id: 'pr-2-5-g', label: 'אפס בתוך תרגיל', Comp: ZeroInside, group: '5. חזקה אפס' },
   { id: 'pr-2-5-h', label: 'איזה מעריך חסר?', Comp: ZeroExp, group: '5. חזקה אפס' },
   { id: 'pr-2-6-b', label: 'שבר בחזקה שלילית', Comp: FracNeg, group: '6. חזקה שלילית' },
   { id: 'pr-2-6-c', label: 'מינוס במעריך או בבסיס?', Comp: MinusWhere, group: '6. חזקה שלילית' },
   { id: 'pr-2-6-g', label: 'עשרוני כחזקה של 10', Comp: DecTen, group: '6. חזקה שלילית' },
+  { id: 'pr-2-6-d', label: 'חזקות על הציר', Comp: PowLine, group: '6. חזקה שלילית' },
 ];
 
 let lastType2 = null; // chapter 2: the chip chosen last, kept while the page is open

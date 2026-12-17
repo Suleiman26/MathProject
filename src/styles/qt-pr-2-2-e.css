@@ -1,0 +1,18 @@
+/* "אותה מנה, שלוש דרכים" (qtypes pr-2-2-e): src/topics/powers-roots/SameQuot.jsx (+ the kit qt-pr-2-kit.css).
+   Prefix psq-. The figure: n tiles over m tiles; the common ones fade and are struck. Powers-roots page only. */
+@layer page {
+  html[data-page="powers-roots"] #root .psq-fig { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px auto 2px; padding: 12px 6px; border-radius: 14px; background: color-mix(in srgb, var(--a-50) 70%, var(--surface)); }
+  html[data-page="powers-roots"] #root .psq-row { display: flex; justify-content: center; gap: 3px; min-height: 30px; width: 100%; }
+  html[data-page="powers-roots"] #root .psq-t { flex: 0 0 auto; width: min(26px, calc((100vw - 140px) / 10)); max-width: 26px; height: 30px; display: grid; place-items: center; border-radius: 7px; background: var(--surface); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--a-500) 45%, transparent); color: var(--a-800); font-weight: 800; font-size: .95rem; font-variant-numeric: lining-nums; position: relative; transition: opacity 260ms var(--ease-out), background-color 260ms ease, color 260ms ease; }
+  html[data-page="powers-roots"] #root .psq-fig.is-wide .psq-t { font-size: .72rem; letter-spacing: -.02em; }
+  html[data-page="powers-roots"] #root .psq-t.is-gone { opacity: .38; background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .psq-t.is-gone::after { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; border-top: 2px solid var(--ink-3); transform: rotate(-35deg); }
+  html[data-page="powers-roots"] #root .psq-up .psq-t:not(.is-gone) { background: var(--a-600); color: #fff; box-shadow: none; }
+  html[data-page="powers-roots"] #root .psq-bar { width: min(100%, 300px); height: 0; border-top: 2.5px solid var(--ink); border-radius: 2px; }
+  html[data-page="powers-roots"] #root .psq-fig.is-done .psq-up .psq-t:not(.is-gone) { background: var(--ok-600); }
+  @media (min-width: 640px) {
+    html[data-page="powers-roots"] #root .psq-t { width: 30px; max-width: 30px; height: 34px; font-size: 1.05rem; }
+    html[data-page="powers-roots"] #root .psq-fig.is-wide .psq-t { font-size: .85rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .psq-t { transition: none; } }
+}
