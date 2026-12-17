@@ -77,10 +77,10 @@ test('texts: math right, clean', () => {
     const it = d();
     assert.notEqual(it.place, prev, 'no place twice in a row');
     prev = it.place;
-    const ml = meanLine(it).replace(/,(?=\d{3})/g, '');
+    const ml = meanLine(it).replace(/,(?=\d{3})/g, '').replace(/\u00a0/g, ' ');
     const m = /\[\[(\d+) : (\d+) = (\d+)\]\]/.exec(ml);
     assert.ok(m && Number(m[1]) / Number(m[2]) === Number(m[3]), ml);
-    const dl = medianLine(it).replace(/,(?=\d{3})/g, '');
+    const dl = medianLine(it).replace(/,(?=\d{3})/g, '').replace(/\u00a0/g, ' ');
     const e = /\(\s*(\d+) \+ (\d+)\) : 2 = ([\d.]+)/.exec(dl);
     if (it.n % 2 === 0) assert.ok(e && (Number(e[1]) + Number(e[2])) / 2 === Number(e[3]) && Number(e[3]) === it.median, dl);
     else assert.ok(dl.includes(`[[${it.median}]]`), dl);

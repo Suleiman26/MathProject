@@ -94,10 +94,10 @@ export function msgFor(it, i, v) {
 export const check = (it, vals) => checkBoxes([it.mean, it.median], vals, (i, v) => msgFor(it, i, v), NAMES_OF_BOXES);
 
 export const story = (it) => `${it.place.at} עובדים ${N(it.n)} אנשים. אלה המשכורות שלהם בחודש אחד, בשקלים:`;
-export const meanLine = (it) => `ממוצע: סכום המשכורות חלקי ${N(it.n)}, [[${th(it.sum)} : ${it.n} = ${th(it.mean)}]].`;
+export const meanLine = (it) => `ממוצע: סכום המשכורות חלקי ${N(it.n)}, [[${`${th(it.sum)} : ${it.n} = ${th(it.mean)}`.replace(/ /g, '\u00a0')}]]`;
 export const medianLine = (it) => (it.n % 2
   ? `חציון: המשכורת במקום ה-${N((it.n + 1) / 2)}, ${N(it.median)}.`
-  : `חציון: הממוצע של שתי האמצעיות, [[(${th(it.sorted[it.n / 2 - 1])} + ${th(it.sorted[it.n / 2])}) : 2 = ${th(it.median)}]].`);
+  : `חציון: הממוצע של שתי האמצעיות, [[${`(${th(it.sorted[it.n / 2 - 1])} + ${th(it.sorted[it.n / 2])}) : 2 = ${th(it.median)}`.replace(/ /g, '\u00a0')}]]`);
 /** the middle places of the sorted list (to mark them) */
 export const middle = (n) => (n % 2 ? [(n - 1) / 2] : [n / 2 - 1, n / 2]);
 
