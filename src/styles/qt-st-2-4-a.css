@@ -1,0 +1,18 @@
+/* "חציון מטבלת שכיחויות" (qtypes st-2-4-a): src/topics/statistics/FreqMedian.jsx. Prefix sft-. Statistics page only.
+   A vertical frequency table (value | frequency, + "מקומות" after step 2), the middle row(s) in a soft accent and
+   in the accent once the median is found; wide name column for the two-box step ("האמצעי הראשון"). */
+@layer page {
+  html[data-page="statistics"] #root .sft :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .sft .stn-row { grid-template-columns: auto 112px 0; }
+  html[data-page="statistics"] #root .sft-table { margin: 0 auto 16px; border-collapse: separate; border-spacing: 0; min-width: 220px; border: 1px solid var(--line, #e7e5e0); border-radius: 14px; overflow: hidden; background: var(--surface, #fff); font-variant-numeric: tabular-nums; }
+  html[data-page="statistics"] #root .sft-table th { padding: 8px 12px; background: var(--surface-2, #f7f6f3); font-size: .9rem; font-weight: 800; color: var(--ink-2, #44423d); text-align: center; line-height: 1.3; border-bottom: 1px solid var(--line, #e7e5e0); }
+  html[data-page="statistics"] #root .sft-table td { height: 40px; padding: 0 12px; text-align: center; font-size: 1.1rem; font-weight: 700; color: var(--ink, #1c1b19); border-top: 1px solid var(--line, #e7e5e0); transition: background-color 200ms ease, color 200ms ease; }
+  html[data-page="statistics"] #root .sft-table tbody tr:first-child td { border-top: 0; }
+  html[data-page="statistics"] #root .sft-table :is(th, td) + :is(th, td) { border-inline-start: 1px solid var(--line, #e7e5e0); }
+  html[data-page="statistics"] #root .sft-table .sft-pl { color: var(--a-800, #9a3412); background: var(--a-50, #fff7ed); animation: sft-in 260ms var(--ease-out, ease-out) both; }
+  html[data-page="statistics"] #root .sft-table th.sft-pl { color: var(--a-800, #9a3412); }
+  html[data-page="statistics"] #root .sft-table tr.is-mid td { background: var(--a-100, #ffedd5); }
+  html[data-page="statistics"] #root .sft-table tr.is-mid.is-done td { background: var(--a-600, #ea580c); color: #fff; }
+  @keyframes sft-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root .sft-table .sft-pl { animation: none; } }
+}

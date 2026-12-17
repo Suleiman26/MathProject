@@ -5,6 +5,8 @@
      { kind: 'num', label, rows, check, solved, intro? } → NumStep (./more-ui.jsx): number / fraction boxes, one
        "בדיקה"; `intro` (optional) is drawn just above its card (e.g. the table of sums that comes with step 2).
      { kind: 'choice', label, ask, opts: [{ key, text }], right, why, wrong } → ChoiceStep below: one tap answers it.
+     { kind: 'own', Comp, props } → the type's own step (qtypes st-2-3-f: a slider): it renders its own .step-card with
+       a fixed .step-label and calls onEnd('done' | 'shown') once, like a num step.
    view(it, st) → { title, head, steps, lesson }; st[i] = the state of step i (undefined while open; 'done' | 'shown'
    for a num step; { said, ok } for a choice step), so a head can change once a step is over (e.g. light the cells).
    Every step is a .step-card with a FIXED .step-label (it names every stats row: one row per check / tap).
@@ -129,7 +131,11 @@ export default function StepRun({ makeDeck, view, cls = '' }) {
           {count > 0 && <span className="srn-count">{countLine(count)}</span>}
         </div>
         {v.head}
-        {v.steps.slice(0, shown).map((s, i) => (s.kind === 'num' ? (
+        {v.steps.slice(0, shown).map((s, i) => (s.kind === 'own' ? (
+          <div className="srn-numwrap" key={`${it.key}-${i}`} ref={(el) => { stepEls.current[i] = el; }}>
+            <s.Comp {...s.props} onEnd={(x) => finish(i, x)} />
+          </div>
+        ) : s.kind === 'num' ? (
           <div className="srn-numwrap" key={`${it.key}-${i}`} ref={(el) => { stepEls.current[i] = el; }}>
             {s.intro}
             <NumStep label={s.label} rows={s.rows} check={s.check} solved={s.solved} texts={RUN_TEXT} onEnd={(x) => finish(i, x)} />

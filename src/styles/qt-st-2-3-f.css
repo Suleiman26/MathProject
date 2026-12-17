@@ -1,0 +1,40 @@
+/* "נתון אחד מושך" (qtypes st-2-3-f): src/topics/statistics/OnePull.jsx. Prefix sop-. Statistics page only.
+   The bar chart (fixed bars muted, the moving bar in the accent), the mean line (solid) and the target line (dashed)
+   across the plot, the legend above it (values never on the lines), the values under the baseline, the slider with
+   − / + (44px), "בדיקה" and the feedback. */
+@layer page {
+  html[data-page="statistics"] #root .sop :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .sop .stn-row { grid-template-columns: auto 112px 0; }
+  html[data-page="statistics"] #root .sop-chart { margin: 4px auto 14px; max-width: 440px; padding: 10px 12px 8px; border-radius: 16px; background: var(--surface-2, #f7f6f3); }
+  html[data-page="statistics"] #root .sop-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 10px; font-weight: 700; font-size: .95rem; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .sop-key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  html[data-page="statistics"] #root .sop-key i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--a-700, #c2410c); }
+  html[data-page="statistics"] #root .sop-key.is-goal i { border-top: 3px dashed var(--ok-600, #16a34a); }
+  html[data-page="statistics"] #root .sop-key.is-goal { color: var(--ok-800, #166534); }
+  html[data-page="statistics"] #root .sop-key.is-mean { color: var(--a-800, #9a3412); }
+  html[data-page="statistics"] #root .sop-plot { position: relative; height: 170px; display: grid; grid-template-columns: repeat(var(--sop-n), minmax(0, 1fr)); align-items: end; column-gap: 8px; border-bottom: 2px solid var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .sop-bar { min-height: 2px; border-radius: 6px 6px 0 0; background: var(--line-strong, #d6d3cc); }
+  html[data-page="statistics"] #root .sop-bar.is-move { background: var(--a-500, #f97316); transition: height 120ms ease-out; }
+  html[data-page="statistics"] #root .sop-line { position: absolute; left: 0; right: 0; height: 0; pointer-events: none; transform: translateY(1.5px); }
+  html[data-page="statistics"] #root .sop-line.is-mean { border-top: 3px solid var(--a-700, #c2410c); transition: bottom 120ms ease-out; }
+  html[data-page="statistics"] #root .sop-line.is-goal { border-top: 3px dashed var(--ok-600, #16a34a); }
+  html[data-page="statistics"] #root .sop-vals { display: grid; grid-template-columns: repeat(var(--sop-n), minmax(0, 1fr)); column-gap: 8px; margin-top: 6px; text-align: center; font-weight: 700; font-size: .95rem; color: var(--ink-2, #44423d); font-variant-numeric: tabular-nums; }
+  html[data-page="statistics"] #root .sop-vals .is-move { color: var(--a-700, #c2410c); font-weight: 800; }
+  html[data-page="statistics"] #root .sop-ctl { max-width: 440px; margin: 0 auto; }
+  html[data-page="statistics"] #root .sop-name { display: block; text-align: center; font-weight: 700; margin-bottom: 6px; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .sop-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 10px; }
+  html[data-page="statistics"] #root .sop-nudge { width: 44px; height: 44px; min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 12px; font-size: 1.4rem; font-weight: 800; line-height: 1; touch-action: manipulation; }
+  html[data-page="statistics"] #root .sop-range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+  html[data-page="statistics"] #root .sop-range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--a-500, #f97316) var(--sop-p), var(--line, #e7e5e0) var(--sop-p)); }
+  html[data-page="statistics"] #root .sop-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--line, #e7e5e0); }
+  html[data-page="statistics"] #root .sop-range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--a-500, #f97316); }
+  html[data-page="statistics"] #root .sop-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 999px; background: #fff; border: 3px solid var(--a-600, #ea580c); box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+  html[data-page="statistics"] #root .sop-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 999px; background: #fff; border: 3px solid var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .sop-range:focus-visible { outline: 3px solid var(--a-300, #fdba74); outline-offset: 2px; border-radius: 12px; }
+  html[data-page="statistics"] #root .sop-go { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 2px; }
+  html[data-page="statistics"] #root .sop-go .btn { min-height: 48px; min-width: 132px; margin: 0; }
+  html[data-page="statistics"] #root .sop-fb { margin: 12px 0 0; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="statistics"] #root .sop-solved { margin-top: 12px; }
+  html[data-page="statistics"] #root .sop-more { margin: 0; font-size: .9rem; color: var(--ink-3, #8a877f); }
+  @media (min-width: 640px) { html[data-page="statistics"] #root .sop-plot { height: 200px; column-gap: 14px; } html[data-page="statistics"] #root .sop-vals { column-gap: 14px; } }
+}

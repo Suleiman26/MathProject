@@ -1,0 +1,36 @@
+/* "האות השכיחה" (qtypes st-2-2-f): src/topics/statistics/LetterMode.jsx. Prefix slt-. Statistics page only.
+   The sentence as touching letter tiles (34×46, a tapped tile is filled in the accent, the mode's tiles get a ring
+   once step 1 is over), the live frequency table (mini columns: letter over count) and big letter answer pills. */
+@layer page {
+  html[data-page="statistics"] #root .slt :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .slt-sentence { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; margin: 4px 0 16px; }
+  html[data-page="statistics"] #root .slt-word { display: inline-flex; border-radius: 12px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); overflow: hidden; }
+  html[data-page="statistics"] #root .slt-tile { all: unset; box-sizing: border-box; width: 34px; height: 46px; display: grid; place-items: center; font-size: 1.45rem; font-weight: 700; line-height: 1; color: var(--ink, #1c1b19); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: background-color 120ms ease, color 120ms ease; }
+  html[data-page="statistics"] #root .slt-tile + .slt-tile { box-shadow: inset -1px 0 0 var(--line, #e7e5e0); }
+  html[data-page="statistics"] #root .slt-tile:focus-visible { outline: 3px solid var(--a-500, #f97316); outline-offset: -3px; }
+  html[data-page="statistics"] #root .slt-tile.is-on { background: var(--a-100, #ffedd5); color: var(--a-800, #9a3412); }
+  html[data-page="statistics"] #root .slt-tile.is-lit { background: var(--a-600, #ea580c); color: #fff; }
+  @media (hover: hover) { html[data-page="statistics"] #root .slt-tile:not(.is-lit):hover { background: var(--a-50, #fff7ed); } html[data-page="statistics"] #root .slt-tile.is-on:not(.is-lit):hover { background: var(--a-200, #fed7aa); } }
+  html[data-page="statistics"] #root .slt-table { margin: 0 0 14px; padding: 10px 12px 12px; border-radius: 14px; background: var(--surface, #fff); border: 1px solid var(--line, #e7e5e0); }
+  html[data-page="statistics"] #root .slt-table-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 8px; }
+  html[data-page="statistics"] #root .slt-table-t { font-weight: 800; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .slt-table-n { font-size: .88rem; font-weight: 600; color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .slt-empty { margin: 4px 0 2px; color: var(--ink-3, #8a877f); font-size: .95rem; text-align: center; }
+  html[data-page="statistics"] #root .slt-cols { display: flex; flex-wrap: wrap; gap: 6px; }
+  html[data-page="statistics"] #root .slt-col { min-width: 38px; display: grid; grid-template-rows: 32px 30px; border-radius: 10px; border: 1px solid var(--line, #e7e5e0); overflow: hidden; text-align: center; animation: slt-in 200ms var(--ease-out, ease-out) both; }
+  html[data-page="statistics"] #root .slt-col > span { display: grid; place-items: center; padding: 0 6px; }
+  html[data-page="statistics"] #root .slt-l { font-size: 1.15rem; font-weight: 800; background: var(--surface-2, #f7f6f3); border-bottom: 1px solid var(--line, #e7e5e0); color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .slt-fin { font-size: .8rem; font-weight: 700; color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .slt-c { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--a-700, #c2410c); }
+  html[data-page="statistics"] #root .slt-col--head { min-width: 0; border: 0; animation: none; }
+  html[data-page="statistics"] #root .slt-col--head > span { font-size: .78rem; font-weight: 700; color: var(--ink-3, #8a877f); justify-items: start; padding: 0 2px; }
+  html[data-page="statistics"] #root .slt-col.is-lit { border-color: var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .slt-col.is-lit .slt-l { background: var(--a-600, #ea580c); color: #fff; border-color: var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .slt .srn-opts { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 360px; }
+  html[data-page="statistics"] #root .slt .srn-opts.is-many .srn-opt { font-size: 1.6rem; font-weight: 800; min-height: 56px; padding: 6px; text-align: center; }
+  @media (min-width: 640px) {
+    html[data-page="statistics"] #root .slt-tile { width: 40px; height: 50px; font-size: 1.6rem; }
+  }
+  @keyframes slt-in { from { opacity: 0; transform: translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root .slt-col { animation: none; } }
+}
