@@ -428,6 +428,35 @@
    ],
    "level": "easy",
    "ref": "src/topics/powers-roots/PassThousand.jsx, pass-thousand.js"
+  },
+  {
+   "id": "pr-1-1-e",
+   "date": "2026-12-17",
+   "tab": "1. הבנת חזקות › תרגול נוסף › עץ מתפצל",
+   "href": "/topics/powers-roots?ch=1.%20%D7%94%D7%91%D7%A0%D7%AA%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-1-1-e",
+   "type": "עץ מתפצל",
+   "desc": "בונים עץ שבו כל ענף מתפצל לאותו מספר ענפים בכל קומה, עד שיש בדיוק מספר עלים נתון (64, 256, 729 או 1024). בוחרים בסליידרים כמה ענפים וכמה קומות, וכותבים את החזקה. מוצאים שלוש דרכים שונות.",
+   "answer": [
+    "slider",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/TreeSplit.jsx, tree-split.js"
+  },
+  {
+   "id": "sy-1-2-f",
+   "date": "2026-12-17",
+   "tab": "תרגול נוסף › יחד ובהפרש בפסים",
+   "href": "/topics/systems?sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=sy-1-2-f",
+   "type": "יחד ובהפרש בפסים",
+   "desc": "סיפור עם סכום והפרש (כסף, גילים, כיתות, בולים, פירות, נקודות) כמודל פסים: לוחצים על הפס הארוך, מוציאים את ההפרש וכותבים כמה שווים שני הפסים השווים, ואז כותבים את שתי הכמויות.",
+   "answer": [
+    "tap-choice",
+    "type-number",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/systems/SumDiff.jsx, sum-diff.js"
   }
  ]
 }
