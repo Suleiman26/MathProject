@@ -16,11 +16,13 @@ import SplitTiles from './SplitTiles';
 import CanAdd from './CanAdd';
 import MissingExp from './MissingExp';
 import MulDiv from './MulDiv';
+import GrowStory from './GrowStory';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
   { id: 'pr-1-1-g', label: 'בניין של ארבעות', Comp: StoryPower },
   { id: 'pr-1-2-a', label: 'בסיסים מיוחדים', Comp: SpecialBases },
+  { id: 'pr-1-2-c', label: 'חיידקים שמכפילים את עצמם', Comp: GrowStory },
 ];
 
 let lastType = null; // the chip chosen last, kept while the page is open

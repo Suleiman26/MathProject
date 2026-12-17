@@ -1,0 +1,88 @@
+/* "חיידקים שמכפילים את עצמם" (qtypes pr-1-2-c): src/topics/powers-roots/GrowStory.jsx.
+   Tab "תרגול נוסף" of chapter "1. הבנת חזקות". Prefix pbc-. Display only, powers-roots page only.
+   The legacy CSS of this topic sets input{width:70px} and mp.css gives card inputs a 96px minimum, so every
+   box gets an explicit size and min-width: 0. Box colours only through .pbc-in.bad (mp-runtime skips it). */
+@layer page {
+  /* math inside text (M from src/topics/new/rich.jsx): no colour of its own, it takes the line's colour */
+  html[data-page="powers-roots"] #root .pbc .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .pbc .nw-m sup { font-size: .68em; line-height: 0; vertical-align: .75em; margin-inline-start: 1px; }
+  html[data-page="powers-roots"] #root .pbc :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="powers-roots"] #root .pbc-glue { white-space: nowrap; }
+
+  /* the card */
+  html[data-page="powers-roots"] #root .pbc-card { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .pbc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .pbc-tag { border: 0; padding: 0; margin: 0; }
+  html[data-page="powers-roots"] #root .pbc-count { font-size: .85rem; font-weight: 600; color: var(--ok-700); background: var(--ok-50); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pbc-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+
+  /* the story: reading size, a quiet tinted paper; the question bold on its own line */
+  html[data-page="powers-roots"] #root .pbc-story { padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--a-50) 60%, var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a-500) 14%, transparent); margin-bottom: 14px; }
+  html[data-page="powers-roots"] #root .pbc-text { margin: 0; font-size: 1.1rem; line-height: 1.8; color: var(--ink); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pbc-q { margin: 8px 0 0; font-size: 1.1rem; line-height: 1.6; font-weight: 700; color: var(--ink); text-wrap: pretty; }
+
+  /* the steps */
+  html[data-page="powers-roots"] #root .pbc-step + .pbc-step { margin-top: 12px; }
+  html[data-page="powers-roots"] #root .pbc-ask { display: flex; flex-direction: column; align-items: stretch; }
+
+  /* step 1, shaped like a power: a big base box and a small raised exponent box at its upper right */
+  html[data-page="powers-roots"] #root .pbc-pow { display: flex; direction: ltr; justify-content: center; align-items: flex-start; gap: 3px; padding-top: 30px; margin-top: 2px; }
+  html[data-page="powers-roots"] #root .pbc-field { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  html[data-page="powers-roots"] #root .pbc-fexp { margin-top: -30px; }
+  html[data-page="powers-roots"] #root .pbc-fl { font-size: .82rem; font-weight: 700; color: var(--ink-2); direction: rtl; }
+  html[data-page="powers-roots"] #root .pbc .pbc-in { box-sizing: border-box; min-width: 0; min-height: 0; margin: 0; direction: ltr; text-align: center; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; border-radius: 12px; }
+  html[data-page="powers-roots"] #root .pbc .pbc-base { width: 92px; height: 68px; padding: 0 6px; font-size: 1.9rem; }
+  html[data-page="powers-roots"] #root .pbc .pbc-exp { width: 58px; height: 46px; padding: 0 4px; font-size: 1.2rem; border-radius: 10px; }
+  /* step 2: "2⁸ =" and the value box, left to right */
+  html[data-page="powers-roots"] #root .pbc-vrow { display: flex; direction: ltr; justify-content: center; align-items: center; gap: .4em; font-size: clamp(1.4rem, 6.4vw, 1.7rem); color: var(--ink); }
+  html[data-page="powers-roots"] #root .pbc .pbc-val { width: 120px; height: 56px; padding: 0 6px; font-size: 1.4rem; }
+  html[data-page="powers-roots"] #root .pbc .pbc-in.bad { --mp-in-b: var(--bad-500); border-color: var(--bad-500); background: var(--bad-50); animation: pbc-shake 300ms ease; }
+  @keyframes pbc-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+
+  /* "בדיקה", and after three wrong tries "הצגת התשובה" beside it */
+  html[data-page="powers-roots"] #root .pbc-go { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 12px; }
+  html[data-page="powers-roots"] #root .pbc-check { min-width: 140px; min-height: 44px; }
+  html[data-page="powers-roots"] #root .pbc-go.has-show .pbc-check { min-width: 0; flex: 0 1 120px; }
+  html[data-page="powers-roots"] #root .pbc-show { flex: 0 1 auto; min-height: 44px; margin: 0; padding-inline: 14px; white-space: nowrap; background: transparent; border: 1.5px solid var(--line-strong); color: var(--ink-2); }
+  html[data-page="powers-roots"] #root :is(.pbc-fb, .pbc-warn) { margin-top: 12px; font-size: 1rem; font-weight: 600; line-height: 1.75; text-align: center; text-wrap: pretty; }
+
+  /* a solved step: ✓ and its line (green); shown: the same line in ink, no ✓ */
+  html[data-page="powers-roots"] #root :is(.pbc-done, .pbc-shown) { display: flex; justify-content: center; align-items: center; gap: .4em; margin: 6px 0 0; font-size: clamp(1.25rem, 5.6vw, 1.45rem); line-height: 1.5; animation: pbc-in 300ms var(--ease-out) both; }
+  html[data-page="powers-roots"] #root .pbc-done { color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .pbc-shown { color: var(--ink); }
+  html[data-page="powers-roots"] #root .pbc-tick { font-weight: 800; flex: none; }
+  html[data-page="powers-roots"] #root .pbc-step.pbc-was-shown { border-inline-start-color: var(--line-strong); }
+
+  /* the amount stage after stage: small numbered tiles that grow, the last one marked */
+  html[data-page="powers-roots"] #root .pbc-ladder { margin: 14px 0 0; }
+  html[data-page="powers-roots"] #root .pbc-lh { font-size: .88rem; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+  html[data-page="powers-roots"] #root .pbc-lr { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; direction: ltr; }
+  html[data-page="powers-roots"] #root .pbc-lr li { display: flex; flex-direction: column; align-items: center; min-width: 46px; padding: 4px 8px 6px; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); animation: pbc-in 300ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+  html[data-page="powers-roots"] #root .pbc-lr small { font-size: .72rem; font-weight: 700; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .pbc-lr b { font-size: 1.02rem; font-weight: 700; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  html[data-page="powers-roots"] #root .pbc-lr li.is-last { background: var(--ok-50); box-shadow: inset 0 0 0 1.5px var(--ok-200); }
+  html[data-page="powers-roots"] #root .pbc-lr li.is-last b { color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .pbc-was-shown .pbc-lr li.is-last { background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+  html[data-page="powers-roots"] #root .pbc-was-shown .pbc-lr li.is-last b { color: var(--ink); }
+
+  /* closing line */
+  html[data-page="powers-roots"] #root .pbc-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .pbc-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pbc-end .pbc-lesson { font-size: 1.05rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink); }
+  html[data-page="powers-roots"] #root :is(.pbc-end, .pbc-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="powers-roots"] #root .pbc-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .pbc-other { background: transparent; border: 0; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .pbc-story { padding: 12px; }
+    html[data-page="powers-roots"] #root :is(.pbc-text, .pbc-q) { font-size: 1.04rem; }
+    html[data-page="powers-roots"] #root .pbc-step { padding: 14px 12px; }
+    html[data-page="powers-roots"] #root :is(.pbc-fb, .pbc-warn) { margin-top: 8px; padding-block: 8px; font-size: .95rem; line-height: 1.5; }
+    html[data-page="powers-roots"] #root .pbc-go { margin-top: 8px; }
+  }
+  @keyframes pbc-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="powers-roots"] #root :is(.pbc-done, .pbc-shown, .pbc-lr li) { animation: none; }
+    html[data-page="powers-roots"] #root .pbc .pbc-in.bad { animation: none; }
+  }
+}
