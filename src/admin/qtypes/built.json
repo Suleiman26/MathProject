@@ -915,6 +915,59 @@
    ],
    "level": "medium",
    "ref": "src/topics/powers-roots/ThreeLetters.jsx, three-letters.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-4-1-a",
+   "date": "2026-12-17",
+   "tab": "4. שורשים › תרגול נוסף › א. שורשים מדויקים › שורשים של שברים ועשרוניים",
+   "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-1-a",
+   "type": "שורשים של שברים ועשרוניים",
+   "desc": "שורש מדויק של שבר, של מספר עשרוני, של מספר עגול ושל מכפלה (למשל √(9/16), √0.36, √400, √(100·49)). מקלידים את השורש; שבר נכתב בשתי תיבות, מונה מעל מכנה.",
+   "answer": [
+    "type-number"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/ExactRoots.jsx, exact-roots.js, RootSteps.jsx"
+  },
+  {
+   "id": "pr-4-2-g",
+   "date": "2026-12-17",
+   "tab": "4. שורשים › תרגול נוסף › ב. פישוט שורשים › מכניסים לשורש",
+   "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-2-g",
+   "type": "מכניסים לשורש",
+   "desc": "הכיוון ההפוך לפישוט: מספר כפול שורש נכתב כשורש אחד (למשל 3√5 = √?). מקלידים את המספר שבתוך השורש.",
+   "answer": [
+    "type-number"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/IntoRoot.jsx, into-root.js, RootSteps.jsx"
+  },
+  {
+   "id": "pr-4-2-h",
+   "date": "2026-12-17",
+   "tab": "4. שורשים › תרגול נוסף › ב. פישוט שורשים › מפושט עד הסוף?",
+   "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-2-h",
+   "type": "מפושט עד הסוף?",
+   "desc": "ארבע כתיבות של שורשים (למשל 2√18, 3√8, 6√2, 5√3). מסמנים את אלה שכבר מפושטות עד הסוף, ואחר כך מפשטים את האחרות.",
+   "answer": [
+    "multi-choice",
+    "type-numbers"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/SimplestRoot.jsx, simplest-root.js"
+  },
+  {
+   "id": "pr-4-3-b",
+   "date": "2026-12-17",
+   "tab": "4. שורשים › תרגול נוסף › ג. פעולות עם שורשים › מקדמים וריבוע",
+   "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-3-b",
+   "type": "מקדמים וריבוע",
+   "desc": "כפל של שורשים עם מקדמים והעלאה בריבוע של מספר כפול שורש (למשל (2√3)², 2√5 · 3√5, 2√2 · 3√8). מקלידים את התוצאה, מספר שלם.",
+   "answer": [
+    "type-number"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/CoefRoots.jsx, coef-roots.js, RootSteps.jsx"
   }
  ]
 }
