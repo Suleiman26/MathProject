@@ -24,6 +24,10 @@ import NoSolutionTab from './NoSolutionTab';
 import BackwardTab from './BackwardTab';
 import SenseTab from './SenseTab';
 import AgesTab from './AgesTab';
+import BracketsTab from './BracketsTab';
+import SidesTab from './SidesTab';
+import DataTab from './DataTab';
+import RoadTab from './RoadTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
@@ -47,11 +51,15 @@ const MORE = {
   solve: [
     { id: 'no-solution', label: 'אין פתרון או כל מספר', Comp: NoSolutionTab },
     { id: 'backward', label: 'מהסוף להתחלה', Comp: BackwardTab },
+    { id: 'brackets', label: 'משוואה עם סוגריים', Comp: BracketsTab },
+    { id: 'sides', label: 'איפה האגפים נפגשים?', Comp: SidesTab },
   ],
   // "5. שאלות מילוליות" (engine chapter wordsLinear; link: ?ch=5. שאלות מילוליות&sub=תרגול נוסף&type=sense)
   'word-problems': [
     { id: 'sense', label: 'התשובה הגיונית?', Comp: SenseTab },
     { id: 'ages', label: 'גילים: עכשיו ובעוד כמה שנים', Comp: AgesTab },
+    { id: 'data', label: 'חבילת הגלישה', Comp: DataTab },
+    { id: 'road', label: 'המפגש על הכביש', Comp: RoadTab },
   ],
 };
 

@@ -1,0 +1,101 @@
+/* "המפגש על הכביש" (qtypes es-5-2-e), chapter "5. שאלות מילוליות" › "תרגול נוסף".
+   Component: src/topics/equation-solver/RoadTab.jsx (imported there only). Prefix rd-, every rule scoped to the
+   equation-solver page. Card, tag, feedback, buttons and banner are the chapter engine's own (nw-*); this file
+   draws the story, the SVG road with the two movers (A = teal accent, B = violet --rd-b; no violet token exists),
+   the readout, the time slider and the notebook steps. */
+@layer page {
+  html[data-page="equation-solver"] #root .rd-card {
+    --rd-bg: color-mix(in srgb, var(--a-50) 75%, #fff);
+    --rd-a: var(--a-500); --rd-a-ink: var(--a-800);
+    --rd-b: #7457d6; --rd-b-ink: #4a3398;
+  }
+
+  html[data-page="equation-solver"] #root .rd-story { margin: 6px 0 4px; padding: 14px 16px; border-radius: 16px; background: var(--rd-bg); animation: rd-in 240ms cubic-bezier(.22, 1, .36, 1) both; }
+  html[data-page="equation-solver"] #root .rd-story p { margin: 0; line-height: 1.75; font-size: 1.02rem; color: var(--ink); }
+  html[data-page="equation-solver"] #root .rd-q { margin-top: 2px !important; font-weight: 700; }
+
+  /* steps: notebook blocks (the site paints every .step-card as a lifted card) */
+  html[data-page="equation-solver"] #root :is(.rd-step, .rd-check, .rd-check.done) { display: block; margin: 16px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; animation: none; }
+  html[data-page="equation-solver"] #root .rd-in { animation: rd-in 240ms cubic-bezier(.22, 1, .36, 1) both !important; }
+  @keyframes rd-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  html[data-page="equation-solver"] #root .rd-lbl { display: block; width: auto; margin: 0 0 4px; padding: 0; border-radius: 0; background: none; direction: rtl; text-align: right; font-size: .84rem; font-weight: 600; line-height: 1.3; color: var(--ink-3); }
+  html[data-page="equation-solver"] #root .rd-won .rd-lbl { color: var(--ok-700); }
+  html[data-page="equation-solver"] #root .rd-ask { margin: 0 0 10px; font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--ink); }
+  html[data-page="equation-solver"] #root .rd-past { margin: 0; font-size: .95rem; color: var(--ink-2); }
+  html[data-page="equation-solver"] #root :is(.rd-past, .rd-ask, .rd-time, .rd-r, .rd-gl) .nw-m { display: inline !important; }
+
+  html[data-page="equation-solver"] #root .rd-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  html[data-page="equation-solver"] #root :is(.rd-gin, .rd-tin).nw-wk-in { width: 104px !important; flex: none !important; height: 50px; text-align: center; font-size: 1.15rem; }
+  html[data-page="equation-solver"] #root .rd-unit { flex: none; font-size: 1rem; font-weight: 600; color: var(--ink-2); }
+  html[data-page="equation-solver"] #root .rd-tl { flex: none; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+  html[data-page="equation-solver"] #root .rd-row .btn { min-height: 48px; }
+
+  /* ── the road ── */
+  html[data-page="equation-solver"] #root .rd-stage { padding: 10px 6px 12px; border-radius: 18px; background: var(--rd-bg); }
+  html[data-page="equation-solver"] #root .rd-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; overflow: visible; }
+  html[data-page="equation-solver"] #root .rd-asphalt { fill: #4b5563; }
+  html[data-page="equation-solver"] #root .rd-mid { stroke: #f8fafc; stroke-width: 1.6; stroke-dasharray: 7 6; opacity: .75; }
+  html[data-page="equation-solver"] #root .rd-end { fill: #fff; stroke: #4b5563; stroke-width: 2.5; }
+  html[data-page="equation-solver"] #root .rd-trail { stroke-width: 5; stroke-linecap: round; }
+  html[data-page="equation-solver"] #root .rd-trail.rd-a { stroke: var(--rd-a); }
+  html[data-page="equation-solver"] #root .rd-trail.rd-b { stroke: var(--rd-b); }
+  html[data-page="equation-solver"] #root .rd-place { font-size: 11.5px; font-weight: 700; fill: var(--ink-2); font-family: inherit; }
+  html[data-page="equation-solver"] #root .rd-mv.rd-a .rd-body { fill: var(--rd-a); }
+  html[data-page="equation-solver"] #root .rd-mv.rd-b .rd-body { fill: var(--rd-b); }
+  html[data-page="equation-solver"] #root .rd-mv .rd-body { stroke: #fff; stroke-width: 1.4; }
+  html[data-page="equation-solver"] #root .rd-glass { fill: #e0f2fe; }
+  html[data-page="equation-solver"] #root .rd-wheel { fill: #111827; stroke: #e5e7eb; stroke-width: 1.2; }
+  html[data-page="equation-solver"] #root .rd-person { fill: #fff; }
+
+  /* the readout: A on the right (where A starts), the gap in the middle, B on the left */
+  html[data-page="equation-solver"] #root .rd-read {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "gap gap" "a b"; gap: 6px 10px; align-items: center; margin-top: 8px; padding: 0 4px;
+  }
+  html[data-page="equation-solver"] #root .rd-r.rd-a { grid-area: a; }
+  html[data-page="equation-solver"] #root .rd-r.rd-b { grid-area: b; }
+  html[data-page="equation-solver"] #root .rd-gap { grid-area: gap; justify-self: center; }
+  html[data-page="equation-solver"] #root .rd-r { font-size: .86rem; font-weight: 600; line-height: 1.4; }
+  html[data-page="equation-solver"] #root .rd-r.rd-a { color: var(--rd-a-ink); text-align: right; }
+  html[data-page="equation-solver"] #root .rd-r.rd-b { color: var(--rd-b-ink); text-align: left; }
+  html[data-page="equation-solver"] #root .rd-r :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .rd-km { display: inline-block; white-space: nowrap; }
+  html[data-page="equation-solver"] #root .rd-gap { padding: 4px 10px; border-radius: 99px; background: #fff; color: var(--ink-2); text-align: center; white-space: nowrap; box-shadow: 0 1px 0 var(--line); }
+  html[data-page="equation-solver"] #root .rd-gap.is-met { background: var(--ok-50); color: var(--ok-800); }
+
+  /* ── the time slider ── */
+  html[data-page="equation-solver"] #root .rd-time { margin: 10px 0 0; text-align: center; font-size: 1rem; font-weight: 700; color: var(--ink); }
+  html[data-page="equation-solver"] #root .rd-slide { display: flex; align-items: flex-start; gap: 8px; margin-top: 2px; }
+  html[data-page="equation-solver"] #root .rd-track { position: relative; flex: 1; min-width: 0; padding: 0 13px 18px; }
+  html[data-page="equation-solver"] #root .rd-sbtn {
+    flex: none; width: 44px; height: 44px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface);
+    font: inherit; font-size: 1.4rem; font-weight: 700; line-height: 1; color: var(--a-700); cursor: pointer;
+  }
+  html[data-page="equation-solver"] #root .rd-sbtn:disabled { opacity: .35; cursor: default; }
+  html[data-page="equation-solver"] #root .rd-sbtn:focus-visible { outline: none; box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .rd-range { -webkit-appearance: none; appearance: none; display: block; width: calc(100% + 26px); margin: 0 -13px; height: 44px; background: transparent; cursor: pointer; touch-action: pan-y; }
+  html[data-page="equation-solver"] #root .rd-range::-webkit-slider-runnable-track { height: 8px; border-radius: 99px; background: linear-gradient(to right, var(--a-500) var(--rd-p), var(--line) var(--rd-p)); }
+  html[data-page="equation-solver"] #root .rd-range::-moz-range-track { height: 8px; border-radius: 99px; background: var(--line); }
+  html[data-page="equation-solver"] #root .rd-range::-moz-range-progress { height: 8px; border-radius: 99px; background: var(--a-500); }
+  html[data-page="equation-solver"] #root .rd-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -9px; border-radius: 50%; background: #fff; border: 3px solid var(--a-600); box-shadow: 0 2px 8px rgb(0 0 0 / .18); }
+  html[data-page="equation-solver"] #root .rd-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--a-600); }
+  html[data-page="equation-solver"] #root .rd-range:focus-visible { outline: none; }
+  html[data-page="equation-solver"] #root .rd-range:focus-visible::-webkit-slider-thumb { box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .rd-range:disabled { cursor: default; }
+  html[data-page="equation-solver"] #root .rd-ticks { position: absolute; left: 13px; right: 13px; bottom: 0; height: 16px; }
+  html[data-page="equation-solver"] #root .rd-ticks span { position: absolute; top: 0; transform: translateX(-50%); font-size: .78rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  html[data-page="equation-solver"] #root .rd-msg { margin-top: 12px; }
+  html[data-page="equation-solver"] #root .rd-card :is(.fb, .nw-warn) :is(.nw-m, .nw-v) { display: inline !important; color: inherit !important; }
+  html[data-page="equation-solver"] #root .rd-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; justify-content: flex-start; }
+  html[data-page="equation-solver"] #root .rd-act .btn { min-height: 48px; }
+  html[data-page="equation-solver"] #root .rd-on { margin-top: 14px; }
+  html[data-page="equation-solver"] #root .rd-win > :is(.nw-m, .nw-v), html[data-page="equation-solver"] #root .rd-gl :is(.nw-m, .nw-v) { display: inline !important; color: inherit !important; }
+  html[data-page="equation-solver"] #root .rd-gl { margin: 6px 0 0; font-size: .95rem; font-weight: 500; }
+
+  @media (max-width: 359px) {
+    html[data-page="equation-solver"] #root .rd-r { font-size: .8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root :is(.rd-story, .rd-in) { animation: none !important; }
+  }
+}

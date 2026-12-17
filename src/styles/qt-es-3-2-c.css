@@ -1,0 +1,22 @@
+/* "משוואה עם סוגריים" (qtypes es-3-2-c), chapter "4. פתרון משוואות" › "תרגול נוסף".
+   Component: src/topics/equation-solver/BracketsTab.jsx (imported there only). Prefix brk-, every rule scoped to the
+   equation-solver page. The card, tag, banner and buttons are the chapter engine's own (nw-*); this file draws the
+   notebook step around the shared EqBox and the check line in the banner. eqbox.css is unlayered, so the
+   "solved" overrides need !important inside this layer. */
+@layer page {
+  html[data-page="equation-solver"] #root .brk-card { --brk-bg: color-mix(in srgb, var(--a-50) 75%, #fff); }
+
+  /* a step = a notebook block (the site paints every .step-card as a lifted white card, done = green card) */
+  html[data-page="equation-solver"] #root .brk-step,
+  html[data-page="equation-solver"] #root .brk-step.done { margin: 12px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; animation: none; }
+  html[data-page="equation-solver"] #root .brk-lbl { display: block; width: auto; margin: 0 0 6px; padding: 0; border-radius: 0; background: none; direction: rtl; text-align: right; font-size: .84rem; font-weight: 600; line-height: 1.3; color: var(--ink-3); }
+  html[data-page="equation-solver"] #root .brk-step.done .brk-lbl { color: var(--ok-700); }
+
+  /* solved: the tool keeps only its line and notebook */
+  html[data-page="equation-solver"] #root .brk-over :is(.eqb-hint, .eqb-op, .eqb-msg, .eqb-actions, .eqb-tools, .eqb-links) { display: none !important; }
+
+  /* the banner: the check by substitution, a calm line under the title */
+  html[data-page="equation-solver"] #root .brk-check { margin: 8px 0 0; font-size: .95rem; font-weight: 500; line-height: 1.75; }
+  html[data-page="equation-solver"] #root .brk-win :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .brk-check .nw-m { display: inline !important; }
+}

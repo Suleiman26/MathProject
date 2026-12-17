@@ -1,0 +1,137 @@
+/* "איפה האגפים נפגשים?" (qtypes es-4-2-e), chapter "4. פתרון משוואות" › "תרגול נוסף".
+   Component: src/topics/equation-solver/SidesTab.jsx (imported there only). Prefix sds-, every rule scoped to the
+   equation-solver page. Card, tag, feedback, buttons and banner are the chapter engine's own (nw-*); this file draws
+   the coloured equation, the two value columns, the x slider and the two side options.
+   Colours: the left side = the page accent (teal), the right side = violet (--sds-b; no violet token exists). */
+@layer page {
+  html[data-page="equation-solver"] #root .sds-card {
+    --sds-a: var(--a-500); --sds-a-ink: var(--a-800); --sds-a-bg: color-mix(in srgb, var(--a-500) 12%, #fff);
+    --sds-b: #7457d6; --sds-b-ink: #4a3398; --sds-b-bg: color-mix(in srgb, #7457d6 11%, #fff);
+    --sds-bg: color-mix(in srgb, var(--a-50) 70%, #fff);
+  }
+
+  /* ── the equation: each side in its column's colour ── */
+  html[data-page="equation-solver"] #root .sds-eq {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px;
+    font-size: 1.45rem; font-weight: 700; line-height: 1.3;
+  }
+  html[data-page="equation-solver"] #root .sds-side { padding: 4px 12px; border-radius: 12px; }
+  html[data-page="equation-solver"] #root .sds-s0 { color: var(--sds-a-ink); background: var(--sds-a-bg); }
+  html[data-page="equation-solver"] #root .sds-s1 { color: var(--sds-b-ink); background: var(--sds-b-bg); }
+  html[data-page="equation-solver"] #root :is(.sds-side, .sds-name, .sds-opt) :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .sds-eqs { color: var(--ink-3); }
+
+  /* ── steps: notebook blocks (the site paints every .step-card as a lifted card) ── */
+  html[data-page="equation-solver"] #root :is(.sds-step, .sds-check, .sds-check.done) {
+    display: block; margin: 16px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; animation: none;
+  }
+  html[data-page="equation-solver"] #root .sds-in { animation: sds-in 240ms cubic-bezier(.22, 1, .36, 1) both !important; }
+  @keyframes sds-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  html[data-page="equation-solver"] #root .sds-lbl {
+    display: block; width: auto; margin: 0 0 4px; padding: 0; border-radius: 0; background: none; direction: rtl; text-align: right;
+    font-size: .84rem; font-weight: 600; line-height: 1.3; color: var(--ink-3);
+  }
+  html[data-page="equation-solver"] #root :is(.sds-check.done, .sds-won) .sds-lbl { color: var(--ok-700); }
+  html[data-page="equation-solver"] #root .sds-ask { margin: 0 0 10px; font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--ink); }
+  html[data-page="equation-solver"] #root .sds-past { margin: 0; font-size: .95rem; color: var(--ink-2); }
+
+  /* the guess row */
+  html[data-page="equation-solver"] #root .sds-grow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  html[data-page="equation-solver"] #root .sds-xl { flex: none; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+  html[data-page="equation-solver"] #root .sds-gin.nw-wk-in { width: 88px !important; flex: none !important; height: 48px; text-align: center; font-size: 1.15rem; }
+  html[data-page="equation-solver"] #root .sds-grow .btn { min-height: 48px; }
+
+  /* ── the columns ── */
+  html[data-page="equation-solver"] #root .sds-stage { padding: 14px 12px 8px; border-radius: 18px; background: var(--sds-bg); }
+  html[data-page="equation-solver"] #root .sds-chart {
+    position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18%; height: 190px; padding: 0 12%;
+    border-bottom: 2px solid var(--line-strong);
+  }
+  html[data-page="equation-solver"] #root .sds-col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; padding-top: 30px; }
+  html[data-page="equation-solver"] #root .sds-bar {
+    display: block; width: 100%; border-radius: 10px 10px 0 0; transition: height 220ms cubic-bezier(.22, 1, .36, 1), background-color 200ms;
+  }
+  html[data-page="equation-solver"] #root .sds-val {
+    align-self: center; margin-bottom: 6px; font-size: 1.15rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  html[data-page="equation-solver"] #root .sds-c0 .sds-bar { background: var(--sds-a); }
+  html[data-page="equation-solver"] #root .sds-c1 .sds-bar { background: var(--sds-b); }
+  html[data-page="equation-solver"] #root .sds-c0 .sds-val { color: var(--sds-a-ink); }
+  html[data-page="equation-solver"] #root .sds-c1 .sds-val { color: var(--sds-b-ink); }
+  /* equal: both columns green, an "=" between their values (never on a line) */
+  html[data-page="equation-solver"] #root .sds-chart.is-eq .sds-bar { background: var(--ok-500); }
+  html[data-page="equation-solver"] #root .sds-chart.is-eq .sds-val { color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .sds-eqsign {
+    position: absolute; left: 50%; top: 4px; transform: translateX(-50%); font-size: 1.3rem; font-weight: 800; color: var(--ok-700);
+  }
+  html[data-page="equation-solver"] #root .sds-names { display: grid; grid-template-columns: 1fr 1fr; gap: 18%; padding: 8px 12% 0; }
+  html[data-page="equation-solver"] #root .sds-name {
+    justify-self: center; padding: 3px 10px; border-radius: 10px; font-size: 1rem; font-weight: 700; white-space: nowrap;
+  }
+  html[data-page="equation-solver"] #root .sds-live { margin: 10px 0 0; text-align: center; font-size: .98rem; line-height: 1.7; color: var(--ink-2); }
+  html[data-page="equation-solver"] #root .sds-live .nw-m { display: inline !important; }
+
+  /* ── the slider ── */
+  html[data-page="equation-solver"] #root .sds-slide { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; }
+  html[data-page="equation-solver"] #root .sds-track { flex: 1; min-width: 0; }
+  html[data-page="equation-solver"] #root .sds-step-btn {
+    flex: none; width: 44px; height: 44px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface);
+    font: inherit; font-size: 1.4rem; font-weight: 700; line-height: 1; color: var(--a-700); cursor: pointer;
+  }
+  html[data-page="equation-solver"] #root .sds-step-btn:disabled { opacity: .35; cursor: default; }
+  html[data-page="equation-solver"] #root .sds-step-btn:focus-visible { outline: none; box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .sds-range {
+    -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y;
+  }
+  html[data-page="equation-solver"] #root .sds-range::-webkit-slider-runnable-track {
+    height: 8px; border-radius: 99px; background: linear-gradient(to right, var(--a-500) var(--sds-p), var(--line) var(--sds-p));
+  }
+  html[data-page="equation-solver"] #root .sds-range::-moz-range-track { height: 8px; border-radius: 99px; background: var(--line); }
+  html[data-page="equation-solver"] #root .sds-range::-moz-range-progress { height: 8px; border-radius: 99px; background: var(--a-500); }
+  html[data-page="equation-solver"] #root .sds-range::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 50%; background: #fff;
+    border: 3px solid var(--a-600); box-shadow: 0 2px 8px rgb(0 0 0 / .18);
+  }
+  html[data-page="equation-solver"] #root .sds-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 3px solid var(--a-600); }
+  html[data-page="equation-solver"] #root .sds-range:focus-visible { outline: none; }
+  html[data-page="equation-solver"] #root .sds-range:focus-visible::-webkit-slider-thumb { box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .sds-range:disabled { cursor: default; }
+  html[data-page="equation-solver"] #root .sds-ticks { display: flex; justify-content: space-between; padding: 0 9px; margin-top: -4px; }
+  html[data-page="equation-solver"] #root .sds-ticks span { width: 14px; text-align: center; font-size: .78rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  html[data-page="equation-solver"] #root .sds-ticks span.on { font-weight: 800; color: var(--a-800); }
+
+  html[data-page="equation-solver"] #root .sds-msg { margin-top: 12px; }
+  html[data-page="equation-solver"] #root :is(.fb, .nw-warn).sds-msg .nw-m { display: inline !important; color: inherit !important; }
+  html[data-page="equation-solver"] #root .sds-act { display: flex; gap: 8px; margin: 12px 0 0; justify-content: flex-start; }
+  html[data-page="equation-solver"] #root .sds-act .btn { min-height: 48px; }
+
+  /* ── step 3: the two sides as options ── */
+  html[data-page="equation-solver"] #root .sds-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  html[data-page="equation-solver"] #root .sds-opt {
+    min-height: 56px; padding: 8px 10px; border-radius: 16px; border: 2px solid transparent; font: inherit; font-size: 1.2rem; font-weight: 700;
+    cursor: pointer; transition: transform 120ms, border-color 150ms, background-color 150ms, opacity 150ms;
+  }
+  html[data-page="equation-solver"] #root .sds-o0 { color: var(--sds-a-ink); background: var(--sds-a-bg); border-color: color-mix(in srgb, var(--sds-a) 35%, transparent); }
+  html[data-page="equation-solver"] #root .sds-o1 { color: var(--sds-b-ink); background: var(--sds-b-bg); border-color: color-mix(in srgb, var(--sds-b) 35%, transparent); }
+  html[data-page="equation-solver"] #root .sds-opt:not(:disabled):active { transform: scale(.97); }
+  html[data-page="equation-solver"] #root .sds-opt:focus-visible { outline: none; box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .sds-opt:disabled { cursor: default; }
+  html[data-page="equation-solver"] #root .sds-opt.is-right { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .sds-opt.is-wrong { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-700); }
+  html[data-page="equation-solver"] #root .sds-opt.is-dim { opacity: .45; }
+
+  html[data-page="equation-solver"] #root .sds-why { margin: 8px 0 0; font-size: .95rem; font-weight: 500; line-height: 1.75; }
+  html[data-page="equation-solver"] #root .sds-win :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .sds-why .nw-m { display: inline !important; }
+
+  @media (max-width: 359px) {
+    html[data-page="equation-solver"] #root .sds-eq { font-size: 1.25rem; }
+    html[data-page="equation-solver"] #root .sds-chart { height: 170px; padding: 0 8%; gap: 14%; }
+    html[data-page="equation-solver"] #root .sds-names { padding: 8px 8% 0; gap: 14%; }
+    html[data-page="equation-solver"] #root .sds-ticks span { font-size: .72rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root .sds-in { animation: none !important; }
+    html[data-page="equation-solver"] #root .sds-bar { transition: none; }
+  }
+}
