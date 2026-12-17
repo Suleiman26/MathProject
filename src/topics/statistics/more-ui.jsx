@@ -19,7 +19,7 @@ import { M } from '../new/rich';
 export const AGAIN_MS = 400;
 export const fine = () => { try { return window.matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };
 export const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
-const kpOpen = () => typeof document !== 'undefined' && document.documentElement.classList.contains('kp-open');
+export const kpOpen = () => typeof document !== 'undefined' && document.documentElement.classList.contains('kp-open');
 const focusQuiet = (el, select) => {
   if (!el || !el.isConnected) return;
   try { el.focus({ preventScroll: true }); if (select) el.select(); } catch (e) {}
@@ -57,7 +57,7 @@ function topLimit() {
   } catch (e) { return 70; }
 }
 /* with the site keypad open: the lowest of `els` that fits sits above the keypad, `keep` stays under the top bar */
-function keepAboveKeypad(els, keep) {
+export function keepAboveKeypad(els, keep) {
   const r = document.documentElement;
   if (!r.classList.contains('kp-open')) return;
   const kp = parseFloat(getComputedStyle(r).getPropertyValue('--kp-h')) || 0;

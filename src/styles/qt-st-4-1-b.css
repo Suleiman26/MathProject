@@ -1,0 +1,35 @@
+/* "השלימו את העץ" (qtypes st-4-1-b): src/topics/statistics/TreeFill.jsx. Prefix stt-. Statistics page only.
+   The bag (a row of marbles), the tree: SVG lines under HTML marbles and branch labels (stacked fractions beside the
+   lines, never on them), the dashed "א / ב / ג" gaps, the asked path in the accent. Fits 320px. */
+@layer page {
+  html[data-page="statistics"] #root .stt :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .stt-bag { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: fit-content; max-width: 100%; margin: 0 auto 10px; padding: 8px 14px; border-radius: 999px; background: var(--surface-2, #f7f6f3); }
+  html[data-page="statistics"] #root .stt-bag .stt-ball { position: static; transform: none; width: 22px; height: 22px; }
+  html[data-page="statistics"] #root .stt-fig { margin: 0 auto 14px; max-width: 340px; padding: 10px 12px; border-radius: 16px; background: var(--surface-2, #f7f6f3); }
+  html[data-page="statistics"] #root .stt-tree { position: relative; width: 100%; aspect-ratio: 100 / 110; }
+  html[data-page="statistics"] #root .stt-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  html[data-page="statistics"] #root .stt-svg line { stroke: var(--ink-3, #8a877f); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; transition: stroke 200ms ease; }
+  html[data-page="statistics"] #root .stt-svg line.is-path { stroke: var(--a-600, #ea580c); stroke-width: 5px; }
+  html[data-page="statistics"] #root .stt-root { fill: var(--ink, #1c1b19); }
+  /* marbles: a lit sphere (highlight + core colour + soft shade) */
+  html[data-page="statistics"] #root .stt-ball { position: absolute; width: 24px; height: 24px; transform: translate(-50%, -50%); border-radius: 999px; --c: #888; --s: #444;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .95) 0 9%, rgba(255, 255, 255, 0) 30%), radial-gradient(circle at 50% 45%, var(--c) 0 55%, var(--s) 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .22); }
+  html[data-page="statistics"] #root .stt-ball.is-green { --c: #34c759; --s: #157a35; }
+  html[data-page="statistics"] #root .stt-ball.is-yellow { --c: #ffd43b; --s: #c98a00; }
+  html[data-page="statistics"] #root .stt-ball.is-red { --c: #f25555; --s: #a11b1b; }
+  html[data-page="statistics"] #root .stt-ball.is-blue { --c: #4c8dff; --s: #1a46a8; }
+  html[data-page="statistics"] #root .stt-ball.is-white { --c: #ffffff; --s: #b9b6ae; }
+  html[data-page="statistics"] #root .stt-ball.is-black { --c: #4a4a52; --s: #111114; }
+  html[data-page="statistics"] #root .stt-tree .stt-ball.is-path { box-shadow: 0 0 0 3px var(--a-500, #f97316), 0 2px 4px rgba(0, 0, 0, .22); }
+  /* branch labels */
+  html[data-page="statistics"] #root .stt-lab { position: absolute; transform: translate(-50%, -50%); display: inline-grid; place-items: center; min-width: 30px; padding: 2px 5px; border-radius: 10px; background: var(--surface, #fff); color: var(--ink, #1c1b19); font-weight: 800; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+  html[data-page="statistics"] #root .stt-lab.is-gap { width: 32px; height: 40px; padding: 0; background: var(--surface, #fff); border: 2px dashed var(--a-500, #f97316); color: var(--a-700, #c2410c); font-size: 1.05rem; box-shadow: none; }
+  html[data-page="statistics"] #root .stt-lab.is-new { background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); box-shadow: 0 0 0 1.5px var(--ok-500, #22c55e); animation: stt-in 280ms var(--ease-out, ease-out) both; }
+  html[data-page="statistics"] #root .stt-lab.is-path { color: var(--a-800, #9a3412); box-shadow: 0 0 0 2px var(--a-500, #f97316); }
+  html[data-page="statistics"] #root .stt-fr { display: inline-flex; flex-direction: column; align-items: center; font-size: .98rem; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+  html[data-page="statistics"] #root .stt-fr > span:first-child { padding: 0 2px 1px; border-bottom: 2px solid currentColor; }
+  html[data-page="statistics"] #root .stt-fr > span:last-child { padding-top: 1px; }
+  @keyframes stt-in { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } to { transform: translate(-50%, -50%); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root .stt-lab.is-new { animation: none; } }
+}

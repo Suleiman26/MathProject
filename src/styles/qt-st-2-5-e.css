@@ -1,0 +1,37 @@
+/* "מכפילים את כולם" (qtypes st-2-5-e): src/topics/statistics/MulAll.jsx. Prefix smx-. Statistics page only.
+   The dot plot (fixed axis 0–40, tick numbers under the line), the range bracket above the dots with its label above
+   it (never on a line), the slider ×1 … ×4 with − / + (44px), "בדיקה" and the feedback. */
+@layer page {
+  html[data-page="statistics"] #root .smx :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .smx .stn-row { grid-template-columns: auto 112px 0; }
+  html[data-page="statistics"] #root .smx-plot { margin: 4px auto 12px; max-width: 520px; padding: 12px 16px 6px; border-radius: 16px; background: var(--surface-2, #f7f6f3); }
+  html[data-page="statistics"] #root .smx-track { position: relative; height: 124px; margin: 0 6px; }
+  /* bracket: a thin bar with two feet, 30px above the axis band */
+  html[data-page="statistics"] #root .smx-brk { position: absolute; top: 30px; height: 12px; border: 2.5px solid var(--a-600, #ea580c); border-bottom: 0; border-radius: 4px 4px 0 0; transition: left 200ms var(--ease-out, ease-out), width 200ms var(--ease-out, ease-out); }
+  html[data-page="statistics"] #root .smx-brk-lab { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; padding: 1px 10px; border-radius: 999px; background: var(--a-50, #fff7ed); color: var(--a-800, #9a3412); font-weight: 800; font-size: .92rem; line-height: 1.6; transition: left 200ms var(--ease-out, ease-out); }
+  html[data-page="statistics"] #root .smx-dot { position: absolute; margin-bottom: 46px; width: 14px; height: 14px; margin-left: -7px; border-radius: 999px; background: radial-gradient(circle at 35% 30%, #fff8 0 2px, transparent 3px), var(--a-500, #f97316); box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: left 200ms var(--ease-out, ease-out); }
+  html[data-page="statistics"] #root .smx-axis { position: absolute; left: -6px; right: -6px; bottom: 40px; height: 0; border-top: 2px solid var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .smx-tick { position: absolute; bottom: 14px; width: 0; }
+  html[data-page="statistics"] #root .smx-tick i { position: absolute; bottom: 20px; left: -1px; width: 2px; height: 8px; background: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .smx-tick b { position: absolute; bottom: 0; left: 0; transform: translateX(-50%); font-size: .78rem; font-weight: 700; color: var(--ink-3, #8a877f); font-variant-numeric: tabular-nums; }
+  html[data-page="statistics"] #root .smx-step .sls { margin: 0 auto 10px; }
+  html[data-page="statistics"] #root .smx-ctl { max-width: 440px; margin: 0 auto; }
+  html[data-page="statistics"] #root .smx-name { display: block; text-align: center; font-weight: 700; margin-bottom: 6px; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .smx-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 10px; }
+  html[data-page="statistics"] #root .smx-nudge { width: 44px; height: 44px; min-width: 0; min-height: 0; margin: 0; padding: 0; border-radius: 12px; font-size: 1.4rem; font-weight: 800; line-height: 1; touch-action: manipulation; }
+  html[data-page="statistics"] #root .smx-range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+  html[data-page="statistics"] #root .smx-range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--a-500, #f97316) var(--smx-p), var(--line, #e7e5e0) var(--smx-p)); }
+  html[data-page="statistics"] #root .smx-range::-moz-range-track { height: 8px; border-radius: 999px; background: var(--line, #e7e5e0); }
+  html[data-page="statistics"] #root .smx-range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--a-500, #f97316); }
+  html[data-page="statistics"] #root .smx-range::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 999px; background: #fff; border: 3px solid var(--a-600, #ea580c); box-shadow: 0 2px 6px rgba(0, 0, 0, .18); }
+  html[data-page="statistics"] #root .smx-range::-moz-range-thumb { width: 26px; height: 26px; border-radius: 999px; background: #fff; border: 3px solid var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .smx-range:focus-visible { outline: 3px solid var(--a-300, #fdba74); outline-offset: 2px; border-radius: 12px; }
+  html[data-page="statistics"] #root .smx-scale { display: flex; justify-content: space-between; margin: 0 69px 0; font-size: .78rem; font-weight: 700; color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .smx-scale span { width: 0; display: flex; justify-content: center; white-space: nowrap; }
+  html[data-page="statistics"] #root .smx-go { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 2px; }
+  html[data-page="statistics"] #root .smx-go .btn { min-height: 48px; min-width: 132px; margin: 0; }
+  html[data-page="statistics"] #root .smx-fb { margin: 12px 0 0; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="statistics"] #root .smx-solved { margin-top: 12px; }
+  html[data-page="statistics"] #root .smx-more { margin: 0; font-size: .9rem; color: var(--ink-3, #8a877f); }
+  @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root :is(.smx-brk, .smx-brk-lab, .smx-dot) { transition: none; } }
+}

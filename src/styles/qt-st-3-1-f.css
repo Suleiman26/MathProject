@@ -1,0 +1,52 @@
+/* "סולם הסיכויים" (qtypes st-3-1-f): src/topics/statistics/ProbScale.jsx. Prefix ssl-. Statistics page only.
+   A vertical ladder 0 → 1 (7 rungs, each a full-width button ≥ 48px): the fraction and its word on one side of the
+   rail, the placed numbers (pins) on the other side, never on the rail. "Now placing" line above the ladder; the five
+   event cards under it on phones, beside it from 640px. */
+@layer page {
+  html[data-page="statistics"] #root .ssl :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .ssl-body { display: grid; gap: 14px; }
+  html[data-page="statistics"] #root .ssl-now { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 6px; padding: 6px 12px; border-radius: 12px; background: var(--a-50, #fff7ed); color: var(--ink, #1c1b19); font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+  html[data-page="statistics"] #root .ssl-now b { font-weight: 800; color: var(--a-800, #9a3412); }
+  /* ladder */
+  html[data-page="statistics"] #root .ssl-ladder { display: grid; padding: 4px 0; border-radius: 16px; background: var(--surface-2, #f7f6f3); }
+  html[data-page="statistics"] #root .ssl-rung { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 2.8em 5.4em 26px minmax(0, 1fr); align-items: center; gap: 0 8px; min-height: 48px; padding: 0 10px; cursor: pointer; border-radius: 12px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; font: inherit; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .ssl-rung:disabled { cursor: default; }
+  @media (hover: hover) { html[data-page="statistics"] #root .ssl-body.is-placing .ssl-rung:hover { background: var(--a-50, #fff7ed); } html[data-page="statistics"] #root .ssl-body.is-placing .ssl-rung:hover .ssl-rail i { border-color: var(--a-600, #ea580c); transform: scale(1.2); } }
+  html[data-page="statistics"] #root .ssl-rung:focus-visible { outline: 3px solid var(--a-300, #fdba74); outline-offset: -3px; }
+  html[data-page="statistics"] #root .ssl-val { justify-self: center; font-size: 1.05rem; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
+  html[data-page="statistics"] #root .ssl-val .nw-fr { font-size: .95rem; }
+  html[data-page="statistics"] #root .ssl-word { font-size: .78rem; font-weight: 700; color: var(--ink-3, #8a877f); line-height: 1.25; }
+  html[data-page="statistics"] #root .ssl-rail { position: relative; align-self: stretch; }
+  html[data-page="statistics"] #root .ssl-rail::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; margin-left: -2px; background: var(--line-strong, #d6d3cc); }
+  html[data-page="statistics"] #root .ssl-rung.is-top .ssl-rail::before { top: 50%; border-radius: 0 0 2px 2px; }
+  html[data-page="statistics"] #root .ssl-rung.is-low .ssl-rail::before { bottom: 50%; }
+  html[data-page="statistics"] #root .ssl-rail i { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 999px; background: var(--surface, #fff); border: 3px solid var(--ink-3, #8a877f); box-sizing: border-box; transition: border-color 160ms ease, transform 160ms ease; }
+  html[data-page="statistics"] #root .ssl-pins { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; padding: 4px 0; }
+  html[data-page="statistics"] #root .ssl-pin { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 999px; background: var(--ink, #1c1b19); color: #fff; font-size: .9rem; font-weight: 800; line-height: 1; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); animation: ssl-pop 220ms var(--ease-out, ease-out) both; }
+  html[data-page="statistics"] #root .ssl-pin.is-sel { background: var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .ssl-pin.is-ok { background: var(--ok-600, #16a34a); }
+  html[data-page="statistics"] #root .ssl-pin.is-bad { background: var(--bad-500, #ef4444); }
+  /* event cards */
+  html[data-page="statistics"] #root .ssl-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+  html[data-page="statistics"] #root .ssl-card { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(44px, auto); align-items: center; gap: 10px; min-height: 52px; padding: 6px 10px; border-radius: 14px; background: var(--surface, #fff); border: 1.5px solid var(--line, #e7e5e0); cursor: pointer; font: inherit; color: var(--ink, #1c1b19); -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: border-color 160ms ease, background-color 160ms ease; }
+  html[data-page="statistics"] #root .ssl-card:focus-visible { outline: 3px solid var(--a-300, #fdba74); outline-offset: 2px; }
+  html[data-page="statistics"] #root .ssl-card:disabled { cursor: default; }
+  html[data-page="statistics"] #root .ssl-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--ink, #1c1b19); color: #fff; font-size: .9rem; font-weight: 800; }
+  html[data-page="statistics"] #root .ssl-text { font-weight: 600; line-height: 1.45; text-wrap: pretty; }
+  html[data-page="statistics"] #root .ssl-at { justify-self: end; min-width: 44px; text-align: center; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
+  html[data-page="statistics"] #root .ssl-at.is-empty { color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .ssl-card.is-sel { border: 2px solid var(--a-600, #ea580c); background: var(--a-50, #fff7ed); }
+  html[data-page="statistics"] #root .ssl-card.is-sel .ssl-num { background: var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .ssl-card.is-ok { border-color: var(--ok-500, #22c55e); background: var(--ok-50, #f0fdf4); }
+  html[data-page="statistics"] #root .ssl-card.is-ok .ssl-num { background: var(--ok-600, #16a34a); }
+  html[data-page="statistics"] #root .ssl-card.is-ok .ssl-at { color: var(--ok-800, #166534); }
+  html[data-page="statistics"] #root .ssl-card.is-bad { border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); }
+  html[data-page="statistics"] #root .ssl-card.is-bad .ssl-num { background: var(--bad-500, #ef4444); }
+  html[data-page="statistics"] #root .ssl-solved { margin-top: 12px; }
+  @keyframes ssl-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root .ssl-pin { animation: none; } }
+  @media (min-width: 640px) {
+    html[data-page="statistics"] #root .ssl-body { grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); gap: 20px; align-items: start; }
+    html[data-page="statistics"] #root .ssl-rung { min-height: 52px; }
+  }
+}

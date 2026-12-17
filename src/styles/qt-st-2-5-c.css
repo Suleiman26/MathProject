@@ -1,0 +1,24 @@
+/* "בנו רשימה לפי מדדים" (qtypes st-2-5-c): src/topics/statistics/BuildList.jsx. Prefix sbl-. Statistics page only.
+   Three condition tiles (neutral → green ✓ / red ✗ after a check), five number boxes in one row (fits 320px),
+   the solved list as chips. Box, buttons and feedback come from qt-st-num.css (stn-*). */
+@layer page {
+  html[data-page="statistics"] #root .sbl :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .sbl-tiles { list-style: none; margin: 0 auto 14px; padding: 0; max-width: 420px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  html[data-page="statistics"] #root .sbl-tile { position: relative; display: grid; justify-items: center; gap: 2px; padding: 10px 6px 9px; border-radius: 14px; background: var(--surface-2, #f7f6f3); border: 1.5px solid var(--line, #e7e5e0); transition: background-color 180ms ease, border-color 180ms ease; }
+  html[data-page="statistics"] #root .sbl-tname { font-size: .85rem; font-weight: 700; color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .sbl-tval { font-size: 1.55rem; font-weight: 800; line-height: 1.15; color: var(--ink, #1c1b19); font-variant-numeric: lining-nums tabular-nums; }
+  html[data-page="statistics"] #root .sbl-mark { position: absolute; top: -9px; inset-inline-start: -7px; width: 22px; height: 22px; border-radius: 999px; display: none; place-items: center; font-size: .78rem; font-weight: 800; line-height: 1; color: #fff; }
+  html[data-page="statistics"] #root .sbl-tile.is-ok { background: var(--ok-50, #f0fdf4); border-color: var(--ok-500, #22c55e); }
+  html[data-page="statistics"] #root .sbl-tile.is-ok .sbl-tval { color: var(--ok-800, #166534); }
+  html[data-page="statistics"] #root .sbl-tile.is-ok .sbl-mark { display: grid; background: var(--ok-600, #16a34a); }
+  html[data-page="statistics"] #root .sbl-tile.is-bad { background: var(--bad-50, #fef2f2); border-color: var(--bad-500, #ef4444); }
+  html[data-page="statistics"] #root .sbl-tile.is-bad .sbl-tval { color: var(--bad-700, #b91c1c); }
+  html[data-page="statistics"] #root .sbl-tile.is-bad .sbl-mark { display: grid; background: var(--bad-500, #ef4444); }
+  html[data-page="statistics"] #root .sbl-boxes { display: grid; grid-template-columns: repeat(5, minmax(0, 64px)); justify-content: center; gap: 6px; }
+  html[data-page="statistics"] #root .sbl-boxes .sbl-in { width: 100%; padding: 0 2px; font-size: 1.15rem; }
+  html[data-page="statistics"] #root .sbl-solved .sls { clear: both; margin: 10px auto 4px; }
+  @media (min-width: 640px) {
+    html[data-page="statistics"] #root .sbl-boxes { gap: 10px; grid-template-columns: repeat(5, 72px); }
+    html[data-page="statistics"] #root .sbl-tval { font-size: 1.7rem; }
+  }
+}
