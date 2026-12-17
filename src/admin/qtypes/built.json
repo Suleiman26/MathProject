@@ -484,6 +484,32 @@
    ],
    "level": "easy",
    "ref": "src/topics/powers-roots/PowerForms.jsx, power-forms.js"
+  },
+  {
+   "id": "pr-3-1-b",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › א. כפל פשוט › כפל או חיבור?",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-1-b",
+   "type": "כפל או חיבור?",
+   "desc": "ארבעה שוויונות עם חיבור, כפל ואותיות שונות (למשל x³ + x³ = x⁶). לכל אחד לוחצים נכון או לא נכון; על טעות מוצג הכתיב הנכון.",
+   "answer": [
+    "choice"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/MulOrAdd.jsx, mul-or-add.js"
+  },
+  {
+   "id": "pr-3-3-b",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ג. חזקה עם מקדם › המקדם שנשכח",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-3-b",
+   "type": "המקדם שנשכח",
+   "desc": "תרגיל כמו (3x²)³ וארבע תשובות. בוחרים את הנכונה, ואז לכל תשובה שגויה בוחרים מה הטעות (המקדם לא הועלה, כפלו במקום להעלות, חיברו מעריכים).",
+   "answer": [
+    "choice"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/LostCoef.jsx, lost-coef.js"
   }
  ]
 }
