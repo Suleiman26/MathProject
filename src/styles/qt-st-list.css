@@ -1,8 +1,8 @@
 /* A list of numbers as soft chips (src/topics/statistics/more-list.jsx). Prefix sls-. Statistics page only.
-   Left to right, wraps on phones; the missing value is a dashed "?", marked values in the accent colour,
+   Left to right, wraps on phones (rows start at the left so the order stays readable); the missing value is a dashed "?", marked values in the accent colour,
    an added value carries a small "+" badge. */
 @layer page {
-  html[data-page="statistics"] #root .sls { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  html[data-page="statistics"] #root .sls { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
   html[data-page="statistics"] #root .sls :is(.nw-m, .nw-v) { color: inherit !important; }
   html[data-page="statistics"] #root .sls-v { position: relative; min-width: 46px; height: 44px; padding: 0 10px; display: inline-grid; place-items: center; border-radius: 12px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); font-size: 1.15rem; font-weight: 800; color: var(--ink, #1c1b19); font-variant-numeric: tabular-nums; }
   html[data-page="statistics"] #root .sls.is-small .sls-v { min-width: 40px; height: 38px; font-size: 1.02rem; border-radius: 10px; }
