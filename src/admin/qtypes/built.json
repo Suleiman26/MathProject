@@ -1107,6 +1107,84 @@
    ],
    "level": "easy",
    "ref": "src/topics/powers-roots/DecTen.jsx, dec-ten.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-2-b",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ב. חזקה של חזקה + כפל › המעריך הפנימי",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-2-b",
+   "type": "המעריך הפנימי",
+   "desc": "התוצאה ידועה וחסר המעריך שבתוך הסוגריים, למשל (x^?)⁴ · x³ = x²³. מקלידים אותו בתוך הסוגריים עצמם. שלוש צורות: הכפל אחרי הסוגריים, לפניהם, או סוגריים שניים ידועים.",
+   "answer": [
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/InnerExp.jsx, inner-exp.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-4-b",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ד. חילוק › מהשטח לצלע",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-4-b",
+   "type": "מהשטח לצלע",
+   "desc": "מלבן מצויר: השטח בפנים (24x⁷) וצלע אחת ידועה (6x³), הצלע השנייה מסומנת ?. מקלידים את המקדם ואת המעריך שלה. פעם שואלים על האורך ופעם על הרוחב.",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/AreaSide.jsx, area-side.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-4-c",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ד. חילוק › שתי אותיות ומעריך סמוי",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-4-c",
+   "type": "שתי אותיות ומעריך סמוי",
+   "desc": "חילוק עם שתי אותיות, כשלאחת מהן במכנה אין מעריך כתוב: x⁷y³ ÷ x²y (או כשבר). מקלידים את שני המעריכים של המנה.",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/TwoLetDiv.jsx, two-let-div.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-5-g",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ה. חזקה אפס › אפס שמתגלה בסוף",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-5-g",
+   "type": "אפס שמתגלה בסוף",
+   "desc": "ביטוי עם כמה חוקים בלי אפס כתוב, למשל (x³)² · x⁴ ÷ x¹⁰. שלב 1: המעריך הסופי. שלב 2: הערך כשמציבים מספר. ב־40% מהתרגילים המעריך יוצא 0 (ערך 1), ובשאר 1, 2 או 3.",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/ZeroEnd.jsx, zero-end.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-6-a",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ו. חזקה שלילית › איזו כתיבה נכונה?",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-6-a",
+   "type": "איזו כתיבה נכונה?",
+   "desc": "ביטוי עם מעריך שלילי ושתי אותיות (x⁻³y², גם x⁻³y⁻² ו־1/(x⁻³y²)). בוחרים מתוך ארבע את הכתיבה השווה לו עם מעריכים חיוביים בלבד.",
+   "answer": [
+    "choice"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/WhichWrite.jsx, which-write.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-3-6-g",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ו. חזקה שלילית › מציבים שלושה מספרים",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-6-g",
+   "type": "מציבים שלושה מספרים",
+   "desc": "ביטוי אחד x⁻ⁿ ושלושה מספרים להצבה: שלם, שבר ומספר שלילי. מקלידים את שלושת הערכים (מספר שלם או מונה ומכנה).",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/ThreeSubs.jsx, three-subs.js, PowSteps.jsx"
   }
  ]
 }
