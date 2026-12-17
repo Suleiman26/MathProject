@@ -346,6 +346,32 @@
    ],
    "level": "medium",
    "ref": "src/topics/equation-solver/SwapMachinesTab.jsx, swapMachines.js"
+  },
+  {
+   "id": "pr-2-1-f",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › אפשר לחבר מעריכים?",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-1-f",
+   "type": "אפשר לחבר מעריכים?",
+   "desc": "שישה כרטיסים, כל אחד תרגיל קצר (כמו 3⁴ · 3² או 2³ + 2⁴). לוחצים כדי לשים כל כרטיס בקופסה \"אפשר\" או \"אי אפשר\" לחבר את המעריכים, ו\"בדיקה\" מסבירה כל כרטיס שלא במקום.",
+   "answer": [
+    "tap-sort"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/CanAdd.jsx, can-add.js"
+  },
+  {
+   "id": "pr-2-2-b",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › המעריך החסר",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-2-b",
+   "type": "המעריך החסר",
+   "desc": "חילוק חזקות כשבר, עם מעריך אחד חסר במונה או במכנה (כמו 5 בחזקת ? חלקי 5⁴ = 5⁹). כותבים את המעריך החסר; לפעמים הכרטיס הפוך.",
+   "answer": [
+    "type-exponent"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/MissingExp.jsx, missing-exp.js"
   }
  ]
 }
