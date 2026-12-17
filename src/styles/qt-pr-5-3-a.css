@@ -49,4 +49,7 @@
   html[data-page="powers-roots"] #root .pnc-row { align-items: flex-start; }
   html[data-page="powers-roots"] #root .pnc-row > .pnc-eq { padding-top: .6em; }
   html[data-page="powers-roots"] #root .pnc-chain { display: inline-flex; flex-wrap: wrap; justify-content: center; column-gap: .35em; row-gap: 2px; direction: ltr; }
+  /* the "?" blank in a hint (M renders "?" as an empty .nw-slot): a small dashed box, same as chapter 3's typed types */
+  html[data-page="powers-roots"] #root .pnc .nw-slot { display: inline-block; width: 1.3em; height: 1.2em; vertical-align: -.22em; margin: 0 .12em; border-radius: 9px; border: 2px dashed var(--a-300, #c4b5fd); background: var(--a-50, #f5f3ff); }
+  html[data-page="powers-roots"] #root .pnc sup .nw-slot { width: 1em; height: 1em; border-radius: 6px; border-width: 1.5px; vertical-align: 0; }
 }
