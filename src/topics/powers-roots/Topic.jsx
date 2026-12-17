@@ -7,8 +7,8 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // The root sign that covers everything under it (fixes board #65).
 import { Root, RootText } from '@/components/Root';
-// Tab "תרגול נוסף" of chapters 1 and 2 (qtypes): ./more.jsx
-import { Ch1More, Ch2More } from './more';
+// Tab "תרגול נוסף" of chapters 1, 2 and 3 (qtypes): ./more.jsx
+import { Ch1More, Ch2More, Ch3More } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useRef,useCallback,useMemo}=React;
@@ -673,8 +673,9 @@ function Ch3(){
   return <div className="content">
     <div className="sub-btns">
       {paramNames.map((l,i)=><button key={i} className={`sub-btn ${subIdx===i?'active':''}`} data-mp-key={i===6?'ה. ביטוי מעורב':undefined} onClick={()=>switchSub(i)}>{String.fromCharCode(1488+i)}. {l}</button>)}
+      <button className={`sub-btn ${subIdx===7?'active':''}`} onClick={()=>setSubIdx(7)}>תרגול נוסף</button>
     </div>
-    {subIdx>=4?<ParamSteps key={subIdx} kind={paramKinds[subIdx]}/>:<>
+    {subIdx===7?<Ch3More key="more"/>:subIdx>=4?<ParamSteps key={subIdx} kind={paramKinds[subIdx]}/>:<>
     <div className="card">
       <div className="card-t">חוקי חזקות — פרמטרי</div>
       <div className="eq-box"><MxQ s={ex.q}/></div>
