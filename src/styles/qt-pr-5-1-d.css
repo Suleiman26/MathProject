@@ -1,0 +1,60 @@
+/* "בודקים עם מספר" (qtypes pr-5-1-d): src/topics/powers-roots/NumCheck.jsx. Prefix pnc- (the slider is pow-kit's
+   pk-sl, src/styles/qt-pr-2-kit.css). Display only, powers-roots page only. The slider and the "seen" dots on top;
+   four rows: the equality (big, left to right), the live values of both sides with "=" / "≠", the answer pair.
+   Phone: stacked; wide: the pair beside the equality. */
+@layer page {
+  html[data-page="powers-roots"] #root .pnc-card { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .pnc-card:focus { outline: none; }
+  html[data-page="powers-roots"] #root .pnc-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .pnc-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pnc-count { font-size: .85rem; font-weight: 600; color: var(--ok-700); background: var(--ok-50); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pnc-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pnc-dial { position: sticky; top: 64px; z-index: 2; margin: 0 0 12px; padding: 6px 0 8px; background: var(--surface); }
+  html[data-page="powers-roots"] #root .pnc-seen { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; font-size: .9rem; font-weight: 600; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .pnc-seen.is-open { color: var(--ok-700); }
+  html[data-page="powers-roots"] #root .pnc-dots { display: inline-flex; gap: 5px; }
+  html[data-page="powers-roots"] #root .pnc-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--surface-3); box-shadow: inset 0 0 0 1.5px var(--line-strong); transition: background-color 200ms var(--ease-out, ease-out); }
+  html[data-page="powers-roots"] #root .pnc-dot.is-on { background: var(--a-500); box-shadow: none; }
+  html[data-page="powers-roots"] #root .pnc-seen.is-open .pnc-dot { background: var(--ok-500); }
+  html[data-page="powers-roots"] #root .pnc-label { margin-bottom: 6px; }
+
+  html[data-page="powers-roots"] #root .pnc-rows { list-style: none; margin: 0; padding: 0; counter-reset: pnc; }
+  html[data-page="powers-roots"] #root .pnc-row { counter-increment: pnc; position: relative; display: grid; grid-template-columns: 1fr; gap: 8px; padding: 12px 0 14px; border-top: 1px solid var(--line); }
+  html[data-page="powers-roots"] #root .pnc-row:first-child { border-top: 0; }
+  html[data-page="powers-roots"] #root .pnc-row::before { content: counter(pnc); position: absolute; inset-inline-start: 0; top: 14px; width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; font-size: .78rem; font-weight: 700; color: var(--ink-3); background: var(--surface-3); }
+  html[data-page="powers-roots"] #root .pnc-row.is-ok::before { content: '✓'; color: var(--ok-800); background: var(--ok-50); }
+  html[data-page="powers-roots"] #root .pnc-row.is-bad::before { content: '✕'; color: var(--bad-800); background: var(--bad-50); }
+  html[data-page="powers-roots"] #root .pnc-eq { text-align: center; font-size: clamp(1.2rem, 6vw, 1.55rem); line-height: 1.35; padding: 0 26px; color: var(--ink); }
+  html[data-page="powers-roots"] #root .pnc-live { justify-self: center; display: inline-flex; align-items: baseline; gap: 10px; padding: 4px 14px; border-radius: 999px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-2); max-width: 100%; box-sizing: border-box; }
+  html[data-page="powers-roots"] #root .pnc-rel { font-size: 1.15rem; line-height: 1; }
+  html[data-page="powers-roots"] #root .pnc-live.is-same .pnc-rel { color: var(--ok-700); }
+  html[data-page="powers-roots"] #root .pnc-live.is-diff { background: var(--bad-50); box-shadow: inset 0 0 0 1px var(--bad-200); }
+  html[data-page="powers-roots"] #root .pnc-live.is-diff .pnc-rel { color: var(--bad-700); }
+  html[data-page="powers-roots"] #root .pnc-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 320px; width: 100%; margin: 0 auto; }
+  html[data-page="powers-roots"] #root .pnc-b { margin: 0; min-width: 0; min-height: 48px; padding: 8px 10px; font-size: 1rem; font-weight: 700; border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  html[data-page="powers-roots"] #root .pnc-b:disabled { cursor: default; opacity: 1; }
+  html[data-page="powers-roots"] #root .pnc-step.is-locked .pnc-b { opacity: .45; }
+  html[data-page="powers-roots"] #root .pnc-b.pnc-off { opacity: .5; box-shadow: none; }
+  html[data-page="powers-roots"] #root .pnc-b.pnc-reveal { background: var(--surface); border: 2px dashed var(--ok-500); color: var(--ok-800); box-shadow: none; }
+  html[data-page="powers-roots"] #root .pnc-fb { margin: 2px 0 0; font-size: .98rem; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pnc-fix { margin: 0; text-align: center; font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--ok-800); text-wrap: pretty; animation: pnc-in 280ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pnc :is(.pnc-fb, .pnc-fix, .pnc-lesson) :is(.pk-glue, .nw-m) { white-space: normal; }
+  html[data-page="powers-roots"] #root .pnc :is(.pnc-fb, .pnc-fix, .pnc-lesson) .nw-m { display: inline; }
+  @media (min-width: 640px) {
+    html[data-page="powers-roots"] #root .pnc-row { grid-template-columns: minmax(0, 1fr) 250px; align-items: center; column-gap: 16px; }
+    html[data-page="powers-roots"] #root .pnc-eq { text-align: start; padding-inline-start: 36px; padding-inline-end: 0; }
+    html[data-page="powers-roots"] #root .pnc-live { grid-column: 1; grid-row: 2; justify-self: start; margin-inline-start: 36px; }
+    html[data-page="powers-roots"] #root .pnc-btns { grid-column: 2; grid-row: 1 / span 2; }
+    html[data-page="powers-roots"] #root .pnc-row::before { top: 16px; }
+    html[data-page="powers-roots"] #root :is(.pnc-fb, .pnc-fix) { grid-column: 1 / -1; }
+    html[data-page="powers-roots"] #root .pnc-fix { text-align: start; padding-inline-start: 36px; }
+  }
+  html[data-page="powers-roots"] #root .pnc-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .pnc-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pnc-end .pnc-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink); }
+  html[data-page="powers-roots"] #root :is(.pnc-end, .pnc-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="powers-roots"] #root .pnc-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .pnc-other { background: transparent; border: 0; color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+  @keyframes pnc-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .pnc-fix { animation: none; } }
+}

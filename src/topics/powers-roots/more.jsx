@@ -63,6 +63,10 @@ import SameQuot from './SameQuot';
 import FactorGrid from './FactorGrid';
 import TenZeros from './TenZeros';
 import PowLine from './PowLine';
+import MulPyramid from './MulPyramid';
+import WhereWrong from './WhereWrong';
+import GardenFence from './GardenFence';
+import NumCheck from './NumCheck';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -119,6 +123,7 @@ export function Ch2More() {
 const MORE3 = [
   { id: 'pr-3-1-a', label: 'כפל עם מקדמים', Comp: CoefMul, group: 'א. כפל פשוט' },
   { id: 'pr-3-1-b', label: 'כפל או חיבור?', Comp: MulOrAdd, group: 'א. כפל פשוט' },
+  { id: 'pr-3-1-c', label: 'פירמידת כפל', Comp: MulPyramid, group: 'א. כפל פשוט' },
   { id: 'pr-3-2-g', label: 'שני סוגריים', Comp: TwoBrackets, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-2-b', label: 'המעריך הפנימי', Comp: InnerExp, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-3-a', label: 'מקדם שלילי', Comp: SignCoef, group: 'ג. חזקה עם מקדם' },
@@ -133,6 +138,7 @@ const MORE3 = [
   { id: 'pr-3-6-a', label: 'איזו כתיבה נכונה?', Comp: WhichWrite, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-g', label: 'מציבים שלושה מספרים', Comp: ThreeSubs, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-7-g', label: 'שלוש אותיות', Comp: ThreeLetters, group: 'ז. ביטוי מעורב' },
+  { id: 'pr-3-7-b', label: 'איפה השתבש?', Comp: WhereWrong, group: 'ז. ביטוי מעורב' },
 ];
 
 let lastType3 = null; // chapter 3: the chip chosen last, kept while the page is open
@@ -151,6 +157,7 @@ const MORE4 = [
   { id: 'pr-4-2-h', label: 'מפושט עד הסוף?', Comp: SimplestRoot, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-3-a', label: 'שורש של סכום', Comp: RootSum, group: 'ג. פעולות עם שורשים' },
   { id: 'pr-4-3-b', label: 'מקדמים וריבוע', Comp: CoefRoots, group: 'ג. פעולות עם שורשים' },
+  { id: 'pr-4-3-c', label: 'גדר לגינה ריבועית', Comp: GardenFence, group: 'ג. פעולות עם שורשים' },
 ];
 
 let lastType4 = null; // chapter 4: the chip chosen last, kept while the page is open
@@ -164,6 +171,7 @@ export function Ch4More() {
 const MORE5 = [
   { id: 'pr-5-2-a', label: 'שורש של חזקה: מה נכון?', Comp: RootPower },
   { id: 'pr-5-3-a', label: 'מקדם בחזקה שלילית', Comp: NegCoef },
+  { id: 'pr-5-1-d', label: 'בודקים עם מספר', Comp: NumCheck },
 ];
 
 let lastType5 = null; // chapter 5: the chip chosen last, kept while the page is open

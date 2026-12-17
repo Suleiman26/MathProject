@@ -1,0 +1,24 @@
+/* "גדר לגינה ריבועית" (qtypes pr-4-3-c): src/topics/powers-roots/GardenFence.jsx on the shared engine RootSteps
+   (prt-*). Prefix pgf-. Display only, powers-roots page only. The question box: the story line, a square garden
+   (a lawn with its area, a dashed fence around it, or on three sides with the house wall on top), the side and the
+   fence labels that fill in as the steps close. */
+@layer page {
+  html[data-page="powers-roots"] #root .prt--pr-4-3-c .prt-q { font-size: 1rem; padding: 14px 12px 16px; text-align: center; }
+  html[data-page="powers-roots"] #root .pgf-story { margin: 0 0 16px; font-size: 1.04rem; font-weight: 600; line-height: 1.65; color: var(--ink); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pgf-n { font-weight: 800; }
+  html[data-page="powers-roots"] #root .pgf-scene { display: grid; justify-items: center; gap: 12px; }
+  html[data-page="powers-roots"] #root .pgf-yard { position: relative; width: min(56%, 176px); aspect-ratio: 1; margin-top: 14px; border-radius: 4px; background: radial-gradient(120% 90% at 30% 20%, var(--ok-50), var(--ok-100) 70%); box-shadow: inset 0 0 0 1.5px var(--ok-200); outline: 3px dashed color-mix(in srgb, var(--a-600) 75%, transparent); outline-offset: 6px; display: grid; place-items: center; }
+  html[data-page="powers-roots"] #root .pgf-wall { position: absolute; top: -16px; left: -14px; right: -14px; height: 18px; border-radius: 3px; background: var(--ink-3); display: grid; place-items: center; }
+  html[data-page="powers-roots"] #root .pgf-wall > span { font-size: .72rem; font-weight: 700; line-height: 1; color: var(--surface); }
+  html[data-page="powers-roots"] #root .pgf-area { font-size: 1.15rem; font-weight: 800; color: var(--ok-800); }
+  html[data-page="powers-roots"] #root :is(.pgf-side, .pgf-fence) { display: flex; align-items: baseline; justify-content: center; gap: 8px; min-height: 34px; }
+  html[data-page="powers-roots"] #root .pgf-fence { margin-top: 6px; padding: 4px 14px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); width: fit-content; margin-inline: auto; }
+  html[data-page="powers-roots"] #root .pgf-fence.is-known { box-shadow: inset 0 0 0 1.5px var(--a-200); }
+  html[data-page="powers-roots"] #root .pgf-tag { font-size: .88rem; font-weight: 600; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .pgf-qm { font-size: 1.25rem; font-weight: 800; color: var(--a-600); }
+  html[data-page="powers-roots"] #root .pgf-val { font-size: 1.3rem; color: var(--ink); animation: pgf-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pgf-approx { font-size: 1.05rem; font-weight: 700; color: var(--ok-700); }
+  html[data-page="powers-roots"] #root .pgf-fig :is(.nw-m, .nw-v) { color: inherit !important; }
+  @keyframes pgf-in { from { opacity: 0; transform: translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .pgf-val { animation: none; } }
+}

@@ -1,0 +1,19 @@
+/* "פירמידת כפל" (qtypes pr-3-1-c): src/topics/powers-roots/MulPyramid.jsx on the shared engine PowSteps (pps-*).
+   Prefix ppy-. Display only, powers-roots page only. The pyramid: 3 / 2 / 1 bricks, laid like a wall (each brick
+   sits on the seam of the two under it). Given bricks warm, the brick asked now outlined with "?", bricks still
+   to come dashed, solved bricks green. */
+@layer page {
+  html[data-page="powers-roots"] #root .pps--pr-3-1-c .pps-q { padding: 16px 8px 14px; }
+  html[data-page="powers-roots"] #root .ppy-fig { width: 100%; max-width: 330px; margin: 0 auto; display: grid; gap: 6px; }
+  html[data-page="powers-roots"] #root .ppy-row { display: flex; justify-content: center; gap: 6px; }
+  html[data-page="powers-roots"] #root .ppy-brick { flex: 0 0 calc((100% - 12px) / 3); box-sizing: border-box; height: 54px; border-radius: 10px; display: grid; place-items: center; font-size: clamp(1.2rem, 5.8vw, 1.5rem); line-height: 1; color: var(--ink); transition: background-color 220ms var(--ease-out, ease-out), box-shadow 220ms var(--ease-out, ease-out); }
+  html[data-page="powers-roots"] #root .ppy-brick.is-given { background: var(--a-50); box-shadow: inset 0 0 0 1.5px var(--a-200), 0 3px 0 var(--a-200); }
+  html[data-page="powers-roots"] #root .ppy-brick.is-open { background: var(--surface); box-shadow: inset 0 0 0 2.5px var(--a-500), 0 3px 0 var(--a-200); color: var(--a-700); }
+  html[data-page="powers-roots"] #root .ppy-brick.is-later { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); outline: 0; border: 1.5px dashed var(--line-strong); box-shadow: none; }
+  html[data-page="powers-roots"] #root .ppy-brick.is-solved { background: var(--ok-50); box-shadow: inset 0 0 0 1.5px var(--ok-200), 0 3px 0 var(--ok-200); color: var(--ok-800); animation: ppy-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .ppy-q { font-weight: 800; font-size: 1.15em; animation: ppy-pulse 1.6s ease-in-out infinite; }
+  html[data-page="powers-roots"] #root .ppy-fig :is(.nw-m, .nw-v) { color: inherit !important; }
+  @keyframes ppy-in { from { transform: scale(.92); opacity: .4; } }
+  @keyframes ppy-pulse { 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root :is(.ppy-brick, .ppy-q) { animation: none !important; transition: none; } }
+}

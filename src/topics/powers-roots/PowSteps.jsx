@@ -17,7 +17,8 @@
    a wrong pick is a NEW "fb err" (counted) and that button is crossed out; picks ignore taps for 400ms after the
    step before closed. step.solvedText (Hebrew with [[math]]) replaces the solved line of a choice step.
    Batch pr3-d (pr-3-2-b, pr-3-4-b, pr-3-4-c, pr-3-5-g, pr-3-6-a, pr-3-6-g) added the optional prop Fig: a component
-   ({ card, text }) drawn inside the question box instead of card.q (pr-3-4-b: the rectangle). */
+   ({ card, text }) drawn inside the question box instead of card.q (pr-3-4-b: the rectangle).
+   Batch pr-m2 (pr-3-1-c, pr-3-7-b): Fig also gets `at`, the open step's index (steps before it are closed). */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-pr-3-typed.css';
 import { M } from '../new/rich';
@@ -243,7 +244,7 @@ export default function PowSteps({ mod, id, Fig }) {
         <p className="pps-intro">{TEXT.intro}</p>
         <div className="pps-body" key={card.key}>
           <div className={`eq-box pps-q${Fig ? ' pps-q-fig' : ''}`} role="img" aria-label={card.qAria}>
-            {Fig ? <Fig card={card} text={TEXT} /> : Array.isArray(card.q) ? (
+            {Fig ? <Fig card={card} text={TEXT} at={at} /> : Array.isArray(card.q) ? (
               <span className="pps-qs">{card.q.map((x, i) => (
                 <React.Fragment key={i}>{i > 0 && <span className="pps-qor">{card.qJoin || ''}</span>}<M s={nb(x)} /></React.Fragment>
               ))}</span>

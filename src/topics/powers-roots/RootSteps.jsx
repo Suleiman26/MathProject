@@ -10,7 +10,9 @@
    the card then ends with an end card, not a banner).
    Double taps: "בדיקה" ignores the same answer for 400ms; "הצגת התשובה", "תרגיל חדש" and "תרגיל אחר" ignore taps
    for 400ms after they appear (window capture listener: mp-runtime listens on the document in the capture phase).
-   Held Enter = one check. key per card and per step (WebKit stale DOM). Styles: src/styles/qt-pr-4-typed.css (prt-*). */
+   Held Enter = one check. key per card and per step (WebKit stale DOM). Styles: src/styles/qt-pr-4-typed.css (prt-*).
+   Batch pr-m2 (pr-4-3-c) added the optional prop Fig: a component ({ card, text, at }) drawn in the question box
+   instead of card.q (`at` = the open step's index). Types without Fig are unchanged. */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-pr-4-typed.css';
 import { Root } from '@/components/Root';
@@ -70,7 +72,7 @@ function Chain({ s }) {
   );
 }
 
-export default function RootSteps({ mod, id }) {
+export default function RootSteps({ mod, id, Fig }) {
   const { makeDeck, TEXT, countLine } = mod;
   const deck = useRef(null);
   if (!deck.current) deck.current = makeDeck();
@@ -229,7 +231,9 @@ export default function RootSteps({ mod, id }) {
         </div>
         <p className="prt-intro">{TEXT.intro}</p>
         <div className="prt-body" key={card.key}>
-          {card.q && <div className="eq-box prt-q" role="img" aria-label={card.qAria}><M s={nb(card.q)} /></div>}
+          {Fig ? (
+            <div className="eq-box prt-q prt-q-fig" role="img" aria-label={card.qAria}><Fig card={card} text={TEXT} at={at} /></div>
+          ) : card.q && <div className="eq-box prt-q" role="img" aria-label={card.qAria}><M s={nb(card.q)} /></div>}
           {steps.map((s, i) => {
             if (i > at) return null;
             const open = i === at;
