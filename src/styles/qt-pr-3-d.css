@@ -1,0 +1,59 @@
+/* Chapter "3. פרמטרי" batch pr3-d on the shared typed engine (src/topics/powers-roots/PowSteps.jsx): pr-3-2-b, pr-3-4-b,
+   pr-3-4-c, pr-3-5-g, pr-3-6-a, pr-3-6-g. Prefix pq3d- (+ the engine's .pps--<id>). Display only, powers-roots page only. */
+@layer page {
+  /* long questions: a size that keeps them on one line at 320px */
+  html[data-page="powers-roots"] #root :is(.pps--pr-3-2-b, .pps--pr-3-5-g) .pps-q { font-size: clamp(1.15rem, 5.9vw, 1.8rem); padding: 16px 4px; }
+  /* pr-3-2-b: the missing exponent is a clear dashed slot, and the typed bracket sits tight like written math */
+  html[data-page="powers-roots"] #root .pps--pr-3-2-b .pps-q sup .nw-slot { width: .92em; height: .92em; border-width: 2px; border-color: var(--a-500, #8b5cf6); vertical-align: -.05em; }
+  html[data-page="powers-roots"] #root .pps--pr-3-2-b .pps-row { gap: .06em; }
+  html[data-page="powers-roots"] #root .pps--pr-3-2-b .pps-row > .pps-fix:first-child { margin-inline-end: 0; }
+  html[data-page="powers-roots"] #root :is(.pps--pr-3-4-c, .pps--pr-3-5-g) .nw-fr > span { padding: 0 .3em; }
+  html[data-page="powers-roots"] #root .pps--pr-3-4-c .pps-q { padding: 16px 6px; }
+
+  /* pr-3-4-b: the rectangle drawing in the question box */
+  html[data-page="powers-roots"] #root .pps-q.pps-q-fig { font-size: 1rem; padding: 14px 10px 16px; }
+  html[data-page="powers-roots"] #root .pq3d-fig {
+    direction: rtl; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: ". h" "v r";
+    gap: 6px 10px; width: min(100%, 360px); margin: 0 auto; align-items: stretch;
+  }
+  html[data-page="powers-roots"] #root .pq3d-rect {
+    grid-area: r; min-height: 124px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 2.5px solid var(--ink, #1c1b19); border-radius: 3px;
+    background: repeating-linear-gradient(135deg, var(--a-50, #f0fdfa) 0 10px, var(--surface, #fff) 10px 20px);
+  }
+  html[data-page="powers-roots"] #root .pq3d-area { font-size: clamp(1.5rem, 7.4vw, 2rem); }
+  html[data-page="powers-roots"] #root .pq3d-name { font-size: .78rem; font-weight: 700; color: var(--ink-3, #8a877f); line-height: 1.2; }
+  html[data-page="powers-roots"] #root .pq3d-dim { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  html[data-page="powers-roots"] #root .pq3d-val { font-size: 1.3rem; }
+  /* the measure lines with end ticks, drawn along the edge they name */
+  html[data-page="powers-roots"] #root .pq3d-dim::after { content: ""; position: absolute; box-sizing: border-box; border-color: var(--ink-3, #8a877f); border-style: solid; border-width: 0; }
+  html[data-page="powers-roots"] #root .pq3d-dim-h { grid-area: h; padding-bottom: 12px; }
+  html[data-page="powers-roots"] #root .pq3d-dim-h::after {
+    inset: auto 0 0 0; height: 10px; border-inline-width: 1.5px;
+    background: linear-gradient(var(--ink-3, #8a877f), var(--ink-3, #8a877f)) center / 100% 1.5px no-repeat;
+  }
+  html[data-page="powers-roots"] #root .pq3d-dim-v { grid-area: v; flex-direction: column; gap: 2px; padding-inline-end: 14px; min-width: 64px; }
+  html[data-page="powers-roots"] #root .pq3d-dim-v::after {
+    inset: 0 auto 0 0; width: 10px; border-block-width: 1.5px;
+    background: linear-gradient(var(--ink-3, #8a877f), var(--ink-3, #8a877f)) center / 1.5px 100% no-repeat;
+  }
+  html[data-page="powers-roots"] #root .pq3d-q {
+    display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; font-size: 1.3rem; font-weight: 800;
+    color: var(--a-700, #0f766e); background: var(--a-50, #f0fdfa); border: 2px dashed var(--a-300, #5eead4);
+  }
+  html[data-page="powers-roots"] #root .pq3d-is-ask .pq3d-name { color: var(--a-700, #0f766e); }
+
+  /* pr-3-6-a: four writings with fractions, a 2 × 2 grid */
+  html[data-page="powers-roots"] #root .pps--pr-3-6-a .pps-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; }
+  @media (min-width: 640px) { html[data-page="powers-roots"] #root .pps--pr-3-6-a .pps-picks { grid-template-columns: repeat(4, minmax(0, 132px)); } }
+  html[data-page="powers-roots"] #root .pps--pr-3-6-a .pps-pick { min-width: 0; width: 100%; min-height: 76px; font-size: 1.3rem; }
+  html[data-page="powers-roots"] #root .pps--pr-3-6-a .pps-q { padding: 16px 6px; }
+
+  /* pr-3-6-g: three rows, the "=" pieces lined up */
+  html[data-page="powers-roots"] #root .pps--pr-3-6-g .pps-row { font-size: clamp(1.3rem, 6.6vw, 1.8rem); align-items: center; }
+  html[data-page="powers-roots"] #root .pps--pr-3-6-g .pps-row > .pps-fix { padding-top: 0; min-width: 4.6em; text-align: end; }
+  html[data-page="powers-roots"] #root .pps--pr-3-6-g .pps-row > .pps-in.pps-wide { margin-top: 0; width: 132px; }
+  html[data-page="powers-roots"] #root .pps--pr-3-6-g .pps-frac { width: 132px; }
+  html[data-page="powers-roots"] #root .pps--pr-3-6-g .pps .pps-frac .pps-in, html[data-page="powers-roots"] #root .pps--pr-3-6-g .pps-frac .pps-in { width: 72px; }
+  html[data-page="powers-roots"] #root .pps--pr-3-6-g .pps-rows > .pps-row + .pps-row { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line, #e7e5e0); }
+}

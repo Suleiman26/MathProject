@@ -53,6 +53,12 @@ import ZeroExp from './ZeroExp';
 import FracNeg from './FracNeg';
 import MinusWhere from './MinusWhere';
 import DecTen from './DecTen';
+import InnerExp from './InnerExp';
+import AreaSide from './AreaSide';
+import TwoLetDiv from './TwoLetDiv';
+import ZeroEnd from './ZeroEnd';
+import WhichWrite from './WhichWrite';
+import ThreeSubs from './ThreeSubs';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -106,12 +112,18 @@ const MORE3 = [
   { id: 'pr-3-1-a', label: 'כפל עם מקדמים', Comp: CoefMul, group: 'א. כפל פשוט' },
   { id: 'pr-3-1-b', label: 'כפל או חיבור?', Comp: MulOrAdd, group: 'א. כפל פשוט' },
   { id: 'pr-3-2-g', label: 'שני סוגריים', Comp: TwoBrackets, group: 'ב. חזקה של חזקה + כפל' },
+  { id: 'pr-3-2-b', label: 'המעריך הפנימי', Comp: InnerExp, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-3-a', label: 'מקדם שלילי', Comp: SignCoef, group: 'ג. חזקה עם מקדם' },
   { id: 'pr-3-3-b', label: 'המקדם שנשכח', Comp: LostCoef, group: 'ג. חזקה עם מקדם' },
   { id: 'pr-3-4-g', label: 'בודקים בכפל', Comp: BackCheck, group: 'ד. חילוק' },
+  { id: 'pr-3-4-b', label: 'מהשטח לצלע', Comp: AreaSide, group: 'ד. חילוק' },
+  { id: 'pr-3-4-c', label: 'שתי אותיות ומעריך סמוי', Comp: TwoLetDiv, group: 'ד. חילוק' },
   { id: 'pr-3-5-b', label: 'השלימו כך שייצא 1', Comp: MakeOne, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-c', label: 'פשטו ואז הציבו', Comp: ZeroSub, group: 'ה. חזקה אפס' },
+  { id: 'pr-3-5-g', label: 'אפס שמתגלה בסוף', Comp: ZeroEnd, group: 'ה. חזקה אפס' },
   { id: 'pr-3-6-h', label: 'מי גדול יותר?', Comp: WhoBigger, group: 'ו. חזקה שלילית' },
+  { id: 'pr-3-6-a', label: 'איזו כתיבה נכונה?', Comp: WhichWrite, group: 'ו. חזקה שלילית' },
+  { id: 'pr-3-6-g', label: 'מציבים שלושה מספרים', Comp: ThreeSubs, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-7-g', label: 'שלוש אותיות', Comp: ThreeLetters, group: 'ז. ביטוי מעורב' },
 ];
 
