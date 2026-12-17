@@ -1,0 +1,71 @@
+/* "התשובה הגיונית?" (qtypes es-5-1-b), chapter "5. שאלות מילוליות" › "תרגול נוסף".
+   Component: src/topics/equation-solver/SenseTab.jsx (imported there only). Prefix sns-, every rule scoped to the
+   equation-solver page. The card, tag, feedback, buttons and banner are the chapter engine's own (nw-*,
+   src/topics/new/engine-css.js); this file draws the story box (the setting, what x is, the number that came
+   out), the two notebook steps and their options. */
+@layer page {
+  html[data-page="equation-solver"] #root .sns-card { --sns-bg: color-mix(in srgb, var(--a-50) 75%, #fff); }
+
+  /* ── the story ── */
+  html[data-page="equation-solver"] #root .sns-story {
+    margin: 6px 0 4px; padding: 14px 16px; border-radius: 16px; background: var(--sns-bg);
+    animation: sns-in 240ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  html[data-page="equation-solver"] #root .sns-story p { margin: 0; line-height: 1.7; }
+  html[data-page="equation-solver"] #root .sns-set { font-size: 1.02rem; font-weight: 600; color: var(--ink); }
+  html[data-page="equation-solver"] #root .sns-x { margin-top: 2px !important; font-size: .95rem; color: var(--ink-2); }
+  html[data-page="equation-solver"] #root .sns-res {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+    margin-top: 10px !important; padding-top: 10px; border-top: 1px dashed color-mix(in srgb, var(--a-500) 35%, transparent);
+    font-size: .95rem; color: var(--ink-2);
+  }
+  html[data-page="equation-solver"] #root .sns-val {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 2px 14px; border-radius: 12px;
+    background: #fff; box-shadow: 0 1px 0 var(--line), 0 0 0 1.5px var(--a-200);
+    font-size: 1.25rem; font-weight: 700; color: var(--a-800); white-space: nowrap;
+  }
+  html[data-page="equation-solver"] #root .sns-val :is(.nw-m, .nw-v) { color: inherit !important; }
+
+  /* a step = a notebook block (the site paints every .step-card as a lifted white card) */
+  html[data-page="equation-solver"] #root .sns-step {
+    margin: 16px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; animation: none;
+  }
+  html[data-page="equation-solver"] #root .sns-step2 { animation: sns-in 240ms cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes sns-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  html[data-page="equation-solver"] #root .sns-lbl {
+    display: block; width: auto; margin: 0 0 6px; padding: 0; border-radius: 0; background: none; direction: rtl; text-align: right;
+    font-size: .84rem; font-weight: 600; line-height: 1.3; color: var(--ink-3);
+  }
+  html[data-page="equation-solver"] #root .sns-done .sns-lbl { color: var(--ok-700); }
+  html[data-page="equation-solver"] #root .sns-q { margin: 0 0 10px; font-size: 1rem; font-weight: 600; line-height: 1.7; color: var(--ink); }
+
+  /* ── the options ── */
+  html[data-page="equation-solver"] #root .sns-opts { display: flex; gap: 8px; margin: 0; }
+  html[data-page="equation-solver"] #root .sns-opt {
+    flex: 1 1 0; min-width: 0; min-height: 52px; margin: 0; padding: 8px 12px; border-radius: 14px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.3;
+    box-shadow: none; transition: border-color .15s, background-color .15s;
+  }
+  @media (hover: hover) {
+    html[data-page="equation-solver"] #root .sns-opt:not(:disabled):hover { border-color: var(--a-500); background: var(--sns-bg); }
+  }
+  html[data-page="equation-solver"] #root .sns-opt:not(:disabled):active { border-color: var(--a-500); background: var(--sns-bg); }
+  html[data-page="equation-solver"] #root .sns-opt:focus-visible { outline: none; box-shadow: var(--ring); }
+  html[data-page="equation-solver"] #root .sns-opt:disabled { opacity: 1; cursor: default; }
+  html[data-page="equation-solver"] #root .sns-opt.correct { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .sns-opt.wrong { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-700); }
+  html[data-page="equation-solver"] #root .sns-opt.sns-key { border-color: var(--ok-500); border-width: 2px; background: #fff; color: var(--ok-800); }
+  html[data-page="equation-solver"] #root .sns-msg { margin-top: 12px; }
+  html[data-page="equation-solver"] #root .sns-card :is(.fb, .nw-warn) :is(.nw-m, .nw-v),
+  html[data-page="equation-solver"] #root .sns-win :is(.nw-m, .nw-v) { display: inline !important; color: inherit !important; }
+  html[data-page="equation-solver"] #root .sns-why { margin: 6px 0 12px; font-size: .95rem; font-weight: 500; line-height: 1.65; }
+
+  /* the three reasons: one column on phones, a row on wider screens */
+  @media (max-width: 639px) {
+    html[data-page="equation-solver"] #root .sns-three { flex-direction: column; }
+    html[data-page="equation-solver"] #root .sns-three .sns-opt { flex: 0 0 auto; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root :is(.sns-story, .sns-step2) { animation: none; }
+  }
+}

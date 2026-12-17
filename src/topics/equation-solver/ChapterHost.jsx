@@ -22,6 +22,8 @@ import SwapMachinesTab from './SwapMachinesTab';
 import NegMulTab from './NegMulTab';
 import NoSolutionTab from './NoSolutionTab';
 import BackwardTab from './BackwardTab';
+import SenseTab from './SenseTab';
+import AgesTab from './AgesTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
@@ -45,6 +47,11 @@ const MORE = {
   solve: [
     { id: 'no-solution', label: 'אין פתרון או כל מספר', Comp: NoSolutionTab },
     { id: 'backward', label: 'מהסוף להתחלה', Comp: BackwardTab },
+  ],
+  // "5. שאלות מילוליות" (engine chapter wordsLinear; link: ?ch=5. שאלות מילוליות&sub=תרגול נוסף&type=sense)
+  'word-problems': [
+    { id: 'sense', label: 'התשובה הגיונית?', Comp: SenseTab },
+    { id: 'ages', label: 'גילים: עכשיו ובעוד כמה שנים', Comp: AgesTab },
   ],
 };
 

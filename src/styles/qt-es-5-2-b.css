@@ -1,0 +1,60 @@
+/* "גילים: עכשיו ובעוד כמה שנים" (qtypes es-5-2-b), chapter "5. שאלות מילוליות" › "תרגול נוסף".
+   Component: src/topics/equation-solver/AgesTab.jsx (imported there only). Prefix agt-, every rule scoped to the
+   equation-solver page. The card, tag, feedback, buttons, banner and the work table / equation box are the chapter
+   engine's own (nw-*, nw-wk-*: src/topics/new/engine-css.js, the same look as the chapter's motion table); this
+   file draws the story box, the three notebook steps, the "now" column and the x row. */
+@layer page {
+  html[data-page="equation-solver"] #root .agt-card { --agt-bg: color-mix(in srgb, var(--a-50) 75%, #fff); }
+
+  /* ── the story ── */
+  html[data-page="equation-solver"] #root .agt-story {
+    margin: 6px 0 4px; padding: 14px 16px; border-radius: 16px; background: var(--agt-bg);
+    animation: agt-in 240ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+  html[data-page="equation-solver"] #root .agt-story p { margin: 0; line-height: 1.75; }
+  html[data-page="equation-solver"] #root .agt-set { font-size: 1.02rem; color: var(--ink); }
+  html[data-page="equation-solver"] #root .agt-q { margin-top: 2px !important; font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+
+  /* a step = a notebook block (the site paints every .step-card as a lifted white card, done = green card) */
+  html[data-page="equation-solver"] #root .agt-step,
+  html[data-page="equation-solver"] #root .agt-step.done {
+    margin: 16px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; animation: none;
+  }
+  html[data-page="equation-solver"] #root .agt-step.agt-in { animation: agt-in 240ms cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes agt-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  html[data-page="equation-solver"] #root .agt-lbl {
+    display: block; width: auto; margin: 0 0 4px; padding: 0; border-radius: 0; background: none; direction: rtl; text-align: right;
+    font-size: .84rem; font-weight: 600; line-height: 1.3; color: var(--ink-3);
+  }
+  html[data-page="equation-solver"] #root .agt-step.done .agt-lbl,
+  html[data-page="equation-solver"] #root .agt-won .agt-lbl { color: var(--ok-700); }
+  html[data-page="equation-solver"] #root .agt-ask { margin: 0 0 10px; font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--ink); }
+
+  /* ── the table: the engine's work table; "now" is given, the last column is typed ── */
+  html[data-page="equation-solver"] #root .agt-table thead th:first-child { width: 28%; }
+  html[data-page="equation-solver"] #root .agt-table thead th:nth-child(2) { width: 24%; }
+  html[data-page="equation-solver"] #root .agt-table thead th :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .agt-now { font-size: 1.1rem; font-weight: 700; color: var(--ink-2); }
+  html[data-page="equation-solver"] #root .agt-cell { height: 46px; font-size: 1.1rem; }
+  html[data-page="equation-solver"] #root .agt-cell::placeholder { color: var(--ink-3); font-weight: 500; }
+  /* the engine's nw-wk-* rules are unlayered: a state colour here needs !important */
+  html[data-page="equation-solver"] #root .agt-cell.ok { border-color: var(--ok-500) !important; background: var(--ok-50) !important; color: var(--ok-800) !important; }
+  html[data-page="equation-solver"] #root .agt-step.done .nw-wk-table tr :is(th, td) { background: #fff; }
+
+  /* ── the equation and x ── */
+  html[data-page="equation-solver"] #root .agt-eq { height: 52px; }
+  html[data-page="equation-solver"] #root .agt-xrow { display: flex; align-items: center; gap: 10px; max-width: 260px; }
+  html[data-page="equation-solver"] #root .agt-xl { flex: none; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+  html[data-page="equation-solver"] #root .agt-x { text-align: center; }
+
+  html[data-page="equation-solver"] #root .agt-msg { margin-top: 12px; }
+  html[data-page="equation-solver"] #root .agt-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; justify-content: flex-start; }
+  html[data-page="equation-solver"] #root .agt-act .btn { min-height: 48px; }
+  /* math inside a message / the banner flows as text and takes its colour */
+  html[data-page="equation-solver"] #root .agt-card :is(.fb, .nw-warn) :is(.nw-m, .nw-v),
+  html[data-page="equation-solver"] #root .agt-win > :is(.nw-m, .nw-v) { display: inline !important; color: inherit !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root :is(.agt-story, .agt-step.agt-in) { animation: none; }
+  }
+}
