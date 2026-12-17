@@ -726,6 +726,33 @@
    ],
    "level": "medium",
    "ref": "src/topics/powers-roots/NegCoef.jsx, neg-coef.js"
+  },
+  {
+   "id": "es-4-2-a",
+   "date": "2026-12-17",
+   "tab": "4. פתרון משוואות › תרגול נוסף › אין פתרון או כל מספר",
+   "href": "/topics/equation-solver?ch=4.%20%D7%A4%D7%AA%D7%A8%D7%95%D7%9F%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=no-solution",
+   "type": "אין פתרון או כל מספר",
+   "desc": "פותרים בכלי השלבים. כשה-x נעלם משני האגפים, בוחרים מה אומרת השורה שנשארה: פתרון אחד, אין פתרון או כל מספר הוא פתרון (בחירה אחת, עם הסבר לטעות). שליש מהמשוואות עם פתרון אחד, כדי שלא אפשר לנחש מראש.",
+   "answer": [
+    "eqbox",
+    "choice"
+   ],
+   "level": "mid",
+   "ref": "src/topics/equation-solver/NoSolutionTab.jsx, noSolution.js"
+  },
+  {
+   "id": "es-4-2-f",
+   "date": "2026-12-17",
+   "tab": "4. פתרון משוואות › תרגול נוסף › מהסוף להתחלה",
+   "href": "/topics/equation-solver?ch=4.%20%D7%A4%D7%AA%D7%A8%D7%95%D7%9F%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=backward",
+   "type": "מהסוף להתחלה",
+   "desc": "מתחילים מהשורה האחרונה של פתרון (x = 3) ובכלי השלבים בונים ממנה את משוואת המטרה, למשל 2x + 5 = 11. רמז מראה את הפעולות אחת אחת; בסוף רואים איך פותרים בכיוון ההפוך.",
+   "answer": [
+    "eqbox"
+   ],
+   "level": "mid",
+   "ref": "src/topics/equation-solver/BackwardTab.jsx, backward.js"
   }
  ]
 }
