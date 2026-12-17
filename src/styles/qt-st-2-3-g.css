@@ -1,0 +1,42 @@
+/* "נכון או לא נכון על ממוצע" (qtypes st-2-3-g): src/topics/statistics/MeanTF.jsx. Prefix smt-.
+   Three numbered rows; each: the claim (Hebrew in quotes) and a pair of answer pills; after the answer the
+   explanation (green line or the red message). Phone: claim above the pair. Wide: claim and pair on one line. */
+@layer page {
+  html[data-page="statistics"] #root .smt :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .smt .nw-m { white-space: nowrap; }
+  html[data-page="statistics"] #root .smt-card { scroll-margin-top: 76px; }
+  html[data-page="statistics"] #root .smt-card:focus { outline: none; }
+  html[data-page="statistics"] #root .smt-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="statistics"] #root .smt-tag { border: 0; padding: 0; margin: 0; }
+  html[data-page="statistics"] #root .smt-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="statistics"] #root .smt-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page="statistics"] #root .smt-label { margin-bottom: 4px; }
+  html[data-page="statistics"] #root .smt-rows { list-style: none; margin: 0; padding: 0; counter-reset: smt; }
+  html[data-page="statistics"] #root .smt-row { counter-increment: smt; position: relative; display: grid; grid-template-columns: 1fr; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line, #e7e5e0); }
+  html[data-page="statistics"] #root .smt-row:first-child { border-top: 0; }
+  html[data-page="statistics"] #root .smt-row::before { content: counter(smt); position: absolute; inset-inline-start: 0; top: 16px; width: 24px; height: 24px; border-radius: 999px; display: grid; place-items: center; font-size: .78rem; font-weight: 700; color: var(--ink-3, #8a877f); background: var(--surface-3, #f2f1ee); }
+  html[data-page="statistics"] #root .smt-row.is-ok::before { content: '✓'; color: var(--ok-800, #166534); background: var(--ok-50, #f0fdf4); }
+  html[data-page="statistics"] #root .smt-row.is-bad::before { content: '✕'; color: var(--bad-800, #991b1b); background: var(--bad-50, #fef2f2); }
+  html[data-page="statistics"] #root .smt-claim { margin: 0; padding-inline-start: 34px; font-size: 1.08rem; font-weight: 700; line-height: 1.6; color: var(--ink, #1c1b19); text-wrap: pretty; }
+  html[data-page="statistics"] #root .smt-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 320px; width: 100%; margin: 0 auto; }
+  html[data-page="statistics"] #root .smt-b { margin: 0; min-width: 0; min-height: 48px; padding: 8px 10px; font-size: 1rem; font-weight: 700; border-radius: 14px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  html[data-page="statistics"] #root .smt-b:disabled { cursor: default; opacity: 1; }
+  html[data-page="statistics"] #root .smt-b.smt-off { opacity: .5; box-shadow: none; }
+  html[data-page="statistics"] #root .smt-b.smt-reveal { background: var(--surface, #fff); border: 2px dashed var(--ok-500, #22c55e); color: var(--ok-800, #166534); box-shadow: none; }
+  html[data-page="statistics"] #root .smt-fb { margin: 0; font-size: .98rem; font-weight: 600; line-height: 1.8; text-wrap: pretty; }
+  html[data-page="statistics"] #root .smt-why { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); font-size: .98rem; font-weight: 600; line-height: 1.8; text-wrap: pretty; animation: smt-in 280ms var(--ease-out, ease-out) both; }
+  @media (min-width: 640px) {
+    html[data-page="statistics"] #root .smt-row { grid-template-columns: minmax(0, 1fr) 240px; align-items: center; column-gap: 16px; }
+    html[data-page="statistics"] #root .smt-row::before { top: 50%; margin-top: -12px; }
+    html[data-page="statistics"] #root .smt-row:has(.smt-fb, .smt-why)::before { top: 22px; margin-top: 0; }
+    html[data-page="statistics"] #root :is(.smt-fb, .smt-why) { grid-column: 1 / -1; }
+  }
+  html[data-page="statistics"] #root .smt-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="statistics"] #root .smt-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="statistics"] #root .smt-end .smt-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root :is(.smt-end, .smt-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="statistics"] #root .smt-skip { margin: 4px 0 14px; }
+  html[data-page="statistics"] #root .smt-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+  @keyframes smt-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root .smt-why { animation: none; } }
+}

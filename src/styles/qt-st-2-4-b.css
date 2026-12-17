@@ -1,0 +1,38 @@
+/* "המשכורת של המנהל" (qtypes st-2-4-b): src/topics/statistics/BossPay.jsx. Prefix sbp-.
+   The payroll: one soft tile per person (name over the amount), unsorted. Solved: the amounts sorted in a
+   left-to-right strip, the middle one(s) in the accent colour. Step 2: two answer pills. */
+@layer page {
+  html[data-page="statistics"] #root .sbp :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .sbp-card { scroll-margin-top: 76px; }
+  html[data-page="statistics"] #root .sbp-card:focus { outline: none; }
+  html[data-page="statistics"] #root .sbp-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="statistics"] #root .sbp-tag { border: 0; padding: 0; margin: 0; }
+  html[data-page="statistics"] #root .sbp-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="statistics"] #root .sbp-story { margin: 0 0 10px; line-height: 1.7; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page="statistics"] #root .sbp-pay { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  html[data-page="statistics"] #root .sbp-person { display: grid; gap: 2px; justify-items: center; padding: 9px 6px 10px; border-radius: 14px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); }
+  html[data-page="statistics"] #root .sbp-person.is-boss { background: var(--a-50, #fff7ed); border-color: var(--a-200, #fed7aa); }
+  html[data-page="statistics"] #root .sbp-who { font-size: .85rem; font-weight: 600; color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .sbp-amt { font-size: 1.12rem; font-weight: 800; color: var(--ink, #1c1b19); font-variant-numeric: tabular-nums; }
+  html[data-page="statistics"] #root .sbp-sorted-t { margin: 0 0 6px !important; font-weight: 700; color: var(--ink-2, #44423d); }
+  html[data-page="statistics"] #root .sbp-sorted { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  html[data-page="statistics"] #root .sbp-sorted li { padding: 4px 9px; border-radius: 999px; background: var(--surface-3, #f2f1ee); font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+  html[data-page="statistics"] #root .sbp-sorted li.is-mid { background: var(--a-600, #ea580c); color: #fff; }
+  html[data-page="statistics"] #root .sbp-line { margin: 0 0 4px !important; font-weight: 600; text-wrap: pretty; }
+  html[data-page="statistics"] #root .sbp-step2 { margin-top: 12px; }
+  html[data-page="statistics"] #root .sbp-label { margin-bottom: 6px; }
+  html[data-page="statistics"] #root .sbp-ask { margin: 0 0 10px; line-height: 1.6; font-weight: 600; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .sbp-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 420px; margin: 0 auto; }
+  html[data-page="statistics"] #root .sbp-opt { margin: 0; min-width: 0; min-height: 52px; padding: 8px 10px; font-size: 1rem; font-weight: 700; border-radius: 14px; line-height: 1.35; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  html[data-page="statistics"] #root .sbp-opt:disabled { cursor: default; opacity: 1; }
+  html[data-page="statistics"] #root .sbp-opt.sbp-off { opacity: .5; box-shadow: none; }
+  html[data-page="statistics"] #root .sbp-opt.sbp-reveal { background: var(--surface, #fff); border: 2px dashed var(--ok-500, #22c55e); color: var(--ok-800, #166534); box-shadow: none; }
+  html[data-page="statistics"] #root .sbp-fb { margin: 10px 0 0; font-weight: 600; line-height: 1.8; text-wrap: pretty; }
+  html[data-page="statistics"] #root .sbp-why { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); font-weight: 600; line-height: 1.8; text-wrap: pretty; }
+  html[data-page="statistics"] #root .sbp-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="statistics"] #root .sbp-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="statistics"] #root .sbp-end .sbp-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root :is(.sbp-end, .sbp-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="statistics"] #root .sbp-skip { margin: 4px 0 14px; }
+  html[data-page="statistics"] #root .sbp-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+}

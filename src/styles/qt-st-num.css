@@ -1,0 +1,31 @@
+/* The number step shared by the statistics "תרגול נוסף" types st-2-4-b and st-2-5-b:
+   src/topics/statistics/more-ui.jsx NumStep. Prefix stn-. Display only, statistics page only.
+   Phone: one row per box (name, box, unit) in one aligned column. Wide: the boxes side by side.
+   Box colours only through .stn-in.ok / .stn-in.bad (mp-runtime leaves boxes with those classes alone). */
+@layer page {
+  html[data-page="statistics"] #root .stn-glue { white-space: nowrap; }
+  html[data-page="statistics"] #root :is(.stn-step, .stn-fb) :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .stn-label { margin-bottom: 10px; }
+  html[data-page="statistics"] #root .stn-rows { display: grid; gap: 10px; justify-content: center; }
+  html[data-page="statistics"] #root .stn-row { display: grid; grid-template-columns: 4.2em 112px minmax(0, 2.6em); align-items: center; gap: 10px; margin: 0; cursor: text; }
+  html[data-page="statistics"] #root .stn-name { font-weight: 700; color: var(--ink-2, #44423d); text-align: start; }
+  html[data-page="statistics"] #root .stn-unit { font-weight: 600; color: var(--ink-3, #8a877f); text-align: start; }
+  html[data-page="statistics"] #root .stn-in { box-sizing: border-box; width: 112px; height: 48px; min-width: 0; margin: 0; padding: 0 8px; direction: ltr; text-align: center; font-family: var(--font); font-size: 1.2rem; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; border-radius: 12px; }
+  html[data-page="statistics"] #root .stn-in.ok { border-color: var(--ok-500, #22c55e); background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); }
+  html[data-page="statistics"] #root .stn-in.bad { --mp-in-b: var(--bad-500, #ef4444); border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: stn-shake 300ms ease; }
+  html[data-page="statistics"] #root .stn-go { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 2px; }
+  html[data-page="statistics"] #root .stn-go .btn { min-height: 48px; min-width: 132px; margin: 0; }
+  html[data-page="statistics"] #root .stn-fb, html[data-page="statistics"] #root .stn-warn { margin: 12px 0 0; }
+  html[data-page="statistics"] #root .stn-fb-ln { margin: 0; line-height: 1.75; font-weight: 600; text-wrap: pretty; }
+  html[data-page="statistics"] #root .stn-fb-ln + .stn-fb-ln { margin-top: 6px; }
+  html[data-page="statistics"] #root .stn-solved { animation: stn-in 280ms var(--ease-out, ease-out) both; }
+  html[data-page="statistics"] #root .stn-solved p { margin: 0 0 6px; line-height: 1.75; }
+  html[data-page="statistics"] #root .stn-tick { float: inline-start; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-inline-end: 8px; border-radius: 999px; background: var(--ok-100, #dcfce7); color: var(--ok-800, #166534); font-weight: 800; font-size: .85rem; }
+  @media (min-width: 640px) {
+    html[data-page="statistics"] #root .stn-rows { grid-auto-flow: column; grid-auto-columns: max-content; gap: 10px 22px; }
+    html[data-page="statistics"] #root .stn-row { grid-template-columns: auto 112px auto; gap: 8px; }
+  }
+  @keyframes stn-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+  @keyframes stn-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root .stn-in.bad, html[data-page="statistics"] #root .stn-solved { animation: none; } }
+}

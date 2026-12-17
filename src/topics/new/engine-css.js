@@ -87,6 +87,11 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-subs{margin-bottom:12px}
 #root .nw-subs .nw-part-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 #root .nw-mode{margin-bottom:14px}
+#root .nw-subs .nw-more-tab .nw-part-t{white-space:normal;overflow:visible;text-align:center;line-height:1.1}
+#root .nw-more-n{font-size:1rem;line-height:1}
+#root .nw-subs:has(.nw-more-tab){gap:2px;grid-auto-columns:minmax(44px,1fr)}
+#root .nw-subs:has(.nw-more-tab) .nw-part.sub-tab{padding:6px 2px}
+@media (max-width:400px){#root .nw-subs:has(.nw-more-tab) .nw-part{font-size:.84rem}}
 #root .nw-topart-row{display:flex;justify-content:flex-end;margin-top:16px}
 #root .nw-topart{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--r-pill);border:1.5px solid var(--a-200);background:#fff;color:var(--a-800);font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color 140ms ease-out,border-color 140ms ease-out,transform 100ms ease-out}
 #root .nw-topart:active{transform:scale(.97)}

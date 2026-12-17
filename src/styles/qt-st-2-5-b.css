@@ -1,0 +1,24 @@
+/* "כולם קיבלו 5 נקודות" (qtypes st-2-5-b): src/topics/statistics/PlusAll.jsx. Prefix spa-.
+   Three stat tiles with the old measures, then the number step (qt-st-num.css). */
+@layer page {
+  html[data-page="statistics"] #root .spa :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .spa-card { scroll-margin-top: 76px; }
+  html[data-page="statistics"] #root .spa-card:focus { outline: none; }
+  html[data-page="statistics"] #root .spa-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="statistics"] #root .spa-tag { border: 0; padding: 0; margin: 0; }
+  html[data-page="statistics"] #root .spa-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="statistics"] #root .spa-story { margin: 0 0 12px; line-height: 1.7; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page="statistics"] #root .spa-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; max-width: 460px; margin-inline: auto; }
+  html[data-page="statistics"] #root .spa-tile { display: grid; justify-items: center; gap: 2px; padding: 10px 4px 12px; border-radius: 16px; background: var(--a-50, #fff7ed); border: 1px solid var(--a-100, #ffedd5); }
+  html[data-page="statistics"] #root .spa-tile dt { font-size: .85rem; font-weight: 700; color: var(--a-800, #9a3412); }
+  html[data-page="statistics"] #root .spa-tile dd { margin: 0; font-size: 1.45rem; font-weight: 800; color: var(--ink, #1c1b19); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  html[data-page="statistics"] #root .spa-u { font-size: .9rem; font-weight: 700; color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .spa-ask { margin: 0 0 12px; font-weight: 700; line-height: 1.6; color: var(--ink, #1c1b19); text-wrap: pretty; }
+  html[data-page="statistics"] #root .spa-solved { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-weight: 600; line-height: 1.7; }
+  html[data-page="statistics"] #root .spa-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="statistics"] #root .spa-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="statistics"] #root .spa-end .spa-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root :is(.spa-end, .spa-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="statistics"] #root .spa-skip { margin: 4px 0 14px; }
+  html[data-page="statistics"] #root .spa-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+}

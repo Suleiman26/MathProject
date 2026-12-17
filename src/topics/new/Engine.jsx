@@ -282,7 +282,7 @@ function StaffNote({ ch }) {
    sub-chapters (they are .sub-tab buttons with their stored name, so ?ch=…&sub=<name> opens one and the answer
    tracker records "chapter › sub-chapter"). A sub-chapter with practice has its own two tabs; an introduction
    only explains and leads into the first measure. */
-function SubsChapter({ ch, staff }) {
+function SubsChapter({ ch, staff, More = null }) {
   const subs = ch.subs, parts = ch.parts || [];
   const subKey = `mp-new-sub-${ch.id}`, seenKey = (x) => `mp-new-seen-${ch.id}-${x.id}`;
   const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -292,7 +292,7 @@ function SubsChapter({ ch, staff }) {
   const tabOf = (i) => (partOf(subs[i]) >= 0 && read(seenKey(subs[i])) ? 'practice' : 'learn');
   const [sub, setSub] = useState(() => {
     const raw = read(subKey), v = Number(raw);
-    if (raw != null && Number.isInteger(v) && v >= 0 && v < subs.length) return v;
+    if (raw != null && Number.isInteger(v) && v >= 0 && v < subs.length + (More ? 1 : 0)) return v;   // subs.length = "תרגול נוסף"
     // before board #132 the chapter remembered its open practice part: a returning student starts at that measure
     const old = Number(read(`mp-new-part-${ch.id}`));
     if (read(`mp-new-seen-${ch.id}`) && Number.isInteger(old) && parts[old]) {
@@ -309,7 +309,8 @@ function SubsChapter({ ch, staff }) {
     setTab(t); if (t === 'practice') write(seenKey(subs[i]), '1');
     top();
   }
-  const x = subs[sub], pi = partOf(x), next = sub < subs.length - 1 ? sub + 1 : -1;
+  const isMore = !!More && sub === subs.length;
+  const x = subs[isMore ? 0 : sub], pi = isMore ? -1 : partOf(x), next = sub < subs.length - 1 ? sub + 1 : -1;
   const solved = (s) => partOf(s) >= 0 && counts[partOf(s)] > 0;
   const win = () => setCounts((c) => c.map((n, i) => (i === pi ? n + 1 : n)));
   return (
@@ -323,6 +324,13 @@ function SubsChapter({ ch, staff }) {
             <span className="nw-part-t">{s.name}</span>
           </button>
         ))}
+        {More && (
+          <button key="more" className={`nw-part sub-tab nw-more-tab${isMore ? ' on active' : ''}`} data-mp-key={MORE_NAME}
+            aria-current={isMore ? 'step' : undefined} onClick={() => open(subs.length, 'learn')}>
+            <span className="nw-part-n nw-more-n" aria-hidden="true">+</span>
+            <span className="nw-part-t">{MORE_NAME}</span>
+          </button>
+        )}
       </nav>
       {pi >= 0 && (
         <div className="sub-tabs nw-mode">
@@ -330,7 +338,8 @@ function SubsChapter({ ch, staff }) {
           <button className={`sub-tab ${tab === 'practice' ? 'active' : ''}`} onClick={() => open(sub, 'practice')}>תרגול</button>
         </div>
       )}
-      {pi < 0 || tab === 'learn'
+      {isMore ? <div className="nw-more" key="more"><More /></div>
+        : pi < 0 || tab === 'learn'
         ? <Lesson ch={ch} cards={x.lesson} key={x.id}
             onStart={() => (pi >= 0 ? open(sub, 'practice') : next >= 0 ? open(next) : top())}
             cta={pi >= 0 ? 'הבנתי, לתרגול' : next >= 0 ? `מתחילים: ${subs[next].name}` : 'הבנתי'} />
@@ -342,8 +351,14 @@ function SubsChapter({ ch, staff }) {
 
 /* staff: the "חדש" module shows the team where the chapter is recommended to live; a chapter
    that already lives in its topic (board #84, 2026-11-21) does not */
-export default function Chapter({ ch, staff = false, extra = [] }) {
-  return ch.subs ? <SubsChapter ch={ch} staff={staff} /> : <TabsChapter ch={ch} staff={staff} extra={extra} />;
+/* more (optional, qtypes 2026-12-17): a component that draws the chapter's "תרגול נוסף" tab (src/components/MoreTab.jsx).
+   A chapter with sub-chapters gets it as one more step at the end of its track; a tabs chapter as one more tab.
+   Both are .sub-tab buttons named "תרגול נוסף", so ?ch=…&sub=תרגול נוסף&type=<id> opens a type. No `more` = as before. */
+export const MORE_NAME = 'תרגול נוסף';
+export default function Chapter({ ch, staff = false, extra = [], more = null }) {
+  if (ch.subs) return <SubsChapter ch={ch} staff={staff} More={more} />;
+  const More = more;
+  return <TabsChapter ch={ch} staff={staff} extra={More ? [...extra, { id: 'more', name: MORE_NAME, render: () => <More /> }] : extra} />;
 }
 
 /* extra (board #176): more tabs after "תרגול", drawn by the host topic itself: [{ id, name, render: () => <…/> }]
