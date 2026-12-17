@@ -399,6 +399,35 @@
    ],
    "level": "medium",
    "ref": "src/topics/powers-roots/MulDiv.jsx, mul-div.js"
+  },
+  {
+   "id": "pr-1-2-c",
+   "date": "2026-12-17",
+   "tab": "1. הבנת חזקות › תרגול נוסף › חיידקים שמכפילים את עצמם",
+   "href": "/topics/powers-roots?ch=1.%20%D7%94%D7%91%D7%A0%D7%AA%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-1-2-c",
+   "type": "חיידקים שמכפילים את עצמם",
+   "desc": "חמישה סיפורי גדילה (חיידקים, קיפול נייר, עץ, שרשרת הודעות, זרעים). שלב 1: כותבים את הכמות כחזקה (בסיס ומעריך); שלב 2: מחשבים אותה. אחרי זה רואים את הכמות שלב אחרי שלב.",
+   "answer": [
+    "type-number",
+    "type-number",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/GrowStory.jsx, grow-story.js"
+  },
+  {
+   "id": "pr-1-2-e",
+   "date": "2026-12-17",
+   "tab": "1. הבנת חזקות › תרגול נוסף › מתי עוברים את האלף?",
+   "href": "/topics/powers-roots?ch=1.%20%D7%94%D7%91%D7%A0%D7%AA%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-1-2-e",
+   "type": "מתי עוברים את האלף?",
+   "desc": "מנחשים באיזו חזקה הבסיס עובר את 1000, ואז מזיזים מחוון מעריכים (1–10) ורואים עמודה לכל חזקה מול קו ה-1000. בבסיס 10: ‏10³ שווה בדיוק 1000 ולא עובר אותו.",
+   "answer": [
+    "type-number",
+    "slider"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/PassThousand.jsx, pass-thousand.js"
   }
  ]
 }
