@@ -8,6 +8,7 @@
    A chapter without an entry is mounted exactly as before. */
 import React, { useState } from 'react';
 import NewChapter from '../new/Mount';
+import { MOUNT_CSS } from '../new/engine-css.js';
 import MoreTab from '../../components/MoreTab';
 import TwoLettersTab from './TwoLettersTab';
 import CoefTab from './CoefTab';
@@ -19,6 +20,8 @@ import MentalTab from './MentalTab';
 import RectTab from './RectTab';
 import SwapMachinesTab from './SwapMachinesTab';
 import NegMulTab from './NegMulTab';
+import NoSolutionTab from './NoSolutionTab';
+import BackwardTab from './BackwardTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
@@ -37,6 +40,12 @@ const MORE = {
     { id: 'machines', label: 'מכונות מתחלפות', Comp: SwapMachinesTab },
     { id: 'multiplier', label: 'המכפיל נכנס פנימה', Comp: NegMulTab },
   ],
+  // "4. פתרון משוואות": Topic.jsx's own chapter (not an engine chapter), shown by ChapterMore below
+  // (link: ?ch=4. פתרון משוואות&sub=תרגול נוסף&type=no-solution)
+  solve: [
+    { id: 'no-solution', label: 'אין פתרון או כל מספר', Comp: NoSolutionTab },
+    { id: 'backward', label: 'מהסוף להתחלה', Comp: BackwardTab },
+  ],
 };
 
 const lastType = {}; // the chip chosen last in each chapter, kept while the page is open
@@ -52,4 +61,15 @@ export default function ChapterHost({ ch, extra = [] }) {
   if (!types) return <NewChapter ch={ch} extra={extra} />;
   const tab = { id: 'more', name: 'תרגול נוסף', render: () => <More chId={ch.id} types={types} /> };
   return <NewChapter ch={ch} extra={[...extra, tab]} />;
+}
+
+/* The "תרגול נוסף" tab of a chapter Topic.jsx draws itself (chapter 4): the same chips and look as the engine
+   chapters' tab. MOUNT_CSS = the engine's nw-* styles (a non-engine chapter does not load them; Mount.jsx does the same). */
+export function ChapterMore({ chId }) {
+  return (
+    <div className="nw">
+      <style dangerouslySetInnerHTML={{ __html: MOUNT_CSS }} />
+      <More chId={chId} types={MORE[chId]} />
+    </div>
+  );
 }

@@ -13,7 +13,8 @@ import WordsChapter from './WordsChapter';
 import EqLesson from './EqLesson';
 // Chapters 2, 3 and 5 (fixes board #84, Sulaiman 2026-11-21) come from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/).
 // ./ChapterHost.jsx mounts them through ../new/Mount and adds the "תרגול נוסף" tab (qtypes) to chapter 2.
-import NewChapter from './ChapterHost';
+// Chapter 4's "תרגול נוסף" tab (qtypes) is ChapterMore (display patch in tools/display-patches.json).
+import NewChapter, { ChapterMore } from './ChapterHost';
 import likeTerms from '../new/chapters/algebra/like-terms.js';
 import distributive from '../new/chapters/algebra/distributive.js';
 import { wordsLinear } from '../new/chapters/equations/word-problems.js';
@@ -130,8 +131,9 @@ function App(){
         <div className="sub-tabs">
           <button className={`sub-tab ${eqTab==='learn'?'active':''}`} onClick={()=>setEqTab('learn')}>הסבר ודוגמה</button>
           <button className={`sub-tab ${eqTab==='practice'?'active':''}`} onClick={()=>setEqTab('practice')}>תרגול</button>
+          <button className={`sub-tab ${eqTab==='more'?'active':''}`} onClick={()=>setEqTab('more')}>תרגול נוסף</button>
         </div>
-        {eqTab==='learn'?<EqLesson onStart={()=>setEqTab('practice')}/>:<>
+        {eqTab==='learn'?<EqLesson onStart={()=>setEqTab('practice')}/>:eqTab==='more'?<ChapterMore chId="solve"/>:<>
 
         {solved!==null&&(
           <div className="banner">

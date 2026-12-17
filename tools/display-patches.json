@@ -1231,6 +1231,12 @@
       "old": "        <div className=\"card\" onFocus={keepActionsVisible} onClick={keepActionsVisible}>\n",
       "new": "        <div className=\"card\">\n",
       "count": 1
+    },
+    {
+      "why": "qtypes es-4-2-a + es-4-2-f (Sulaiman picked them; lead's batch es4-a): chapter 4 gets the 'תרגול נוסף' tab like chapters 1-3; lesson and practice unchanged",
+      "old": "        </div>\n        {eqTab==='learn'?<EqLesson onStart={()=>setEqTab('practice')}/>:<>\n",
+      "new": "          <button className={`sub-tab ${eqTab==='more'?'active':''}`} onClick={()=>setEqTab('more')}>תרגול נוסף</button>\n        </div>\n        {eqTab==='learn'?<EqLesson onStart={()=>setEqTab('practice')}/>:eqTab==='more'?<ChapterMore chId=\"solve\"/>:<>\n",
+      "count": 1
     }
   ],
   "triangles": [
