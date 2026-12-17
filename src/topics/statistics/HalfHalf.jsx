@@ -21,7 +21,7 @@ export default function HalfHalf() {
           <>
             <p className="srn-story"><Glued text={it.setup} /></p>
             <figure className="shh-say">
-              <span className="shh-who" aria-hidden="true">י</span>
+              <span className="shh-who" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="8.5" r="4" fill="currentColor" /><path d="M4.5 20.5c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2" fill="currentColor" /></svg></span>
               <blockquote className="shh-bubble"><span className="shh-name">יוסי:</span> <Glued text={claim(it)} /></blockquote>
             </figure>
           </>

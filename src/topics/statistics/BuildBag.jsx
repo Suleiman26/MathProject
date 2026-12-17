@@ -12,7 +12,7 @@ import { makeDeck, TEXT, story, question, rows, check, balls, solvedLines, lesso
 function Bag({ it, open }) {
   const list = balls(it);
   return (
-    <div className={`sbb-bag${open ? ' is-open' : ''}`} role="img" aria-label={open ? 'השקית בצבעים' : `שקית עם ${it.N} כדורים`}>
+    <div className={`sbb-bag${open ? ' is-open' : ''}`} style={{ '--cols': Math.min(10, Math.ceil(it.N / 2)) }} role="img" aria-label={open ? 'השקית בצבעים' : `שקית עם ${it.N} כדורים`}>
       {list.map((c, i) => <span key={i} className={`sbb-ball is-${c}`} style={{ '--i': i }} />)}
     </div>
   );

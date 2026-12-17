@@ -61,7 +61,7 @@ export const check = (it, vals) => checkMixed([[it.w1, 36], [it.w2, 36]], vals, 
 export function solvedLines(it) {
   const { s1, s2, w1, w2 } = it;
   const l = (s, w) => `סכום [[${s}]]: [[${w}]] ${w === 1 ? 'משבצת' : 'משבצות'}, ההסתברות [[${frEq(w, 36)}]]`;
-  const verdict = w1 === w2 ? 'לשני הסכומים אותו סיכוי.' : `סכום [[${w1 > w2 ? s1 : s2}]] סביר יותר: [[${fr(Math.max(w1, w2), 36)}]] מול [[${fr(Math.min(w1, w2), 36)}]].`;
+  const verdict = w1 === w2 ? 'לשני הסכומים אותו סיכוי.' : `סכום [[${w1 > w2 ? s1 : s2}]] סביר יותר: [[${fr(Math.max(w1, w2), 36)}]] מול [[${fr(Math.min(w1, w2), 36)}]]`;
   return [l(s1, w1), l(s2, w2), verdict];
 }
 export const lesson = (it) => (it.w1 === it.w2
