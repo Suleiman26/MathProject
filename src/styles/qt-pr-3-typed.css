@@ -1,0 +1,61 @@
+/* The typed chapter-3 types of tab "תרגול נוסף" in "3. פרמטרי" (qtypes pr-3-1-a, pr-3-2-g, pr-3-3-a, pr-3-5-c, pr-3-7-g):
+   src/topics/powers-roots/PowSteps.jsx. Prefix pps- (one modifier per type: .pps--<id>). Display only, powers-roots page only.
+   One question box, one or two step-cards, typed boxes (site keypad). */
+@layer page {
+  html[data-page="powers-roots"] #root .pps .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .pps .nw-m sup { font-size: .64em; line-height: 0; vertical-align: .8em; margin-inline: 1px .1em; }
+  html[data-page="powers-roots"] #root .pps .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .12em; }
+  html[data-page="powers-roots"] #root .pps .nw-fr > span { padding: 0 .2em; line-height: 1.25; }
+  html[data-page="powers-roots"] #root .pps .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: .08em; }
+  html[data-page="powers-roots"] #root .pps .nw-fr > span:last-child { padding-top: .12em; }
+  html[data-page="powers-roots"] #root .pps .nw-slot { display: inline-block; width: 1.3em; height: 1.2em; vertical-align: -.22em; margin: 0 .12em; border-radius: 9px; border: 2px dashed var(--a-300, #c4b5fd); background: var(--a-50, #f5f3ff); }
+  html[data-page="powers-roots"] #root .pps sup .nw-slot { width: 1em; height: 1em; border-radius: 6px; border-width: 1.5px; vertical-align: 0; }
+  html[data-page="powers-roots"] #root .pps :is(.nw-m, .nw-v) { color: inherit !important; }
+
+  html[data-page="powers-roots"] #root .pps-card { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .pps-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .pps-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pps-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pps-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pps-label { margin-bottom: 10px; }
+
+  html[data-page="powers-roots"] #root .pps-row { display: flex; justify-content: center; align-items: center; flex-wrap: nowrap; gap: .3em; margin: 4px 0; font-size: clamp(1.45rem, 7.4vw, 2rem); line-height: 1.2; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .pps-pow { display: inline-flex; align-items: flex-start; direction: ltr; gap: 2px; }
+  html[data-page="powers-roots"] #root .pps-b { padding-top: .72em; line-height: 1.2; }
+  html[data-page="powers-roots"] #root .pps .pps-in { box-sizing: border-box; width: 56px; height: 46px; min-width: 0; min-height: 0; margin: 0; padding: 0 2px; direction: ltr; text-align: center; font-family: var(--font); font-size: 1.2rem; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums tabular-nums; border-radius: 10px; }
+  html[data-page="powers-roots"] #root .pps .pps-in.pps-wide { width: 64px; height: 50px; font-size: 1.3rem; }
+  html[data-page="powers-roots"] #root .pps .pps-in.bad { border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: pps-shake 300ms ease; }
+  html[data-page="powers-roots"] #root .pps-go { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
+  html[data-page="powers-roots"] #root .pps-go .btn { min-height: 48px; min-width: 120px; margin: 0; }
+  html[data-page="powers-roots"] #root .pps-show { background: var(--surface, #fff); border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); box-shadow: none; }
+  html[data-page="powers-roots"] #root :is(.pps-fb, .pps-warn) { margin-top: 12px; font-size: .98rem; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pps-glue { white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pps-solved { text-align: center; color: var(--ok-800, #166534); animation: pps-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pps-solved.is-shown { color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .pps-line { margin: 6px 0; font-size: clamp(1.1rem, 5.4vw, 1.35rem); line-height: 1.6; }
+  html[data-page="powers-roots"] #root .pps-line .nw-m { white-space: normal; }
+  html[data-page="powers-roots"] #root .pps-step.pps-was-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
+
+  html[data-page="powers-roots"] #root .pps-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .pps-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pps-end .pps-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root :is(.pps-end, .pps-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="powers-roots"] #root .pps-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .pps-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+  @keyframes pps-in { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes pps-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root :is(.pps-solved, .pps .pps-in.bad) { animation: none; } }
+  html[data-page="powers-roots"] #root .pps-q { text-align: center; margin: 0 0 12px; padding: 14px 6px; font-size: clamp(1.4rem, 7vw, 2rem); }
+  html[data-page="powers-roots"] #root .pps-chain { display: inline-flex; flex-wrap: wrap; justify-content: center; column-gap: .35em; row-gap: 2px; direction: ltr; }
+  html[data-page="powers-roots"] #root .pps-row { align-items: flex-start; flex-wrap: wrap; row-gap: 8px; }
+  html[data-page="powers-roots"] #root .pps .pps-in.pps-coef { width: 66px; margin-top: .55em; margin-inline-end: 2px; }
+  html[data-page="powers-roots"] #root .pps .pps-in.pps-wide { width: 72px; }
+  html[data-page="powers-roots"] #root .pps-row > .pps-in.pps-wide { margin-top: .4em; }
+  html[data-page="powers-roots"] #root .pps-fix { padding-top: .55em; line-height: 1.2; margin-inline-end: .15em; }
+  html[data-page="powers-roots"] #root .pps-pow.pps-gap { margin-inline-start: .3em; }
+  html[data-page="powers-roots"] #root .pps-ask { text-align: center; margin: 0 0 6px; font-weight: 600; color: var(--ink-2, #44423d); line-height: 1.7; }
+  html[data-page="powers-roots"] #root .pps-step + .pps-step { margin-top: 12px; }
+  /* pr-3-7-g: the fraction question needs a little more air */
+  html[data-page="powers-roots"] #root .pps--pr-3-7-g .pps-q { padding: 16px 6px; }
+  html[data-page="powers-roots"] #root .pps--pr-3-7-g .nw-fr > span { padding: 0 .3em; }
+}

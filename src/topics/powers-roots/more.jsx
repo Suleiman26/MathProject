@@ -34,6 +34,11 @@ import MakeOne from './MakeOne';
 import WhoBigger from './WhoBigger';
 import RootPower from './RootPower';
 import NegCoef from './NegCoef';
+import CoefMul from './CoefMul';
+import TwoBrackets from './TwoBrackets';
+import SignCoef from './SignCoef';
+import ZeroSub from './ZeroSub';
+import ThreeLetters from './ThreeLetters';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -74,11 +79,16 @@ export function Ch2More() {
 }
 
 const MORE3 = [
+  { id: 'pr-3-1-a', label: 'כפל עם מקדמים', Comp: CoefMul, group: 'א. כפל פשוט' },
   { id: 'pr-3-1-b', label: 'כפל או חיבור?', Comp: MulOrAdd, group: 'א. כפל פשוט' },
+  { id: 'pr-3-2-g', label: 'שני סוגריים', Comp: TwoBrackets, group: 'ב. חזקה של חזקה + כפל' },
+  { id: 'pr-3-3-a', label: 'מקדם שלילי', Comp: SignCoef, group: 'ג. חזקה עם מקדם' },
   { id: 'pr-3-3-b', label: 'המקדם שנשכח', Comp: LostCoef, group: 'ג. חזקה עם מקדם' },
   { id: 'pr-3-4-g', label: 'בודקים בכפל', Comp: BackCheck, group: 'ד. חילוק' },
   { id: 'pr-3-5-b', label: 'השלימו כך שייצא 1', Comp: MakeOne, group: 'ה. חזקה אפס' },
+  { id: 'pr-3-5-c', label: 'פשטו ואז הציבו', Comp: ZeroSub, group: 'ה. חזקה אפס' },
   { id: 'pr-3-6-h', label: 'מי גדול יותר?', Comp: WhoBigger, group: 'ו. חזקה שלילית' },
+  { id: 'pr-3-7-g', label: 'שלוש אותיות', Comp: ThreeLetters, group: 'ז. ביטוי מעורב' },
 ];
 
 let lastType3 = null; // chapter 3: the chip chosen last, kept while the page is open
