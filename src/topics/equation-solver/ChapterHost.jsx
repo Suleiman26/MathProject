@@ -28,6 +28,8 @@ import BracketsTab from './BracketsTab';
 import SidesTab from './SidesTab';
 import DataTab from './DataTab';
 import RoadTab from './RoadTab';
+import WrongLineTab from './WrongLineTab';
+import BarModelTab from './BarModelTab';
 
 const MORE = {
   // "2. כינוס איברים דומים" (link: ?ch=2. כינוס איברים דומים&sub=תרגול נוסף&type=two-letters)
@@ -53,6 +55,7 @@ const MORE = {
     { id: 'backward', label: 'מהסוף להתחלה', Comp: BackwardTab },
     { id: 'brackets', label: 'משוואה עם סוגריים', Comp: BracketsTab },
     { id: 'sides', label: 'איפה האגפים נפגשים?', Comp: SidesTab },
+    { id: 'mistake', label: 'מצאו את הטעות בפתרון', Comp: WrongLineTab },
   ],
   // "5. שאלות מילוליות" (engine chapter wordsLinear; link: ?ch=5. שאלות מילוליות&sub=תרגול נוסף&type=sense)
   'word-problems': [
@@ -60,6 +63,7 @@ const MORE = {
     { id: 'ages', label: 'גילים: עכשיו ובעוד כמה שנים', Comp: AgesTab },
     { id: 'data', label: 'חבילת הגלישה', Comp: DataTab },
     { id: 'road', label: 'המפגש על הכביש', Comp: RoadTab },
+    { id: 'bar-model', label: 'מודל פסים לסיפור', Comp: BarModelTab },
   ],
 };
 

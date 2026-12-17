@@ -1,0 +1,94 @@
+/* "מצאו את הטעות בפתרון" (qtypes es-4-2-c), chapter "4. פתרון משוואות" › "תרגול נוסף".
+   Component: src/topics/equation-solver/WrongLineTab.jsx (imported there only). Prefix wln-, every rule scoped to
+   the equation-solver page. The card, tag, feedback, buttons, banner and the number boxes are the chapter engine's
+   own (nw-*, nw-wk-*); this file draws the student's sheet (a tappable line per step, its operation above it),
+   the three notebook steps and the x / value rows. */
+@layer page {
+  /* a step = a notebook block (the site paints every .step-card as a lifted card, done = green card) */
+  html[data-page="equation-solver"] #root .wln-step,
+  html[data-page="equation-solver"] #root .wln-step.done {
+    margin: 16px 0 0; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; animation: none;
+  }
+  html[data-page="equation-solver"] #root .wln-step.wln-in { animation: wln-in 240ms cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes wln-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  html[data-page="equation-solver"] #root .wln-lbl {
+    display: block; width: auto; margin: 0 0 4px; padding: 0; border-radius: 0; background: none; direction: rtl; text-align: right;
+    font-size: .84rem; font-weight: 600; line-height: 1.3; color: var(--ink-3);
+  }
+  html[data-page="equation-solver"] #root .wln-step.done .wln-lbl,
+  html[data-page="equation-solver"] #root .wln-won .wln-lbl { color: var(--ok-700); }
+  html[data-page="equation-solver"] #root .wln-ask { margin: 0 0 10px; font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--ink); }
+
+  /* ── the sheet: the equation, then one tappable line per step ── */
+  html[data-page="equation-solver"] #root .wln-sheet {
+    display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 18px;
+    background: color-mix(in srgb, var(--a-50) 70%, #fff);
+  }
+  html[data-page="equation-solver"] #root .wln-row {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    width: 100%; margin: 0; padding: 8px 12px; border-radius: 14px; font: inherit; color: var(--ink);
+  }
+  html[data-page="equation-solver"] #root .wln-eq { padding: 10px 12px 6px; }
+  html[data-page="equation-solver"] #root .wln-s { font-size: 1.24rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+  html[data-page="equation-solver"] #root .wln-eq .wln-s { font-size: 1.3rem; }
+  html[data-page="equation-solver"] #root .wln-line {
+    min-height: 64px; background: #fff; border: 1.5px solid var(--line); cursor: pointer; text-align: center;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+    transition: border-color 160ms var(--ease-out, ease), background-color 160ms var(--ease-out, ease), transform 120ms var(--ease-out, ease);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="equation-solver"] #root .wln-line:not(:disabled):hover { border-color: var(--a-300); background: var(--a-50); }
+  }
+  html[data-page="equation-solver"] #root .wln-line:not(:disabled):active { transform: scale(.985); }
+  html[data-page="equation-solver"] #root .wln-line:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+  html[data-page="equation-solver"] #root .wln-line:disabled { cursor: default; opacity: 1; }
+  /* the operation: a small caption with a down arrow, above its line */
+  html[data-page="equation-solver"] #root .wln-op {
+    display: inline-flex; align-items: center; gap: 5px; direction: rtl;
+    font-size: .82rem; font-weight: 600; line-height: 1.4; color: var(--a-700);
+  }
+  html[data-page="equation-solver"] #root .wln-op :is(.nw-m, .nw-v) { color: inherit !important; font-size: .9rem; }
+  html[data-page="equation-solver"] #root .wln-arr { width: 12px; height: 12px; flex: none; opacity: .75; }
+
+  /* states: a right line the student checked, the wrong line found, the rest after step 1 */
+  html[data-page="equation-solver"] #root .wln-line.wln-ok { background: var(--surface-2); border-color: var(--line); border-style: dashed; }
+  html[data-page="equation-solver"] #root .wln-line.wln-ok .wln-s { color: var(--ink-2); }
+  html[data-page="equation-solver"] #root .wln-line.wln-bad { background: var(--bad-50); border-color: var(--bad-500); }
+  html[data-page="equation-solver"] #root .wln-line.wln-bad .wln-s { color: var(--bad-700); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--bad-500) 70%, transparent); }
+  html[data-page="equation-solver"] #root .wln-line.wln-bad .wln-s :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .wln-line.wln-rest { box-shadow: none; }
+  html[data-page="equation-solver"] #root .wln-line.wln-rest :is(.wln-s, .wln-op) { opacity: .62; }
+  html[data-page="equation-solver"] #root .wln-tag {
+    position: absolute; top: 7px; inset-inline-start: 9px; padding: 1px 8px; border-radius: 999px;
+    font-size: .72rem; font-weight: 700; line-height: 1.6;
+  }
+  html[data-page="equation-solver"] #root .wln-tag-ok { background: #fff; color: var(--ink-3); border: 1px solid var(--line); }
+  html[data-page="equation-solver"] #root .wln-tag-bad { background: var(--bad-500); color: #fff; }
+  /* on a narrow phone the tag sits in the caption row: keep the caption clear of it */
+  @media (max-width: 420px) {
+    html[data-page="equation-solver"] #root .wln-line:is(.wln-ok, .wln-bad) .wln-op { padding-inline-start: 74px; }
+  }
+
+  /* ── x and the value ── */
+  html[data-page="equation-solver"] #root .wln-xrow { display: flex; align-items: center; gap: 10px; max-width: 260px; }
+  html[data-page="equation-solver"] #root .wln-xl { flex: none; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+  html[data-page="equation-solver"] #root .wln-vl { flex: none; font-size: 1rem; font-weight: 600; color: var(--ink-2); }
+  html[data-page="equation-solver"] #root .wln-x { text-align: center !important; height: 50px; font-size: 1.15rem; }
+  html[data-page="equation-solver"] #root .wln-x.wln-good { border-color: var(--ok-500) !important; background: var(--ok-50) !important; color: var(--ok-800) !important; }
+
+  html[data-page="equation-solver"] #root .wln-msg { margin-top: 12px; }
+  html[data-page="equation-solver"] #root .wln-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; justify-content: flex-start; }
+  html[data-page="equation-solver"] #root .wln-act .btn { min-height: 48px; }
+  html[data-page="equation-solver"] #root .wln-shown { margin-top: 16px; }
+  html[data-page="equation-solver"] #root .wln-shown > p { margin: 0 0 8px; line-height: 1.8; font-weight: 600; }
+  html[data-page="equation-solver"] #root .wln-fix { margin: 6px 0 0; line-height: 1.8; }
+  /* math inside a message / the banner flows as text and takes its colour */
+  html[data-page="equation-solver"] #root .wln-card :is(.fb, .nw-warn) :is(.nw-m, .nw-v),
+  html[data-page="equation-solver"] #root .wln-win :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .wln-win > :is(.nw-m, .nw-v) { display: inline !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equation-solver"] #root :is(.wln-step.wln-in, .wln-line) { animation: none; transition: none; }
+  }
+}
