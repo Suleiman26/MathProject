@@ -1,0 +1,64 @@
+/* "איזה מדד עונה?" (qtypes st-2-5-f): src/topics/statistics/WhichMeasure.jsx. Prefix smq-. Statistics page only.
+   Four numbered question cards (a grip beside each: touch drags start only there, so the page still scrolls), four
+   measure boxes (2 × 2 on phones, 4 in a row from 640px; each a big button, its placed question numbers as pins
+   under the name), the drag ghost (fixed, above the finger), "בדיקה" and the feedback. */
+@layer page {
+  html[data-page="statistics"] #root .smq :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .smq-ask { margin: 0 0 12px; }
+  html[data-page="statistics"] #root .smq-cards { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+  html[data-page="statistics"] #root .smq-li { display: grid; grid-template-columns: minmax(0, 1fr) 34px; align-items: stretch; gap: 4px; transition: opacity 160ms ease; }
+  html[data-page="statistics"] #root .smq-li.is-lifted { opacity: .45; }
+  html[data-page="statistics"] #root .smq-card { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 56px; padding: 8px 10px; border-radius: 14px; background: var(--surface, #fff); border: 1.5px solid var(--line, #e7e5e0); cursor: pointer; font: inherit; color: var(--ink, #1c1b19); -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: border-color 160ms ease, background-color 160ms ease; }
+  @media (hover: hover) { html[data-page="statistics"] #root .smq-card:not(:disabled) { cursor: grab; } html[data-page="statistics"] #root .smq-card:not(:disabled):hover { border-color: var(--a-300, #fdba74); } }
+  html[data-page="statistics"] #root .smq-card:focus-visible { outline: 3px solid var(--a-300, #fdba74); outline-offset: 2px; }
+  html[data-page="statistics"] #root .smq-card:disabled { cursor: default; }
+  html[data-page="statistics"] #root .smq-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: var(--ink, #1c1b19); color: #fff; font-size: .9rem; font-weight: 800; flex: none; }
+  html[data-page="statistics"] #root .smq-text { font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+  html[data-page="statistics"] #root .smq-at { justify-self: end; min-width: 3.6em; padding: 4px 8px; border-radius: 999px; background: var(--surface-2, #f7f6f3); text-align: center; font-size: .9rem; font-weight: 800; white-space: nowrap; }
+  html[data-page="statistics"] #root .smq-at.is-empty { color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .smq-card.is-sel { border: 2px solid var(--a-600, #ea580c); background: var(--a-50, #fff7ed); }
+  html[data-page="statistics"] #root .smq-card.is-sel .smq-num { background: var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .smq-card.is-ok { border-color: var(--ok-500, #22c55e); background: var(--ok-50, #f0fdf4); }
+  html[data-page="statistics"] #root .smq-card.is-ok .smq-num { background: var(--ok-600, #16a34a); }
+  html[data-page="statistics"] #root .smq-card.is-ok .smq-at { background: var(--ok-100, #dcfce7); color: var(--ok-800, #166534); }
+  html[data-page="statistics"] #root .smq-card.is-bad { border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); }
+  html[data-page="statistics"] #root .smq-card.is-bad .smq-num { background: var(--bad-500, #ef4444); }
+  html[data-page="statistics"] #root .smq-card.is-bad .smq-at { background: var(--bad-100, #fee2e2); color: var(--bad-700, #b91c1c); }
+  /* grip: six dots; the only place a touch drag starts */
+  html[data-page="statistics"] #root .smq-grip { display: grid; grid-template-columns: repeat(2, 5px); grid-auto-rows: 5px; gap: 4px; place-content: center; min-height: 44px; border-radius: 12px; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html[data-page="statistics"] #root .smq-grip i { border-radius: 999px; background: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .smq-grip:active { background: var(--a-50, #fff7ed); cursor: grabbing; }
+  html[data-page="statistics"] #root .smq-grip.is-off { cursor: default; }
+  /* boxes */
+  html[data-page="statistics"] #root .smq-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  html[data-page="statistics"] #root .smq-box { all: unset; box-sizing: border-box; display: grid; grid-template-rows: auto minmax(30px, auto); justify-items: center; align-content: start; gap: 6px; min-height: 92px; padding: 12px 8px 10px; border-radius: 16px; background: var(--surface-2, #f7f6f3); border: 2px dashed var(--line-strong, #d6d3cc); cursor: pointer; font: inherit; color: var(--ink, #1c1b19); -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease; }
+  html[data-page="statistics"] #root .smq-box:disabled { cursor: default; }
+  html[data-page="statistics"] #root .smq-box:focus-visible { outline: 3px solid var(--a-300, #fdba74); outline-offset: 2px; }
+  html[data-page="statistics"] #root .smq-boxes.is-placing .smq-box { border-color: var(--a-300, #fdba74); background: var(--surface, #fff); }
+  @media (hover: hover) { html[data-page="statistics"] #root .smq-boxes.is-placing .smq-box:hover { border-color: var(--a-600, #ea580c); background: var(--a-50, #fff7ed); } }
+  html[data-page="statistics"] #root .smq-box.is-over { border-style: solid; border-color: var(--a-600, #ea580c); background: var(--a-50, #fff7ed); transform: scale(1.03); }
+  html[data-page="statistics"] #root .smq-name { font-size: 1.2rem; font-weight: 800; letter-spacing: 0; }
+  html[data-page="statistics"] #root .smq-pins { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  html[data-page="statistics"] #root .smq-pin { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: var(--ink, #1c1b19); color: #fff; font-size: .95rem; font-weight: 800; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); animation: smq-pop 220ms var(--ease-out, ease-out) both; }
+  html[data-page="statistics"] #root .smq-pin.is-sel { background: var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .smq-pin.is-ok { background: var(--ok-600, #16a34a); }
+  html[data-page="statistics"] #root .smq-pin.is-bad { background: var(--bad-500, #ef4444); }
+  /* the drag ghost: above the finger */
+  html[data-page="statistics"] #root .smq-ghost { position: fixed; z-index: 60; display: flex; align-items: center; gap: 8px; max-width: min(78vw, 320px); padding: 8px 12px; border-radius: 14px; background: var(--surface, #fff); border: 2px solid var(--a-600, #ea580c); box-shadow: 0 10px 28px rgba(0, 0, 0, .22); pointer-events: none; transform: translate(-50%, calc(-100% - 16px)); font-weight: 600; line-height: 1.4; }
+  html[data-page="statistics"] #root .smq-ghost .smq-num { background: var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .smq-gtext { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  html[data-page="statistics"] #root .smq-solved { margin-top: 12px; }
+  @keyframes smq-pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root :is(.smq-pin, .smq-box) { animation: none; transition: none; } }
+  /* phones: the text gets the whole width; the box name goes under it once placed */
+  @media (max-width: 639px) {
+    html[data-page="statistics"] #root .smq-li { grid-template-columns: minmax(0, 1fr) 30px; }
+    html[data-page="statistics"] #root .smq-card { grid-template-columns: 28px minmax(0, 1fr); gap: 4px 10px; }
+    html[data-page="statistics"] #root .smq-at { grid-column: 2; justify-self: start; }
+    html[data-page="statistics"] #root .smq-at.is-empty { display: none; }
+  }
+  @media (min-width: 640px) {
+    html[data-page="statistics"] #root .smq-boxes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    html[data-page="statistics"] #root .smq-box { min-height: 104px; }
+  }
+}
