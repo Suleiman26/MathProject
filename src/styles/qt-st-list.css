@@ -1,0 +1,13 @@
+/* A list of numbers as soft chips (src/topics/statistics/more-list.jsx). Prefix sls-. Statistics page only.
+   Left to right, wraps on phones; the missing value is a dashed "?", marked values in the accent colour,
+   an added value carries a small "+" badge. */
+@layer page {
+  html[data-page="statistics"] #root .sls { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  html[data-page="statistics"] #root .sls :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .sls-v { position: relative; min-width: 46px; height: 44px; padding: 0 10px; display: inline-grid; place-items: center; border-radius: 12px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); font-size: 1.15rem; font-weight: 800; color: var(--ink, #1c1b19); font-variant-numeric: tabular-nums; }
+  html[data-page="statistics"] #root .sls.is-small .sls-v { min-width: 40px; height: 38px; font-size: 1.02rem; border-radius: 10px; }
+  html[data-page="statistics"] #root .sls-v.is-mark { background: var(--a-600, #ea580c); border-color: var(--a-600, #ea580c); color: #fff; }
+  html[data-page="statistics"] #root .sls-v.is-gap { background: var(--surface, #fff); border: 2px dashed var(--a-500, #f97316); color: var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .sls-v.is-add { background: var(--a-50, #fff7ed); border: 2px solid var(--a-500, #f97316); color: var(--a-700, #c2410c); margin-inline-start: 6px; }
+  html[data-page="statistics"] #root .sls-plus { position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 999px; display: grid; place-items: center; background: var(--a-600, #ea580c); color: #fff; font-size: .8rem; font-weight: 800; line-height: 1; }
+}

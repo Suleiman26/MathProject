@@ -1,0 +1,5 @@
+/* "כמה צריך להוסיף?" (qtypes st-2-2-b): src/topics/statistics/AddMode.jsx. Prefix sam-. Statistics page only.
+   The list: qt-st-list.css; the frame: qt-st-run.css. Here: the box row reads "מוסיפים [ ] פעמים". */
+@layer page {
+  html[data-page="statistics"] #root .sam .stn-row { grid-template-columns: auto 112px auto; }
+}

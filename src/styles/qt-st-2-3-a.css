@@ -1,0 +1,7 @@
+/* "קודם מנחשים, אחר כך מחשבים" (qtypes st-2-3-a): src/topics/statistics/GuessMean.jsx. Prefix sgm-. Statistics page only.
+   The scores + the new one: qt-st-list.css; the frame and the three choices: qt-st-run.css. */
+@layer page {
+  html[data-page="statistics"] #root .sgm .srn-opts.is-many { grid-template-columns: 1fr; }
+  html[data-page="statistics"] #root .sgm .srn-opts.is-many .srn-opt { text-align: center; }
+  @media (min-width: 640px) { html[data-page="statistics"] #root .sgm .srn-opts.is-many.is-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+}

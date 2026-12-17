@@ -4,7 +4,8 @@
    is not a display patch: ./Topic.jsx passes `more={{ central: CentralMore }}` to ModuleApp, and the engine adds a
    "תרגול נוסף" step at the end of the chapter's sub-chapter track (src/topics/new/Engine.jsx).
    GROUPED by the chapter's own sub-chapters (`group` = the name on its track: הקדמה, שכיח, ממוצע, חציון, טווח).
-   A new type = one more entry in MORE_CENTRAL.
+   A new type = one more entry in MORE_CENTRAL, groups in the chapter's own order
+   (batch stats-c added st-2-2-b, st-2-3-a, st-2-3-c, st-2-4-c, st-2-5-a on the frame ./more-run.jsx).
    Chapters 1, 3, 4 (qtypes batch stats-b): MORE_FREQ / MORE_PROB / MORE_PROB2, no `group` (those chapters have no
    sub-chapters); their types share the frame ./more-run.jsx. */
 import React, { useState } from 'react';
@@ -17,10 +18,20 @@ import SurveyProb from './SurveyProb';
 import BuildBag from './BuildBag';
 import HalfHalf from './HalfHalf';
 import DiceSums from './DiceSums';
+import AddMode from './AddMode';
+import GuessMean from './GuessMean';
+import TwoClass from './TwoClass';
+import GapMedian from './GapMedian';
+import SameMean from './SameMean';
 
 const MORE_CENTRAL = [
+  { id: 'st-2-2-b', label: 'כמה צריך להוסיף?', Comp: AddMode, group: 'שכיח' },
+  { id: 'st-2-3-a', label: 'קודם מנחשים, אחר כך מחשבים', Comp: GuessMean, group: 'ממוצע' },
+  { id: 'st-2-3-c', label: 'ממוצע של שתי כיתות', Comp: TwoClass, group: 'ממוצע' },
   { id: 'st-2-3-g', label: 'נכון או לא נכון על ממוצע', Comp: MeanTF, group: 'ממוצע' },
   { id: 'st-2-4-b', label: 'המשכורת של המנהל', Comp: BossPay, group: 'חציון' },
+  { id: 'st-2-4-c', label: 'הנתון החסר והחציון', Comp: GapMedian, group: 'חציון' },
+  { id: 'st-2-5-a', label: 'שתי כיתות, אותו ממוצע', Comp: SameMean, group: 'טווח' },
   { id: 'st-2-5-b', label: 'כולם קיבלו 5 נקודות', Comp: PlusAll, group: 'טווח' },
 ];
 

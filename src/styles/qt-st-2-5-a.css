@@ -1,0 +1,13 @@
+/* "שתי כיתות, אותו ממוצע" (qtypes st-2-5-a): src/topics/statistics/SameMean.jsx. Prefix ssm-. Statistics page only.
+   The two groups one under the other (phone) / side by side (wide), each: its name, then its scores as chips;
+   after step 1 the highest and lowest score of each group are marked. Box rows: the group's name + the box. */
+@layer page {
+  html[data-page="statistics"] #root .ssm-groups { display: grid; gap: 10px; margin: 0 0 12px; }
+  html[data-page="statistics"] #root .ssm-group { display: grid; gap: 6px; justify-items: center; align-content: start; padding: 10px 8px 2px; border-radius: 16px; background: var(--surface-2, #f7f6f3); }
+  html[data-page="statistics"] #root .ssm-name { font-weight: 800; color: var(--ink-2, #44423d); }
+  html[data-page="statistics"] #root .ssm-group .sls { margin-bottom: 8px; }
+  html[data-page="statistics"] #root .ssm-group .sls-v { background: var(--surface, #fff); }
+  html[data-page="statistics"] #root .ssm-group .sls-v.is-mark { background: var(--a-600, #ea580c); }
+  html[data-page="statistics"] #root .ssm .stn-row { grid-template-columns: 6.2em 112px 0; }
+  @media (min-width: 640px) { html[data-page="statistics"] #root .ssm-groups { grid-template-columns: 1fr 1fr; } html[data-page="statistics"] #root .ssm .stn-row { grid-template-columns: auto 112px 0; } }
+}

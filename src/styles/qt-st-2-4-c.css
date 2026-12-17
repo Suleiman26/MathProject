@@ -1,0 +1,5 @@
+/* "הנתון החסר והחציון" (qtypes st-2-4-c): src/topics/statistics/GapMedian.jsx. Prefix sgp-. Statistics page only.
+   The list with its "?" chip: qt-st-list.css. Here: the box row "המספר החסר [ ]" (a wider name column). */
+@layer page {
+  html[data-page="statistics"] #root .sgp .stn-row { grid-template-columns: auto 112px 0; }
+}

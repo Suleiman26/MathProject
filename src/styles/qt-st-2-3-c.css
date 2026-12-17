@@ -1,0 +1,14 @@
+/* "ממוצע של שתי כיתות" (qtypes st-2-3-c): src/topics/statistics/TwoClass.jsx. Prefix stc-. Statistics page only.
+   Two class tiles side by side: the class, how many students (a bar shows the size, so the bigger class is seen),
+   the mean in big type. */
+@layer page {
+  html[data-page="statistics"] #root .stc-tiles { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 460px; margin-inline: auto; }
+  html[data-page="statistics"] #root .stc-tile { display: grid; gap: 4px; justify-items: center; padding: 12px 10px; border-radius: 16px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); text-align: center; }
+  html[data-page="statistics"] #root .stc-tile :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="statistics"] #root .stc-name { font-weight: 800; color: var(--ink, #1c1b19); font-size: 1.05rem; }
+  html[data-page="statistics"] #root .stc-kids { font-weight: 600; color: var(--ink-2, #44423d); font-variant-numeric: tabular-nums; }
+  html[data-page="statistics"] #root .stc-mean { font-weight: 600; color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .stc-mean b { font-size: 1.35rem; font-weight: 800; color: var(--a-700, #c2410c); }
+  html[data-page="statistics"] #root .stc-bar { inline-size: 100%; block-size: 6px; border-radius: 999px; background: var(--surface-3, #f2f1ee); overflow: hidden; display: block; }
+  html[data-page="statistics"] #root .stc-bar i { display: block; block-size: 100%; border-radius: 999px; background: var(--a-500, #f97316); }
+}
