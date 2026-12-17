@@ -19,6 +19,7 @@ import MulDiv from './MulDiv';
 import GrowStory from './GrowStory';
 import PassThousand from './PassThousand';
 import TreeSplit from './TreeSplit';
+import GroupClose from './GroupClose';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -27,6 +28,7 @@ const MORE = [
   { id: 'pr-1-2-c', label: 'חיידקים שמכפילים את עצמם', Comp: GrowStory },
   { id: 'pr-1-2-e', label: 'מתי עוברים את האלף?', Comp: PassThousand },
   { id: 'pr-1-1-e', label: 'עץ מתפצל', Comp: TreeSplit },
+  { id: 'pr-1-1-d', label: 'מקבצים וסוגרים', Comp: GroupClose },
 ];
 
 let lastType = null; // the chip chosen last, kept while the page is open
