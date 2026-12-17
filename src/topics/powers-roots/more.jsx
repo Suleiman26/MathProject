@@ -67,6 +67,10 @@ import MulPyramid from './MulPyramid';
 import WhereWrong from './WhereWrong';
 import GardenFence from './GardenFence';
 import NumCheck from './NumCheck';
+import CrossZero from './CrossZero';
+import ZeroBreak from './ZeroBreak';
+import GrowShrink from './GrowShrink';
+import RootLine from './RootLine';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -110,6 +114,7 @@ const MORE2 = [
   { id: 'pr-2-6-c', label: 'מינוס במעריך או בבסיס?', Comp: MinusWhere, group: '6. חזקה שלילית' },
   { id: 'pr-2-6-g', label: 'עשרוני כחזקה של 10', Comp: DecTen, group: '6. חזקה שלילית' },
   { id: 'pr-2-6-d', label: 'חזקות על הציר', Comp: PowLine, group: '6. חזקה שלילית' },
+  { id: 'pr-2-6-f', label: 'חוצים את האפס', Comp: CrossZero, group: '6. חזקה שלילית' },
 ];
 
 let lastType2 = null; // chapter 2: the chip chosen last, kept while the page is open
@@ -134,9 +139,11 @@ const MORE3 = [
   { id: 'pr-3-5-b', label: 'השלימו כך שייצא 1', Comp: MakeOne, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-c', label: 'פשטו ואז הציבו', Comp: ZeroSub, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-g', label: 'אפס שמתגלה בסוף', Comp: ZeroEnd, group: 'ה. חזקה אפס' },
+  { id: 'pr-3-5-d', label: 'ה-x שמקלקל', Comp: ZeroBreak, group: 'ה. חזקה אפס' },
   { id: 'pr-3-6-h', label: 'מי גדול יותר?', Comp: WhoBigger, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-a', label: 'איזו כתיבה נכונה?', Comp: WhichWrite, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-g', label: 'מציבים שלושה מספרים', Comp: ThreeSubs, group: 'ו. חזקה שלילית' },
+  { id: 'pr-3-6-e', label: 'ככל ש-x גדל', Comp: GrowShrink, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-7-g', label: 'שלוש אותיות', Comp: ThreeLetters, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-b', label: 'איפה השתבש?', Comp: WhereWrong, group: 'ז. ביטוי מעורב' },
 ];
@@ -152,6 +159,7 @@ export function Ch3More() {
 const MORE4 = [
   { id: 'pr-4-1-a', label: 'שורשים של שברים ועשרוניים', Comp: ExactRoots, group: 'א. שורשים מדויקים' },
   { id: 'pr-4-1-b', label: 'בין אילו מספרים?', Comp: BetweenRoots, group: 'א. שורשים מדויקים' },
+  { id: 'pr-4-1-d', label: 'שורש על הציר', Comp: RootLine, group: 'א. שורשים מדויקים' },
   { id: 'pr-4-2-b', label: 'מה יצא מהשורש?', Comp: RootOut, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-2-g', label: 'מכניסים לשורש', Comp: IntoRoot, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-2-h', label: 'מפושט עד הסוף?', Comp: SimplestRoot, group: 'ב. פישוט שורשים' },

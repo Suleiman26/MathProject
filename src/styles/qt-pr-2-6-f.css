@@ -1,0 +1,55 @@
+/* "חוצים את האפס" (qtypes pr-2-6-f): src/topics/powers-roots/CrossZero.jsx (+ the kit qt-pr-2-kit.css).
+   Prefix pcz-. The ladder of eight steps (b^3 … b^-4, "÷b" between rows) beside a halving picture (the previous
+   step as a ghost column, this step 1/b of it). Powers-roots page only. */
+@layer page {
+  html[data-page="powers-roots"] #root .pcz-explore { padding: 10px 10px 4px; border-radius: 16px; background: color-mix(in srgb, var(--a-50) 55%, var(--surface)); }
+  html[data-page="powers-roots"] #root .pcz-read { margin: 2px 0 10px; }
+  html[data-page="powers-roots"] #root .pcz-grid { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 10px; align-items: stretch; }
+  @media (min-width: 640px) { html[data-page="powers-roots"] #root .pcz-grid { grid-template-columns: minmax(0, 320px) 200px; justify-content: center; gap: 40px; } }
+
+  /* the ladder: one row per exponent, the current one lit; "÷b" hangs between rows on the outer edge */
+  html[data-page="powers-roots"] #root .pcz-ladder { list-style: none; margin: 0; padding: 0 0 0 30px; display: grid; gap: 4px; direction: ltr; }
+  html[data-page="powers-roots"] #root .pcz-row { position: relative; display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: 1.02rem; color: var(--ink); transition: background-color 160ms ease, box-shadow 160ms ease; }
+  html[data-page="powers-roots"] #root .pcz-row .nw-fr { font-size: .78em; }
+  html[data-page="powers-roots"] #root .pcz-p { min-width: 3.1em; }
+  html[data-page="powers-roots"] #root .pcz-v { color: var(--ink-2); white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pcz-row.is-hidden { background: transparent; box-shadow: none; outline: 1.5px dashed var(--line-strong); outline-offset: -1.5px; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .pcz-q { font-weight: 800; color: var(--a-700); }
+  html[data-page="powers-roots"] #root .pcz-row.is-zero { box-shadow: inset 0 0 0 1px var(--line), 0 2px 0 -1px var(--a-300); }
+  html[data-page="powers-roots"] #root .pcz-row.is-cur { background: var(--a-600); box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--a-700) 70%, transparent); color: #fff; outline: 0; }
+  html[data-page="powers-roots"] #root .pcz-row.is-cur :is(.pcz-v, .pcz-q) { color: #fff; }
+  html[data-page="powers-roots"] #root .pcz-step { position: absolute; left: -30px; top: calc(100% - 9px); width: 28px; text-align: center; font-size: .72rem; font-weight: 700; color: var(--a-700); line-height: 1; }
+
+  /* the halving picture */
+  html[data-page="powers-roots"] #root .pcz-pic { display: flex; align-items: flex-end; justify-content: center; padding: 6px 0 0; }
+  html[data-page="powers-roots"] #root .pcz-cols { display: flex; align-items: flex-end; gap: 6px; height: 100%; min-height: 200px; direction: ltr; }
+  html[data-page="powers-roots"] #root .pcz-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 40px; }
+  @media (min-width: 640px) { html[data-page="powers-roots"] #root .pcz-col { width: 58px; } }
+  html[data-page="powers-roots"] #root .pcz-bar { position: relative; display: block; width: 100%; max-height: calc(100% - 30px); border-radius: 8px 8px 3px 3px; transition: height 260ms var(--ease-out); }
+  html[data-page="powers-roots"] #root .pcz-col.is-prev .pcz-bar { height: calc(100% - 30px) !important; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--a-500) 14%, transparent) 0 6px, transparent 6px 12px); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--a-500) 45%, transparent); }
+  html[data-page="powers-roots"] #root .pcz-col.is-cur .pcz-bar { min-height: 3px; background: linear-gradient(to top, var(--a-600), var(--a-500)); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--a-700) 80%, transparent); }
+  html[data-page="powers-roots"] #root .pcz-val { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-size: .92rem; font-weight: 700; color: var(--a-900); white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pcz-val .nw-fr { font-size: .8em; }
+  html[data-page="powers-roots"] #root .pcz-cap { height: 26px; display: flex; align-items: center; font-size: .9rem; color: var(--ink-2); }
+  html[data-page="powers-roots"] #root .pcz-div { align-self: center; font-size: .9rem; font-weight: 800; color: var(--a-700); }
+  html[data-page="powers-roots"] #root .pcz-sls { margin-top: 12px; }
+
+  /* the two steps */
+  html[data-page="powers-roots"] #root .pcz-s1, html[data-page="powers-roots"] #root .pcz-s2 { margin-top: 14px; }
+  html[data-page="powers-roots"] #root .pcz-ask { margin: 0 0 10px; font-size: 1.05rem; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pcz-in-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 10px; direction: ltr; }
+  html[data-page="powers-roots"] #root .pcz-in-pw { font-size: 1.2rem; }
+  html[data-page="powers-roots"] #root .pk .pcz-in { width: 7.5em; min-height: 48px; margin: 0; padding: 4px 10px; font-size: 1.15rem; text-align: center; border-radius: 12px; }
+  html[data-page="powers-roots"] #root .pcz-in-row .pk-check { min-width: 110px; }
+  html[data-page="powers-roots"] #root .pcz-solved { margin: 4px 0 0; font-size: 1.05rem; color: var(--ink); }
+  html[data-page="powers-roots"] #root .pcz-s1 .pk-show { margin-top: 10px; }
+
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .pcz-grid { grid-template-columns: minmax(0, 1fr) 92px; gap: 6px; }
+    html[data-page="powers-roots"] #root .pcz-row { font-size: .95rem; padding: 0 6px; }
+    html[data-page="powers-roots"] #root .pcz-col { width: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="powers-roots"] #root :is(.pcz-bar, .pcz-row) { transition: none; }
+  }
+}

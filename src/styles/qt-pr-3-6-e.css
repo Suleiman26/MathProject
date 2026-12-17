@@ -1,0 +1,50 @@
+/* "ככל ש-x גדל" (qtypes pr-3-6-e): src/topics/powers-roots/GrowShrink.jsx (+ the kit qt-pr-2-kit.css).
+   Prefix pxg-. A 0…1 column (scale marks 0, 0.5, 1 on its outer side) beside the readout and the slider; the
+   dashed target line carries its decimal in a small pill just above it, inside the column. Powers-roots page only. */
+@layer page {
+  html[data-page="powers-roots"] #root .pxg-stage { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: center; padding: 14px 10px 8px; border-radius: 16px; background: color-mix(in srgb, var(--a-50) 55%, var(--surface)); direction: ltr; }
+  @media (min-width: 640px) { html[data-page="powers-roots"] #root .pxg-stage { grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 18px 18px 10px; } }
+  html[data-page="powers-roots"] #root .pxg-side { direction: rtl; min-width: 0; }
+  /* phones: the readout beside the column, the slider under both (full width) */
+  @media (max-width: 639px) {
+    html[data-page="powers-roots"] #root .pxg-side { display: contents; }
+    html[data-page="powers-roots"] #root .pxg-read { grid-column: 2; grid-row: 1; direction: ltr; }
+    html[data-page="powers-roots"] #root :is(.pxg-sls, .pxg-lock) { grid-column: 1 / -1; direction: rtl; }
+    html[data-page="powers-roots"] #root .pxg-sls { margin-top: 0; }
+  }
+
+  /* the column */
+  html[data-page="powers-roots"] #root .pxg-colbox { position: relative; height: 190px; margin: 8px 0 8px 30px; }
+  @media (min-width: 640px) { html[data-page="powers-roots"] #root .pxg-colbox { height: 230px; margin-left: 36px; } }
+  html[data-page="powers-roots"] #root .pxg-tick { position: absolute; left: -30px; width: 26px; height: 0; border-top: 1.5px solid var(--line-strong); }
+  html[data-page="powers-roots"] #root .pxg-tick i { position: absolute; right: 2px; top: -9px; transform: translateY(-50%); font-style: normal; font-size: .74rem; font-weight: 700; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .pxg-col { position: relative; height: 100%; width: 100%; border-radius: 10px 10px 4px 4px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
+  html[data-page="powers-roots"] #root .pxg-bar { position: absolute; left: 4px; right: 4px; bottom: 0; min-height: 2px; border-radius: 8px 8px 3px 3px; background: linear-gradient(to top, var(--a-700), var(--a-500)); box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--a-700) 80%, transparent); transition: height 280ms var(--ease-out); }
+  html[data-page="powers-roots"] #root .pxg-target { position: absolute; left: -6px; right: -6px; height: 0; border-top: 2px dashed var(--warn-600); z-index: 1; }
+  html[data-page="powers-roots"] #root .pxg-target b { position: absolute; right: 10px; bottom: 4px; z-index: 1; padding: 1px 6px; border-radius: 8px; background: var(--warn-100); color: var(--warn-900); font-size: .78rem; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pxg-read { margin: 0 0 6px; }
+  html[data-page="powers-roots"] #root .pxg-read .nw-fr { font-size: .8em; }
+  html[data-page="powers-roots"] #root .pxg-lock { margin: 6px 0 0; font-size: .85rem; font-weight: 600; color: var(--ink-3); text-align: center; }
+
+  html[data-page="powers-roots"] #root .pxg-s1, html[data-page="powers-roots"] #root .pxg-s2 { margin-top: 14px; }
+  html[data-page="powers-roots"] #root .pxg-ask { margin: 0 0 10px; font-size: 1.05rem; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pxg-solved { margin: 4px 0 0; font-size: 1.05rem; color: var(--ink); }
+
+  /* the four answers */
+  html[data-page="powers-roots"] #root .pxg-opts { display: grid; gap: 8px; }
+  @media (min-width: 640px) { html[data-page="powers-roots"] #root .pxg-opts { grid-template-columns: 1fr 1fr; } }
+  html[data-page="powers-roots"] #root .pxg-opt { min-height: 48px; margin: 0; padding: 10px 14px; border-radius: 14px; text-align: start; justify-content: flex-start; white-space: normal; line-height: 1.5; font-size: 1rem; font-weight: 600; background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--ink); box-shadow: none; }
+  @media (hover: hover) { html[data-page="powers-roots"] #root .pxg-opt:not(:disabled):hover { border-color: var(--a-500); background: color-mix(in srgb, var(--a-50) 70%, var(--surface)); } }
+  html[data-page="powers-roots"] #root .pxg-opt:disabled { opacity: 1; cursor: default; }
+  html[data-page="powers-roots"] #root .pxg-opt.is-right { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .pxg-opt.is-wrong { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-800); }
+  html[data-page="powers-roots"] #root .pxg-opt.pxg-reveal { border: 2px dashed var(--ok-600); color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .pxg-opt.is-off { color: var(--ink-3); }
+
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .pxg-stage { grid-template-columns: 76px minmax(0, 1fr); gap: 6px; padding: 12px 6px 6px; }
+    html[data-page="powers-roots"] #root .pxg-colbox { margin-left: 26px; }
+    html[data-page="powers-roots"] #root .pxg-tick { left: -26px; width: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .pxg-bar { transition: none; } }
+}

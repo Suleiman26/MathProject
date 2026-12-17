@@ -1,0 +1,29 @@
+/* "ה-x שמקלקל" (qtypes pr-3-5-d): src/topics/powers-roots/ZeroBreak.jsx (+ the kit qt-pr-2-kit.css).
+   Prefix pxz-. The expression, its live line (red "לא מוגדר" pill at the base's zero), the reasons as pills.
+   Powers-roots page only. */
+@layer page {
+  html[data-page="powers-roots"] #root .pxz-stage { padding: 12px 10px 4px; border-radius: 16px; background: color-mix(in srgb, var(--a-50) 55%, var(--surface)); transition: background-color 200ms ease; }
+  html[data-page="powers-roots"] #root .pxz-stage.is-undef { background: color-mix(in srgb, var(--bad-50) 80%, var(--surface)); }
+  html[data-page="powers-roots"] #root .pxz-expr { margin: 0; text-align: center; font-size: clamp(1.6rem, 8vw, 2.1rem); color: var(--a-900); }
+  html[data-page="powers-roots"] #root .pxz-read { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; margin: 8px 0 4px; font-size: clamp(1.1rem, 5.4vw, 1.4rem); }
+  html[data-page="powers-roots"] #root .pxz-undef { display: inline-flex; align-items: center; min-height: 30px; padding: 2px 12px; border-radius: 999px; background: var(--bad-600); color: #fff; font-size: .9rem; font-weight: 700; animation: pxz-pop 260ms var(--ease-out) both; }
+  html[data-page="powers-roots"] #root .pxz-s1, html[data-page="powers-roots"] #root .pxz-s2 { margin-top: 14px; }
+  html[data-page="powers-roots"] #root .pxz-ask { margin: 0 0 10px; font-size: 1.05rem; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pxz-solved { margin: 4px 0 0; font-size: 1.05rem; color: var(--ink); }
+
+  /* the reasons: full-width pills, readable, 48px */
+  html[data-page="powers-roots"] #root .pxz-opts { display: grid; gap: 8px; }
+  html[data-page="powers-roots"] #root .pxz-opt { min-height: 48px; margin: 0; padding: 10px 14px; border-radius: 14px; text-align: start; justify-content: flex-start; white-space: normal; line-height: 1.5; font-size: 1rem; font-weight: 600; background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--ink); box-shadow: none; }
+  @media (hover: hover) { html[data-page="powers-roots"] #root .pxz-opt:not(:disabled):hover { border-color: var(--a-500); background: color-mix(in srgb, var(--a-50) 70%, var(--surface)); } }
+  html[data-page="powers-roots"] #root .pxz-opt:disabled { opacity: 1; cursor: default; }
+  html[data-page="powers-roots"] #root .pxz-opt.is-right { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .pxz-opt.is-wrong { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-800); }
+  html[data-page="powers-roots"] #root .pxz-opt.pxz-reveal { border: 2px dashed var(--ok-600); color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .pxz-opt.is-off { color: var(--ink-3); }
+
+  @keyframes pxz-pop { from { opacity: 0; transform: scale(.85); } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="powers-roots"] #root .pxz-undef { animation: none; }
+    html[data-page="powers-roots"] #root .pxz-stage { transition: none; }
+  }
+}
