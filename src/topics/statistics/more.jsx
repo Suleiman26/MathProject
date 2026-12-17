@@ -6,7 +6,7 @@
    GROUPED by the chapter's own sub-chapters (`group` = the name on its track: הקדמה, שכיח, ממוצע, חציון, טווח).
    A new type = one more entry in MORE_CENTRAL, groups in the chapter's own order
    (batch stats-c added st-2-2-b, st-2-3-a, st-2-3-c, st-2-4-c, st-2-5-a on the frame ./more-run.jsx; batch stats-d
-   added st-2-2-f, st-2-2-g, st-2-3-f, st-2-4-a; batch stats-e added st-2-5-c, st-2-5-e, st-3-1-f, st-4-1-b).
+   added st-2-2-f, st-2-2-g, st-2-3-f, st-2-4-a; batch stats-e added st-2-5-c, st-2-5-e, st-3-1-f, st-4-1-b; batch stats-f added st-4-1-e, st-4-1-f).
    Chapters 1, 3, 4 (qtypes batch stats-b): MORE_FREQ / MORE_PROB / MORE_PROB2, no `group` (those chapters have no
    sub-chapters); their types share the frame ./more-run.jsx. */
 import React, { useState } from 'react';
@@ -32,6 +32,8 @@ import BuildList from './BuildList';
 import MulAll from './MulAll';
 import ProbScale from './ProbScale';
 import TreeFill from './TreeFill';
+import AtLeastOne from './AtLeastOne';
+import HowMany from './HowMany';
 
 const MORE_CENTRAL = [
   { id: 'st-2-2-b', label: 'כמה צריך להוסיף?', Comp: AddMode, group: 'שכיח' },
@@ -70,6 +72,8 @@ const MORE_PROB = [
 const MORE_PROB2 = [
   { id: 'st-4-1-c', label: 'איזה סכום סביר יותר?', Comp: DiceSums },
   { id: 'st-4-1-b', label: 'השלימו את העץ', Comp: TreeFill },
+  { id: 'st-4-1-e', label: 'לפחות 6 אחד', Comp: AtLeastOne },
+  { id: 'st-4-1-f', label: 'כמה הטלות צריך?', Comp: HowMany },
 ];
 /* one chapter's tab: the chip chosen last is kept while the page is open */
 function moreOf(types) {
