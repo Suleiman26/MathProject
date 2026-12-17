@@ -550,6 +550,48 @@
    ],
    "level": "easy",
    "ref": "src/topics/statistics/PlusAll.jsx, plus-all.js"
+  },
+  {
+   "id": "pr-4-1-b",
+   "date": "2026-12-17",
+   "tab": "4. שורשים › תרגול נוסף › א. שורשים מדויקים › בין אילו מספרים?",
+   "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-1-b",
+   "type": "בין אילו מספרים?",
+   "desc": "שורש של מספר שאינו ריבוע (למשל √50). כותבים בין אילו שני מספרים שלמים הוא נמצא, ובוחרים לאיזה מהם הוא קרוב יותר.",
+   "answer": [
+    "type-number",
+    "choice"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/BetweenRoots.jsx, between-roots.js"
+  },
+  {
+   "id": "pr-4-2-b",
+   "date": "2026-12-17",
+   "tab": "4. שורשים › תרגול נוסף › ב. פישוט שורשים › מה יצא מהשורש?",
+   "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-2-b",
+   "type": "מה יצא מהשורש?",
+   "desc": "פישוט שורש שגוי (למשל √50 = 25√2). בוחרים מה הטעות ומשלימים את הפישוט הנכון.",
+   "answer": [
+    "choice",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/RootOut.jsx, root-out.js"
+  },
+  {
+   "id": "pr-4-3-a",
+   "date": "2026-12-17",
+   "tab": "4. שורשים › תרגול נוסף › ג. פעולות עם שורשים › שורש של סכום",
+   "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-3-a",
+   "type": "שורש של סכום",
+   "desc": "מחשבים שני צדדים (למשל √(9·16) מול √9·√16, ו-√(9+16) מול √9+√16) וקובעים אם השוויון נכון. מגלים שבכפל זה עובד ובחיבור לא.",
+   "answer": [
+    "type-number",
+    "choice"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/RootSum.jsx, root-sum.js"
   }
  ]
 }
