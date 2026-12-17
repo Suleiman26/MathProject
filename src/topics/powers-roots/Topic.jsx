@@ -8,7 +8,7 @@ import ReactDOM from 'react-dom';
 // The root sign that covers everything under it (fixes board #65).
 import { Root, RootText } from '@/components/Root';
 // Tab "תרגול נוסף" of chapters 1, 2 and 3 (qtypes): ./more.jsx
-import { Ch1More, Ch2More, Ch3More } from './more';
+import { Ch1More, Ch2More, Ch3More, Ch4More } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useRef,useCallback,useMemo}=React;
@@ -833,7 +833,9 @@ function Ch4(){
     </div>
     <div className="sub-btns">
       {rootNames.map((l,i)=><button key={i} className={`sub-btn ${subIdx===i?'active':''}`} onClick={()=>switchSub(i)}>{String.fromCharCode(1488+i)}. {l}</button>)}
+      <button className={`sub-btn ${subIdx===3?'active':''}`} onClick={()=>setSubIdx(3)}>תרגול נוסף</button>
     </div>
+    {subIdx===3?<Ch4More key="more"/>:<>
     {subIdx===0&&<RootExactInfo/>}
     {subIdx===1&&<RootSimplifyInfo/>}
     <div className="card">
@@ -906,6 +908,7 @@ function Ch4(){
     {step>=10?<div className="banner">✅ כל הכבוד!
       <div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div>
     </div>:<div className="center" style={{marginTop:8}}><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
+    </>}
   </div>;
 }
 

@@ -1,10 +1,10 @@
 'use client';
-/* Tab "תרגול נוסף" of chapters "1. הבנת חזקות", "2. חוקי חזקות" and "3. פרמטרי" (qtypes): each chapter's
+/* Tab "תרגול נוסף" of chapters "1. הבנת חזקות", "2. חוקי חזקות", "3. פרמטרי" and "4. שורשים" (qtypes): each chapter's
    extra question types, one chip each (shared chip row: src/components/MoreTab.jsx). Mounted from Topic.jsx
-   (display patches in the chapter-1 sub-tab row, the chapter-2 law row and the chapter-3 sub row,
-   tools/display-patches.json). A new type = one more entry in MORE (ch. 1), MORE2 (ch. 2) or MORE3 (ch. 3).
-   Chapters 2 and 3 are GROUPED by their own sub-units (`group` = the chapter's button text: id pr-2-N-x →
-   law N "N. <law>"; pr-3-N-x → the N-th letter button "א. כפל פשוט" …): a row of group pills above the chips. */
+   (display patches in the chapter-1 sub-tab row, the chapter-2 law row, the chapter-3 and chapter-4 sub rows,
+   tools/display-patches.json). A new type = one more entry in MORE (ch. 1), MORE2, MORE3 or MORE4.
+   Chapters 2–4 are GROUPED by their own sub-units (`group` = the chapter's button text: id pr-2-N-x →
+   law N "N. <law>"; pr-3-N-x / pr-4-N-x → the N-th letter button "א. כפל פשוט" …): a row of group pills above the chips. */
 import React, { useState } from 'react';
 import MoreTab from '@/components/MoreTab';
 import BaseSign from './BaseSign';
@@ -25,6 +25,9 @@ import GroupClose from './GroupClose';
 import PowerForms from './PowerForms';
 import MulOrAdd from './MulOrAdd';
 import LostCoef from './LostCoef';
+import BetweenRoots from './BetweenRoots';
+import RootOut from './RootOut';
+import RootSum from './RootSum';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -75,4 +78,18 @@ export function Ch3More() {
   const [type, setType] = useState(() => lastType3 || MORE3[0].id);
   const pick = (id) => { lastType3 = id; setType(id); };
   return <MoreTab types={MORE3} active={type} onPick={pick} />;
+}
+
+const MORE4 = [
+  { id: 'pr-4-1-b', label: 'בין אילו מספרים?', Comp: BetweenRoots, group: 'א. שורשים מדויקים' },
+  { id: 'pr-4-2-b', label: 'מה יצא מהשורש?', Comp: RootOut, group: 'ב. פישוט שורשים' },
+  { id: 'pr-4-3-a', label: 'שורש של סכום', Comp: RootSum, group: 'ג. פעולות עם שורשים' },
+];
+
+let lastType4 = null; // chapter 4: the chip chosen last, kept while the page is open
+
+export function Ch4More() {
+  const [type, setType] = useState(() => lastType4 || MORE4[0].id);
+  const pick = (id) => { lastType4 = id; setType(id); };
+  return <MoreTab types={MORE4} active={type} onPick={pick} />;
 }

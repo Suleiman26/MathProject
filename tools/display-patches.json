@@ -2285,6 +2285,18 @@
       "old": "    </div>\n    {subIdx>=4?<ParamSteps key={subIdx} kind={paramKinds[subIdx]}/>:<>\n",
       "new": "      <button className={`sub-btn ${subIdx===7?'active':''}`} onClick={()=>setSubIdx(7)}>תרגול נוסף</button>\n    </div>\n    {subIdx===7?<Ch3More key=\"more\"/>:subIdx>=4?<ParamSteps key={subIdx} kind={paramKinds[subIdx]}/>:<>\n",
       "count": 1
+    },
+    {
+      "why": "qtypes pr-4-1-b: tab תרגול נוסף in ch. 4",
+      "old": "    </div>\n    {subIdx===0&&<RootExactInfo/>}\n",
+      "new": "      <button className={`sub-btn ${subIdx===3?'active':''}`} onClick={()=>setSubIdx(3)}>תרגול נוסף</button>\n    </div>\n    {subIdx===3?<Ch4More key=\"more\"/>:<>\n    {subIdx===0&&<RootExactInfo/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes pr-4-1-b: tab תרגול נוסף in ch. 4",
+      "old": "  </div>;\n}\n\n/* ═══════════════════════════════════════\n   CHAPTER 5 — Everything Together\n",
+      "new": "    </>}\n  </div>;\n}\n\n/* ═══════════════════════════════════════\n   CHAPTER 5 — Everything Together\n",
+      "count": 1
     }
   ],
   "equations-advanced": [
