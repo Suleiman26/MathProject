@@ -660,6 +660,72 @@
    ],
    "level": "medium",
    "ref": "src/topics/statistics/DiceSums.jsx, dice-sums.js"
+  },
+  {
+   "id": "pr-3-4-g",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ד. חילוק › בודקים בכפל",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-4-g",
+   "type": "בודקים בכפל",
+   "desc": "חילוק חזקות כשבר (למשל x¹² חלקי x⁴ = x^?) ומתחתיו תרגיל הכפל שבודק אותו. מקלידים את אותו מעריך בשני המקומות; טעות כמו חילוק המעריכים נחשפת בבדיקה.",
+   "answer": [
+    "type-number"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/BackCheck.jsx, back-check.js"
+  },
+  {
+   "id": "pr-3-5-b",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ה. חזקה אפס › השלימו כך שייצא 1",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-5-b",
+   "type": "השלימו כך שייצא 1",
+   "desc": "ביטוי חזקות (כשבר) עם מעריך חסר ו\"= 1\", בחמש תבניות. מקלידים את המעריך שעושה את המעריך הכולל 0.",
+   "answer": [
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/MakeOne.jsx, make-one.js"
+  },
+  {
+   "id": "pr-3-6-h",
+   "date": "2026-12-17",
+   "tab": "3. פרמטרי › תרגול נוסף › ו. חזקה שלילית › מי גדול יותר?",
+   "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-6-h",
+   "type": "מי גדול יותר?",
+   "desc": "נתון x > 1 או 0 < x < 1 ושתי חזקות עם מעריך שלילי. בוחרים את הגדולה, ואז בודקים בהצבה (x = 2, 3, ½ או ⅓) ומקלידים את ערך כל חזקה.",
+   "answer": [
+    "choice",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/WhoBigger.jsx, who-bigger.js"
+  },
+  {
+   "id": "pr-5-2-a",
+   "date": "2026-12-17",
+   "tab": "5. הכל יחד › תרגול נוסף › שורש של חזקה: מה נכון?",
+   "href": "/topics/powers-roots?ch=5.%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-5-2-a",
+   "type": "שורש של חזקה: מה נכון?",
+   "desc": "שורש של חזקה (למשל √(16x³⁶)) וארבע תשובות עם הטעויות הנפוצות. בוחרים את הנכונה, ולכל תשובה שגויה בוחרים מה הטעות בה.",
+   "answer": [
+    "choice"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/RootPower.jsx, root-power.js"
+  },
+  {
+   "id": "pr-5-3-a",
+   "date": "2026-12-17",
+   "tab": "5. הכל יחד › תרגול נוסף › מקדם בחזקה שלילית",
+   "href": "/topics/powers-roots?ch=5.%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-5-3-a",
+   "type": "מקדם בחזקה שלילית",
+   "desc": "ביטוי כמו (2x³)⁻² · 8x⁷ שבו המעריך השלילי חל גם על המקדם, והתוצאה פשוטה. מקלידים מקדם ומעריך.",
+   "answer": [
+    "type-numbers"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/NegCoef.jsx, neg-coef.js"
   }
  ]
 }
