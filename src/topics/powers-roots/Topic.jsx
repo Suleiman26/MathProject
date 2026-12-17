@@ -8,7 +8,7 @@ import ReactDOM from 'react-dom';
 // The root sign that covers everything under it (fixes board #65).
 import { Root, RootText } from '@/components/Root';
 // Tab "תרגול נוסף" of chapters 1, 2 and 3 (qtypes): ./more.jsx
-import { Ch1More, Ch2More, Ch3More, Ch4More } from './more';
+import { Ch1More, Ch2More, Ch3More, Ch4More, Ch5More } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useRef,useCallback,useMemo}=React;
@@ -1019,7 +1019,9 @@ function Ch5(){
   return <div className="content">
     <div className="sub-btns">
       {diffNames.map((l,i)=><button key={i} className={`sub-btn ${diff===i?'active':''}`} onClick={()=>switchDiff(i)}>{l}</button>)}
+      <button className={`sub-btn ${diff===3?'active':''}`} onClick={()=>setDiff(3)}>תרגול נוסף</button>
     </div>
+    {diff===3?<Ch5More key="more"/>:<>
     <div className="card">
       <div className="card-t">הכל יחד</div>
       <div className="eq-box"><MxQ s={ex.q}/></div>
@@ -1053,6 +1055,7 @@ function Ch5(){
     {done?<div className="banner">✅ כל הכבוד!
       <div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>ביטוי חדש ↺</button></div>
     </div>:<div className="center" style={{marginTop:8}}><button className="btn bp" onClick={reset}>ביטוי חדש ↺</button></div>}
+    </>}
   </div>;
 }
 

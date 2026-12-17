@@ -1,0 +1,50 @@
+/* "השלימו כך שייצא 1" (qtypes pr-3-5-b): src/topics/powers-roots/MakeOne.jsx. Tab "תרגול נוסף" of chapter "3. פרמטרי".
+   Prefix pz1-. Display only, powers-roots page only. One step-card, typed exponent boxes (site keypad). */
+@layer page {
+  html[data-page="powers-roots"] #root .pz1 .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .pz1 .nw-m sup { font-size: .64em; line-height: 0; vertical-align: .8em; margin-inline: 1px .1em; }
+  html[data-page="powers-roots"] #root .pz1 .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .12em; }
+  html[data-page="powers-roots"] #root .pz1 .nw-fr > span { padding: 0 .2em; line-height: 1.25; }
+  html[data-page="powers-roots"] #root .pz1 .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: .08em; }
+  html[data-page="powers-roots"] #root .pz1 .nw-fr > span:last-child { padding-top: .12em; }
+  html[data-page="powers-roots"] #root .pz1 :is(.nw-m, .nw-v) { color: inherit !important; }
+
+  html[data-page="powers-roots"] #root .pz1-card { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .pz1-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .pz1-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pz1-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pz1-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pz1-label { margin-bottom: 10px; }
+
+  html[data-page="powers-roots"] #root .pz1-row { display: flex; justify-content: center; align-items: center; flex-wrap: nowrap; gap: .3em; margin: 4px 0; font-size: clamp(1.45rem, 7.4vw, 2rem); line-height: 1.2; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .pz1-eq { font-weight: 700; padding: 0 .08em; }
+  html[data-page="powers-roots"] #root .pz1-sub { text-align: center; margin: 10px 0 2px; font-size: .9rem; font-weight: 600; color: var(--ink-3, #8a877f); }
+  html[data-page="powers-roots"] #root .pz1-pow { display: inline-flex; align-items: flex-start; direction: ltr; gap: 2px; }
+  html[data-page="powers-roots"] #root .pz1-b { padding-top: .72em; line-height: 1.2; }
+  html[data-page="powers-roots"] #root .pz1 .pz1-in { box-sizing: border-box; width: 56px; height: 46px; min-width: 0; min-height: 0; margin: 0; padding: 0 2px; direction: ltr; text-align: center; font-family: var(--font); font-size: 1.2rem; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums tabular-nums; border-radius: 10px; }
+  html[data-page="powers-roots"] #root .pz1 .pz1-in.pz1-wide { width: 64px; height: 50px; font-size: 1.3rem; }
+  html[data-page="powers-roots"] #root .pz1 .pz1-in.bad { border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: pz1-shake 300ms ease; }
+  html[data-page="powers-roots"] #root .pz1-go { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
+  html[data-page="powers-roots"] #root .pz1-go .btn { min-height: 48px; min-width: 120px; margin: 0; }
+  html[data-page="powers-roots"] #root .pz1-show { background: var(--surface, #fff); border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); box-shadow: none; }
+  html[data-page="powers-roots"] #root :is(.pz1-fb, .pz1-warn) { margin-top: 12px; font-size: .98rem; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pz1-glue { white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pz1-solved { text-align: center; color: var(--ok-800, #166534); animation: pz1-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pz1-solved.is-shown { color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .pz1-line { margin: 6px 0; font-size: clamp(1.1rem, 5.4vw, 1.35rem); line-height: 1.6; }
+  html[data-page="powers-roots"] #root .pz1-line .nw-m { white-space: normal; }
+  html[data-page="powers-roots"] #root .pz1-step.pz1-was-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
+
+  html[data-page="powers-roots"] #root .pz1-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .pz1-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pz1-end .pz1-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root :is(.pz1-end, .pz1-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="powers-roots"] #root .pz1-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .pz1-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+  @keyframes pz1-in { from { opacity: 0; transform: translateY(4px); } }
+  @keyframes pz1-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root :is(.pz1-solved, .pz1 .pz1-in.bad) { animation: none; } }
+  html[data-page="powers-roots"] #root .pz1-row .nw-fr > span { display: inline-flex; align-items: flex-start; justify-content: center; gap: .2em; }
+  html[data-page="powers-roots"] #root .pz1-par { padding-top: .72em; line-height: 1.2; }
+  html[data-page="powers-roots"] #root .pz1-chain { display: inline-flex; flex-wrap: wrap; justify-content: center; column-gap: .35em; row-gap: 2px; direction: ltr; }
+}

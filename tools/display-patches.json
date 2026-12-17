@@ -2297,6 +2297,18 @@
       "old": "  </div>;\n}\n\n/* ═══════════════════════════════════════\n   CHAPTER 5 — Everything Together\n",
       "new": "    </>}\n  </div>;\n}\n\n/* ═══════════════════════════════════════\n   CHAPTER 5 — Everything Together\n",
       "count": 1
+    },
+    {
+      "why": "qtypes pr-5-2-a: tab תרגול נוסף in ch. 5",
+      "old": "    </div>\n    <div className=\"card\">\n      <div className=\"card-t\">הכל יחד</div>\n",
+      "new": "      <button className={`sub-btn ${diff===3?'active':''}`} onClick={()=>setDiff(3)}>תרגול נוסף</button>\n    </div>\n    {diff===3?<Ch5More key=\"more\"/>:<>\n    <div className=\"card\">\n      <div className=\"card-t\">הכל יחד</div>\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes pr-5-2-a: tab תרגול נוסף in ch. 5",
+      "old": "  </div>;\n}\n\n/* ═══════ Main App ═══════ */\n",
+      "new": "    </>}\n  </div>;\n}\n\n/* ═══════ Main App ═══════ */\n",
+      "count": 1
     }
   ],
   "equations-advanced": [

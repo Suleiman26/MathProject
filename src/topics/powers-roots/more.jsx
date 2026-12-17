@@ -1,8 +1,9 @@
 'use client';
-/* Tab "תרגול נוסף" of chapters "1. הבנת חזקות", "2. חוקי חזקות", "3. פרמטרי" and "4. שורשים" (qtypes): each chapter's
+/* Tab "תרגול נוסף" of chapters "1. הבנת חזקות", "2. חוקי חזקות", "3. פרמטרי", "4. שורשים" and "5. הכל יחד" (qtypes): each chapter's
    extra question types, one chip each (shared chip row: src/components/MoreTab.jsx). Mounted from Topic.jsx
    (display patches in the chapter-1 sub-tab row, the chapter-2 law row, the chapter-3 and chapter-4 sub rows,
-   tools/display-patches.json). A new type = one more entry in MORE (ch. 1), MORE2, MORE3 or MORE4.
+   the chapter-5 difficulty row, tools/display-patches.json). A new type = one more entry in MORE (ch. 1), MORE2,
+   MORE3, MORE4 or MORE5. Chapter 5 has no sub-units (its buttons are difficulty levels): no `group`.
    Chapters 2–4 are GROUPED by their own sub-units (`group` = the chapter's button text: id pr-2-N-x →
    law N "N. <law>"; pr-3-N-x / pr-4-N-x → the N-th letter button "א. כפל פשוט" …): a row of group pills above the chips. */
 import React, { useState } from 'react';
@@ -28,6 +29,11 @@ import LostCoef from './LostCoef';
 import BetweenRoots from './BetweenRoots';
 import RootOut from './RootOut';
 import RootSum from './RootSum';
+import BackCheck from './BackCheck';
+import MakeOne from './MakeOne';
+import WhoBigger from './WhoBigger';
+import RootPower from './RootPower';
+import NegCoef from './NegCoef';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -70,6 +76,9 @@ export function Ch2More() {
 const MORE3 = [
   { id: 'pr-3-1-b', label: 'כפל או חיבור?', Comp: MulOrAdd, group: 'א. כפל פשוט' },
   { id: 'pr-3-3-b', label: 'המקדם שנשכח', Comp: LostCoef, group: 'ג. חזקה עם מקדם' },
+  { id: 'pr-3-4-g', label: 'בודקים בכפל', Comp: BackCheck, group: 'ד. חילוק' },
+  { id: 'pr-3-5-b', label: 'השלימו כך שייצא 1', Comp: MakeOne, group: 'ה. חזקה אפס' },
+  { id: 'pr-3-6-h', label: 'מי גדול יותר?', Comp: WhoBigger, group: 'ו. חזקה שלילית' },
 ];
 
 let lastType3 = null; // chapter 3: the chip chosen last, kept while the page is open
@@ -92,4 +101,17 @@ export function Ch4More() {
   const [type, setType] = useState(() => lastType4 || MORE4[0].id);
   const pick = (id) => { lastType4 = id; setType(id); };
   return <MoreTab types={MORE4} active={type} onPick={pick} />;
+}
+
+const MORE5 = [
+  { id: 'pr-5-2-a', label: 'שורש של חזקה: מה נכון?', Comp: RootPower },
+  { id: 'pr-5-3-a', label: 'מקדם בחזקה שלילית', Comp: NegCoef },
+];
+
+let lastType5 = null; // chapter 5: the chip chosen last, kept while the page is open
+
+export function Ch5More() {
+  const [type, setType] = useState(() => lastType5 || MORE5[0].id);
+  const pick = (id) => { lastType5 = id; setType(id); };
+  return <MoreTab types={MORE5} active={type} onPick={pick} />;
 }
