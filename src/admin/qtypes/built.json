@@ -968,6 +968,78 @@
    ],
    "level": "easy",
    "ref": "src/topics/powers-roots/CoefRoots.jsx, coef-roots.js, RootSteps.jsx"
+  },
+  {
+   "id": "pr-2-3-a",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 3. חזקה של חזקה › מי גדולה יותר?",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-3-a",
+   "type": "מי גדולה יותר?",
+   "desc": "שתי חזקות ענקיות, כמו 2³⁰ מול 3²⁰. שלב 1: כותבים את שתיהן עם אותו מעריך (8¹⁰, 9¹⁰); שלב 2: בוחרים את הגדולה או \"הן שוות\". בערך 1 מכל 6 שוות, והמעריך הגדול או הבסיס הגדול מנצחים כל אחד רק בכ־42%.",
+   "answer": [
+    "type-number",
+    "type-number",
+    "choice"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/BiggerPower.jsx, bigger-power.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-2-3-g",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 3. חזקה של חזקה › כופלים או מחברים?",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-3-g",
+   "type": "כופלים או מחברים?",
+   "desc": "שני תרגילים עם אותם מספרים זה לצד זה, כמו (x³)² ו־x³ · x². מקלידים את המעריך של כל אחד. בערך 1 מכל 5 יוצא אותו מעריך בשניהם, כמו (x³)² ו־x³ · x³.",
+   "answer": [
+    "type-exponent",
+    "type-exponent"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/PowOrMul.jsx, pow-or-mul.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-2-4-a",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 4. חזקה של מכפלה › חשבון מהיר הפוך",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-4-a",
+   "type": "חשבון מהיר הפוך",
+   "desc": "מכפלה של שתי חזקות עם אותו מעריך, כמו 4³ · 25³. שלב 1: מאחדים לחזקה אחת (100)³; שלב 2: מחשבים את הערך (1,000,000). הבסיס המאוחד הוא 10, 20, 50, 100 או 1000.",
+   "answer": [
+    "type-number",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/QuickJoin.jsx, quick-join.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-2-4-b",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 4. חזקה של מכפלה › שבר וסימן מינוס",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-4-b",
+   "type": "שבר וסימן מינוס",
+   "desc": "חזקה של שבר, כמו (2/3)² ו־(−2/3)³, וחזקה של מכפלה עם מספר שלילי, כמו (−2 · 3)² ו־(−2)³ · 5³. מקלידים את הערך (שבר: מונה ומכנה). מעריך זוגי ואי־זוגי חצי־חצי.",
+   "answer": [
+    "type-fraction",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/FracSign.jsx, frac-sign.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-2-4-c",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 4. חזקה של מכפלה › מכפלה כן, סכום לא",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-4-c",
+   "type": "מכפלה כן, סכום לא",
+   "desc": "שני שוויונות דומים, כמו (2 · 3)² = 2² · 3² ו־(2 + 3)² = 2² + 3² (או הפרש). לכל אחד מחשבים את שני האגפים ואז בוחרים נכון או לא נכון.",
+   "answer": [
+    "type-number",
+    "type-number",
+    "true-false"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/ProdNotSum.jsx, prod-not-sum.js, PowSteps.jsx"
   }
  ]
 }
