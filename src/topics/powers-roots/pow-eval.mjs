@@ -1,13 +1,15 @@
 /* Test helper (not shipped): an independent exact reader of the math strings the typed chapter-3 types show.
    It evaluates a shown string ("(-2x^3)^2", "{(x^2y)^3 · z|x^4yz}", "x^4 · x^0 ÷ x^2" …) with BigInt fractions at
    given letter values, so every test checks the SHOWN question against the expected answer by substitution.
-   Grammar: expr = ['-'] term (('·' | '÷') ['-'] term)* ; term = factor+ (side by side = times) ;
+   Grammar: expr = prod (('+' | '-') prod)* (added for chapter 2: sums and differences) ;
+   prod = ['-'] term (('·' | '÷') ['-'] term)* ; term = factor+ (side by side = times) ;
    factor = atom ['^' (digits | '-'digits | '{' expr '}')] ; atom = number | letter | '(' expr ')' | '{' expr '|' expr '}'. */
 
 const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
 const Q = (n, d = 1n) => { if (d === 0n) throw new Error('divide by 0'); if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; };
 const mul = (a, b) => Q(a.n * b.n, a.d * b.d);
 const div = (a, b) => Q(a.n * b.d, a.d * b.n);
+const add = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d);
 function pow(a, e) {
   if (e.d !== 1n) throw new Error('fraction exponent');
   let k = e.n;
@@ -23,6 +25,15 @@ export function evaluate(src, vars) {
   const peek = () => s[i];
   const eat = (c) => { if (s[i] !== c) throw new Error(`expected ${c} at ${i} in ${s}`); i++; };
   function expr() {
+    let v = prod();
+    while (peek() === '+' || peek() === '-') {
+      const op = s[i++];
+      const t = prod();
+      v = add(v, op === '+' ? t : Q(-t.n, t.d));
+    }
+    return v;
+  }
+  function prod() {
     let neg = false;
     if (peek() === '-') { neg = true; i++; }
     let v = term();
@@ -39,7 +50,7 @@ export function evaluate(src, vars) {
   }
   function term() {
     let v = factor();
-    while (i < s.length && !'·÷)|}'.includes(peek())) v = mul(v, factor());
+    while (i < s.length && !'·÷)|}+-'.includes(peek())) v = mul(v, factor());
     return v;
   }
   function factor() {

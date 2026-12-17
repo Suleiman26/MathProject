@@ -9,7 +9,13 @@
    "הצגת התשובה" (the step shows its chain, not counted; the card then ends with an end card, not a banner).
    Double taps: "בדיקה" ignores the same answer for 400ms; "הצגת התשובה", "תרגיל חדש" and "תרגיל אחר" ignore taps
    for 400ms after they appear (window capture listener: mp-runtime listens on the document in the capture phase).
-   Held Enter = one check. key per card and per step (WebKit stale DOM). Styles: src/styles/qt-pr-3-typed.css (pps-*). */
+   Held Enter = one check. key per card and per step (WebKit stale DOM). Styles: src/styles/qt-pr-3-typed.css (pps-*).
+   Also used by chapter "2. חוקי חזקות" (pr-2-3-a, pr-2-3-g, pr-2-4-a, pr-2-4-b, pr-2-4-c; ./more.jsx Ch2More), which added
+   (all optional, the chapter-3 types are unchanged): card.q as a list (shown side by side), step.rows (several answer
+   rows), piece { t: 'frac' } (numerator box over denominator box), piece.max (box length) and piece.cls (own class),
+   step.solved as a list (one line each), and a choice step: step.choices [{ key, s (math) | text }] + check(key);
+   a wrong pick is a NEW "fb err" (counted) and that button is crossed out; picks ignore taps for 400ms after the
+   step before closed. step.solvedText (Hebrew with [[math]]) replaces the solved line of a choice step. */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-pr-3-typed.css';
 import { M } from '../new/rich';
@@ -67,6 +73,7 @@ export default function PowSteps({ mod, id }) {
   const [bad, setBad] = useState(false);
   const [msg, setMsg] = useState(null);           // { kind: 'err' | 'warn', text, seq }
   const [tries, setTries] = useState(0);
+  const [no, setNo] = useState([]);               // a choice step: the keys picked wrong
   const [win, setWin] = useState(false);
   const [count, setCount] = useState(0);
   const seq = useRef(0);
@@ -94,7 +101,7 @@ export default function PowSteps({ mod, id }) {
   useEffect(() => () => clearTimeout(winT.current), []);
   useEffect(() => {
     const guard = (e) => {
-      const t = e.target && e.target.closest && e.target.closest('.pps-check, .pps-show, .pps-next, .pps-other');
+      const t = e.target && e.target.closest && e.target.closest('.pps-check, .pps-show, .pps-next, .pps-other, .pps-pick');
       if (!t || !wrap.current || !wrap.current.contains(t)) return;
       const n = now();
       let block;
@@ -103,6 +110,7 @@ export default function PowSteps({ mod, id }) {
         block = !!g && n - g.at < AGAIN_MS && g.v === live.current.join('|');
       } else if (t.classList.contains('pps-show')) block = n - showAt.current < AGAIN_MS;
       else if (t.classList.contains('pps-other')) block = n - freshAt.current < AGAIN_MS;
+      else if (t.classList.contains('pps-pick')) block = n - endAt.current < AGAIN_MS || n - freshAt.current < AGAIN_MS;
       else block = n - endAt.current < AGAIN_MS;
       if (block) { e.stopPropagation(); e.preventDefault(); }
     };
@@ -130,7 +138,7 @@ export default function PowSteps({ mod, id }) {
     const all = [...ends, how];
     endAt.current = now();
     setEnds(all);
-    setVals([]); setBad(false); setMsg(null); setTries(0);
+    setVals([]); setBad(false); setMsg(null); setTries(0); setNo([]);
     again.current = null; showAt.current = -1e9;
     if (all.length === steps.length && all.every((e) => e === 'done')) {
       clearTimeout(winT.current);
@@ -151,6 +159,17 @@ export default function PowSteps({ mod, id }) {
     setBad(true);
     say('err', r.msg);
   }
+  function pick(key) {
+    if (over || no.includes(key)) return;
+    const n = now();
+    if (n - endAt.current < AGAIN_MS || n - freshAt.current < AGAIN_MS) return;
+    const r = steps[at].check(key);
+    if (r.ok) { close('done'); return; }
+    if (tries + 1 === 3) showAt.current = n;
+    setTries((k) => k + 1);
+    setNo((a) => [...a, key]);
+    say('err', r.msg);
+  }
   function edit(i, val) {
     setVals((a) => { const n = a.slice(); n[i] = val; return n; });
     setBad(false);
@@ -164,7 +183,7 @@ export default function PowSteps({ mod, id }) {
     if (over && now() - endAt.current < AGAIN_MS) return;
     clearTimeout(winT.current);
     setCard(deck.current());
-    setEnds([]); setVals([]); setBad(false); setMsg(null); setTries(0); setWin(false);
+    setEnds([]); setVals([]); setBad(false); setMsg(null); setTries(0); setNo([]); setWin(false);
     again.current = null; showAt.current = -1e9; freshAt.current = now();
     setTimeout(() => {
       try {
@@ -176,18 +195,30 @@ export default function PowSteps({ mod, id }) {
   }
   const onKey = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) verify(); } };
 
-  function Row({ row }) {
-    let k = -1;
+  function Row({ row, from = 0 }) {
+    let k = from - 1;
+    const box = (i, p, aria, extra = '') => (
+      <input {...BOX} maxLength={p.max || BOX.maxLength} value={vals[i] || ''}
+        className={`pps-in${p.coef ? ' pps-coef' : ''}${p.wide ? ' pps-wide' : ''}${p.cls ? ` ${p.cls}` : ''}${extra}${bad ? ' bad' : ''}`}
+        placeholder={p.ph || undefined} onChange={(e) => edit(i, e.target.value)} onKeyDown={onKey} aria-label={aria} data-kp-mode="num" />
+    );
     return (
       <div className="pps-row" dir="ltr">
         {row.map((p, j) => {
-          if (p.t === 'm') return <M key={j} s={nb(p.s)} className="pps-fix" />;
+          if (p.t === 'm') return <M key={j} s={nb(p.s)} className={`pps-fix${p.cls ? ` ${p.cls}` : ''}`} />;
+          if (p.t === 'frac') {
+            k += 2;
+            return (
+              <span key={j} className="pps-frac">
+                {box(k - 1, p, p.aria[0], ' pps-num')}
+                <span className="pps-bar" aria-hidden="true" />
+                {box(k, p, p.aria[1], ' pps-den')}
+              </span>
+            );
+          }
           k += 1;
           const i = k;
-          const input = (
-            <input {...BOX} value={vals[i] || ''} className={`pps-in${p.coef ? ' pps-coef' : ''}${p.wide ? ' pps-wide' : ''}${bad ? ' bad' : ''}`}
-              placeholder={p.ph || undefined} onChange={(e) => edit(i, e.target.value)} onKeyDown={onKey} aria-label={p.aria} data-kp-mode="num" />
-          );
+          const input = box(i, p, p.aria);
           if (p.t === 'in') return <React.Fragment key={j}>{input}</React.Fragment>;
           return (
             <span key={j} className={`pps-pow${p.gap ? ' pps-gap' : ''}`}>
@@ -209,7 +240,13 @@ export default function PowSteps({ mod, id }) {
         </div>
         <p className="pps-intro">{TEXT.intro}</p>
         <div className="pps-body" key={card.key}>
-          <div className="eq-box pps-q" role="img" aria-label={card.qAria}><M s={nb(card.q)} /></div>
+          <div className="eq-box pps-q" role="img" aria-label={card.qAria}>
+            {Array.isArray(card.q) ? (
+              <span className="pps-qs">{card.q.map((x, i) => (
+                <React.Fragment key={i}>{i > 0 && <span className="pps-qor">{card.qJoin || ''}</span>}<M s={nb(x)} /></React.Fragment>
+              ))}</span>
+            ) : <M s={nb(card.q)} />}
+          </div>
           {steps.map((s, i) => {
             if (i > at) return null;
             const open = i === at;
@@ -219,9 +256,27 @@ export default function PowSteps({ mod, id }) {
                 className={`step-card pps-step${how === 'done' ? ' done' : ''}${how === 'shown' ? ' pps-was-shown' : ''}`}>
                 <div className="step-label pps-label">{s.label}</div>
                 {s.ask && <p className="pps-ask"><Glued text={s.ask} /></p>}
-                {open ? (
+                {open && s.choices ? (
+                  <div className="pps-open pps-choose">
+                    <div className="pps-picks" ref={rows}>
+                      {s.choices.map((c) => (
+                        <button type="button" key={c.key} disabled={no.includes(c.key)} onClick={() => pick(c.key)}
+                          className={`btn pps-pick${no.includes(c.key) ? ' pps-pick-no' : ''}${c.text ? ' pps-pick-t' : ''}`}>
+                          {c.text ? c.text : <M s={nb(c.s)} />}
+                        </button>
+                      ))}
+                    </div>
+                    {tries >= 3 && <div className="pps-go"><button type="button" className="btn pps-show" onClick={show}>{TEXT.show}</button></div>}
+                    {msg && (
+                      <div key={msg.seq} ref={msgRef} className="fb err pps-fb"><Glued text={msg.text} /></div>
+                    )}
+                  </div>
+                ) : open ? (
                   <div className="pps-open" data-kp-scope="">
-                    <div className="pps-rows" ref={rows}>{Row({ row: s.row })}</div>
+                    <div className="pps-rows" ref={rows}>{(s.rows || [s.row]).map((row, ri) => {
+                      const from = (s.rows || [s.row]).slice(0, ri).reduce((n, r) => n + r.reduce((m, p) => m + (p.t === 'm' ? 0 : p.t === 'frac' ? 2 : 1), 0), 0);
+                      return <React.Fragment key={ri}>{Row({ row, from })}</React.Fragment>;
+                    })}</div>
                     <div className="pps-go">
                       <button type="button" className="btn bp pps-check" data-kp-ok="" onClick={verify}>{TEXT.check}</button>
                       {tries >= 3 && <button type="button" className="btn pps-show" onClick={show}>{TEXT.show}</button>}
@@ -234,7 +289,8 @@ export default function PowSteps({ mod, id }) {
                   </div>
                 ) : (
                   <div className={how === 'done' ? 'pps-solved' : 'pps-solved is-shown'}>
-                    <p className="pps-line"><Chain s={s.solved} /></p>
+                    {s.solvedText ? <p className="pps-line pps-line-t"><Glued text={s.solvedText} /></p>
+                      : [].concat(s.solved).map((x, li) => <p className="pps-line" key={li}><Chain s={x} /></p>)}
                   </div>
                 )}
               </div>

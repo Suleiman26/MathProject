@@ -43,6 +43,11 @@ import ExactRoots from './ExactRoots';
 import IntoRoot from './IntoRoot';
 import SimplestRoot from './SimplestRoot';
 import CoefRoots from './CoefRoots';
+import BiggerPower from './BiggerPower';
+import PowOrMul from './PowOrMul';
+import QuickJoin from './QuickJoin';
+import FracSign from './FracSign';
+import ProdNotSum from './ProdNotSum';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -72,6 +77,11 @@ const MORE2 = [
   { id: 'pr-2-1-f', label: 'אפשר לחבר מעריכים?', Comp: CanAdd, group: '1. כפל חזקות' },
   { id: 'pr-2-2-b', label: 'המעריך החסר', Comp: MissingExp, group: '2. חילוק חזקות' },
   { id: 'pr-2-2-g', label: 'כפל וחילוק יחד', Comp: MulDiv, group: '2. חילוק חזקות' },
+  { id: 'pr-2-3-a', label: 'מי גדולה יותר?', Comp: BiggerPower, group: '3. חזקה של חזקה' },
+  { id: 'pr-2-3-g', label: 'כופלים או מחברים?', Comp: PowOrMul, group: '3. חזקה של חזקה' },
+  { id: 'pr-2-4-a', label: 'חשבון מהיר הפוך', Comp: QuickJoin, group: '4. חזקה של מכפלה' },
+  { id: 'pr-2-4-b', label: 'שבר וסימן מינוס', Comp: FracSign, group: '4. חזקה של מכפלה' },
+  { id: 'pr-2-4-c', label: 'מכפלה כן, סכום לא', Comp: ProdNotSum, group: '4. חזקה של מכפלה' },
 ];
 
 let lastType2 = null; // chapter 2: the chip chosen last, kept while the page is open

@@ -59,3 +59,21 @@
   html[data-page="powers-roots"] #root .pps--pr-3-7-g .pps-q { padding: 16px 6px; }
   html[data-page="powers-roots"] #root .pps--pr-3-7-g .nw-fr > span { padding: 0 .3em; }
 }
+/* Engine additions for chapter 2 (pr-2-3-a, pr-2-3-g, pr-2-4-a, pr-2-4-b, pr-2-4-c): two questions side by side,
+   several answer rows, a fraction answer (numerator box over denominator box), a choice step, text solved lines. */
+@layer page {
+  html[data-page="powers-roots"] #root .pps-qs { direction: rtl; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 1.1em; }
+  html[data-page="powers-roots"] #root .pps-qor { font-size: .55em; font-weight: 700; color: var(--ink-3, #8a877f); }
+  html[data-page="powers-roots"] #root .pps-rows > .pps-row + .pps-row { margin-top: 12px; }
+  html[data-page="powers-roots"] #root .pps-frac { display: inline-flex; flex-direction: column; align-items: center; gap: 5px; margin-inline-start: .15em; }
+  html[data-page="powers-roots"] #root .pps-bar { align-self: stretch; height: 3px; border-radius: 2px; background: currentColor; }
+  html[data-page="powers-roots"] #root .pps .pps-frac .pps-in { width: 64px; height: 44px; }
+  html[data-page="powers-roots"] #root .pps-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  html[data-page="powers-roots"] #root .pps .pps-pick { min-height: 54px; min-width: 104px; margin: 0; padding: 6px 18px; border-radius: 14px; background: var(--surface, #fff); border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink, #1c1b19); box-shadow: none; font-size: clamp(1.25rem, 5.8vw, 1.55rem); line-height: 1.2; transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease; }
+  html[data-page="powers-roots"] #root .pps .pps-pick.pps-pick-t { font-size: 1.06rem; font-weight: 700; }
+  html[data-page="powers-roots"] #root .pps .pps-pick:active:not(:disabled) { transform: scale(.97); }
+  @media (hover: hover) { html[data-page="powers-roots"] #root .pps .pps-pick:hover:not(:disabled) { border-color: var(--a-500, #14b8a6); background: var(--a-50, #f0fdfa); } }
+  html[data-page="powers-roots"] #root .pps .pps-pick.pps-pick-no { opacity: .55; border-style: dashed; border-color: var(--bad-500, #ef4444); text-decoration: line-through; text-decoration-color: var(--bad-500, #ef4444); cursor: default; }
+  html[data-page="powers-roots"] #root .pps-line-t { font-weight: 600; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pps-line + .pps-line { margin-top: 2px; }
+}

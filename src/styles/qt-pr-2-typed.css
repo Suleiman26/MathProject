@@ -1,0 +1,13 @@
+/* Chapter "2. חוקי חזקות" typed types on the shared engine (qtypes pr-2-3-a, pr-2-3-g, pr-2-4-a, pr-2-4-b, pr-2-4-c):
+   src/topics/powers-roots/PowSteps.jsx. Prefix pq2- (+ the engine's .pps--<id>). Display only, powers-roots page only. */
+@layer page {
+  /* a fixed exponent right after a base box: "□^{10}" (pr-2-3-a) and ")^3" after a box (pr-2-4-a) */
+  html[data-page="powers-roots"] #root .pps .pps-fix.pq2-sup { padding-top: 0; margin-inline-start: -.18em; }
+  html[data-page="powers-roots"] #root .pps .pps-fix.pq2-sup sup { vertical-align: 0; font-size: .62em; line-height: 1; margin: 0; }
+  html[data-page="powers-roots"] #root .pps .pps-fix.pq2-close { margin-inline: 2px 0; }
+  /* the long value box (pr-2-4-a: up to 100,000,000) */
+  html[data-page="powers-roots"] #root .pps .pps-in.pq2-long { width: min(168px, 46vw); height: 50px; font-size: 1.25rem; margin-top: .4em; letter-spacing: .02em; }
+  html[data-page="powers-roots"] #root .pps--pr-2-4-c .pps-q, html[data-page="powers-roots"] #root .pps--pr-2-3-g .pps-q { font-size: clamp(1.3rem, 6.4vw, 1.9rem); }
+  html[data-page="powers-roots"] #root .pps--pr-2-4-c .pps-qs { flex-direction: column; gap: 4px; }
+  html[data-page="powers-roots"] #root .pps--pr-2-4-b .pps-q { padding: 16px 6px; }
+}
