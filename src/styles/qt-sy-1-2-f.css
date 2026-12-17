@@ -1,0 +1,85 @@
+/* "יחד ובהפרש בפסים" (qtypes sy-1-2-f): src/topics/systems/SumDiff.jsx. Tab "תרגול נוסף" of the topic
+   "מערכת משוואות". Prefix syf-. Display only, systems page only.
+   Bars as in "פסים לסיפור" (bars.css): one start line (the right edge), true to scale (widths in % from the
+   component), the equal piece in the topic colour, the difference piece amber; taken out it stays as a dashed ghost. */
+@layer page {
+  html[data-page="systems"] #root .syf .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="systems"] #root .syf :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="systems"] #root .syf-glue { white-space: nowrap; }
+
+  html[data-page="systems"] #root .syf-card { scroll-margin-top: 76px; --syf-h: 44px; }
+  html[data-page="systems"] #root .syf-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="systems"] #root .syf-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="systems"] #root .syf-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="systems"] #root .syf-story { margin: 0 0 6px; font-size: 1.06rem; line-height: 1.7; color: var(--ink, #1c1b19); text-wrap: pretty; }
+
+  /* the bars */
+  html[data-page="systems"] #root .syf-fig { display: grid; gap: 8px; margin-top: 10px; }
+  html[data-page="systems"] #root .syf-row { display: grid; grid-template-columns: 58px minmax(0, 1fr); column-gap: 10px; align-items: center; width: 100%; min-height: 52px; margin: 0; padding: 4px 6px; border: 0; border-radius: 14px; background: transparent; box-shadow: none; color: inherit; font: inherit; text-align: start; -webkit-tap-highlight-color: transparent; }
+  html[data-page="systems"] #root button.syf-row { cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--line, #e7e5e4); background: var(--surface, #fff); transition: box-shadow 150ms ease, background-color 150ms ease; }
+  html[data-page="systems"] #root .syf-fig.is-pick button.syf-row { animation: syf-call 1.6s ease-in-out 2; }
+  html[data-page="systems"] #root button.syf-row:active { transform: none; background: var(--a-50, #f0fdfa); }
+  html[data-page="systems"] #root button.syf-row:focus-visible { outline: 3px solid var(--ink, #1c1b19); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="systems"] #root button.syf-row:hover { box-shadow: inset 0 0 0 2px var(--a-500, #14b8a6); }
+  }
+  html[data-page="systems"] #root .syf-name { font-size: .95rem; font-weight: 700; color: var(--ink-2, #44423d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html[data-page="systems"] #root .syf-track { position: relative; display: flex; height: var(--syf-h); min-width: 0; }
+  html[data-page="systems"] #root .syf-track::before { content: ""; position: absolute; inset-inline-start: -5px; top: -6px; bottom: -6px; width: 3px; border-radius: 2px; background: var(--ink-3, #78716c); opacity: .55; }
+  html[data-page="systems"] #root :is(.syf-pc, .syf-dp) { flex: none; position: relative; display: grid; place-items: center; height: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 -2px 0 rgb(0 0 0 / .08); color: #fff; font: inherit; }
+  html[data-page="systems"] #root .syf-pc { background: linear-gradient(180deg, color-mix(in srgb, var(--a-500, #14b8a6) 78%, #fff), var(--a-600, #0d9488)); border-start-start-radius: 3px; border-end-start-radius: 3px; }
+  html[data-page="systems"] #root .syf-pc:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; }
+  html[data-page="systems"] #root .syf-dp { background: linear-gradient(180deg, color-mix(in srgb, var(--warn-500, #f59e0b) 55%, #fff), var(--warn-500, #f59e0b)); color: var(--warn-900, #78350f); border-start-end-radius: 10px; border-end-end-radius: 10px; box-shadow: inset 2px 0 0 rgb(255 255 255 / .9), inset 0 -2px 0 rgb(0 0 0 / .08); transform-origin: 100% 50%; animation: syf-grow 320ms var(--ease-out, cubic-bezier(.22, 1, .36, 1)) backwards; transition: transform 380ms var(--ease-out, ease-out), opacity 380ms ease, background 200ms ease; -webkit-tap-highlight-color: transparent; }
+  html[data-page="systems"] #root button.syf-dp.is-tap { cursor: pointer; box-shadow: inset 2px 0 0 rgb(255 255 255 / .9), 0 0 0 3px color-mix(in srgb, var(--warn-500, #f59e0b) 35%, transparent); animation: syf-grow 320ms var(--ease-out, ease-out) backwards, syf-glow 1.4s ease-in-out 320ms 3; }
+  /* a ≥ 44px tap area even for a narrow piece */
+  html[data-page="systems"] #root button.syf-dp.is-tap::after { content: ""; position: absolute; inset: -6px -8px; }
+  html[data-page="systems"] #root button.syf-dp.is-tap:active { transform: none; filter: brightness(.92); }
+  html[data-page="systems"] #root .syf-dp.is-out { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--warn-500, #f59e0b) 30%, transparent) 0 3px, transparent 3px 7px); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--warn-500, #f59e0b) 60%, transparent); border-radius: 3px 10px 10px 3px; color: var(--warn-800, #92400e); opacity: .75; transform: translateY(10px); }
+  html[data-page="systems"] #root .syf-pv { font-size: 1.05rem; font-weight: 800; line-height: 1; text-shadow: 0 1px 1px rgb(0 0 0 / .15); }
+  html[data-page="systems"] #root .syf-dp .syf-pv { text-shadow: none; }
+  html[data-page="systems"] #root .syf-sum { margin: 6px 0 0; padding-inline-start: 74px; font-size: 1rem; font-weight: 700; color: var(--ink-2, #44423d); }
+  html[data-page="systems"] #root .syf-sum.is-out { color: var(--a-700, #0f766e); }
+
+  /* the steps */
+  html[data-page="systems"] #root .syf-steps { display: grid; gap: 10px; margin-top: 10px; }
+  html[data-page="systems"] #root .syf-step { margin: 0; scroll-margin-top: 76px; }
+  html[data-page="systems"] #root .syf-label { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  html[data-page="systems"] #root .syf-tick { flex: none; color: var(--ok-600, #16a34a); }
+  html[data-page="systems"] #root .syf-step.syf-was-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
+  html[data-page="systems"] #root .syf-do { margin: 0; line-height: 1.6; color: var(--ink-2, #44423d); }
+  html[data-page="systems"] #root .syf-hint { font-weight: 700; color: var(--warn-800, #92400e); }
+  html[data-page="systems"] #root .syf-ask { display: grid; gap: 8px; margin-top: 8px; }
+  html[data-page="systems"] #root .syf-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 8px; }
+  html[data-page="systems"] #root .syf-q { font-weight: 700; color: var(--ink, #1c1b19); }
+  html[data-page="systems"] #root .syf-u { color: var(--ink-2, #44423d); font-weight: 600; }
+  html[data-page="systems"] #root input.syf-in { box-sizing: border-box; width: 84px; min-width: 0; height: 48px; margin: 0; padding: 0 6px; text-align: center; font-size: 1.25rem; font-weight: 700; border-radius: 12px; }
+  html[data-page="systems"] #root input.syf-in.ok { border-color: var(--ok-600, #16a34a); background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); }
+  html[data-page="systems"] #root input.syf-in.bad { border-color: var(--bad-600, #dc2626); background: var(--bad-50, #fef2f2); animation: syf-shake 380ms ease-in-out; }
+  html[data-page="systems"] #root .syf-go { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 4px; }
+  html[data-page="systems"] #root .syf-check { min-width: 140px; min-height: 44px; }
+  html[data-page="systems"] #root .syf-go.has-show .syf-check { min-width: 0; flex: 0 1 120px; }
+  html[data-page="systems"] #root .syf-show { flex: 0 1 auto; min-height: 44px; margin: 0; padding-inline: 14px; white-space: nowrap; background: transparent; border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); }
+  html[data-page="systems"] #root :is(.syf-fb, .syf-warn) { margin-top: 10px; font-size: 1rem; font-weight: 600; line-height: 1.7; text-align: center; text-wrap: pretty; }
+
+  html[data-page="systems"] #root .syf-banner { font-size: 1.05rem; font-weight: 600; line-height: 1.7; }
+  html[data-page="systems"] #root .syf-lesson { margin: 0 0 6px; font-weight: 700; text-wrap: pretty; }
+  html[data-page="systems"] #root .syf-why { margin: 0 0 12px; font-weight: 500; text-wrap: pretty; }
+  html[data-page="systems"] #root .syf-end :is(.syf-lesson, .syf-why) { text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="systems"] #root :is(.syf-end, .syf-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="systems"] #root .syf-skip { margin: 8px 0 14px; }
+  html[data-page="systems"] #root .syf-other { background: transparent; border: 0; color: var(--ink-2, #44423d); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+
+  @media (max-width: 360px) {
+    html[data-page="systems"] #root .syf-row { grid-template-columns: 50px minmax(0, 1fr); column-gap: 8px; padding-inline: 4px; }
+    html[data-page="systems"] #root .syf-sum { padding-inline-start: 62px; }
+    html[data-page="systems"] #root .syf-step { padding: 14px 12px; }
+    html[data-page="systems"] #root :is(.syf-fb, .syf-warn) { margin-top: 8px; padding-block: 8px; font-size: .95rem; line-height: 1.5; }
+  }
+  @keyframes syf-grow { from { transform: scaleX(0); opacity: 0; } }
+  @keyframes syf-glow { 50% { box-shadow: inset 2px 0 0 rgb(255 255 255 / .9), 0 0 0 6px color-mix(in srgb, var(--warn-500, #f59e0b) 22%, transparent); } }
+  @keyframes syf-call { 50% { box-shadow: inset 0 0 0 2px var(--a-200, #99f6e4); } }
+  @keyframes syf-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="systems"] #root :is(.syf-dp, button.syf-dp.is-tap, .syf-fig.is-pick button.syf-row, input.syf-in.bad) { animation: none; }
+  }
+}

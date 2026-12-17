@@ -11,6 +11,7 @@ import GuessTable from './GuessTable';
 import MethodPick from './MethodPick';
 import Multipliers from './Multipliers';
 import Balances from './Balances';
+import SumDiff from './SumDiff';
 
 /* the chapter's extra question types, in the order of their chips (a new type = one more line) */
 const MORE = [
@@ -18,6 +19,7 @@ const MORE = [
   { id: 'sy-1-1-c', label: 'איזו שיטה מתאימה?', Comp: MethodPick },
   { id: 'sy-1-2-e', label: 'מצאו את המכפילים', Comp: Multipliers },
   { id: 'sy-1-2-d', label: 'שני מאזניים', Comp: Balances },
+  { id: 'sy-1-2-f', label: 'יחד ובהפרש בפסים', Comp: SumDiff },
 ];
 
 function More() {
