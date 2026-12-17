@@ -1,0 +1,86 @@
+/* "חזקה, כפל ומילים" (qtypes pr-1-1-f): src/topics/powers-roots/PowerForms.jsx.
+   Tab "תרגול נוסף" of chapter "1. הבנת חזקות". Prefix pbw-. Display only, powers-roots page only.
+   The powers column: each power big on the right, its two places ("כפל", "במילים") stacked beside it.
+   Two piles of cards below (chains in violet, names in amber); the card in hand lifts, the places that can take
+   it light up. A placed card leaves a dashed place in its pile. All places and cards are ≥ 44px. */
+@layer page {
+  html[data-page="powers-roots"] #root .pbw .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .pbw .nw-m sup { font-size: .68em; line-height: 0; vertical-align: .75em; margin-inline-start: 1px; }
+  html[data-page="powers-roots"] #root .pbw :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="powers-roots"] #root .pbw-glue { white-space: nowrap; }
+
+  html[data-page="powers-roots"] #root .pbw-card-main { scroll-margin-top: 76px; }
+  html[data-page="powers-roots"] #root .pbw-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page="powers-roots"] #root .pbw-tag { border: 0; padding: 0; margin: 0; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pbw-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pbw-intro { margin: 0 0 12px; line-height: 1.6; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pbw-step { margin-top: 0; }
+  html[data-page="powers-roots"] #root .pbw-label { margin-bottom: 8px; }
+
+  /* the powers column */
+  html[data-page="powers-roots"] #root .pbw-rows { display: grid; gap: 8px; }
+  html[data-page="powers-roots"] #root .pbw-step.done .pbw-rows, html[data-page="powers-roots"] #root .pbw-step.pbw-was-shown .pbw-rows { gap: 6px; }
+  html[data-page="powers-roots"] #root .pbw-prow { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 8px; padding: 8px; border-radius: 16px; background: var(--surface-2, #fafaf8); box-shadow: inset 0 0 0 1px var(--line, #e7e5e4); animation: pbw-in 260ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pbw-pow { text-align: center; font-size: 2rem; line-height: 1; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .pbw-pow .nw-m { font-weight: 800; }
+  html[data-page="powers-roots"] #root .pbw-slots { display: grid; gap: 6px; min-width: 0; }
+  html[data-page="powers-roots"] #root .pbw-slot { box-sizing: border-box; width: 100%; min-width: 0; min-height: 46px; margin: 0; padding: 4px 10px; display: flex; align-items: center; gap: 8px; border-radius: 12px; border: 1.5px dashed var(--line-strong, #d6d3cc); background: var(--surface, #fff); color: var(--ink-3, #78716c); font-family: var(--font); font-size: 1rem; text-align: start; box-shadow: none; -webkit-tap-highlight-color: transparent; }
+  html[data-page="powers-roots"] #root .pbw-slot-k { flex: none; min-width: 3.6em; font-size: .75rem; font-weight: 700; color: var(--ink-3, #78716c); }
+  html[data-page="powers-roots"] #root .pbw-slot-v { flex: 1 1 auto; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+  html[data-page="powers-roots"] #root .pbw-slot.is-full { border-style: solid; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root .pbw-slot.is-full.is-c { border-color: var(--a-500, #8b5cf6); background: var(--a-50, #f5f3ff); }
+  html[data-page="powers-roots"] #root .pbw-slot.is-full.is-w { border-color: var(--warn-500, #f59e0b); background: var(--warn-50, #fffbeb); }
+  html[data-page="powers-roots"] #root .pbw-slot.is-target { border-color: var(--a-500, #8b5cf6); color: var(--a-700, #6d28d9); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-500, #8b5cf6) 22%, transparent); }
+  html[data-page="powers-roots"] #root .pbw-slot.is-target.is-w { border-color: var(--warn-500, #f59e0b); color: var(--warn-800, #92400e); box-shadow: 0 0 0 3px color-mix(in srgb, var(--warn-500, #f59e0b) 25%, transparent); }
+  html[data-page="powers-roots"] #root .pbw-slot:active { transform: scale(.98); }
+
+  /* the piles */
+  html[data-page="powers-roots"] #root .pbw-piles { display: grid; gap: 10px; margin-top: 12px; }
+  html[data-page="powers-roots"] #root .pbw-cap { font-size: .82rem; font-weight: 700; color: var(--ink-3, #78716c); margin-bottom: 6px; }
+  html[data-page="powers-roots"] #root .pbw-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  html[data-page="powers-roots"] #root :is(.pbw-card, .pbw-ghost) { box-sizing: border-box; min-height: 46px; border-radius: 12px; }
+  html[data-page="powers-roots"] #root .pbw-card { min-width: 64px; margin: 0; padding: 6px 12px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font); font-size: 1.05rem; font-weight: 700; color: var(--ink, #1c1b19); background: var(--surface, #fff); border: 1.5px solid var(--line-strong, #d6d3cc); box-shadow: 0 2px 0 var(--line-strong, #d6d3cc); transition: transform 160ms var(--ease-out, ease-out), box-shadow 160ms var(--ease-out, ease-out); -webkit-tap-highlight-color: transparent; }
+  html[data-page="powers-roots"] #root .pbw-card.is-c { border-color: var(--a-200, #ddd6fe); }
+  html[data-page="powers-roots"] #root .pbw-card.is-w { border-color: var(--warn-200, #fde68a); }
+  html[data-page="powers-roots"] #root .pbw-card.is-held { transform: translateY(-3px); }
+  html[data-page="powers-roots"] #root .pbw-card.is-c.is-held { border-color: var(--a-600, #7c3aed); background: var(--a-50, #f5f3ff); box-shadow: 0 6px 14px color-mix(in srgb, var(--a-500, #8b5cf6) 30%, transparent); }
+  html[data-page="powers-roots"] #root .pbw-card.is-w.is-held { border-color: var(--warn-500, #f59e0b); background: var(--warn-50, #fffbeb); box-shadow: 0 6px 14px color-mix(in srgb, var(--warn-500, #f59e0b) 30%, transparent); }
+  html[data-page="powers-roots"] #root .pbw-ghost { width: 64px; border: 1.5px dashed var(--line, #e7e5e4); }
+  html[data-page="powers-roots"] #root .pbw-hold { min-height: 1.5em; margin: 8px 0 0; font-size: .92rem; font-weight: 600; text-align: center; color: var(--a-700, #6d28d9); }
+
+  html[data-page="powers-roots"] #root .pbw-go { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 8px; }
+  html[data-page="powers-roots"] #root .pbw-check { min-width: 140px; min-height: 44px; }
+  html[data-page="powers-roots"] #root .pbw-go.has-show .pbw-check { min-width: 0; flex: 0 1 120px; }
+  html[data-page="powers-roots"] #root .pbw-show { flex: 0 1 auto; min-height: 44px; margin: 0; padding-inline: 14px; white-space: nowrap; background: transparent; border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); }
+  html[data-page="powers-roots"] #root :is(.pbw-fb, .pbw-warn) { margin-top: 12px; font-size: 1rem; font-weight: 600; line-height: 1.75; text-align: center; text-wrap: pretty; }
+
+  /* solved / shown rows */
+  html[data-page="powers-roots"] #root .pbw-srow { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 4px 8px; border-radius: 14px; line-height: 1.35; background: var(--surface-2, #fafaf8); color: var(--ink, #1c1b19); animation: pbw-in 300ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pbw-srow.is-done { background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); }
+  html[data-page="powers-roots"] #root .pbw-chain { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .3em; direction: ltr; font-size: 1.12rem; }
+  html[data-page="powers-roots"] #root .pbw-sword { font-size: .9rem; font-weight: 700; }
+  html[data-page="powers-roots"] #root .pbw-step.pbw-was-shown { border-inline-start-color: var(--line-strong, #d6d3cc); }
+
+  html[data-page="powers-roots"] #root .pbw-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .pbw-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .pbw-end .pbw-lesson { font-size: 1.05rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page="powers-roots"] #root :is(.pbw-end, .pbw-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page="powers-roots"] #root .pbw-skip { margin: 4px 0 14px; }
+  html[data-page="powers-roots"] #root .pbw-other { background: transparent; border: 0; color: var(--ink-2, #44423d); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+
+  @media (min-width: 720px) {
+    html[data-page="powers-roots"] #root .pbw-piles { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .pbw-step { padding: 14px 10px; }
+    html[data-page="powers-roots"] #root .pbw-prow { grid-template-columns: 52px minmax(0, 1fr); padding: 6px; gap: 6px; }
+    html[data-page="powers-roots"] #root .pbw-pow { font-size: 1.7rem; }
+    html[data-page="powers-roots"] #root .pbw-slot { padding-inline: 8px; gap: 6px; }
+    html[data-page="powers-roots"] #root .pbw-slot-k { min-width: 3.2em; }
+  }
+  @keyframes pbw-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="powers-roots"] #root :is(.pbw-prow, .pbw-srow) { animation: none; }
+    html[data-page="powers-roots"] #root .pbw-card { transition: none; }
+  }
+}

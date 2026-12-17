@@ -20,6 +20,7 @@ import GrowStory from './GrowStory';
 import PassThousand from './PassThousand';
 import TreeSplit from './TreeSplit';
 import GroupClose from './GroupClose';
+import PowerForms from './PowerForms';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -29,6 +30,7 @@ const MORE = [
   { id: 'pr-1-2-e', label: 'מתי עוברים את האלף?', Comp: PassThousand },
   { id: 'pr-1-1-e', label: 'עץ מתפצל', Comp: TreeSplit },
   { id: 'pr-1-1-d', label: 'מקבצים וסוגרים', Comp: GroupClose },
+  { id: 'pr-1-1-f', label: 'חזקה, כפל ומילים', Comp: PowerForms },
 ];
 
 let lastType = null; // the chip chosen last, kept while the page is open
