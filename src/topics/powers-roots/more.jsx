@@ -48,6 +48,11 @@ import PowOrMul from './PowOrMul';
 import QuickJoin from './QuickJoin';
 import FracSign from './FracSign';
 import ProdNotSum from './ProdNotSum';
+import ZeroInside from './ZeroInside';
+import ZeroExp from './ZeroExp';
+import FracNeg from './FracNeg';
+import MinusWhere from './MinusWhere';
+import DecTen from './DecTen';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -82,6 +87,11 @@ const MORE2 = [
   { id: 'pr-2-4-a', label: 'חשבון מהיר הפוך', Comp: QuickJoin, group: '4. חזקה של מכפלה' },
   { id: 'pr-2-4-b', label: 'שבר וסימן מינוס', Comp: FracSign, group: '4. חזקה של מכפלה' },
   { id: 'pr-2-4-c', label: 'מכפלה כן, סכום לא', Comp: ProdNotSum, group: '4. חזקה של מכפלה' },
+  { id: 'pr-2-5-g', label: 'אפס בתוך תרגיל', Comp: ZeroInside, group: '5. חזקה אפס' },
+  { id: 'pr-2-5-h', label: 'איזה מעריך חסר?', Comp: ZeroExp, group: '5. חזקה אפס' },
+  { id: 'pr-2-6-b', label: 'שבר בחזקה שלילית', Comp: FracNeg, group: '6. חזקה שלילית' },
+  { id: 'pr-2-6-c', label: 'מינוס במעריך או בבסיס?', Comp: MinusWhere, group: '6. חזקה שלילית' },
+  { id: 'pr-2-6-g', label: 'עשרוני כחזקה של 10', Comp: DecTen, group: '6. חזקה שלילית' },
 ];
 
 let lastType2 = null; // chapter 2: the chip chosen last, kept while the page is open

@@ -3,7 +3,7 @@
    given letter values, so every test checks the SHOWN question against the expected answer by substitution.
    Grammar: expr = prod (('+' | '-') prod)* (added for chapter 2: sums and differences) ;
    prod = ['-'] term (('·' | '÷') ['-'] term)* ; term = factor+ (side by side = times) ;
-   factor = atom ['^' (digits | '-'digits | '{' expr '}')] ; atom = number | letter | '(' expr ')' | '{' expr '|' expr '}'. */
+   factor = atom ['^' (digits | '-'digits | '{' expr '}')] ; atom = number (decimals too) | letter | '(' expr ')' | '{' expr '|' expr '}'. */
 
 const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
 const Q = (n, d = 1n) => { if (d === 0n) throw new Error('divide by 0'); if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; };
@@ -69,8 +69,8 @@ export function evaluate(src, vars) {
     const c = peek();
     if (c === '(') { i++; const v = expr(); eat(')'); return v; }
     if (c === '{') { i++; const a = expr(); eat('|'); const b = expr(); eat('}'); return div(a, b); }
-    const m = /^\d+/.exec(s.slice(i));
-    if (m) { i += m[0].length; return Q(BigInt(m[0])); }
+    const m = /^\d+(?:\.\d+)?/.exec(s.slice(i));
+    if (m) { i += m[0].length; const [w, f = ''] = m[0].split('.'); return Q(BigInt(w + f), 10n ** BigInt(f.length)); } // decimals added for pr-2-6-g
     if (/[a-zA-Z]/.test(c)) { i++; if (!(c in vars)) throw new Error(`no value for ${c}`); return toQ(vars[c]); }
     throw new Error(`unexpected "${c}" at ${i} in ${s}`);
   }
