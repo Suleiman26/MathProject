@@ -1040,6 +1040,73 @@
    ],
    "level": "easy",
    "ref": "src/topics/powers-roots/ProdNotSum.jsx, prod-not-sum.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-2-5-g",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 5. חזקה אפס › אפס בתוך תרגיל",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-5-g",
+   "type": "אפס בתוך תרגיל",
+   "desc": "תרגיל חשבון שבו אחת החזקות היא חזקה אפס, כמו 5⁰ + 5¹ + 5² או 2³ · 7⁰ − 1. מחשבים לפי סדר הפעולות ומקלידים את התוצאה. מי שהופך את החזקה אפס ל־0 או לבסיס מקבל הסבר משלו.",
+   "answer": [
+    "type-number"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/ZeroInside.jsx, zero-inside.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-2-5-h",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 5. חזקה אפס › איזה מעריך חסר?",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-5-h",
+   "type": "איזה מעריך חסר?",
+   "desc": "שוויון עם מעריך חסר, כמו 6⁵ ÷ 6^? = 1 או 4^? · 9 = 9. מקלידים את המעריך. בחצי מהתרגילים התשובה 0 ובחצי מספר אחר, כך ש\"תמיד 0\" לא עובד.",
+   "answer": [
+    "type-exponent"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/ZeroExp.jsx, zero-exp.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-2-6-b",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 6. חזקה שלילית › שבר בחזקה שלילית",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-6-b",
+   "type": "שבר בחזקה שלילית",
+   "desc": "שבר בחזקה שלילית, כמו (1/2)⁻³ או (2/3)⁻². הופכים את השבר ומעלים בחזקה, ומקלידים את הערך (שבר: מונה ומכנה). יש גם שברים גדולים מ־1 ושברים שליליים.",
+   "answer": [
+    "type-fraction",
+    "type-number"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/FracNeg.jsx, frac-neg.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-2-6-c",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 6. חזקה שלילית › מינוס במעריך או בבסיס?",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-6-c",
+   "type": "מינוס במעריך או בבסיס?",
+   "desc": "ארבעה ביטויים עם אותם מספרים, והמינוס בכל פעם במקום אחר: 2⁻³, (−2)³, (−2)⁻³, −2⁻³. לכל ביטוי בוחרים את הערך שלו מתוך ארבעה כפתורים (8, −8, 1/8, −1/8).",
+   "answer": [
+    "choice"
+   ],
+   "level": "medium",
+   "ref": "src/topics/powers-roots/MinusWhere.jsx, minus-where.js, PowSteps.jsx"
+  },
+  {
+   "id": "pr-2-6-g",
+   "date": "2026-12-17",
+   "tab": "2. חוקי חזקות › תרגול נוסף › 6. חזקה שלילית › עשרוני כחזקה של 10",
+   "href": "/topics/powers-roots?ch=2.%20%D7%97%D7%95%D7%A7%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-2-6-g",
+   "type": "עשרוני כחזקה של 10",
+   "desc": "שני כיוונים: 0.001 = 10^? (מקלידים את המעריך) ו־10⁻² = ? (מקלידים את המספר; 0.01, ‎.01 ו־0,01 מתקבלים). ברבע מהשלבים המעריך חיובי או 0.",
+   "answer": [
+    "type-exponent",
+    "type-number"
+   ],
+   "level": "easy",
+   "ref": "src/topics/powers-roots/DecTen.jsx, dec-ten.js, PowSteps.jsx"
   }
  ]
 }
