@@ -23,6 +23,7 @@
   html[data-page="equation-solver"] #root .wf-story { padding: 10px 14px; border-radius: 16px; background: var(--wf-bg); }
   html[data-page="equation-solver"] #root .wf-story p { margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 50px; color: var(--ink); }
   html[data-page="equation-solver"] #root .wf-glue { white-space: nowrap; }
+  html[data-page="equation-solver"] #root .wf-glue > .wf-ph { margin-inline-end: 0; }
   html[data-page="equation-solver"] #root :is(.wf-tag, .wf-mark) { flex: none; }
   html[data-page="equation-solver"] #root .wf-ph {
     display: inline-flex; align-items: center; gap: 6px; min-height: 44px; max-width: calc(100% - .6em); margin: 0 1px; padding: 4px 9px; vertical-align: middle;

@@ -127,3 +127,22 @@ test('step 2: right, format, every slip, the check line is true, never the answe
 });
 
 test('texts', () => { clean(ASK); Object.values(TEXT).forEach((t) => clean(typeof t === 'function' ? t(2) : t)); assert.equal(eqText(all[0]), all[0].eq); });
+
+test('age stories are real ages: the parent ≥ 24 and ≥ 18 years older, total ≤ 80 (every generated card)', () => {
+  const r = seeded(21);
+  let n = 0;
+  for (let i = 0; i < 20000; i++) {
+    const ex = make(r);
+    if (ex.fam !== 'ageTimes') continue;
+    n += 1;
+    const k = ex.A - 1;
+    assert.ok(k * ex.x >= 24 && (k - 1) * ex.x >= 18 && ex.D <= 80, `child ${ex.x}, parent ${k * ex.x}`);
+  }
+  assert.ok(n > 1000, `ageTimes cards ${n}`);
+});
+
+test('consecutive numbers, second wording reads naturally', () => {
+  const ex = make(seeded(2), { fam: 'consec', v: 2, x: 27 });
+  assert.equal(storyText(ex), 'הגדול, האמצעי והקטן, שהוא [[x]], הם שלושה מספרים עוקבים, וסכומם 84.');
+});
+

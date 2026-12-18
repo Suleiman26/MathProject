@@ -108,14 +108,19 @@
 
   /* the table: what came off each pan lies under it */
   html[data-page="equation-solver"] #root .bal-table {
-    position: absolute; bottom: 4px; display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 1px 2px; max-width: 36%; z-index: 1;
+    position: absolute; bottom: 3px; width: 34%; display: flex; justify-content: center; align-items: center; gap: 10px; z-index: 1;
   }
-  html[data-page="equation-solver"] #root .bal-table-L { left: 2px; }
-  html[data-page="equation-solver"] #root .bal-table-R { right: 2px; justify-content: flex-end; }
-  html[data-page="equation-solver"] #root .bal-fell { display: block; opacity: .55; animation: bal-fall 420ms cubic-bezier(.3, 1.3, .5, 1) both; }
-  html[data-page="equation-solver"] #root .bal-mini.bal-bag { width: 14px; }
-  html[data-page="equation-solver"] #root .bal-mini.bal-w { width: 12px; }
-  @keyframes bal-fall { from { transform: translateY(-46px) scale(1.5); opacity: 0; } 60% { opacity: .9; } to { transform: none; opacity: .55; } }
+  html[data-page="equation-solver"] #root .bal-table-L { left: 2%; }
+  html[data-page="equation-solver"] #root .bal-table-R { right: 2%; }
+  /* what came off: a ghosted copy with its count, under its own pan */
+  html[data-page="equation-solver"] #root .bal-fell {
+    display: inline-flex; align-items: center; gap: 3px; opacity: .8; filter: saturate(.55);
+    animation: bal-fall 420ms cubic-bezier(.3, 1.3, .5, 1) both;
+  }
+  html[data-page="equation-solver"] #root .bal-fell b { font-size: .82rem; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  html[data-page="equation-solver"] #root .bal-mini.bal-bag { width: 21px; }
+  html[data-page="equation-solver"] #root .bal-mini.bal-w { width: 19px; }
+  @keyframes bal-fall { from { transform: translateY(-30px) scale(1.3); opacity: 0; } to { transform: none; opacity: .8; } }
   html[data-page="equation-solver"] #root .bal-dragging .bal-scale.bal-out::after { background: linear-gradient(90deg, transparent, var(--a-500) 12%, var(--a-500) 88%, transparent); }
 
   /* the drag ghost follows the finger (fixed, outside #root) */
@@ -131,6 +136,7 @@
   html[data-page="equation-solver"] #root .bal-line { margin: 8px 0 0; text-align: center; font-size: 1.3rem; line-height: 1.5; color: var(--ink); transition: color 200ms ease; }
   html[data-page="equation-solver"] #root .bal-line.bal-line-tip { color: var(--warn-800); }
   html[data-page="equation-solver"] #root :is(.bal-line, .bal-said, .bal-win, .bal-card .fb, .bal-card .nw-warn) :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equation-solver"] #root .bal-goal { margin: 4px 0 0; text-align: center; font-size: .88rem; font-weight: 600; line-height: 1.6; color: var(--ink-3); }
   html[data-page="equation-solver"] #root .bal-hint { margin: 4px 0 0; text-align: center; font-size: .88rem; font-weight: 600; line-height: 1.6; color: var(--warn-800); }
   html[data-page="equation-solver"] #root .bal-said { margin: 8px 0 0; font-size: .98rem; font-weight: 600; line-height: 1.8; color: var(--ok-800); text-align: center; }
   html[data-page="equation-solver"] #root .bal-ask { margin: 0 0 10px; font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--ink); }

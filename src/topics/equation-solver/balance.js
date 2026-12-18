@@ -2,14 +2,16 @@
    ax + b = cx + d as a balance: a bags and b weights on the left pan, c bags and d weights on the right. A bag weighs
    x kg (2…7), a weight 1 kg. Step 1: take things off the pans until the bags are alone on one pan and the weights
    alone on the other, with the beam level. Step 2: type what one bag weighs.
-   k = a − c is 1…3, c 0…2, a ≤ 4, b 0…5, d = kx + b ≤ 12, at least 2 things to take off. The pan with more bags is
+   k = a − c is 2 or 3 (a lone bag would give x away before step 2), c 0…2, a ≤ 4, b 0…5, d = kx + b ≤ 12, at least 2 things to take off. The pan with more bags is
    the left one about half of the time. Math inside Hebrew is [[…]].
    Pure logic, no React. Tests: node --test src/topics/equation-solver/balance.test.mjs
    Component: ./BalanceTab.jsx. Brief: design/qtypes-build/_night-build/brief-es-4-2-d.md. */
 import { makeR, num } from '../new/core.js';
 
 export const TAG = 'מאזניים חיים';
-export const ASK = 'על המאזניים שקיות סגורות, כולן באותו משקל, ומשקולות של [[1]] ק״ג כל אחת. לחצו על שקית או על משקולת כדי להוריד אותה מהכף, או גררו אותה החוצה. המטרה: שקיות בכף אחת ומשקולות בכף השנייה, והמאזניים מאוזנים.';
+export const ASK = 'כל השקיות באותו משקל, וכל משקולת שוקלת [[1]] ק״ג. כדי להוריד שקית או משקולת, לחצו עליה או גררו אותה.';
+/** under the balance while working and level (the tipped hint takes its place) */
+export const GOAL = 'המטרה: שקיות בכף אחת, משקולות בכף השנייה, והמאזניים מאוזנים';
 export const LABELS = { 1: 'מורידים מהמאזניים', 2: 'כמה שוקלת שקית אחת?' };
 export const MAXB = 4;
 export const MAXW = 12;
@@ -23,13 +25,15 @@ export function side(b, w) {
 }
 /** what came off one pan, as math */
 const off = (b, w) => side(b, w);
+/** a count in words: אף שקית / שקית אחת / שתי שקיות / [[n]] שקיות */
+const many = (n, one, pl) => (n === 0 ? `אף ${one}` : n === 1 ? `${one} אחת` : n === 2 ? `שתי ${pl}` : `[[${n}]] ${pl}`);
 
 /** the card: L / R = { b, w } at the start, x = a bag's weight */
 export function make(rand = Math.random, want = {}) {
   const r = makeR(rand);
   for (let t = 0; t < 400; t++) {
     const x = want.x ?? r.int(2, 7);
-    const k = want.k ?? r.pick([1, 2, 2, 3]);
+    const k = want.k ?? r.pick([2, 2, 3]);
     const c = want.c ?? (r.bool(0.15) ? 0 : r.int(1, 2));
     const a = c + k;
     const b = want.b ?? (r.bool(0.1) ? 0 : r.int(1, 5));
@@ -86,8 +90,8 @@ export function checkPans(now, ex) {
     if (gL.b !== gR.b && gL.w !== gR.w && nL === nR) {
       return { ok: false, slip: 'swap', msg: 'הורדתם אותו מספר של דברים, אבל לא את אותם דברים: שקית ומשקולת לא שוקלות אותו דבר. מורידים שקית מול שקית ומשקולת מול משקולת' };
     }
-    if (gL.b !== gR.b) return { ok: false, slip: 'bags', msg: `מהכף השמאלית ירדו [[${gL.b}]] שקיות ומהימנית [[${gR.b}]], ולכן המאזניים נוטים. מורידים אותו מספר שקיות משתי הכפות` };
-    return { ok: false, slip: 'weights', msg: `מהכף השמאלית ירדו [[${gL.w}]] משקולות ומהימנית [[${gR.w}]], ולכן המאזניים נוטים. מורידים אותו מספר משקולות משתי הכפות` };
+    if (gL.b !== gR.b) return { ok: false, slip: 'bags', msg: `מהכף השמאלית הורדתם ${many(gL.b, 'שקית', 'שקיות')}, ומהימנית ${many(gR.b, 'שקית', 'שקיות')}, ולכן המאזניים נוטים. מורידים אותו מספר שקיות משתי הכפות` };
+    return { ok: false, slip: 'weights', msg: `מהכף השמאלית הורדתם ${many(gL.w, 'משקולת', 'משקולות')}, ומהימנית ${many(gR.w, 'משקולת', 'משקולות')}, ולכן המאזניים נוטים. מורידים אותו מספר משקולות משתי הכפות` };
   }
   if (!nL && !nR) return { ok: false, format: true, msg: 'עוד לא הורדתם כלום. לחצו על שקית או על משקולת כדי להוריד אותה מהכף' };
   if (!L.b && !R.b) return { ok: false, format: true, msg: 'לא נשארו שקיות, ולכן אי אפשר לדעת כמה שוקלת שקית. לחצו על ביטול והשאירו שקיות בכף אחת' };
@@ -95,10 +99,12 @@ export function checkPans(now, ex) {
   if (L.w && R.w) return { ok: false, format: true, msg: 'המאזניים מאוזנים, אבל יש משקולות בשתי הכפות. הורידו משקולת מכל כף' };
   const bagSide = L.b ? L : R, wSide = L.b ? R : L;
   const same = gL.b === gR.b && gL.w === gR.w;
+  /* level by trial (say a bag swapped for weights) is not the method: a warning, not a try */
+  if (!same) return { ok: false, format: true, slip: 'notSame', msg: 'המאזניים מאוזנים, אבל לא הורדתם אותו דבר משתי הכפות. לחצו על ביטול והורידו מכל כף בדיוק אותו דבר' };
   const res = L.b ? `${side(L.b, 0)} = ${R.w}` : `${L.w} = ${side(R.b, 0)}`;
   return {
     ok: true, k: bagSide.b, m: wSide.w,
-    done: same ? `הורדתם [[${off(gL.b, gL.w)}]] מכל כף: [[${res}]]` : `המאזניים מאוזנים: [[${res}]]`,
+    done: `הורדתם [[${off(gL.b, gL.w)}]] מכל כף: [[${res}]]`,
   };
 }
 
@@ -110,7 +116,6 @@ export function checkBag(src, ex) {
   const v = Number(s);
   const { k, m, x } = ex;
   if (Math.abs(v - x) < 1e-9) return { ok: true };
-  if (k === 1) return { ok: false, msg: `השקית לבדה מאוזנת מול כל המשקולות שבכף השנייה, וכל משקולת שוקלת [[1]] ק״ג. ספרו אותן` };
   const bags = k === 2 ? 'שתי השקיות' : `${k} השקיות`;
   if (v === m) return { ok: false, msg: `[[${m}]] ק״ג הם המשקל של ${bags} יחד. כמה שוקלת שקית אחת מהן?` };
   if (v === m - k) return { ok: false, msg: `לא מחסרים את מספר השקיות. ${bags} שוקלות יחד [[${m}]] ק״ג: מחלקים את [[${m}]] ק״ג ל-[[${k}]] שקיות שוות` };
@@ -126,8 +131,7 @@ export function solution(ex) {
   const lines = [`המשוואה של המאזניים: [[${ex.eq}]]`];
   const gone = off(S.b, H.w);
   lines.push(`מורידים [[${gone}]] משתי הכפות: [[${ex.heavy === 'L' ? rest : `${ex.m} = ${side(ex.k, 0)}`}]]`);
-  if (ex.k > 1) lines.push(`מחלקים את שתי הכפות ל-[[${ex.k}]] חלקים שווים ומקבלים [[x = ${ex.x}]]`);
-  else lines.push(`שקית אחת לבדה מול [[${ex.m}]] משקולות: [[x = ${ex.x}]]`);
+  lines.push(`מחלקים את שתי הכפות ל-[[${ex.k}]] חלקים שווים ומקבלים [[x = ${ex.x}]]`);
   return lines;
 }
 export const win = (ex) => `כל הכבוד! שקית אחת שוקלת [[${ex.x}]] ק״ג`;

@@ -21,7 +21,7 @@ test('cards: x whole 2…7 and the only root; caps; heavy pan left about half', 
     assert.equal(L.b * x + L.w, R.b * x + R.w, ex.eq);
     assert.notEqual(L.b, R.b);                       // one root only
     for (const p of [L, R]) { assert.ok(p.b <= MAXB && p.w <= MAXW && p.b >= 0 && p.w >= 0); }
-    assert.ok(ex.k >= 1 && ex.k <= 3 && ex.m === ex.k * x);
+    assert.ok((ex.k === 2 || ex.k === 3) && ex.m === ex.k * x, 'k = 2 or 3: step 2 is a real question');
     assert.ok(Math.min(L.b, R.b) + Math.min(L.w, R.w) >= 2, 'at least 2 things to take off');
     if (ex.heavy === 'L') left += 1;
   }
@@ -54,12 +54,20 @@ test('step 1: the goal, the warnings and each slip', () => {
   assert.equal(at(2, 2, 1, 7).slip, 'swap');
   assert.equal(at(1, 2, 0, 8).slip, 'bags');
   assert.equal(at(2, 0, 0, 7).slip, 'weights');
-  // a bag against 3 weights (x = 3) keeps it level: allowed
+  // a bag against 3 weights (x = 3) keeps it level: allowed, not finished
   assert.ok(at(2, 2, 1, 5).format);
   const odd = at(1, 2, 0, 5);                         // x + 2 = 5, level, not finished
   assert.ok(odd.format);
+  // "1 bag vs 3 weights": level and goal-shaped, but not the same off both pans → a warning, not a pass, not a try
   const odd2 = at(1, 0, 0, 3);
-  assert.ok(odd2.ok && odd2.k === 1 && odd2.m === 3 && odd2.done.startsWith('המאזניים מאוזנים'));
+  assert.ok(!odd2.ok && odd2.format && odd2.slip === 'notSame');
+  assert.ok(!at(0, 3, 2, 0).ok);                      // 3 = 2x? no: tipped either way, never ok
+  // counts in words, never "1 שקיות" or a bare 0
+  assert.equal(at(2, 2, 1, 8).slip, 'one');
+  assert.equal(at(2, 2, 0, 8).format, true);
+  assert.match(at(1, 2, 0, 8).msg, /הורדתם שתי שקיות, ומהימנית שקית אחת/);
+  assert.match(at(2, 0, 0, 7).msg, /הורדתם שתי משקולות, ומהימנית משקולת אחת/);
+  assert.match(checkPans({ L: { b: 3, w: 0 }, R: { b: 1, w: 8 } }, ex).msg, /הורדתם אף שקית|הורדתם רק מכף אחת/);
   for (const r of [goal, at(2, 2, 1, 8), at(3, 1, 0, 8), at(1, 2, 0, 8), at(2, 0, 0, 7), at(3, 2, 1, 8)]) clean(r.msg || r.done);
 });
 
@@ -69,7 +77,12 @@ test('every reachable state: tipped is never "ok", ok is always level and isolat
       const L = { b: lb, w: lw }, R = { b: rb, w: rw };
       const r = checkPans({ L, R }, ex);
       const t = tilt(L, R, ex.x);
-      if (r.ok) { assert.equal(t, 0); assert.ok((lb === 0 || rb === 0) && (lw === 0 || rw === 0) && lb + rb > 0); }
+      if (r.ok) {
+        assert.equal(t, 0); assert.ok((lb === 0 || rb === 0) && (lw === 0 || rw === 0) && lb + rb > 0);
+        assert.ok(ex.L.b - lb === ex.R.b - rb && ex.L.w - lw === ex.R.w - rw, 'the same came off both pans');
+        assert.ok(r.k === ex.k && r.k >= 2);
+      }
+      if (r.msg) { assert.ok(!/\[\[[01]\]\] (שקיות|משקולות)/.test(r.msg), r.msg); }
       if (t !== 0) assert.ok(!r.ok && !r.format);
       const ln = line(L, R, ex.x);
       assert.ok(t === 0 ? ln.includes(' = ') : ln.includes(' != '));

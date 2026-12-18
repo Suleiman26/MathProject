@@ -13,7 +13,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { M, Rich } from '../new/rich';
-import { deck as makeDeck, checkPans, checkBag, solution, win, line, tilt, weight, TAG, ASK, LABELS } from './balance';
+import { deck as makeDeck, checkPans, checkBag, solution, win, line, tilt, weight, TAG, ASK, GOAL, LABELS } from './balance';
 import '@/styles/qt-es-4-2-d.css';
 
 const GUARD_MS = 350;
@@ -292,11 +292,15 @@ export default function BalanceTab() {
             {pan('R')}
             {['L', 'R'].map((s) => (
               <span key={s} className={`bal-table bal-table-${s}`} aria-hidden="true">
-                {gone(s).map((h, i) => <span key={`${i}-${h.k}`} className="bal-fell">{h.k === 'b' ? <Bag mini /> : <Weight mini />}</span>)}
+                {['b', 'w'].map((k) => {
+                  const n = gone(s).filter((h) => h.k === k).length;
+                  return n > 0 && <span key={`${k}${n}`} className="bal-fell">{k === 'b' ? <Bag mini /> : <Weight mini />}<b>{`×${n}`}</b></span>;
+                })}
               </span>
             ))}
           </div>
           <p className={`bal-line${tipped ? ' bal-line-tip' : ''}`}><M s={line(pans.L, pans.R, ex.x)} /></p>
+          {working && !tipped && !msg && <p className="bal-goal">{GOAL}</p>}
           {working && tipped && !msg && <p className="bal-hint">המאזניים נטו: הורידו את אותו הדבר גם מהכף השנייה, או לחצו על ביטול</p>}
           {step > 1 && res && <p className="bal-said"><Rich text={res.done} /></p>}
           {msgOf(1)}
