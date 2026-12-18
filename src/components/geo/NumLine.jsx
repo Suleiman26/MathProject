@@ -10,7 +10,7 @@
 import React, { useRef, useState } from 'react';
 import '@/styles/qt-geo-kit.css';
 import { useDrag, HandleDot } from './Handle';
-import { numLine, quantize, nlRows, SNAP_PX } from './interact-core';
+import { numLine, nlRows, nlValue } from './interact-core';
 import { textBox, STAGE_W } from './geo-core';
 
 const H = 96, AX = 54, ROW = [32, 13], LAB = 82;
@@ -28,8 +28,7 @@ export default function NumLine({
   const [moved, setMoved] = useState(false);
   const [focusV, setFocusV] = useState(false);
   const setV = (raw, drag) => {
-    let v = quantize(raw, { min, max, step }), hit = false;
-    if (drag) for (const m of magnets) if (Math.abs(nl.toX(m) - nl.toX(v)) <= SNAP_PX) { v = m; hit = true; break; }   // keys: exact steps
+    const { v, snapped: hit } = nlValue(raw, nl, { min, max, step, magnets, drag });   // magnets < half a step: every step reachable
     setSnapped(hit);
     if (v !== live.current.value) { setMoved(true); if (live.current.onChange) live.current.onChange(v); }
   };
@@ -44,7 +43,11 @@ export default function NumLine({
   };
   const state = look || (locked ? 'locked' : result || (dragging ? 'dragging' : snapped ? 'snapped' : 'idle'));
   const x = nl.toX(value);
-  const items = [...fixed.map((f) => ({ x: nl.toX(f.v), w: textBox(f.name, 15).w, name: f.name, v: f.v })), { x, w: textBox(name, 15).w, name, me: true }];
+  // while dragged or focused the moving letter also says its value ("M = 6.5"): the finger covers the numbers under the axis
+  const meText = (dragging || focusV) && !look ? `${name} = ${fmt(value)}` : name;
+  const meW = textBox(meText, 15).w;
+  const meX = Math.min(STAGE_W - meW / 2 - 2, Math.max(meW / 2 + 2, x));
+  const items = [...fixed.map((f) => ({ x: nl.toX(f.v), w: textBox(f.name, 15).w, name: f.name, v: f.v })), { x: meX, w: meW, name: meText, me: true }];
   const rows = nlRows(items);
   return (
     <div className={`gk-nl is-${state}`} data-look={state}>
@@ -64,7 +67,7 @@ export default function NumLine({
             <text className="gk-t gk-t--letter" x={r1(it.x)} y={ROW[rows[i]]} textAnchor="middle" dominantBaseline="central">{it.name}</text>
           </g>
         )))}
-        <text className="gk-t gk-t--letter gk-nl-me" x={r1(x)} y={ROW[rows[rows.length - 1]]} textAnchor="middle" dominantBaseline="central">{name}</text>
+        <text className="gk-t gk-t--letter gk-nl-me" x={r1(meX)} y={ROW[rows[rows.length - 1]]} textAnchor="middle" dominantBaseline="central">{meText}</text>
         <g
           ref={g} className={`gk-hd${locked ? ' is-locked' : ''}`} transform={`translate(${r1(x)} ${AX})`} role="slider" tabIndex={locked || look ? -1 : 0}
           aria-label={`${aria}: ${name}`} aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-valuetext={fmt(value)} data-look={state}

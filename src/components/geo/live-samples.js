@@ -63,10 +63,12 @@ export function foldFig(bx) {
   };
 }
 
-/* 4. a slider sets the apex of an isosceles triangle (tri-2-1-e): steps of 2° so the base angles stay whole; the
+/* 4. a slider sets the apex of an isosceles triangle (tri-2-1-e): steps of 1°, so the base angles are whole or .5
+   (44.5° is exact; the smallest whole obtuse apex, 91°, is reachable); the
    right-angle square at exactly 90°, all three sides ticked at exactly 60° (equilateral). Every angle is printed,
    and in a triangle equal angles ⇔ equal sides, so its side lengths are told as well (honesty `shown`). */
-export const APEX = { min: 30, max: 140, step: 2, frame: [[-6, 0], [6, 6]], magnets: [60, 90] };
+export const APEX = { min: 30, max: 128, step: 1,   // above 128 a base angle like 25.5° has no room inside (K0a placer)
+  frame: [[-6, 0], [6, 6]], magnets: [60, 90] };
 export function apexFig(apex) {
   const t = (apex / 2) * Math.PI / 180, b = (180 - apex) / 2;
   const eq = apex === 60;

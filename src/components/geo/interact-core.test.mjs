@@ -148,7 +148,7 @@ test('the fold follows the finger: the moving corner is the true image of B, lab
   }
 });
 
-test('placer over slider positions: the isosceles apex, every 2° from 30 to 140 (an angle under ~20° has no room inside for its value: the K0a placer limit), honest at each', () => {
+test('placer over slider positions: the isosceles apex, every 1° from 30 to 128 (a narrow angle has no room inside for a value like 25.5°: the K0a placer limit), honest at each', () => {
   for (let a = APEX.min; a <= APEX.max; a += APEX.step) {
     const fig = apexFig(a);
     assert.deepEqual(honestyIssues(fig, { shown: APEX_SHOWN }), [], `apex ${a}`);
@@ -247,4 +247,113 @@ test('fork rule: no K0b file imports the hidden proofs section; the live figures
     if (!/\.(m?js|jsx)$/.test(f)) continue;
     assert.ok(!/(from|import\()\s*['"][^'"]*topics\/proofs\//.test(readFileSync(new URL(f, import.meta.url), 'utf8')), f);
   }
+});
+
+/* ── K0b review fixes (Fable, 2026-12-18) ─────────────────────────────────── */
+import * as IC from './interact-core.js';
+
+const isMult = (v, st) => Math.abs(v / st - Math.round(v / st)) === 0;   // EXACTLY a whole number of steps
+const STEPPED = [
+  ['D along BC', ISO_D.line],
+  ['the fold', { kind: 'line', a: FOLD.from, b: FOLD.to, step: 0.25 }],
+  ['a slanted line', { kind: 'line', a: [1, 1], b: [7, 9], step: 0.5 }],
+  ['a path', { kind: 'path', pts: [[0, 0], [4, 0], [4, 3]], step: 0.5 }],
+];
+const along = (c, s) => (c.kind === 'line' ? IC.constrain(add2(c.a, scale2(sub2(c.b, c.a), s / Math.hypot(c.b[0] - c.a[0], c.b[1] - c.a[1]))), { ...c, step: 0 }).p : pathPt(c.pts, s));
+function add2(a, b) { return [a[0] + b[0], a[1] + b[1]]; }
+function sub2(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+function scale2(a, k) { return [a[0] * k, a[1] * k]; }
+function pathPt(P, s) { for (let i = 0; i < P.length - 1; i++) { const l = Math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]); if (s <= l || i === P.length - 2) return add2(P[i], scale2(sub2(P[i + 1], P[i]), s / l)); s -= l; } return P[0]; }
+const total = (c) => (c.kind === 'line' ? Math.hypot(c.b[0] - c.a[0], c.b[1] - c.a[1]) : c.pts.slice(1).reduce((t, q, i) => t + Math.hypot(q[0] - c.pts[i][0], q[1] - c.pts[i][1]), 0));
+
+test('F1 exact steps: every stepped position is EXACTLY a whole number of steps (finger and keys); BD = 8 is the number 8', () => {
+  // the reported case
+  assert.equal(IC.constrain([8.02, 0.3], ISO_D.line).p[0], 8);
+  assert.equal(isoDRead(IC.constrain([8.02, 0.3], ISO_D.line).p[0]).BD, '8');
+  for (const [name, c] of STEPPED) {
+    const T = total(c), n = Math.round(T / c.step);
+    const seen = new Set();
+    // finger: raw spots all along (and a little off) the constraint
+    for (let i = 0; i <= 4000; i++) {
+      const s = -0.5 + (T + 1) * i / 4000, raw = add2(along(c, Math.max(0, Math.min(T, s))), [0.07 * Math.sin(i), 0.05 * Math.cos(i)]);
+      const r = IC.constrain(raw, c);
+      assert.ok(isMult(r.s, c.step), `${name}: s ${r.s}`);
+      for (const v of r.p) assert.equal(v, Math.round(v * 1e9) / 1e9, `${name}: ${v} is not clean`);
+      seen.add(r.s);
+    }
+    assert.equal(seen.size, n + 1, `${name}: every step reached by finger`);
+    // keys: Home, then ArrowRight / PageUp until End; every position a whole number of steps
+    let p = IC.keyStep(along(c, T / 2), c, 'Home'), k = 0;
+    const keySeen = new Set([IC.constrain(p, c).s]);
+    for (let i = 0; i < n + 3; i++) {
+      const nx = IC.keyStep(p, c, c.kind === 'path' ? 'PageUp' : 'ArrowRight', { step: c.step });
+      if (!nx) break;
+      p = nx; k++;
+      const r = IC.constrain(p, c);
+      assert.ok(isMult(r.s, c.step), `${name} key: s ${r.s}`);
+      for (const v of p) assert.equal(v, Math.round(v * 1e9) / 1e9);
+      keySeen.add(r.s);
+    }
+    if (c.kind !== 'path') assert.equal(keySeen.size, n + 1, `${name}: every step reached by keys`);
+  }
+  // the D read-out never prints "8.0" or "6.0"
+  for (let k = 1; k <= 27; k++) assert.match(isoDRead(k / 2).BD, /^\d+(\.5)?$/);
+});
+
+test('F2 magnets never swallow a step: every step of D, the fold and the number line is reachable by finger (all stage heights)', () => {
+  for (const H of STAGE_H) {
+    const s = layout(isoDFig(5).fig ? isoDFig(5).fig : isoDFig(5), { H, pad: PAD }).fit.s;
+    for (let k = 1; k <= 26; k++) {
+      const v = 0.5 + k * 0.5 - 0.5;
+      if (v < 0.5) continue;
+      const r = IC.dragTo([v, 0], ISO_D.line, { magnets: ISO_D.magnets, snapR: IC.SNAP_PX / s });
+      assert.equal(r.p[0], v, `H ${H}: BD = ${v} reachable`);
+      if (ISO_D.magnets.some((m) => m.p[0] === v)) assert.ok(r.snapped, `H ${H}: ${v} shows the snap look`);
+    }
+    const fc = { kind: 'line', a: FOLD.from, b: FOLD.to, step: 0.25 };
+    const fs = layout(foldFig(0).fig ? foldFig(0).fig : foldFig(0), { H, pad: PAD }).fit.s;
+    for (let k = 0; k <= 40; k++) {
+      const v = -5 + k * 0.25;
+      assert.equal(IC.dragTo([v, 0], fc, { magnets: [{ id: 'C', p: FOLD.to }], snapR: IC.SNAP_PX / fs }).p[0], v, `fold ${v}`);
+    }
+  }
+  // the radius is capped below half a step for every stepped kind
+  for (const c of [ISO_D.line, { kind: 'lattice', step: 1 }, { kind: 'circle', c: [0, 0], r: 4, stepDeg: 5 }, { kind: 'path', pts: [[0, 0], [3, 0]], step: 0.5 }]) {
+    assert.ok(IC.magnetR(100, c) < IC.stepLen(c) / 2, c.kind);
+  }
+  // number line (the sheet's B = 2, C = 12, step 0.5, magnet 7) and a dense one: every value reachable by finger
+  for (const o of [{ min: 0, max: 14, step: 0.5, label: 2, magnets: [7] }, { min: 0, max: 30, step: 0.5, label: 5, magnets: [7, 15.5] }]) {
+    const nl = IC.numLine(o);
+    for (let v = o.min; v <= o.max; v += o.step) {
+      const raw = nl.fromX(nl.toX(v));
+      assert.equal(IC.nlValue(raw, nl, { ...o, drag: true }).v, v, `number line ${o.max}: ${v}`);
+    }
+    for (const m of o.magnets) assert.ok(IC.nlValue(m, nl, { ...o, drag: true }).snapped);
+  }
+});
+
+test('circle keys follow the screen: at the top ArrowRight moves right, at the bottom too; left side ArrowUp moves up', () => {
+  const c = { kind: 'circle', c: [0, 0], r: 5, stepDeg: 5 };
+  const at = (deg) => [5 * Math.cos(deg * Math.PI / 180), 5 * Math.sin(deg * Math.PI / 180)];
+  assert.ok(IC.keyStep(at(90), c, 'ArrowRight')[0] > at(90)[0] + 0.1);
+  assert.ok(IC.keyStep(at(-90), c, 'ArrowRight')[0] > at(-90)[0] + 0.1);
+  assert.ok(IC.keyStep(at(180), c, 'ArrowUp')[1] > at(180)[1] + 0.1);
+  assert.ok(IC.keyStep(at(0), c, 'ArrowUp')[1] > at(0)[1] + 0.1);
+  assert.ok(IC.keyStep(at(90), c, 'ArrowLeft')[0] < at(90)[0] - 0.1);
+});
+
+test('pieces stay on the stage: a pose dragged far away keeps its centre inside the frame (turned and flipped too)', () => {
+  const pts = [[0, 0], [2, 0], [0, 3]], frame = [[0, 0], [10, 6]];
+  for (const pose of [{ d: [40, 0] }, { d: [-40, -40], turn: 90 }, { d: [3, 99], flip: true }, { d: [2, 1] }]) {
+    const q = IC.clampPose(pts, pose, frame), c = IC.centroid(IC.poseApply(pts, q));
+    assert.ok(c[0] >= -1e-9 && c[0] <= 10 + 1e-9 && c[1] >= -1e-9 && c[1] <= 6 + 1e-9, JSON.stringify(pose));
+  }
+  assert.deepEqual(IC.clampPose(pts, { d: [2, 1] }, frame), { d: [2, 1] });   // inside: untouched
+});
+
+test('the apex slider reaches 91° (smallest whole obtuse apex) with exact .5 base angles', () => {
+  assert.equal(APEX.step, 1);
+  assert.ok(91 >= APEX.min && 91 <= APEX.max && (91 - APEX.min) % APEX.step === 0);
+  const f = apexFig(91);
+  assert.equal(f.angles[1].value, '44.5°');
 });

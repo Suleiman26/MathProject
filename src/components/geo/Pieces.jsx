@@ -14,7 +14,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import '@/styles/qt-geo-kit.css';
 import { STAGE_W } from './geo-core';
 import { svgPoint } from './Handle';
-import { poseApply, dropPiece, centroid, SNAP_PX, fitSlot } from './interact-core';
+import { poseApply, dropPiece, centroid, SNAP_PX, fitSlot, clampPose } from './interact-core';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
@@ -59,7 +59,6 @@ export default function Pieces({
   const [focus, setFocus] = useState(null);
   const [drag, setDrag] = useState(null);                 // { id, q0, d0 }
   const [slide, setSlide] = useState(null);
-  const [inSlot, setInSlot] = useState({});
   const live = useRef({});
   live.current = { poses, onPose, pieces, slots, fit };
   // a finger on a piece moves the piece, never the page (old iOS / SVG shapes ignore touch-action: cancel the touch);
@@ -77,10 +76,9 @@ export default function Pieces({
 
   const settle = (id, pose) => {
     const pc = pieces.find((p) => p.id === id);
-    const r = dropPiece(pc, pose, slots, tol);
+    const r = dropPiece(pc, clampPose(pc.pts, pose, frame), slots, tol);
     const moved = r.pose.d[0] !== (pose.d || [0, 0])[0] || r.pose.d[1] !== (pose.d || [0, 0])[1];
     if (moved) { setSlide(id); setTimeout(() => setSlide((s) => (s === id ? null : s)), 260); }
-    setInSlot((m) => ({ ...m, [id]: r.slot }));
     if (onPose) onPose(id, r.pose, { slot: r.slot });
   };
   const down = (id) => (e) => {
@@ -101,7 +99,8 @@ export default function Pieces({
       st.moved = true;
       const { fit: f, poses: ps, onPose: op } = live.current;
       const pose = ps[id] || { turn: 0, flip: false };
-      if (op) op(id, { ...pose, d: [d0[0] + (p[0] - q[0]) / f.s, d0[1] - (p[1] - q[1]) / f.s] }, { dragging: true });
+      const pc = live.current.pieces.find((x) => x.id === id);
+      if (op) op(id, clampPose(pc.pts, { ...pose, d: [d0[0] + (p[0] - q[0]) / f.s, d0[1] - (p[1] - q[1]) / f.s] }, frame), { dragging: true });
     };
     const up = () => {
       el.removeEventListener('pointermove', mv);
@@ -136,7 +135,7 @@ export default function Pieces({
     if (sel === id) return 'selected';
     if (focus === id) return 'focus';
     const pc = pieces.find((p) => p.id === id);
-    if (inSlot[id] || fitSlot(poseApply(pc.pts, poseOf(id)), slots, 1e-6)) return 'snapped';
+    if (fitSlot(poseApply(pc.pts, poseOf(id)), slots, 1e-6)) return 'snapped';   // from the pose alone: never stale
     return 'idle';
   };
   const dots = [];

@@ -101,3 +101,9 @@ body:has(.gkl) { margin: 0; background: var(--surface-2, #faf9f7); }
   .gkv-demos:not(.gkv-one) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gkv-sl-states, .gkv-nl-states, .gkv-tap-states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* K0b review: mini-figure cards (match / pick) */
+.gkv-mini-card { display: block; width: 64px; height: 56px; }
+.gkv-mini-card polygon { fill: var(--a-50, #eef7fd); stroke: var(--ink, #1a1a1a); stroke-width: 2; stroke-linejoin: round; }
+.gkv-mini-mark { fill: none; stroke: var(--a-600); stroke-width: 2; }
+.gkv-demos.gkv-one > .gkv-demo + .gkv-demo { margin-top: 28px; padding-top: 22px; border-top: 1px dashed var(--line); }

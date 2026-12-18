@@ -14,7 +14,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-geo-kit.css';
 import { toScreen, toMath } from './geo-core';
-import { dragTo, keyMove, HANDLE_KEYS, SNAP_PX } from './interact-core';
+import { dragTo, keyMove, HANDLE_KEYS, SNAP_PX, constrain } from './interact-core';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
@@ -135,11 +135,16 @@ export default function Handle({
     if (onDrop) onDrop(nx);
   };
   const S = toScreen(L, at);
+  // a point on a line / path / circle has a value screen readers can say (distance along it, or degrees)
+  const kind = c && c.kind, along = (kind === 'line' || kind === 'path' || kind === 'circle') ? constrain(at, c) : null;
+  const aria = along ? (kind === 'circle'
+    ? { 'aria-valuenow': Math.round(along.t * 100) / 100, 'aria-valuemin': c.range ? c.range[0] : -180, 'aria-valuemax': c.range ? c.range[1] : 180 }
+    : { 'aria-valuenow': Math.round(along.s * 1000) / 1000, 'aria-valuemin': 0, 'aria-valuemax': Math.round((along.t ? along.s / along.t : (kind === 'line' ? Math.hypot(c.b[0] - c.a[0], c.b[1] - c.a[1]) : 0)) * 1000) / 1000 }) : {};
   const state = look || (locked ? 'locked' : result || (dragging ? 'dragging' : snapped ? 'snapped' : 'idle'));
   return (
     <g
       ref={g} className={`gk-hd${locked ? ' is-locked' : ''}${dragging ? ' is-dragging' : ''}`} transform={`translate(${r1(S[0])} ${r1(S[1])})`}
-      role="slider" tabIndex={locked || look ? -1 : 0} aria-label={label} aria-valuetext={valueText} aria-disabled={locked || undefined}
+      role="slider" tabIndex={locked || look ? -1 : 0} aria-label={label} aria-valuetext={valueText} {...aria} aria-disabled={locked || undefined}
       onKeyDown={onKey} data-look={state} data-focus={focusV || undefined}
       onFocus={(e) => { let v = true; try { v = e.currentTarget.matches(':focus-visible'); } catch { /* old engines */ } setFocusV(v); }}
       onBlur={() => setFocusV(false)}

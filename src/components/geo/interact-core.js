@@ -21,6 +21,9 @@ export const POINT_PX = 12;             // a tap this close to a point target me
 
 /* ── constraints ─────────────────────────────────────────────────────────── */
 const roundTo = (v, step) => (step ? Math.round(v / step) * step : v);
+/** a computed point lands on exact numbers: 8 stays 8, never 7.999999999999999 (what is shown is what is checked) */
+const clean = (v) => Math.round(v * 1e9) / 1e9;
+const cleanP = (q) => [clean(q[0]), clean(q[1])];
 function inBox(p, box) {
   if (!box) return p;
   return [clamp(p[0], box[0][0], box[1][0]), clamp(p[1], box[0][1], box[1][1])];
@@ -39,15 +42,18 @@ export function constrain(p, c) {
     const d = sub(c.b, c.a), len = Math.hypot(d[0], d[1]);
     let t = len ? dot(sub(p, c.a), d) / (len * len) : 0;
     t = clamp(t, 0, 1);
-    if (c.step) t = clamp(Math.round((t * len) / c.step) * c.step / len, 0, 1);
-    return { p: add(c.a, mul(d, t)), t };
+    if (c.step) {
+      const s = clean(clamp(Math.round((t * len) / c.step) * c.step, 0, len));   // a whole number of steps from a
+      return { p: cleanP(add(c.a, mul(d, len ? s / len : 0))), t: len ? s / len : 0, s };
+    }
+    return { p: add(c.a, mul(d, t)), t, s: t * len };
   }
   if (c.kind === 'circle') {
     let deg = Math.atan2(p[1] - c.c[1], p[0] - c.c[0]) * 180 / Math.PI;
     if (c.stepDeg) deg = roundTo(deg, c.stepDeg);
     if (c.range) deg = clamp(((deg - c.range[0]) % 360 + 360) % 360 + c.range[0], c.range[0], c.range[1]);
-    const t = deg * Math.PI / 180;
-    return { p: [c.c[0] + c.r * Math.cos(t), c.c[1] + c.r * Math.sin(t)], t: deg };
+    const t = deg * Math.PI / 180, q = [c.c[0] + c.r * Math.cos(t), c.c[1] + c.r * Math.sin(t)];
+    return { p: c.stepDeg ? cleanP(q) : q, t: deg };
   }
   if (c.kind === 'path') {
     const P = c.pts, lens = P.slice(1).map((q, i) => dist(P[i], q)), total = lens.reduce((s, v) => s + v, 0);
@@ -60,8 +66,8 @@ export function constrain(p, c) {
       acc += lens[i];
     }
     let s = best.s;
-    if (c.step) s = clamp(Math.round(s / c.step) * c.step, 0, total);
-    return { p: pathAt(P, s), t: total ? s / total : 0 };
+    if (c.step) { s = clean(clamp(Math.round(s / c.step) * c.step, 0, total)); return { p: cleanP(pathAt(P, s)), t: total ? s / total : 0, s }; }
+    return { p: pathAt(P, s), t: total ? s / total : 0, s };
   }
   return { p };
 }
@@ -80,9 +86,19 @@ export function nearMagnet(p, magnets, r) {
   return best && { p: best.p, id: best.id };
 }
 /** finger → where the point goes: the constraint, then a magnet (neutral), then `accept` (keep the last good one) */
+/** one step of a stepped constraint, in maths units (0 = no step) */
+export function stepLen(c) {
+  if (!c) return 0;
+  if (c.kind === 'lattice') return c.step || 1;
+  if (c.kind === 'circle') return c.stepDeg ? 2 * c.r * Math.sin((c.stepDeg * Math.PI / 180) / 2) : 0;   // the chord of one step
+  return c.step || 0;
+}
+/** a magnet never swallows a neighbouring step: on a stepped constraint it catches only inside less than half a step,
+    so every step stays reachable by finger (on-grid magnets then only add the neutral snap look) */
+export function magnetR(snapR, c) { const st = stepLen(c); return st ? Math.min(snapR, st / 2 - 1e-6) : snapR; }
 export function dragTo(raw, c, { magnets, snapR = 0, accept, last } = {}) {
   let { p, t } = constrain(raw, c), snapped = null;
-  const m = nearMagnet(p, magnets, snapR);
+  const m = nearMagnet(p, magnets, magnetR(snapR, c));
   if (m) { p = m.p; snapped = m.id; }
   if (accept && !accept(p)) return { p: last || p, t, snapped: null, refused: true };
   return { p, t, snapped };
@@ -117,9 +133,14 @@ export function keyStep(p, c, key, opt = {}) {
     let deg;
     if (key === 'Home' && c.range) deg = c.range[0];
     else if (key === 'End' && c.range) deg = c.range[1];
-    else if (key === 'ArrowUp' || key === 'ArrowRight' || key === 'PageUp') deg = cur + n * st;
-    else if (key === 'ArrowDown' || key === 'ArrowLeft' || key === 'PageDown') deg = cur - n * st;
-    else return null;
+    else if (key === 'PageUp') deg = cur + n * st;
+    else if (key === 'PageDown') deg = cur - n * st;
+    else if (ARROW[key]) {
+      // the arrow's screen direction decides: along the tangent at the point (counter-clockwise = more degrees)
+      const th = cur * Math.PI / 180, k = dot(ARROW[key], [-Math.sin(th), Math.cos(th)]);
+      const sign = Math.abs(k) > 0.2 ? Math.sign(k) : (key === 'ArrowRight' || key === 'ArrowUp' ? 1 : -1);
+      deg = cur + sign * st;
+    } else return null;
     const t = deg * Math.PI / 180;
     return constrain([c.c[0] + c.r * Math.cos(t), c.c[1] + c.r * Math.sin(t)], c).p;
   }
@@ -248,6 +269,15 @@ export function quantize(v, { min = 0, max = 100, step = 1 } = {}) {
   return Number(clamp(out, min, max).toFixed(dec));
 }
 export const nudge = (v, dir, o) => quantize(v + dir * (o.step || 1), o);
+/** number line: raw value → { v, snapped }. A drag may catch a magnet, but only inside less than half a step (in
+    screen px), so every step stays reachable by finger; keys give exact steps (drag false) */
+export function nlValue(raw, nl, { min = 0, max = 10, step = 1, magnets = [], drag = false } = {}) {
+  const v = quantize(raw, { min, max, step });
+  if (!drag) return { v, snapped: false };
+  const snapPx = Math.min(SNAP_PX, Math.abs(nl.toX(min + step) - nl.toX(min)) / 2 - 0.01);
+  for (const m of magnets) if (Math.abs(nl.toX(m) - nl.toX(v)) <= snapPx) return { v: m, snapped: true };
+  return { v, snapped: false };
+}
 
 /* ── number line ─────────────────────────────────────────────────────────── */
 /** the line [min, max] drawn from x0 to x1 (px): value ↔ x, ticks, and labels that never touch (every kth) */
@@ -302,6 +332,12 @@ export function poseApply(pts, pose = {}) {
 }
 /** a piece fits a slot when its corners ARE the slot's corners after one move d (any order: a symmetric piece fits
     several ways), and |d| ≤ tol: → { slot, d } or null */
+/** a piece never leaves the stage: its turned / flipped / moved centre stays inside the frame */
+export function clampPose(pts, pose, frame) {
+  const d = pose.d || [0, 0], c = centroid(poseApply(pts, pose));
+  const k = [clamp(c[0], frame[0][0], frame[1][0]) - c[0], clamp(c[1], frame[0][1], frame[1][1]) - c[1]];
+  return k[0] || k[1] ? { ...pose, d: [d[0] + k[0], d[1] + k[1]] } : pose;
+}
 export function fitSlot(world, slots, tol, eps = 1e-6) {
   let best = null;
   for (const s of slots) {

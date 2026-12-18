@@ -88,19 +88,34 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
     const mv = (e) => { const d = dragRef.current; if (d && !d.touch) at(e.clientX, e.clientY); };
     const up = (e) => { const d = dragRef.current; if (d && !d.touch) drop(e.clientX, e.clientY); };
     const cancel = () => { const d = dragRef.current; if (d && !d.touch) drop(null, null); };
-    const tmove = (e) => { if (e.cancelable) e.preventDefault(); const t = e.touches[0]; if (t) at(t.clientX, t.clientY); };
     const tend = (e) => { const d = dragRef.current; if (!d || !d.touch) return; const t = e.changedTouches[0]; drop(t ? t.clientX : null, t ? t.clientY : null); };
     window.addEventListener('pointermove', mv);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', cancel);
-    window.addEventListener('touchmove', tmove, { passive: false });
     window.addEventListener('touchend', tend);
     window.addEventListener('touchcancel', tend);
     return () => {
       window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel);
-      window.removeEventListener('touchmove', tmove); window.removeEventListener('touchend', tend); window.removeEventListener('touchcancel', tend);
+      window.removeEventListener('touchend', tend); window.removeEventListener('touchcancel', tend);
     };
   }, [!!drag]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // iOS Safari only lets a touchmove listener that existed when the touch began stop the scroll: so one permanent
+  // non-passive listener on the root, which stops the page only while a finger drag is armed (else the page scrolls)
+  const root = useRef(null);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return undefined;
+    const tmove = (e) => {
+      const d = dragRef.current;
+      if (!d || !d.touch) return;
+      if (e.cancelable) e.preventDefault();
+      const t = e.touches[0];
+      if (t) { d.x = t.clientX; d.y = t.clientY; const h = document.elementFromPoint(t.clientX, t.clientY); const b = h && h.closest && h.closest('[data-bin]'); d.over = b ? b.getAttribute('data-bin') : null; setDrag({ ...d }); }
+    };
+    el.addEventListener('touchmove', tmove, { passive: false });
+    return () => el.removeEventListener('touchmove', tmove);
+  }, []);
 
   const stateOf = (id) => {
     if (look && look[id]) return look[id];
@@ -117,9 +132,9 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
   const zone = (b, title, list, cls = '') => (
     <div
       key={b || '_tray'} className={`gk-bn-zone${cls}${drag && drag.over === (b || '_tray') ? ' is-over' : ''}${lift ? ' is-armed' : ''}`}
-      data-bin={b || '_tray'} onClick={(e) => { if (e.target === e.currentTarget || e.target.closest('.gk-bn-head')) tapBin(b); }}
+      data-bin={b || '_tray'} onClick={(e) => { if (!e.target.closest('.gk-bn-card')) tapBin(b); }}   // anywhere in the bin but a card (the head's click bubbles here: once)
     >
-      <button type="button" className="gk-bn-head" disabled={dis || !lift} onClick={() => tapBin(b)} aria-label={lift ? `${title}: הניחו כאן` : title}>
+      <button type="button" className="gk-bn-head" disabled={dis || !lift} aria-label={lift ? `${title}: הניחו כאן` : title}>
         <span>{title}</span>{lift && (place[lift] ?? null) !== b && <span className="gk-bn-drop" aria-hidden="true">הניחו כאן</span>}
       </button>
       <div className="gk-bn-cards">
@@ -129,7 +144,7 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
   );
   const dc = drag && cards.find((c) => c.id === drag.id);
   return (
-    <div className={`gk-bn${drag ? ' is-dragging' : ''}`} onKeyDown={(e) => { if (e.key === 'Escape') setLift(null); }}>
+    <div ref={root} className={`gk-bn${drag ? ' is-dragging' : ''}`} onKeyDown={(e) => { if (e.key === 'Escape') setLift(null); }}>
       {zone(null, trayTitle, inBin(null), ' gk-bn-tray')}
       <div className="gk-bn-bins">{bins.map((b) => zone(b.id, b.title, inBin(b.id)))}</div>
       {dc && (
