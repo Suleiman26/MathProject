@@ -8,15 +8,19 @@
    green, the wrong ones turn red and a NEW `fb err` holds a line per wrong row. Not all placed → a yellow note (not
    counted). 3 wrong → "הצגת התשובה" (end card, not counted). Double taps: the kit's window capture guard ("בדיקה"
    again within 400ms with the same places = the same try). Logic: ./match-expr.js. Styles: src/styles/qt-pr-3-7-d.css
-   (pmx-) + the kit (pk-). */
+   (pmx-) + the kit (pk-).
+   Reused (additively) by other matching types: <MatchExpr logic={{ makeDeck, check, lesson, TEXT }} cls="…"/> feeds
+   another card generator (items { expr, row }, rows { s }) with its own texts; with no props it is pr-3-7-d as before. */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-pr-3-7-d.css';
 import { M } from '../new/rich';
 import { AGAIN_MS, Glued, bringUp, countLine, fine, focusQuiet, nb, now, showEnd, toPanel, useClickGuard } from './pow-kit';
 import { useDragPlace, moveTo } from './drag-place';
-import { makeDeck, check, lesson, plain, TEXT } from './match-expr';
+import * as EXPR from './match-expr';
+import { plain } from './match-expr';
 
-export default function MatchExpr() {
+export default function MatchExpr({ logic = EXPR, cls = '' }) {
+  const { makeDeck, check, lesson, TEXT } = logic;
   const deck = useRef(null);
   if (!deck.current) deck.current = makeDeck(Math.random);
   const [it, setIt] = useState(() => deck.current());
@@ -145,7 +149,7 @@ export default function MatchExpr() {
   const pile = it.items.map((_, i) => i).filter((i) => at[i] === null);
 
   return (
-    <div className="pk pmx" ref={wrap} onKeyDown={(e) => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); }}>
+    <div className={`pk pmx${cls ? ` ${cls}` : ''}`} ref={wrap} onKeyDown={(e) => { if (e.key === 'Enter' && e.repeat) e.preventDefault(); }}>
       <div className="card pk-card" ref={top}>
         <div className="pk-top">
           <span className="card-t pk-tag">{TEXT.title}</span>

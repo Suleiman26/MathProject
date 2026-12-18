@@ -1,0 +1,7 @@
+/* "מפרקים את הבסיס" (qtypes pr-2-4-e): src/topics/powers-roots/SplitBase.jsx. The board is the shared matching tool
+   (src/styles/qt-pr-3-7-d.css, pmx-); this file only tunes it for the wider products (2³ · 10³). Powers-roots page only. */
+@layer page {
+  @media (max-width: 380px) {
+    html[data-page="powers-roots"] #root .psb .pmx-res { font-size: 1.08rem; }
+  }
+}

@@ -77,6 +77,8 @@ import ExpRule from './ExpRule';
 import OneOrNot from './OneOrNot';
 import BracketWays from './BracketWays';
 import RootFill from './RootFill';
+import BaseDisguise from './BaseDisguise';
+import SplitBase from './SplitBase';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -110,10 +112,12 @@ const MORE2 = [
   { id: 'pr-2-3-a', label: 'מי גדולה יותר?', Comp: BiggerPower, group: '3. חזקה של חזקה' },
   { id: 'pr-2-3-g', label: 'כופלים או מחברים?', Comp: PowOrMul, group: '3. חזקה של חזקה' },
   { id: 'pr-2-3-d', label: 'מלבן של גורמים', Comp: FactorGrid, group: '3. חזקה של חזקה' },
+  { id: 'pr-2-3-e', label: 'בסיס בתחפושת', Comp: BaseDisguise, group: '3. חזקה של חזקה' },
   { id: 'pr-2-4-a', label: 'חשבון מהיר הפוך', Comp: QuickJoin, group: '4. חזקה של מכפלה' },
   { id: 'pr-2-4-b', label: 'שבר וסימן מינוס', Comp: FracSign, group: '4. חזקה של מכפלה' },
   { id: 'pr-2-4-c', label: 'מכפלה כן, סכום לא', Comp: ProdNotSum, group: '4. חזקה של מכפלה' },
   { id: 'pr-2-4-f', label: 'כמה אפסים בסוף?', Comp: TenZeros, group: '4. חזקה של מכפלה' },
+  { id: 'pr-2-4-e', label: 'מפרקים את הבסיס', Comp: SplitBase, group: '4. חזקה של מכפלה' },
   { id: 'pr-2-5-g', label: 'אפס בתוך תרגיל', Comp: ZeroInside, group: '5. חזקה אפס' },
   { id: 'pr-2-5-h', label: 'איזה מעריך חסר?', Comp: ZeroExp, group: '5. חזקה אפס' },
   { id: 'pr-2-6-b', label: 'שבר בחזקה שלילית', Comp: FracNeg, group: '6. חזקה שלילית' },
