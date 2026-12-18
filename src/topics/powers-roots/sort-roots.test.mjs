@@ -70,3 +70,9 @@ test('messages and lesson: true, clean, no full stop after math', () => {
   }
   for (const t of Object.values(TEXT)) if (typeof t === 'string') textOk(assert, t);
 });
+
+test('the win banner text has no math (mp-runtime skips a feedback node with more than 40 elements)', () => {
+  const t = `${TEXT.win} ${TEXT.rule}`;
+  assert.ok(!/\[\[|√/.test(t), t);
+  textOk(assert, t);
+});

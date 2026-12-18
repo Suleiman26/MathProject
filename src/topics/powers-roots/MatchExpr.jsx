@@ -100,7 +100,7 @@ export default function MatchExpr() {
   function verify() {
     if (!open) return;
     const g = again.current;
-    if (g && now() - g.at < AGAIN_MS && g.v === live.current) return;
+    if (g && g.v === live.current) return; // the same placement as the last wrong check: not a new try
     if (at.some((x) => x === null)) { say('warn', [TEXT.all]); setSel(free(at, -1)); return; }
     const r = check(it, at);
     setLock(lock.map((x, k) => x || r.ok[k]));
@@ -179,7 +179,7 @@ export default function MatchExpr() {
                         </button>
                       )}
                     </div>
-                    <span className="pmx-eq" aria-hidden="true">=</span>
+                    <span className="pmx-eq" aria-hidden="true">{st === ' is-bad' ? '≠' : '='}</span>
                     <span className="pmx-res"><M s={nb(r.s)} /></span>
                     {(done || (i >= 0 && lock[i])) && <span className="pmx-mark" aria-hidden="true">✓</span>}
                   </li>

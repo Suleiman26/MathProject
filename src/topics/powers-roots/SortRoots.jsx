@@ -109,7 +109,7 @@ export default function SortRoots() {
   function verify() {
     if (!open) return;
     const g = again.current;
-    if (g && now() - g.at < AGAIN_MS && g.v === live.current) return;
+    if (g && g.v === live.current) return; // the same placement as the last wrong check: not a new try
     if (at.some((x) => x === null)) { say('warn', [TEXT.all]); setSel(free(at, -1)); return; }
     const slots = PLACES.map((j) => at.indexOf(j));
     const r = check(it, slots, tries);
@@ -191,7 +191,7 @@ export default function SortRoots() {
                         )}
                         {solved && i >= 0 && <span className="prs-sq"><M s={asRoot(it.items[i])} /></span>}
                       </div>
-                      {j < N - 1 && <span className={`prs-lt${bad.includes(j) ? ' is-bad' : ''}${done ? ' is-ok' : ''}`} aria-hidden="true">&lt;</span>}
+                      {j < N - 1 && <span className={`prs-lt${bad.includes(j) ? ' is-bad' : ''}${done ? ' is-ok' : ''}`} aria-hidden="true">{bad.includes(j) ? '✕' : '<'}</span>}
                     </React.Fragment>
                   );
                 })}
@@ -228,7 +228,7 @@ export default function SortRoots() {
 
       {done && (
         <div className="banner pk-banner" ref={end}>
-          <p className="pk-lesson"><Glued text={`${TEXT.win} ${lesson(it)}`} /></p>
+          <p className="pk-lesson">{`${TEXT.win} ${TEXT.rule}`}</p>
           <button type="button" className="btn bp pk-next" ref={next} onClick={fresh}>{TEXT.next}</button>
         </div>
       )}

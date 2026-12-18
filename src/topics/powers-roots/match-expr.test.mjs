@@ -114,3 +114,26 @@ test('messages: one line per wrong row, clean, no full stop right after math, ev
   assert.equal(plain('x^{-2} · x^12y^3'), 'x⁻² · x¹²y³');
   assert.equal(mono('x', 'y', 6, 1), 'x^6y');
 });
+
+test('a row marked wrong is really unequal (the screen shows ≠ there), and every slip gets its "ולא …" line', () => {
+  const r = seeded(21); const slipKinds = new Set();
+  for (const c of cards.slice(0, 1500)) {
+    const p = [0, 1, 2, 3, 4].sort(() => r() - 0.5);
+    const res = check(c, p);
+    c.items.forEach((x, i) => {
+      if (res.ok[i]) return;
+      const R = c.rows[p[i]].s;
+      assert.ok(VALS.some(([a, b]) => !eqQ(evaluate(x.expr, at(c, a, b)), evaluate(R, at(c, a, b)))), `${x.expr} vs ${R}`);
+    });
+    // each item on its own classic slip (when that result is on the card): the line says what not to do
+    c.items.forEach((x, i) => {
+      const j = c.rows.findIndex((row) => x.slip && row.a === x.slip.a && row.b === x.slip.b);
+      if (j < 0 || j === x.row || x.why === 'NG' || x.why === 'CW') return;
+      const q = c.items.map((y) => y.row); const o = q.indexOf(j); q[o] = x.row; q[i] = j;
+      const line = check(c, q).msgs.find((m) => m.startsWith(`[[${x.expr}]]`));
+      assert.ok(/ולא/.test(line), line);
+      slipKinds.add(x.why);
+    });
+  }
+  for (const k of ['PP', 'MS', 'PD', 'WM']) assert.ok(slipKinds.has(k), `slip kind ${k} never seen`);
+});

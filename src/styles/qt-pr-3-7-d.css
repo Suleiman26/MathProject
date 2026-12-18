@@ -13,7 +13,7 @@
   html[data-page="powers-roots"] #root .pmx-chip { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 64px; padding: 6px 14px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--line-strong); box-shadow: 0 1px 0 rgba(28, 27, 25, .04), 0 2px 8px rgba(28, 27, 25, .06); font: inherit; font-size: 1.2rem; color: var(--ink); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--ease-out), border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease; }
   @media (hover: hover) { html[data-page="powers-roots"] #root .pmx-chip:not(:disabled) { cursor: grab; } html[data-page="powers-roots"] #root .pmx-chip:not(:disabled):hover { border-color: var(--a-500); } }
   html[data-page="powers-roots"] #root .pmx-chip:focus-visible { outline: 3px solid var(--a-200); outline-offset: 2px; }
-  html[data-page="powers-roots"] #root .pmx-chip:disabled { cursor: default; }
+  html[data-page="powers-roots"] #root .pmx-chip:disabled { cursor: default; touch-action: auto; }
   html[data-page="powers-roots"] #root .pmx-chip.is-sel { border: 2px solid var(--a-600); background: var(--a-50); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(28, 27, 25, .12); }
   html[data-page="powers-roots"] #root .pmx-chip.is-lifted { opacity: .35; }
 
@@ -39,6 +39,7 @@
   html[data-page="powers-roots"] #root .pmx-row.is-ok .pmx-eq { color: var(--ok-700); }
   html[data-page="powers-roots"] #root .pmx-row.is-bad { border-color: var(--bad-500); background: var(--bad-50); }
   html[data-page="powers-roots"] #root .pmx-row.is-bad .pmx-chip:not(.is-sel) { border-color: var(--bad-500); }
+  html[data-page="powers-roots"] #root .pmx-row.is-bad .pmx-eq { color: var(--bad-600); }
   html[data-page="powers-roots"] #root .pmx-row.is-shown { border-color: var(--line-strong); }
 
   /* the drag ghost: above the finger */
@@ -47,8 +48,8 @@
 
   /* feedback: one line per wrong row */
   html[data-page="powers-roots"] #root .pmx-why { margin-top: 8px; padding: 10px 14px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--bad-200); border-inline-start: 4px solid var(--bad-500); font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--ink); text-wrap: pretty; }
-  html[data-page="powers-roots"] #root .pmx-why :is(.pk-glue, .nw-m) { white-space: normal; }
-  html[data-page="powers-roots"] #root .pmx-why .nw-m { display: inline; }
+  /* an equation never breaks (in an RTL line its halves would land at opposite ends) */
+  html[data-page="powers-roots"] #root .pmx :is(.pmx-why, .pk-lesson) :is(.pk-glue, .nw-m) { white-space: nowrap; }
   html[data-page="powers-roots"] #root .pmx-ln { margin: 0; }
   html[data-page="powers-roots"] #root .pmx-ln + .pmx-ln { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 

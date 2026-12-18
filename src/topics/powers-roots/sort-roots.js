@@ -68,7 +68,7 @@ export function check(card, slots, tries = 0) {
   return { ok: false, bad, msgs };
 }
 
-export const lesson = (card) => `מכניסים כל מקדם לשורש: ${card.order.map((i) => `[[${asEq(card.items[i])}]]`).join(', ')} ומשווים את המספרים שבתוך השורש.`;
+export const lesson = (card) => `כל מספר נכתב כשורש אחד: ${card.order.map((i) => `[[${asEq(card.items[i])}]]`).join(', ')} ומשווים את המספרים שבתוך השורש.`;
 
 export const TEXT = {
   title: 'סדרו שורשים בלי מחשבון',
@@ -84,6 +84,8 @@ export const TEXT = {
   pickFirst: 'לחצו קודם על כרטיס, ואז על המקום שלו',
   wrong: 'הסדר עוד לא נכון. איפה שהסימן אדום, שני המספרים בסדר הפוך.',
   win: 'כל הכבוד! הסדר נכון.',
+  /* the win banner: no math (mp-runtime skips a feedback node with more than 40 elements; the one-root forms are under the cards) */
+  rule: 'מכניסים כל מקדם לשורש, וכך כל מספר נכתב כשורש אחד, כמו מתחת לכרטיסים. אחר כך משווים את המספרים שבתוך השורש.',
   check: 'בדיקה',
   show: 'הצגת התשובה',
   next: 'תרגיל חדש',
