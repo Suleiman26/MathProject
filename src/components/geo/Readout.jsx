@@ -1,5 +1,5 @@
 'use client';
-/* Readout: the chip row UNDER a geometry stage (HTML, never inside the moving figure): live numbers of the parts.
+/* Readout: the quiet read-out line UNDER a geometry stage (2 × 2 for four parts; never between answers and בדיקה) (HTML, never inside the moving figure): live numbers of the parts.
    Fixed-width chips (a number changing never moves its neighbours), a colour dot = its part (the same colour as the
    part in the figure), the math LTR with tabular numbers, an optional = / ≠ badge driven by an EXACT compare (lattice
    lengths are compared as squared whole numbers; the decimals only show). items: [{ id, name:'AB', value:'5.83',
@@ -9,7 +9,7 @@ import '@/styles/qt-geo-kit.css';
 
 export default function Readout({ items, label = 'מדידות' }) {
   return (
-    <div className="gk-ro" role="group" aria-label={label}>
+    <div className="gk-ro" role="group" aria-label={label} style={{ '--gk-ro-cols': items.length === 4 ? 2 : Math.min(items.length, 3) }}>
       {items.map((it) => (
         <span key={it.id} className={`gk-ro-chip is-${it.tone || 'a'}`} dir="ltr" aria-live="polite">
           <i className="gk-ro-dot" aria-hidden="true" />

@@ -48,16 +48,17 @@ export function triSides(r) {
   }
 }
 
-/** isosceles ABC (AB = AC) with the altitude AD to the base: apex angle shown, a base angle asked */
+/** isosceles ABC (AB = AC) with the altitude AD to the base: half the apex angle (∢BAD) shown, a base angle asked.
+    (The altitude splits the apex, so a whole-apex value would read as a half: honestyIssues forbids it.) */
 export function isoAltitude(r) {
-  let apex = 2 * r.int(18, 62);                                   // even apex → whole base angles
-  while ((apex >= 52 && apex <= 68) || off(apex)) apex = 2 * r.int(18, 62);   // never looks equilateral / right
+  let apex = 2 * r.int(36, 55);                                   // even apex → whole halves; half ≥ 36° leaves room for its value
+  while (off(apex)) apex = 2 * r.int(36, 55);                       // never looks right (apex ≥ 72: never equilateral)
   const base = (180 - apex) / 2;
   const h = 1 / Math.tan((apex / 2) * RAD), P = { A: [0, h * 3], B: [-3, 0], C: [3, 0], D: [0, 0] };
   const leg = r.int(5, 19), half = r.int(3, Math.max(4, leg - 1));
   return { points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], segs: [{ a: 'A', b: 'D', kind: 'helper' }],
     sides: [{ a: 'A', b: 'B', ticks: 1, value: String(leg) }, { a: 'A', b: 'C', ticks: 1 }, { a: 'B', b: 'D', ticks: 2, value: String(half) }, { a: 'D', b: 'C', ticks: 2 }],
-    angles: [{ v: 'A', a: 'B', b: 'C', value: deg(apex) }, { v: 'B', a: 'A', b: 'C', ask: true }, { v: 'D', a: 'A', b: 'C', right: true }],
+    angles: [{ v: 'A', a: 'B', b: 'D', value: deg(apex / 2) }, { v: 'B', a: 'A', b: 'C', ask: true }, { v: 'D', a: 'A', b: 'C', right: true }],
     base };
 }
 
@@ -86,7 +87,7 @@ export function rightHypAlt(r) {
     angles: [{ v: 'C', a: 'A', b: 'B', right: true }, { v: 'D', a: 'C', b: 'B', right: true }] };
 }
 
-/** a convex quadrilateral from four whole angles (sum 360), its diagonal AC */
+/** a convex quadrilateral from four whole angles (sum 360) */
 export function quadAngles(r) {
   for (;;) {
     const A = r.int(55, 135), B = r.int(55, 135), D = r.int(55, 135), C = 360 - A - B - D;
@@ -95,10 +96,10 @@ export function quadAngles(r) {
     const pC = meet(pB, 180 - B, pD, A - (180 - D));
     if (!pC) continue;
     const P = [pA, pB, pC, pD];
-    if (!sidesOk(P) || len(pB, pC) < 2 || len(pC, pD) < 2) continue;
+    if (!sidesOk(P) || len(pB, pC) < 2.6 || len(pC, pD) < 2.6) continue;   // short sides crowd two corners' values
     const ask = r.int(0, 3), vals = roundToSum(interiorAngles(P), 360);
     const names = ['A', 'B', 'C', 'D'];
-    return { points: { A: pA, B: pB, C: pC, D: pD }, polys: [{ id: 'q', pts: names }], segs: [{ a: 'A', b: 'C', kind: 'helper' }],
+    return { points: { A: pA, B: pB, C: pC, D: pD }, polys: [{ id: 'q', pts: names }],
       angles: polyAngles({ points: { A: pA, B: pB, C: pC, D: pD } }, names).map((x, i) => (i === ask ? { ...x, ask: true } : { ...x, value: deg(vals[i]) })) };
   }
 }
@@ -125,7 +126,7 @@ export function parallelogram(r) {
     if (near(b, len(P.A, P.D)) || off(interiorAngles([P.A, P.B, P.C, P.D])[0])) continue;   // opposite sides are equal by the chevrons
     return { points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], segs: [{ a: 'D', b: 'H', kind: 'helper' }],
       sides: [{ a: 'A', b: 'B', par: 1, value: String(b * 2) }, { a: 'D', b: 'C', par: 1 }, { a: 'A', b: 'D', par: 2, value: String(r.int(5, 11)) }, { a: 'B', b: 'C', par: 2 }, { a: 'D', b: 'H', ask: true }],
-      angles: [{ v: 'H', a: 'D', b: 'B', right: true }], allow: ['q'] };
+      angles: [{ v: 'H', a: 'D', b: 'B', right: true }], allow: ['AB=DC', 'AD=BC'] };   // equal by the chevrons
   }
 }
 
@@ -138,7 +139,7 @@ export function rhombus(r) {
     return { points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], segs: [{ a: 'A', b: 'C', kind: 'helper' }, { a: 'B', b: 'D', kind: 'helper' }],
       sides: [{ a: 'A', b: 'B', ticks: 1, ask: true }, { a: 'B', b: 'C', ticks: 1 }, { a: 'C', b: 'D', ticks: 1 }, { a: 'D', b: 'A', ticks: 1 },
         { a: 'A', b: 'O', value: String(p * 2) }, { a: 'O', b: 'D', value: String(q * 2) }],
-      angles: [{ v: 'O', a: 'C', b: 'D', right: true }], allow: ['q'] };
+      angles: [{ v: 'O', a: 'C', b: 'D', right: true }] };
   }
 }
 
@@ -156,70 +157,84 @@ export function trapezoid(r) {
   }
 }
 
-/** kite TRBL (TR = TL, BR = BL) with its diagonals, the side angle asked */
+/** kite TRBL (TR = TL, BR = BL), the side angle asked */
 export function kite(r) {
   for (;;) {
     const w = r.int(2, 4), up = r.int(15, 30) / 10, down = r.int(35, 60) / 10;
-    const P = { T: [0, up], R: [w, 0], B: [0, -down], L: [-w, 0], O: [0, 0] };
+    const P = { T: [0, up], R: [w, 0], B: [0, -down], L: [-w, 0] };
     const ang = interiorAngles([P.T, P.R, P.B, P.L]);
     if (ang.some(off) || ang[2] < 46 || near(len(P.T, P.R), len(P.B, P.R))) continue;   // a narrow tail has no room inside for its value
     const vals = roundToSum(ang, 360);
-    return { points: P, polys: [{ id: 'k', pts: ['T', 'R', 'B', 'L'] }], segs: [{ a: 'T', b: 'B', kind: 'helper' }, { a: 'L', b: 'R', kind: 'helper' }],
+    return { points: P, polys: [{ id: 'k', pts: ['T', 'R', 'B', 'L'] }],
       sides: [{ a: 'T', b: 'R', ticks: 1 }, { a: 'T', b: 'L', ticks: 1 }, { a: 'B', b: 'R', ticks: 2 }, { a: 'B', b: 'L', ticks: 2 }],
-      angles: [{ v: 'T', a: 'L', b: 'R', value: deg(vals[0]) }, { v: 'B', a: 'R', b: 'L', value: deg(vals[2]) }, { v: 'L', a: 'B', b: 'T', ask: true }, { v: 'O', a: 'R', b: 'T', right: true }] };
+      angles: [{ v: 'T', a: 'L', b: 'R', value: deg(vals[0]) }, { v: 'B', a: 'R', b: 'L', value: deg(vals[2]) }, { v: 'L', a: 'B', b: 'T', ask: true }] };
   }
 }
 
 /* ── the longest expression of every equation idea, on its own figure ───── */
+/* Each set has a WHOLE solution (`x`) and the figure is drawn to those values, so every mark and every length is true.
+   They are label-width test beds, not the exercises: each EQ idea writes its own generator. */
 export const EQ_LONGEST = {
-  'tri-2-1-h': { sides: ['12x − 15', '12x − 15', '13x + 18'] },        // sides as expressions + perimeter
-  'tri-3-5-b': { leg: 'x', base: '18' },                               // perimeter + base → the leg
-  'tri-3-8-g': { base: 'x + 25°', top: 'x' },                          // base angle vs altitude–leg angle
-  'tri-3-10-i': { halves: ['12x + 15', '13x − 18'] },                  // the base halves BM, MC
-  'tri-3-11-h': { side: '12x + 15' },                                  // equilateral side
-  'qd-0-1-a': { angles: ['12x + 30°', 'x + 135°', '12x − 30°', '2x + 15°'] },
-  'qd-2-2-c': { sides: ['12x + 13', '13x − 12'] },
-  'qd-3-4-g': { d1: '16', d2: 'x' },
-  'qd-5-1-g': { angles: ['12x + 15°', '13x − 15°'] },
-  'qd-6-1-g': { angles: ['12x + 10°', '13x − 20°', '3x'] },
+  'tri-2-1-h': { sides: ['12x − 15', '12x − 15', '13x + 18'], x: [6, 7, 8] },          // 57/57/96 … 81/81/122
+  'tri-3-5-b': { leg: 'x', base: '18', x: [14, 15, 16] },                              // perimeter 46 … 50
+  'tri-3-8-g': { base: 'x + 20°', top: 'x', x: [35] },                                  // 55° + 35° = 90°
+  'tri-3-10-i': { halves: ['12x + 15', '13x − 18'], x: [33] },                          // 411 = 411
+  'tri-3-11-h': { side: '12x + 15', x: [3, 4, 5] },
+  'qd-0-1-a': { angles: ['12x − 5°', '12x + 40°', 'x + 130°', '2x + 60°'], x: [5] },     // A 55 + B 100 + C 135 + D 70 = 360
+  'qd-2-2-c': { sides: ['12x + 13', '13x − 12'], x: [4, 5, 6] },                        // 61×40 … 85×66
+  'qd-3-4-g': { d1: '16', d2: 'x', x: [9, 10, 12] },
+  'qd-5-1-g': { angles: ['12x + 25°', '13x − 20°'], x: [7] },                           // 109 + 71 = 180
+  'qd-6-1-g': { angles: ['12x + 10°', '13x − 50°', '7x'], x: [10] },                    // 130 + 80 + 80 + 70 = 360
 };
 
-/** a figure that carries the idea's longest expressions (proportions vary with the seed) */
+/** the value of an expression like '12x − 15' or 'x + 20°' at x */
+export function evalExpr(e, x) {
+  const t = String(e).replace(/°/g, '').replace(/−/g, '-').replace(/\s+/g, '');
+  const m = t.match(/^(\d*)x([+-]\d+)?$/);
+  if (m) return (m[1] ? +m[1] : 1) * x + (m[2] ? +m[2] : 0);
+  if (/^\d+$/.test(t)) return +t;
+  throw new Error(`cannot read ${e}`);
+}
+
+/** a figure that carries the idea's longest expressions, drawn to scale for one whole x (proportions vary with the seed) */
 export function exprFig(id, r) {
-  const E = EQ_LONGEST[id];
-  const j = () => r.int(-4, 4) / 10;
+  const E = EQ_LONGEST[id], x = r.pick(E.x), v = (e) => evalExpr(e, x);
+  const k = 1 + r.int(-3, 3) / 20;                                     // overall size only: the shape stays true
+  const T = (pts) => Object.fromEntries(Object.entries(pts).map(([n, p]) => [n, [p[0] * k, p[1] * k]]));
   switch (id) {
-    case 'tri-2-1-h': { const P = { A: [0, 0], B: [7 + j(), 0], C: [2.4 + j(), 4.6 + j()] };
-      return { points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], sides: [{ a: 'A', b: 'C', expr: E.sides[0], ticks: 1 }, { a: 'B', b: 'C', expr: E.sides[1], ticks: 1 }, { a: 'A', b: 'B', expr: E.sides[2] }], allow: ['t'] }; }
-    case 'tri-3-5-b': { const P = { A: [0, 4 + j()], B: [-3, 0], C: [3, 0] };
-      return { points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], sides: [{ a: 'A', b: 'B', expr: E.leg, ticks: 1 }, { a: 'A', b: 'C', expr: E.leg, ticks: 1 }, { a: 'B', b: 'C', value: E.base }], allow: ['t'] }; }
-    case 'tri-3-8-g': { const P = { A: [0, 4.2 + j()], B: [-3, 0], C: [3, 0], D: [0, 0] };
-      return { points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], segs: [{ a: 'A', b: 'D', kind: 'helper' }],
+    case 'tri-2-1-h': { const leg = v(E.sides[0]), base = v(E.sides[2]), P = T({ A: [0, 0], B: [base, 0], C: [base / 2, Math.sqrt(leg * leg - base * base / 4)] });
+      return { x, points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], sides: [{ a: 'A', b: 'C', expr: E.sides[0], ticks: 1 }, { a: 'B', b: 'C', expr: E.sides[1], ticks: 1 }, { a: 'A', b: 'B', expr: E.sides[2] }] }; }
+    case 'tri-3-5-b': { const leg = x, base = 18, P = T({ A: [0, Math.sqrt(leg * leg - 81)], B: [-9, 0], C: [9, 0] });
+      return { x, points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], sides: [{ a: 'A', b: 'B', expr: E.leg, ticks: 1 }, { a: 'A', b: 'C', expr: E.leg, ticks: 1 }, { a: 'B', b: 'C', value: E.base }], base }; }
+    case 'tri-3-8-g': { const P = T({ A: [0, 3 * Math.tan(v(E.base) * RAD)], B: [-3, 0], C: [3, 0], D: [0, 0] });
+      return { x, points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], segs: [{ a: 'A', b: 'D', kind: 'helper' }],
         sides: [{ a: 'A', b: 'B', ticks: 1 }, { a: 'A', b: 'C', ticks: 1 }],
-        angles: [{ v: 'B', a: 'A', b: 'C', expr: E.base }, { v: 'A', a: 'B', b: 'D', expr: E.top }, { v: 'D', a: 'A', b: 'C', right: true }], allow: ['t'] }; }
-    case 'tri-3-10-i': { const P = { A: [0, 2.5 + j()], B: [-3.4, 0], C: [3.4, 0], M: [0, 0] };
-      return { points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], segs: [{ a: 'A', b: 'M', kind: 'helper' }],
-        sides: [{ a: 'A', b: 'B', ticks: 1 }, { a: 'A', b: 'C', ticks: 1 }, { a: 'B', b: 'M', expr: E.halves[0] }, { a: 'M', b: 'C', expr: E.halves[1] }],
-        angles: [{ v: 'M', a: 'A', b: 'C', right: true }], allow: ['t'] }; }
-    case 'tri-3-11-h': { const s3 = Math.sqrt(3), P = { A: [0, 0], B: [6, 0], C: [3, 3 * s3] };
-      return { points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], sides: [{ a: 'A', b: 'B', expr: E.side, ticks: 1 }, { a: 'B', b: 'C', expr: E.side, ticks: 1 }, { a: 'C', b: 'A', expr: E.side, ticks: 1 }], allow: ['t'] }; }
-    case 'qd-0-1-a': { const D = polar([0, 0], 4.4 + j(), 72), P = { A: [0, 0], B: [6.6, 0], C: meet([6.6, 0], 72, D, -4), D };
-      return { points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], angles: polyAngles({ points: P }, ['A', 'B', 'C', 'D']).map((x, i) => ({ ...x, expr: E.angles[i] })), allow: ['q'] }; }
-    case 'qd-2-2-c': { const P = { A: [0, 0], B: [7 + j(), 0], C: [7, 3.4], D: [0, 3.4] };
-      P.C = [P.B[0], 3.4];
-      return { points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], sides: [{ a: 'A', b: 'B', expr: E.sides[0] }, { a: 'B', b: 'C', expr: E.sides[1] }],
-        angles: ['A', 'B', 'C', 'D'].map((v, i, n) => ({ v, a: n[(i + 3) % 4], b: n[(i + 1) % 4], right: true })), allow: ['q'] }; }
-    case 'qd-3-4-g': { const P = { A: [-4, 0], B: [0, -2.6], C: [4, 0], D: [0, 2.6], O: [0, 0] };
-      return { points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], segs: [{ a: 'A', b: 'C', kind: 'helper' }, { a: 'B', b: 'D', kind: 'helper' }],
+        angles: [{ v: 'B', a: 'A', b: 'C', expr: E.base }, { v: 'A', a: 'B', b: 'D', expr: E.top }, { v: 'D', a: 'A', b: 'C', right: true }] }; }
+    case 'tri-3-10-i': { const P = T({ A: [0, 2.5], B: [-3.4, 0], C: [3.4, 0], M: [0, 0] });
+      return { x, points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], segs: [{ a: 'A', b: 'M', kind: 'helper' }],
+        sides: [{ a: 'A', b: 'B', ticks: 1 }, { a: 'A', b: 'C', ticks: 1 }, { a: 'B', b: 'M', expr: E.halves[0], ticks: 2 }, { a: 'M', b: 'C', expr: E.halves[1], ticks: 2 }],
+        angles: [{ v: 'M', a: 'A', b: 'C', right: true }] }; }
+    case 'tri-3-11-h': { const s3 = Math.sqrt(3), P = T({ A: [0, 0], B: [6, 0], C: [3, 3 * s3] });
+      return { x, points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], sides: [{ a: 'A', b: 'B', expr: E.side, ticks: 1 }, { a: 'B', b: 'C', expr: E.side, ticks: 1 }, { a: 'C', b: 'A', expr: E.side, ticks: 1 }] }; }
+    case 'qd-0-1-a': { const [a, b, c] = E.angles.map(v), hBC = 180 - b, hCD = hBC + 180 - c, hDA = hCD + 180 - (360 - a - b - c);
+      const A = [0, 0], B = [6.5, 0], C = polar(B, 3.5, hBC), D = meet(A, hDA - 180, C, hCD) || polar(A, 3, a);
+      const P = T({ A, B, C, D });
+      return { x, points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], angles: polyAngles({ points: P }, ['A', 'B', 'C', 'D']).map((q, i) => ({ ...q, expr: E.angles[i] })) }; }
+    case 'qd-2-2-c': { const P = T({ A: [0, 0], B: [v(E.sides[0]) / 10, 0], C: [v(E.sides[0]) / 10, v(E.sides[1]) / 10], D: [0, v(E.sides[1]) / 10] });
+      return { x, points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], sides: [{ a: 'A', b: 'B', expr: E.sides[0] }, { a: 'B', b: 'C', expr: E.sides[1] }],
+        angles: ['A', 'B', 'C', 'D'].map((q, i, n) => ({ v: q, a: n[(i + 3) % 4], b: n[(i + 1) % 4], right: true })), allow: ['AB=CD', 'BC=DA'] }; }
+    case 'qd-3-4-g': { const p = 16, q = x, P = T({ A: [-p, 0], B: [0, -q], C: [p, 0], D: [0, q], O: [0, 0] });
+      return { x, points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], segs: [{ a: 'A', b: 'C', kind: 'helper' }, { a: 'B', b: 'D', kind: 'helper' }],
         sides: [{ a: 'A', b: 'B', ticks: 1 }, { a: 'B', b: 'C', ticks: 1 }, { a: 'C', b: 'D', ticks: 1 }, { a: 'D', b: 'A', ticks: 1 }, { a: 'A', b: 'O', value: E.d1 }, { a: 'O', b: 'D', expr: E.d2 }],
-        angles: [{ v: 'O', a: 'C', b: 'D', right: true }], allow: ['q'] }; }
-    case 'qd-5-1-g': { const P = { A: [0, 0], B: [8, 0], C: [6 + j(), 3.4], D: [1.4 + j(), 3.4] };
-      return { points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], sides: [{ a: 'A', b: 'B', par: 1 }, { a: 'D', b: 'C', par: 1 }],
-        angles: [{ v: 'A', a: 'B', b: 'D', expr: E.angles[0] }, { v: 'D', a: 'A', b: 'C', expr: E.angles[1] }], allow: ['q'] }; }
-    case 'qd-6-1-g': { const P = { T: [0, 1.2 + j() / 2], R: [3, 0], B: [0, -4.4], L: [-3, 0] };
-      return { points: P, polys: [{ id: 'k', pts: ['T', 'R', 'B', 'L'] }], segs: [{ a: 'T', b: 'B', kind: 'helper' }],
+        angles: [{ v: 'O', a: 'C', b: 'D', right: true }] }; }
+    case 'qd-5-1-g': { const a = v(E.angles[0]), h = 4.6, D = [h / Math.tan(a * RAD), h], C = [8 - h / Math.tan(55 * RAD), h];
+      const P = T({ A: [0, 0], B: [8, 0], C, D });
+      return { x, points: P, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], sides: [{ a: 'A', b: 'B', par: 1 }, { a: 'D', b: 'C', par: 1 }],
+        angles: [{ v: 'A', a: 'B', b: 'D', expr: E.angles[0] }, { v: 'D', a: 'A', b: 'C', expr: E.angles[1] }] }; }
+    case 'qd-6-1-g': { const t = v(E.angles[0]), b = v(E.angles[2]), w = 3, P = T({ T: [0, w / Math.tan(t / 2 * RAD)], R: [w, 0], B: [0, -w / Math.tan(b / 2 * RAD)], L: [-w, 0] });
+      return { x, points: P, polys: [{ id: 'k', pts: ['T', 'R', 'B', 'L'] }],
         sides: [{ a: 'T', b: 'R', ticks: 1 }, { a: 'T', b: 'L', ticks: 1 }, { a: 'B', b: 'R', ticks: 2 }, { a: 'B', b: 'L', ticks: 2 }],
-        angles: [{ v: 'T', a: 'L', b: 'R', expr: E.angles[0] }, { v: 'B', a: 'R', b: 'L', expr: E.angles[2] }, { v: 'R', a: 'T', b: 'B', expr: E.angles[1] }, { v: 'L', a: 'B', b: 'T', expr: E.angles[1] }], allow: ['k'] }; }
+        angles: [{ v: 'T', a: 'L', b: 'R', expr: E.angles[0] }, { v: 'B', a: 'R', b: 'L', expr: E.angles[2] }, { v: 'R', a: 'T', b: 'B', expr: E.angles[1] }, { v: 'L', a: 'B', b: 'T', expr: E.angles[1] }] }; }
     default: throw new Error(`no figure for ${id}`);
   }
 }

@@ -6,44 +6,37 @@
    the asked part (accent sector or stroke + a "?"), letters / values / expressions placed by the ONE placer.
    States per part id ('s:AB', 'a:BAC', a region or polygon id): plain · focus · selected · ok (✓) · bad (✕ + one
    shake) · dim. Never colour alone: ok / bad carry a badge. `pulse` (a changing number) = the 500ms right pulse.
-   Props: fig, h (200 | 240 | 288), states {id: state}, label (aria-label, Hebrew), paper ('plain' | 'dots'),
-   prop ({ src, w, at:[x,y] }: one small picture in a story drawing; never carries a measure), children (more SVG on top).
+   ✓ / ✕ badges are placed by geo-core badgeSpot (beside the part, off the figure, never on a line, mark or text).
+   Selected = a thicker accent stroke + a hatched area, so it never reads like the asked part (the only solid fill).
+   Props: fig, h (200 | 240 | 288 | 'auto' = the lowest that draws it as big), states {id: state}, label (aria-label,
+   Hebrew), paper ('plain' | 'dots'), children (more SVG on top). A story prop lives in the figure: fig.props =
+   [{ src, along:['T','F'], w, tilt }] lays a picture along a segment (never carries a measure; its outline is an
+   obstacle for the placer).
    Styles: src/styles/qt-geo-kit.css. */
-import React, { useMemo } from 'react';
+import React, { useId, useMemo } from 'react';
 import '@/styles/qt-geo-kit.css';
-import { layout, anchorOf, STAGE_W } from './geo-core';
+import { layout, badgeSpot, bestH, sectorPath, STAGE_W } from './geo-core';
 
 const r1 = (n) => Math.round(n * 10) / 10;
+const SEL_R = 46;
 const BADGE = { ok: 'M-3.6 0.2l2.4 2.4 4.8-5', bad: 'M-3 -3l6 6M3 -3l-6 6' };
-
-/* a ✓ / ✕ badge sits on its part, moved just enough to never cover a letter or a number */
-function clearSpot(L, at) {
-  const free = (p) => p[0] > 10 && p[0] < L.W - 10 && p[1] > 10 && p[1] < L.H - 10
-    && L.texts.every((t) => Math.abs(p[0] - t.x) > t.w / 2 + 10 || Math.abs(p[1] - t.y) > t.h / 2 + 10);
-  for (const k of [0, 10, 16, 22, 30]) {
-    for (let i = 0; i < (k ? 8 : 1); i++) {
-      const p = [at[0] + k * Math.cos((i * Math.PI) / 4 + Math.PI / 2), at[1] + k * Math.sin((i * Math.PI) / 4 + Math.PI / 2)];
-      if (free(p)) return p;
-    }
-  }
-  return at;
-}
 
 export function stateOf(states, ...ids) {
   for (const id of ids) if (id && states[id]) return states[id];
   return '';
 }
 
-export default function GeoFig({ fig, h = 240, states = {}, label, paper, prop, pulse, children, className = '' }) {
-  const H = [200, 240, 288].includes(h) ? h : 240;
+export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse, children, className = '' }) {
+  const H = h === 'auto' ? bestH(fig) : [200, 240, 288].includes(h) ? h : 240;
+  const hatch = `gkh${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const hfill = (s) => (s === 'selected' ? { fill: `url(#${hatch})` } : undefined);
   const L = useMemo(() => layout(fig, { W: STAGE_W, H }), [fig, H]);
   const polyOf = (lineId) => (fig.polys || []).find((p) => p.pts.some((q, i) => `s:${[q, p.pts[(i + 1) % p.pts.length]].sort().join('')}` === lineId));
   const st = (id, extra) => stateOf(states, id, extra);
   const cls = (s) => (s ? ` is-${s}` : '');
   const badges = Object.entries(states).filter(([, s]) => s === 'ok' || s === 'bad').map(([id, s]) => {
-    const pg = L.polys.find((p) => p.id === id);
-    const at = pg ? [pg.pts.reduce((x, p) => x + p[0], 0) / pg.pts.length, pg.pts.reduce((x, p) => x + p[1], 0) / pg.pts.length] : anchorOf(L, id);
-    return at ? { id, s, at: clearSpot(L, at) } : null;
+    const at = badgeSpot(L, id);
+    return at ? { id, s, at } : null;
   }).filter(Boolean);
 
   return (
@@ -52,13 +45,27 @@ export default function GeoFig({ fig, h = 240, states = {}, label, paper, prop, 
         key={pulse} className={`gk-fig${pulse ? ' gk-pulse' : ''}`} viewBox={`0 0 ${STAGE_W} ${H}`} width={STAGE_W} height={H}
         role="img" aria-label={label} direction="ltr"
       >
+        <defs>
+          <pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" className="gk-hatch-bg" /><line x1="0" y1="0" x2="0" y2="6" className="gk-hatch" />
+          </pattern>
+        </defs>
         {L.gridDots.map((p, i) => <circle key={`g${i}`} className="gk-grid" cx={r1(p[0])} cy={r1(p[1])} r="1.3" />)}
-        {L.polys.map((p) => <polygon key={`pf${p.id}`} className={`gk-fill${cls(st(p.id))}`} points={p.pts.map((q) => q.map(r1).join(',')).join(' ')} />)}
-        {L.regions.map((g) => <polygon key={`rg${g.id}`} className={`gk-region${cls(st(g.id))}`} points={g.pts.map((q) => q.map(r1).join(',')).join(' ')} />)}
-        {L.angles.filter((a) => a.spec.ask || st(a.id)).map((a) => (
-          <path key={`sc${a.id}`} className={`gk-sector${a.spec.ask && !st(a.id) ? ' is-ask' : ''}${cls(st(a.id))}`} d={a.sector} />
+        {L.polys.map((p) => <polygon key={`pf${p.id}`} className={`gk-fill${cls(st(p.id))}`} style={hfill(st(p.id))} points={p.pts.map((q) => q.map(r1).join(',')).join(' ')} />)}
+        {L.regions.map((g) => <polygon key={`rg${g.id}`} className={`gk-region${cls(st(g.id))}`} style={hfill(st(g.id))} points={g.pts.map((q) => q.map(r1).join(',')).join(' ')} />)}
+        {/* a selected angle: a wide hatched wedge (2.5× the arc, so it reads at a glance; its value keeps its halo) */}
+        {L.angles.filter((a) => st(a.id) === 'selected').map((a) => (
+          <path key={`sw${a.id}`} className="gk-sector is-selected" style={hfill('selected')} d={sectorPath(a.v, a.u1, a.u2, SEL_R, a.big)} />
         ))}
-        {prop && <image className="gk-prop" href={prop.src} x={prop.at[0]} y={prop.at[1]} width={prop.w} height={prop.h || prop.w} preserveAspectRatio="xMidYMid meet" />}
+        {L.angles.filter((a) => a.spec.ask || (st(a.id) && st(a.id) !== 'selected')).map((a) => (
+          <path key={`sc${a.id}`} className={`gk-sector${a.spec.ask && !st(a.id) ? ' is-ask' : ''}${cls(st(a.id))}`} style={hfill(st(a.id))} d={a.sector} />
+        ))}
+        {L.props.map((p, i) => (
+          <image
+            key={`pr${i}`} className="gk-prop" href={p.src} x={r1(-p.w / 2)} y={r1(-p.len / 2)} width={r1(p.w)} height={r1(p.len)}
+            preserveAspectRatio="none" transform={`translate(${r1(p.cx)} ${r1(p.cy)}) rotate(${r1(p.deg)})`}
+          />
+        ))}
         {/* halos under focused / selected parts */}
         {L.lines.filter((g) => st(g.id) === 'focus').map((g) => <line key={`hl${g.id}`} className="gk-halo" x1={r1(g.a[0])} y1={r1(g.a[1])} x2={r1(g.b[0])} y2={r1(g.b[1])} />)}
         {L.angles.filter((a) => st(a.id) === 'focus').map((a) => <path key={`ha${a.id}`} className="gk-halo" d={a.d} />)}

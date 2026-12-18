@@ -24,8 +24,19 @@ body:has(.gkl) { margin: 0; background: var(--surface-2, #faf9f7); }
 .gkl .sub-tab-btn, .gkl .sub-tab { padding: 8px 14px; min-height: 44px; font-size: .92rem; cursor: pointer; }
 .gkl-base { margin: 0 12px 12px; }
 .gkl-note { margin: 0; color: var(--ink-3); }
-.gkl-live { max-width: 640px; }
 .gkl-story { margin: 0 0 4px; line-height: 1.65; color: var(--ink); font-weight: 500; }
+.gkl-tabs { display: grid; grid-template-columns: 1fr; gap: 4px 24px; }
+.gkl-tabs .gkl-topic { margin: 14px 0 0; }
+.gkl-tabs .gkl-tname { margin-top: 0; }
+.gkl-stub { display: flex; flex-direction: column; gap: 2px; margin: 10px 0 4px; padding: 14px 16px; }
+.gkl-stub b { font-size: 1rem; color: var(--ink); }
+.gkl-stub span { font-size: .88rem; color: var(--ink-3); }
+.gkl-q { margin-top: 12px; font-size: .9rem; }
+.gkl-tag { display: inline-block; margin-inline-start: 6px; padding: 1px 8px; border-radius: var(--r-pill); background: var(--a-100); color: var(--a-800); font-size: .78rem; font-weight: 700; vertical-align: 1px; }
+.gkl-span { grid-column: 1 / -1; }
+.gkd-kinds { display: grid; grid-template-columns: 1fr; gap: 10px 28px; }
+.gkd-kind { margin: 0; min-width: 0; }
+.gkd-kind .gkl-tname { margin: 12px 0 0; }
 .gkl-rec { grid-column: 1 / -1; margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--a-50); color: var(--a-900); line-height: 1.6; }
 .gkl-tokens { margin: 6px 0 0; padding-inline-start: 18px; color: var(--ink-2); line-height: 1.8; }
 .gkd-head { margin: 0 0 4px; color: var(--ink-2); }
@@ -38,12 +49,14 @@ body:has(.gkl) { margin: 0; background: var(--surface-2, #faf9f7); }
   .gkl-sec { padding: 24px 26px 22px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line), var(--sh-2); }
   .gkl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gkl-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gkd-kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .gkl-frame { background: var(--surface-2, #faf9f7); }
 }
 @media (min-width: 1000px) {
   .gkl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gkl-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 359.98px) {
   .gkl { --gkl-pad: 10px; }
-  .gkl-frame { margin-inline: -10px; border-radius: 0; }
+  .gkl-frame { border-radius: 14px; }
 }

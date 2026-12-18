@@ -39,8 +39,8 @@ export function MoreBtn({ list, on, pick, cls = 'sub-tab-btn' }) {
   return <button type="button" className={`${cls} gk-more-btn ${on ? 'active' : ''}`} onClick={pick}>{MORE_LABEL}</button>;
 }
 
-export function GeoHost({ Base, baseProps, list }) {
-  const [more, setMore] = useState(false);
+export function GeoHost({ Base, baseProps, list, start }) {     // start='more': opens on the new tab (dev sheet)
+  const [more, setMore] = useState(start === 'more');
   if (!has(list)) return <Base {...baseProps} />;
   return (
     <>

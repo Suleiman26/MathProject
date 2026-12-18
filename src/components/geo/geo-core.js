@@ -252,6 +252,17 @@ function build(fig, W, H, pad) {
     for (let i = 0; i < poly.length - 1; i++) L.obs.push({ id: c.id || `arc:${c.c}`, a: poly[i], b: poly[i + 1] });
   }
 
+  // a story prop laid ALONG a segment (the ladder on the hypotenuse): the line stays its centre, its rails are obstacles
+  L.props = [];
+  for (const pr of fig.props || []) {
+    const p = pts[pr.along[0]], q = pts[pr.along[1]];
+    const foot = p[1] >= q[1] ? p : q, top = foot === p ? q : p, dir = unit(sub(top, foot)), n = [-dir[1], dir[0]];
+    const len = dist(p, q) * (pr.fill || 0.94), w = pr.w || 20, c = add(mul(add(p, q), 0.5), mul([-dir[1], dir[0]], pr.shift || 0));
+    const tilt = Math.atan(((pr.tilt || 0) * w) / len);           // the picture's own lean, after it is stretched
+    L.props.push({ src: pr.src, cx: c[0], cy: c[1], len, w, deg: (Math.atan2(dir[0], -dir[1]) - tilt) * DEG });
+    for (const k of [-1, 1]) { const o = mul(n, (k * w) / 2); L.obs.push({ id: 'prop', a: add(add(c, mul(dir, -len / 2)), o), b: add(add(c, mul(dir, len / 2)), o) }); }
+  }
+
   // angles: arcs (tiers when two angles share a ray at one vertex), sectors, squares
   const angles = (fig.angles || []).map((a, i) => {
     const v = pts[a.v], u1 = unit(sub(pts[a.a], v)), u2 = unit(sub(pts[a.b], v));
@@ -497,31 +508,129 @@ export function anchorOf(L, id) {
   return null;
 }
 
-/* ── honesty: the drawing never suggests what is not marked ─────────────── */
-/** unmarked near-equal sides (< 8 % apart) and unmarked near-right angles (84°–96°) of every polygon */
+/* ── honesty: the drawing never suggests what is not marked, and every mark is true ─ */
+/** Both directions, on every figure:
+    · unmarked near-equal sides (< 8 % apart) and unmarked near-right angles (84°–96°) of every polygon. `allow` names
+      the pairs that are equal BY DEFINITION and so need no tick, e.g. ['AB=CD', 'BC=DA'] in a parallelogram;
+    · marks that lie: sides with the same tick count not equal (> 1 %), sides with the same chevron count not parallel,
+      angles with the same arc count (≥ 2) not equal (> 0.5°), a right-angle mark that is not 90°;
+    · a value / expression / "?" of an angle that a drawn line from its vertex splits in two: wherever it sits, it would
+      read as one of the halves (a whole angle with a diagonal through it is an authoring error: mark the half). */
 export function honestyIssues(fig, opt = {}) {
-  const out = [];
+  const out = [], P0 = fig.points, allow = opt.allow || [];
+  const pairKey = (a, b) => [a, b].sort().join('');
+  const allowed = (a1, b1, a2, b2) => allow.some((x) => {
+    const [p, q] = String(x).split('=');
+    if (!q) return false;
+    const k1 = pairKey(a1, b1), k2 = pairKey(a2, b2), m1 = pairKey(p[0], p[1]), m2 = pairKey(q[0], q[1]);
+    return (k1 === m1 && k2 === m2) || (k1 === m2 && k2 === m1);
+  });
   const ticksOf = (a, b) => { const s = (fig.sides || []).find((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a)); return s ? s.ticks || 0 : 0; };
   for (const pg of fig.polys || []) {
-    const P = pg.pts.map((n) => fig.points[n]), k = P.length;
+    const P = pg.pts.map((n) => P0[n]), k = P.length;
     const sides = P.map((p, i) => [pg.pts[i], pg.pts[(i + 1) % k], dist(p, P[(i + 1) % k])]);
     for (let i = 0; i < k; i++) for (let j = i + 1; j < k; j++) {
       const [a1, b1, l1] = sides[i], [a2, b2, l2] = sides[j];
       const near = Math.abs(l1 - l2) / Math.max(l1, l2) < 0.08;
       const t1 = ticksOf(a1, b1), t2 = ticksOf(a2, b2);
-      if (near && !(t1 && t1 === t2) && !(opt.allow || []).includes(pg.id)) out.push(`${pg.id}: ${a1}${b1} ≈ ${a2}${b2} unmarked`);
+      if (near && !(t1 && t1 === t2) && !allowed(a1, b1, a2, b2)) out.push(`${pg.id}: ${a1}${b1} ≈ ${a2}${b2} unmarked`);
     }
     const ang = interiorAngles(P);
     ang.forEach((d, i) => {
       if (d < 84 || d > 96) return;
       const v = pg.pts[i];
       const marked = (fig.angles || []).some((a) => a.v === v && a.right);
-      if (!marked || Math.abs(d - 90) > 1e-6) {
-        if (!(marked && Math.abs(d - 90) < 1e-6)) out.push(`${pg.id}: ∢${v} = ${d.toFixed(1)}° looks right${marked ? ' but is not 90' : ' unmarked'}`);
-      }
+      if (!marked) out.push(`${pg.id}: ∢${v} = ${d.toFixed(1)}° looks right unmarked`);
     });
   }
+  // marks that lie
+  const groups = (key) => { const g = {}; for (const sd of fig.sides || []) if (sd[key]) (g[sd[key]] = g[sd[key]] || []).push(sd); return Object.values(g); };
+  for (const g of groups('ticks')) {
+    const ls = g.map((sd) => dist(P0[sd.a], P0[sd.b])), lo = Math.min(...ls), hi = Math.max(...ls);
+    if ((hi - lo) / hi > 0.01) out.push(`ticks say ${g.map((sd) => sd.a + sd.b).join(' = ')} but they are ${ls.map((x) => x.toFixed(2)).join(' / ')}`);
+  }
+  for (const g of groups('par')) {
+    const ds = g.map((sd) => unit(sub(P0[sd.b], P0[sd.a])));
+    if (ds.some((d) => Math.abs(cross(d, ds[0])) > 0.01)) out.push(`chevrons say ${g.map((sd) => sd.a + sd.b).join(' ∥ ')} but they are not parallel`);
+  }
+  const measure = (a) => {
+    const v = P0[a.v], u1 = unit(sub(P0[a.a], v)), u2 = unit(sub(P0[a.b], v));
+    const d = Math.acos(Math.max(-1, Math.min(1, dot(u1, u2)))) * DEG;
+    return a.big || fig.reflexAt === a.v && !a.right ? 360 - d : d;
+  };
+  const arcG = {};
+  for (const a of fig.angles || []) if ((a.arcs || 0) >= 2) (arcG[a.arcs] = arcG[a.arcs] || []).push(a);
+  for (const g of Object.values(arcG)) {
+    const ms = g.map(measure);
+    if (Math.max(...ms) - Math.min(...ms) > 0.5) out.push(`arcs say ${g.map((a) => '∢' + a.v).join(' = ')} but they are ${ms.map((x) => x.toFixed(1)).join(' / ')}`);
+  }
+  for (const a of fig.angles || []) if (a.right && Math.abs(measure(a) - 90) > 0.01) out.push(`∢${a.v} is marked right but is ${measure(a).toFixed(1)}°`);
+  // a labelled angle split by a drawn line from its vertex
+  const drawn = [];
+  for (const pg of fig.polys || []) pg.pts.forEach((n, i) => drawn.push([n, pg.pts[(i + 1) % pg.pts.length]]));
+  for (const sg of fig.segs || []) drawn.push([sg.a, sg.b]);
+  for (const a of fig.angles || []) {
+    if (a.right || !(a.value || a.expr || a.ask)) continue;
+    const v = P0[a.v], u1 = unit(sub(P0[a.a], v)), u2 = unit(sub(P0[a.b], v));
+    const big = a.big || fig.reflexAt === a.v;
+    const full = Math.acos(Math.max(-1, Math.min(1, dot(u1, u2))));
+    for (const [p, q] of drawn) {
+      const o = p === a.v ? q : q === a.v ? p : null;
+      if (!o || o === a.a || o === a.b) continue;
+      const w = unit(sub(P0[o], v));
+      const t1 = Math.acos(Math.max(-1, Math.min(1, dot(u1, w)))), t2 = Math.acos(Math.max(-1, Math.min(1, dot(u2, w))));
+      const inside = Math.abs(t1 + t2 - full) < 1e-6 && t1 > 0.017 && t2 > 0.017;
+      if (big ? !inside && t1 > 0.017 && t2 > 0.017 : inside) out.push(`∢${a.v} (${a.a}${a.v}${a.b}) carries a label but ${a.v}${o} splits it`);
+    }
+  }
   return out;
+}
+
+/* ── where a ✓ / ✕ badge goes: beside its part, OFF the figure, by the same rules as every text ───────────── */
+export function badgeSpot(L, id, R = 9) {
+  const box = (p) => ({ kind: 'badge', text: '✓', x: p[0], y: p[1], w: 2 * R + 2, h: 2 * R + 2 });
+  const free = (p, outside) => !errorsOf(L, box(p), L.texts).length && (!outside || L.polys.every((pg) => !inPoly(p, pg.pts)));
+  const all = Object.values(L.pts), cen = mul(all.reduce((s, p) => add(s, p), [0, 0]), 1 / Math.max(all.length, 1));
+  const cands = [];
+  const rot = (d, t) => [d[0] * Math.cos(t) - d[1] * Math.sin(t), d[0] * Math.sin(t) + d[1] * Math.cos(t)];
+  const an = L.angles.find((a) => a.id === id), ln = L.lines.find((g) => g.id === id), pg = L.polys.find((g) => g.id === id);
+  if (an) {
+    const o = mul(an.bis, -1);
+    for (const d of [17, 22, 28, 35, 44]) for (const t of [0, 0.45, -0.45, 0.9, -0.9, 1.35, -1.35]) cands.push(add(an.v, mul(rot(o, t), d)));
+  } else if (ln) {
+    const m = mul(add(ln.a, ln.b), 0.5), dir = unit(sub(ln.b, ln.a));
+    let n = [-dir[1], dir[0]];
+    if (dot(n, sub(m, cen)) < 0) n = mul(n, -1);
+    const lg = dist(ln.a, ln.b);
+    for (const d of [15, 20, 26, 34]) for (const f of [0, 0.15, -0.15, 0.3, -0.3]) cands.push(add(add(m, mul(dir, f * lg)), mul(n, d)));
+    for (const d of [15, 20, 26]) for (const f of [0, 0.15, -0.15, 0.3, -0.3, 0.42, -0.42]) cands.push(add(add(m, mul(dir, f * lg)), mul(n, -d)));
+    for (const d of [15, 20]) for (const f of [0.42, -0.42]) cands.push(add(add(m, mul(dir, f * lg)), mul(n, d)));
+  } else if (pg) {
+    const c = mul(pg.pts.reduce((s, p) => add(s, p), [0, 0]), 1 / pg.pts.length);
+    for (const d of [16, 22, 30, 40]) pg.pts.forEach((p, i) => {
+      const q = pg.pts[(i + 1) % pg.pts.length], m = mul(add(p, q), 0.5), dir = unit(sub(q, p));
+      let n = [-dir[1], dir[0]];
+      if (dot(n, sub(m, c)) < 0) n = mul(n, -1);
+      for (const f of [0, 0.25, -0.25]) cands.push(add(add(m, mul(sub(q, p), f)), mul(n, d)));
+      cands.push(add(p, mul(unit(sub(p, c)), d + 8)));
+    });
+    for (const f of [0, 0.2, 0.35]) for (let i = 0; i < 8; i++) cands.push(add(c, mul([Math.cos(i * Math.PI / 4), Math.sin(i * Math.PI / 4)], f * 60)));
+  } else {
+    const at = anchorOf(L, id);
+    if (!at) return null;
+    for (const d of [0, 14, 22, 30]) for (let i = 0; i < (d ? 8 : 1); i++) cands.push(add(at, [d * Math.cos(i * Math.PI / 4), d * Math.sin(i * Math.PI / 4)]));
+  }
+  const at = anchorOf(L, id) || cen;                       // last resort: a ring around the part
+  for (const d of [24, 32, 42, 54]) for (let i = 0; i < 16; i++) cands.push(add(at, [d * Math.cos(i * Math.PI / 8), d * Math.sin(i * Math.PI / 8)]));
+  return cands.find((p) => free(p, true)) || cands.find((p) => free(p, false)) || cands[0];
+}
+
+/* ── the stage height that suits a figure: the smallest of 200 / 240 / 288 that draws it (almost) as big ──── */
+export function bestH(fig, W = STAGE_W) {
+  const pts = Object.values(fig.points), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const bw = Math.max(...xs) - Math.min(...xs) || 1e-9, bh = Math.max(...ys) - Math.min(...ys) || 1e-9;
+  const sc = (H) => Math.min((W - 72) / bw, (H - 72) / bh);
+  return STAGE_H.find((H) => sc(H) >= 0.97 * sc(288)) || 288;
 }
 
 /* ── seeded random (tests, the dev sheet, generators) ─────────────────────── */

@@ -44,29 +44,31 @@
 
   /* states: focus · selected · ok · bad · dim (never colour alone: ok / bad carry a badge) */
   .gk-halo { fill: none; stroke: var(--a-600); stroke-opacity: .22; stroke-width: 13.6; stroke-linecap: round; }
-  .gk-ln.is-focus, .gk-arc.is-focus, .gk-square.is-focus { stroke: var(--a-600); stroke-width: 3.6; }
-  .gk-ln.is-selected { stroke: var(--a-600); stroke-width: 3.6; }
-  :is(.gk-fill, .gk-region, .gk-sector).is-selected, .gk-sector.is-focus { fill: var(--a-100); }
+  /* focus = a soft halo only (where you are); selected = what you picked: thick accent stroke + hatched area */
+  .gk-ln.is-selected, .gk-arc.is-selected, .gk-square.is-selected { stroke: var(--a-700); stroke-width: 4.4; stroke-linecap: round; }
+  .gk-hatch-bg { fill: var(--a-50); }
+  .gk-hatch { stroke: var(--a-500); stroke-width: 1.6; }
   .gk-ln.is-ok, .gk-arc.is-ok, .gk-square.is-ok { stroke: var(--ok-600); stroke-width: 3.6; }
   :is(.gk-fill, .gk-region, .gk-sector).is-ok { fill: var(--ok-100); }
   .gk-ln.is-bad, .gk-arc.is-bad, .gk-square.is-bad { stroke: var(--bad-600); stroke-width: 3.6; }
   :is(.gk-fill, .gk-region, .gk-sector).is-bad { fill: var(--bad-50); }
   :is(.gk-ln, .gk-arc, .gk-square, .gk-sector, .gk-region, .gk-fill, .gk-dot, .gk-t).is-dim { opacity: .35; }
-  .gk-ln.is-bad, .gk-arc.is-bad, .gk-sector.is-bad, .gk-region.is-bad, .gk-fill.is-bad { animation: gk-shake 320ms cubic-bezier(.36, .07, .19, .97) 1; transform-box: fill-box; }
+  
   .gk-badge circle { stroke: #fff; stroke-width: 2; }
   .gk-badge path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   .gk-badge.is-ok circle { fill: var(--ok-600); }
   .gk-badge.is-bad circle { fill: var(--bad-600); }
   .gk-badge { animation: gk-pop 240ms cubic-bezier(.2, .8, .2, 1) 1; transform-box: fill-box; transform-origin: center; }
+  .gk-badge.is-bad > * { animation: gk-shake 320ms cubic-bezier(.36, .07, .19, .97) 240ms 1; }   /* the ✕ shakes, never the figure */
   .gk-pulse { animation: gk-pulse 500ms cubic-bezier(.2, .8, .2, 1) 1; transform-origin: 50% 50%; }
   @keyframes gk-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   @keyframes gk-pop { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
   @keyframes gk-pulse { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.025); } }
 
   /* ── read-outs: chips UNDER the stage ─────────────────────────────────── */
-  .gk-ro { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 2px; }
-  .gk-ro-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 11px 4px 9px; border-radius: var(--r-pill);
-    background: var(--surface, #fff); box-shadow: inset 0 0 0 1px var(--line); font-size: .9rem; font-weight: 600; color: var(--ink-2);
+  /* flat, quiet text (no border, no shadow, no pill): only real controls look tappable */
+  .gk-ro { display: grid; grid-template-columns: repeat(var(--gk-ro-cols, 3), max-content); justify-content: center; gap: 2px 18px; margin: 4px auto 2px; max-width: 288px; direction: ltr; }
+  .gk-ro-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 0; font-size: .86rem; font-weight: 600; color: var(--ink-2);
     font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
   .gk-ro-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a-600); flex: none; }
   .gk-ro-chip.is-ink .gk-ro-dot { background: var(--ink-2); }
@@ -159,4 +161,8 @@
 }
 @layer page {
   .gk-figstep-stage { margin-top: 12px; }
+}
+@layer page {
+  /* a geometry step never stretches across a desktop: figure + step + answers stay one readable column */
+  .srn:has(.gk-step), .gk-figstep-stage, .gk-step { max-width: 640px; margin-inline: auto; }
 }

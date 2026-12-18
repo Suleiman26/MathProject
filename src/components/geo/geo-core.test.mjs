@@ -7,9 +7,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   layout, textErrors, textBox, honestyIssues, interiorAngles, polyAngles, roundToSum, sqLen, shoelace2, gcd,
-  reflectPt, turnPt, transformPt, partsNear, circlePath, arcPath, rng, STAGE_W, STAGE_H, SIZE,
+  reflectPt, turnPt, transformPt, partsNear, circlePath, arcPath, rng, STAGE_W, STAGE_H, SIZE, badgeSpot, inPoly, bestH,
 } from './geo-core.js';
-import { FAMILIES, EQ_LONGEST, exprFig } from './geo-samples.js';
+import { FAMILIES, EQ_LONGEST, exprFig, evalExpr } from './geo-samples.js';
 import { checkMulti, checkSet, readValue, eqSolved } from './steps-core.js';
 
 const SEEDS = 300;
@@ -37,7 +37,7 @@ for (const id of Object.keys(EQ_LONGEST)) {
     const want = Object.values(EQ_LONGEST[id]).flat().filter((t) => /x/.test(t));
     for (let s = 1; s <= SEEDS; s++) {
       const fig = exprFig(id, rng(s * 104729 + id.length));
-      assert.deepEqual(honestyIssues(fig, { allow: fig.allow }).filter((m) => /looks right/.test(m)), [], `${id} seed ${s}`);
+      assert.deepEqual(honestyIssues(fig, { allow: fig.allow }), [], `${id} seed ${s}: every mark true, nothing suggested`);
       for (const H of STAGE_H) {
         const L = layout(fig, { H });
         assert.deepEqual(L.errors, [], `${id} seed ${s} H ${H}`);
@@ -46,6 +46,95 @@ for (const id of Object.keys(EQ_LONGEST)) {
     }
   });
 }
+
+test('equation fixtures: whole x, every expression a whole positive value, the drawing matches the values', () => {
+  const len = (P, a, b) => Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1]);
+  for (const id of Object.keys(EQ_LONGEST)) {
+    for (let s = 1; s <= 40; s++) {
+      const fig = exprFig(id, rng(s * 31 + id.length));
+      assert.ok(Number.isInteger(fig.x), `${id}: x is whole`);
+      const exprs = [...(fig.sides || []).filter((d) => d.expr || d.value).map((d) => ({ d, e: d.expr || d.value, side: true })),
+        ...(fig.angles || []).filter((a) => a.expr).map((a) => ({ d: a, e: a.expr }))];
+      for (const { e } of exprs) { const v = evalExpr(e, fig.x); assert.ok(Number.isInteger(v) && v > 0, `${id}: ${e} at x=${fig.x} is ${v}`); }
+      // lengths in proportion (sides with a value)
+      const sides = exprs.filter((q) => q.side);
+      if (sides.length > 1 && id !== 'qd-3-4-g') {
+        const k = len(fig.points, sides[0].d.a, sides[0].d.b) / evalExpr(sides[0].e, fig.x);
+        for (const q of sides) assert.ok(Math.abs(len(fig.points, q.d.a, q.d.b) / evalExpr(q.e, fig.x) - k) < k * 0.01, `${id}: ${q.e} drawn to scale`);
+      }
+      // angles drawn to their values
+      const P = fig.points;
+      for (const q of exprs.filter((x) => !x.side)) {
+        const a = q.d, u = [P[a.a][0] - P[a.v][0], P[a.a][1] - P[a.v][1]], w = [P[a.b][0] - P[a.v][0], P[a.b][1] - P[a.v][1]];
+        const deg = Math.acos((u[0] * w[0] + u[1] * w[1]) / Math.hypot(...u) / Math.hypot(...w)) * 180 / Math.PI;
+        assert.ok(Math.abs(deg - evalExpr(q.e, fig.x)) < 0.01, `${id}: ∢${a.v} drawn ${deg.toFixed(2)}° for ${q.e} = ${evalExpr(q.e, fig.x)}°`);
+      }
+    }
+  }
+  // the 360° / 180° ideas really sum
+  const q0 = EQ_LONGEST['qd-0-1-a'], k6 = EQ_LONGEST['qd-6-1-g'], t5 = EQ_LONGEST['qd-5-1-g'];
+  assert.equal(q0.angles.reduce((s, e) => s + evalExpr(e, q0.x[0]), 0), 360);
+  assert.equal(evalExpr(k6.angles[0], 10) + 2 * evalExpr(k6.angles[1], 10) + evalExpr(k6.angles[2], 10), 360);
+  assert.equal(evalExpr(t5.angles[0], 7) + evalExpr(t5.angles[1], 7), 180);
+});
+
+test('honesty both ways: marks that lie are caught (ticks, chevrons, right marks, equal arcs)', () => {
+  const P = { A: [0, 0], B: [7, 0], C: [2.4, 4.6] };          // AC ≈ 5.19, BC ≈ 6.5 (the K0a review case)
+  const tri = { points: P, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], sides: [{ a: 'A', b: 'C', ticks: 1 }, { a: 'B', b: 'C', ticks: 1 }] };
+  assert.ok(honestyIssues(tri).some((m) => /ticks say/.test(m)));
+  assert.ok(honestyIssues(tri, { allow: ['t', 'AC=BC'] }).some((m) => /ticks say/.test(m)), 'allow never excuses a lying mark');
+  const q = { points: { A: [0, 0], B: [6, 0], C: [5, 3], D: [1.2, 3.4] }, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], sides: [{ a: 'A', b: 'B', par: 1 }, { a: 'D', b: 'C', par: 1 }] };
+  assert.ok(honestyIssues(q).some((m) => /chevrons say/.test(m)));
+  const r = { points: { A: [0, 0], B: [6, 0], C: [0.4, 4] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], angles: [{ v: 'A', a: 'B', b: 'C', right: true }] };
+  assert.ok(honestyIssues(r).some((m) => /marked right but/.test(m)));
+  const e = { points: { A: [0, 0], B: [6, 0], C: [2, 4] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], angles: [{ v: 'A', a: 'B', b: 'C', arcs: 2 }, { v: 'B', a: 'C', b: 'A', arcs: 2 }] };
+  assert.ok(honestyIssues(e).some((m) => /arcs say/.test(m)));
+});
+
+test('a labelled angle split by a drawn line is an error (it would read as a half), the half itself is fine', () => {
+  const pts = { A: [0, 0], B: [6, 0], C: [5.2, 3.9], D: [1.2, 3.4] };
+  const whole = { points: pts, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], segs: [{ a: 'A', b: 'C', kind: 'helper' }], angles: [{ v: 'A', a: 'B', b: 'D', value: '70°' }] };
+  assert.ok(honestyIssues(whole).some((m) => /splits it/.test(m)));
+  const half = { ...whole, angles: [{ v: 'A', a: 'B', b: 'C', value: '37°' }] };
+  assert.ok(!honestyIssues(half).some((m) => /splits it/.test(m)));
+  for (const ask of [{ ask: true }, { expr: 'x' }]) assert.ok(honestyIssues({ ...whole, angles: [{ v: 'A', a: 'B', b: 'D', ...ask }] }).some((m) => /splits it/.test(m)));
+});
+
+test('angle texts sit nearest their own corner (never read as the neighbour\'s angle)', () => {
+  const figs = [...Object.values(FAMILIES).flatMap((g) => Array.from({ length: 60 }, (_, s) => g(rng(s * 13 + 5)))),
+    ...Object.keys(EQ_LONGEST).flatMap((id) => Array.from({ length: 30 }, (_, s) => exprFig(id, rng(s * 17 + 3))))];
+  for (const fig of figs) for (const H of STAGE_H.filter((h) => h >= bestH(fig))) {   // at the heights the kit draws it
+    const L = layout(fig, { H });
+    const owners = L.angles.filter((a) => a.spec.value || a.spec.expr || a.spec.ask);
+    for (const t of L.texts.filter((x) => x.kind !== 'letter' && owners.some((a) => a.id === x.for))) {
+      const own = owners.find((a) => a.id === t.for), d = (p) => Math.hypot(t.x - p[0], t.y - p[1]);
+      for (const o of owners) if (o.vn !== own.vn) assert.ok(d(own.v) < d(o.v), `"${t.text}" of ∢${own.vn} is nearer ∢${o.vn}`);
+    }
+  }
+});
+
+test('✓ / ✕ badges: beside their part, never on a line, mark, arc, point or text, off the figure when there is room', () => {
+  let outside = 0, all = 0;
+  for (const [name, gen] of Object.entries(FAMILIES)) for (let s = 1; s <= 60; s++) {
+    const fig = gen(rng(s * 101 + name.length));
+    for (const H of STAGE_H.filter((h) => h >= bestH(fig))) {
+      const L = layout(fig, { H });
+      const ids = [...L.angles.filter((a) => !a.spec.right).map((a) => a.id), ...L.lines.map((g) => g.id), ...L.polys.map((p) => p.id)];
+      for (const id of ids) {
+        const p = badgeSpot(L, id);
+        const fake = { ...L, texts: [...L.texts, { kind: 'badge', text: '✓', x: p[0], y: p[1], w: 20, h: 20 }] };
+        assert.deepEqual(textErrors(fake).filter((m) => /badge/.test(m) || /"✓"/.test(m)), [], `${name} seed ${s} H ${H}: badge of ${id}`);
+        all++; if (L.polys.every((pg) => !inPoly(p, pg.pts))) outside++;
+      }
+    }
+  }
+  assert.ok(outside / all > 0.9, `badges off the figure: ${outside}/${all}`);
+});
+
+test('stage height: flat figures take a lower stage, tall ones the full 288', () => {
+  assert.equal(bestH({ points: { A: [0, 0], B: [8, 0], C: [4, 1.5] } }), 200);
+  assert.equal(bestH({ points: { A: [0, 0], B: [3, 0], C: [1.5, 6] } }), 288);
+});
 
 test('text boxes: an expression is ≥ 3.5× as wide as a digit; sizes follow the locked tokens', () => {
   assert.ok(textBox('2x + 10°', SIZE.expr).w >= 3.5 * textBox('5', SIZE.value).w);
