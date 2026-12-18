@@ -71,6 +71,8 @@ import CrossZero from './CrossZero';
 import ZeroBreak from './ZeroBreak';
 import GrowShrink from './GrowShrink';
 import RootLine from './RootLine';
+import MatchExpr from './MatchExpr';
+import SortRoots from './SortRoots';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -146,6 +148,7 @@ const MORE3 = [
   { id: 'pr-3-6-e', label: 'ככל ש-x גדל', Comp: GrowShrink, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-7-g', label: 'שלוש אותיות', Comp: ThreeLetters, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-b', label: 'איפה השתבש?', Comp: WhereWrong, group: 'ז. ביטוי מעורב' },
+  { id: 'pr-3-7-d', label: 'התאמת ביטויים', Comp: MatchExpr, group: 'ז. ביטוי מעורב' },
 ];
 
 let lastType3 = null; // chapter 3: the chip chosen last, kept while the page is open
@@ -163,6 +166,7 @@ const MORE4 = [
   { id: 'pr-4-2-b', label: 'מה יצא מהשורש?', Comp: RootOut, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-2-g', label: 'מכניסים לשורש', Comp: IntoRoot, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-2-h', label: 'מפושט עד הסוף?', Comp: SimplestRoot, group: 'ב. פישוט שורשים' },
+  { id: 'pr-4-2-d', label: 'סדרו שורשים בלי מחשבון', Comp: SortRoots, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-3-a', label: 'שורש של סכום', Comp: RootSum, group: 'ג. פעולות עם שורשים' },
   { id: 'pr-4-3-b', label: 'מקדמים וריבוע', Comp: CoefRoots, group: 'ג. פעולות עם שורשים' },
   { id: 'pr-4-3-c', label: 'גדר לגינה ריבועית', Comp: GardenFence, group: 'ג. פעולות עם שורשים' },

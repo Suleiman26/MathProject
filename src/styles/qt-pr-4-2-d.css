@@ -1,0 +1,71 @@
+/* "סדרו שורשים בלי מחשבון" (qtypes pr-4-2-d): src/topics/powers-roots/SortRoots.jsx. Prefix prs-. Powers-roots page
+   only. The pile (a soft tray of four cards), the row of four places (LTR) with "<" between them, the small → big
+   line under it, the one-root forms under the cards once solved, the drag ghost and the feedback. Cards take
+   touch-action:none (a touch drag starts on them); everything else scrolls the page as usual. */
+@layer page {
+  html[data-page="powers-roots"] #root .prs :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="powers-roots"] #root .prs-pile { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; min-height: 76px; margin: 2px 0 16px; padding: 10px; border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 160ms ease, background-color 160ms ease; }
+  html[data-page="powers-roots"] #root .prs-pile.is-empty { min-height: 52px; }
+  html[data-page="powers-roots"] #root .prs-pile.is-over { background: var(--a-50); box-shadow: inset 0 0 0 2px var(--a-500); }
+  html[data-page="powers-roots"] #root .prs-none { font-size: .9rem; font-weight: 600; color: var(--ink-3); }
+
+  /* a card */
+  html[data-page="powers-roots"] #root .prs-chip { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 56px; min-width: 72px; padding: 6px 12px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--line-strong); box-shadow: 0 1px 0 rgba(28, 27, 25, .04), 0 2px 8px rgba(28, 27, 25, .06); font: inherit; font-size: 1.35rem; color: var(--ink); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--ease-out), border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease; }
+  @media (hover: hover) { html[data-page="powers-roots"] #root .prs-chip:not(:disabled) { cursor: grab; } html[data-page="powers-roots"] #root .prs-chip:not(:disabled):hover { border-color: var(--a-500); } }
+  html[data-page="powers-roots"] #root .prs-chip:focus-visible { outline: 3px solid var(--a-200); outline-offset: 2px; }
+  html[data-page="powers-roots"] #root .prs-chip:disabled { cursor: default; }
+  html[data-page="powers-roots"] #root .prs-chip.is-sel { border: 2px solid var(--a-600); background: var(--a-50); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(28, 27, 25, .12); }
+  html[data-page="powers-roots"] #root .prs-chip.is-lifted { opacity: .35; }
+
+  /* the row of places */
+  html[data-page="powers-roots"] #root .prs-board { padding: 12px 8px 8px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--line); }
+  html[data-page="powers-roots"] #root .prs-row { display: flex; align-items: flex-start; justify-content: center; gap: 4px; }
+  html[data-page="powers-roots"] #root .prs-place { flex: 1 1 0; min-width: 0; max-width: 128px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; border-radius: 14px; transition: background-color 160ms ease, box-shadow 160ms ease; }
+  html[data-page="powers-roots"] #root .prs-place .prs-chip { width: 100%; min-width: 0; padding-inline: 4px; }
+  html[data-page="powers-roots"] #root .prs-hole { all: unset; box-sizing: border-box; width: 100%; min-height: 56px; display: grid; place-items: center; border-radius: 14px; border: 2px dashed var(--line-strong); background: var(--surface-2); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: border-color 160ms ease, background-color 160ms ease; }
+  html[data-page="powers-roots"] #root .prs-hole:disabled { cursor: default; }
+  html[data-page="powers-roots"] #root .prs-hole:focus-visible { outline: 3px solid var(--a-200); outline-offset: 2px; }
+  html[data-page="powers-roots"] #root .prs-num { font-size: .95rem; font-weight: 700; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .prs-board.is-placing .prs-hole { border-color: var(--a-200); background: var(--surface); }
+  html[data-page="powers-roots"] #root .prs-board.is-placing .prs-num { color: var(--a-600); }
+  @media (hover: hover) { html[data-page="powers-roots"] #root .prs-board.is-placing .prs-hole:hover { border-color: var(--a-600); background: var(--a-50); } }
+  html[data-page="powers-roots"] #root .prs-place.is-over { background: var(--a-50); box-shadow: 0 0 0 2px var(--a-600); }
+  html[data-page="powers-roots"] #root .prs-place.is-over .prs-hole { border-color: var(--a-600); background: var(--surface); }
+  html[data-page="powers-roots"] #root .prs-lt { flex: none; align-self: flex-start; display: grid; place-items: center; width: 18px; height: 56px; font-size: 1.35rem; font-weight: 800; color: var(--ink-3); transition: color 160ms ease; }
+  html[data-page="powers-roots"] #root .prs-lt.is-bad { color: var(--bad-600); }
+  html[data-page="powers-roots"] #root .prs-lt.is-ok { color: var(--ok-600); }
+  html[data-page="powers-roots"] #root .prs-sq { text-align: center; font-size: 1rem; color: var(--ink-2); }
+  html[data-page="powers-roots"] #root .prs-step.done .prs-place .prs-chip { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); box-shadow: none; }
+
+  /* small → big */
+  html[data-page="powers-roots"] #root .prs-ends { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 0 4px; font-size: .85rem; font-weight: 700; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .prs-arrow { position: relative; flex: 1; height: 2px; background: var(--line-strong); border-radius: 2px; }
+  html[data-page="powers-roots"] #root .prs-arrow::after { content: ""; position: absolute; right: -1px; top: 50%; width: 8px; height: 8px; border-top: 2px solid var(--line-strong); border-right: 2px solid var(--line-strong); transform: translateY(-50%) rotate(45deg); }
+
+  /* the drag ghost: above the finger */
+  html[data-page="powers-roots"] #root .prs-ghost { position: fixed; z-index: 60; transform: translate(-50%, calc(-100% - 14px)); pointer-events: none; padding: 8px 16px; border-radius: 14px; background: var(--surface); border: 2px solid var(--a-600); box-shadow: 0 12px 28px rgba(28, 27, 25, .22); font-size: 1.35rem; color: var(--ink); white-space: nowrap; }
+  html[data-page="powers-roots"] #root .prs-step.is-dragging { user-select: none; -webkit-user-select: none; }
+
+  html[data-page="powers-roots"] #root .prs-why { margin-top: 8px; padding: 10px 14px; border-radius: 14px; background: var(--surface); border: 1.5px solid var(--bad-200); border-inline-start: 4px solid var(--bad-500); font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--ink); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .prs-why :is(.pk-glue, .nw-m) { white-space: normal; }
+  html[data-page="powers-roots"] #root .prs-why .nw-m { display: inline; }
+  html[data-page="powers-roots"] #root .prs-ln { margin: 0; }
+  html[data-page="powers-roots"] #root .prs-ln + .prs-ln { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+
+  @media (min-width: 640px) {
+    html[data-page="powers-roots"] #root .prs-why { max-width: 600px; margin-inline: auto; }
+    html[data-page="powers-roots"] #root :is(.prs-pile, .prs-board) { max-width: 600px; margin-inline: auto; }
+    html[data-page="powers-roots"] #root .prs-pile { margin-bottom: 18px; }
+    html[data-page="powers-roots"] #root .prs-board { padding: 16px 14px 10px; }
+    html[data-page="powers-roots"] #root .prs-row { gap: 8px; }
+    html[data-page="powers-roots"] #root .prs-lt { width: 24px; font-size: 1.7rem; }
+  }
+  @media (max-width: 380px) {
+    html[data-page="powers-roots"] #root .prs-chip { font-size: 1rem; }
+    html[data-page="powers-roots"] #root .prs-place .prs-chip { padding-inline: 2px; }
+    html[data-page="powers-roots"] #root .prs-board { padding: 4px 0 0; border: 0; background: none; }
+    html[data-page="powers-roots"] #root .prs-row { gap: 1px; }
+    html[data-page="powers-roots"] #root .prs-lt { width: 11px; font-size: 1.05rem; }
+    html[data-page="powers-roots"] #root .prs-sq { font-size: .88rem; }
+  }
+}
