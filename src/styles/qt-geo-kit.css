@@ -1,0 +1,162 @@
+/* The geometry kit (qtypes geometry plan v2 §3, K0a): stage, figure, read-outs, the new step kinds, the tab host.
+   Prefix gk-. LOCKED design tokens (plan §3 table) — existing tokens only; the accent is the topic's own --a-*.
+   Loaded by src/components/geo/* (triangles, quadrilaterals, pythagoras, /dev/geokit). Nothing here touches a class
+   an existing page uses, so pages without a geometry type look exactly as before. */
+@layer page {
+  /* ── stage: viewBox 288 wide, drawn at 288–400px, never below 1:1 ───────── */
+  .gk-stage {
+    --gk-w: clamp(288px, 100%, 400px);
+    position: relative; box-sizing: border-box; width: var(--gk-w);
+    margin: 10px calc((100% - var(--gk-w)) / 2) 4px;
+    background: #fff; border-radius: 16px; box-shadow: 0 0 0 1px var(--line);
+  }
+  .gk-fig { display: block; width: 100%; height: auto; overflow: visible; direction: ltr; user-select: none; -webkit-user-select: none; }
+  /* a 320px phone: the page's side padding shrinks while a stage is on screen, so the 288 stage fits inside its card */
+  @media (max-width: 359.98px) { .content:has(.gk-stage) { padding-inline: 10px; } }
+
+  .gk-grid { fill: var(--line-strong); }
+  .gk-fill { fill: transparent; transition: fill 160ms ease; }
+  .gk-region { fill: transparent; transition: fill 160ms ease; }
+
+  /* lines: main 2.4 ink · helper 1.6 ink-2 solid · extensions / outside: dashed 5 4 */
+  .gk-ln { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease, opacity 160ms ease; }
+  .gk-ln--main { stroke: var(--ink); stroke-width: 2.4; }
+  .gk-ln--helper { stroke: var(--ink-2); stroke-width: 1.6; }
+  .gk-ln--ext { stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .gk-ln.is-ask { stroke: var(--a-600); stroke-width: 3.6; }
+
+  /* marks: all accent 700, never green / red */
+  .gk-mark { fill: none; stroke: var(--a-700); stroke-linecap: round; stroke-linejoin: round; }
+  .gk-tick { stroke-width: 2.2; }
+  .gk-arc, .gk-square, .gk-chev { stroke-width: 1.8; }
+  .gk-sector { fill: transparent; stroke: none; transition: fill 160ms ease; }
+  .gk-sector.is-ask { fill: var(--a-100); }
+  .gk-dot { fill: var(--ink); }
+  .gk-prop { pointer-events: none; }
+
+  /* texts: a white halo keeps them clear of anything that passes near */
+  .gk-t { font-family: inherit; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+  .gk-t--letter { font-size: 15px; font-weight: 800; fill: var(--ink); }
+  .gk-t--value { font-size: 14px; font-weight: 700; fill: var(--ink-2); }
+  .gk-t--expr { font-size: 13px; font-weight: 700; fill: var(--ink-2); }
+  .gk-t--ask { font-size: 16px; font-weight: 800; fill: var(--a-700); }
+  .gk-t--note { font-size: 13px; font-weight: 600; fill: var(--ink-3); }
+
+  /* states: focus · selected · ok · bad · dim (never colour alone: ok / bad carry a badge) */
+  .gk-halo { fill: none; stroke: var(--a-600); stroke-opacity: .22; stroke-width: 13.6; stroke-linecap: round; }
+  .gk-ln.is-focus, .gk-arc.is-focus, .gk-square.is-focus { stroke: var(--a-600); stroke-width: 3.6; }
+  .gk-ln.is-selected { stroke: var(--a-600); stroke-width: 3.6; }
+  :is(.gk-fill, .gk-region, .gk-sector).is-selected, .gk-sector.is-focus { fill: var(--a-100); }
+  .gk-ln.is-ok, .gk-arc.is-ok, .gk-square.is-ok { stroke: var(--ok-600); stroke-width: 3.6; }
+  :is(.gk-fill, .gk-region, .gk-sector).is-ok { fill: var(--ok-100); }
+  .gk-ln.is-bad, .gk-arc.is-bad, .gk-square.is-bad { stroke: var(--bad-600); stroke-width: 3.6; }
+  :is(.gk-fill, .gk-region, .gk-sector).is-bad { fill: var(--bad-50); }
+  :is(.gk-ln, .gk-arc, .gk-square, .gk-sector, .gk-region, .gk-fill, .gk-dot, .gk-t).is-dim { opacity: .35; }
+  .gk-ln.is-bad, .gk-arc.is-bad, .gk-sector.is-bad, .gk-region.is-bad, .gk-fill.is-bad { animation: gk-shake 320ms cubic-bezier(.36, .07, .19, .97) 1; transform-box: fill-box; }
+  .gk-badge circle { stroke: #fff; stroke-width: 2; }
+  .gk-badge path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .gk-badge.is-ok circle { fill: var(--ok-600); }
+  .gk-badge.is-bad circle { fill: var(--bad-600); }
+  .gk-badge { animation: gk-pop 240ms cubic-bezier(.2, .8, .2, 1) 1; transform-box: fill-box; transform-origin: center; }
+  .gk-pulse { animation: gk-pulse 500ms cubic-bezier(.2, .8, .2, 1) 1; transform-origin: 50% 50%; }
+  @keyframes gk-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+  @keyframes gk-pop { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+  @keyframes gk-pulse { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.025); } }
+
+  /* ── read-outs: chips UNDER the stage ─────────────────────────────────── */
+  .gk-ro { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 2px; }
+  .gk-ro-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 11px 4px 9px; border-radius: var(--r-pill);
+    background: var(--surface, #fff); box-shadow: inset 0 0 0 1px var(--line); font-size: .9rem; font-weight: 600; color: var(--ink-2);
+    font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+  .gk-ro-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a-600); flex: none; }
+  .gk-ro-chip.is-ink .gk-ro-dot { background: var(--ink-2); }
+  .gk-ro-chip.is-ok .gk-ro-dot { background: var(--ok-600); }
+  .gk-ro-chip.is-bad .gk-ro-dot { background: var(--bad-600); }
+  .gk-ro-name { color: var(--ink); font-weight: 800; }
+  .gk-ro-eq { color: var(--ink-3); }
+  .gk-ro-val { display: inline-block; min-width: 4ch; text-align: left; color: var(--ink); font-weight: 700; }
+  .gk-ro-badge { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-inline-start: 2px; border-radius: 50%; font-weight: 800; font-size: .85rem; }
+  .gk-ro-badge.is-same { background: var(--a-100); color: var(--a-800); }
+  .gk-ro-badge.is-diff { background: var(--surface-3, #f2f1ee); color: var(--ink-2); }
+
+  /* ── the step kinds ───────────────────────────────────────────────────── */
+  .gk-step-label { }
+  .gk-ask { margin: 2px 0 8px; font-size: var(--q-ask, 1.1rem); font-weight: 600; color: var(--ink); line-height: 1.55; text-wrap: pretty; }
+  .gk-go { display: grid; gap: 8px; margin-top: 12px; }
+  .gk-go.has-show { grid-template-columns: 2fr 1fr; }
+  .gk-check, .gk-show { min-height: 48px; width: 100%; margin: 0; font-size: 1.02rem; }
+  .gk-fb { margin-top: 10px; font-size: .95rem; }
+  .gk-warn { margin-top: 10px; }
+  .gk-why { margin: 10px 0 0; color: var(--ink-2); line-height: 1.6; }
+
+  .gk-opts { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }
+  @media (min-width: 560px) { .gk-opts { grid-template-columns: 1fr 1fr; } }
+  .gk-opt { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border: 0; border-radius: 14px; text-align: start;
+    background: var(--surface, #fff); box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 600;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease; }
+  .gk-opt:focus-visible { outline: 2px solid var(--a-600); outline-offset: 2px; }
+  .gk-box { flex: none; width: 22px; height: 22px; border-radius: 7px; box-shadow: inset 0 0 0 2px var(--line-strong); background: #fff center / 14px no-repeat; transition: background-color 160ms ease, box-shadow 160ms ease; }
+  .gk-opt.is-on { background: var(--a-50); box-shadow: inset 0 0 0 2px var(--a-600); }
+  .gk-opt.is-on .gk-box { background-color: var(--a-600); box-shadow: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.4l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .gk-opt.is-bad { background: var(--bad-50); box-shadow: inset 0 0 0 2px var(--bad-500); animation: gk-shake 320ms cubic-bezier(.36, .07, .19, .97) 1; }
+  .gk-opt.is-bad .gk-box { background-color: var(--bad-600); box-shadow: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 4l6 6M10 4l-6 6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .gk-opt.is-ok, .gk-opt.is-reveal { background: var(--ok-50); box-shadow: inset 0 0 0 2px var(--ok-500); }
+  .gk-opt.is-ok .gk-box, .gk-opt.is-reveal .gk-box { background-color: var(--ok-600); box-shadow: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.4l2.6 2.6L11 4.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .gk-opt.is-reveal { box-shadow: inset 0 0 0 2px var(--ok-500), 0 0 0 3px rgb(34 197 94 / .15); }
+  .gk-opt.is-off { opacity: .45; }
+  .gk-opt:disabled { cursor: default; }
+  .gk-opt-fig { flex: none; width: 64px; }
+  .gk-opt-t { flex: 1; min-width: 0; line-height: 1.45; }
+  @media (hover: hover) and (pointer: fine) { .gk-opt:not(:disabled):not(.is-on):hover { background: var(--a-50); } }
+
+  .gk-set { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
+  .gk-chip { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 6px 0 14px; border-radius: var(--r-pill);
+    background: var(--a-50); box-shadow: inset 0 0 0 1.5px var(--a-300); font-size: 1.1rem; font-weight: 700; color: var(--a-900); font-variant-numeric: tabular-nums; }
+  .gk-chip.is-bad { background: var(--bad-50); box-shadow: inset 0 0 0 2px var(--bad-500); color: var(--bad-800); animation: gk-shake 320ms cubic-bezier(.36, .07, .19, .97) 1; }
+  .gk-chip.is-ok { background: var(--ok-50); box-shadow: inset 0 0 0 2px var(--ok-500); color: var(--ok-800); padding-inline-end: 14px; }
+  .gk-chip-x { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+  .gk-chip-x:focus-visible { outline: 2px solid var(--a-600); }
+  .gk-set-in { display: inline-flex; align-items: center; gap: 6px; }
+  .gk-in { width: 84px; height: 48px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: #fff; color: var(--ink);
+    font: inherit; font-size: 1.2rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+  .gk-in:focus { outline: none; border-color: var(--a-600); box-shadow: var(--ring); }
+  .gk-unit { color: var(--ink-3); font-weight: 700; margin-inline-start: -4px; }
+  .gk-add { min-height: 48px; padding-inline: 16px; margin: 0; }
+
+  .gk-eqpick { display: grid; gap: 8px; margin-top: 6px; }
+  .gk-eq { min-height: 48px; padding: 8px 14px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line-strong);
+    font: inherit; font-size: 1.12rem; font-weight: 700; color: var(--ink); direction: ltr; unicode-bidi: isolate; cursor: pointer; }
+  .gk-eq.is-on { background: var(--a-50); box-shadow: inset 0 0 0 2px var(--a-600); }
+  .gk-eq.is-bad { background: var(--bad-50); box-shadow: inset 0 0 0 2px var(--bad-500); animation: gk-shake 320ms cubic-bezier(.36, .07, .19, .97) 1; }
+  .gk-eq.is-ok { background: var(--ok-50); box-shadow: inset 0 0 0 2px var(--ok-500); }
+  .gk-eq:disabled:not(.is-ok) { opacity: .45; }
+  .gk-eqbox { margin-top: 10px; }
+  .gk-solved { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 0; font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+  .gk-tick { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ok-600); color: #fff; font-size: .8rem; }
+  .gk-step :is(.nw-m, .nw-v) { color: inherit !important; }
+
+  /* ── the tab host: "תרגול · תרגול נוסף" ─────────────────────────────── */
+  .content.gk-host { margin-bottom: -6px; padding-bottom: 0; }
+  .gk-host-row { margin-bottom: 4px; }
+  .gk-host-btn { min-height: 44px; }
+  .sub-tab-btn.gk-on { background: var(--a-600); border-color: var(--a-600); color: #fff; font-weight: 600; box-shadow: var(--sh-accent); }
+  .content.gk-host-panel { margin-top: 0; }
+  /* a tab inside a card (quadrilaterals SubChapters): the type's cards lie flat in it, no card in a card */
+  .card .gk-more :is(.card, .banner) { padding-inline: 0; border: 0; box-shadow: none; background: transparent; }
+
+  /* the loading frame of a lazy type */
+  .gk-skel { display: grid; gap: 12px; min-height: 260px; align-content: start; }
+  .gk-skel span { display: block; border-radius: 10px; background: linear-gradient(90deg, var(--surface-3, #f2f1ee) 0 40%, #fff 50%, var(--surface-3, #f2f1ee) 60% 100%) 0 0 / 300% 100%; animation: gk-skel 1.2s linear infinite; }
+  .gk-skel-line { height: 18px; width: 70%; }
+  .gk-skel-line.is-short { width: 40%; }
+  .gk-skel-stage { height: 200px; }
+  @keyframes gk-skel { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gk-ln, .gk-fill, .gk-region, .gk-sector, .gk-opt, .gk-box { transition: none; }
+    .gk-ln.is-bad, .gk-arc.is-bad, .gk-sector.is-bad, .gk-region.is-bad, .gk-fill.is-bad, .gk-badge, .gk-pulse, .gk-opt.is-bad, .gk-chip.is-bad, .gk-eq.is-bad, .gk-skel span { animation: none; }
+  }
+}
+@layer page {
+  .gk-figstep-stage { margin-top: 12px; }
+}

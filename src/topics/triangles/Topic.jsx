@@ -16,6 +16,8 @@ import CongruencePractice from './Congruence';
 import { checkAngleEquation, equationTerms } from './eq-tool';
 // Every "solve the equation" step uses the site's one equation tool (EqBox, Abed + Sulaiman 2026-12-07).
 import EqBox from '@/components/eqbox/EqBox';
+import { GeoHost, MoreBtn, MorePanel } from '@/components/geo/GeoHost';
+import { TRI_MORE } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useCallback,useRef,useMemo}=React;
@@ -935,9 +937,10 @@ function ChRightAngle(){
     <div className="content" style={{marginBottom:-14}}>
       <div className="sub-tabs">
         {labels.map((l,i)=><button key={i} className={`sub-tab-btn ${part===i?'active':''}`} onClick={()=>setPart(i)}>{l}</button>)}
+        <MoreBtn list={TRI_MORE['ישר זווית']} on={part===3} pick={()=>setPart(3)}/>
       </div>
     </div>
-    <ChRightExercise key={subs[part]} forceSub={subs[part]}/>
+    {part===3?<MorePanel key="more" list={TRI_MORE['ישר זווית']}/>:<ChRightExercise key={subs[part]} forceSub={subs[part]}/>}
   </div>;
 }
 
@@ -1175,9 +1178,10 @@ function ChIsoBasics(){
     <div className="content" style={{marginBottom:-14}}>
       <div className="sub-tabs">
         {labels.map((l,i)=><button key={i} className={`sub-tab-btn ${part===i?'active':''}`} onClick={()=>setPart(i)}>{l}</button>)}
+        <MoreBtn list={TRI_MORE['הגדרות ותכונות']} on={part===3} pick={()=>setPart(3)}/>
       </div>
     </div>
-    <IsoBasicsExercise key={subs[part]} forceSub={subs[part]}/>
+    {part===3?<MorePanel key="more" list={TRI_MORE['הגדרות ותכונות']}/>:<IsoBasicsExercise key={subs[part]} forceSub={subs[part]}/>}
   </div>;
 }
 
@@ -1555,9 +1559,10 @@ function ChIsoHeightTab(){
     <div className="content" style={{marginBottom:-14}}>
       <div className="sub-tabs">
         {labels.map((l,i)=><button key={i} className={`sub-tab-btn ${part===i?'active':''}`} onClick={()=>setPart(i)}>{l}</button>)}
+        <MoreBtn list={TRI_MORE['הגובה לבסיס']} on={part===4} pick={()=>setPart(4)}/>
       </div>
     </div>
-    <IsoHeightExercise key={subs[part]} forceSub={subs[part]}/>
+    {part===4?<MorePanel key="more" list={TRI_MORE['הגובה לבסיס']}/>:<IsoHeightExercise key={subs[part]} forceSub={subs[part]}/>}
   </div>;
 }
 
@@ -1711,7 +1716,7 @@ function ChSpecialTriangles(){
         {labels.map((l,i)=><button key={i} className={`sub-tab-btn ${part===i?'active':''}`} onClick={()=>setPart(i)}>{l}</button>)}
       </div>
     </div>
-    {part===0?<ChRightAngle key="right"/>:part===1?<ChIsosceles key="iso"/>:<ChEquilateral key="equi"/>}
+    {part===0?<ChRightAngle key="right"/>:part===1?<ChIsosceles key="iso"/>:<GeoHost key="equi" Base={ChEquilateral} list={TRI_MORE['שווה צלעות']}/>}
   </div>;
 }
 
@@ -2117,7 +2122,7 @@ function App(){
         {chs.map((c,i)=><button key={i} className={`ch-btn ${ch===i?'active':''}`} onClick={()=>setCh(i)}>{c.name}</button>)}
       </div>
     </div>
-    <Comp key={ch}/>
+    <GeoHost key={ch} Base={Comp} list={TRI_MORE[chs[ch].name]}/>
   </>;
 }
 

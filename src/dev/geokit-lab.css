@@ -1,0 +1,49 @@
+/* /dev/geokit approval sheet only (src/dev/GeoKitLab.jsx, GeoKitDemo.jsx). Prefixes gkl-, gkd-. */
+body:has(.gkl) { margin: 0; background: var(--surface-2, #faf9f7); }
+.gkl { --gkl-pad: 16px; max-width: 1200px; margin: 0 auto; padding: 20px var(--gkl-pad) 80px; color: var(--ink); font-family: inherit; }
+.gkl-hero { padding: 18px 2px 8px; }
+.gkl-kicker { display: inline-block; margin: 0 0 10px; padding: 5px 12px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-size: .8rem; font-weight: 700; }
+.gkl-h1 { margin: 0 0 10px; font-size: clamp(1.45rem, 5.4vw, 2.5rem); line-height: 1.15; font-weight: 800; text-wrap: balance; }
+.gkl-lead { margin: 0; max-width: 60ch; color: var(--ink-2); font-size: 1.02rem; line-height: 1.65; text-wrap: pretty; }
+.gkl-sec { margin: 28px 0 0; }
+.gkl-h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 1.18rem; font-weight: 800; line-height: 1.3; }
+.gkl-n { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--a-600); color: #fff; font-size: .9rem; font-weight: 800; }
+.gkl-sub { margin: 0 0 6px; color: var(--ink-2); line-height: 1.6; max-width: 70ch; text-wrap: pretty; }
+.gkl-m { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.gkl-grid { display: grid; grid-template-columns: 1fr; gap: 6px 18px; }
+.gkl-tile { margin: 0; min-width: 0; }
+.gkl-tile figcaption { margin: 4px 0 8px; text-align: center; font-size: .9rem; font-weight: 600; color: var(--ink-2); }
+.gkl-id { display: inline-block; margin-inline-start: 4px; color: var(--ink-3); font-weight: 500; font-size: .8rem; direction: ltr; }
+.gkl-two { display: grid; grid-template-columns: 1fr; gap: 8px 32px; }
+.gkl-topic { margin: 16px 0 0; padding: 14px 0 4px; border-top: 1px dashed var(--line-strong); }
+.gkl-tname { margin: 8px 0 6px; font-weight: 700; font-size: .92rem; color: var(--a-800); }
+.gkl-frame { padding: 12px 0 4px; border-radius: 18px; background: var(--surface-2, #faf9f7); box-shadow: inset 0 0 0 1px var(--line); }
+@layer legacy { .gkl .content { padding: 0 16px; margin: 0; } }   /* like a topic page's own .content (the kit's page layer wins) */
+.gkl .content.gk-host { margin-bottom: 0; }
+.gkl .sub-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 12px; }
+.gkl .sub-tab-btn, .gkl .sub-tab { padding: 8px 14px; min-height: 44px; font-size: .92rem; cursor: pointer; }
+.gkl-base { margin: 0 12px 12px; }
+.gkl-note { margin: 0; color: var(--ink-3); }
+.gkl-live { max-width: 640px; }
+.gkl-story { margin: 0 0 4px; line-height: 1.65; color: var(--ink); font-weight: 500; }
+.gkl-rec { grid-column: 1 / -1; margin: 12px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--a-50); color: var(--a-900); line-height: 1.6; }
+.gkl-tokens { margin: 6px 0 0; padding-inline-start: 18px; color: var(--ink-2); line-height: 1.8; }
+.gkd-head { margin: 0 0 4px; color: var(--ink-2); }
+.gkd-parts { display: flex; justify-content: center; gap: 8px; margin: 10px 0 0; }
+.gkd-part { min-width: 64px; min-height: 44px; border: 0; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line-strong); font: inherit; font-size: 1.05rem; font-weight: 800; color: var(--ink); cursor: pointer; }
+.gkd-part.is-on { background: var(--a-50); box-shadow: inset 0 0 0 2px var(--a-600); color: var(--a-800); }
+.gkd-part:disabled { cursor: default; }
+@media (min-width: 700px) {
+  .gkl { --gkl-pad: 28px; }
+  .gkl-sec { padding: 24px 26px 22px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--line), var(--sh-2); }
+  .gkl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gkl-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gkl-frame { background: var(--surface-2, #faf9f7); }
+}
+@media (min-width: 1000px) {
+  .gkl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 359.98px) {
+  .gkl { --gkl-pad: 10px; }
+  .gkl-frame { margin-inline: -10px; border-radius: 0; }
+}

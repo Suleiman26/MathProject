@@ -1,0 +1,261 @@
+'use client';
+/* The geometry kit's new step kinds (qtypes geometry plan v2 §3, K0a). Each one is a StepRun "own" step
+   (src/topics/statistics/more-run.jsx: { kind:'own', Comp, props }): it renders its own .step-card with a FIXED
+   .step-label (it names every stats row) and calls onEnd('done' | 'shown') once.
+     MultiStep  tick several, one "בדיקה" (tri-4-1-c, qd-6-2-c, tri-3-8-e, tri-3-10-f)
+                props: label, ask, opts [{ key, text, fig? }], right [keys], why?
+     SetStep    type ALL the values, in any order, one chip each (tri-2-1-c)   props: label, ask, right [numbers], unit
+     EqStep     pick the equation, then solve it in the shared EqBox (the EQ ideas)
+                props: label, ask, pick? { opts [equations], right }, equation, answer, letter
+     FigStep    a figure task in a step card (TF / SL / DR / GR / PC from K0b on)
+                props: label, ask, init, stage(state) → the figure, render(state) → the controls, check(value) →
+                { ok, msg, empty? }, answer; state = { value, set, locked, shown, bad, ok }.
+                The figure is drawn ABOVE the step card, never inside it: a 288 stage cannot fit inside a card AND a
+                step card on a 320px phone (it would cover the step card's border); at card level it bleeds into the
+                card's padding and stays 1:1.
+   Shared rules: one full-width 48px "בדיקה"; a wrong check = ONE new short `fb err` line (small: the stats trap) and the
+   wrong parts turn bad (never colour alone: ✕); after 3 wrong checks "הצגת התשובה" (nothing counted); right = the card
+   turns .done (one ok row). Double taps: a window capture-phase listener (mp-runtime listens on the document in the
+   capture phase, so stopPropagation in onClick is too late) drops "בדיקה" again within 400ms with the same answer, and
+   "הצגת התשובה" for 400ms after it appears; held Enter (e.repeat) = one check. Styles: src/styles/qt-geo-kit.css. */
+import React, { useEffect, useRef, useState } from 'react';
+import '@/styles/qt-geo-kit.css';
+import EqBox from '@/components/eqbox/EqBox';
+import { Glued, fine, now, AGAIN_MS, bringUp } from '../../topics/statistics/more-ui';
+import { checkMulti, checkSet, readValue, eqSolved } from './steps-core';
+
+export const STEP_TEXT = { check: 'בדיקה', show: 'הצגת התשובה', add: 'הוספה' };
+
+/* the check / show machinery every kind shares */
+function useCheck(snapshot) {
+  const wrap = useRef(null);
+  const again = useRef(null);
+  const showAt = useRef(-1e9);
+  const live = useRef('');
+  live.current = snapshot;
+  useEffect(() => {
+    const guard = (e) => {
+      const t = e.target && e.target.closest && e.target.closest('.gk-check, .gk-show');
+      if (!t || !wrap.current || !wrap.current.contains(t)) return;
+      const n = now();
+      const g = again.current;
+      const block = t.classList.contains('gk-check') ? !!g && n - g.at < AGAIN_MS && g.v === live.current : n - showAt.current < AGAIN_MS;
+      if (block) { e.stopPropagation(); e.preventDefault(); }
+    };
+    window.addEventListener('click', guard, true);
+    return () => window.removeEventListener('click', guard, true);
+  }, []);
+  const same = () => { const g = again.current; return !!g && now() - g.at < AGAIN_MS && g.v === live.current; };
+  const wrongAt = (tries) => { again.current = { at: now(), v: live.current }; if (tries + 1 === 3) showAt.current = now(); };
+  const showBlocked = () => now() - showAt.current < AGAIN_MS;
+  return { wrap, same, wrongAt, showBlocked };
+}
+
+function Shell({ label, ask, status, wrap, children, cls = '' }) {
+  return (
+    <div className={`step-card gk-step${status === 'done' ? ' done' : ''}${status === 'shown' ? ' gk-was-shown' : ''} ${cls}`} ref={wrap}>
+      <div className="step-label gk-step-label">{label}</div>
+      {ask && <p className="gk-ask"><Glued text={ask} /></p>}
+      {children}
+    </div>
+  );
+}
+
+function Go({ tries, open, onCheck, onShow, kpOk = true }) {
+  if (!open) return null;
+  return (
+    <div className={`gk-go${tries >= 3 ? ' has-show' : ''}`}>
+      <button type="button" className="btn bp gk-check" data-kp-ok={kpOk ? '' : undefined} onClick={onCheck}>{STEP_TEXT.check}</button>
+      {tries >= 3 && <button type="button" className="btn gk-show" onClick={onShow}>{STEP_TEXT.show}</button>}
+    </div>
+  );
+}
+
+function Fb({ msg }) {
+  const ref = useRef(null);
+  useEffect(() => { if (msg) { const t = setTimeout(() => bringUp(ref.current), 160); return () => clearTimeout(t); } return undefined; }, [msg]);
+  if (!msg) return null;
+  return <div key={msg.seq} ref={ref} className="fb err gk-fb"><Glued text={msg.text} /></div>;
+}
+
+/* ── MultiStep ───────────────────────────────────────────────────────────── */
+export function MultiStep({ label, ask, opts, right, why, onEnd }) {
+  const [picked, setPicked] = useState([]);
+  const [bad, setBad] = useState([]);
+  const [tries, setTries] = useState(0);
+  const [msg, setMsg] = useState(null);
+  const [status, setStatus] = useState('open');
+  const seq = useRef(0);
+  const { wrap, same, wrongAt, showBlocked } = useCheck(picked.slice().sort().join('|'));
+  const open = status === 'open';
+  const toggle = (k) => { if (!open) return; setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k])); setBad((b) => b.filter((x) => x !== k)); };
+  function verify() {
+    if (!open || same()) return;
+    if (!picked.length) { setMsg({ seq: ++seq.current, text: 'סמנו לפחות תשובה אחת' }); return; }
+    const r = checkMulti(picked, right);
+    if (r.ok) { setMsg(null); setBad([]); setStatus('done'); onEnd('done'); return; }
+    wrongAt(tries); setTries((n) => n + 1); setBad(r.wrong);
+    setMsg({ seq: ++seq.current, text: r.wrong.length ? (r.wrong.length === 1 ? 'אחד הסימונים לא נכון' : 'יש סימונים לא נכונים') : 'חסר עוד סימון' });
+  }
+  function show() { if (!open || showBlocked()) return; setMsg(null); setStatus('shown'); onEnd('shown'); }
+  return (
+    <Shell label={label} ask={ask} status={status} wrap={wrap}>
+      <div className={`gk-opts${opts.some((o) => o.fig) ? ' has-fig' : ''}`} role="group" aria-label={label}>
+        {opts.map((o) => {
+          const on = picked.includes(o.key), isR = right.includes(o.key);
+          const st = status === 'done' ? (on ? ' is-ok' : '') : status === 'shown' ? (isR ? ' is-reveal' : ' is-off') : bad.includes(o.key) ? ' is-bad' : '';
+          return (
+            <button key={o.key} type="button" className={`gk-opt${on ? ' is-on' : ''}${st}`} aria-pressed={on} disabled={!open} onClick={() => toggle(o.key)}>
+              <span className="gk-box" aria-hidden="true" />
+              {o.fig && <span className="gk-opt-fig">{o.fig}</span>}
+              <span className="gk-opt-t"><Glued text={o.text} /></span>
+            </button>
+          );
+        })}
+      </div>
+      <Go tries={tries} open={open} onCheck={verify} onShow={show} kpOk={false} />
+      {open && <Fb msg={msg} />}
+      {status === 'done' && why && <p className="gk-why"><Glued text={why} /></p>}
+    </Shell>
+  );
+}
+
+/* ── SetStep ─────────────────────────────────────────────────────────────── */
+export function SetStep({ label, ask, right, unit = '', onEnd }) {
+  const [chips, setChips] = useState([]);
+  const [box, setBox] = useState('');
+  const [bad, setBad] = useState([]);
+  const [tries, setTries] = useState(0);
+  const [msg, setMsg] = useState(null);
+  const [status, setStatus] = useState('open');
+  const seq = useRef(0);
+  const inp = useRef(null);
+  const { wrap, same, wrongAt, showBlocked } = useCheck(chips.join('|'));
+  const open = status === 'open';
+  function add() {
+    if (!open) return;
+    const t = box.trim();
+    if (!t) { if (chips.length) verify(); return; }
+    if (!readValue(t)) { setMsg({ seq: ++seq.current, text: 'כתבו מספר', warn: true }); return; }
+    if (chips.length >= 6) return;
+    setChips((c) => [...c, t.replace(/°$/, '')]); setBox(''); setMsg(null);
+    if (fine() && inp.current) inp.current.focus({ preventScroll: true });
+  }
+  const drop = (i) => { if (!open) return; setChips((c) => c.filter((_, k) => k !== i)); setBad([]); };
+  function verify() {
+    if (!open || same()) return;
+    const all = box.trim() && readValue(box) ? [...chips, box.trim().replace(/°$/, '')] : chips;
+    if (all !== chips) { setChips(all); setBox(''); }
+    if (!all.length) { setMsg(null); return; }
+    const r = checkSet(all, right);
+    if (r.ok) { setMsg(null); setBad([]); setStatus('done'); onEnd('done'); return; }
+    wrongAt(tries); setTries((n) => n + 1); setBad([...r.extra, ...r.dup]);
+    const text = r.extra.length ? 'יש ערך שלא מתאים' : r.dup.length ? 'אותו ערך מופיע פעמיים' : r.missed === 1 ? 'חסר עוד ערך אחד' : `חסרים עוד ${r.missed} ערכים`;
+    setMsg({ seq: ++seq.current, text });
+  }
+  function show() { if (!open || showBlocked()) return; setMsg(null); setStatus('shown'); onEnd('shown'); }
+  return (
+    <Shell label={label} ask={ask} status={status} wrap={wrap}>
+      <div className="gk-set" dir="ltr">
+        {(open ? chips : status === 'done' ? chips : right.map(String)).map((c, i) => (
+          <span key={`${c}-${i}`} className={`gk-chip${bad.includes(i) && open ? ' is-bad' : ''}${status === 'done' ? ' is-ok' : ''}`}>
+            <span className="gk-chip-v">{c}{unit}</span>
+            {open && <button type="button" className="gk-chip-x" aria-label={`הסרת ${c}`} onClick={() => drop(i)}>×</button>}
+          </span>
+        ))}
+        {open && (
+          <span className="gk-set-in" data-kp-scope="">
+            <input
+              ref={inp} type="text" dir="ltr" inputMode="decimal" autoComplete="off" className="gk-in" value={box} maxLength={7}
+              aria-label="ערך" data-kp-mode="num" onChange={(e) => setBox(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) add(); } }}
+            />
+            {unit && <span className="gk-unit">{unit}</span>}
+            <button type="button" className="btn gk-add" data-kp-ok="" onClick={add}>{STEP_TEXT.add}</button>
+          </span>
+        )}
+      </div>
+      <Go tries={tries} open={open} onCheck={verify} onShow={show} kpOk={false} />
+      {open && msg && (msg.warn ? <div key={msg.seq} className="feedback-warn gk-warn">{msg.text}</div> : <Fb msg={msg} />)}
+    </Shell>
+  );
+}
+
+/* ── EqStep ──────────────────────────────────────────────────────────────── */
+export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solvedText, onEnd }) {
+  const [phase, setPhase] = useState(pick ? 'pick' : 'solve');
+  const [said, setSaid] = useState(null);
+  const [tries, setTries] = useState(0);
+  const [msg, setMsg] = useState(null);
+  const [status, setStatus] = useState('open');
+  const firstTry = useRef(true);
+  const seq = useRef(0);
+  const { wrap, same, wrongAt, showBlocked } = useCheck(`${phase}:${said}`);
+  function verify() {
+    if (phase !== 'pick' || !said || same()) return;
+    if (said === pick.right) { setMsg(null); setPhase('solve'); return; }
+    firstTry.current = false;
+    wrongAt(tries); setTries((n) => n + 1);
+    setMsg({ seq: ++seq.current, text: 'המשוואה הזאת לא מתאימה לנתונים' });
+  }
+  function show() { if (phase !== 'pick' || showBlocked()) return; firstTry.current = false; setSaid(pick.right); setMsg(null); setPhase('solve'); }
+  function solved(r) {
+    if (status !== 'open' || !eqSolved(r, answer)) return;
+    const st = firstTry.current ? 'done' : 'shown';
+    setStatus(st); onEnd(st);
+  }
+  return (
+    <Shell label={label} ask={ask} status={status} wrap={wrap} cls="gk-eqstep">
+      {pick && (
+        <div className="gk-eqpick" role="group" aria-label="בחרו משוואה">
+          {pick.opts.map((o) => (
+            <button
+              key={o} type="button" dir="ltr" aria-pressed={said === o} disabled={phase !== 'pick'}
+              className={`gk-eq${said === o ? ' is-on' : ''}${phase !== 'pick' && o === pick.right ? ' is-ok' : ''}${phase === 'pick' && msg && said === o ? ' is-bad' : ''}`}
+              onClick={() => { setSaid(o); setMsg(null); }}
+            >{o}</button>
+          ))}
+        </div>
+      )}
+      {phase === 'pick' && <Go tries={tries} open onCheck={verify} onShow={show} kpOk={false} />}
+      {phase === 'pick' && <Fb msg={msg} />}
+      {phase === 'solve' && status === 'open' && (
+        <div className="gk-eqbox"><EqBox key={equation} equation={equation} bare tone="topic" showDone={false} chips={[letter]} onSolved={solved} /></div>
+      )}
+      {status !== 'open' && <p className="gk-solved" dir="rtl"><span className="gk-tick" aria-hidden="true">✓</span><Glued text={solvedText || `[[${letter} = ${answer}]]`} /></p>}
+    </Shell>
+  );
+}
+
+/* ── FigStep ─────────────────────────────────────────────────────────────── */
+export function FigStep({ label, ask, init = null, stage, render, check, answer, onEnd }) {
+  const [value, setValue] = useState(init);
+  const [tries, setTries] = useState(0);
+  const [msg, setMsg] = useState(null);
+  const [status, setStatus] = useState('open');
+  const [bad, setBad] = useState(false);
+  const seq = useRef(0);
+  const { wrap, same, wrongAt, showBlocked } = useCheck(JSON.stringify(value));
+  const open = status === 'open';
+  const set = (v) => { if (!open) return; setValue(v); setBad(false); };
+  function verify() {
+    if (!open || same()) return;
+    const r = check(value);
+    if (r.empty) { setMsg(r.note ? { seq: ++seq.current, text: r.note, warn: true } : null); return; }
+    if (r.ok) { setMsg(null); setBad(false); setStatus('done'); onEnd('done'); return; }
+    wrongAt(tries); setTries((n) => n + 1); setBad(true);
+    setMsg({ seq: ++seq.current, text: r.msg || 'לא נכון, נסו שוב' });
+  }
+  function show() { if (!open || showBlocked()) return; setMsg(null); setValue(answer); setBad(false); setStatus('shown'); onEnd('shown'); }
+  const state = { value, set, locked: !open, shown: status === 'shown', bad, ok: status === 'done' };
+  return (
+    <>
+    {stage && <div className="gk-figstep-stage">{stage(state)}</div>}
+    <Shell label={label} ask={ask} status={status} wrap={wrap} cls="gk-figstep">
+      {render && render(state)}
+      <Go tries={tries} open={open} onCheck={verify} onShow={show} kpOk={false} />
+      {open && msg && (msg.warn ? <div key={msg.seq} className="feedback-warn gk-warn">{msg.text}</div> : <Fb msg={msg} />)}
+    </Shell>
+    </>
+  );
+}

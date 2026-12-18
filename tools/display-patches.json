@@ -1731,6 +1731,36 @@
       "old": "            <TriSVG key={q.id} verts={verts} labels={q.L.split('')} angleVals={q.a.map((a,i)=>i===q.hide?'?':a+'°')} sideVals={q.s}/>\n",
       "new": "            {/* angles audit: a shown 90° angle gets the right-angle square (an arc said \"90°\" before) */}\n            <TriSVG key={q.id} verts={verts} labels={q.L.split('')} angleVals={q.a.map((a,i)=>i===q.hide?'?':a+'°')} sideVals={q.s}\n              rightAt={q.a.indexOf(90)>=0&&q.a.indexOf(90)!==q.hide?q.a.indexOf(90):null}/>\n",
       "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "      </div>\n    </div>\n    <ChRightExercise key={subs[part]} forceSub={subs[part]}/>\n",
+      "new": "        <MoreBtn list={TRI_MORE['ישר זווית']} on={part===3} pick={()=>setPart(3)}/>\n      </div>\n    </div>\n    {part===3?<MorePanel key=\"more\" list={TRI_MORE['ישר זווית']}/>:<ChRightExercise key={subs[part]} forceSub={subs[part]}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "      </div>\n    </div>\n    <IsoBasicsExercise key={subs[part]} forceSub={subs[part]}/>\n",
+      "new": "        <MoreBtn list={TRI_MORE['הגדרות ותכונות']} on={part===3} pick={()=>setPart(3)}/>\n      </div>\n    </div>\n    {part===3?<MorePanel key=\"more\" list={TRI_MORE['הגדרות ותכונות']}/>:<IsoBasicsExercise key={subs[part]} forceSub={subs[part]}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "      </div>\n    </div>\n    <IsoHeightExercise key={subs[part]} forceSub={subs[part]}/>\n",
+      "new": "        <MoreBtn list={TRI_MORE['הגובה לבסיס']} on={part===4} pick={()=>setPart(4)}/>\n      </div>\n    </div>\n    {part===4?<MorePanel key=\"more\" list={TRI_MORE['הגובה לבסיס']}/>:<IsoHeightExercise key={subs[part]} forceSub={subs[part]}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "    {part===0?<ChRightAngle key=\"right\"/>:part===1?<ChIsosceles key=\"iso\"/>:<ChEquilateral key=\"equi\"/>}\n",
+      "new": "    {part===0?<ChRightAngle key=\"right\"/>:part===1?<ChIsosceles key=\"iso\"/>:<GeoHost key=\"equi\" Base={ChEquilateral} list={TRI_MORE['שווה צלעות']}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "    <Comp key={ch}/>\n",
+      "new": "    <GeoHost key={ch} Base={Comp} list={TRI_MORE[chs[ch].name]}/>\n",
+      "count": 1
     }
   ],
   "powers-roots": [
@@ -6745,6 +6775,36 @@
       "old": "}\n\n/* ═══════════════════ KITE ═══════════════════ */\n",
       "new": "}\n// angles audit (board #128): the angle questions of the parallelogram, rhombus and trapezoids are\n// drawn from their angles too (they used one fixed drawing for every number)\n// parallelogram A-B-C-D: AD on top, A at the top right; a sharp one gets longer slanted sides\nfunction paraVerts(A){\n  const k=Math.abs(A-90)>=45?1.3:0.75;\n  return fitVerts(quadVerts([A,180-A,A,180-A],k,1,90-A).verts,240,170);\n}\n// rhombus A-B-C-D standing on a corner: A at the top, the diagonal AC upright\nfunction rhombusVerts(A){\n  return quadVerts([A,180-A,A,180-A],1,1,-A/2).verts;\n}\n// trapezoid A-B-C-D, bases DA (top) and BC (bottom), so A + B = C + D = 180°; height 1, the shorter\n// base a bit longer than the height (shorter when the legs lean far out, so it doesn't get flat)\nfunction trapVerts(A,B,C,D){\n  const r=Math.PI/180, over=1/Math.tan(B*r)+1/Math.tan(C*r);   // bottom − top\n  const short=Math.max(0.95,1.3-0.25*Math.abs(over));\n  return fitVerts(quadVerts([A,B,C,D],1/Math.sin(B*r),over>=0?short+over:short,B-90).verts,250,170);\n}\n\n/* ═══════════════════ KITE ═══════════════════ */\n",
       "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "      </div>\n      {it?<div className=\"sc-body\" key={cur}>\n",
+      "new": "        <MoreBtn cls=\"sub-tab\" list={QD_MORE[poster.name]} on={cur===n+1} pick={()=>setCur(n+1)}/>\n      </div>\n      {it?<div className=\"sc-body\" key={cur}>\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "      </div>:<FormulaPoster key=\"poster\" {...poster}/>}\n",
+      "new": "      </div>:cur>n?<MorePanel key=\"more\" list={QD_MORE[poster.name]}/>:<FormulaPoster key=\"poster\" {...poster}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "    </div>\n    {variant==='general'&&<ChTrapGeneral key=\"g\"/>}\n",
+      "new": "      <MoreBtn cls=\"sub-tab\" list={QD_MORE['טרפז']} on={variant==='more'} pick={()=>setVariant('more')}/>\n    </div>\n    {variant==='general'&&<ChTrapGeneral key=\"g\"/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "  </div>;\n}\n\n/* ═══════════════════ Shapes built from their angles (fixes board #127, #128) ═══════════════════\n",
+      "new": "    {variant==='more'&&<MorePanel key=\"m\" list={QD_MORE['טרפז']}/>}\n  </div>;\n}\n\n/* ═══════════════════ Shapes built from their angles (fixes board #127, #128) ═══════════════════\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "      {ch===0?<Ch0Intro key=\"c0\" go={go}/>\n",
+      "new": "      {ch===0?<GeoHost key=\"c0\" Base={Ch0Intro} baseProps={{go}} list={QD_MORE['מהו מרובע']}/>\n",
+      "count": 1
     }
   ],
   "pythagoras": [
@@ -6998,6 +7058,12 @@
       "why": "board #123 (reopened): any right triangle that can give x is accepted, incl. ones with a side equal to the dashed one by the shape's properties; specific reasons otherwise",
       "old": "            {'\\u2705'} {'\\u05DB\\u05DC \\u05D4\\u05DB\\u05D1\\u05D5\\u05D3!'} &nbsp; {activeTri.missingName} = {solVal}\n",
       "new": "            {'\\u2705'} {'\\u05DB\\u05DC \\u05D4\\u05DB\\u05D1\\u05D5\\u05D3!'} &nbsp; {pyAsked(quad, activeTri)} = {solVal}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes geometry K0a: tab תרגול נוסף wired, hidden until the chapter's list has a type (plan v2 §5)",
+      "old": "      {chapter === 1 ? <><PyIntro key=\"in1\" /><Chapter1 key=\"ch1\" /></> : <Chapter2 key=\"ch2\" />}\n",
+      "new": "      {chapter === 1 ? <><PyIntro key=\"in1\" /><GeoHost key=\"ch1\" Base={Chapter1} list={PY_MORE[1]} /></> : <GeoHost key=\"ch2\" Base={Chapter2} list={PY_MORE[2]} />}\n",
       "count": 1
     }
   ],

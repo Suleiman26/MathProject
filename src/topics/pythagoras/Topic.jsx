@@ -7,6 +7,8 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 // The root sign that covers everything under it (fixes board #65).
 import { Root } from '@/components/Root';
+import { GeoHost } from '@/components/geo/GeoHost';
+import { PY_MORE } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState, useMemo} = React;
@@ -1207,7 +1209,7 @@ function App() {
             onClick={() => setChapter(2)}>{'\u05E4\u05E8\u05E7 2 \u2014 \u05D9\u05D9\u05E9\u05D5\u05DD'}</button>
         </div>
       </div>
-      {chapter === 1 ? <><PyIntro key="in1" /><Chapter1 key="ch1" /></> : <Chapter2 key="ch2" />}
+      {chapter === 1 ? <><PyIntro key="in1" /><GeoHost key="ch1" Base={Chapter1} list={PY_MORE[1]} /></> : <GeoHost key="ch2" Base={Chapter2} list={PY_MORE[2]} />}
     </div>
   );
 }

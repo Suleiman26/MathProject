@@ -8,6 +8,8 @@ import ReactDOM from 'react-dom';
 // EqBox (2026-12-07): the written "?" equation is then solved in the shared tool (EquationSideQuestion).
 import EqBox from '@/components/eqbox/EqBox';
 import { eqFromQ, EQX_HINT } from '@/lib/eq-from-q';
+import { GeoHost, MoreBtn, MorePanel } from '@/components/geo/GeoHost';
+import { QD_MORE } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState} = React;
@@ -417,6 +419,7 @@ function SubChapters({items, poster}){
           <button key={i} className={`sub-tab ${cur===i?'active':''}`} onClick={()=>setCur(i)}>{x.tab}</button>
         ))}
         <button className={`sub-tab sc-tab-poster ${cur===n?'active':''}`} onClick={()=>setCur(n)}>סיכום נוסחאות</button>
+        <MoreBtn cls="sub-tab" list={QD_MORE[poster.name]} on={cur===n+1} pick={()=>setCur(n+1)}/>
       </div>
       {it?<div className="sc-body" key={cur}>
         <div className="sc-sec">
@@ -447,7 +450,7 @@ function SubChapters({items, poster}){
         <div className="sc-next">
           <button className="sc-next-btn" onClick={next}>{cur<n-1?<>הבא: {items[cur+1].tab} ←</>:<>לסיכום הנוסחאות ←</>}</button>
         </div>
-      </div>:<FormulaPoster key="poster" {...poster}/>}
+      </div>:cur>n?<MorePanel key="more" list={QD_MORE[poster.name]}/>:<FormulaPoster key="poster" {...poster}/>}
     </div>
   );
 }
@@ -1311,10 +1314,12 @@ function Ch5Trapezoid(){
       <button className={`sub-tab ${variant==='general'?'active':''}`} onClick={()=>setVariant('general')}>כללי</button>
       <button className={`sub-tab ${variant==='iso'?'active':''}`} onClick={()=>setVariant('iso')}>שווה שוקיים</button>
       <button className={`sub-tab ${variant==='right'?'active':''}`} onClick={()=>setVariant('right')}>ישר זווית</button>
+      <MoreBtn cls="sub-tab" list={QD_MORE['טרפז']} on={variant==='more'} pick={()=>setVariant('more')}/>
     </div>
     {variant==='general'&&<ChTrapGeneral key="g"/>}
     {variant==='iso'&&<ChTrapIso key="i"/>}
     {variant==='right'&&<ChTrapRight key="r"/>}
+    {variant==='more'&&<MorePanel key="m" list={QD_MORE['טרפז']}/>}
   </div>;
 }
 
@@ -1638,7 +1643,7 @@ function App(){
           {labels.map((l,i)=><button key={i} className={`ch-btn ${ch===i?'active':''}`} onClick={()=>setCh(i)}>{i}. {l}</button>)}
         </div>
       </div>
-      {ch===0?<Ch0Intro key="c0" go={go}/>
+      {ch===0?<GeoHost key="c0" Base={Ch0Intro} baseProps={{go}} list={QD_MORE['מהו מרובע']}/>
         :ch===1?<Ch1Square key="c1"/>
         :ch===2?<Ch2Rectangle key="c2"/>
         :ch===3?<Ch3Rhombus key="c3"/>

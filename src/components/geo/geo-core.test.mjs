@@ -1,0 +1,165 @@
+// node --test src/components/geo/*.test.mjs
+// The geometry kit (K0a): the ONE text placer (every family × 300 seeds × the 3 stage heights → 0 collisions, all
+// inside the view; the longest expression of every equation idea), honesty, reflex angles, arcs, transforms,
+// whole-number helpers, the step checks, and the fork rule (no import from the hidden proofs section).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  layout, textErrors, textBox, honestyIssues, interiorAngles, polyAngles, roundToSum, sqLen, shoelace2, gcd,
+  reflectPt, turnPt, transformPt, partsNear, circlePath, arcPath, rng, STAGE_W, STAGE_H, SIZE,
+} from './geo-core.js';
+import { FAMILIES, EQ_LONGEST, exprFig } from './geo-samples.js';
+import { checkMulti, checkSet, readValue, eqSolved } from './steps-core.js';
+
+const SEEDS = 300;
+const close = (p, q, e = 1e-9) => Math.abs(p[0] - q[0]) < e && Math.abs(p[1] - q[1]) < e;
+
+for (const [name, gen] of Object.entries(FAMILIES)) {
+  test(`placer: ${name} × ${SEEDS} seeds × heights ${STAGE_H.join('/')} → no text on a line, mark, arc or text`, () => {
+    for (let s = 1; s <= SEEDS; s++) {
+      const fig = gen(rng(s * 7919 + name.length));
+      assert.deepEqual(honestyIssues(fig, { allow: fig.allow }), [], `${name} seed ${s}: the drawing suggests what is not marked`);
+      for (const H of STAGE_H) {
+        const L = layout(fig, { H });
+        assert.equal(L.W, STAGE_W);
+        assert.deepEqual(L.errors, [], `${name} seed ${s} H ${H}`);
+        assert.deepEqual(textErrors(L), []);
+        const kinds = L.texts.map((t) => ({ letter: 0, value: 1, ask: 2, expr: 3, note: 4 })[t.kind]);
+        assert.deepEqual(kinds, [...kinds].sort((a, b) => a - b), 'letters → values → "?" → expressions');
+      }
+    }
+  });
+}
+
+for (const id of Object.keys(EQ_LONGEST)) {
+  test(`placer: the longest expression of ${id} × ${SEEDS} seeds`, () => {
+    const want = Object.values(EQ_LONGEST[id]).flat().filter((t) => /x/.test(t));
+    for (let s = 1; s <= SEEDS; s++) {
+      const fig = exprFig(id, rng(s * 104729 + id.length));
+      assert.deepEqual(honestyIssues(fig, { allow: fig.allow }).filter((m) => /looks right/.test(m)), [], `${id} seed ${s}`);
+      for (const H of STAGE_H) {
+        const L = layout(fig, { H });
+        assert.deepEqual(L.errors, [], `${id} seed ${s} H ${H}`);
+        for (const w of want) assert.ok(L.texts.some((t) => t.text === w && t.size >= 13), `${id}: "${w}" is drawn at 13px or more`);
+      }
+    }
+  });
+}
+
+test('text boxes: an expression is ≥ 3.5× as wide as a digit; sizes follow the locked tokens', () => {
+  assert.ok(textBox('2x + 10°', SIZE.expr).w >= 3.5 * textBox('5', SIZE.value).w);
+  assert.deepEqual(SIZE, { letter: 15, value: 14, ask: 16, expr: 13, note: 13 });
+  assert.equal(STAGE_W, 288);
+  assert.deepEqual(STAGE_H, [200, 240, 288]);
+});
+
+test('the placer really avoids lines: a value forced onto its side is reported', () => {
+  const fig = FAMILIES.triSides(rng(3));
+  const L = layout(fig, { H: 240 });
+  const t = L.texts.find((x) => x.kind === 'value');
+  const ln = L.lines.find((g) => g.id === t.for);
+  const moved = { ...L, texts: L.texts.map((x) => (x === t ? { ...x, x: (ln.a[0] + ln.b[0]) / 2, y: (ln.a[1] + ln.b[1]) / 2 } : x)) };
+  assert.ok(textErrors(moved).some((m) => m.includes(`on ${t.for}`)));
+});
+
+test('unnamed points: a dot, never a letter', () => {
+  const fig = { points: { A: [0, 3], B: [-3, 0], C: [3, 0], _H: [0, 0] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], segs: [{ a: 'A', b: '_H', kind: 'helper' }] };
+  const L = layout(fig, { H: 200 });
+  assert.ok(L.dots.some((d) => d.id === '_H'));
+  assert.ok(!L.texts.some((t) => t.text === '_H'));
+  assert.deepEqual(L.errors, []);
+});
+
+test('reflex angles: interior by orientation, big arc, value inside the reflex side, taps inside it', () => {
+  for (let s = 1; s <= 60; s++) {
+    const fig = FAMILIES.reflexQuad(rng(s));
+    const P = ['A', 'B', 'C', 'D'].map((n) => fig.points[n]);
+    for (const pts of [P, [...P].reverse()]) {
+      const a = interiorAngles(pts);
+      assert.ok(Math.abs(a.reduce((x, y) => x + y, 0) - 360) < 1e-6);
+      assert.equal(a.filter((x) => x > 180).length, 1);
+    }
+    const spec = polyAngles(fig, ['A', 'B', 'C', 'D']);
+    assert.deepEqual(spec.map((x) => x.reflex), [false, false, true, false]);
+    const L = layout(fig, { H: 240 });
+    const an = L.angles.find((x) => x.vn === 'C');
+    assert.ok(an.big && /A[\d.]+ [\d.]+ 0 1 [01] /.test(an.d), 'large-arc flag set');
+    const q = L.texts.find((t) => t.kind === 'ask');
+    const w = [q.x - an.v[0], q.y - an.v[1]];
+    assert.ok(w[0] * an.bis[0] + w[1] * an.bis[1] > 0, 'the "?" sits on the reflex side');
+    const tap = [an.v[0] + an.bis[0] * 20, an.v[1] + an.bis[1] * 20];
+    assert.ok(partsNear(L, tap).includes(an.id));
+  }
+});
+
+test('circles and free arcs: paths, and a 270° arc is drawn the long way', () => {
+  assert.match(circlePath([10, 10], 5), /^M5 10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0$/);
+  const L = layout({ points: { O: [0, 0], A: [3, 0] }, segs: [{ a: 'O', b: 'A' }], arcs: [{ c: 'O', r: 3, from: 0, to: 270 }], circles: [{ c: 'O', r: 1 }] }, { H: 240 });
+  assert.match(L.arcsC[0].d, / 0 1 [01] /);
+  assert.equal(L.circles.length, 1);
+  assert.match(arcPath([0, 0], [1, 0], [0, 1], 10), /A10 10 0 0 1 /);
+});
+
+test('region transforms: reflect twice = itself, a full turn = itself, a fold half-way lies on the line', () => {
+  const r = rng(9);
+  for (let i = 0; i < 200; i++) {
+    const p = [r() * 10, r() * 10], a = [r() * 10, r() * 10], b = [a[0] + 1 + r(), a[1] + r()], c = [r(), r()];
+    assert.ok(close(reflectPt(reflectPt(p, a, b), a, b), p, 1e-6));
+    assert.ok(close(turnPt(p, c, 360), p, 1e-6));
+    assert.ok(close(transformPt(p, { kind: 'reflect', a, b }, 1), reflectPt(p, a, b), 1e-6));
+    const mid = transformPt(p, { kind: 'reflect', a, b }, 0.5);
+    const d = [b[0] - a[0], b[1] - a[1]], w = [mid[0] - a[0], mid[1] - a[1]];
+    assert.ok(Math.abs(d[0] * w[1] - d[1] * w[0]) < 1e-6);
+    assert.ok(close(transformPt(p, { kind: 'shift', v: [2, 3] }, 0.5), [p[0] + 1, p[1] + 1.5]));
+  }
+});
+
+test('whole numbers: squared lengths, shoelace, gcd, largest-remainder rounding keeps the total', () => {
+  assert.equal(sqLen([0, 0], [4, 3]), 25);
+  assert.equal(sqLen([3, -1], [4, 3]), 17);
+  assert.equal(shoelace2([[0, 0], [4, 0], [4, 3]]), 12);
+  assert.equal(shoelace2([[0, 0], [4, 3], [4, 0]]), -12);
+  assert.equal(gcd(84, -36), 12);
+  // py-1-1-d's tilted example: A(0,0), B(4,3), C(0,3) → AC² + BC² = AB² on integers
+  assert.equal(sqLen([0, 0], [0, 3]) + sqLen([4, 3], [0, 3]), sqLen([0, 0], [4, 3]));
+  const r = rng(4);
+  for (let i = 0; i < 2000; i++) {
+    const n = r.int(3, 4), tot = n === 3 ? 180 : 360, cut = Array.from({ length: n - 1 }, () => r() * tot).sort((x, y) => x - y);
+    const v = [...cut, tot].map((x, k) => x - (k ? cut[k - 1] : 0));
+    const w = roundToSum(v, tot);
+    assert.equal(w.reduce((x, y) => x + y, 0), tot);
+    w.forEach((x, k) => assert.ok(Math.abs(x - v[k]) < 1 && Number.isInteger(x)));
+  }
+});
+
+test('honesty: an unmarked near-equal pair and an unmarked near-right angle are caught', () => {
+  const tri = { points: { A: [0, 0], B: [10, 0], C: [5.2, 8.3] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }] };
+  assert.ok(honestyIssues(tri).some((m) => /≈/.test(m)));
+  const rt = { points: { A: [0, 0], B: [8, 0], C: [8.4, 5] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }] };
+  assert.ok(honestyIssues(rt).some((m) => /looks right/.test(m)));
+  const ok = { points: { A: [0, 0], B: [8, 0], C: [8, 5] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], angles: [{ v: 'B', a: 'A', b: 'C', right: true }] };
+  assert.deepEqual(honestyIssues(ok), []);
+});
+
+test('steps: tick several, a set of values in any order, the EqBox result', () => {
+  assert.deepEqual(checkMulti(['a', 'c'], ['c', 'a']), { ok: true, wrong: [], missed: 0 });
+  assert.deepEqual(checkMulti(['a', 'b'], ['a', 'c']), { ok: false, wrong: ['b'], missed: 1 });
+  assert.deepEqual(checkMulti([], ['a']), { ok: false, wrong: [], missed: 1 });
+  assert.deepEqual(readValue('70°'), { n: 70, d: 1 });
+  assert.deepEqual(readValue('24/5'), readValue('4.8'));
+  assert.equal(readValue('abc'), null);
+  assert.equal(checkSet(['100', '40°'], [40, 100]).ok, true);
+  assert.deepEqual(checkSet(['40', '40', '70'], [40, 70, 100]), { ok: false, extra: [], dup: [1], missed: 1 });
+  assert.deepEqual(checkSet(['55'], [40, 70]).extra, [0]);
+  assert.equal(eqSolved({ kind: 'value', value: 11, exact: { n: 11, d: 1 } }, 11), true);
+  assert.equal(eqSolved({ kind: 'value', value: 4.8, exact: { n: 24, d: 5 } }, { n: 24, d: 5 }), true);
+  assert.equal(eqSolved({ kind: 'none' }, 3), false);
+});
+
+test('fork rule: the kit never imports the hidden proofs section', () => {
+  for (const f of ['geo-core.js', 'geo-samples.js', 'steps-core.js', 'GeoFig.jsx', 'Readout.jsx', 'steps.jsx', 'GeoHost.jsx']) {
+    const src = readFileSync(new URL(`./${f}`, import.meta.url), 'utf8');
+    assert.ok(!/from ['"][^'"]*proofs/.test(src), `${f} imports proofs`);
+  }
+});
