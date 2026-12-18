@@ -72,10 +72,10 @@ export function makeDeck(rand = Math.random) {
   };
 }
 
-/** the line for a chip on a wrong row: its real split, the wrong row, and a note when the factors fit but the exponent does not */
+/** the line for a chip on a wrong row ("ולא" and the wrong row never part at a line end): its real split, the wrong row, and a note when the factors fit but the exponent does not */
 export function line(x, r) {
-  const head = `[[${x.expr} = (${x.f} · ${x.g})^${x.n} = ${prodS(x.f, x.g, x.n)}]], ולא [[${r.s}]]`;
-  return r.f * r.g === x.b && r.n !== x.n ? `${head}: כל גורם מקבל את אותו מעריך שיש לבסיס.` : head;
+  const head = `[[${x.expr} = (${x.f} · ${x.g})^${x.n} = ${prodS(x.f, x.g, x.n)}]], ולא [[${r.s}]]`;
+  return r.f * r.g === x.b && r.n !== x.n ? `${head}: כל גורם מקבל את המעריך של החזקה כולה.` : head;
 }
 
 /** at[i] = the row chosen for item i → { ok: bool[], msgs: [one line per wrong item] } */

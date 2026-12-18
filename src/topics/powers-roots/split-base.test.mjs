@@ -81,7 +81,7 @@ test('messages: one line per wrong row, true equalities, the wrong row really di
       if (/כל גורם מקבל/.test(m)) notes++;
     });
     // a chip on a row with the right factors but another exponent: the note
-    c.items.forEach((x) => c.rows.forEach((row, j) => { if (j !== x.row && row.f * row.g === x.b) assert.match(line(x, row), /כל גורם מקבל את אותו מעריך/); }));
+    c.items.forEach((x) => c.rows.forEach((row, j) => { if (j !== x.row && row.f * row.g === x.b) assert.match(line(x, row), /כל גורם מקבל את המעריך של החזקה כולה/); }));
   }
   assert.ok(notes > 30, `notes ${notes}`);
   for (const t of [...Object.values(TEXT).filter((x) => typeof x === 'string'), lesson(), TEXT.wrong(1), TEXT.wrong(4), TEXT.slot('2^3 · 5^3')]) cleanText(assert, t);

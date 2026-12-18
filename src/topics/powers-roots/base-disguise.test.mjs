@@ -23,6 +23,7 @@ test('500 seeds: five different values, every chip equals its row and no other (
       for (let j = 0; j < 5; j++) assert.equal(eqQ(val(x.expr), vs[j]), j === x.row, `${x.expr} vs ${c.rows[j].s}`);
     }
     for (const r of c.rows) { assert.match(r.s, /^2\^\d+$/); assert.ok(r.m >= 4 && r.m <= 20); }
+    assert.ok(c.rows[4].m - c.rows[0].m <= 16);
     for (const b of [4, 8, 16]) assert.ok(c.items.some((x) => x.b === b), `base ${b} missing`);
     for (let j = 1; j < 5; j++) assert.ok(c.rows[j].m > c.rows[j - 1].m);
   }
@@ -82,6 +83,19 @@ test('messages: one line per wrong row, true equalities, the wrong row really di
   for (const t of [...Object.values(TEXT).filter((x) => typeof x === 'string'), lesson(), TEXT.wrong(1), TEXT.wrong(3), TEXT.slot('2^10')]) cleanText(assert, t);
   assert.ok(!/\]\]\./.test(lesson()));
   assert.equal(TEXT.slot('2^10'), 'מקום לחזקה ששווה ל-2¹⁰');
+});
+
+test('enough different cards: the rules allow a wide pool, and no chip is on more than 2/3 of the cards', () => {
+  const sig = new Set(cards.map((c) => c.items.map((x) => x.expr).sort().join('|')));
+  const share = (e) => cards.filter((c) => c.items.some((x) => x.expr === e)).length / N;
+  console.log(`  different cards in ${N}: ${sig.size}; 16² on ${(100 * share('16^2')).toFixed(0)}%, 16⁴ on ${(100 * share('16^4')).toFixed(0)}%`);
+  assert.ok(sig.size > 150, `pool ${sig.size}`);
+  for (const e of ['16^2', '16^3', '16^4', '16^5', '8^2', '8^3', '4^2', '4^3']) assert.ok(share(e) < 0.67, `${e} on ${share(e)}`);
+});
+
+test('"ולא" and the wrong row are joined by a no-break space', () => {
+  const c = cards[0]; const p = c.items.map((x) => x.row); [p[0], p[1]] = [p[1], p[0]];
+  for (const m of check(c, p).msgs) assert.match(m, /ולא\u00a0\[\[/);
 });
 
 test('the deck repeats no card within 10 and is quick', () => {

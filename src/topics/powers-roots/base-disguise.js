@@ -25,12 +25,12 @@ function shuffle(rand, a) {
   return a;
 }
 
-/** the card rules: values different (m 4..20, spread ≤ 10), every base, ≥ 2 slip traps, the shown-exponent order fails */
+/** the card rules: values different (m 4..20, spread ≤ 16), every base, ≥ 2 slip traps, the shown-exponent order fails */
 export function fits(items) {
   const ms = items.map((x) => x.m);
   if (new Set(ms).size !== ms.length) return false;
   if (ms.some((m) => m < 4 || m > 20)) return false;
-  if (Math.max(...ms) - Math.min(...ms) > 10) return false;
+  if (Math.max(...ms) - Math.min(...ms) > 16) return false;
   if (BASES.some((B) => !items.some((x) => x.b === B.b))) return false;
   if (BASES.some((B) => items.filter((x) => x.b === B.b).length > 2)) return false;
   const traps = items.filter((x) => x.slip !== x.m && ms.includes(x.slip)).length;
@@ -68,9 +68,9 @@ export function makeDeck(rand = Math.random) {
   };
 }
 
-/** the line for a chip on a wrong row: its real value as a power of 2, the wrong row, and the slip when it is one */
+/** the line for a chip on a wrong row ("ולא" and the wrong row never part at a line end): its real value as a power of 2, the wrong row, and the slip when it is one */
 export function line(x, r) {
-  const head = `[[${x.expr} = (${two(x.k)})^${x.n} = ${two(x.m)}]], ולא [[${r.s}]]`;
+  const head = `[[${x.expr} = (${two(x.k)})^${x.n} = ${two(x.m)}]], ולא [[${r.s}]]`;
   return r.m === x.slip ? `${head}: בחזקה של חזקה כופלים את המעריכים, ולא מחברים אותם.` : head;
 }
 
@@ -86,7 +86,7 @@ export { plain };
 
 export const TEXT = {
   title: 'בסיס בתחפושת',
-  intro: 'גררו כל חזקה אל החזקה של 2 ששווה לה, או לחצו על חזקה ואז על החזקה של 2.',
+  intro: 'גררו כל חזקה אל החזקה של 2 ששווה לה, או לחצו על חזקה ואז על המקום שלה.',
   label: 'התאימו כל חזקה לחזקה של 2 ששווה לה',
   pile: 'החזקות שעוד לא במקום',
   pileEmpty: 'כל החזקות במקום',
@@ -100,4 +100,4 @@ export const TEXT = {
   next: 'תרגיל חדש',
   other: 'תרגיל אחר',
 };
-export const lesson = () => 'כותבים את הבסיס כחזקה של 2, [[4 = 2^2]], [[8 = 2^3]], [[16 = 2^4]], ובחזקה של חזקה כופלים את המעריכים.';
+export const lesson = () => 'כותבים את הבסיס כחזקה של 2: [[4 = 2^2]], [[8 = 2^3]], [[16 = 2^4]], ובחזקה של חזקה כופלים את המעריכים.';

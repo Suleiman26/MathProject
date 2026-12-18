@@ -1,6 +1,9 @@
 /* "בסיס בתחפושת" (qtypes pr-2-3-e): src/topics/powers-roots/BaseDisguise.jsx. The board is the shared matching tool
    (src/styles/qt-pr-3-7-d.css, pmx-); this file only tunes it for short cards (4⁵ onto 2¹⁰). Powers-roots page only. */
 @layer page {
+  /* a wrong line: "ולא" + no-break space + the wrong row stay together (an inline-block math box would allow a
+     break right before it, leaving "ולא" alone at the line end); the math stays one LTR piece */
+  html[data-page="powers-roots"] #root .pbd .pmx-why .nw-m { display: inline; white-space: nowrap; }
   /* short chips and results: a narrower row reads as one line "4⁵ = 2¹⁰" */
   @media (min-width: 640px) {
     html[data-page="powers-roots"] #root .pbd :is(.pmx-pile, .pmx-rows) { max-width: 460px; }
