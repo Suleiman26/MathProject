@@ -1,7 +1,7 @@
 /* "אחד או לא אחד?" (qtypes pr-3-5-f), tab "תרגול נוסף" of chapter "3. פרמטרי" (unit "ה. חזקה אפס").
    A sprint round (./sprint-core.js, screen ./Sprint.jsx): ten expressions; for each pick "שווה 1" or "לא שווה 1".
    Pure logic. Tests: node --test src/topics/powers-roots/one-or-not.test.mjs
-   Every base here is not 0 (said once under the intro). "-" is drawn as a real minus by M.
+   Every letter here is a number greater than 1 (said once under the intro): then no "≠ 1" card is ever 1. "-" is drawn as a real minus by M.
 
    = 1 (answer 0)                       ≠ 1 (answer 1; `val` = what it equals)
    E1 (k·v^a·w)^0                       N1 k·v^0 → k            N2 v^0 + w^0 → 2       N3 −k^0 → −1
@@ -105,6 +105,6 @@ export const reveal = (c) => sp(`${c.key} = ${c.val}`);
 export const TEXT = {
   title: 'אחד או לא אחד?',
   intro: 'עשרה ביטויים, אחד אחרי השני. לכל ביטוי בחרו: שווה 1, או לא שווה 1.',
-  note: 'בכל הביטויים כאן הבסיסים אינם 0', // proposal wording (no chip had such a line)
+  note: 'בכל הביטויים כאן האותיות הן מספרים גדולים מ-1', // so x^1, 5^0 · x, x^4 ÷ x^3 … are never 1 (Fable review)
   label: 'שווה 1 או לא שווה 1?', // fixed: it is the step name in the answer stats
 };

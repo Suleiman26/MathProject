@@ -30,7 +30,7 @@
   html[data-page="powers-roots"] #root .spr-segs i.is-now { background: var(--a-300); box-shadow: none; transform: scaleY(1.35); }
   html[data-page="powers-roots"] #root .spr-segs i.is-ok { background: var(--ok-500, #22c55e); box-shadow: none; }
   html[data-page="powers-roots"] #root .spr-segs i.is-miss { background: var(--bad-200); box-shadow: none; }
-  html[data-page="powers-roots"] #root .spr-meta { grid-row: 1; grid-column: 2; justify-self: end; display: flex; align-items: center; gap: 8px; }
+  html[data-page="powers-roots"] #root .spr-meta { grid-row: 1; grid-column: 2; justify-self: end; display: flex; align-items: center; gap: 8px; min-height: 30px; }
   html[data-page="powers-roots"] #root .spr-streak { font-size: .85rem; font-weight: 700; color: var(--ink-3, #8a877f); background: var(--surface-2, #f7f6f3); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
   html[data-page="powers-roots"] #root .spr-streak.is-on { color: var(--a-700); background: var(--a-50); animation: spr-pop 260ms var(--pop, ease-out) both; }
   html[data-page="powers-roots"] #root .spr-clock { display: inline-flex; align-items: center; gap: 4px; font-size: .9rem; font-weight: 600; color: var(--ink-3, #8a877f); font-variant-numeric: tabular-nums; min-width: 4.2em; justify-content: flex-end; }

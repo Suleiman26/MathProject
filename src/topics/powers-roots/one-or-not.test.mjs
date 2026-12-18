@@ -36,6 +36,17 @@ test('every template, every number: the answer matches the value; the message sa
   }
 });
 
+test('with letters greater than 1 (the note), every "not 1" card is never 1: letters 2..6', () => {
+  assert.equal(TEXT.note, 'בכל הביטויים כאן האותיות הן מספרים גדולים מ-1');
+  for (const [v, w] of PAIRS) for (const t of NOT) for (let k = 2; k <= 9; k++) for (let a = 2; a <= 7; a++) {
+    const c = card(t, v, w, k, a);
+    for (let p = 2; p <= 6; p++) for (let q = 2; q <= 6; q++) {
+      const x = evaluate(c.key, { [v]: BigInt(p), [w]: BigInt(q) });
+      assert.ok(!eqQ(x, one), `${c.key} is 1 at ${v}=${p}, ${w}=${q}`);
+    }
+  }
+});
+
 test("the idea's examples", () => {
   const ex = [card('E1', 'x', 'y', 5, 2), card('N1', 'x', 'y', 5, 2), card('E2', 'x', 'y', 5, 6), card('N2', 'x', 'y', 5, 2)];
   assert.deepEqual(ex.map((c) => c.key), ['(5x^2y)^0', '5x^0', 'x^6 ÷ x^6', 'x^0 + y^0']);

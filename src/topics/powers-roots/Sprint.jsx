@@ -13,7 +13,8 @@
    - the end card has no feedback classes (not counted).
    Double taps: answer buttons are disabled outside the open question; new buttons ignore taps for 250ms,
    "הבא" / "סבב חדש" for 400ms (window capture listener: mp-runtime listens on the document in the capture phase).
-   Keys on desktop: 1 / 2 / 3 pick a button (only while the round is on screen), held keys never answer twice. */
+   Keys on desktop: 1 / 2 / 3 pick a button (only while the round is on screen; the same 250ms guard as taps),
+   held keys never answer twice. The streak pill shows from a streak of 1. */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import '@/styles/qt-sprint.css';
 import { M } from '../new/rich';
@@ -48,9 +49,11 @@ function topLimit() {
   try { const tb = document.querySelector('.mp-topbar'); return (tb ? Math.max(0, tb.getBoundingClientRect().bottom) : 0) + 12; } catch (e) { return 70; }
 }
 /** bring el's bottom on screen without pushing `keep` under the top bar */
-function bringUp(el, keep) {
+function bringUp(el, keep, gap = 16) {
   if (!el || !el.isConnected) return;
-  let over = el.getBoundingClientRect().bottom - (window.innerHeight - 16);
+  const vv = window.visualViewport;
+  const bottom = vv ? Math.min(window.innerHeight, vv.offsetTop + vv.height) : window.innerHeight;
+  let over = el.getBoundingClientRect().bottom - (bottom - gap);
   if (keep && keep.isConnected) over = Math.min(over, keep.getBoundingClientRect().top - topLimit());
   if (over > 0) window.scrollBy({ top: over, behavior: fine() ? 'smooth' : 'instant' });
 }
@@ -139,7 +142,8 @@ export default function Sprint({ mod, id }) {
     if (s1.phase === 'right') {
       const win = S.perfectNow(s1);
       timer.current = setTimeout(goNext, win ? WIN_MS : RIGHT_MS);
-      if (win) setTimeout(() => bringUp(after.current, step.current), 60);
+      // the "כל הכבוד" line: fully on screen (again after the confetti frame and the button pop settle)
+      if (win) [60, 340].forEach((ms) => setTimeout(() => bringUp(after.current, step.current, 28), ms));
     } else {
       afterAt.current = now();
       setTimeout(() => {
@@ -159,6 +163,7 @@ export default function Sprint({ mod, id }) {
       const k = S.keyPick(e.key, CHOICES.length);
       if (k < 0) return;
       e.preventDefault();
+      if (now() - shownAt.current < FRESH_MS) return; // same guard as a tap on buttons that just appeared
       pickAt(k);
     };
     window.addEventListener('keydown', onKey);
@@ -227,7 +232,7 @@ export default function Sprint({ mod, id }) {
                 </span>
               </div>
               <div className="spr-meta">
-                <span className={`spr-streak${st.streak >= 2 ? ' is-on' : ''}`} key={`s${st.streak}`}>רצף {st.streak}</span>
+                {st.streak > 0 && <span className={`spr-streak${st.streak >= 2 ? ' is-on' : ''}`} key={`s${st.streak}`}>רצף {st.streak}</span>}
                 <span className="spr-clock" aria-label="זמן"><Clock /><span dir="ltr">{S.clock(S.elapsed(st, t))}</span></span>
               </div>
             </div>
