@@ -59,8 +59,8 @@ export const NOTE_P = 'כתבו בתיבה מספר שלם (עם הסימן).';
 function signMsg(it) {
   const { a, n } = it;
   return n % 2
-    ? `מעריך אי-זוגי: המינוס נשאר, [[${sp(`(-${a})^${n} = ${(-a) ** n}`)}]].`
-    : `מעריך זוגי: מינוס כפול מינוס הוא פלוס, [[${sp(`(-${a})^${n} = ${a ** n}`)}]].`;
+    ? `מעריך אי-זוגי: המינוס נשאר, [[${sp(`(-${a})^${n} = ${(-a) ** n}`)}]]`
+    : `מעריך זוגי: מינוס כפול מינוס הוא פלוס, [[${sp(`(-${a})^${n} = ${a ** n}`)}]]`;
 }
 const rep = (x, n) => `[[${sp(`${x}^${n}`)}]] הוא [[${sp(Array(n).fill(x).join(' · '))}]], לא [[${sp(`${x} · ${n}`)}]]`;
 
@@ -75,10 +75,10 @@ export function check(it, vals) {
     if (x * it.den === it.num * y) return { ok: true };
     const ax = Math.abs(x), ay = Math.abs(y);
     if (ax * it.den === Math.abs(it.num) * ay) return { msg: signMsg(it) };
-    if (ax === a ** n && ay === b) return { msg: `גם המכנה מקבל את המעריך: [[${sp(`${question(it)} = {${it.kind === 'FN' ? `(-${a})` : a}^${n}|${b}^${n}}`)}]].` };
+    if (ax === a ** n && ay === b) return { msg: `גם המכנה מקבל את המעריך: [[${sp(`${question(it)} = {${it.kind === 'FN' ? `(-${a})` : a}^${n}|${b}^${n}}`)}]]` };
     if (ax === a * n && a * n !== a ** n) return { msg: `${rep(a, n)}.` };
     if (ay === b * n) return { msg: `${rep(b, n)}.` };
-    return { msg: `המונה והמכנה מקבלים כל אחד את המעריך: [[${sp(`${question(it)} = {${it.kind === 'FN' ? `(-${a})` : a}^${n}|${b}^${n}}`)}]].` };
+    return { msg: `המונה והמכנה מקבלים כל אחד את המעריך: [[${sp(`${question(it)} = {${it.kind === 'FN' ? `(-${a})` : a}^${n}|${b}^${n}}`)}]]` };
   }
   const r = readAll(vals, 1, NOTE_P);
   if (!r.nums) return r;
@@ -88,11 +88,11 @@ export function check(it, vals) {
   if (ax === Math.abs(it.num)) return { msg: signMsg(it) };
   if (ax === (a * b) * n) return { msg: `${rep(a * b, n)}.` };
   if (it.kind === 'P') {
-    if (ax === a ** n * b) return { msg: `גם [[${b}]] בתוך הסוגריים מקבל את המעריך: [[${sp(`(-${a} · ${b})^${n} = (-${a})^${n} · ${b}^${n}`)}]].` };
-    if (ax === a * b ** n) return { msg: `גם [[-${a}]] בתוך הסוגריים מקבל את המעריך: [[${sp(`(-${a} · ${b})^${n} = (-${a})^${n} · ${b}^${n}`)}]].` };
-    return { msg: `כל גורם בסוגריים מקבל את המעריך: [[${sp(`(-${a} · ${b})^${n} = (-${a})^${n} · ${b}^${n}`)}]].` };
+    if (ax === a ** n * b) return { msg: `גם [[${b}]] בתוך הסוגריים מקבל את המעריך: [[${sp(`(-${a} · ${b})^${n} = (-${a})^${n} · ${b}^${n}`)}]]` };
+    if (ax === a * b ** n) return { msg: `גם [[-${a}]] בתוך הסוגריים מקבל את המעריך: [[${sp(`(-${a} · ${b})^${n} = (-${a})^${n} · ${b}^${n}`)}]]` };
+    return { msg: `כל גורם בסוגריים מקבל את המעריך: [[${sp(`(-${a} · ${b})^${n} = (-${a})^${n} · ${b}^${n}`)}]]` };
   }
-  return { msg: `אותו מעריך: אפשר לכפול קודם את הבסיסים, [[${sp(`${question(it)} = (-${a} · ${b})^${n}`)}]].` };
+  return { msg: `אותו מעריך: אפשר לכפול קודם את הבסיסים, [[${sp(`${question(it)} = (-${a} · ${b})^${n}`)}]]` };
 }
 
 export const TEXT = {

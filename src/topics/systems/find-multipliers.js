@@ -163,7 +163,7 @@ export function notes(s, st) {
 export function hint(s) {
   const m = s.main || mainRoute(s), j = m.g === 'x' ? 0 : 1;
   const p = s.e1[j], q = s.e2[j];
-  return `רמז: הסתכלו על [[${m.g}]]. המקדמים שלו הם [[${num(p)}]] ו-[[${num(q)}]]. חפשו מספר שמתחלק גם ב-[[${Math.abs(p)}]] וגם ב-[[${Math.abs(q)}]], למשל [[${lcm(p, q)}]].`;
+  return `רמז: הסתכלו על [[${m.g}]]. המקדמים שלו הם [[${num(p)}]] ו-[[${num(q)}]]. חפשו מספר שמתחלק גם ב-[[${Math.abs(p)}]] וגם ב-[[${Math.abs(q)}]], למשל [[${lcm(p, q)}]]`;
 }
 /** Why it worked (under the bench after success), with the real signed coefficients. */
 export function why(s, r) {
@@ -172,15 +172,15 @@ export function why(s, r) {
     ? `המקדמים של [[${r.g}]] הפכו ל-[[${num(p)}]] ול-[[${num(q)}]], מספרים נגדיים. בחיבור [[${r.g}]] נעלם ונשאר [[${lineStr(r)}]].`
     : `המקדמים של [[${r.g}]] הפכו ל-[[${num(p)}]] ול-[[${num(q)}]], מספרים שווים. בחיסור [[${r.g}]] נעלם ונשאר [[${lineStr(r)}]].`;
   const g = gcd(r.m1, r.m2);
-  return g > 1 ? `${main} אפשר גם עם מכפילים קטנים יותר: [[${r.m1 / g}]] ו-[[${r.m2 / g}]].` : main;
+  return g > 1 ? `${main} אפשר גם עם מכפילים קטנים יותר: [[${r.m1 / g}]] ו-[[${r.m2 / g}]]` : main;
 }
 
 /* ── Step 2: solving ─────────────────────────────────────────────────────── */
 /** The line under step 2's label: the student's own result line. */
 export function solveAsk(r) {
   const { v, k } = left(r);
-  if (k === 1) return `[[${lineStr(r)}]] כבר נותן את [[${v}]]. מציבים אותו באחת המשוואות ומוצאים את [[${other(v)}]].`;
-  return `מ-[[${lineStr(r)}]] מוצאים את [[${v}]], ואז מציבים באחת המשוואות ומוצאים את [[${other(v)}]].`;
+  if (k === 1) return `[[${lineStr(r)}]] כבר נותן את [[${v}]]. מציבים אותו באחת המשוואות ומוצאים את [[${other(v)}]]`;
+  return `מ-[[${lineStr(r)}]] מוצאים את [[${v}]], ואז מציבים באחת המשוואות ומוצאים את [[${other(v)}]]`;
 }
 /** A typed number: trims spaces and direction marks, real minus signs. Not a number → null. */
 export function readNum(v) {
@@ -204,7 +204,7 @@ export function readNum(v) {
 export function checkSolve(s, r, xv, yv) {
   const xe = !String(xv == null ? '' : xv).trim(), ye = !String(yv == null ? '' : yv).trim();
   if (xe && ye) return { empty: true };
-  if (xe || ye) { const at = xe ? 'x' : 'y'; return { warn: true, at, msg: `כתבו גם את [[${at}]].` }; }
+  if (xe || ye) { const at = xe ? 'x' : 'y'; return { warn: true, at, msg: `כתבו גם את [[${at}]]` }; }
   const x = readNum(xv), y = readNum(yv);
   if (x === null || !Number.isInteger(x)) return { warn: true, at: 'x', msg: NUM_MSG };
   if (y === null || !Number.isInteger(y)) return { warn: true, at: 'y', msg: NUM_MSG };
@@ -213,15 +213,15 @@ export function checkSolve(s, r, xv, yv) {
   if (x === y0 && y === x0) {
     return { ok: false, kind: 'swap', lock: null, msg: 'המספרים נכונים, אבל התחלפו ביניהם: איזה מהם הוא [[x]] ואיזה [[y]]?' };
   }
-  if (x === x0) return { ok: false, kind: 'x', lock: 'x', msg: `[[x]] נכון. הציבו [[x = ${num(x0)}]] באחת המשוואות ומצאו את [[y]].` };
-  if (y === y0) return { ok: false, kind: 'y', lock: 'y', msg: `[[y]] נכון. הציבו [[y = ${num(y0)}]] באחת המשוואות ומצאו את [[x]].` };
+  if (x === x0) return { ok: false, kind: 'x', lock: 'x', msg: `[[x]] נכון. הציבו [[x = ${num(x0)}]] באחת המשוואות ומצאו את [[y]]` };
+  if (y === y0) return { ok: false, kind: 'y', lock: 'y', msg: `[[y]] נכון. הציבו [[y = ${num(y0)}]] באחת המשוואות ומצאו את [[x]]` };
   const { v, k, c } = left(r);
   const typed = v === 'x' ? x : y, truth = v === 'x' ? x0 : y0;
-  if (typed === -truth) return { ok: false, kind: 'sign', lock: null, msg: `המספר נכון, רק הסימן הפוך. בדקו שוב את [[${lineStr(r)}]].` };
+  if (typed === -truth) return { ok: false, kind: 'sign', lock: null, msg: `המספר נכון, רק הסימן הפוך. בדקו שוב את [[${lineStr(r)}]]` };
   if (Math.abs(k) >= 2 && typed === c) {
     return {
       ok: false, kind: 'div', lock: null,
-      msg: `[[${lineStr(r)}]] אומר ש-[[${num(k)}]] פעמים [[${v}]] הם [[${num(c)}]]. כדי למצוא את [[${v}]] מחלקים את שני האגפים ב-[[${num(k)}]].`,
+      msg: `[[${lineStr(r)}]] אומר ש-[[${num(k)}]] פעמים [[${v}]] הם [[${num(c)}]]. כדי למצוא את [[${v}]] מחלקים את שני האגפים ב-[[${num(k)}]]`,
     };
   }
   const fits = [holds(s.e1, x, y), holds(s.e2, x, y)];
@@ -231,8 +231,8 @@ export function checkSolve(s, r, xv, yv) {
   return {
     ok: false, kind: 'gen', lock: null,
     msg: k === 1
-      ? `בדקו את החישוב: [[${lineStr(r)}]] כבר נותן את [[${v}]]. מציבים אותו באחת המשוואות ומוצאים את [[${other(v)}]].`
-      : `בדקו את החישוב: מ-[[${lineStr(r)}]] מוצאים את [[${v}]]. אחר כך מציבים אותו באחת המשוואות ומוצאים את [[${other(v)}]].`,
+      ? `בדקו את החישוב: [[${lineStr(r)}]] כבר נותן את [[${v}]]. מציבים אותו באחת המשוואות ומוצאים את [[${other(v)}]]`
+      : `בדקו את החישוב: מ-[[${lineStr(r)}]] מוצאים את [[${v}]]. אחר כך מציבים אותו באחת המשוואות ומוצאים את [[${other(v)}]]`,
   };
 }
 

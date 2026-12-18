@@ -75,7 +75,7 @@ export function check(it, place) {
     const [a, n] = ps[i], [b, k] = ps[j];
     const w = word(b, k);
     if (b === n && k === a) return { err: `את ״${w}״ שמתם ליד [[${pw(a, n)}]], אבל ״${w}״ הוא [[${pw(b, k)}]]: קוראים קודם את הבסיס, ואחריו את המעריך.` };
-    return { err: `את ״${w}״ שמתם ליד [[${pw(a, n)}]], אבל ״${w}״ הוא [[${pw(b, k)}]].` };
+    return { err: `את ״${w}״ שמתם ליד [[${pw(a, n)}]], אבל ״${w}״ הוא [[${pw(b, k)}]]` };
   }
   return { ok: true };
 }

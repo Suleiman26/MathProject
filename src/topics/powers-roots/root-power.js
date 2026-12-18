@@ -104,8 +104,8 @@ export function whyLine(it, v, kind) {
 export function nameErr(it, v, kind, picked) {
   const [c, x] = value(it, kind);
   const coefKinds = ['COEF', 'HALF'];
-  if (coefKinds.includes(kind) && !coefKinds.includes(picked)) return `המעריך של [[${v}]] כאן נכון ([[${x}]]). הטעות במקדם: [[${c}]].`;
-  if (!coefKinds.includes(kind) && coefKinds.includes(picked)) return `המקדם כאן נכון. הטעות במעריך של [[${v}]]: [[${x}]] במקום [[${it.e / 2}]].`;
+  if (coefKinds.includes(kind) && !coefKinds.includes(picked)) return `המעריך של [[${v}]] כאן נכון ([[${x}]]). הטעות במקדם: [[${c}]]`;
+  if (!coefKinds.includes(kind) && coefKinds.includes(picked)) return `המקדם כאן נכון. הטעות במעריך של [[${v}]]: [[${x}]] במקום [[${it.e / 2}]]`;
   return `לא זו הטעות כאן. מאיפה הגיע [[${coefKinds.includes(kind) ? c : x}]]?`;
 }
 

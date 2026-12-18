@@ -59,7 +59,7 @@ export function check1(it, v, vals) {
   if (it.form === 'Z2' && e === it.e + it.z) return { msg: `[[${sp(`${zero} = 1`)}]]: כל ביטוי (שאינו 0) בחזקת 0 שווה 1.` };
   if (e === it.a + it.b) return { msg: 'בחילוק חזקות עם אותו בסיס מחסרים את המעריכים, לא מחברים.' };
   if (it.a % it.b === 0 && e === it.a / it.b) return { msg: 'בחילוק חזקות עם אותו בסיס מחסרים את המעריכים, לא מחלקים.' };
-  return { msg: `בדקו: [[${sp(`${zero} = 1`)}]], ואז [[${sp(`${pw(v, it.a)} ÷ ${pw(v, it.b)} = ${v}^{?}`)}]].` };
+  return { msg: `בדקו: [[${sp(`${zero} = 1`)}]], ואז [[${sp(`${pw(v, it.a)} ÷ ${pw(v, it.b)} = ${v}^{?}`)}]]` };
 }
 
 /** step 2: the value at v = c */
@@ -70,11 +70,11 @@ export function check2(it, v, vals) {
   if (x === it.val) return { ok: true };
   const { c, e } = it;
   if (e === 0) return { msg: `[[${sp(`${c}^0`)}]] הוא [[1]]: כל מספר (שאינו 0) בחזקת 0 שווה 1.` };
-  if (e === 1) return { msg: `[[${sp(`${v}^1 = ${v}`)}]], ולכן הערך הוא הערך של [[${v}]].` };
-  if (x === c * e) return { msg: `[[${sp(`${c}^${e}`)}]] הוא [[${sp(Array(e).fill(c).join(' · '))}]], לא [[${sp(`${c} · ${e}`)}]].` };
-  if (x === e ** c) return { msg: `הבסיס הוא [[${c}]] והמעריך [[${e}]]: [[${sp(`${c}^${e}`)}]], לא [[${sp(`${e}^${c}`)}]].` };
+  if (e === 1) return { msg: `[[${sp(`${v}^1 = ${v}`)}]], ולכן הערך הוא הערך של [[${v}]]` };
+  if (x === c * e) return { msg: `[[${sp(`${c}^${e}`)}]] הוא [[${sp(Array(e).fill(c).join(' · '))}]], לא [[${sp(`${c} · ${e}`)}]]` };
+  if (x === e ** c) return { msg: `הבסיס הוא [[${c}]] והמעריך [[${e}]]: [[${sp(`${c}^${e}`)}]], לא [[${sp(`${e}^${c}`)}]]` };
   if (x === c + e) return { msg: `חזקה היא כפל חוזר, לא חיבור: [[${sp(`${c}^${e}`)}]] הוא [[${e}]] פעמים [[${c}]] בכפל.` };
-  return { msg: `חשבו [[${sp(`${c}^${e}`)}]]: כפל של [[${e}]] פעמים [[${c}]].` };
+  return { msg: `חשבו [[${sp(`${c}^${e}`)}]]: כפל של [[${e}]] פעמים [[${c}]]` };
 }
 
 export const TEXT = {

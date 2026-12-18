@@ -106,13 +106,13 @@ test('the idea: first card only with the flag; its traps and texts', () => {
   assert.equal(check(it, 1, '13').msg, 'בכפל חזקות עם אותו בסיס מחברים את המעריכים, ולא כופלים אותם.');
   assert.equal(check(it, 1, '9').msg, 'גם [[3^7]] שבמכנה נכנס לחשבון: מחלקים בו, ולכן מחסרים את המעריך שלו.');
   assert.equal(check(it, 1, '3', 0).msg, 'בדקו שוב: מה עושים עם המעריכים בכפל חזקות, ומה בחילוק?');
-  assert.equal(check(it, 1, '3', 1).msg, 'במונה מחברים את המעריכים, ואת המעריך שבמכנה מחסרים: [[4 + 5 - 7]].');
+  assert.equal(check(it, 1, '3', 1).msg, 'במונה מחברים את המעריכים, ואת המעריך שבמכנה מחסרים: [[4 + 5 - 7]]');
   assert.ok(check(it, 1, ' +2 ').ok && check(it, 1, '02').ok);
   assert.equal(check(it, 1, '2.0').note, 'כתבו בתיבה רק את המעריך, מספר שלם אחד.');
   assert.ok(check(it, 1, '  ').empty);
-  assert.equal(check(it, 2, '6').msg, '[[3^2]] זה [[3]] כפול עצמו [[2]] פעמים, ולא [[3 · 2]].');
+  assert.equal(check(it, 2, '6').msg, '[[3^2]] זה [[3]] כפול עצמו [[2]] פעמים, ולא [[3 · 2]]');
   assert.equal(check(it, 2, '27').msg, '[[27]] הוא [[3^3]]: יש כפל אחד ב-[[3]] יותר מדי.');
-  assert.equal(check(it, 2, '3').msg, '[[3]] הוא [[3^1]]: חסר כפל אחד ב-[[3]].');
+  assert.equal(check(it, 2, '3').msg, '[[3]] הוא [[3^1]]: חסר כפל אחד ב-[[3]]');
   assert.equal(check(it, 2, '8').msg, 'בדקו שוב את החישוב: [[3^2]] זה [[3]] כפול עצמו [[2]] פעמים.');
   assert.equal(check(it, 2, '3^2').note, 'כתבו מספר שלם אחד, בלי פעולות חשבון.');
   assert.ok(check(it, 2, '9').ok);
@@ -132,7 +132,7 @@ test('other forms: F3 den / prod (negative x) / all with the bare note; bare abo
   const b = { ...below, a: 5 };
   assert.equal(lesson(b), '[[5]] לבד הוא [[5^1]], ולכן מחשבים כך: [[{5^6|5^2 · 5} = 5^{6-2-1} = 5^3 = 125]].');
   assert.equal(check(b, 1, '4').trap, 'bare');
-  assert.equal(check(b, 1, '9').msg, '[[5^2 · 5]] נמצא במכנה, ולכן מחסרים את שני המעריכים, ולא מחברים אותם. שימו לב: [[5]] לבד הוא [[5^1]].');
+  assert.equal(check(b, 1, '9').msg, '[[5^2 · 5]] נמצא במכנה, ולכן מחסרים את שני המעריכים, ולא מחברים אותם. שימו לב: [[5]] לבד הוא [[5^1]]');
   const above = { ...ITEMS.find((i) => i.f === 'F1' && i.bare && i.p === 1), a: 3 };
   assert.equal(check(above, 1, String(above.e - 1)).msg, '[[3]] לבד הוא [[3^1]]: גם המעריך [[1]] נכנס לחשבון.');
   const step2 = { a: 10, f: 'F1', p: 3, q: 10, r: 7, e: 6, bare: false };

@@ -150,17 +150,17 @@ test("each mistake gets its own message", () => {
   assert.equal(checkBase(par, 2).msg, BASE_MSG.exp);
   assert.equal(checkBase(neg, -2).msg, BASE_MSG.exp);
   assert.equal(checkBase(neg, 7).msg, BASE_MSG.other);
-  assert.equal(checkValue(neg, 6).msg, "[[3^2]] זה [[3 · 3]], ולא [[3 · 2]].");
+  assert.equal(checkValue(neg, 6).msg, "[[3^2]] זה [[3 · 3]], ולא [[3 · 2]]");
   assert.equal(checkValue(neg, -6).trap, "times");
-  assert.equal(checkValue(par, 6).msg, "[[(-3)^2]] זה [[(-3) · (-3)]], ולא [[(-3) · 2]].");
+  assert.equal(checkValue(par, 6).msg, "[[(-3)^2]] זה [[(-3) · (-3)]], ולא [[(-3) · 2]]");
   assert.equal(checkValue(neg, 9).msg, VALUE_MSG.order);
   assert.equal(checkValue(wrap, 9).msg, VALUE_MSG.order);
   assert.equal(checkValue(par, -9).msg, "[[(-3)^2]] היא מכפלה של [[2]] גורמים, כל אחד [[-3]]. כשמספר הגורמים השליליים זוגי, התוצאה חיובית.");
   assert.equal(checkValue(odd, 8).msg, "[[(-2)^3]] היא מכפלה של [[3]] גורמים, כל אחד [[-2]]. כשמספר הגורמים השליליים אי-זוגי, התוצאה שלילית.");
   assert.equal(checkValue(odd, 7).msg, VALUE_MSG.other);
-  assert.equal(timesMsg(makeExpr("par", 2, 4)), "[[(-2)^4]] זה [[-2]] כפול עצמו [[4]] פעמים, ולא [[(-2) · 4]].");
-  assert.equal(timesMsg(makeExpr("neg", 3, 4)), "[[3^4]] זה [[3]] כפול עצמו [[4]] פעמים, ולא [[3 · 4]].");
-  assert.equal(timesMsg(makeExpr("neg", 2, 3)), "[[2^3]] זה [[2 · 2 · 2]], ולא [[2 · 3]].");
+  assert.equal(timesMsg(makeExpr("par", 2, 4)), "[[(-2)^4]] זה [[-2]] כפול עצמו [[4]] פעמים, ולא [[(-2) · 4]]");
+  assert.equal(timesMsg(makeExpr("neg", 3, 4)), "[[3^4]] זה [[3]] כפול עצמו [[4]] פעמים, ולא [[3 · 4]]");
+  assert.equal(timesMsg(makeExpr("neg", 2, 3)), "[[2^3]] זה [[2 · 2 · 2]], ולא [[2 · 3]]");
 });
 
 test("readNum: the forms students type", () => {
@@ -199,8 +199,8 @@ test("expansion lines and the closing lines", () => {
   assert.equal(expansion(makeExpr("par", 2, 6)), "[[(-2)^6 = 64]]");
   assert.equal(expansion(makeExpr("neg", 3, 4)), "[[-3^4 = -81]]");
   assert.equal(lesson(makePair("E", 3, 2)), "[[(-3)^2 = 9]] אבל [[-3^2 = -9]]. בלי סוגריים, המינוס לא שייך לבסיס.");
-  assert.equal(lesson(makePair("O", 2, 3)), "לשני הביטויים אותו ערך, [[-8]], אבל הבסיס שונה: ב-[[(-2)^3]] הבסיס הוא [[-2]], וב-[[-2^3]] הבסיס הוא [[2]].");
-  assert.equal(lesson(makePair("B", 3, 2)), "ב-[[(-3^2)]] הסוגריים עוטפים את המינוס ואת החזקה יחד, ובכל זאת החזקה חלה רק על [[3]].");
+  assert.equal(lesson(makePair("O", 2, 3)), "לשני הביטויים אותו ערך, [[-8]], אבל הבסיס שונה: ב-[[(-2)^3]] הבסיס הוא [[-2]], וב-[[-2^3]] הבסיס הוא [[2]]");
+  assert.equal(lesson(makePair("B", 3, 2)), "ב-[[(-3^2)]] הסוגריים עוטפים את המינוס ואת החזקה יחד, ובכל זאת החזקה חלה רק על [[3]]");
   assert.equal(countLine(1), "פתרתם תרגיל אחד");
   assert.equal(countLine(4), "פתרתם 4 תרגילים");
 });

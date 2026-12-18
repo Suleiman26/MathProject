@@ -139,9 +139,9 @@ test("checker on 7 - x + 4 (answer −1)", () => {
   assert.equal(why("0"), "bare0");
   assert.match(check("0", ex).msg, /ועם איזה סימן\?$/);
   for (const s of ["7", "-7", "4"]) assert.equal(why(s), "free", s);
-  assert.equal(check("-7", ex).msg, "[[7]] הוא מספר חופשי, בלי [[x]]. המקדם שייך לאיבר עם [[x]].");
+  assert.equal(check("-7", ex).msg, "[[7]] הוא מספר חופשי, בלי [[x]]. המקדם שייך לאיבר עם [[x]]");
   assert.equal(why("11"), "sumfree");
-  assert.equal(check("11", ex).msg, "[[11]] הוא סכום המספרים החופשיים. שואלים על האיבר עם [[x]].");
+  assert.equal(check("11", ex).msg, "[[11]] הוא סכום המספרים החופשיים. שואלים על האיבר עם [[x]]");
   assert.equal(why("5"), "other7");
   assert.equal(check("5", ex).msg, "חפשו את האיבר עם [[x]]. לא כתוב לפניו מספר: כמה [[x]] יש כאן, ועם איזה סימן?");
   for (const s of ["-x", "x", "-1x", "X"]) assert.deepEqual(check(s, ex), { kind: "warn", why: "letter", msg: W.letter("x") }, s);
@@ -159,11 +159,11 @@ test("checker: -x - 6 - 7x^2 asking x² (answer −7)", () => {
   assert.equal(check("2", ex).msg, "ה-[[2]] הקטן למעלה הוא החזקה, לא המקדם. המקדם כתוב לפני [[x^2]], לא מעליו.");
   for (const s of ["1", "-1"]) {
     assert.equal(check(s, ex).why, "other", s);
-    assert.equal(check(s, ex).msg, "[[-x]] לבדו הוא [[-1x]], אבל שואלים על המקדם של [[x^2]].");
+    assert.equal(check(s, ex).msg, "[[-x]] לבדו הוא [[-1x]], אבל שואלים על המקדם של [[x^2]]");
   }
   assert.equal(check("7", ex).why, "sign");
   assert.equal(check("6", ex).why, "free");
-  assert.equal(check("6", ex).msg, "[[-6]] הוא מספר חופשי, בלי [[x^2]]. המקדם שייך לאיבר עם [[x^2]].");
+  assert.equal(check("6", ex).msg, "[[-6]] הוא מספר חופשי, בלי [[x^2]]. המקדם שייך לאיבר עם [[x^2]]");
   assert.equal(check("x", ex).msg, W.letter("x"));
   assert.equal(check("7x^2", ex).msg, W.letter("x^2"));
 });
@@ -182,12 +182,12 @@ test("checker: the sign trap names a minus only when there is one", () => {
 
 test("checker: C2 other term written or bare; C3 not alike", () => {
   const ex = build("C2", [[12, ""], [-3, "b"], [-1, "a"]], "b", "a");
-  assert.equal(check("1", ex).msg, "[[-a]] לבדו הוא [[-1a]], אבל שואלים על המקדם של [[b]].");
+  assert.equal(check("1", ex).msg, "[[-a]] לבדו הוא [[-1a]], אבל שואלים על המקדם של [[b]]");
   const ex2 = build("C2", [[12, ""], [-3, "b"], [-1, "a"]], "a", "b");
-  assert.equal(check("3", ex2).msg, "המספר הזה שייך לאיבר עם [[b]]. שואלים על המקדם של [[a]].");
+  assert.equal(check("3", ex2).msg, "המספר הזה שייך לאיבר עם [[b]]. שואלים על המקדם של [[a]]");
   assert.equal(check("12", ex2).why, "free");
   const ex3 = build("C3", [[5, "x^2"], [-4, "x"]], "x", "x^2");
-  assert.equal(check("5", ex3).msg, "המספר הזה שייך לאיבר עם [[x^2]]. [[x^2]] ו-[[x]] אינם איברים דומים: שואלים על [[x]].");
+  assert.equal(check("5", ex3).msg, "המספר הזה שייך לאיבר עם [[x^2]]. [[x^2]] ו-[[x]] אינם איברים דומים: שואלים על [[x]]");
   assert.equal(ex3.steps[0], "האיבר עם [[x]] (בלי חזקה) הוא [[-4x]], יחד עם הסימן שלפניו.");
 });
 
@@ -195,13 +195,13 @@ test("steps", () => {
   const ex = build("C1", [[7, ""], [-1, "x"], [4, ""]], "x");
   assert.deepEqual(ex.steps, [
     "האיבר עם [[x]] הוא [[-x]], יחד עם הסימן שלפניו.",
-    "כשלא כתוב מספר לפני [[x]], הכוונה ל-1: [[-x]] זה [[-1x]].",
-    "המקדם של [[x]] הוא [[-1]].",
+    "כשלא כתוב מספר לפני [[x]], הכוונה ל-1: [[-x]] זה [[-1x]]",
+    "המקדם של [[x]] הוא [[-1]]",
   ]);
   const first = build("C1", [[3, "y"], [-7, ""]], "y");
-  assert.deepEqual(first.steps, ["האיבר עם [[y]] הוא [[3y]].", "המקדם של [[y]] הוא [[3]]."]);
+  assert.deepEqual(first.steps, ["האיבר עם [[y]] הוא [[3y]]", "המקדם של [[y]] הוא [[3]]"]);
   const plus = build("C1", [[-7, ""], [1, "y"]], "y");
-  assert.equal(plus.steps[1], "כשלא כתוב מספר לפני [[y]], הכוונה ל-1: [[y]] זה [[1y]].");
+  assert.equal(plus.steps[1], "כשלא כתוב מספר לפני [[y]], הכוונה ל-1: [[y]] זה [[1y]]");
 });
 
 test("reader", () => {

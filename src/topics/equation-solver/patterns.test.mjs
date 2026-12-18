@@ -141,7 +141,7 @@ test("expression step for 3n+1: every equivalent form is accepted, the mistakes 
     assert.deepEqual(checkRule(s, ex), { ok: true }, s);
   }
   const msg = (s) => { const r = checkRule(s, ex); assert.equal(r.ok, false, s); assert.ok(!r.format, s); return r.msg; };
-  assert.equal(msg("n+3"), "בכל שלב מוסיפים 3 גפרורים. אחרי [[n]] שלבים זה [[3n]], לא [[n+3]].");
+  assert.equal(msg("n+3"), "בכל שלב מוסיפים 3 גפרורים. אחרי [[n]] שלבים זה [[3n]], לא [[n+3]]");
   assert.equal(msg("3n"), "כמעט. הציבו [[n]] שווה 1: יוצא 3, אבל בציור יש 4. מה חסר?");
   assert.equal(msg("4n"), "ריבועים שכנים חולקים גפרור אחד. ספרו שוב כמה גפרורים חדשים יש בכל ריבוע שנוסף.");
   assert.equal(msg("3n+4"), "הציבו [[n]] שווה 1 ובדקו מול הציור של שלב 1.");

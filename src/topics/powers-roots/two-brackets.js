@@ -32,7 +32,7 @@ export const ITEMS = buildItems();
 export const question = (it, v) => `(${v}^${it.a})^${it.b} · (${v}^${it.c})^${it.d}`;
 export const aria = (it, v) => `${v} בחזקת ${it.a}, הכל בחזקת ${it.b}, כפול ${v} בחזקת ${it.c}, הכל בחזקת ${it.d}`;
 export const solvedLine = (it, v) => `${question(it, v)} = ${pw(v, it.a * it.b)} · ${pw(v, it.c * it.d)} = ${pw(v, it.e)}`;
-export const lesson = (it) => `בתוך כל סוגריים כופלים את המעריכים, ובין הסוגריים (כפל) מחברים: [[${sp(`${it.a} · ${it.b} + ${it.c} · ${it.d} = ${it.e}`)}]].`;
+export const lesson = (it) => `בתוך כל סוגריים כופלים את המעריכים, ובין הסוגריים (כפל) מחברים: [[${sp(`${it.a} · ${it.b} + ${it.c} · ${it.d} = ${it.e}`)}]]`;
 
 export const NOTE = 'כתבו בתיבה מספר שלם: המעריך.';
 

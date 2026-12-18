@@ -144,11 +144,11 @@ export function check2(c, v) {
   if (!whole(n)) return { warn: true, msg: NUM_MSG };
   if (n === c.left) return { ok: true };
   const fL = pairOf(c).f[c.L];
-  if (n === c.WA + c.WB) return { ok: false, kind: 'added', msg: `הוצאנו מהמאזניים, ולכן גם את המשקל מורידים: [[${c.WA} - ${c.WB}]], ולא [[${c.WA} + ${c.WB}]].` };
+  if (n === c.WA + c.WB) return { ok: false, kind: 'added', msg: `הוצאנו מהמאזניים, ולכן גם את המשקל מורידים: [[${c.WA} - ${c.WB}]], ולא [[${c.WA} + ${c.WB}]]` };
   if (n === c.WA) return { ok: false, kind: 'whole-A', msg: `[[${c.WA}]] גרם היו בכף לפני שהוצאנו. כמה נשאר אחרי שמוציאים [[${c.WB}]] גרם?` };
   if (n === c.WB) return { ok: false, kind: 'whole-B', msg: `[[${c.WB}]] גרם הם מה שהוצאנו. כמה נשאר מתוך [[${c.WA}]] גרם?` };
   if (c.k >= 2 && n === c.w[c.L]) return { ok: false, kind: 'one-fruit', msg: `זה המשקל של ${cnt(fL, 1)}, אבל ${stays(fL, c.k)} ${cnt(fL, c.k)}. כמה גרם נשארו בכף השנייה?` };
-  return { ok: false, kind: 'gen', msg: `בדקו את החיסור: [[${c.WA} - ${c.WB}]].` };
+  return { ok: false, kind: 'gen', msg: `בדקו את החיסור: [[${c.WA} - ${c.WB}]]` };
 }
 
 /* ── step 3: one of each ─────────────────────────────────────────────────── */
@@ -179,8 +179,8 @@ export function check3(c, v) {
     lock[c.L] = true;
     const known = `${cnt(fL, 1)} ${weighs(fL, 1)} [[${wL}]] גרם${prefilled(c) ? '.' : ', נכון.'}`;
     if (bO >= 2 && n[c.O] === bO * wO) return { ok: false, kind: 'O-not-divided', lock, msg: `${known} אבל [[${bO * wO}]] גרם הם המשקל של ${cnt(fO, bO)} יחד. כמה ${weighs(fO, 1)} ${cnt(fO, 1)}?` };
-    if (bL >= 2 && n[c.O] * bO === c.WB - wL) return { ok: false, kind: 'O-one-L-only', lock, msg: `${known} במאזניים ב יש ${cnt(fL, bL)}, ולכן מורידים [[${bL} * ${wL} = ${bL * wL}]] גרם, ולא [[${wL}]].` };
-    return { ok: false, kind: 'lock-L', lock, msg: `${known} עכשיו הציבו [[${vL} = ${wL}]] במשוואה של מאזניים ב, [[${eqStr(c.cntB, c.WB)}]], ומצאו את [[${vO}]].` };
+    if (bL >= 2 && n[c.O] * bO === c.WB - wL) return { ok: false, kind: 'O-one-L-only', lock, msg: `${known} במאזניים ב יש ${cnt(fL, bL)}, ולכן מורידים [[${bL} * ${wL} = ${bL * wL}]] גרם, ולא [[${wL}]]` };
+    return { ok: false, kind: 'lock-L', lock, msg: `${known} עכשיו הציבו [[${vL} = ${wL}]] במשוואה של מאזניים ב, [[${eqStr(c.cntB, c.WB)}]], ומצאו את [[${vO}]]` };
   }
   if (c.k >= 2 && n[c.L] === c.left) {
     if (n[c.O] === wO) lock[c.O] = true;
@@ -206,7 +206,7 @@ export function answer(c) {
 }
 export function link(c) {
   const vO = VARS[c.O], b = c.cntB[c.O];
-  return `זו השוואת מקדמים: המקדמים של [[${vO}]] שווים ([[${b}]] ו-[[${b}]]), ולכן מחסרים משוואה ממשוואה: [[${subLine(c)}]], ונשאר [[${leftEq(c)}]].`;
+  return `זו השוואת מקדמים: המקדמים של [[${vO}]] שווים ([[${b}]] ו-[[${b}]]), ולכן מחסרים משוואה ממשוואה: [[${subLine(c)}]], ונשאר [[${leftEq(c)}]]`;
 }
 export function steps(c) {
   const P = pairOf(c), vL = VARS[c.L], vO = VARS[c.O], wL = c.w[c.L], wO = c.w[c.O];

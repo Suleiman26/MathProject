@@ -22,7 +22,7 @@ export function items() {
 }
 
 export const solvedLine = (it) => `${it.a}√${it.b} = √${it.s} · √${it.b} = √${it.N}`;
-export const lesson = (it) => `[[${sp(`${it.a}√${it.b} = √${it.s} · √${it.b} = √(${it.s} · ${it.b}) = √${it.N}`)}]]. את [[${it.a}]] מכניסים לשורש כ-[[${sp(`${it.a}^2 = ${it.s}`)}]].`;
+export const lesson = (it) => `[[${sp(`${it.a}√${it.b} = √${it.s} · √${it.b} = √(${it.s} · ${it.b}) = √${it.N}`)}]]. את [[${it.a}]] מכניסים לשורש כ-[[${sp(`${it.a}^2 = ${it.s}`)}]]`;
 
 /** { empty } | { note } | { ok } | { msg } */
 export function check(it, vals, before = 0) {
@@ -37,7 +37,7 @@ export function check(it, vals, before = 0) {
   else if (v === a + b || v === s + b) msg = `בתוך השורש כופלים, לא מחברים: [[${sp(`${a}√${b} = √${s} · √${b}`)}]].`;
   else if (v === s) msg = `שכחתם את [[${b}]]: גם הוא נשאר בתוך השורש.`;
   else msg = `[[√${v}]] ${v < N ? 'קטן' : 'גדול'} מ-[[${a}√${b}]].`;
-  if (before >= 1) msg += ` בדקו: [[${sp(`(${a}√${b})^2 = ${a}^2 · ${b}`)}]].`;
+  if (before >= 1) msg += ` בדקו: [[${sp(`(${a}√${b})^2 = ${a}^2 · ${b}`)}]]`;
   return { msg };
 }
 

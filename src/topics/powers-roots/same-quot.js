@@ -85,7 +85,7 @@ export function check(it, n, m, found = [], wrongBefore = 0) {
     return { trap: 'div', msg: `[[${n} ÷ ${m} = ${d}]], אבל בחילוק חזקות מחסרים את המעריכים: [[${lhs(b, n, m)} = ${b}^${n - m} = ${value(b, n, m)}]], ולא ${T}.` };
   }
   let msg = `[[${lhs(b, n, m)} = ${b}^${n - m} = ${value(b, n, m)}]], ולא ${T}.`;
-  if (wrongBefore >= 1) msg += ` שימו לב: [[${T} = ${b}^${d}]].`;
+  if (wrongBefore >= 1) msg += ` שימו לב: [[${T} = ${b}^${d}]]`;
   return { trap: n - m < d ? 'low' : 'high', msg };
 }
 
@@ -95,7 +95,7 @@ export const okLine = (it, n, m, left) => `נמצא: [[${lhs(it.b, n, m)} = ${ta
 /** the closing line: the three differences, then the rule */
 export function lesson(it, pairs) {
   const diffs = pairs.map(([n, m]) => `[[${n} − ${m} = ${it.d}]]`).join(', ');
-  return `בכל הזוגות ההפרש בין המעריכים הוא ${it.d}: ${diffs}. המנה תלויה רק בהפרש: [[${it.b}^{n} ÷ ${it.b}^{m} = ${it.b}^{n − m}]].`;
+  return `בכל הזוגות ההפרש בין המעריכים הוא ${it.d}: ${diffs}. המנה תלויה רק בהפרש: [[${it.b}^{n} ÷ ${it.b}^{m} = ${it.b}^{n − m}]]`;
 }
 
 /* the screen (./PairHunt.jsx): sliders x = n, y = m; the readout in two pieces (they may wrap apart on a phone) */

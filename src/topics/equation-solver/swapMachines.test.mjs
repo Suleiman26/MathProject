@@ -85,13 +85,13 @@ test("check: 0–200 right only when right; traps only on their own numbers, wit
       kinds[r.why] = (kinds[r.why] || 0) + 1;
       assert.equal(r.v, v);
       if (f === "P3") {
-        if (r.why === "same") { assert.equal(v, it.c); assert.equal(r.msg, `מכונה ב מוסיפה לפני הכפל, ולכן גם [[${it.c}]] יוכפל ב-[[${it.k}]].`); }
-        if (r.why === "sub") { assert.equal(v, it.c - it.k); assert.equal(r.msg, `[[${it.c - it.k}]] הוא [[${it.c} - ${it.k}]]. חפשו מספר שכפול [[${it.k}]] נותן [[${it.c}]].`); }
+        if (r.why === "same") { assert.equal(v, it.c); assert.equal(r.msg, `מכונה ב מוסיפה לפני הכפל, ולכן גם [[${it.c}]] יוכפל ב-[[${it.k}]]`); }
+        if (r.why === "sub") { assert.equal(v, it.c - it.k); assert.equal(r.msg, `[[${it.c - it.k}]] הוא [[${it.c} - ${it.k}]]. חפשו מספר שכפול [[${it.k}]] נותן [[${it.c}]]`); }
         assert.ok(r.why !== "sum");
       } else {
         const verb = f === "P1" ? "מוסיפה" : "מחסרת";
-        if (r.why === "same") { assert.equal(v, it.a); assert.equal(r.msg, `מכונה א ${verb} [[${it.a}]] לפני הכפל, ולכן גם [[${it.a}]] מוכפל ב-[[${it.k}]].`); }
-        if (r.why === "sum") { assert.equal(v, it.a + it.k); assert.equal(r.msg, `[[${it.a + it.k}]] הוא [[${it.a} + ${it.k}]], אבל במכונה א ה-[[${it.a}]] מוכפל ב-[[${it.k}]].`); }
+        if (r.why === "same") { assert.equal(v, it.a); assert.equal(r.msg, `מכונה א ${verb} [[${it.a}]] לפני הכפל, ולכן גם [[${it.a}]] מוכפל ב-[[${it.k}]]`); }
+        if (r.why === "sum") { assert.equal(v, it.a + it.k); assert.equal(r.msg, `[[${it.a + it.k}]] הוא [[${it.a} + ${it.k}]], אבל במכונה א ה-[[${it.a}]] מוכפל ב-[[${it.k}]]`); }
         assert.ok(r.why !== "sub");
       }
       if (r.why === "diff") {

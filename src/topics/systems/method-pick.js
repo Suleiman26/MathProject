@@ -155,7 +155,7 @@ function methodHint(s) {
   if (s.add) { const [p, q] = eCoefs(s); return `בדקו את החיבור: [[${term(p, s.E)}]] ו-[[${term(q, s.E)}]] מתבטלים, ונשארת משוואה עם [[${s.K}]] בלבד.`; }
   const r = reduced(s);
   const q = r.q < 0 ? `(${term(r.q, s.K)})` : term(r.q, s.K);
-  return `בדקו את החיסור: מחסרים איבר מאיבר, וגם את המספרים שמימין. שימו לב לסימנים: [[${term(r.p, s.K)} - ${q} = ${term(r.coef, s.K)}]].`;
+  return `בדקו את החיסור: מחסרים איבר מאיבר, וגם את המספרים שמימין. שימו לב לסימנים: [[${term(r.p, s.K)} - ${q} = ${term(r.coef, s.K)}]]`;
 }
 
 /**
@@ -169,7 +169,7 @@ function methodHint(s) {
 export function checkSolve(s, xv, yv) {
   const xe = !String(xv == null ? '' : xv).trim(), ye = !String(yv == null ? '' : yv).trim();
   if (xe && ye) return { empty: true };
-  if (xe || ye) { const at = xe ? 'x' : 'y'; return { warn: true, at, msg: `כתבו גם את [[${at}]].` }; }
+  if (xe || ye) { const at = xe ? 'x' : 'y'; return { warn: true, at, msg: `כתבו גם את [[${at}]]` }; }
   const x = readNum(xv), y = readNum(yv);
   if (x === null || !Number.isInteger(x)) return { warn: true, at: 'x', msg: NUM_MSG };
   if (y === null || !Number.isInteger(y)) return { warn: true, at: 'y', msg: NUM_MSG };
@@ -178,8 +178,8 @@ export function checkSolve(s, xv, yv) {
   if (x0 !== y0 && x === y0 && y === x0) {
     return { ok: false, kind: 'swap', lock: null, msg: 'המספרים נכונים, אבל התחלפו ביניהם: איזה מהם הוא [[x]] ואיזה [[y]]?' };
   }
-  if (x === x0) return { ok: false, kind: 'x', lock: 'x', msg: `[[x]] נכון. הציבו [[x = ${num(x0)}]] באחת המשוואות ומצאו את [[y]].` };
-  if (y === y0) return { ok: false, kind: 'y', lock: 'y', msg: `[[y]] נכון. הציבו [[y = ${num(y0)}]] באחת המשוואות ומצאו את [[x]].` };
+  if (x === x0) return { ok: false, kind: 'x', lock: 'x', msg: `[[x]] נכון. הציבו [[x = ${num(x0)}]] באחת המשוואות ומצאו את [[y]]` };
+  if (y === y0) return { ok: false, kind: 'y', lock: 'y', msg: `[[y]] נכון. הציבו [[y = ${num(y0)}]] באחת המשוואות ומצאו את [[x]]` };
   const fits = s.eqs.map((e) => holds(e, x, y));
   if (fits[0] !== fits[1]) {
     return { ok: false, kind: 'one', lock: null, msg: `הזוג שכתבתם מקיים רק את המשוואה ${ORD[fits[0] ? 0 : 1]}. פתרון של מערכת מקיים את שתיהן.` };

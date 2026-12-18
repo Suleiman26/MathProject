@@ -86,16 +86,16 @@ export const countLine = (k) => (k === 1 ? 'פתרתם תרגיל אחד' : `פ�
 /** step 1, a wrong option (counted): why that option is not the mistake */
 export function optWrong(it, picked) {
   const { a, s, b, n } = it;
-  if (picked === 'SQ') return `לא זו הטעות: מהשורש יצא [[${a}]], השורש של [[${s}]].`;
+  if (picked === 'SQ') return `לא זו הטעות: מהשורש יצא [[${a}]], השורש של [[${s}]]`;
   if (picked === 'BOTH') return `לא זו הטעות: [[${it.kind === 'SPLIT' ? it.bb : b}]] נשאר בתוך השורש.`;
   return `לא זו הטעות: [[${sp(`${s} · ${b} = ${n}`)}]], הפירוק נכון.`;
 }
 /** step 1 closed: what the mistake is */
 export function why(it) {
   const { a, s, b, n } = it;
-  if (it.kind === 'SQ') return `[[${s}]] הוא הריבוע, ומהשורש יוצא השורש שלו: [[${sp(`√${s} = ${a}`)}]].`;
-  if (it.kind === 'BOTH') return `[[${b}]] אינו ריבוע, ולכן הוא נשאר בשורש: [[√${b}]].`;
-  return `[[${sp(`${s} · ${it.bb} = ${s * it.bb}`)}]], ולא [[${n}]]. הפירוק הנכון: [[${sp(`${n} = ${s} · ${b}`)}]].`;
+  if (it.kind === 'SQ') return `[[${s}]] הוא הריבוע, ומהשורש יוצא השורש שלו: [[${sp(`√${s} = ${a}`)}]]`;
+  if (it.kind === 'BOTH') return `[[${b}]] אינו ריבוע, ולכן הוא נשאר בשורש: [[√${b}]]`;
+  return `[[${sp(`${s} · ${it.bb} = ${s * it.bb}`)}]], ולא [[${n}]]. הפירוק הנכון: [[${sp(`${n} = ${s} · ${b}`)}]]`;
 }
 
 const bigSquare = (r) => { for (let k = Math.floor(Math.sqrt(r)); k >= 2; k--) if (r % (k * k) === 0) return k * k; return 1; };
@@ -120,7 +120,7 @@ export function check2(it, cSrc, rSrc, wrongBefore = 0) {
     const k = bigSquare(r);
     msg = `[[${c}√${r}]] שווה ל-[[√${n}]], אבל אפשר להמשיך: [[${r}]] מתחלק ב-[[${k}]], ומוציאים מהשורש את הריבוע הגדול ביותר.`;
   }
-  if (wrongBefore >= 1) msg += ` הריבוע הגדול ביותר שמחלק את [[${n}]] הוא [[${s}]].`;
+  if (wrongBefore >= 1) msg += ` הריבוע הגדול ביותר שמחלק את [[${n}]] הוא [[${s}]]`;
   return { msg };
 }
 

@@ -50,7 +50,7 @@ export function rowMsg(rw, v, x, y) {
   if (n > 1) {
     const b = kind === 'F' ? k[1] : k;
     if (same(Math.abs(x), Math.abs(y), 1, b * n) || same(Math.abs(x), Math.abs(y), b * n, kind === 'F' ? k[0] * n : 1)) {
-      return { msg: `${at}[[${sp(`${b}^${n}`)}]] הוא [[${sp(Array(n).fill(b).join(' · '))}]], לא [[${sp(`${b} · ${n}`)}]].` };
+      return { msg: `${at}[[${sp(`${b}^${n}`)}]] הוא [[${sp(Array(n).fill(b).join(' · '))}]], לא [[${sp(`${b} · ${n}`)}]]` };
     }
   }
   return { msg: `${at}${kind === 'F' ? `${flip}, ואז מעלים בחזקה.` : `${flip}.`}` };

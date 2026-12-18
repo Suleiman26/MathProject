@@ -50,7 +50,7 @@ const TAGS = { height: 'גובה', age: 'גיל', money: 'כסף', pages: 'קר�
 function factOf(ctx, A) {
   switch (ctx) {
     case 'height': return `הגובה של ${A.n} הוא [[x]] ס״מ.`;
-    case 'age': return `${A.n} ${g(A, 'בן', 'בת')} [[x]].`;
+    case 'age': return `${A.n} ${g(A, 'בן', 'בת')} [[x]]`;
     case 'money': return `ל${A.n} יש [[x]] שקלים.`;
     case 'pages': return `${A.n} ${g(A, 'קרא', 'קראה')} [[x]] עמודים.`;
     default: return `${A.n} ${g(A, 'צבר', 'צברה')} [[x]] נקודות.`;
@@ -218,7 +218,7 @@ export function checkBar(bar, s) {
   if (!bar.length) return { ok: false, warn: true, msg: `לחצו על חלק כדי להוסיף אותו לפס של ${B}.` };
   if (np && nm) return { ok: false, warn: true, msg: `הוספתם ${n} וגם הורדתם ${n}: הם מבטלים זה את זה. הסירו את שניהם.` };
   if (nx === s.m && np - nm === s.sign) return { ok: true };
-  if (!nx) return { ok: false, msg: `הפס של ${B} נבנה מהפס של ${A}: התחילו מ-[[x]].` };
+  if (!nx) return { ok: false, msg: `הפס של ${B} נבנה מהפס של ${A}: התחילו מ-[[x]]` };
   if (s.fam === 'times') {
     if (nx === 1 && np === 1 && !nm) return { ok: false, msg: `פי ${s.m} פירושו ${s.m} פסים של [[x]] אחד אחרי השני, ולא [[x]] ועוד ${s.m}.` };
     if (nx === s.m) return { ok: false, msg: `פי ${s.m} זה רק ${s.m} פסים של [[x]]. בסיפור לא מוסיפים ולא מורידים מספר.` };
@@ -253,9 +253,9 @@ export function optionsOf(s, r = Math.random) {
     ]; break;
     case 'times': list = [
       [`${m}x`, ''],
-      [`x+${m}`, `פי ${m} זה כפל: בפס יש ${m} פסים של [[x]].`],
+      [`x+${m}`, `פי ${m} זה כפל: בפס יש ${m} פסים של [[x]]`],
       [`x/${m}`, `[[x/${m}]] קטן מ-[[x]]. הפס של ${B} ארוך פי ${m}.`],
-      [`x-${m}`, `בפס של ${B} לא מורידים כלום: יש בו רק ${m} פסים של [[x]].`],
+      [`x-${m}`, `בפס של ${B} לא מורידים כלום: יש בו רק ${m} פסים של [[x]]`],
     ]; break;
     case 'times-plus': list = [
       [`${m}x+${k}`, ''],

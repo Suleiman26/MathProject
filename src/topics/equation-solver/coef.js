@@ -105,9 +105,9 @@ export function steps(ex) {
   const name = fam === 'C3' && asked === 'x' ? '[[x]] (בלי חזקה)' : `[[${asked}]]`;
   const out = [];
   // a first term written without a sign has no "sign before it"
-  out.push(coef > 0 ? (pos === 0 ? `האיבר עם ${name} הוא [[${t}]].` : `האיבר עם ${name} הוא [[${t}]], ולפניו פלוס.`) : `האיבר עם ${name} הוא [[${t}]], יחד עם הסימן שלפניו.`);
-  if (A(coef) === 1) out.push(`כשלא כתוב מספר לפני [[${asked}]], הכוונה ל-1: [[${t}]] זה [[${coef < 0 ? '-' : ''}1${asked}]].`);
-  out.push(`המקדם של [[${asked}]] הוא [[${num(coef)}]].`);
+  out.push(coef > 0 ? (pos === 0 ? `האיבר עם ${name} הוא [[${t}]]` : `האיבר עם ${name} הוא [[${t}]], ולפניו פלוס.`) : `האיבר עם ${name} הוא [[${t}]], יחד עם הסימן שלפניו.`);
+  if (A(coef) === 1) out.push(`כשלא כתוב מספר לפני [[${asked}]], הכוונה ל-1: [[${t}]] זה [[${coef < 0 ? '-' : ''}1${asked}]]`);
+  out.push(`המקדם של [[${asked}]] הוא [[${num(coef)}]]`);
   return out;
 }
 
@@ -160,7 +160,7 @@ export function read(input) {
 
 /* ── The texts ─────────────────────────────────────────────────────────── */
 export const W = {
-  letter: (v) => `כתבו רק מספר, בלי [[${v}]].`,
+  letter: (v) => `כתבו רק מספר, בלי [[${v}]]`,
   letters: 'כתבו רק מספר, בלי אותיות.',
   sign: (v) => `סימן לבד אינו מספר. המקדם הוא מספר: כמה [[${v}]] יש כאן, ועם איזה סימן?`,
   format: 'כתבו כאן מספר שלם, עם מינוס אם צריך.',
@@ -204,15 +204,15 @@ export function check(input, ex) {
   // 4. the other letter term's coefficient
   if (other && A(v) === A(other.c)) {
     const o = other.sym;
-    if (A(other.c) === 1) return err('other', `[[${term(other.c, o)}]] לבדו הוא [[${other.c < 0 ? '-' : ''}1${o}]], אבל שואלים על המקדם של [[${asked}]].`);
-    if (fam === 'C3') return err('other', `המספר הזה שייך לאיבר עם [[${o}]]. [[${o}]] ו-[[${asked}]] אינם איברים דומים: שואלים על [[${asked}]].`);
-    return err('other', `המספר הזה שייך לאיבר עם [[${o}]]. שואלים על המקדם של [[${asked}]].`);
+    if (A(other.c) === 1) return err('other', `[[${term(other.c, o)}]] לבדו הוא [[${other.c < 0 ? '-' : ''}1${o}]], אבל שואלים על המקדם של [[${asked}]]`);
+    if (fam === 'C3') return err('other', `המספר הזה שייך לאיבר עם [[${o}]]. [[${o}]] ו-[[${asked}]] אינם איברים דומים: שואלים על [[${asked}]]`);
+    return err('other', `המספר הזה שייך לאיבר עם [[${o}]]. שואלים על המקדם של [[${asked}]]`);
   }
   // 5. a free number
   const n = ns.find((x) => A(x) === A(v));
-  if (n != null) return err('free', `[[${num(n)}]] הוא מספר חופשי, בלי [[${asked}]]. המקדם שייך לאיבר עם [[${asked}]].`);
+  if (n != null) return err('free', `[[${num(n)}]] הוא מספר חופשי, בלי [[${asked}]]. המקדם שייך לאיבר עם [[${asked}]]`);
   // 6. the sum of the free numbers (C1)
-  if (S != null && A(v) === A(S)) return err('sumfree', `[[${num(S)}]] הוא סכום המספרים החופשיים. שואלים על האיבר עם [[${asked}]].`);
+  if (S != null && A(v) === A(S)) return err('sumfree', `[[${num(S)}]] הוא סכום המספרים החופשיים. שואלים על האיבר עם [[${asked}]]`);
   // 7. anything else
   return err('other7', bare
     ? `חפשו את האיבר עם [[${asked}]]. לא כתוב לפניו מספר: כמה [[${asked}]] יש כאן, ועם איזה סימן?`

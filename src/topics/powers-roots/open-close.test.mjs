@@ -130,8 +130,8 @@ test("every check case on a sample row, with its exact text", () => {
   const f = FIRST[0];
   const t = (b, e) => check(f, String(b), String(e));
   assert.ok(t(5, 5).ok);
-  assert.deepEqual(t(25, 5), { kind: "multBases", mark: { base: "bad", exp: "ok" }, text: "[[25]] מתקבל מכפל הבסיסים, [[5 · 5 = 25]]. בכפל הפתוח כל הגורמים הם [[5]], ולכן הבסיס נשאר [[5]]." });
-  assert.deepEqual(t(6, 5), { kind: "base", mark: { base: "bad", exp: "ok" }, text: "בכפל הפתוח כל הגורמים הם [[5]], ולכן הבסיס הוא [[5]]." });
+  assert.deepEqual(t(25, 5), { kind: "multBases", mark: { base: "bad", exp: "ok" }, text: "[[25]] מתקבל מכפל הבסיסים, [[5 · 5 = 25]]. בכפל הפתוח כל הגורמים הם [[5]], ולכן הבסיס נשאר [[5]]" });
+  assert.deepEqual(t(6, 5), { kind: "base", mark: { base: "bad", exp: "ok" }, text: "בכפל הפתוח כל הגורמים הם [[5]], ולכן הבסיס הוא [[5]]" });
   assert.deepEqual(t(5, 6), { kind: "prod", mark: { base: "ok", exp: "bad" }, text: "[[6]] הוא מכפלת המעריכים, [[2 · 3 = 6]]. ספרו כמה פעמים [[5]] מופיע בכפל הפתוח." });
   assert.deepEqual(t(5, 3), { kind: "one", mark: { base: "ok", exp: "bad" }, text: "[[3]] הוא רק המעריך של [[5^3]]. ספרו את כל הגורמים בכפל הפתוח." });
   assert.deepEqual(t(5, 4), { kind: "count", mark: { base: "ok", exp: "bad" }, text: "ספרו שוב: כמה פעמים [[5]] מופיע בכפל הפתוח?" });
@@ -154,7 +154,7 @@ test("every check case on a sample row, with its exact text", () => {
   const m = row([3, 1], [3, 3], [3, 1]);
   assert.equal(check(m, "3", "3").kind, "one");
   // "אי אפשר לסגור" on a closing row
-  assert.deepEqual(checkCant(f), { kind: "canClose", text: "כל הגורמים בכפל הפתוח הם [[5]]: אפשר לסגור אותו לחזקה אחת של [[5]]." });
+  assert.deepEqual(checkCant(f), { kind: "canClose", text: "כל הגורמים בכפל הפתוח הם [[5]]: אפשר לסגור אותו לחזקה אחת של [[5]]" });
   // a row that does not close
   const n = FIRST[1];
   assert.deepEqual(check(n, "6", "5"), { kind: "multBases", mark: { base: "bad", exp: "bad" }, text: "בכפל הפתוח אין [[6]]: יש בו [[2]] וגם [[3]]. האם מספר אחד חוזר בכל הגורמים?" });

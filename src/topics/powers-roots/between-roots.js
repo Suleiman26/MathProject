@@ -100,18 +100,18 @@ const nearOf = (it) => (it.near === 'lo' ? { x: it.a, sq: it.lo2, far: it.hi2 } 
 /** step 2, a wrong choice (counted) */
 export function wrong2(it) {
   const { x, sq, far } = nearOf(it);
-  return `[[${it.n}]] קרוב יותר ל-[[${sq}]] מאשר ל-[[${far}]], ולכן [[√${it.n}]] קרוב יותר ל-[[${x}]].`;
+  return `[[${it.n}]] קרוב יותר ל-[[${sq}]] מאשר ל-[[${far}]], ולכן [[√${it.n}]] קרוב יותר ל-[[${x}]]`;
 }
 /** step 2, after any choice: the two distances */
 export function after2(it) {
   const { x, sq } = nearOf(it);
   const d1 = it.n - it.lo2;
   const d2 = it.hi2 - it.n;
-  return `[[${sp(`${it.n} - ${it.lo2} = ${d1}`)}]] ו-[[${sp(`${it.hi2} - ${it.n} = ${d2}`)}]]: [[${it.n}]] קרוב יותר ל-[[${sq}]], ולכן [[√${it.n}]] קרוב יותר ל-[[${x}]].`;
+  return `[[${sp(`${it.n} - ${it.lo2} = ${d1}`)}]] ו-[[${sp(`${it.hi2} - ${it.n} = ${d2}`)}]]: [[${it.n}]] קרוב יותר ל-[[${sq}]], ולכן [[√${it.n}]] קרוב יותר ל-[[${x}]]`;
 }
 /** where √N sits between a (0) and a + 1 (1): for the number line only */
 export const dotAt = (it) => Math.sqrt(it.n) - it.a;
 
 export function lesson(it) {
-  return `[[${sp(`${it.lo2} < ${it.n} < ${it.hi2}`)}]], ולכן [[${sp(`${it.a} < √${it.n} < ${it.a + 1}`)}]]. השורש קרוב יותר למספר שהריבוע שלו קרוב יותר ל-[[${it.n}]].`;
+  return `[[${sp(`${it.lo2} < ${it.n} < ${it.hi2}`)}]], ולכן [[${sp(`${it.a} < √${it.n} < ${it.a + 1}`)}]]. השורש קרוב יותר למספר שהריבוע שלו קרוב יותר ל-[[${it.n}]]`;
 }

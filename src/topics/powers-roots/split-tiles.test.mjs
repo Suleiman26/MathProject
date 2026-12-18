@@ -62,13 +62,13 @@ test("the idea's example first (first visit only): 2^10, then one factor equals 
   const d = makeDeck(seeded(1));
   assert.equal(d(), IDEA);
   assert.equal(ask1(2, 10), "כתבו את [[2^{10}]] כמכפלה של שתי חזקות של [[2]], בשלוש דרכים.");
-  assert.equal(ask2(IDEA), "עכשיו כתבו את [[2^{10}]] כמכפלה של שתי חזקות של [[2]], כך שאחד הגורמים שווה [[32]].");
+  assert.equal(ask2(IDEA), "עכשיו כתבו את [[2^{10}]] כמכפלה של שתי חזקות של [[2]], כך שאחד הגורמים שווה [[32]]");
   // his three ways are right, in any order of finding
   const f = [];
   for (const [p, q] of [[3, 7], [4, 6], [1, 9]]) { assert.equal(check1(2, 10, f, p, q).kind, "right"); f.push([p, q]); }
   assert.equal(done1(2, 10, f), "2^{10} = 2^3 · 2^7 = 2^4 · 2^6 = 2^1 · 2^9");
   assert.equal(check2(IDEA, 5, 5).kind, "right");
-  assert.equal(lesson(IDEA), "[[32]] הוא [[2^5]], ולכן המעריך של הגורם השני הוא [[10 - 5 = 5]], כלומר [[2^{10} = 2^5 · 2^5]].");
+  assert.equal(lesson(IDEA), "[[32]] הוא [[2^5]], ולכן המעריך של הגורם השני הוא [[10 - 5 = 5]], כלומר [[2^{10} = 2^5 · 2^5]]");
   // a later visit: never forced
   let forced = 0;
   for (let s = 1; s <= 200; s++) if (makeDeck(seeded(s), { idea: false })() === IDEA) forced++;
@@ -106,23 +106,23 @@ test("step 1: each case with its exact text", () => {
   assert.equal(check1(2, 10, [[3, 7]], 3, 7).warn, "את הדרך הזו כבר מצאתם. חפשו זוג מעריכים אחר.");
   assert.equal(check1(2, 10, [[3, 7]], 7, 3).warn, "זו אותה דרך כמו [[2^3 · 2^7]], רק בסדר הפוך. בכפל מותר להחליף את הסדר, ולכן חפשו זוג מעריכים אחר.");
   assert.equal(check1(2, 10, [[5, 5]], 5, 5).kind, "same");
-  assert.equal(check1(2, 10, [], 2, 5).err, "בכפל חזקות עם אותו בסיס מחברים את המעריכים, ולא כופלים אותם: [[2^2 · 2^5 = 2^{2+5} = 2^7]], ולא [[2^{10}]].");
+  assert.equal(check1(2, 10, [], 2, 5).err, "בכפל חזקות עם אותו בסיס מחברים את המעריכים, ולא כופלים אותם: [[2^2 · 2^5 = 2^{2+5} = 2^7]], ולא [[2^{10}]]");
   assert.equal(check1(2, 10, [], 3, 4, 0).err, "[[2^3 · 2^4 = 2^{3+4} = 2^7]], ולא [[2^{10}]].");
-  assert.equal(check1(2, 10, [], 3, 4, 1).err, "[[2^3 · 2^4 = 2^{3+4} = 2^7]], ולא [[2^{10}]]. סכום המעריכים צריך להיות [[10]].");
+  assert.equal(check1(2, 10, [], 3, 4, 1).err, "[[2^3 · 2^4 = 2^{3+4} = 2^7]], ולא [[2^{10}]]. סכום המעריכים צריך להיות [[10]]");
   assert.equal(check1(2, 10, [], 1, 10 - 0).kind, "sum"); // 1 · 10 is no product trap (p, q ≥ 2)
 });
 
 test("step 2: each case with its exact text", () => {
   const it = (fam, a, N, k) => ITEMS[fam].find((i) => i.a === a && i.N === N && (k == null || i.c.k === k));
-  assert.equal(check2(IDEA, 3, 7).err, "[[2^3 · 2^7]] שווה [[2^{10}]], אבל אף גורם אינו שווה [[32]]. כתבו קודם את [[32]] כחזקה של [[2]].");
-  assert.equal(check2(IDEA, 5, 3).err, "נכון ש-[[2^5 = 32]]. אבל [[2^5 · 2^3 = 2^{5+3} = 2^8]], ולא [[2^{10}]].");
+  assert.equal(check2(IDEA, 3, 7).err, "[[2^3 · 2^7]] שווה [[2^{10}]], אבל אף גורם אינו שווה [[32]]. כתבו קודם את [[32]] כחזקה של [[2]]");
+  assert.equal(check2(IDEA, 5, 3).err, "נכון ש-[[2^5 = 32]]. אבל [[2^5 · 2^3 = 2^{5+3} = 2^8]], ולא [[2^{10}]]");
   assert.equal(check2(IDEA, 2, 5).kind, "vHas"); // vHas before prod
   assert.equal(check2(IDEA, 5, 5).kind, "right");
-  assert.equal(check2(it("E", 3, 8), 3, 5).err, "[[3^3 · 3^5]] שווה [[3^8]], אבל הגורמים אינם שווים: [[3^3]] ו-[[3^5]].");
-  assert.equal(check2(it("I", 2, 10), 2, 8).err, "[[2^2]] אינו [[2]] עצמו. [[2]] עצמו הוא [[2^1]].");
-  assert.equal(check2(it("I", 3, 9), 3, 6).err, "[[3^3]] אינו [[3]] עצמו. [[3]] עצמו הוא [[3^1]].");
+  assert.equal(check2(it("E", 3, 8), 3, 5).err, "[[3^3 · 3^5]] שווה [[3^8]], אבל הגורמים אינם שווים: [[3^3]] ו-[[3^5]]");
+  assert.equal(check2(it("I", 2, 10), 2, 8).err, "[[2^2]] אינו [[2]] עצמו. [[2]] עצמו הוא [[2^1]]");
+  assert.equal(check2(it("I", 3, 9), 3, 6).err, "[[3^3]] אינו [[3]] עצמו. [[3]] עצמו הוא [[3^1]]");
   assert.equal(check2(it("I", 2, 10), 4, 6).err, "[[2^4 · 2^6]] שווה [[2^{10}]], אבל אף גורם אינו [[2]] עצמו.");
-  assert.equal(check2(it("D", 2, 12), 3, 9).err, "[[2^3 · 2^9]] שווה [[2^{12}]], אבל המעריך [[9]] אינו פי 2 מהמעריך [[3]].");
+  assert.equal(check2(it("D", 2, 12), 3, 9).err, "[[2^3 · 2^9]] שווה [[2^{12}]], אבל המעריך [[9]] אינו פי 2 מהמעריך [[3]]");
   // advisor fix 3: a^1 already placed → never the "bare" text (5^8, pair 5 · 1: the sum is the mistake)
   assert.equal(check2(it("I", 5, 8), 5, 1).kind, "sum");
   assert.equal(check2(it("I", 5, 8), 1, 5).kind, "sum");
@@ -149,7 +149,7 @@ test("fuzz: verdicts, every trap true for its pair, no answer in an error text, 
       if (r.kind === "same") assert.ok(isRight && found.some(([x, y]) => x === p && y === q));
       for (const k of ["ok", "err", "warn"]) if (r[k]) clean(r[k], `step1 ${r.kind}`);
       if (r.kind === "sum" && ng === 0) assert.ok(!r.err.includes("סכום"));
-      if (r.kind === "sum" && ng === 1) assert.ok(r.err.includes(`סכום המעריכים צריך להיות [[${N}]].`));
+      if (r.kind === "sum" && ng === 1) assert.ok(r.err.includes(`סכום המעריכים צריך להיות [[${N}]]`));
     }
   }
   for (const fam of Object.keys(ITEMS)) for (const it of ITEMS[fam]) for (const p of [null, ...TILES]) for (const q of [null, ...TILES]) for (const ng of [0, 1]) {

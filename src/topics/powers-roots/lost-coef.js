@@ -55,7 +55,7 @@ export function solvedLine(it, v) {
 
 /** step 1, a wrong pick: a hint that does not name the mistake (step 2 asks for it) */
 export function pickHint(it, v) {
-  return `זו לא התשובה הנכונה. בחזקה של מכפלה מעלים בחזקה [[${it.b}]] כל גורם שבסוגריים: גם את המקדם [[${it.k}]] וגם את [[${pw(v, it.a)}]].`;
+  return `זו לא התשובה הנכונה. בחזקה של מכפלה מעלים בחזקה [[${it.b}]] כל גורם שבסוגריים: גם את המקדם [[${it.k}]] וגם את [[${pw(v, it.a)}]]`;
 }
 
 /** step 2, after the right mistake is found (or shown): why this answer is wrong */
@@ -71,10 +71,10 @@ export function whyLine(it, v, kind) {
 export function nameErr(it, v, kind, picked) {
   const { k, a, b } = it;
   const o = options(it, v).find((x) => x.kind === kind);
-  if (kind === 'E3') return `במקדם של [[${o.s}]] אין טעות: [[${sp(`${k}^${b} = ${k ** b}`)}]]. הטעות במעריך של [[${v}]]: [[${a + b}]] במקום [[${a * b}]].`;
-  if (picked === 'E3') return `המעריך של [[${v}]] ב-[[${o.s}]] נכון ([[${a * b}]]). הטעות במקדם: [[${o.c}]] במקום [[${k ** b}]].`;
+  if (kind === 'E3') return `במקדם של [[${o.s}]] אין טעות: [[${sp(`${k}^${b} = ${k ** b}`)}]]. הטעות במעריך של [[${v}]]: [[${a + b}]] במקום [[${a * b}]]`;
+  if (picked === 'E3') return `המעריך של [[${v}]] ב-[[${o.s}]] נכון ([[${a * b}]]). הטעות במקדם: [[${o.c}]] במקום [[${k ** b}]]`;
   if (kind === 'E1') return `אם כופלים את [[${k}]] במעריך [[${b}]] יוצא [[${k * b}]], אבל כאן המקדם [[${k}]] לא השתנה בכלל.`;
-  return `כאן המקדם השתנה ל-[[${k * b}]], כלומר משהו נעשה בו. [[${k * b}]] הוא [[${sp(`${k} · ${b}`)}]] ולא [[${sp(`${k}^${b}`)}]].`;
+  return `כאן המקדם השתנה ל-[[${k * b}]], כלומר משהו נעשה בו. [[${k * b}]] הוא [[${sp(`${k} · ${b}`)}]] ולא [[${sp(`${k}^${b}`)}]]`;
 }
 
 export function lesson(it) {

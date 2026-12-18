@@ -129,9 +129,9 @@ export function specialDeck(rand = Math.random) {
    −/– as minus, direction marks, a leading +.
    → { v: fraction } or { err: 'empty' | 'comma' | 'calc' | 'num' } */
 export const NOTE = {
-  comma: 'כתבו את המספר בלי פסיקים. במספר עשרוני כותבים נקודה, למשל [[0.25]].',
+  comma: 'כתבו את המספר בלי פסיקים. במספר עשרוני כותבים נקודה, למשל [[0.25]]',
   calc: 'כתבו רק את התוצאה, בלי פעולות חשבון.',
-  num: 'כתבו מספר אחד: מספר שלם, מספר עשרוני כמו [[0.25]] או שבר כמו [[3/4]].',
+  num: 'כתבו מספר אחד: מספר שלם, מספר עשרוני כמו [[0.25]] או שבר כמו [[3/4]]',
 };
 function unsigned(r) {
   let m;
@@ -175,7 +175,7 @@ const factors = (f, n) => Array.from({ length: n }, () => f).join(' · ');
 
 export const MSG = {
   sign: 'חזקה של מספר חיובי היא תמיד חיובית.',
-  asis: 'זה הבסיס עצמו. בחזקה כופלים את הבסיס בעצמו: [[{N}]] גורמים, כל אחד [[{base}]].',
+  asis: 'זה הבסיס עצמו. בחזקה כופלים את הבסיס בעצמו: [[{N}]] גורמים, כל אחד [[{base}]]',
   numOnly: 'בחזקה של שבר מעלים בחזקה גם את המונה וגם את המכנה.',
   flip: 'המונה נשאר למעלה והמכנה למטה. בדקו שוב את השבר.',
   point: 'הספרות נכונות, אבל הנקודה לא במקום. כל כפל ב-[[{base}]] מוסיף ספרה אחת אחרי הנקודה.',
@@ -188,8 +188,8 @@ export const MSG = {
 };
 export function timesMsg(it) {
   return it.n <= 3
-    ? fill(`[[{expr}]] זה [[${factors('{base}', it.n)}]], ולא כפל ב-[[{N}]].`, it)
-    : fill('[[{expr}]] זה [[{base}]] כפול עצמו [[{N}]] פעמים, ולא כפל ב-[[{N}]].', it);
+    ? fill(`[[{expr}]] זה [[${factors('{base}', it.n)}]], ולא כפל ב-[[{N}]]`, it)
+    : fill('[[{expr}]] זה [[{base}]] כפול עצמו [[{N}]] פעמים, ולא כפל ב-[[{N}]]', it);
 }
 /** the "×n" values of an item (what a student gets by multiplying by n instead of raising to n) */
 export function timesValues(it) {
@@ -250,11 +250,11 @@ export function lesson(it) {
   if (fam === 'F') return `[[${it.valueTx}]] קטן מ-[[${it.baseTx}]]: כשכופלים מספר שבין 0 ל-1 בעצמו, התוצאה קטנה ממנו.`;
   if (fam === 'D') {
     if (fcmp(it.base, ONE) < 0) return `כל כפל ב-[[${it.baseTx}]] מוסיף ספרה אחת אחרי הנקודה, ולכן ב-[[${it.valueTx}]] יש [[${n}]] ספרות אחרי הנקודה.`;
-    return `[[${it.baseTx}]] גדול מ-1, ולכן החזקה שלו גדולה ממנו: [[${it.valueTx}]].`;
+    return `[[${it.baseTx}]] גדול מ-1, ולכן החזקה שלו גדולה ממנו: [[${it.valueTx}]]`;
   }
   if (fam === 'T') return `ב-[[10^${ex(n)}]] המעריך סופר את האפסים: [[${it.valueTx}]] הוא 1 ואחריו ${n} אפסים.`;
   if (fam === 'One') return '1 כפול 1 הוא תמיד 1, ולכן כל חזקה של 1 שווה 1.';
-  return `כל כפל ב-0 נותן 0, ולכן [[0^${ex(n)} = 0]].`;
+  return `כל כפל ב-0 נותן 0, ולכן [[0^${ex(n)} = 0]]`;
 }
 
 export const TEXT = {
@@ -262,6 +262,6 @@ export const TEXT = {
   intro: 'כמה שווה החזקה? כתבו את הערך שלה.',
   label: 'מה הערך?',
   box: 'הערך',
-  hint: 'שבר כותבים עם קו נטוי, למשל [[3/4]].',
+  hint: 'שבר כותבים עם קו נטוי, למשל [[3/4]]',
 };
 export const countLine = (n) => (n === 1 ? 'פתרתם תרגיל אחד' : `פתרתם ${n} תרגילים`);

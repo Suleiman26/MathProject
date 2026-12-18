@@ -215,10 +215,10 @@ test("each trap gives its own message", () => {
   assert.equal(D.question, "כמה קוביות קטנות יש בשכבה אחת?");
   const rg = checkPower(D, "6", "3");
   assert.equal(rg.trap, "range");
-  assert.equal(rg.msg, "ספרו רק את השלבים שבין השכבה לקוביות הקטנות: בכל שלב כזה כופלים ב-[[6]].");
+  assert.equal(rg.msg, "ספרו רק את השלבים שבין השכבה לקוביות הקטנות: בכל שלב כזה כופלים ב-[[6]]");
   assert.equal(checkPower(D, "6", "1").msg, "גם השלב הראשון נספר: בכל שכבה 6 שורות.");
   const D0 = makeStory({ fam: "D", theme: "building", L: 3, from: 0, to: 2, b: 5 });
-  assert.equal(checkPower(D0, "5", "3").msg, "ספרו רק את השלבים שבין הבניין לדירות: בכל שלב כזה כופלים ב-[[5]].");
+  assert.equal(checkPower(D0, "5", "3").msg, "ספרו רק את השלבים שבין הבניין לדירות: בכל שלב כזה כופלים ב-[[5]]");
 });
 
 test("same value, another power: a note (not a try) for 2⁶ / 8² / 64¹ on 4³; m first when m is the same value", () => {

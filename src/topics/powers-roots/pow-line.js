@@ -58,7 +58,7 @@ export function makeDeck(rand = Math.random, { idea = false } = {}) {
 
 export const TEXT = {
   title: 'חזקות על הציר',
-  intro: 'גררו כל חזקה למקומה על הציר, או לחצו על חזקה ואז על המקום שלה. מתחת לציר יש הגדלה של הקטע שבין [[0]] ל-[[1]].',
+  intro: 'גררו כל חזקה למקומה על הציר, או לחצו על חזקה ואז על המקום שלה. מתחת לציר יש הגדלה של הקטע שבין [[0]] ל-[[1]]',
   label: 'מקמו את החזקות על הציר',
   tray: 'החזקות',
   lens: 'הקטע שבין 0 ל-1, בהגדלה',
@@ -68,24 +68,24 @@ export const TEXT = {
   win: 'כל הכבוד! כל החזקות במקומן.',
   spot: (where, i) => (where === 'm' ? `המספר ${i}` : i === 0 ? 'המספר 0' : i === TICKS ? 'המספר 1' : `${fr(i, TICKS).n} חלקי ${fr(i, TICKS).d}`),
 };
-export const question = () => 'מקמו על הציר את חמש החזקות של [[2]].';
+export const question = () => 'מקמו על הציר את חמש החזקות של [[2]]';
 
 /** a chip with exponent e dropped on (where, i) → { ok, msg } | { trap, msg } */
 export function check(e, where, i) {
   const v = val(e);
   const p = placeVal(where, i);
-  if (same(v, p)) return { ok: true, msg: `נכון: [[${worked(e)}]].` };
+  if (same(v, p)) return { ok: true, msg: `נכון: [[${worked(e)}]]` };
   const P = fmt(p);
   if (e < 0) {
     if (p.n === 0) return { trap: 'zero', msg: `[[${worked(e)}]], קטן מ-1 אבל גדול מ-0. חזקה של 2 אף פעם לא מגיעה ל-0.` };
     if (where === 'm' && p.n === 2 ** -e) return { trap: 'flip', msg: `[[${pw(e)}]] אינו [[${P}]]: המינוס במעריך הופך את החזקה לשבר, [[${worked(e)}]]. חפשו אותו בקטע המוגדל.` };
     if (where === 'm') return { trap: 'big', msg: `[[${worked(e)}]], קטן מ-1. חפשו אותו בקטע המוגדל שבין 0 ל-1.` };
-    return { trap: 'frac', msg: `[[${worked(e)}]], ולא [[${P}]].` };
+    return { trap: 'frac', msg: `[[${worked(e)}]], ולא [[${P}]]` };
   }
   if (e === 0 && p.n === 0) return { trap: 'zero0', msg: `[[2^0 = 1]], ולא 0: חזקה עם מעריך 0 שווה 1.` };
-  if (where === 'm' && e >= 2 && i === 2 * e) return { trap: 'twice', msg: `[[${worked(e)}]], ולא [[2 · ${e} = ${2 * e}]].` };
+  if (where === 'm' && e >= 2 && i === 2 * e) return { trap: 'twice', msg: `[[${worked(e)}]], ולא [[2 · ${e} = ${2 * e}]]` };
   if (where === 'm' && e >= 1 && i === e) return { trap: 'exp', msg: `[[${worked(e)}]], ולא ${e}: המעריך אומר כמה פעמים כופלים את 2.` };
-  return { trap: 'other', msg: `[[${worked(e)}]], ולא [[${P}]].` };
+  return { trap: 'other', msg: `[[${worked(e)}]], ולא [[${P}]]` };
 }
 
 /** the closing line */

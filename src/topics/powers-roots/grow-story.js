@@ -122,7 +122,7 @@ export function checkPower(it, srcB, srcE, wrongBefore = 0) {
   }
   if (x !== b) {
     let msg = `הבסיס הוא המספר שבו הכמות מוכפלת בכל שלב. בכמה מוכפלת הכמות ${S.each}?`;
-    if (wrongBefore >= 1) msg = `הבסיס הוא המספר שבו הכמות מוכפלת בכל שלב: ${S.each} היא מוכפלת ב-[[${b}]].`;
+    if (wrongBefore >= 1) msg = `הבסיס הוא המספר שבו הכמות מוכפלת בכל שלב: ${S.each} היא מוכפלת ב-[[${b}]]`;
     return { trap: 'base', baseOk: false, expOk: e === k, msg };
   }
   return {
@@ -148,7 +148,7 @@ export function checkValue(it, src, wrongBefore = 0) {
   }
   for (const d of [-1, 1]) {
     if (v === b ** (k + d)) {
-      return { trap: 'off', msg: `[[${b}^${k + d} = ${v}]], ולא [[${b}^${k}]]. ספרו שוב כמה פעמים כופלים ב-[[${b}]].` };
+      return { trap: 'off', msg: `[[${b}^${k + d} = ${v}]], ולא [[${b}^${k}]]. ספרו שוב כמה פעמים כופלים ב-[[${b}]]` };
     }
   }
   if (v === k ** b) return { trap: 'swap', msg: `[[${k}^${b} = ${v}]], ולא [[${b}^${k}]]. כאן [[${b}]] הוא הבסיס, ו-[[${k}]] הוא המעריך.` };

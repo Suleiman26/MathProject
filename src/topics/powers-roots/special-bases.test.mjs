@@ -187,9 +187,9 @@ test("each mistake gets its own message, in the advisor's order", () => {
   assert.equal(trap(z, "5"), "zero");
   assert.equal(trap(z, "1"), "zero");
   // the texts, filled with this item's numbers
-  assert.equal(checkValue(h3, "1/2").msg, "זה הבסיס עצמו. בחזקה כופלים את הבסיס בעצמו: [[3]] גורמים, כל אחד [[{1|2}]].");
-  assert.equal(checkValue(h3, "1/6").msg, "[[({1|2})^3]] זה [[{1|2} · {1|2} · {1|2}]], ולא כפל ב-[[3]].");
-  assert.equal(checkValue(item("F", [1, 2], 5), "1/10").msg, "[[({1|2})^5]] זה [[{1|2}]] כפול עצמו [[5]] פעמים, ולא כפל ב-[[5]].");
+  assert.equal(checkValue(h3, "1/2").msg, "זה הבסיס עצמו. בחזקה כופלים את הבסיס בעצמו: [[3]] גורמים, כל אחד [[{1|2}]]");
+  assert.equal(checkValue(h3, "1/6").msg, "[[({1|2})^3]] זה [[{1|2} · {1|2} · {1|2}]], ולא כפל ב-[[3]]");
+  assert.equal(checkValue(item("F", [1, 2], 5), "1/10").msg, "[[({1|2})^5]] זה [[{1|2}]] כפול עצמו [[5]] פעמים, ולא כפל ב-[[5]]");
   assert.equal(checkValue(d3, "0.9").msg, "הספרות נכונות, אבל הנקודה לא במקום. כל כפל ב-[[0.3]] מוסיף ספרה אחת אחרי הנקודה.");
   assert.equal(checkValue(t6, "100000").msg, "[[10^6]] זה 10 כפול עצמו [[6]] פעמים, וכל כפל ב-10 מוסיף אפס אחד. ספרו שוב את האפסים.");
   assert.equal(checkValue(o, "0").msg, "[[1^{100}]] זה 1 כפול עצמו [[100]] פעמים. מה יוצא כשכופלים 1 ב-1?");
@@ -205,10 +205,10 @@ test("each mistake gets its own message, in the advisor's order", () => {
 test("closing lines and solved lines", () => {
   assert.equal(lesson(item("F", [1, 2], 3)), "[[{1|8}]] קטן מ-[[{1|2}]]: כשכופלים מספר שבין 0 ל-1 בעצמו, התוצאה קטנה ממנו.");
   assert.equal(lesson(item("D", 3, 2)), "כל כפל ב-[[0.3]] מוסיף ספרה אחת אחרי הנקודה, ולכן ב-[[0.09]] יש [[2]] ספרות אחרי הנקודה.");
-  assert.equal(lesson(item("D", 15, 2)), "[[1.5]] גדול מ-1, ולכן החזקה שלו גדולה ממנו: [[2.25]].");
+  assert.equal(lesson(item("D", 15, 2)), "[[1.5]] גדול מ-1, ולכן החזקה שלו גדולה ממנו: [[2.25]]");
   assert.equal(lesson(item("T", null, 6)), "ב-[[10^6]] המעריך סופר את האפסים: [[1,000,000]] הוא 1 ואחריו 6 אפסים.");
   assert.equal(lesson(item("One", null, 7)), "1 כפול 1 הוא תמיד 1, ולכן כל חזקה של 1 שווה 1.");
-  assert.equal(lesson(item("Zero", null, 5)), "כל כפל ב-0 נותן 0, ולכן [[0^5 = 0]].");
+  assert.equal(lesson(item("Zero", null, 5)), "כל כפל ב-0 נותן 0, ולכן [[0^5 = 0]]");
   assert.equal(resultRest(item("D", 1, 4)), "= 0.0001");
   assert.equal(countLine(1), "פתרתם תרגיל אחד");
   assert.equal(countLine(4), "פתרתם 4 תרגילים");

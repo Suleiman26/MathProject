@@ -69,8 +69,8 @@ test("the idea's two examples are items and read as in the idea", () => {
   assert.ok(e1 && e2);
   assert.equal(exercise(e1), "2^5 · 8");
   assert.equal(exercise(e2), "9 · 3^4");
-  assert.equal(lesson(e1), "[[8]] הוא [[2^3]], ולכן [[2^5 · 8 = 2^5 · 2^3 = 2^8 = 256]].");
-  assert.equal(lesson(e2), "[[9]] הוא [[3^2]], ולכן [[9 · 3^4 = 3^2 · 3^4 = 3^6 = 729]].");
+  assert.equal(lesson(e1), "[[8]] הוא [[2^3]], ולכן [[2^5 · 8 = 2^5 · 2^3 = 2^8 = 256]]");
+  assert.equal(lesson(e2), "[[9]] הוא [[3^2]], ולכן [[9 · 3^4 = 3^2 · 3^4 = 3^6 = 729]]");
   assert.equal(doneLine(e1, 1), "8 = 2^3");
   assert.equal(doneLine(e1, 2), "2^5 · 2^3 = 2^{5+3} = 2^8");
   assert.equal(doneLine(e1, 3), "2^8 = 256");
@@ -79,7 +79,7 @@ test("the idea's two examples are items and read as in the idea", () => {
   const big = find(10, 10000, 5, false);
   assert.ok(!asksValue(big));
   assert.equal(exercise(big), "10^5 · 10,000");
-  assert.equal(lesson(big), "[[10,000]] הוא [[10^4]], ולכן [[10^5 · 10,000 = 10^5 · 10^4 = 10^9]].");
+  assert.equal(lesson(big), "[[10,000]] הוא [[10^4]], ולכן [[10^5 · 10,000 = 10^5 · 10^4 = 10^9]]");
 });
 
 test("every line is exact: the solved lines and the closing line read back to the same number", () => {
@@ -162,21 +162,21 @@ test("right answers pass in every accepted form, on every item", () => {
 
 test("step-1 mistakes: exact texts on 2^5 · 8, 16 · 4^3, 10^5 · 10,000; other base only for j ≥ 2", () => {
   const a = find(2, 8, 5, false);
-  assert.equal(check(a, 1, "8").msg, "[[8]] הוא המספר עצמו. המעריך אומר כמה פעמים כופלים את [[2]] בעצמו כדי לקבל [[8]].");
+  assert.equal(check(a, 1, "8").msg, "[[8]] הוא המספר עצמו. המעריך אומר כמה פעמים כופלים את [[2]] בעצמו כדי לקבל [[8]]");
   assert.equal(check(a, 1, "-3").msg, "[[2]] בחזקה שלילית קטן מ-1, אבל [[8]] גדול מ-1.");
   assert.equal(check(a, 1, "4").msg, "[[2^4 = 2 · 2 · 2 · 2 = 16]], ולא [[8]]. כמה פעמים כופלים את [[2]] בעצמו כדי לקבל [[8]]?");
   assert.equal(check(a, 1, "1").msg, "[[2^1 = 2]], ולא [[8]]. כמה פעמים כופלים את [[2]] בעצמו כדי לקבל [[8]]?");
   assert.equal(check(a, 1, "1").trap, "generic");
   assert.equal(check(a, 1, "6").msg, "[[2^6 = 64]], ולא [[8]]. כמה פעמים כופלים את [[2]] בעצמו כדי לקבל [[8]]?");
   const w = find(4, 16, 3, true);
-  assert.equal(check(w, 1, "4").msg, "נכון ש-[[16 = 2^4]], אבל כאן הבסיס הוא [[4]]. כתבו את [[16]] כחזקה של [[4]].");
+  assert.equal(check(w, 1, "4").msg, "נכון ש-[[16 = 2^4]], אבל כאן הבסיס הוא [[4]]. כתבו את [[16]] כחזקה של [[4]]");
   assert.equal(check(w, 1, "1").trap, "generic", "j = 1 is never 'another base' (16 = 16^1)");
   assert.equal(check(w, 1, "1").msg, "[[4^1 = 4]], ולא [[16]]. כמה פעמים כופלים את [[4]] בעצמו כדי לקבל [[16]]?");
   const w64 = find(2, 64, 3, false);
-  assert.equal(check(w64, 1, "3").msg, "נכון ש-[[64 = 4^3]], אבל כאן הבסיס הוא [[2]]. כתבו את [[64]] כחזקה של [[2]].");
-  assert.equal(check(w64, 1, "2").msg, "נכון ש-[[64 = 8^2]], אבל כאן הבסיס הוא [[2]]. כתבו את [[64]] כחזקה של [[2]].");
+  assert.equal(check(w64, 1, "3").msg, "נכון ש-[[64 = 4^3]], אבל כאן הבסיס הוא [[2]]. כתבו את [[64]] כחזקה של [[2]]");
+  assert.equal(check(w64, 1, "2").msg, "נכון ש-[[64 = 8^2]], אבל כאן הבסיס הוא [[2]]. כתבו את [[64]] כחזקה של [[2]]");
   const big = find(10, 10000, 5, false);
-  assert.equal(check(big, 1, "2").msg, "נכון ש-[[10,000 = 100^2]], אבל כאן הבסיס הוא [[10]]. כתבו את [[10,000]] כחזקה של [[10]].");
+  assert.equal(check(big, 1, "2").msg, "נכון ש-[[10,000 = 100^2]], אבל כאן הבסיס הוא [[10]]. כתבו את [[10,000]] כחזקה של [[10]]");
   assert.equal(check(big, 1, "0").msg, "[[10^0 = 1]], ולא [[10,000]]. כמה פעמים כופלים את [[10]] בעצמו כדי לקבל [[10,000]]?");
   assert.equal(check(big, 1, "40").msg, "[[10^{40}]] גדול בהרבה מ-[[10,000]]. כמה פעמים כופלים את [[10]] בעצמו כדי לקבל [[10,000]]?");
   assert.equal(check(big, 1, "999999").trap, "generic");
@@ -192,12 +192,12 @@ test("step-1 mistakes: exact texts on 2^5 · 8, 16 · 4^3, 10^5 · 10,000; other
 test("step-2 mistakes: exact texts; no mistake on a right answer", () => {
   const a = find(2, 8, 5, false);
   assert.equal(check(a, 2, "15").msg, "הבסיסים זהים, ולכן מחברים את המעריכים ולא כופלים אותם.");
-  assert.equal(check(a, 2, "13").msg, "את [[8]] כבר כתבתם כ-[[2^3]]: מחברים את המעריך [[3]], ולא את [[8]].");
+  assert.equal(check(a, 2, "13").msg, "את [[8]] כבר כתבתם כ-[[2^3]]: מחברים את המעריך [[3]], ולא את [[8]]");
   assert.equal(check(a, 2, "5").msg, "שני הגורמים נכנסים לחשבון: מחברים את שני המעריכים.");
   assert.equal(check(a, 2, "3").msg, "שני הגורמים נכנסים לחשבון: מחברים את שני המעריכים.");
-  assert.equal(check(a, 2, "9").msg, "בדקו שוב את החיבור: מחברים את [[5]] ו-[[3]].");
+  assert.equal(check(a, 2, "9").msg, "בדקו שוב את החיבור: מחברים את [[5]] ו-[[3]]");
   const l = find(3, 9, 4, true);
-  assert.equal(check(l, 2, "7").msg, "בדקו שוב את החיבור: מחברים את [[2]] ו-[[4]].", "the row's order");
+  assert.equal(check(l, 2, "7").msg, "בדקו שוב את החיבור: מחברים את [[2]] ו-[[4]]", "the row's order");
   for (const it of ALL) {
     for (const x of [it.n * it.k, it.n + it.N, it.n, it.k]) assert.notEqual(trap2(it, x), "right", it.id);
     assert.equal(trap2(it, it.n * it.k), "product");
@@ -208,13 +208,13 @@ test("step-2 mistakes: exact texts; no mistake on a right answer", () => {
 
 test("step-3 mistakes: exact texts; the 1,000,000 message", () => {
   const a = find(2, 8, 5, false);
-  assert.equal(check(a, 3, "16").msg, "[[2^8]] זה [[2]] כפול עצמו [[8]] פעמים, ולא [[2 · 8]].");
-  assert.equal(check(a, 3, "128").msg, "[[128]] הוא [[2^7]]: חסר כפל אחד ב-[[2]].");
+  assert.equal(check(a, 3, "16").msg, "[[2^8]] זה [[2]] כפול עצמו [[8]] פעמים, ולא [[2 · 8]]");
+  assert.equal(check(a, 3, "128").msg, "[[128]] הוא [[2^7]]: חסר כפל אחד ב-[[2]]");
   assert.equal(check(a, 3, "512").msg, "[[512]] הוא [[2^9]]: יש כפל אחד ב-[[2]] יותר מדי.");
   assert.equal(check(a, 3, "250").msg, "בדקו שוב את החישוב: [[2^8]] זה [[2]] כפול עצמו [[8]] פעמים.");
   const t = find(10, 100, 3, false);
   assert.equal(check(t, 3, "1,000,000").msg, "[[1,000,000]] הוא [[10^6]]: יש כפל אחד ב-[[10]] יותר מדי.");
-  assert.equal(check(t, 3, "10,000").msg, "[[10,000]] הוא [[10^4]]: חסר כפל אחד ב-[[10]].");
+  assert.equal(check(t, 3, "10,000").msg, "[[10,000]] הוא [[10^4]]: חסר כפל אחד ב-[[10]]");
   for (const it of ALL.filter(asksValue)) {
     const { a: b, s } = it;
     for (const v of [B(b * s), B(b) ** B(s - 1), B(b) ** B(s + 1), 7n]) {

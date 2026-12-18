@@ -103,8 +103,8 @@ test("'בדיקה' before any tap is right only when nothing cancels (E6)", () =
     }
   }
   const L = "x", t = (kind, s) => ({ kind, s });
-  assert.equal(checkBoard([t("x", 1), t("x", -1), t("u", 1)], L, 1).msg, "יש עוד אריחי [[x]] שמבטלים זה את זה: [[x]] ו-[[-x]].");
-  assert.equal(checkBoard([t("u", 1), t("u", -1), t("x", 1)], L, 2).msg, "יש עוד אריחי יחידה שמבטלים זה את זה: [[1]] ו-[[-1]].");
+  assert.equal(checkBoard([t("x", 1), t("x", -1), t("u", 1)], L, 1).msg, "יש עוד אריחי [[x]] שמבטלים זה את זה: [[x]] ו-[[-x]]");
+  assert.equal(checkBoard([t("u", 1), t("u", -1), t("x", 1)], L, 2).msg, "יש עוד אריחי יחידה שמבטלים זה את זה: [[1]] ו-[[-1]]");
   assert.equal(checkBoard([t("u", 1), t("u", -1), t("x", 1), t("x", -1)], L, 0).msg, "עוד לא ביטלתם אף זוג. יש זוגות לבטל: גם באריחי [[x]] וגם באריחי היחידה.");
   assert.equal(checkBoard([t("x", 1)], L, 1).msg, "אין יותר זוגות נגדיים: נשאר אריח אחד.");
   assert.equal(checkBoard([t("x", 1), t("x", 1), t("u", -1)], L, 2).msg,

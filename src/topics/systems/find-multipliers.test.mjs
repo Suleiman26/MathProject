@@ -125,16 +125,16 @@ test('notes: the two wrong-operation notes (signed), the one-sided note, none on
 });
 
 test('hint and why', () => {
-  assert.equal(hint(IDEA), 'רמז: הסתכלו על [[y]]. המקדמים שלו הם [[3]] ו-[[-2]]. חפשו מספר שמתחלק גם ב-[[3]] וגם ב-[[2]], למשל [[6]].');
+  assert.equal(hint(IDEA), 'רמז: הסתכלו על [[y]]. המקדמים שלו הם [[3]] ו-[[-2]]. חפשו מספר שמתחלק גם ב-[[3]] וגם ב-[[2]], למשל [[6]]');
   assert.equal(why(IDEA, IDEA.main), 'המקדמים של [[y]] הפכו ל-[[6]] ול-[[-6]], מספרים נגדיים. בחיבור [[y]] נעלם ונשאר [[19x = 57]].');
   assert.equal(why(IDEA, route(IDEA, 5, 2, -1)), 'המקדמים של [[x]] הפכו ל-[[10]] ול-[[10]], מספרים שווים. בחיסור [[x]] נעלם ונשאר [[19y = 38]].');
   assert.equal(why(IDEA, route(IDEA, 4, 6, 1)),
-    'המקדמים של [[y]] הפכו ל-[[12]] ול-[[-12]], מספרים נגדיים. בחיבור [[y]] נעלם ונשאר [[38x = 114]]. אפשר גם עם מכפילים קטנים יותר: [[2]] ו-[[3]].');
-  assert.equal(solveAsk(IDEA.main), 'מ-[[19x = 57]] מוצאים את [[x]], ואז מציבים באחת המשוואות ומוצאים את [[y]].');
+    'המקדמים של [[y]] הפכו ל-[[12]] ול-[[-12]], מספרים נגדיים. בחיבור [[y]] נעלם ונשאר [[38x = 114]]. אפשר גם עם מכפילים קטנים יותר: [[2]] ו-[[3]]');
+  assert.equal(solveAsk(IDEA.main), 'מ-[[19x = 57]] מוצאים את [[x]], ואז מציבים באחת המשוואות ומוצאים את [[y]]');
   // a pair whose lcm is not the product
   const S46 = { e1: [4, 3, 10], e2: [6, -5, 34], x0: 4, y0: -2 };
   S46.main = mainRoute(S46);
-  assert.match(hint(S46), /למשל \[\[12\]\]\.$/);
+  assert.match(hint(S46), /למשל \[\[12\]\]$/);
 });
 
 test('checkSolve on the idea\'s system: right, swap, one right, sign, not divided, one equation, generic, format, empty', () => {
@@ -143,13 +143,13 @@ test('checkSolve on the idea\'s system: right, swap, one right, sign, not divide
   assert.deepEqual(checkSolve(IDEA, m, ' 3 ', '−2'.replace('−', '')), { ok: true });
   assert.equal(checkSolve(IDEA, m, '2', '3').kind, 'swap');
   const x = checkSolve(IDEA, m, '3', '5');
-  assert.deepEqual([x.kind, x.lock, x.msg], ['x', 'x', '[[x]] נכון. הציבו [[x = 3]] באחת המשוואות ומצאו את [[y]].']);
+  assert.deepEqual([x.kind, x.lock, x.msg], ['x', 'x', '[[x]] נכון. הציבו [[x = 3]] באחת המשוואות ומצאו את [[y]]']);
   const y = checkSolve(IDEA, m, '7', '2');
   assert.deepEqual([y.kind, y.lock], ['y', 'y']);
   const sg = checkSolve(IDEA, m, '-3', '9');
-  assert.deepEqual([sg.kind, sg.msg], ['sign', 'המספר נכון, רק הסימן הפוך. בדקו שוב את [[19x = 57]].']);
+  assert.deepEqual([sg.kind, sg.msg], ['sign', 'המספר נכון, רק הסימן הפוך. בדקו שוב את [[19x = 57]]']);
   const dv = checkSolve(IDEA, m, '57', '9');
-  assert.deepEqual([dv.kind, dv.msg], ['div', '[[19x = 57]] אומר ש-[[19]] פעמים [[x]] הם [[57]]. כדי למצוא את [[x]] מחלקים את שני האגפים ב-[[19]].']);
+  assert.deepEqual([dv.kind, dv.msg], ['div', '[[19x = 57]] אומר ש-[[19]] פעמים [[x]] הם [[57]]. כדי למצוא את [[x]] מחלקים את שני האגפים ב-[[19]]']);
   // x = 57 and y right: the right y speaks first (it locks)
   assert.equal(checkSolve(IDEA, m, '57', '2').kind, 'y');
   // (6, 0) fits only 2x + 3y = 12
@@ -158,16 +158,16 @@ test('checkSolve on the idea\'s system: right, swap, one right, sign, not divide
   // (1, -3) fits only 5x - 2y = 11
   assert.match(checkSolve(IDEA, m, '1', '-3').msg, /רק את המשוואה השנייה/);
   const gen = checkSolve(IDEA, m, '4', '4');
-  assert.deepEqual([gen.kind, gen.msg], ['gen', 'בדקו את החישוב: מ-[[19x = 57]] מוצאים את [[x]]. אחר כך מציבים אותו באחת המשוואות ומוצאים את [[y]].']);
+  assert.deepEqual([gen.kind, gen.msg], ['gen', 'בדקו את החישוב: מ-[[19x = 57]] מוצאים את [[x]]. אחר כך מציבים אותו באחת המשוואות ומוצאים את [[y]]']);
   assert.deepEqual(checkSolve(IDEA, m, '', ' '), { empty: true });
-  assert.deepEqual(checkSolve(IDEA, m, '3', ''), { warn: true, at: 'y', msg: 'כתבו גם את [[y]].' });
-  assert.deepEqual(checkSolve(IDEA, m, '', '2'), { warn: true, at: 'x', msg: 'כתבו גם את [[x]].' });
+  assert.deepEqual(checkSolve(IDEA, m, '3', ''), { warn: true, at: 'y', msg: 'כתבו גם את [[y]]' });
+  assert.deepEqual(checkSolve(IDEA, m, '', '2'), { warn: true, at: 'x', msg: 'כתבו גם את [[x]]' });
   assert.deepEqual(checkSolve(IDEA, m, '1.5', '2'), { warn: true, at: 'x', msg: NUM_MSG });
   assert.deepEqual(checkSolve(IDEA, m, '3', 'abc'), { warn: true, at: 'y', msg: NUM_MSG });
   // the subtract route of the same system: 19y = 38
   const sub = route(IDEA, 5, 2, -1);
   assert.equal(checkSolve(IDEA, sub, '9', '38').kind, 'div');
-  assert.match(checkSolve(IDEA, sub, '9', '38').msg, /מחלקים את שני האגפים ב-\[\[19\]\]\.$/);
+  assert.match(checkSolve(IDEA, sub, '9', '38').msg, /מחלקים את שני האגפים ב-\[\[19\]\]$/);
 });
 
 test('the sign trap: -11x = 55 typed 5, -x = 4 typed 4; a negative k in "not divided"', () => {
@@ -175,8 +175,8 @@ test('the sign trap: -11x = 55 typed 5, -x = 4 typed 4; a negative k in "not div
   const A = { e1: [2, -3, -13], e2: [-5, 2, 27], x0: -5, y0: 1 };
   const ra = route(A, 2, 3, 1);
   assert.equal(lineStr(ra), '-11x = 55');
-  assert.deepEqual([checkSolve(A, ra, '5', '7').kind, checkSolve(A, ra, '5', '7').msg], ['sign', 'המספר נכון, רק הסימן הפוך. בדקו שוב את [[-11x = 55]].']);
-  assert.match(checkSolve(A, ra, '55', '7').msg, /ב-\[\[-11\]\]\.$/);
+  assert.deepEqual([checkSolve(A, ra, '5', '7').kind, checkSolve(A, ra, '5', '7').msg], ['sign', 'המספר נכון, רק הסימן הפוך. בדקו שוב את [[-11x = 55]]']);
+  assert.match(checkSolve(A, ra, '55', '7').msg, /ב-\[\[-11\]\]$/);
   // 2x + 5y = -3, 3x + 7y = -5 → (-4, 1); ×7 ×5 − → -x = 4 (k = -1)
   const B = { e1: [2, 5, -3], e2: [3, 7, -5], x0: -4, y0: 1 };
   const rb = route(B, 7, 5, -1);
@@ -187,8 +187,8 @@ test('the sign trap: -11x = 55 typed 5, -x = 4 typed 4; a negative k in "not div
   const C = { e1: [3, -2, 18], e2: [4, -3, 25], x0: 4, y0: -3 };
   const rc = route(C, 3, 2, -1);
   assert.equal(lineStr(rc), 'x = 4');
-  assert.equal(solveAsk(rc), '[[x = 4]] כבר נותן את [[x]]. מציבים אותו באחת המשוואות ומוצאים את [[y]].');
-  assert.equal(checkSolve(C, rc, '7', '7').msg, 'בדקו את החישוב: [[x = 4]] כבר נותן את [[x]]. מציבים אותו באחת המשוואות ומוצאים את [[y]].');
+  assert.equal(solveAsk(rc), '[[x = 4]] כבר נותן את [[x]]. מציבים אותו באחת המשוואות ומוצאים את [[y]]');
+  assert.equal(checkSolve(C, rc, '7', '7').msg, 'בדקו את החישוב: [[x = 4]] כבר נותן את [[x]]. מציבים אותו באחת המשוואות ומוצאים את [[y]]');
   assert.equal(checkSolve(C, rc, '-4', '7').kind, 'sign');
   assert.equal(steps(C, rc)[2], 'עכשיו המקדמים של [[y]] שווים, לכן מחסרים את המשוואה השנייה מהראשונה: [[x = 4]]');
   const st = steps(B, rb);

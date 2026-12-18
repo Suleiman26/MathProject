@@ -135,10 +135,10 @@ test('checkSolve on y = 2x - 5, x - 4y = 13 → (1, -3): right, traps, format, e
   assert.equal(checkSolve(s, '-3', '1').msg, 'המספרים נכונים, אבל התחלפו ביניהם: איזה מהם הוא [[x]] ואיזה [[y]]?');
   const xo = checkSolve(s, '1', '4');
   assert.equal(xo.kind, 'x'); assert.equal(xo.lock, 'x');
-  assert.equal(xo.msg, '[[x]] נכון. הציבו [[x = 1]] באחת המשוואות ומצאו את [[y]].');
+  assert.equal(xo.msg, '[[x]] נכון. הציבו [[x = 1]] באחת המשוואות ומצאו את [[y]]');
   const yo = checkSolve(s, '6', '-3');
   assert.equal(yo.kind, 'y'); assert.equal(yo.lock, 'y');
-  assert.equal(yo.msg, '[[y]] נכון. הציבו [[y = -3]] באחת המשוואות ומצאו את [[x]].');
+  assert.equal(yo.msg, '[[y]] נכון. הציבו [[y = -3]] באחת המשוואות ומצאו את [[x]]');
   // (0, -5) fits the first equation only; (5, -2) fits the second only
   assert.equal(checkSolve(s, '0', '-5').kind, 'one');
   assert.equal(checkSolve(s, '0', '-5').msg, 'הזוג שכתבתם מקיים רק את המשוואה הראשונה. פתרון של מערכת מקיים את שתיהן.');
@@ -148,8 +148,8 @@ test('checkSolve on y = 2x - 5, x - 4y = 13 → (1, -3): right, traps, format, e
   assert.equal(g.msg, 'בדקו את ההצבה: כתבו את [[2x - 5]] במקום [[y]] במשוואה השנייה, בתוך סוגריים.');
   assert.deepEqual(checkSolve(s, 'a', '2'), { warn: true, at: 'x', msg: NUM_MSG });
   assert.deepEqual(checkSolve(s, '1', '2.5'), { warn: true, at: 'y', msg: NUM_MSG });
-  assert.deepEqual(checkSolve(s, '1', ''), { warn: true, at: 'y', msg: 'כתבו גם את [[y]].' });
-  assert.deepEqual(checkSolve(s, '  ', '3'), { warn: true, at: 'x', msg: 'כתבו גם את [[x]].' });
+  assert.deepEqual(checkSolve(s, '1', ''), { warn: true, at: 'y', msg: 'כתבו גם את [[y]]' });
+  assert.deepEqual(checkSolve(s, '  ', '3'), { warn: true, at: 'x', msg: 'כתבו גם את [[x]]' });
   assert.deepEqual(checkSolve(s, '', ' '), { empty: true });
   // isolated equation second: "השנייה / הראשונה" swap in every text
   const s2 = { ...s, isoAt: 1, eqs: [[1, -4, 13], [-2, 1, -5]] };
@@ -163,7 +163,7 @@ test('checkSolve: FE hints (adding, subtracting with the card\'s own terms)', ()
   assert.equal(checkSolve(add, '3', '3').msg, 'בדקו את החיבור: [[2y]] ו-[[-2y]] מתבטלים, ונשארת משוואה עם [[x]] בלבד.');
   // 3x + 5y = 13, 3x - 2y = -1 → (1, 2); subtracting: 5y - (-2y) = 7y
   const sub = { type: E, E: 'x', K: 'y', add: false, x0: 1, y0: 2, eqs: [[3, 5, 13], [3, -2, -1]] };
-  assert.equal(checkSolve(sub, '4', '4').msg, 'בדקו את החיסור: מחסרים איבר מאיבר, וגם את המספרים שמימין. שימו לב לסימנים: [[5y - (-2y) = 7y]].');
+  assert.equal(checkSolve(sub, '4', '4').msg, 'בדקו את החיסור: מחסרים איבר מאיבר, וגם את המספרים שמימין. שימו לב לסימנים: [[5y - (-2y) = 7y]]');
   // the other direction: 3x - 2y = -1, 3x + 5y = 13 → the first is subtracted from the second
   const flip = { ...sub, eqs: [[3, -2, -1], [3, 5, 13]] };
   assert.equal(reduced(flip).flip, true);

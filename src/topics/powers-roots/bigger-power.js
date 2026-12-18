@@ -47,8 +47,8 @@ export function checkBases([L, R], k, vals) {
   const s = r.nums[0] !== L.A ? L : R;
   const x = r.nums[0] !== L.A ? r.nums[0] : r.nums[1];
   const lead = `[[${sp(`${P(s.base, s.e)} = (${s.base}^{?})^{${k}}`)}]]`;
-  if (x === s.base) return { msg: `גם הבסיס עולה בחזקה: ${lead}, ומעריך כפול [[${k}]] צריך לתת [[${s.e}]].` };
-  if (s.p > 1 && x === s.base * s.p) return { msg: `[[${sp(`${s.base}^${s.p}`)}]] הוא [[${sp(Array(s.p).fill(s.base).join(' · '))}]], לא [[${sp(`${s.base} · ${s.p}`)}]].` };
+  if (x === s.base) return { msg: `גם הבסיס עולה בחזקה: ${lead}, ומעריך כפול [[${k}]] צריך לתת [[${s.e}]]` };
+  if (s.p > 1 && x === s.base * s.p) return { msg: `[[${sp(`${s.base}^${s.p}`)}]] הוא [[${sp(Array(s.p).fill(s.base).join(' · '))}]], לא [[${sp(`${s.base} · ${s.p}`)}]]` };
   return { msg: `בדקו את ${lead}: איזה מעריך כפול [[${k}]] נותן [[${s.e}]]? ואז חשבו את החזקה.` };
 }
 
@@ -61,7 +61,7 @@ export function checkPick([L, R], k, key) {
   if (key === 'E') return { msg: `${pl} ו-${pr} לא שוות: לשתיהן אותו מעריך [[${k}]], אבל הבסיסים שונים.` };
   const big = want === 'L' ? L : R, small = want === 'L' ? R : L;
   const why = small.e > big.e ? 'המעריך הגדול לא קובע לבד.' : 'הבסיס הגדול לא קובע לבד.';
-  return { msg: `${why} עכשיו לשתיהן אותו מעריך [[${k}]], ולכן משווים רק את הבסיסים: [[${sp(`${big.A} > ${small.A}`)}]].` };
+  return { msg: `${why} עכשיו לשתיהן אותו מעריך [[${k}]], ולכן משווים רק את הבסיסים: [[${sp(`${big.A} > ${small.A}`)}]]` };
 }
 export function pickText([L, R], k) {
   const want = rightKey(L, R);
@@ -109,7 +109,7 @@ export function makeDeck(r = Math.random) {
       steps: [
         {
           label: TEXT.label1,
-          ask: `כתבו את שתי החזקות עם המעריך [[${k}]].`,
+          ask: `כתבו את שתי החזקות עם המעריך [[${k}]]`,
           rows: [row(L, 0), row(R, 1)],
           check: (vals) => checkBases(sd, k, vals),
           solved: [solvedSide(L, k), solvedSide(R, k)],

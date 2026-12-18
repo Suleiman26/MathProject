@@ -89,7 +89,7 @@ test('step 2 and the lesson: true math, clean texts', () => {
     }
     // the "closer" sentence names the right whole number
     const x = it.near === 'lo' ? it.a : it.a + 1;
-    assert.ok(after2(it).endsWith(`קרוב יותר ל-[[${x}]].`));
+    assert.ok(after2(it).endsWith(`קרוב יותר ל-[[${x}]]`));
   }
 });
 

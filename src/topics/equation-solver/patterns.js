@@ -257,18 +257,18 @@ export function checkFar(input, ex, tries = 0) {
   if (why) return { ok: false, msg: why };
   if (!f.c) { // the separate families (never asked by stage)
     if (tries < 2) return { ok: false, msg: `לכל ${f.one} יש ${f.k} גפרורים משלו. כמה גפרורים יש ב-${m} ${f.noun}?` };
-    return { ok: false, msg: `${m} ${f.noun}, ולכל אחד ${f.k} גפרורים: [[${m}·${f.k}]].` };
+    return { ok: false, msg: `${m} ${f.noun}, ולכל אחד ${f.k} גפרורים: [[${m}·${f.k}]]` };
   }
   const upTo = f.byStage ? `כדי להגיע לשלב ${m}` : `כדי להגיע ל-${m} ${f.noun}`;
   if (tries < 2) return { ok: false, msg: `בשלב 1 יש ${f1} גפרורים, ובכל שלב נוספים ${f.k}. כמה פעמים מוסיפים ${f.k} ${upTo}?` };
-  return { ok: false, msg: `בשלב 1 יש ${f1} גפרורים. ${upTo} מוסיפים ${f.k} עוד ${m - 1} פעמים: [[${f1}+${f.k}·${m - 1}]].` };
+  return { ok: false, msg: `בשלב 1 יש ${f1} גפרורים. ${upTo} מוסיפים ${f.k} עוד ${m - 1} פעמים: [[${f1}+${f.k}·${m - 1}]]` };
 }
 
 /** The traps of step (c), each with its own message. */
 export function ruleTraps(f) {
   const f1 = f.f(1);
   const msgs = {
-    plus: `בכל שלב מוסיפים ${f.k} גפרורים. אחרי [[n]] שלבים זה [[${f.k}n]], לא [[n+${f.k}]].`,
+    plus: `בכל שלב מוסיפים ${f.k} גפרורים. אחרי [[n]] שלבים זה [[${f.k}n]], לא [[n+${f.k}]]`,
     noConst: `כמעט. הציבו [[n]] שווה 1: יוצא ${f.k}, אבל בציור יש ${f1}. מה חסר?`,
     alone: `${f.share} ספרו שוב כמה גפרורים חדשים יש בכל ${f.one} שנוסף.`,
     startTwice: 'הציבו [[n]] שווה 1 ובדקו מול הציור של שלב 1.',

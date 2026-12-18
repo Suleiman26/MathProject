@@ -144,10 +144,10 @@ test("each named mistake on a sample item, with its exact text", () => {
   const t = (it, step, v) => check(it, step, String(v));
   // the idea
   assert.equal(t(IDEA, 1, 0).msg, "בייט הוא יחידה קטנה יותר, ולכן המספר גדל: בכל מגה-בייט יש [[10^3 · 10^3]] בייט.");
-  assert.equal(t(IDEA, 1, 3).msg, "ממגה-בייט לבייט כופלים פעמיים ב-[[10^3]]: [[10^3 · 10^3]].");
+  assert.equal(t(IDEA, 1, 3).msg, "ממגה-בייט לבייט כופלים פעמיים ב-[[10^3]]: [[10^3 · 10^3]]");
   assert.equal(t(IDEA, 1, 9).trap, "prod");
   assert.equal(t(IDEA, 2, 3).msg, "גם התשובה של שאלה 1 נכנסת לחשבון: במגה-בייט יש [[10^6]] בייט.");
-  assert.equal(t(IDEA, 2, 6).msg, "בגיגה-בייט יש [[10^3]] מגה-בייט, ובכל אחד מהם [[10^6]] בייט: [[10^3 · 10^6]].");
+  assert.equal(t(IDEA, 2, 6).msg, "בגיגה-בייט יש [[10^3]] מגה-בייט, ובכל אחד מהם [[10^6]] בייט: [[10^3 · 10^6]]");
   assert.equal(t(IDEA, 2, 0).trap, "generic");
   // photos: 10^3 photos of 10 MB, to bytes
   const ph = F("photo", 3, 2);
@@ -155,16 +155,16 @@ test("each named mistake on a sample item, with its exact text", () => {
   assert.equal(question(ph, 1), "כמה מגה-בייט תופסות כל התמונות יחד?");
   assert.equal(question(ph, 2), "וכמה בייט זה?");
   assert.equal(t(ph, 1, 3).msg, "[[10]] הוא [[10^1]], ולכן גם הוא מוסיף [[1]] למעריך.");
-  assert.equal(t(ph, 1, 1).msg, "יש [[10^3]] תמונות, ולכן כופלים גם ב-[[10^3]].");
+  assert.equal(t(ph, 1, 1).msg, "יש [[10^3]] תמונות, ולכן כופלים גם ב-[[10^3]]");
   assert.equal(t(ph, 2, 4).msg, "בייט הוא יחידה קטנה יותר, ולכן המספר גדל: בכל מגה-בייט יש [[10^3 · 10^3]] בייט.");
   assert.equal(t(ph, 2, -2).msg, "בייט הוא יחידה קטנה יותר, ולכן המספר גדל: המעריך עולה, ולא יורד.");
-  assert.equal(t(ph, 2, 6).msg, "גם התשובה של שאלה 1 נכנסת לחשבון: [[10^4 · 10^3 · 10^3]].");
+  assert.equal(t(ph, 2, 6).msg, "גם התשובה של שאלה 1 נכנסת לחשבון: [[10^4 · 10^3 · 10^3]]");
   assert.equal(t(ph, 2, 36).trap, "prod");
-  assert.equal(t(ph, 2, 7).msg, "ממגה-בייט לבייט כופלים פעמיים ב-[[10^3]]: [[10^3 · 10^3]].");
+  assert.equal(t(ph, 2, 7).msg, "ממגה-בייט לבייט כופלים פעמיים ב-[[10^3]]: [[10^3 · 10^3]]");
   assert.equal(lesson(ph), "כל התמונות יחד: [[10^3 · 10 = 10^4]] מגה-בייט, שהם [[10^{10}]] בייט.");
   // clips: the size
   const cl = F("clip", 1, 1);
-  assert.equal(t(cl, 1, 1).msg, "כל סרטון תופס [[10^2]] מגה-בייט, ולכן כופלים גם ב-[[10^2]].");
+  assert.equal(t(cl, 1, 1).msg, "כל סרטון תופס [[10^2]] מגה-בייט, ולכן כופלים גם ב-[[10^2]]");
   assert.equal(t(cl, 1, 2).msg, "[[10]] הוא [[10^1]], ולכן גם הוא מוסיף [[1]] למעריך.");
   assert.equal(question(cl, 1), "כמה מגה-בייט תופסים כל הסרטונים יחד?");
   assert.equal(t(cl, 2, 3).msg, "קילו-בייט הוא יחידה קטנה יותר, ולכן המספר גדל: בכל מגה-בייט יש [[10^3]] קילו-בייט.");
@@ -172,14 +172,14 @@ test("each named mistake on a sample item, with its exact text", () => {
   const dr = D("drive", 3, 1);
   assert.equal(question(dr, 1), "כמה בייט יש בכונן?");
   assert.equal(question(dr, 2), "במעבדת המחשבים יש [[10]] כוננים כאלה. כמה בייט יש בכולם יחד?");
-  assert.equal(t(dr, 1, 6).msg, "מגיגה-בייט לבייט כופלים שלוש פעמים ב-[[10^3]]: [[10^3 · 10^3 · 10^3]].");
+  assert.equal(t(dr, 1, 6).msg, "מגיגה-בייט לבייט כופלים שלוש פעמים ב-[[10^3]]: [[10^3 · 10^3 · 10^3]]");
   assert.equal(t(dr, 1, 81).trap, "prod");
   assert.equal(t(dr, 2, 1).msg, "גם התשובה של שאלה 1 נכנסת לחשבון: בכל כונן יש [[10^{12}]] בייט.");
   assert.equal(t(dr, 2, 12).msg, "[[10]] הוא [[10^1]], ולכן גם הוא מוסיף [[1]] למעריך.");
   assert.equal(doneLine(dr, 1), "10^3 · 10^3 · 10^3 · 10^3 = 10^{3+3+3+3} = 10^{12}");
   // a card with a count
   const cd = D("card", 1, 3);
-  assert.equal(t(cd, 2, 5).msg, "יש [[10^3]] כרטיסים כאלה, ולכן כופלים גם ב-[[10^3]].");
+  assert.equal(t(cd, 2, 5).msg, "יש [[10^3]] כרטיסים כאלה, ולכן כופלים גם ב-[[10^3]]");
   assert.equal(t(cd, 2, 3).msg, "גם התשובה של שאלה 1 נכנסת לחשבון: בכל כרטיס יש [[10^5]] מגה-בייט.");
   assert.equal(lesson(cd), "בכרטיס אחד: [[10^5]] מגה-בייט, וב-[[10^3]] כרטיסים: [[10^5 · 10^3 = 10^8]] מגה-בייט.");
   // generic: the first try asks to read again, the factor line only from the 2nd generic try

@@ -154,8 +154,8 @@ export function checkBoard(tiles, L, cancelled) {
     const lead = first ? 'עוד לא ביטלתם אף זוג. ' : '';
     const more = first ? '' : 'עוד ';
     const body = P.x && P.u ? `יש ${more}זוגות לבטל: גם באריחי [[${L}]] וגם באריחי היחידה.`
-      : P.x ? `יש ${more}אריחי [[${L}]] שמבטלים זה את זה: [[${L}]] ו-[[-${L}]].`
-        : `יש ${more}אריחי יחידה שמבטלים זה את זה: [[1]] ו-[[-1]].`;
+      : P.x ? `יש ${more}אריחי [[${L}]] שמבטלים זה את זה: [[${L}]] ו-[[-${L}]]`
+        : `יש ${more}אריחי יחידה שמבטלים זה את זה: [[1]] ו-[[-1]]`;
     return { ok: false, msg: lead + body };
   }
   const n = tiles.length;

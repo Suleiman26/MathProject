@@ -22,7 +22,7 @@ export const question = (it, v) => `${it.a}${pw(v, it.m)} · ${it.b}${pw(v, it.n
 const say = (v, e) => (e === 1 ? v : `${v} בחזקת ${e}`);
 export const aria = (it, v) => `${it.a}${say(v, it.m)} כפול ${it.b}${say(v, it.n)}`;
 export const solvedLine = (it, v) => `${question(it, v)} = ${it.a} · ${it.b} · ${pw(v, it.m)} · ${pw(v, it.n)} = ${it.c}${pw(v, it.e)}`;
-export const lesson = (it) => `כופלים את המקדמים ומחברים את המעריכים: [[${sp(`${it.a} · ${it.b} = ${it.c}`)}]], [[${sp(`${it.m} + ${it.n} = ${it.e}`)}]].`;
+export const lesson = (it) => `כופלים את המקדמים ומחברים את המעריכים: [[${sp(`${it.a} · ${it.b} = ${it.c}`)}]], [[${sp(`${it.m} + ${it.n} = ${it.e}`)}]]`;
 
 export const NOTE = 'כתבו בכל תיבה מספר שלם: המקדם והמעריך.';
 
@@ -40,8 +40,8 @@ export function check(it, v, vals) {
     return { msg: `בדקו את המקדם: כופלים את שני המקדמים, ${ab}.` };
   }
   if (e === m * n) return { msg: 'המקדם נכון. בכפל חזקות עם אותו בסיס מחברים את המעריכים, לא כופלים.' };
-  if ((m === 1 || n === 1) && e === m + n - 1) return { msg: `המקדם נכון. ל-[[${v}]] בלי מעריך יש מעריך [[1]]: [[${sp(`${v} = ${v}^1`)}]].` };
-  return { msg: `המקדם נכון. בדקו את המעריך: [[${sp(`${pw(v, m)} · ${pw(v, n)} = ${v}^{?}`)}]].` };
+  if ((m === 1 || n === 1) && e === m + n - 1) return { msg: `המקדם נכון. ל-[[${v}]] בלי מעריך יש מעריך [[1]]: [[${sp(`${v} = ${v}^1`)}]]` };
+  return { msg: `המקדם נכון. בדקו את המעריך: [[${sp(`${pw(v, m)} · ${pw(v, n)} = ${v}^{?}`)}]]` };
 }
 
 export const TEXT = {

@@ -57,7 +57,7 @@ export function solvedLine(it) {
   if (it.kind === 'SAME') return `${question(it)} = ${a} · ${c} · √${b} · √${b} = ${a * c} · ${b} = ${N}`;
   return `${question(it)} = ${a} · ${c} · √(${b} · ${it.d}) = ${a * c} · √${b * it.d} = ${a * c} · ${it.s} = ${N}`;
 }
-export const lesson = (it) => `${it.kind === 'SQ' ? 'גם המקדם עולה בריבוע, וגם השורש' : RULE.replace(/\.$/, '')}: [[${sp(solvedLine(it))}]].`;
+export const lesson = (it) => `${it.kind === 'SQ' ? 'גם המקדם עולה בריבוע, וגם השורש' : RULE.replace(/\.$/, '')}: [[${sp(solvedLine(it))}]]`;
 
 /** { empty } | { note } | { ok } | { msg } */
 export function check(it, vals, before = 0) {
@@ -71,13 +71,13 @@ export function check(it, vals, before = 0) {
     if (v === a * b) msg = `העליתם בריבוע רק את [[√${b}]]. גם המקדם [[${a}]] עולה בריבוע.`;
     else if (v === a * a * b * b) msg = `[[${sp(`(√${b})^2 = ${b}`)}]], ולא [[${b * b}]].`;
     else msg = `[[${sp(`(${a}√${b})^2 = ${a}√${b} · ${a}√${b}`)}]]: ${RULE}`;
-    if (before >= 1) msg += ` בדקו: [[${sp(`(${a}√${b})^2 = ${a}^2 · (√${b})^2`)}]].`;
+    if (before >= 1) msg += ` בדקו: [[${sp(`(${a}√${b})^2 = ${a}^2 · (√${b})^2`)}]]`;
   } else {
     const inner = it.kind === 'SAME' ? b * b : b * it.d;
     if (v === a * c) msg = `שכחתם את השורשים: [[${sp(rootsPart(it))}]].`;
     else if (v === a * c * inner) msg = `[[${sp(rootsPart(it))}]], ולא [[${inner}]].`;
     else msg = RULE;
-    if (before >= 1) msg += ` המקדמים: [[${sp(`${a} · ${c} = ${a * c}`)}]].`;
+    if (before >= 1) msg += ` המקדמים: [[${sp(`${a} · ${c} = ${a * c}`)}]]`;
   }
   return { msg };
 }

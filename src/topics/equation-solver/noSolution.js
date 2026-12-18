@@ -119,7 +119,7 @@ export function steps(fam, L, Rt, x0) {
     const ok = B === D;
     out.push(`מחסרים [[${term(A, 'x')}]] משני האגפים, ונשארת השורה [[${num(B)} = ${num(D)}]]`);
     out.push(`בשורה [[${num(B)} = ${num(D)}]] אין [[x]], והיא ${ok ? 'נכונה' : 'לא נכונה'}.`);
-    out.push(`בדיקה עם מספר, למשל [[x = 2]]: באגף אחד [[${sideSub(L, 2)} = ${num(sideVal(L, 2))}]], ובאגף השני [[${sideSub(Rt, 2)} = ${num(sideVal(Rt, 2))}]].`);
+    out.push(`בדיקה עם מספר, למשל [[x = 2]]: באגף אחד [[${sideSub(L, 2)} = ${num(sideVal(L, 2))}]], ובאגף השני [[${sideSub(Rt, 2)} = ${num(sideVal(Rt, 2))}]]`);
     out.push(ok ? 'כל מספר מתאים: כל מספר הוא פתרון.' : 'אף מספר לא מתאים: למשוואה אין פתרון.');
     return out;
   }
@@ -128,7 +128,7 @@ export function steps(fam, L, Rt, x0) {
   if (B > 0) out.push(`מחסרים [[${num(B)}]] משני האגפים ומכנסים: [[${term(K, 'x')} = ${num(D - B)}]]`);
   if (B < 0) out.push(`מוסיפים [[${num(-B)}]] לשני האגפים ומכנסים: [[${term(K, 'x')} = ${num(D - B)}]]`);
   if (K !== 1) out.push(`מחלקים את שני האגפים ב-[[${num(K)}]]: [[x = ${num(x0)}]]`);
-  out.push(`בדיקה: מציבים [[${num(x0)}]] במקום [[x]]. באגף אחד [[${sideSub(L, x0)} = ${num(sideVal(L, x0))}]], ובאגף השני [[${sideSub(Rt, x0)} = ${num(sideVal(Rt, x0))}]].`);
+  out.push(`בדיקה: מציבים [[${num(x0)}]] במקום [[x]]. באגף אחד [[${sideSub(L, x0)} = ${num(sideVal(L, x0))}]], ובאגף השני [[${sideSub(Rt, x0)} = ${num(sideVal(Rt, x0))}]]`);
   out.push('יצא ערך אחד ל-[[x]]: למשוואה פתרון אחד.');
   return out;
 }

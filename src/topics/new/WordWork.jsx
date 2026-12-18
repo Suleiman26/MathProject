@@ -93,7 +93,7 @@ function MotionTable({ names, locked, onEquation }) {
   const check = () => setRes(checkTable(cells, names));
   return (
     <div className="nw-wk-body" data-kp-scope="">
-      <p className="nw-wk-lbl"><Rich text="בכל שורה: דרך = מהירות · זמן. כותבים מספר או ביטוי עם [[x]]." /></p>
+      <p className="nw-wk-lbl"><Rich text="בכל שורה: דרך = מהירות · זמן. כותבים מספר או ביטוי עם [[x]]" /></p>
       <div className="nw-wk-tablewrap">
         <table className="nw-wk-table">
           <thead><tr><th />{COLS.map(([h, u]) => <th key={h}>{h}<small>({u})</small></th>)}</tr></thead>

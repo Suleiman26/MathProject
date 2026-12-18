@@ -131,7 +131,7 @@ export default function QuadWork({ quad, locked, onWin, onMiss }) {
     if (r === 'ok') { setRMsg(null); next(); return; }
     if (r === 'missing') { setRMsg({ warn: 'כתבו את שני השורשים.' }); return; }
     if (r === 'format') { setRMsg({ warn: 'כותבים כאן מספר בלבד.' }); return; }
-    setRMsg({ err: `בדקו שוב: השורשים הם הערכים של [[x]] שבהם [[${quad.expr} = 0]].` }); miss();
+    setRMsg({ err: `בדקו שוב: השורשים הם הערכים של [[x]] שבהם [[${quad.expr} = 0]]` }); miss();
   }
   function pickShape(up) {
     if (up === A > 0) { next(); return; }
@@ -161,8 +161,8 @@ export default function QuadWork({ quad, locked, onWin, onMiss }) {
     const msg = {
       shape: `בגרף סימנתם ${shape === 'in' ? 'את החלק שבין נקודות החיתוך' : 'את שני החלקים שמשני צדי נקודות החיתוך'}. בחרו את צורת התשובה שמתאימה לזה.`,
       order: 'המספר הקטן נכתב משמאל, והגדול מימין.',
-      numbers: alg ? 'בדקו את המספרים: הם השורשים שמצאתם.' : 'בדקו את המספרים: הם נקודות החיתוך של הגרף עם ציר ה-[[x]].',
-      signs: strict ? `הסימן באי-השוויון הוא [[${op}]], בלי שווה: השורשים לא כלולים, לכן כותבים [[<]] או [[>]].` : `הסימן באי-השוויון הוא [[${op}]], כולל שווה: השורשים כלולים, לכן כותבים [[<=]] או [[>=]].`,
+      numbers: alg ? 'בדקו את המספרים: הם השורשים שמצאתם.' : 'בדקו את המספרים: הם נקודות החיתוך של הגרף עם ציר ה-[[x]]',
+      signs: strict ? `הסימן באי-השוויון הוא [[${op}]], בלי שווה: השורשים לא כלולים, לכן כותבים [[<]] או [[>]]` : `הסימן באי-השוויון הוא [[${op}]], כולל שווה: השורשים כלולים, לכן כותבים [[<=]] או [[>=]]`,
     }[r];
     setWMsg({ err: msg }); miss();
   }
@@ -200,7 +200,7 @@ export default function QuadWork({ quad, locked, onWin, onMiss }) {
       {/* 2. the shape of the parabola */}
       {alg && past('roots') && (past('shape') ? <Done>{A > 0 ? 'המקדם של x² חיובי: פרבולה ישרה (מחייכת)' : 'המקדם של x² שלילי: פרבולה הפוכה (עצובה)'}</Done> : (
         <div className="nw-qi-step">
-          <div className="nw-qi-t"><span className="nw-qi-num">{num('shape')}</span><span className="nw-qi-tt"><Rich text="איך נראית הפרבולה? הסתכלו על המקדם של [[x^2]]." /></span></div>
+          <div className="nw-qi-t"><span className="nw-qi-num">{num('shape')}</span><span className="nw-qi-tt"><Rich text="איך נראית הפרבולה? הסתכלו על המקדם של [[x^2]]" /></span></div>
           <div className="choice-row">
             {[[true, 'ישרה (מחייכת)'], [false, 'הפוכה (עצובה)']].map(([up, t]) => (
               <button key={t} type="button" className={`choice-btn nw-qi-shape${shapeBad.includes(up) ? ' wrong' : ''}`} disabled={locked || shapeBad.includes(up)} onClick={() => pickShape(up)}>
@@ -217,7 +217,7 @@ export default function QuadWork({ quad, locked, onWin, onMiss }) {
         <div className={`nw-qi-step${stage === 'mark' ? '' : ' is-past'}`}>
           {stage === 'mark' && (
             <div className="nw-qi-t"><span className="nw-qi-num">{num('mark')}</span>
-              <span className="nw-qi-tt"><Rich text={alg ? `סמנו על הסקיצה את התחום שבו הביטוי ${WHERE[op]}.` : `סמנו על הגרף את התחום שבו [[f(x) ${op} 0]], כלומר איפה הגרף ${above ? 'מעל ציר' : 'מתחת לציר'} ה-[[x]].`} /></span>
+              <span className="nw-qi-tt"><Rich text={alg ? `סמנו על הסקיצה את התחום שבו הביטוי ${WHERE[op]}.` : `סמנו על הגרף את התחום שבו [[f(x) ${op} 0]], כלומר איפה הגרף ${above ? 'מעל ציר' : 'מתחת לציר'} ה-[[x]]`} /></span>
             </div>
           )}
           <div className="nw-figbox"><QiGraph quad={quad} mark={mark} active={stage === 'mark' && !locked} onPart={togglePart} onRoot={toggleRoot} /></div>

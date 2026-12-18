@@ -105,7 +105,7 @@ test('texts are clean', () => {
       assert.ok(!/ {2}/.test(t), t);
       assert.equal((t.match(/\[\[/g) || []).length, (t.match(/\]\]/g) || []).length, t);
       assert.ok(!/\]\]\. \[\[/.test(t), t);
-      assert.ok(/[.?]$/.test(t) || t === c.q, t);
+      assert.ok(/([.?]|\]\])$/.test(t) || t === c.q, t);
     }
     assert.ok(c.why.includes(`[[${c.val}]]`), c.why);
   }

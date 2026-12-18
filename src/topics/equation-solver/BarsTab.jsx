@@ -407,7 +407,7 @@ export default function BarsTab() {
       {finished && !anyShown && (
         <div className="banner wx-banner bm-banner">
           כל הכבוד! הפס והביטוי מתאימים לסיפור
-          <p className="bm-why"><T text={`[[x]] יכול להשתנות, אבל הקשר בין ${A} ל${B} נשאר אותו קשר: [[${s.expr}]].`} /></p>
+          <p className="bm-why"><T text={`[[x]] יכול להשתנות, אבל הקשר בין ${A} ל${B} נשאר אותו קשר: [[${s.expr}]]`} /></p>
           <button className="btn bp" onClick={fresh}>סיפור חדש</button>
         </div>
       )}
@@ -417,7 +417,7 @@ export default function BarsTab() {
             <div className="wx-answer-t">התשובה</div>
             <div className="wx-line"><span>הפס של {B}</span><b><Ex s={s.expr} /></b></div>
             <div className="wx-line"><span><T text={`כש-[[x=${s.x3}]]`} /></span><b><Val v={s.ans} unit={s.unit} /></b></div>
-            <p><T text={`[[x]] יכול להשתנות, אבל הקשר בין ${A} ל${B} נשאר אותו קשר: [[${s.expr}]].`} /></p>
+            <p><T text={`[[x]] יכול להשתנות, אבל הקשר בין ${A} ל${B} נשאר אותו קשר: [[${s.expr}]]`} /></p>
           </div>
           <div className="center wx-go"><button className="btn bp wx-new" onClick={fresh}>סיפור חדש</button></div>
         </div>

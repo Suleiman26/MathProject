@@ -133,7 +133,7 @@ test('the line under א, the link and the steps flip with the fruit that is left
   assert.equal(leftEq(IDEA), 'x = 250');
   assert.equal(leftEq(Y3), '3y = 360');
   assert.match(link(IDEA), /המקדמים של \[\[y\]\] שווים \(\[\[1\]\] ו-\[\[1\]\]\)/);
-  assert.match(link(Y3), /המקדמים של \[\[x\]\] שווים .*ונשאר \[\[3y = 360\]\]\./);
+  assert.match(link(Y3), /המקדמים של \[\[x\]\] שווים .*ונשאר \[\[3y = 360\]\]/);
   const s = steps(X3);
   assert.match(s[1], /\[\[3x = 510\]\], ולכן \[\[x = 170\]\]/);
   assert.match(s[2], /\[\[170 \+ 2y = 410\]\], ולכן \[\[2y = 240\]\] ו-\[\[y = 120\]\]/);

@@ -68,7 +68,7 @@ test("texts are clean and true", () => {
   const it = build("D1", -3, { c: 1, x: true }, { c: -4, x: false }, null);
   assert.equal(it.aria, "פותחים את הסוגריים: מינוס 3 כפול (x מינוס 4)");
   assert.deepEqual(it.slots, ["-3x", "+ 12"]);
-  assert.equal(pick(it, 1, { v: "-4", kind: "plain" }).msg, "[[-3]] כופל כל אחד מהאיברים שבתוך הסוגריים, גם את [[-4]]: כפלו את [[-3]] ב-[[(-4)]].");
+  assert.equal(pick(it, 1, { v: "-4", kind: "plain" }).msg, "[[-3]] כופל כל אחד מהאיברים שבתוך הסוגריים, גם את [[-4]]: כפלו את [[-3]] ב-[[(-4)]]");
   assert.equal(pick(it, 0, { v: "3x", kind: "sign" }).msg, "כפל במספר שלילי הופך את הסימן: לפני [[x]] אין מינוס, ולכן למכפלה יש סימן מינוס.");
   const d2 = build("D2", -2, { c: 3, x: true }, { c: 5, x: false }, null);
   assert.equal(pick(d2, 1, { v: "10", kind: "sign" }).msg, "כפל במספר שלילי הופך את הסימן: לפני [[5]] יש פלוס, ולכן למכפלה יש סימן מינוס.");

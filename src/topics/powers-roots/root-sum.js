@@ -105,7 +105,7 @@ export function checkSides(r, lSrc, rSrc) {
   return { msg: `באגף ימין מחשבים כל שורש לבד: ${partLine(r)}, ואז ${VERB[r.kind]}.` };
 }
 /** both sides found: the ok line */
-export const sidesLine = (r) => `${TEXT.leftCap}: [[${r.left}]], ${TEXT.rightCap}: [[${r.right}]].`;
+export const sidesLine = (r) => `${TEXT.leftCap}: [[${r.left}]], ${TEXT.rightCap}: [[${r.right}]]`;
 /** the choice: right line / wrong message */
 export const judgeLine = (r) => (r.truth ? `[[${sp(`${r.left} = ${r.right}`)}]]: השוויון נכון.` : `[[${sp(`${r.left} != ${r.right}`)}]]: השוויון לא נכון.`);
 export const judgeWrong = (r) => (r.truth ? `בשני האגפים יצא [[${r.left}]], ולכן השוויון נכון.` : `[[${r.left}]] ו-[[${r.right}]] שונים, ולכן השוויון לא נכון.`);
@@ -115,5 +115,5 @@ export function lesson(card) {
   const b = card.rows.find((x) => !x.truth);
   const o = OP[b.kind];
   const word = b.kind === 'SUM' ? 'בחיבור' : 'בחיסור';
-  return `שורש של מכפלה שווה למכפלת השורשים: [[${sp(`${g.lhs} = ${g.rhs}`)}]]. ${word} זה לא כך: [[${sp(`√(${b.P} ${o} ${b.Q}) != √${b.P} ${o} √${b.Q}`)}]].`;
+  return `שורש של מכפלה שווה למכפלת השורשים: [[${sp(`${g.lhs} = ${g.rhs}`)}]]. ${word} זה לא כך: [[${sp(`√(${b.P} ${o} ${b.Q}) != √${b.P} ${o} √${b.Q}`)}]]`;
 }

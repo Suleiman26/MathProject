@@ -21,7 +21,7 @@ const sg = (s) => (s < 0 ? '-' : '+');
 
 export const ASK = 'הוציאו גורם משותף: לפני הסוגריים כותבים את המספר הגדול ביותר שמחלק את שני האיברים. השלימו את התיבות.';
 /** the note when only the box before the letter is empty and the student checks from it (advisor fix 1) */
-export const emptyLetter = (L) => `התיבה שלפני [[${L}]] ריקה. כש-[[${L}]] נשאר לבד בסוגריים, כותבים לפניו [[1]].`;
+export const emptyLetter = (L) => `התיבה שלפני [[${L}]] ריקה. כש-[[${L}]] נשאר לבד בסוגריים, כותבים לפניו [[1]]`;
 
 /* ── items ─────────────────────────────────────────────────────────────── */
 export function make(fam, R = makeR()) {
@@ -61,10 +61,10 @@ export function steps(it) {
   const dL2 = first === 'N' && s < 0 ? `[[${term(-A, L)} : ${k} = ${term(-m, L)}]]` : dL;
   const div = first === 'L' ? `${dL} וגם ${dN}` : `${dN} וגם ${dL2}`;
   return [
-    `המספר הגדול ביותר שמחלק ${both(it)} הוא [[${k}]].`,
+    `המספר הגדול ביותר שמחלק ${both(it)} הוא [[${k}]]`,
     `מחלקים כל איבר ב-[[${k}]]: ${div}`,
     `התשובה: [[${expr} = ${answer}]]`,
-    `בדיקה: פותחים סוגריים ומקבלים שוב [[${expr}]].`,
+    `בדיקה: פותחים סוגריים ומקבלים שוב [[${expr}]]`,
   ];
 }
 
@@ -145,20 +145,20 @@ export function check(vals, it) {
   // K === k (a divisor of both is a divisor of their gcd k)
   if (X === n && N === m && m !== n) {
     const [p, q] = it.first === 'L' ? [term(A, L), String(Bn)] : [String(Bn), term(A, L)];
-    return err('swap', `המספרים שבסוגריים התחלפו: בדקו איזה מהם בא מ-[[${p}]] ואיזה מ-[[${q}]].`);
+    return err('swap', `המספרים שבסוגריים התחלפו: בדקו איזה מהם בא מ-[[${p}]] ואיזה מ-[[${q}]]`);
   }
   const roles = it.first === 'L' ? ['X', 'N'] : ['N', 'X'];
   for (const b of roles) {
     if (b === 'X' && X !== m) {
-      if (X === A) return err('notX', `[[${k}]] כופל את שני האיברים שבסוגריים, ולכן גם את [[${term(A, L)}]] מחלקים ב-[[${k}]].`);
+      if (X === A) return err('notX', `[[${k}]] כופל את שני האיברים שבסוגריים, ולכן גם את [[${term(A, L)}]] מחלקים ב-[[${k}]]`);
       if (X === A * k) return err('mulX', `את [[${term(A, L)}]] מחלקים ב-[[${k}]], לא כופלים.`);
-      if (X === 0 && m === 1) return err('zeroX', `[[${term(A, L)} : ${k} = ${L}]], כלומר [[1${L}]]: לפני [[${L}]] כותבים [[1]], ולא [[0]].`);
+      if (X === 0 && m === 1) return err('zeroX', `[[${term(A, L)} : ${k} = ${L}]], כלומר [[1${L}]]: לפני [[${L}]] כותבים [[1]], ולא [[0]]`);
       return err('genX', `בדקו את האיבר עם [[${L}]]: [[${k}]] כפול איזה מספר נותן [[${A}]]?`);
     }
     if (b === 'N' && N !== n) {
-      if (N === Bn) return err('notN', `[[${k}]] כופל את שני האיברים שבסוגריים, ולכן גם את [[${Bn}]] מחלקים ב-[[${k}]].`);
+      if (N === Bn) return err('notN', `[[${k}]] כופל את שני האיברים שבסוגריים, ולכן גם את [[${Bn}]] מחלקים ב-[[${k}]]`);
       if (N === Bn * k) return err('mulN', `את [[${Bn}]] מחלקים ב-[[${k}]], לא כופלים.`);
-      if (N === 0 && n === 1) return err('zeroN', `[[${k} : ${k} = 1]]: מספר שמחלקים בעצמו נותן [[1]], ולא [[0]].`);
+      if (N === 0 && n === 1) return err('zeroN', `[[${k} : ${k} = 1]]: מספר שמחלקים בעצמו נותן [[1]], ולא [[0]]`);
       return err('genN', `בדקו את המספר החופשי: [[${k}]] כפול איזה מספר נותן [[${Bn}]]?`);
     }
   }

@@ -34,7 +34,7 @@ export const TEXT = {
   dup: 'את המלבן הזה כבר מצאתם. הזיזו את המחוונים למלבן אחר.',
   win: 'כל הכבוד! מצאתם ארבעה מלבנים.',
 };
-export const question = (it) => `מצאו ארבעה זוגות של [[a]] ו-[[b]] שעבורם [[(${it.base}^{a})^{b} = ${flat(it.base, it.t)}]].`;
+export const question = (it) => `מצאו ארבעה זוגות של [[a]] ו-[[b]] שעבורם [[(${it.base}^{a})^{b} = ${flat(it.base, it.t)}]]`;
 
 /** first visit: the idea's own card; then shuffled bags, never a card again within 8 */
 export function makeDeck(rand = Math.random, { idea = false } = {}) {
@@ -70,7 +70,7 @@ export function check(it, a, r, found = [], wrongBefore = 0) {
     return { ok: true, left: NEED - found.length - 1 };
   }
   if (a + r === T) {
-    return { trap: 'add', msg: `[[${a} + ${r} = ${T}]], אבל במלבן יש ${rowsOf(a, r)}: [[${a} · ${r} = ${a * r}]] גורמים, כלומר [[${powPow(B, a, r)} = ${flat(B, a * r)}]].` };
+    return { trap: 'add', msg: `[[${a} + ${r} = ${T}]], אבל במלבן יש ${rowsOf(a, r)}: [[${a} · ${r} = ${a * r}]] גורמים, כלומר [[${powPow(B, a, r)} = ${flat(B, a * r)}]]` };
   }
   let msg = `במלבן ${rowsOf(a, r)}: [[${a} · ${r} = ${a * r}]] גורמים, כלומר [[${powPow(B, a, r)} = ${flat(B, a * r)}]] ולא [[${flat(B, T)}]].`;
   if (wrongBefore >= 1) msg += ` חפשו שני מספרים שהמכפלה שלהם ${T}.`;
@@ -82,7 +82,7 @@ export const okLine = (it, a, r, left) => `נמצא: [[${powPow(it.base, a, r)} 
 
 export function lesson(it, pairs) {
   const prods = pairs.map(([a, r]) => `[[${a} · ${r} = ${it.t}]]`).join(', ');
-  return `בכל מלבן מספר הגורמים הוא מספר השורות כפול מספר הגורמים בשורה: ${prods}. לכן בחזקה של חזקה כופלים את המעריכים: [[(${it.base}^{a})^{b} = ${it.base}^{a · b}]].`;
+  return `בכל מלבן מספר הגורמים הוא מספר השורות כפול מספר הגורמים בשורה: ${prods}. לכן בחזקה של חזקה כופלים את המעריכים: [[(${it.base}^{a})^{b} = ${it.base}^{a · b}]]`;
 }
 
 /* the screen (./PairHunt.jsx): x = a (factors in a row), y = r (rows) */

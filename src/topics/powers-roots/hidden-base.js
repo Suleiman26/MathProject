@@ -141,7 +141,7 @@ export function doneLine(it, step) {
 /** the closing line: "[[8]] הוא [[2^3]], ולכן [[2^5 · 8 = 2^5 · 2^3 = 2^8 = 256]]." */
 export function lesson(it) {
   const v = asksValue(it) ? ` = ${th(value(it))}` : '';
-  return `[[${th(it.N)}]] הוא [[${Pw(it.a, it.k)}]], ולכן [[${exercise(it)} = ${factors(it)} = ${Pw(it.a, it.s)}${v}]].`;
+  return `[[${th(it.N)}]] הוא [[${Pw(it.a, it.k)}]], ולכן [[${exercise(it)} = ${factors(it)} = ${Pw(it.a, it.s)}${v}]]`;
 }
 
 /* ── Texts ─────────────────────────────────────────────────────────────── */
@@ -197,11 +197,11 @@ export function trap1(it, j) {
 export function msg1(it, j) {
   const { a, N } = it, Nt = th(N);
   const t = trap1(it, j);
-  if (t === 'itself') return `[[${Nt}]] הוא המספר עצמו. המעריך אומר כמה פעמים כופלים את [[${a}]] בעצמו כדי לקבל [[${Nt}]].`;
+  if (t === 'itself') return `[[${Nt}]] הוא המספר עצמו. המעריך אומר כמה פעמים כופלים את [[${a}]] בעצמו כדי לקבל [[${Nt}]]`;
   if (t === 'negative') return `[[${a}]] בחזקה שלילית קטן מ-1, אבל [[${Nt}]] גדול מ-1.`;
   if (t === 'otherBase') {
     const b = it.ways.find(([bb, kk]) => bb !== a && kk === j)[0];
-    return `נכון ש-[[${Nt} = ${Pw(b, j)}]], אבל כאן הבסיס הוא [[${a}]]. כתבו את [[${Nt}]] כחזקה של [[${a}]].`;
+    return `נכון ש-[[${Nt} = ${Pw(b, j)}]], אבל כאן הבסיס הוא [[${a}]]. כתבו את [[${Nt}]] כחזקה של [[${a}]]`;
   }
   if (t !== 'generic') return null;
   const v = powCap(a, j, CAP);
@@ -227,11 +227,11 @@ export function msg2(it, x) {
   const { a, N, k } = it;
   const t = trap2(it, x);
   if (t === 'product') return 'הבסיסים זהים, ולכן מחברים את המעריכים ולא כופלים אותם.';
-  if (t === 'addNumber') return `את [[${th(N)}]] כבר כתבתם כ-[[${Pw(a, k)}]]: מחברים את המעריך [[${k}]], ולא את [[${th(N)}]].`;
+  if (t === 'addNumber') return `את [[${th(N)}]] כבר כתבתם כ-[[${Pw(a, k)}]]: מחברים את המעריך [[${k}]], ולא את [[${th(N)}]]`;
   if (t === 'oneExp') return 'שני הגורמים נכנסים לחשבון: מחברים את שני המעריכים.';
   if (t !== 'generic') return null;
   const [e1, e2] = order(it);
-  return `בדקו שוב את החיבור: מחברים את [[${e1}]] ו-[[${e2}]].`;
+  return `בדקו שוב את החיבור: מחברים את [[${e1}]] ו-[[${e2}]]`;
 }
 
 /** step 3: the value a^s (BigInt v) */
@@ -246,8 +246,8 @@ export function trap3(it, v) {
 export function msg3(it, v) {
   const { a, s } = it;
   const t = trap3(it, v);
-  if (t === 'aTimesS') return `[[${Pw(a, s)}]] זה [[${a}]] כפול עצמו [[${s}]] פעמים, ולא [[${a} · ${s}]].`;
-  if (t === 'oneLess') return `[[${th(v)}]] הוא [[${Pw(a, s - 1)}]]: חסר כפל אחד ב-[[${a}]].`;
+  if (t === 'aTimesS') return `[[${Pw(a, s)}]] זה [[${a}]] כפול עצמו [[${s}]] פעמים, ולא [[${a} · ${s}]]`;
+  if (t === 'oneLess') return `[[${th(v)}]] הוא [[${Pw(a, s - 1)}]]: חסר כפל אחד ב-[[${a}]]`;
   if (t === 'oneMore') return `[[${th(v)}]] הוא [[${Pw(a, s + 1)}]]: יש כפל אחד ב-[[${a}]] יותר מדי.`;
   if (t !== 'generic') return null;
   return `בדקו שוב את החישוב: [[${Pw(a, s)}]] זה [[${a}]] כפול עצמו [[${s}]] פעמים.`;

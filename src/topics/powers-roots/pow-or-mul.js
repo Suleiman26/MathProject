@@ -33,7 +33,7 @@ export function mulSolved(it, v) {
   return `${mulQ(it, v)} = ${v}^{${it.m} + ${b}} = ${pw(v, mulE(it))}${val(v, mulE(it))}`;
 }
 export function lesson(it, v) {
-  const twin = it.twin ? ` כאן יצא אותו דבר, כי [[${sp(`${powQ(it, v)} = ${mulQ(it, v)}`)}]].` : '';
+  const twin = it.twin ? ` כאן יצא אותו דבר, כי [[${sp(`${powQ(it, v)} = ${mulQ(it, v)}`)}]]` : '';
   return `חזקה של חזקה: כופלים את המעריכים, [[${sp(`${powQ(it, v)} = ${pw(v, powE(it))}`)}]]. כפל חזקות עם אותו בסיס: מחברים את המעריכים, [[${sp(`${mulQ(it, v)} = ${pw(v, mulE(it))}`)}]].${twin}`;
 }
 
@@ -54,8 +54,8 @@ export function checkMul(it, v, vals) {
   const [e] = r.nums;
   if (e === mulE(it)) return { ok: true };
   const b = it.twin ? it.m : it.n;
-  if (e === it.m * b) return { msg: `כאן כופלים שתי חזקות עם אותו בסיס, ולכן מחברים את המעריכים: [[${sp(`${it.m} + ${b}`)}]].` };
-  return { msg: `כפל חזקות עם אותו בסיס: מחברים את המעריכים, [[${sp(`${it.m} + ${b} = ?`)}]].` };
+  if (e === it.m * b) return { msg: `כאן כופלים שתי חזקות עם אותו בסיס, ולכן מחברים את המעריכים: [[${sp(`${it.m} + ${b}`)}]]` };
+  return { msg: `כפל חזקות עם אותו בסיס: מחברים את המעריכים, [[${sp(`${it.m} + ${b} = ?`)}]]` };
 }
 
 export const TEXT = {

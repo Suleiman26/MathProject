@@ -74,10 +74,10 @@ export function solvedLine(it) {
   return `${question(it)} = ${it.r}`;
 }
 export function lesson(it) {
-  if (it.kind === 'FR') return `${HINT.FR} בדיקה: [[${sp(`(${fr(it.a, it.b)})^2 = ${fr(it.a * it.a, it.b * it.b)}`)}]].`;
+  if (it.kind === 'FR') return `${HINT.FR} בדיקה: [[${sp(`(${fr(it.a, it.b)})^2 = ${fr(it.a * it.a, it.b * it.b)}`)}]]`;
   if (it.kind === 'DEC') return `[[${sp(`${it.r}^2 = ${it.N}`)}]], ולכן [[${sp(`√${it.N} = ${it.r}`)}]]. במספר שבתוך השורש יש שתי ספרות אחרי הנקודה, ובשורש ספרה אחת.`;
   if (it.kind === 'ROUND') return `[[${sp(`${it.r}^2 = ${it.N}`)}]], ולכן [[${sp(`√${it.N} = ${it.r}`)}]]. ${HINT.ROUND}`;
-  return `שורש של מכפלה הוא מכפלת השורשים: [[${sp(solvedLine(it))}]].`;
+  return `שורש של מכפלה הוא מכפלת השורשים: [[${sp(solvedLine(it))}]]`;
 }
 
 const withHint = (it, msg, before) => (before >= 1 ? `${msg} ${HINT[it.kind]}` : msg);

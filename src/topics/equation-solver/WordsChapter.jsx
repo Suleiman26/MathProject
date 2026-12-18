@@ -51,7 +51,7 @@ function Lesson({ onStart }) {
     <>
       <div className="card wx-lesson">
         <div className="card-t">מה זה נעלם?</div>
-        <p><Rich text="נעלם הוא מספר שעדיין לא יודעים מהו. במקום המספר כותבים אות, בדרך כלל [[x]]." /></p>
+        <p><Rich text="נעלם הוא מספר שעדיין לא יודעים מהו. במקום המספר כותבים אות, בדרך כלל [[x]]" /></p>
         <div className="wx-say">
           <span className="wx-say-t">למשל</span>
           <p><Rich text="בקופסה יש עפרונות, אבל לא יודעים כמה. מסמנים: בקופסה יש [[x]] עפרונות." /></p>
@@ -82,7 +82,7 @@ function Lesson({ onStart }) {
             </div>
           ))}
         </div>
-        <p className="wx-note"><Rich text={'שימו לב: "פי 2" זה כפל, [[2x]]. "גדול ב-2" זה חיבור, [[x+2]].'} /></p>
+        <p className="wx-note"><Rich text={'שימו לב: "פי 2" זה כפל, [[2x]]. "גדול ב-2" זה חיבור, [[x+2]]'} /></p>
       </div>
 
       <div className="card wx-lesson">

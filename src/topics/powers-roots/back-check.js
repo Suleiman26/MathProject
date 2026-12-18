@@ -41,7 +41,7 @@ export function check(it, v, s1, s2) {
   const r = answer(it);
   if (k1 === r && k2 === r) return { ok: true };
   if (k1 !== k2) {
-    return { msg: `בשני המקומות בא אותו מעריך: מה שיצא בחילוק הוא מה שכופלים בו בבדיקה. כתבתם [[${k1}]] ו-[[${k2}]].` };
+    return { msg: `בשני המקומות בא אותו מעריך: מה שיצא בחילוק הוא מה שכופלים בו בבדיקה. כתבתם [[${k1}]] ו-[[${k2}]]` };
   }
   const k = k1;
   const back = `[[${sp(`${pw(v, k)} · ${pw(v, it.b)} = ${pw(v, k + it.b)}`)}]]`;

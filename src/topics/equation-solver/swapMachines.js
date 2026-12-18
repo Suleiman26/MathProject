@@ -87,7 +87,7 @@ export function read(raw) {
 /** what machine B's output window shows for a typed text: a number, or "?" */
 export const liveB = (it, x, raw) => { const r = read(raw); return 'value' in r ? outB(it, x, r.value) : '?'; };
 
-export const ASK = 'שתי המכונות מקבלות את אותו [[x]]. השלימו את התיבה במכונה ב, כך ששתי המכונות יוציאו אותו מספר בכל [[x]].';
+export const ASK = 'שתי המכונות מקבלות את אותו [[x]]. השלימו את התיבה במכונה ב, כך ששתי המכונות יוציאו אותו מספר בכל [[x]]';
 export const WIN = 'כל הכבוד! שתי המכונות מוציאות אותו מספר בכל [[x]]';
 export const RUN_SR = 'שתי המכונות מוציאות אותו מספר בכל x';
 export const W = {
@@ -97,10 +97,10 @@ export const W = {
 };
 export const T = {
   same: (it) => (it.fam === 'P3'
-    ? `מכונה ב מוסיפה לפני הכפל, ולכן גם [[${it.c}]] יוכפל ב-[[${it.k}]].`
-    : `מכונה א ${it.fam === 'P1' ? 'מוסיפה' : 'מחסרת'} [[${it.a}]] לפני הכפל, ולכן גם [[${it.a}]] מוכפל ב-[[${it.k}]].`),
-  sum: (it) => `[[${it.a + it.k}]] הוא [[${it.a} + ${it.k}]], אבל במכונה א ה-[[${it.a}]] מוכפל ב-[[${it.k}]].`,
-  sub: (it) => `[[${it.c - it.k}]] הוא [[${it.c} - ${it.k}]]. חפשו מספר שכפול [[${it.k}]] נותן [[${it.c}]].`,
+    ? `מכונה ב מוסיפה לפני הכפל, ולכן גם [[${it.c}]] יוכפל ב-[[${it.k}]]`
+    : `מכונה א ${it.fam === 'P1' ? 'מוסיפה' : 'מחסרת'} [[${it.a}]] לפני הכפל, ולכן גם [[${it.a}]] מוכפל ב-[[${it.k}]]`),
+  sum: (it) => `[[${it.a + it.k}]] הוא [[${it.a} + ${it.k}]], אבל במכונה א ה-[[${it.a}]] מוכפל ב-[[${it.k}]]`,
+  sub: (it) => `[[${it.c - it.k}]] הוא [[${it.c} - ${it.k}]]. חפשו מספר שכפול [[${it.k}]] נותן [[${it.c}]]`,
   // the checked number is named: the student may type another one at once, and the line must stay true
   diff: (d, v) => `עם [[${v}]] מכונה ב מוציאה [[${Math.abs(d)}]] ${d > 0 ? 'פחות' : 'יותר'} ממכונה א, בכל [[x]]. הזיזו את [[x]] ובדקו.`,
 };

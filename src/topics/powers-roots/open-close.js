@@ -181,9 +181,9 @@ export function checkPower(f, b, e) {
     }
     const w = f.length;
     if (b !== A && b === A ** B(w)) {
-      return { kind: 'multBases', mark, text: `[[${b}]] מתקבל מכפל הבסיסים, [[${Array(w).fill(a).join(' · ')} = ${b}]]. בכפל הפתוח כל הגורמים הם [[${a}]], ולכן הבסיס נשאר [[${a}]].` };
+      return { kind: 'multBases', mark, text: `[[${b}]] מתקבל מכפל הבסיסים, [[${Array(w).fill(a).join(' · ')} = ${b}]]. בכפל הפתוח כל הגורמים הם [[${a}]], ולכן הבסיס נשאר [[${a}]]` };
     }
-    if (b !== A) return { kind: 'base', mark, text: `בכפל הפתוח כל הגורמים הם [[${a}]], ולכן הבסיס הוא [[${a}]].` };
+    if (b !== A) return { kind: 'base', mark, text: `בכפל הפתוח כל הגורמים הם [[${a}]], ולכן הבסיס הוא [[${a}]]` };
     if (es.includes(1) && e === N - 1n) return { kind: 'bare', mark, text: `[[${a}]] לבד הוא גורם אחד בכפל, ולכן גם הוא נספר.` };
     const big = es.filter((x) => x >= 2);                    // the written exponents (a bare factor shows no 1)
     const prod = big.reduce((x, y) => x * y, 1);
@@ -214,5 +214,5 @@ export function checkPower(f, b, e) {
 export function checkCant(f) {
   if (!closes(f)) return { ok: true };
   const a = f[0][0];
-  return { kind: 'canClose', text: `כל הגורמים בכפל הפתוח הם [[${a}]]: אפשר לסגור אותו לחזקה אחת של [[${a}]].` };
+  return { kind: 'canClose', text: `כל הגורמים בכפל הפתוח הם [[${a}]]: אפשר לסגור אותו לחזקה אחת של [[${a}]]` };
 }

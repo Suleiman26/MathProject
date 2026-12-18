@@ -66,7 +66,7 @@ export function why(it, L, key) {
   if (key === 'flip') return `רק ${neg} עוברת לצד השני של קו השבר, כי רק לה יש מעריך שלילי. ${stay} נשארת ${where}.`;
   // 'down': both letters went down
   if (it.form === 'N4') return `${negV} נמצאת במכנה ובמעריך שלילי, ולכן היא עולה למונה. רק [[${sp(P(w, b))}]] נשארת במכנה.`;
-  if (it.form === 'N5') return `${negV} נמצאת במכנה ובמעריך שלילי, ולכן היא עולה למונה, ליד [[${sp(P(w, b))}]].`;
+  if (it.form === 'N5') return `${negV} נמצאת במכנה ובמעריך שלילי, ולכן היא עולה למונה, ליד [[${sp(P(w, b))}]]`;
   return `${stay} במעריך חיובי, ולכן היא נשארת במונה. רק ${neg} יורדת למכנה.`;
 }
 export function solvedText(it, L) {

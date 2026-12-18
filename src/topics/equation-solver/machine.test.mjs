@@ -160,7 +160,7 @@ test("step 2, 30−2x: right forms, the minus trap, other wrong rules", () => {
   for (const s of ['30-2x', '-2x+30', '2(15-x)', '30−2x', '30-x-x']) assert.deepEqual(checkRule(s, mc, 3), { ok: true }, s);
   assert.equal(checkRule('2x+30', mc, 3).msg, 'המכונה מקטינה: כש-[[x]] גדל, המספר שיוצא קטן. לכן לפני [[x]] יש מינוס.');
   assert.equal(checkRule('30-x', mc, 3).msg, 'המכונה מורידה 2 בכל צעד, לא 1.');
-  assert.equal(checkRule('2x-30', mc, 3).msg, 'הציבו [[x=0]] בביטוי שלכם: יוצא [[-30]]. אבל המכונה מוציאה 30 כש-[[x=0]].');
+  assert.equal(checkRule('2x-30', mc, 3).msg, 'הציבו [[x=0]] בביטוי שלכם: יוצא [[-30]]. אבל המכונה מוציאה 30 כש-[[x=0]]');
   assert.match(checkRule('-2x', mc, 3).msg, /^הציבו \[\[x=0\]\] בביטוי שלכם: יוצא 0/);
   assert.match(checkRule('28-2x', mc, 3).msg, /^כמעט/);
   assert.equal(checkRule('20-x', mc, 3).msg, 'כש-[[x=3]] הכלל שלכם נותן [[17]], והמכונה מוציאה [[24]].');

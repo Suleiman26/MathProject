@@ -116,7 +116,7 @@ export const TEXT = {
   unitsTitle: 'יחידות זיכרון',
   // small to big: "the one before" of each unit is the line above it
   units: ['בקילו-בייט יש [[10^3]] בייט.', 'במגה-בייט יש [[10^3]] קילו-בייט.', 'בגיגה-בייט יש [[10^3]] מגה-בייט.'],
-  kilo: 'כאן, כמו בקילוגרם ובקילומטר, קילו הוא [[10^3 = 1,000]].',
+  kilo: 'כאן, כמו בקילוגרם ובקילומטר, קילו הוא [[10^3 = 1,000]]',
   // fixed: they are the step names in the answer stats
   labels: { 1: 'שאלה 1 — כתבו כחזקה של 10', 2: 'שאלה 2 — כתבו כחזקה של 10' },
   aria: 'המעריך של 10',
@@ -195,17 +195,17 @@ export function trapsOf(it, step) {
   if (it.fam === 'F' && step === 1) {
     const { t, c, s } = it;
     if (s === 1) L.push(['bare', x - 1, bare]);
-    else L.push(['size', x - s, `כל ${t.sg} ${t.g === 'f' ? 'תופסת' : 'תופס'} [[${P(s)}]] ${U[t.u]}, ולכן כופלים גם ב-[[${P(s)}]].`]);
+    else L.push(['size', x - s, `כל ${t.sg} ${t.g === 'f' ? 'תופסת' : 'תופס'} [[${P(s)}]] ${U[t.u]}, ולכן כופלים גם ב-[[${P(s)}]]`]);
     if (c === 1) { if (s !== 1) L.push(['bare', x - 1, bare]); }
-    else L.push(['count', x - c, `יש [[${P(c)}]] ${t.pl}, ולכן כופלים גם ב-[[${P(c)}]].`]);
+    else L.push(['count', x - c, `יש [[${P(c)}]] ${t.pl}, ולכן כופלים גם ב-[[${P(c)}]]`]);
   }
   if (it.fam === 'D' && step === 2) {
     const { t, c } = it;
     if (c === 1) L.push(['bare', x - 1, bare]);
-    else L.push(['count', x - c, `יש [[${P(c)}]] ${t.pl} כאלה, ולכן כופלים גם ב-[[${P(c)}]].`]);
+    else L.push(['count', x - c, `יש [[${P(c)}]] ${t.pl} כאלה, ולכן כופלים גם ב-[[${P(c)}]]`]);
   }
   if (it.fam === 'L' && step === 2) {
-    L.push(['count', 6, 'בגיגה-בייט יש [[10^3]] מגה-בייט, ובכל אחד מהם [[10^6]] בייט: [[10^3 · 10^6]].']);
+    L.push(['count', 6, 'בגיגה-בייט יש [[10^3]] מגה-בייט, ובכל אחד מהם [[10^6]] בייט: [[10^3 · 10^6]]']);
   }
   // a unit step: the number before it, or the wrong way
   if (conv) {
@@ -215,7 +215,7 @@ export function trapsOf(it, step) {
   }
   // question 2 without the answer of question 1
   if (step === 2) {
-    if (it.fam === 'F') L.push(['prev', 3 * j, `גם התשובה של שאלה 1 נכנסת לחשבון: [[${P(it.x1)} · ${JUMPS(j)}]].`]);
+    if (it.fam === 'F') L.push(['prev', 3 * j, `גם התשובה של שאלה 1 נכנסת לחשבון: [[${P(it.x1)} · ${JUMPS(j)}]]`]);
     if (it.fam === 'D') L.push(['prev', it.c, `גם התשובה של שאלה 1 נכנסת לחשבון: ${it.t.each} יש [[${P(it.x1)}]] ${to}.`]);
     if (it.fam === 'L') L.push(['prev', 3, 'גם התשובה של שאלה 1 נכנסת לחשבון: במגה-בייט יש [[10^6]] בייט.']);
   }
@@ -224,7 +224,7 @@ export function trapsOf(it, step) {
     const x0 = x - 3 * j;
     for (let k = 1; k <= 3; k++) {
       if (k === j) continue;
-      L.push([`jumps${k}`, x0 + 3 * k, `מ${from} ל${to} כופלים ${TIMES[j]} ב-[[10^3]]: [[${JUMPS(j)}]].`]);
+      L.push([`jumps${k}`, x0 + 3 * k, `מ${from} ל${to} כופלים ${TIMES[j]} ב-[[10^3]]: [[${JUMPS(j)}]]`]);
     }
   }
   return L;

@@ -66,8 +66,8 @@ export function solvedLine(it) {
 /** the closing line (banner / end card) */
 export function lesson(it) {
   const { a, p, q } = it;
-  if (it.fam === 'A') return `הבסיס נשאר [[${a}]], ומחברים את המעריכים: [[${p} + ${q} = ${p + q}]].`;
-  return `[[${a}]] לבד הוא [[${a}^1]], ולכן מחברים [[${p} + ${q} = ${p + q}]].`;
+  if (it.fam === 'A') return `הבסיס נשאר [[${a}]], ומחברים את המעריכים: [[${p} + ${q} = ${p + q}]]`;
+  return `[[${a}]] לבד הוא [[${a}^1]], ולכן מחברים [[${p} + ${q} = ${p + q}]]`;
 }
 
 /** what a wrong answer says (each mistake its own text, with this item's numbers); null for the right one */
@@ -77,7 +77,7 @@ export function trapText(it, kind) {
   if (kind === 'E2') return `[[${pw(a2, s)}]] מתקבל מכפל הבסיסים, [[${a} · ${a} = ${a2}]]. בכפל חזקות הבסיס נשאר [[${a}]], ומחברים רק את המעריכים.`;
   if (fam === 'A' && kind === 'E1') return `[[${pw(a, t)}]] מתקבל מכפל המעריכים, [[${p} · ${q} = ${t}]]. בכפל חזקות עם אותו בסיס מחברים את המעריכים.`;
   if (fam === 'A' && kind === 'E3') return `ב-[[${pw(a2, t)}]] גם הבסיסים נכפלו ([[${a} · ${a} = ${a2}]]) וגם המעריכים ([[${p} · ${q} = ${t}]]). הבסיס נשאר [[${a}]], ומחברים את המעריכים.`;
-  if (fam === 'B' && kind === 'E1') return `[[${pw(a, m)}]] הוא רק אחד הגורמים. [[${a}]] לבד הוא [[${a}^1]], ולכן מחברים גם את המעריך [[1]].`;
+  if (fam === 'B' && kind === 'E1') return `[[${pw(a, m)}]] הוא רק אחד הגורמים. [[${a}]] לבד הוא [[${a}^1]], ולכן מחברים גם את המעריך [[1]]`;
   if (fam === 'B' && kind === 'E3') return `ב-[[${pw(a2, m)}]] הבסיס השתנה ל-[[${a2}]], והמעריך [[1]] של [[${a}]] לא נספר. הבסיס נשאר [[${a}]], ומחברים את המעריכים.`;
   return null;
 }

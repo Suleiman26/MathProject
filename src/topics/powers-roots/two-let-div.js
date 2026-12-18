@@ -26,7 +26,7 @@ export const result = (it, L) => mono(L, it.res);
 export const solvedLine = (it, L, frac) => `${question(it, L, frac)} = ${L[0]}^{${it.top[0]} − ${it.bot[0]}} · ${L[1]}^{${it.top[1]} − ${it.bot[1]}} = ${result(it, L)}`;
 export const lesson = (it, L) => {
   const s = L[it.silent];
-  return `מטפלים בכל אות בנפרד ומחסרים את המעריכים שלה. לאות בלי מעריך יש מעריך [[1]]: [[${sp(`${s} = ${s}^1`)}]].`;
+  return `מטפלים בכל אות בנפרד ומחסרים את המעריכים שלה. לאות בלי מעריך יש מעריך [[1]]: [[${sp(`${s} = ${s}^1`)}]]`;
 };
 
 export const NOTE = 'כתבו בכל תיבה מספר שלם: המעריך של כל אות.';
@@ -47,7 +47,7 @@ export function check(it, L, vals) {
   if (i === it.silent && x === A) return { msg: `${pre}ל-[[${v}]] שבמכנה אין מעריך כתוב, אבל יש לו מעריך [[1]]: [[${sp(`${v} = ${v}^1`)}]]. לכן גם מהמעריך של [[${v}]] מחסרים.` };
   if (x === A + C) return { msg: `${pre}בחילוק חזקות עם אותו בסיס מחסרים את המעריכים, לא מחברים.` };
   if (C > 1 && A % C === 0 && x === A / C) return { msg: `${pre}בחילוק חזקות עם אותו בסיס מחסרים את המעריכים, לא מחלקים.` };
-  return { msg: `${pre}בדקו את [[${v}]]: [[${sp(`${pw(v, A)} ÷ ${pw(v, C)} = ${v}^{?}`)}]].` };
+  return { msg: `${pre}בדקו את [[${v}]]: [[${sp(`${pw(v, A)} ÷ ${pw(v, C)} = ${v}^{?}`)}]]` };
 }
 
 export const TEXT = {

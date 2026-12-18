@@ -39,7 +39,7 @@ export const ITEMS = buildItems();
 
 export const solvedLine = (it) => `${it.q} = ${it.mid} = ${it.val}`;
 export const aria = (it) => it.q.replace(/\^(\d)/g, ' בחזקת $1').replace(/·/g, 'כפול').replace(/ - /g, ' פחות ').replace(/\(-/g, '(מינוס ');
-export const lesson = (it) => `כל מספר (חוץ מ-0) בחזקת 0 שווה 1, גם בתוך תרגיל ארוך: [[${sp(`${it.zb}^0 = 1`)}]], לא 0 ולא [[${it.zb}]].`;
+export const lesson = (it) => `כל מספר (חוץ מ-0) בחזקת 0 שווה 1, גם בתוך תרגיל ארוך: [[${sp(`${it.zb}^0 = 1`)}]], לא 0 ולא [[${it.zb}]]`;
 
 export const NOTE = 'כתבו בתיבה מספר שלם (עם הסימן, אם צריך).';
 
@@ -50,9 +50,9 @@ export function check(it, vals) {
   const [x] = r.nums;
   if (x === it.val) return { ok: true };
   const z = `[[${sp(`${it.zb}^0 = 1`)}]]`;
-  if (x === it.zero) return { msg: `${z}, לא 0. כך יוצא [[${sp(`${it.q} = ${it.mid}`)}]].` };
-  if (x === it.base) return { msg: `${z}, לא [[${it.zb}]]. כך יוצא [[${sp(`${it.q} = ${it.mid}`)}]].` };
-  return { msg: `חשבו קודם כל חזקה (וזכרו ש-${z}), ואז לפי סדר הפעולות: [[${sp(`${it.q} = ${it.mid}`)}]].` };
+  if (x === it.zero) return { msg: `${z}, לא 0. כך יוצא [[${sp(`${it.q} = ${it.mid}`)}]]` };
+  if (x === it.base) return { msg: `${z}, לא [[${it.zb}]]. כך יוצא [[${sp(`${it.q} = ${it.mid}`)}]]` };
+  return { msg: `חשבו קודם כל חזקה (וזכרו ש-${z}), ואז לפי סדר הפעולות: [[${sp(`${it.q} = ${it.mid}`)}]]` };
 }
 
 export const TEXT = {

@@ -45,8 +45,8 @@ export function checkJoin(it, vals) {
   if (!r.nums) return r;
   const [c] = r.nums;
   if (c === it.c) return { ok: true };
-  if (c === it.a + it.b) return { msg: `את הבסיסים כופלים, לא מחברים: [[${sp(`${it.a} · ${it.b}`)}]].` };
-  return { msg: `אותו מעריך [[${it.n}]]: כופלים את הבסיסים, [[${sp(`${it.a} · ${it.b} = ?`)}]].` };
+  if (c === it.a + it.b) return { msg: `את הבסיסים כופלים, לא מחברים: [[${sp(`${it.a} · ${it.b}`)}]]` };
+  return { msg: `אותו מעריך [[${it.n}]]: כופלים את הבסיסים, [[${sp(`${it.a} · ${it.b} = ?`)}]]` };
 }
 export function checkValue(it, vals) {
   const x = readBig(vals[0]);
@@ -54,7 +54,7 @@ export function checkValue(it, vals) {
   if (Number.isNaN(x)) return { note: NOTE2 };
   if (x === it.v) return { ok: true };
   const rep = `[[${sp(`${it.c}^${it.n}`)}]] הוא [[${sp(Array(it.n).fill(it.c).join(' · '))}]]`;
-  if (x === BigInt(it.c * it.n)) return { msg: `${rep}, לא [[${sp(`${it.c} · ${it.n}`)}]].` };
+  if (x === BigInt(it.c * it.n)) return { msg: `${rep}, לא [[${sp(`${it.c} · ${it.n}`)}]]` };
   if (isTen(it.c) && isTen(x)) return { msg: `ספרו את האפסים: ב-[[${it.c}]] יש ${zeros(it.c) === 1 ? 'אפס אחד' : `${zeros(it.c)} אפסים`}, ו-[[${it.n}]] פעמים [[${it.c}]] נותן ${zeros(it.v)} אפסים.` };
   return { msg: `בדקו שוב: ${rep}.` };
 }

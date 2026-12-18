@@ -82,10 +82,10 @@ export function pick(it, i, tile) {
   }
   if (tile.kind === 'plain') {
     return i === 0
-      ? { kind: 'plain', msg: `זה [[${tt}]] כמו שהוא, בלי הכפל. כפלו את [[${K}]] ב-[[${par(tt)}]].` }
-      : { kind: 'plain', msg: `[[${K}]] כופל כל אחד מהאיברים שבתוך הסוגריים, גם את [[${tt}]]: כפלו את [[${K}]] ב-[[${par(tt)}]].` };
+      ? { kind: 'plain', msg: `זה [[${tt}]] כמו שהוא, בלי הכפל. כפלו את [[${K}]] ב-[[${par(tt)}]]` }
+      : { kind: 'plain', msg: `[[${K}]] כופל כל אחד מהאיברים שבתוך הסוגריים, גם את [[${tt}]]: כפלו את [[${K}]] ב-[[${par(tt)}]]` };
   }
-  return { kind: 'flip', msg: `[[${tile.v}]] הוא רק [[${tt}]] עם סימן הפוך. כופלים ב-[[${K}]]: הופכים את הסימן וגם כופלים ב-[[${num(-it.k)}]].` };
+  return { kind: 'flip', msg: `[[${tile.v}]] הוא רק [[${tt}]] עם סימן הפוך. כופלים ב-[[${K}]]: הופכים את הסימן וגם כופלים ב-[[${num(-it.k)}]]` };
 }
 
 /** the deck: the idea's −3(x − 4) first, then shuffled bags, never the same expression twice in a row */

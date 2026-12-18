@@ -70,7 +70,7 @@ export function steps(x0, path, target) {
     return `${opText(o)}${merge ? ' ומכנסים' : ''}: [[${line}]]`;
   });
   const back = [...path].reverse().map(undoText);
-  out.push(`ובכיוון ההפוך פותרים: ${back.join(', ')}, וחוזרים ל-[[x = ${num(x0)}]].`);
+  out.push(`ובכיוון ההפוך פותרים: ${back.join(', ')}, וחוזרים ל-[[x = ${num(x0)}]]`);
   return out;
 }
 

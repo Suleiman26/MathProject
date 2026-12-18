@@ -36,7 +36,7 @@ export function checkSides(it, e, vals) {
   const [x, y] = r.nums;
   if (x === e.lv && y === e.rv) return { ok: true };
   const [p, q, c] = inner(it, e);
-  if (x !== e.lv) return { msg: `באגף שמאל קודם מה שבסוגריים: [[${sp(`${p} ${e.op} ${q} = ${c}`)}]], ואז [[${sp(`${c}^${it.n}`)}]].` };
+  if (x !== e.lv) return { msg: `באגף שמאל קודם מה שבסוגריים: [[${sp(`${p} ${e.op} ${q} = ${c}`)}]], ואז [[${sp(`${c}^${it.n}`)}]]` };
   return { msg: `באגף ימין מחשבים כל חזקה לבד, [[${sp(`${p}^${it.n} = ${p ** it.n}`)}]] ו-[[${sp(`${q}^${it.n} = ${q ** it.n}`)}]], ואז ${VERB[e.op]}.` };
 }
 export function checkTruth(e, key) {
@@ -48,7 +48,7 @@ export const truthText = (e) => (isTrue(e) ? `נכון: [[${sp(`${e.lv} = ${e.rv
 export function lesson(it, other) {
   const p = equality(it, 'prod'), o = equality(it, other);
   const name = other === 'sum' ? 'סכום' : 'הפרש';
-  return `חזקה של מכפלה: כל גורם מקבל את המעריך, [[${sp(`${p.L} = ${p.R}`)}]]. על ${name} החוק לא עובד: [[${sp(`${o.L} != ${o.R}`)}]].`;
+  return `חזקה של מכפלה: כל גורם מקבל את המעריך, [[${sp(`${p.L} = ${p.R}`)}]]. על ${name} החוק לא עובד: [[${sp(`${o.L} != ${o.R}`)}]]`;
 }
 
 export const TEXT = {

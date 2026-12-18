@@ -160,10 +160,10 @@ test("texts without numbers when the exercise has none (T1), and T4's vanished l
   const t1 = { fam: "T1", L: "x", M: "y", pair: "xy", terms: [[6, "y"], [8, "x"], [3, "y"], [-5, "x"]], A: 3, B: 9, C: 0, hasNum: false, answer: "3x + 9y" };
   assert.equal(check("3x+9y+2", t1).msg, T.numNone);
   assert.equal(check("3x+9y+2", t1).msg, "בביטוי הזה אין מספר חופשי.");
-  assert.equal(check("3x+8y", t1).msg, "האיברים עם [[x]] נכונים. בדקו שוב את האיברים עם [[y]].");
+  assert.equal(check("3x+8y", t1).msg, "האיברים עם [[x]] נכונים. בדקו שוב את האיברים עם [[y]]");
   assert.equal(check("13x+9y", t1).msg, "האיברים עם [[y]] נכונים. בדקו שוב את האיברים עם [[x]]: הסימן שלפני כל איבר שייך לאיבר.");
-  assert.equal(check("4x+8y", t1).msg, "בדקו כל חלק לחוד: קודם האיברים עם [[x]], אחר כך עם [[y]].");
-  assert.equal(check("6y+8x+3y-5x", t1).msg, "זה עדיין הביטוי מהשאלה. חברו את האיברים עם [[x]] ואת האיברים עם [[y]].");
+  assert.equal(check("4x+8y", t1).msg, "בדקו כל חלק לחוד: קודם האיברים עם [[x]], אחר כך עם [[y]]");
+  assert.equal(check("6y+8x+3y-5x", t1).msg, "זה עדיין הביטוי מהשאלה. חברו את האיברים עם [[x]] ואת האיברים עם [[y]]");
   assert.equal(check("3x+4y+5y", t1).msg, "הביטוי שווה, אבל אפשר לקצר אותו עוד: כל אות פעם אחת.");
   for (const ex of [t1, ...all.T1.slice(0, 200)]) {
     assert.ok(!/המספרים/.test(ex.text) && !/מספר/.test(T.many(ex)) && !/מספר/.test(T.question(ex)), ex.question);
@@ -175,7 +175,7 @@ test("texts without numbers when the exercise has none (T1), and T4's vanished l
   assert.equal(check("0a+4b+2", t4).msg, "את [[0a]] לא כותבים: זה אפס.");
   assert.equal(check("4b-2", t4).msg, T.numSign);
   assert.equal(check("3b+2", t4).msg, T.bare("b", 1));
-  assert.equal(check("6b+2", t4).msg, "המספרים החופשיים נכונים. בדקו שוב את האיברים עם [[b]].");
+  assert.equal(check("6b+2", t4).msg, "המספרים החופשיים נכונים. בדקו שוב את האיברים עם [[b]]");
 });
 
 test("format problems are warnings (not tries), with their texts", () => {

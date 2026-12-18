@@ -127,5 +127,5 @@ export const answerLine = (it) => sp(`${it.disp} = ${dispOf(it.C, it.r)}`);
 export function lesson(items) {
   const it = items.find((x) => !x.simple);
   const steps = `${it.disp} = ${it.c > 1 ? `${it.c} · ` : ''}√${it.k * it.k} · √${it.r} = ${dispOf(it.C, it.r)}`;
-  return `מפושט עד הסוף: במספר שבשורש לא נשאר ריבוע, חוץ מ-1. מוציאים את הריבוע הגדול ביותר: [[${sp(steps)}]].`;
+  return `מפושט עד הסוף: במספר שבשורש לא נשאר ריבוע, חוץ מ-1. מוציאים את הריבוע הגדול ביותר: [[${sp(steps)}]]`;
 }

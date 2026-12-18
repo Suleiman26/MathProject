@@ -64,10 +64,10 @@ export function check(it, v, order, vals) {
   const base = it.big ? s : `(${s})`;
   const rep = Array.from({ length: a }, () => t).join(' · ');
   let how;
-  if (it.big && e < 0) how = `[[${sp(`${t}^{${e}} = {1|${t}^${a}}`)}]], ו-[[${sp(`${t}^${a} = ${rep}`)}]].`;
-  else if (it.big) how = `[[${sp(`${t}^${a} = ${rep}`)}]].`;
-  else if (e < 0) how = `[[${sp(`(${s})^{${e}} = ${t}^${a}`)}]] (ההופכי של [[${s}]] הוא [[${t}]]), ו-[[${sp(`${t}^${a} = ${rep}`)}]].`;
-  else how = `[[${sp(`(${s})^${a} = {1|${t}^${a}}`)}]], ו-[[${sp(`${t}^${a} = ${rep}`)}]].`;
+  if (it.big && e < 0) how = `[[${sp(`${t}^{${e}} = {1|${t}^${a}}`)}]], ו-[[${sp(`${t}^${a} = ${rep}`)}]]`;
+  else if (it.big) how = `[[${sp(`${t}^${a} = ${rep}`)}]]`;
+  else if (e < 0) how = `[[${sp(`(${s})^{${e}} = ${t}^${a}`)}]] (ההופכי של [[${s}]] הוא [[${t}]]), ו-[[${sp(`${t}^${a} = ${rep}`)}]]`;
+  else how = `[[${sp(`(${s})^${a} = {1|${t}^${a}}`)}]], ו-[[${sp(`${t}^${a} = ${rep}`)}]]`;
   return { msg: `בדקו את [[${pw(v, e)}]] עם [[${sp(`${v} = ${s}`)}]]: ${how}`, bad, base };
 }
 
@@ -75,7 +75,7 @@ const valS = (val) => (val.frac ? `{1|${val.n}}` : String(val.n));
 /** after step 2: 1/4 > 1/8, so x^-2 > x^-3 */
 export function compareLine(it, v) {
   const w = winner(it), l = w === it.hi ? it.lo : it.hi;
-  return `[[${sp(`${valS(valueAt(it, w))} > ${valS(valueAt(it, l))}`)}]], ולכן [[${sp(`${pw(v, w)} > ${pw(v, l)}`)}]].`;
+  return `[[${sp(`${valS(valueAt(it, w))} > ${valS(valueAt(it, l))}`)}]], ולכן [[${sp(`${pw(v, w)} > ${pw(v, l)}`)}]]`;
 }
 
 export const lesson = (v) => `כש-[[${v} > 1]] המעריך הגדול יותר נותן מספר גדול יותר (גם [[${sp('-2 > -3')}]]). כש-[[${sp(`0 < ${v} < 1`)}]] הסדר מתהפך.`;
