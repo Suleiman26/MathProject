@@ -74,12 +74,12 @@ export const ROWS = [{ name: 'ממוצע' }];
 export function msgFor(it, v) {
   const { n1, n2, m1, m2, S } = it;
   if (eqQ(v, it.mid) && it.big >= 0) return `${N(show(it.mid))} הוא בדיוק האמצע בין ${N(m1)} ל-${N(m2)}. אבל בכיתות יש מספר שונה של תלמידים, ולכל תלמיד אותו משקל. מחשבים את סכום כל הציונים.`;
-  if (eqQ(v, S)) return `זה סכום כל הציונים. מחלקים אותו במספר כל התלמידים, ${N(n1 + n2)}.`;
-  if (eqQ(v, q(S, 2))) return `מחלקים במספר התלמידים, ${N(n1 + n2)}, ולא ב-${N(2)}.`;
+  if (eqQ(v, S)) return `זה סכום כל הציונים. מחלקים אותו במספר כל התלמידים, ${N(n1 + n2)}`;
+  if (eqQ(v, q(S, 2))) return `מחלקים במספר התלמידים, ${N(n1 + n2)}, ולא ב-${N(2)}`;
   if (eqQ(v, q(m1 + m2, n1 + n2))) return `קודם מוצאים את סכום הציונים בכל כיתה: מספר התלמידים כפול הממוצע.`;
   const lo = Math.min(m1, m2), hi = Math.max(m1, m2);
   if (v.n <= lo * v.d || v.n >= hi * v.d) return `הממוצע של כולם חייב להיות בין ${N(lo)} ל-${N(hi)}. חשבו שוב.`;
-  return `סכום הציונים בכל כיתה: מספר התלמידים כפול הממוצע. מחברים את שני הסכומים ומחלקים ב-${N(n1 + n2)}.`;
+  return `סכום הציונים בכל כיתה: מספר התלמידים כפול הממוצע. מחברים את שני הסכומים ומחלקים ב-${N(n1 + n2)}`;
 }
 export const check = (it, vals) => checkExact([it.all], vals, (i, v) => msgFor(it, v), ['הממוצע']);
 const eq = (s) => N(s.replace(/ /g, ' '));
@@ -92,11 +92,11 @@ export const ask2 = (it) => (it.big < 0
   : `הממוצע של כולם הוא ${N(it.all)}, ולא בדיוק האמצע ${N(show(it.mid))}. למה?`);
 export const why2 = (it) => (it.big < 0
   ? 'לשתי הכיתות אותו משקל, כי יש בהן אותו מספר תלמידים.'
-  : `כיתה ${it.names[it.big]} גדולה יותר: יש בה ${N(Math.max(it.n1, it.n2))} תלמידים, ולכן הממוצע של כולם קרוב יותר לממוצע שלה, ${N(it.big ? it.m2 : it.m1)}.`);
+  : `כיתה ${it.names[it.big]} גדולה יותר: יש בה ${N(Math.max(it.n1, it.n2))} תלמידים, ולכן הממוצע של כולם קרוב יותר לממוצע שלה, ${N(it.big ? it.m2 : it.m1)}`);
 export function wrong2(it, said) {
   if (it.big < 0) return said === 'always' ? `לא תמיד. כשבכיתה אחת יש יותר תלמידים, הממוצע של כולם קרוב יותר לממוצע שלה. כאן בשתיהן ${N(it.n1)} תלמידים.` : `הממוצע הגבוה לא מושך אליו. כאן בשתי הכיתות ${N(it.n1)} תלמידים, ולכן לשתיהן אותו משקל.`;
-  if (said === 'hi') return `ממוצע גבוה לא מושך אליו. מה שמושך הוא מספר התלמידים: בכיתה ${it.names[it.big]} יש ${N(Math.max(it.n1, it.n2))} תלמידים ובכיתה ${it.names[1 - it.big]} רק ${N(Math.min(it.n1, it.n2))}.`;
-  return `בדקו שוב: בכיתה ${it.names[it.big]} יש ${N(Math.max(it.n1, it.n2))} תלמידים ובכיתה ${it.names[1 - it.big]} ${N(Math.min(it.n1, it.n2))}.`;
+  if (said === 'hi') return `ממוצע גבוה לא מושך אליו. מה שמושך הוא מספר התלמידים: בכיתה ${it.names[it.big]} יש ${N(Math.max(it.n1, it.n2))} תלמידים ובכיתה ${it.names[1 - it.big]} רק ${N(Math.min(it.n1, it.n2))}`;
+  return `בדקו שוב: בכיתה ${it.names[it.big]} יש ${N(Math.max(it.n1, it.n2))} תלמידים ובכיתה ${it.names[1 - it.big]} ${N(Math.min(it.n1, it.n2))}`;
 }
 export const lesson = (it) => (it && it.big < 0
   ? 'כשבשתי הקבוצות אותו מספר תלמידים, הממוצע של כולם בדיוק באמצע. כשאחת גדולה יותר, היא מושכת אותו אליה.'

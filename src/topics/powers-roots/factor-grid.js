@@ -72,7 +72,7 @@ export function check(it, a, r, found = [], wrongBefore = 0) {
   if (a + r === T) {
     return { trap: 'add', msg: `[[${a} + ${r} = ${T}]], אבל במלבן יש ${rowsOf(a, r)}: [[${a} · ${r} = ${a * r}]] גורמים, כלומר [[${powPow(B, a, r)} = ${flat(B, a * r)}]]` };
   }
-  let msg = `במלבן ${rowsOf(a, r)}: [[${a} · ${r} = ${a * r}]] גורמים, כלומר [[${powPow(B, a, r)} = ${flat(B, a * r)}]] ולא [[${flat(B, T)}]].`;
+  let msg = `במלבן ${rowsOf(a, r)}: [[${a} · ${r} = ${a * r}]] גורמים, כלומר [[${powPow(B, a, r)} = ${flat(B, a * r)}]] ולא [[${flat(B, T)}]]`;
   if (wrongBefore >= 1) msg += ` חפשו שני מספרים שהמכפלה שלהם ${T}.`;
   return { trap: a * r < T ? 'low' : 'high', msg };
 }

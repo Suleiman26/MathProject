@@ -127,9 +127,9 @@ export const aria2 = (it) => `${it.a} בחזקת ${it.e} שווה`;
 export function lesson(it) {
   const tail = asks(it) ? ` = ${th(value(it))}` : '';
   const chain = `[[${line1(it)}${tail}]]`;
-  if (it.bare) return `[[${it.a}]] לבד הוא [[${it.a}^1]], ולכן מחשבים כך: ${chain}.`;
-  return it.f === 'F1' ? `במונה מחברים את המעריכים, ואת המעריך שבמכנה מחסרים: ${chain}.`
-    : `מהמעריך שבמונה מחסרים את שני המעריכים שבמכנה: ${chain}.`;
+  if (it.bare) return `[[${it.a}]] לבד הוא [[${it.a}^1]], ולכן מחשבים כך: ${chain}`;
+  return it.f === 'F1' ? `במונה מחברים את המעריכים, ואת המעריך שבמכנה מחסרים: ${chain}`
+    : `מהמעריך שבמונה מחסרים את שני המעריכים שבמכנה: ${chain}`;
 }
 
 export const TEXT = {

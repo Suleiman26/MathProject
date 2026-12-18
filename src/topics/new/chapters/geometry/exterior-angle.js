@@ -15,8 +15,8 @@ function frame(R) {
     base: n[from] + n[at],                         // the continued side, read towards the new point
     inner: ang(n[from] + n[at] + n[2]),            // the interior angle next to the exterior one
     outer: ang(n[2] + n[at] + n[3]),               // the exterior angle
-    cont: `ממשיכים את הצלע [[${n[from] + n[at]}]] מעבר לקודקוד [[${n[at]}]], עד לנקודה [[${n[3]}]].`,
-    intro: `במשולש [[${n[0] + n[1] + n[2]}]] ממשיכים את הצלע [[${n[from] + n[at]}]] מעבר לקודקוד [[${n[at]}]], עד לנקודה [[${n[3]}]].`,
+    cont: `ממשיכים את הצלע [[${n[from] + n[at]}]] מעבר לקודקוד [[${n[at]}]], עד לנקודה [[${n[3]}]]`,
+    intro: `במשולש [[${n[0] + n[1] + n[2]}]] ממשיכים את הצלע [[${n[from] + n[at]}]] מעבר לקודקוד [[${n[at]}]], עד לנקודה [[${n[3]}]]`,
   };
 }
 /* angles by vertex → the drawing */

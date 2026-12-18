@@ -125,21 +125,21 @@ export function check(vals, it) {
   const { k, m, n, A, Bn, L } = it;
   if (K === k && X === m && N === n) return { kind: 'ok' };
   if (K * X === A && K * N === Bn) {
-    if (K === 1) return { kind: 'warn', why: 'one', msg: `[[1]] מחלק כל מספר, ולכן הוא לא עוזר כאן. לפני הסוגריים כותבים את המספר הגדול ביותר שמחלק ${both(it)}.`, at: 'K' };
+    if (K === 1) return { kind: 'warn', why: 'one', msg: `[[1]] מחלק כל מספר, ולכן הוא לא עוזר כאן. לפני הסוגריים כותבים את המספר הגדול ביותר שמחלק ${both(it)}`, at: 'K' };
     const a = term(X, L), b = String(N);
     const [p, q] = it.first === 'L' ? [a, b] : [b, a];
     return { kind: 'warn', why: 'smallEq', msg: `פתיחת הסוגריים נותנת שוב [[${it.expr}]], אבל את [[${p}]] ואת [[${q}]] שבסוגריים עוד אפשר לחלק באותו מספר. הוציאו גורם משותף גדול יותר.`, at: 'K' };
   }
   const lock = { K: K === k, X: X === m, N: N === n };
   const err = (why, msg) => ({ kind: 'err', why, msg, lock });
-  if (K === 0) return err('zero', `כפל ב-[[0]] נותן [[0]]. לפני הסוגריים כותבים את המספר הגדול ביותר שמחלק ${both(it)}.`);
-  if (K === 1) return err('one', `[[1]] מחלק כל מספר, ולכן הוא לא עוזר כאן. לפני הסוגריים כותבים את המספר הגדול ביותר שמחלק ${both(it)}.`);
+  if (K === 0) return err('zero', `כפל ב-[[0]] נותן [[0]]. לפני הסוגריים כותבים את המספר הגדול ביותר שמחלק ${both(it)}`);
+  if (K === 1) return err('one', `[[1]] מחלק כל מספר, ולכן הוא לא עוזר כאן. לפני הסוגריים כותבים את המספר הגדול ביותר שמחלק ${both(it)}`);
   const dA = A % K === 0, dB = Bn % K === 0;
   if (!dA || !dB) {
-    const head = !dA && !dB ? `[[${K}]] לא מחלק את [[${A}]] ולא את [[${Bn}]].`
+    const head = !dA && !dB ? `[[${K}]] לא מחלק את [[${A}]] ולא את [[${Bn}]]`
       : !dA ? `[[${K}]] לא מחלק את [[${A}]]: [[${A} : ${K}]] אינו מספר שלם.`
       : `[[${K}]] לא מחלק את [[${Bn}]]: [[${Bn} : ${K}]] אינו מספר שלם.`;
-    return err('div', `${head} לפני הסוגריים כותבים מספר שמחלק ${both(it)}.`);
+    return err('div', `${head} לפני הסוגריים כותבים מספר שמחלק ${both(it)}`);
   }
   if (K < k) return err('small', `[[${K}]] מחלק ${both(it)}, אבל יש מספר גדול יותר שמחלק את שניהם.`);
   // K === k (a divisor of both is a divisor of their gcd k)

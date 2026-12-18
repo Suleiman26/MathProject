@@ -44,7 +44,7 @@ export function makeDeck(r = Math.random) {
 }
 
 export const TEXT = { title: 'הנתון החסר והחציון', label1: 'מה המספר החסר?' }; // label: names the stats rows
-export const given = (it) => `החציון של הרשימה הוא ${N(show(it.med))}.`;
+export const given = (it) => `החציון של הרשימה הוא ${N(show(it.med))}`;
 export const ROWS = [{ name: 'המספר החסר' }];
 const left = (it) => it.full[it.gap - 1], right = (it) => it.full[it.gap + 1];
 
@@ -53,13 +53,13 @@ export function msgFor(it, v) {
   const { n, med, other } = it;
   if (other !== null) {
     if (eqQ(v, med)) return `יש ${N(n)} מספרים, מספר זוגי, ולכן יש שני מספרים באמצע: ${N(other)} והמספר החסר. החציון הוא הממוצע שלהם.`;
-    if (eqQ(v, q(2 * med.n, med.d))) return `${N(show(q(2 * med.n, med.d)))} הוא הסכום של שני האמצעיים. מורידים ממנו את ${N(other)}.`;
+    if (eqQ(v, q(2 * med.n, med.d))) return `${N(show(q(2 * med.n, med.d)))} הוא הסכום של שני האמצעיים. מורידים ממנו את ${N(other)}`;
     if (eqQ(v, q(med.n + other * med.d, med.d)) || eqQ(v, q(Math.abs(med.n - other * med.d), med.d))) return `שני האמצעיים הם ${N(other)} והמספר החסר, והחציון הוא הממוצע שלהם: הסכום שלהם הוא פעמיים החציון.`;
   } else if (!eqQ(v, med)) {
     return `יש ${N(n)} מספרים, מספר אי-זוגי, והמספר החסר נמצא בדיוק באמצע. מה המספר שבאמצע?`;
   }
   const lo = it.gap > 0 ? left(it) : null, hi = it.gap < n - 1 ? right(it) : null;
-  if ((lo !== null && v.n <= lo * v.d) || (hi !== null && v.n >= hi * v.d)) return `הרשימה מסודרת, ולכן המספר החסר נמצא בין ${N(lo)} ל-${N(hi)}.`;
+  if ((lo !== null && v.n <= lo * v.d) || (hi !== null && v.n >= hi * v.d)) return `הרשימה מסודרת, ולכן המספר החסר נמצא בין ${N(lo)} ל-${N(hi)}`;
   return `החציון הוא הממוצע של שני המספרים שבאמצע: ${N(other)} והמספר החסר. כמה צריך להוסיף ל-${N(other)} כדי שהסכום יהיה פעמיים ${N(show(med))}?`;
 }
 export const check = (it, vals) => checkExact([it.x], vals, (i, v) => msgFor(it, v), ['המספר החסר']);

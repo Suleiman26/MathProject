@@ -292,7 +292,7 @@ export function checkPower(ex, baseSrc, expSrc) {
 
 /* ── After a right answer ─────────────────────────────────────────────── */
 export function lesson(ex) {
-  let s = `המספר [[${ex.b}]] חוזר בכל שלב, ולכן הוא הבסיס. יש [[${ex.d}]] שלבים, ולכן המעריך הוא [[${ex.d}]].`;
+  let s = `המספר [[${ex.b}]] חוזר בכל שלב, ולכן הוא הבסיס. יש [[${ex.d}]] שלבים, ולכן המעריך הוא [[${ex.d}]]`;
   if (ex.fam === 'M') s += ` ה-[[${ex.m}]] לא נכנס לחשבון, כי השאלה היא על ${ex.oneNoun}.`;
   if (ex.fam === 'D') s += ` סופרים רק מ${ex.fromDef} עד ${ex.plDefTo}.`;
   return s;

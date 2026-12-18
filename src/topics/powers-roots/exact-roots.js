@@ -97,8 +97,8 @@ export function checkFr(it, vals, before = 0) {
   if (B(n) * B(b) === B(d) * B(a)) return n === a && d === b ? { ok: true } : { note: TEXT.reduce };
   let msg;
   if (n === a * a && d === b * b) msg = `[[${fr(n, d)}]] הוא המספר שבתוך השורש. מחפשים שבר שבריבוע נותן אותו.`;
-  else if (n === 0) msg = `[[${sp(`0^2 = 0`)}]], ולא [[${fr(a * a, b * b)}]].`;
-  else msg = `[[${sp(`(${fr(n, d)})^2 = ${fr(B(n) * B(n), B(d) * B(d))}`)}]], ולא [[${fr(a * a, b * b)}]].`;
+  else if (n === 0) msg = `[[${sp(`0^2 = 0`)}]], ולא [[${fr(a * a, b * b)}]]`;
+  else msg = `[[${sp(`(${fr(n, d)})^2 = ${fr(B(n) * B(n), B(d) * B(d))}`)}]], ולא [[${fr(a * a, b * b)}]]`;
   return { msg: withHint(it, msg, before) };
 }
 /** DEC: one box, a decimal */
@@ -111,7 +111,7 @@ export function checkDec(it, vals, before = 0) {
   if (v.n * 10n === B(it.k) * v.d) return { ok: true };
   const digits = v.d.toString().length - 1;
   const vt = decText(v.n, digits);
-  return { msg: withHint(it, `[[${sp(`${vt}^2 = ${decText(v.n * v.n, 2 * digits)}`)}]], ולא [[${it.N}]].`, before) };
+  return { msg: withHint(it, `[[${sp(`${vt}^2 = ${decText(v.n * v.n, 2 * digits)}`)}]], ולא [[${it.N}]]`, before) };
 }
 /** a whole number of up to 6 digits (the box takes 6: halving √40000 gives 20000) | '' | NaN */
 function readInt6(s) {
@@ -128,7 +128,7 @@ export function checkInt(it, vals, before = 0) {
   if (v === it.r) return { ok: true };
   const sq = (B(v) * B(v)).toString();
   const tail = it.kind === 'PROD' ? `${inside(it)} = ${it.r * it.r}` : `${it.N}`;
-  return { msg: withHint(it, `[[${sp(`${v}^2 = ${sq}`)}]], ולא [[${sp(tail)}]].`, before) };
+  return { msg: withHint(it, `[[${sp(`${v}^2 = ${sq}`)}]], ולא [[${sp(tail)}]]`, before) };
 }
 
 export function check(it, vals, before = 0) {

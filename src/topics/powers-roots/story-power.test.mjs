@@ -262,9 +262,9 @@ test("Hebrew: no leftovers, sentences end with . or ?, the verb follows the name
     assert.ok(ex.text.endsWith(HOW_LINE));
   }
   const D = makeStory({ fam: "D", theme: "building", L: 3, from: 1, to: 3, b: 5 });
-  assert.equal(lesson(D), "המספר [[5]] חוזר בכל שלב, ולכן הוא הבסיס. יש [[2]] שלבים, ולכן המעריך הוא [[2]]. סופרים רק מהקומה עד החלונות.");
+  assert.equal(lesson(D), "המספר [[5]] חוזר בכל שלב, ולכן הוא הבסיס. יש [[2]] שלבים, ולכן המעריך הוא [[2]] סופרים רק מהקומה עד החלונות.");
   const M = makeStory({ fam: "M", theme: "cube", L: 2, b: 5, m: 7 });
-  assert.equal(lesson(M), "המספר [[5]] חוזר בכל שלב, ולכן הוא הבסיס. יש [[2]] שלבים, ולכן המעריך הוא [[2]]. ה-[[7]] לא נכנס לחשבון, כי השאלה היא על קובייה גדולה אחת.");
+  assert.equal(lesson(M), "המספר [[5]] חוזר בכל שלב, ולכן הוא הבסיס. יש [[2]] שלבים, ולכן המעריך הוא [[2]] ה-[[7]] לא נכנס לחשבון, כי השאלה היא על קובייה גדולה אחת.");
   // the name line shows in about half of S and D items
   const sd = all().filter((e) => e.fam !== "M");
   const named = sd.filter((e) => e.name).length / sd.length;

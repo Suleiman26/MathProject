@@ -69,13 +69,13 @@ export function check(it, vals, before = 0) {
   let msg;
   if (it.kind === 'SQ') {
     if (v === a * b) msg = `העליתם בריבוע רק את [[√${b}]]. גם המקדם [[${a}]] עולה בריבוע.`;
-    else if (v === a * a * b * b) msg = `[[${sp(`(√${b})^2 = ${b}`)}]], ולא [[${b * b}]].`;
+    else if (v === a * a * b * b) msg = `[[${sp(`(√${b})^2 = ${b}`)}]], ולא [[${b * b}]]`;
     else msg = `[[${sp(`(${a}√${b})^2 = ${a}√${b} · ${a}√${b}`)}]]: ${RULE}`;
     if (before >= 1) msg += ` בדקו: [[${sp(`(${a}√${b})^2 = ${a}^2 · (√${b})^2`)}]]`;
   } else {
     const inner = it.kind === 'SAME' ? b * b : b * it.d;
-    if (v === a * c) msg = `שכחתם את השורשים: [[${sp(rootsPart(it))}]].`;
-    else if (v === a * c * inner) msg = `[[${sp(rootsPart(it))}]], ולא [[${inner}]].`;
+    if (v === a * c) msg = `שכחתם את השורשים: [[${sp(rootsPart(it))}]]`;
+    else if (v === a * c * inner) msg = `[[${sp(rootsPart(it))}]], ולא [[${inner}]]`;
     else {
       const d2 = it.kind === 'SAME' ? b : it.d; // the split, without the values: the student finishes it
       msg = `${RULE} [[${sp(`${a}√${b} · ${c}√${d2} = ${a} · ${c} · √${b} · √${d2}`)}]]`;

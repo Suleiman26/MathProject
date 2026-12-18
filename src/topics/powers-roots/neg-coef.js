@@ -48,7 +48,7 @@ export function check(it, v, sc, se) {
   if (c !== it.r) {
     if (c === it.c * it.km) return { msg: `המעריך השלילי לא כופל ב-[[${it.km}]], הוא מחלק: ${kneg}, ולכן המקדם הוא [[${sp(`{1|${it.km}} · ${it.c}`)}]]` };
     if (c === it.c) return { msg: `גם המקדם [[${k}]] שבסוגריים מקבל את המעריך [[-${m}]]: ${kneg}. אחר כך כופלים ב-[[${it.c}]]` };
-    if (m > 1 && it.c % (k * m) === 0 && c === it.c / (k * m)) return { msg: `[[${sp(`${k}^{-${m}}`)}]] אינו [[${sp(`{1|${k} · ${m}}`)}]]: ${kneg}.` };
+    if (m > 1 && it.c % (k * m) === 0 && c === it.c / (k * m)) return { msg: `[[${sp(`${k}^{-${m}}`)}]] אינו [[${sp(`{1|${k} · ${m}}`)}]]: ${kneg}` };
     if (c === -it.r || c === -it.c * it.km) return { msg: `מעריך שלילי לא הופך את המספר לשלילי: ${kneg}, שבר חיובי.` };
     return { msg: `בדקו את המקדם: ${kneg}, ואז [[${sp(`{1|${it.km}} · ${it.c} = ?`)}]]` };
   }

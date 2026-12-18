@@ -43,8 +43,8 @@ export function why(f, a, n, key) {
   const out = [];
   if (want.endsWith('S') !== key.endsWith('S')) {
     out.push(want.endsWith('S')
-      ? `מינוס במעריך הופך את החזקה למכנה: [[${sp(solvedLine(f, a, n).split(' = ').slice(0, 2).join(' = '))}]].`
-      : `כאן המעריך חיובי, ולכן אין שבר: [[${sp(solvedLine(f, a, n).split(' = ').slice(0, 2).join(' = '))}]].`);
+      ? `מינוס במעריך הופך את החזקה למכנה: [[${sp(solvedLine(f, a, n).split(' = ').slice(0, 2).join(' = '))}]]`
+      : `כאן המעריך חיובי, ולכן אין שבר: [[${sp(solvedLine(f, a, n).split(' = ').slice(0, 2).join(' = '))}]]`);
   }
   if (want.startsWith('N') !== key.startsWith('N')) {
     if (f === 'F1') out.push(`מינוס במעריך לא הופך את המספר לשלילי: [[${e}]] חיובי.`);

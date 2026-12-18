@@ -35,9 +35,9 @@ export function check(it, v, vals) {
   const { a, b, m, n } = it;
   const ab = `[[${sp(`${a} · ${b}`)}]]`;
   if (c !== it.c) {
-    if (c === a + b) return { msg: `את המקדמים כופלים, לא מחברים: ${ab}.` };
-    if (c === a || c === b) return { msg: `שני המקדמים נכפלים זה בזה: ${ab}.` };
-    return { msg: `בדקו את המקדם: כופלים את שני המקדמים, ${ab}.` };
+    if (c === a + b) return { msg: `את המקדמים כופלים, לא מחברים: ${ab}` };
+    if (c === a || c === b) return { msg: `שני המקדמים נכפלים זה בזה: ${ab}` };
+    return { msg: `בדקו את המקדם: כופלים את שני המקדמים, ${ab}` };
   }
   // first: with m or n = 1, m · n = m + n − 1, so the "forgot the ^1" slip would be read as "multiplied"
   if ((m === 1 || n === 1) && e === m + n - 1) return { msg: `המקדם נכון. ל-[[${v}]] בלי מעריך יש מעריך [[1]]: [[${sp(`${v} = ${v}^1`)}]]` };

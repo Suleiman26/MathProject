@@ -123,9 +123,9 @@ test('row parts, aria, solved line and closing line', () => {
 });
 
 test('the idea card: texts verbatim', () => {
-  assert.equal(check(IDEA, '5', 0).msg, '[[{5^5|5^4} = 5^{5-4} = 5^1]], ולא [[5^9]].');
-  assert.equal(check(IDEA, '9', 1).msg, '[[{5^9|5^4} = 5^{9-4} = 5^5]], ולא [[5^9]]. צריך מעריך שאם מחסרים ממנו [[4]], נשאר [[9]].');
-  assert.equal(check(IDEA, '4', 0).msg, '[[{5^4|5^4} = 1]], ולא [[5^9]].');
+  assert.equal(check(IDEA, '5', 0).msg, '[[{5^5|5^4} = 5^{5-4} = 5^1]], ולא [[5^9]]');
+  assert.equal(check(IDEA, '9', 1).msg, '[[{5^9|5^4} = 5^{9-4} = 5^5]], ולא [[5^9]] צריך מעריך שאם מחסרים ממנו [[4]], נשאר [[9]]');
+  assert.equal(check(IDEA, '4', 0).msg, '[[{5^4|5^4} = 1]], ולא [[5^9]]');
   assert.equal(check(IDEA, '2', 0).msg, '[[{5^2|5^4}]] קטן מ-1, אבל [[5^9]] גדול מ-1.');
   assert.deepEqual(check(IDEA, '0', 0), { note: TEXT.pos });
   assert.deepEqual(check(IDEA, '-3', 0), { note: TEXT.pos });
@@ -136,19 +136,19 @@ test('the idea card: texts verbatim', () => {
   for (const s of ['13', ' 13 ', '+13', '013', '‎13‏']) assert.ok(check(IDEA, s, 0).ok, s);
   const ds = { a: 5, n: 7, m: 4, r: 3, fam: 'DS' };
   assert.equal(check(ds, '10', 0).msg, '[[{5^7|5^{10}}]] קטן מ-1, אבל [[5^3]] גדול מ-1.');
-  assert.equal(check(ds, '2', 1).msg, '[[{5^7|5^2} = 5^{7-2} = 5^5]], ולא [[5^3]]. צריך מעריך שאם מחסרים אותו מ-[[7]], נשאר [[3]].');
+  assert.equal(check(ds, '2', 1).msg, '[[{5^7|5^2} = 5^{7-2} = 5^5]], ולא [[5^3]] צריך מעריך שאם מחסרים אותו מ-[[7]], נשאר [[3]]');
 });
 
 test('bare cards: the bare trap, and the rule line followed by the bare note', () => {
   const dvM1 = { a: 2, n: 3, m: 1, r: 2, fam: 'DV' };   // {2^□|2} = 2^2, typed r
-  assert.equal(check(dvM1, '2', 0).msg, '[[{2^2|2} = 2^{2-1} = 2^1]], ולא [[2^2]]. שימו לב: [[2]] לבד הוא [[2^1]].');
+  assert.equal(check(dvM1, '2', 0).msg, '[[{2^2|2} = 2^{2-1} = 2^1]], ולא [[2^2]] שימו לב: [[2]] לבד הוא [[2^1]]');
   const dvR1 = { a: 2, n: 3, m: 2, r: 1, fam: 'DV' };   // {2^□|2^2} = 2, typed m
-  assert.equal(check(dvR1, '2', 0).msg, '[[{2^2|2^2} = 1]], ולא [[2]]. שימו לב: [[2]] לבד הוא [[2^1]].');
+  assert.equal(check(dvR1, '2', 0).msg, '[[{2^2|2^2} = 1]], ולא [[2]] שימו לב: [[2]] לבד הוא [[2^1]]');
   const dsR1 = { a: 2, n: 3, m: 2, r: 1, fam: 'DS' };   // {2^3|2^□} = 2, typed n
-  assert.equal(check(dsR1, '3', 0).msg, '[[{2^3|2^3} = 1]], ולא [[2]]. שימו לב: [[2]] לבד הוא [[2^1]].');
+  assert.equal(check(dsR1, '3', 0).msg, '[[{2^3|2^3} = 1]], ולא [[2]] שימו לב: [[2]] לבד הוא [[2^1]]');
   assert.equal(check(dsR1, '3', 2).msg, check(dsR1, '3', 0).msg, 'a bare trap never carries the rule');
   const b = { a: 5, n: 5, m: 1, r: 4, fam: 'DV' };
-  assert.equal(check(b, '7', 1).msg, '[[{5^7|5} = 5^{7-1} = 5^6]], ולא [[5^4]]. צריך מעריך שאם מחסרים ממנו [[1]], נשאר [[4]]. שימו לב: [[5]] לבד הוא [[5^1]].');
+  assert.equal(check(b, '7', 1).msg, '[[{5^7|5} = 5^{7-1} = 5^6]], ולא [[5^4]] צריך מעריך שאם מחסרים ממנו [[1]], נשאר [[4]] שימו לב: [[5]] לבד הוא [[5^1]]');
 });
 
 test('fuzz: every verdict, every text true, no answer in an error text, the rule never on the 1st try', () => {
@@ -175,7 +175,7 @@ test('fuzz: every verdict, every text true, no answer in an error text, the rule
         assert.ok(!maths(r.msg).some((s) => s.trim() === String(ans) && s.trim() !== String(it.a)), `answer shown: ${r.msg}`);
         if (wb === 0) assert.ok(!/צריך מעריך/.test(r.msg), r.msg);
         if (r.trap !== 'eval') assert.ok(isBare(it.fam, it));
-        if (r.trap === 'eval') assert.equal(r.msg, evalText(it, x) + (wb ? ruleTail(it) + (isBare(it.fam, it) ? ` שימו לב: [[${it.a}]] לבד הוא [[${it.a}^1]].` : '') : ''));
+        if (r.trap === 'eval') assert.equal(r.msg, evalText(it, x) + (wb ? ruleTail(it) + (isBare(it.fam, it) ? ` שימו לב: [[${it.a}]] לבד הוא [[${it.a}^1]]` : '') : ''));
       }
     }
   }

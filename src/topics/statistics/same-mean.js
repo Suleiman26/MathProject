@@ -86,8 +86,8 @@ export const check = (it, vals) => checkExact(it.ranges, vals, (g, v) => msgFor(
 const eq = (s) => N(s.replace(/ /g, ' '));
 export const solvedLines = (it) => it.lists.map((xs, g) => `${it.names[g]}: ${eq(`${Math.max(...xs)} − ${Math.min(...xs)} = ${it.ranges[g]}`)}`);
 export const ask2 = 'באיזו קבוצה הציונים קרובים יותר זה לזה?';
-export const why2 = (it) => `הטווח ב${it.names[it.tight]} קטן בהרבה, ${N(it.ranges[it.tight])} לעומת ${N(it.ranges[1 - it.tight])}: הציונים שם צפופים סביב ${N(it.m)}.`;
+export const why2 = (it) => `הטווח ב${it.names[it.tight]} קטן בהרבה, ${N(it.ranges[it.tight])} לעומת ${N(it.ranges[1 - it.tight])}: הציונים שם צפופים סביב ${N(it.m)}`;
 export const wrong2 = (it, said) => (said === 'same'
-  ? `הממוצע שווה, אבל הוא לא מספר כמה הציונים מפוזרים. הטווח כן: ${N(it.ranges[0])} לעומת ${N(it.ranges[1])}.`
-  : `בקבוצה עם הטווח הגדול הציונים רחוקים זה מזה. הטווח ב${it.names[it.tight]} קטן יותר: ${N(it.ranges[it.tight])}.`);
+  ? `הממוצע שווה, אבל הוא לא מספר כמה הציונים מפוזרים. הטווח כן: ${N(it.ranges[0])} לעומת ${N(it.ranges[1])}`
+  : `בקבוצה עם הטווח הגדול הציונים רחוקים זה מזה. הטווח ב${it.names[it.tight]} קטן יותר: ${N(it.ranges[it.tight])}`);
 export const lesson = () => 'הממוצע לבד לא מספר את כל הסיפור. הטווח מראה כמה הנתונים מפוזרים.';

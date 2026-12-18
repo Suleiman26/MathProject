@@ -142,7 +142,7 @@ function build(e) {
   const tense = past ? was : will;
   const then = past ? `לפני [[${x0}]] שנים` : `בעוד [[${x0}]] שנים`;
   const proof = kind === 'sum' ? `[[${a1} + ${b1} = ${N}]]` : `[[${a1} = ${k} · ${b1}]]`;
-  const win = `כל הכבוד! ${then} ${O.n} ${tense(O)} ${ben(O)} [[${a1}]] ו${Y.n} ${tense(Y)} ${ben(Y)} [[${b1}]], ו-${proof}.`;
+  const win = `כל הכבוד! ${then} ${O.n} ${tense(O)} ${ben(O)} [[${a1}]] ו${Y.n} ${tense(Y)} ${ben(Y)} [[${b1}]], ו-${proof}`;
 
   return { ...e, story, head, ask1, parts, eq, ask2, ask3, steps, win, ages: [a1, b1], exO, exY };
 }

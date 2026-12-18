@@ -135,7 +135,7 @@ export const TEXT = {
   note: 'כתבו בתיבה רק את המעריך, מספר שלם אחד.',
   pos: 'בתרגילים כאן כל המעריכים הם מספרים שלמים מ-1 ומעלה.',
 };
-const bareTail = (a) => ` שימו לב: [[${a}]] לבד הוא [[${a}^1]].`;
+const bareTail = (a) => ` שימו לב: [[${a}]] לבד הוא [[${a}^1]]`;
 export const countLine = (k) => (k === 1 ? 'פתרתם תרגיל אחד' : `פתרתם ${k} תרגילים`);
 
 /* ── Checking ──────────────────────────────────────────────────────────── */
@@ -145,14 +145,14 @@ export function evalText(it, x) {
   const frac = fam === 'DV' ? `{${pt(a, x)}|${pw(a, m)}}` : `{${pw(a, n)}|${pt(a, x)}}`;
   const q = fam === 'DV' ? x - m : n - x;
   const diff = fam === 'DV' ? `${x}-${m}` : `${n}-${x}`;
-  if (q >= 1) return `[[${frac} = ${a}^{${diff}} = ${pt(a, q)}]], ולא [[${pw(a, r)}]].`;
-  if (q === 0) return `[[${frac} = 1]], ולא [[${pw(a, r)}]].`;
+  if (q >= 1) return `[[${frac} = ${a}^{${diff}} = ${pt(a, q)}]], ולא [[${pw(a, r)}]]`;
+  if (q === 0) return `[[${frac} = 1]], ולא [[${pw(a, r)}]]`;
   return `[[${frac}]] קטן מ-1, אבל [[${pw(a, r)}]] גדול מ-1.`;
 }
 /** from the 2nd counted wrong try on (never the 1st): the law as a small equation */
 export const ruleTail = (it) => (it.fam === 'DV'
-  ? ` צריך מעריך שאם מחסרים ממנו [[${it.m}]], נשאר [[${it.r}]].`
-  : ` צריך מעריך שאם מחסרים אותו מ-[[${it.n}]], נשאר [[${it.r}]].`);
+  ? ` צריך מעריך שאם מחסרים ממנו [[${it.m}]], נשאר [[${it.r}]]`
+  : ` צריך מעריך שאם מחסרים אותו מ-[[${it.n}]], נשאר [[${it.r}]]`);
 
 /** src = what the box holds; wrongBefore = counted wrong tries of this card so far.
     → { empty } | { note } (a yellow note, not a try) | { ok } | { trap, msg } (a counted wrong try) */

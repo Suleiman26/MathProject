@@ -137,7 +137,7 @@ test("the sort check follows the placed order inside a box", () => {
   const place2 = ["X", "N", "X", "X", "N", "Q"]; // 5x^2 in the x box
   assert.equal(checkSort(ex, place2).msg, "[[5x^2]] הוא איבר עם [[x^2]], ולכן הוא לא שייך לאיברים עם [[x]]: [[x^2]] ו-[[x]] אינם איברים דומים.");
   const place3 = ["X", "Q", "Q", "X", "N", "Q"]; // -2 in the x² box
-  assert.equal(checkSort(ex, place3).msg, "[[-2]] הוא מספר חופשי, בלי [[x^2]], ולכן הוא לא שייך לאיברים עם [[x^2]].");
+  assert.equal(checkSort(ex, place3).msg, "[[-2]] הוא מספר חופשי, בלי [[x^2]], ולכן הוא לא שייך לאיברים עם [[x^2]]");
   const place4 = ["N", "N", "Q", "X", "N", "Q"]; // 3x in the numbers box
   assert.equal(checkSort(ex, place4).msg, "ב-[[3x]] יש [[x]], ולכן הוא לא מספר חופשי.");
 });
@@ -247,7 +247,7 @@ test("texts: no holes, the chapter's words, speech for cards", () => {
   assert.equal(STEP2, "עכשיו כתבו את הביטוי המכונס: מה שיצא בכל קופסה הוא איבר אחד בביטוי.");
   assert.equal(boxTitle("Q", "x"), "איברים עם [[x^2]]");
   assert.equal(boxTitle("N", "a"), "מספרים חופשיים");
-  assert.equal(saidIn({ c: 3, sym: "x" }, "X", "x"), "[[3x]] בקופסה של האיברים עם [[x]].");
+  assert.equal(saidIn({ c: 3, sym: "x" }, "X", "x"), "[[3x]] בקופסה של האיברים עם [[x]]");
   assert.equal(saidIn({ c: 7, sym: "" }, "N", "x"), "[[7]] בקופסה של המספרים החופשיים.");
   assert.equal(saidBack({ c: -1, sym: "x^2" }), "[[-x^2]] חזר לכרטיסים.");
   assert.equal(cardSpeech({ c: -1, sym: "x^2" }), "מינוס x בריבוע");

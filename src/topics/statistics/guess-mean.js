@@ -58,8 +58,8 @@ export const TEXT = {
   label1: 'מה יקרה לממוצע?', // fixed: names the stats rows
   label2: 'מה הממוצע החדש?',
 };
-export const story = (it) => `${it.who} ${it.got} ${N(it.n)} ציונים. הממוצע שלהם ${N(it.m)}.`;
-export const story2 = (it) => `במבחן הבא ${it.who} ${it.got} ${N(it.x)}.`;
+export const story = (it) => `${it.who} ${it.got} ${N(it.n)} ציונים. הממוצע שלהם ${N(it.m)}`;
+export const story2 = (it) => `במבחן הבא ${it.who} ${it.got} ${N(it.x)}`;
 export const opts1 = [{ key: 'up', text: 'הממוצע יעלה' }, { key: 'down', text: 'הממוצע ירד' }, { key: 'same', text: 'הממוצע לא ישתנה' }];
 const rel = (it) => (it.dir === 'up' ? `גבוה מהממוצע ${N(it.m)}, ולכן מושך אותו למעלה` : it.dir === 'down' ? `נמוך מהממוצע ${N(it.m)}, ולכן מושך אותו למטה` : `שווה בדיוק לממוצע, ולכן הממוצע לא זז`);
 export const why1 = (it) => `הציון החדש ${N(it.x)} ${rel(it)}.`;
@@ -69,12 +69,12 @@ export const wrong1 = (it) => `לא בדיוק. משווים את הציון ה�
 export function msgFor(it, v) {
   const { n, m, x } = it, sum = n * m;
   if (eqQ(v, it.m) && it.j) return `הממוצע כן משתנה: ${N(x)} ${it.dir === 'up' ? 'גבוה' : 'נמוך'} מ-${N(m)}. חשבו את הסכום החדש וחלקו במספר הציונים.`;
-  if (eqQ(v, q(sum + x, n))) return `עכשיו יש ${N(n + 1)} ציונים, ולכן מחלקים ב-${N(n + 1)}, לא ב-${N(n)}.`;
-  if (eqQ(v, q(m + x, 2))) return `זה האמצע בין ${N(m)} ל-${N(x)}, אבל הממוצע הישן מייצג ${N(n)} ציונים והחדש רק אחד. מחברים את כל הציונים ומחלקים ב-${N(n + 1)}.`;
-  if (eqQ(v, sum + x)) return `זה הסכום של כל הציונים. מחלקים אותו ב-${N(n + 1)}.`;
+  if (eqQ(v, q(sum + x, n))) return `עכשיו יש ${N(n + 1)} ציונים, ולכן מחלקים ב-${N(n + 1)}, לא ב-${N(n)}`;
+  if (eqQ(v, q(m + x, 2))) return `זה האמצע בין ${N(m)} ל-${N(x)}, אבל הממוצע הישן מייצג ${N(n)} ציונים והחדש רק אחד. מחברים את כל הציונים ומחלקים ב-${N(n + 1)}`;
+  if (eqQ(v, sum + x)) return `זה הסכום של כל הציונים. מחלקים אותו ב-${N(n + 1)}`;
   if ((it.dir === 'up' && v.n < m * v.d) || (it.dir === 'down' && v.n > m * v.d)) return `הממוצע ${it.dir === 'up' ? 'עולה, ולכן מספר קטן' : 'יורד, ולכן מספר גדול'} מ-${N(m)} לא מתאים. חשבו שוב.`;
-  if (!it.j) return `הציון החדש שווה לממוצע, ולכן הממוצע נשאר ${N(m)}.`;
-  return `סכום הציונים הישנים: ${N(`${n} · ${m} = ${sum}`)}. מוסיפים ${N(x)} ומחלקים ב-${N(n + 1)}.`;
+  if (!it.j) return `הציון החדש שווה לממוצע, ולכן הממוצע נשאר ${N(m)}`;
+  return `סכום הציונים הישנים: ${N(`${n} · ${m} = ${sum}`)}. מוסיפים ${N(x)} ומחלקים ב-${N(n + 1)}`;
 }
 export const check = (it, vals) => checkExact([it.mean2], vals, (i, v) => msgFor(it, v), ['הממוצע']);
 export const ROWS = [{ name: 'ממוצע' }];
@@ -85,5 +85,5 @@ export const solvedLines = (it) => [
   `הממוצע החדש: ${eq(`${it.n * it.m + it.x} : ${it.n + 1} = ${it.mean2}`)}`,
 ];
 export const lesson = (it) => (it.j
-  ? `ציון ${it.dir === 'up' ? 'מעל' : 'מתחת ל'}ממוצע מושך אותו ${it.dir === 'up' ? 'למעלה' : 'למטה'}. ההפרש ${N(Math.abs(it.x - it.m))} מתחלק בין ${N(it.n + 1)} הציונים, ולכן הממוצע זז ב-${N(Math.abs(it.j))}.`
+  ? `ציון ${it.dir === 'up' ? 'מעל' : 'מתחת ל'}ממוצע מושך אותו ${it.dir === 'up' ? 'למעלה' : 'למטה'}. ההפרש ${N(Math.abs(it.x - it.m))} מתחלק בין ${N(it.n + 1)} הציונים, ולכן הממוצע זז ב-${N(Math.abs(it.j))}`
   : 'ציון ששווה לממוצע לא משנה אותו: הוא לא מושך לשום כיוון.');

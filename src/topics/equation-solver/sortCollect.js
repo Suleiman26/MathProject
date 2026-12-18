@@ -49,7 +49,7 @@ export const FIN = 'הביטוי נכון.';
 /** a box's title: "איברים עם [[x^2]]" / "איברים עם [[x]]" / "מספרים חופשיים" */
 export const boxTitle = (k, L) => (k === 'N' ? 'מספרים חופשיים' : `איברים עם [[${symOf(k, L)}]]`);
 /** the polite live line after a card moves */
-export const saidIn = (c, k, L) => `[[${cardText(c)}]] בקופסה של ${k === 'N' ? 'המספרים החופשיים' : `האיברים עם [[${symOf(k, L)}]]`}.`;
+export const saidIn = (c, k, L) => `[[${cardText(c)}]] בקופסה של ${k === 'N' ? 'המספרים החופשיים.' : `האיברים עם [[${symOf(k, L)}]]`}`;
 export const saidBack = (c) => `[[${cardText(c)}]] חזר לכרטיסים.`;
 /** what a screen reader says for a card: "מינוס 3 x", "x בריבוע", "7" */
 export function cardSpeech(c) {
@@ -162,7 +162,7 @@ export function recapSpeech(ex) {
 const BOXNAME = (b, L) => `איברים עם [[${b === 'Q' ? `${L}^2` : L}]]`;   // only after ל (never the number box)
 export function whyNotHere(card, box, L) {
   const t = cardText(card);
-  if (card.k === 'N') return `[[${t}]] הוא מספר חופשי, בלי [[${box === 'Q' ? `${L}^2` : L}]], ולכן הוא לא שייך ל${BOXNAME(box, L)}.`;
+  if (card.k === 'N') return `[[${t}]] הוא מספר חופשי, בלי [[${box === 'Q' ? `${L}^2` : L}]], ולכן הוא לא שייך ל${BOXNAME(box, L)}`;
   if (box === 'N') return `ב-[[${t}]] יש [[${card.sym}]], ולכן הוא לא מספר חופשי.`;
   if (card.k === 'X') return `[[${t}]] הוא איבר עם [[${L}]], בלי חזקה, ולכן הוא לא שייך ל${BOXNAME('Q', L)}: [[${L}^2]] ו-[[${L}]] אינם איברים דומים.`;
   return `[[${t}]] הוא איבר עם [[${L}^2]], ולכן הוא לא שייך ל${BOXNAME('X', L)}: [[${L}^2]] ו-[[${L}]] אינם איברים דומים.`;
@@ -268,7 +268,7 @@ export const T = {
   mergeXN: (L) => `[[${L}]] ומספר חופשי אינם איברים דומים: הם שני איברים נפרדים בביטוי.`,
   swap: (L) => `התחלפו [[${L}^2]] ו-[[${L}]]: בדקו מה יצא בכל קופסה.`,
   none: (k, L, why) => `${BOXOF(k, L)} ${why === 'zero' ? 'יצא 0' : 'אין כרטיסים'}, ולכן אין ${k === 'N' ? 'מספר חופשי' : `[[${symOf(k, L)}]]`} בביטוי.`,
-  missing: (k, L) => `חסר מה שיצא ${BOXOF(k, L)}.`,
+  missing: (k, L) => `חסר מה שיצא ${BOXOF(k, L)}`,
   sign: (k, L) => `בדקו את הסימן של ${WITH(k, L)}: השוו לקופסה שלו.`,
   other: (k, L, right) => `${right ? right + ' ' : ''}השוו את ${WITH(k, L)} למה שיצא בקופסה שלו.`,
   many: 'בדקו כל קופסה לחוד: מה שיצא בה הוא איבר אחד בביטוי.',

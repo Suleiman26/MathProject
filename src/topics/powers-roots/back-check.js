@@ -45,7 +45,7 @@ export function check(it, v, s1, s2) {
   }
   const k = k1;
   const back = `[[${sp(`${pw(v, k)} · ${pw(v, it.b)} = ${pw(v, k + it.b)}`)}]]`;
-  const miss = `${back}, ולא [[${pw(v, it.a)}]].`;
+  const miss = `${back}, ולא [[${pw(v, it.a)}]]`;
   if (it.a % it.b === 0 && k === it.a / it.b) return { msg: `בדקו בכפל: ${miss} בחילוק חזקות לא מחלקים את המעריכים, מחסרים אותם.` };
   if (k === it.a + it.b) return { msg: `בדקו בכפל: ${miss} בחילוק מחסרים את המעריכים, לא מחברים.` };
   if (k === it.b - it.a) return { msg: `בדקו בכפל: ${miss} חסרו את המכנה מהמונה, לא להפך.` };

@@ -101,7 +101,7 @@ test('the idea: first card only with the flag; its traps and texts', () => {
   for (let i = 0; i < 200; i++) { const c = d(); assert.ok(!(c.a === 3 && c.f === 'F1' && c.p === 4 && c.q === 5 && c.r === 7 && i === 0)); }
   const it = { ...IDEA };
   assert.equal(exercise(it), '{3^4 · 3^5|3^7}');
-  assert.equal(lesson(it), 'במונה מחברים את המעריכים, ואת המעריך שבמכנה מחסרים: [[{3^4 · 3^5|3^7} = 3^{4+5-7} = 3^2 = 9]].');
+  assert.equal(lesson(it), 'במונה מחברים את המעריכים, ואת המעריך שבמכנה מחסרים: [[{3^4 · 3^5|3^7} = 3^{4+5-7} = 3^2 = 9]]');
   assert.equal(check(it, 1, '16').msg, '[[3^7]] נמצא במכנה, ולכן מחסרים את המעריך [[7]], ולא מחברים אותו.');
   assert.equal(check(it, 1, '13').msg, 'בכפל חזקות עם אותו בסיס מחברים את המעריכים, ולא כופלים אותם.');
   assert.equal(check(it, 1, '9').msg, 'גם [[3^7]] שבמכנה נכנס לחשבון: מחלקים בו, ולכן מחסרים את המעריך שלו.');
@@ -130,7 +130,7 @@ test('other forms: F3 den / prod (negative x) / all with the bare note; bare abo
   assert.equal(check(f3, 1, '15').msg, '[[2^2 · 2^4]] נמצא במכנה, ולכן מחסרים את שני המעריכים, ולא מחברים אותם.');
   const below = ITEMS.find((i) => i.f === 'F3' && i.bare && i.r === 1 && i.p === 6 && i.q === 2);
   const b = { ...below, a: 5 };
-  assert.equal(lesson(b), '[[5]] לבד הוא [[5^1]], ולכן מחשבים כך: [[{5^6|5^2 · 5} = 5^{6-2-1} = 5^3 = 125]].');
+  assert.equal(lesson(b), '[[5]] לבד הוא [[5^1]], ולכן מחשבים כך: [[{5^6|5^2 · 5} = 5^{6-2-1} = 5^3 = 125]]');
   assert.equal(check(b, 1, '4').trap, 'bare');
   assert.equal(check(b, 1, '9').msg, '[[5^2 · 5]] נמצא במכנה, ולכן מחסרים את שני המעריכים, ולא מחברים אותם. שימו לב: [[5]] לבד הוא [[5^1]]');
   const above = { ...ITEMS.find((i) => i.f === 'F1' && i.bare && i.p === 1), a: 3 };

@@ -138,7 +138,7 @@ export function doneLine(it, step) {
   return `${Pw(it.a, it.s)} = ${th(value(it))}`;
 }
 
-/** the closing line: "[[8]] הוא [[2^3]], ולכן [[2^5 · 8 = 2^5 · 2^3 = 2^8 = 256]]." */
+/** the closing line: "[[8]] הוא [[2^3]], ולכן [[2^5 · 8 = 2^5 · 2^3 = 2^8 = 256]]" (no full stop right after math) */
 export function lesson(it) {
   const v = asksValue(it) ? ` = ${th(value(it))}` : '';
   return `[[${th(it.N)}]] הוא [[${Pw(it.a, it.k)}]], ולכן [[${exercise(it)} = ${factors(it)} = ${Pw(it.a, it.s)}${v}]]`;

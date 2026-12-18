@@ -115,11 +115,11 @@ export function check2(rows, vals) {
   const mine = dispOf(C, R);
   let msg;
   if (BigInt(C) * BigInt(C) * BigInt(R) !== BigInt(it.c * it.c * it.R)) {
-    msg = `[[${sp(`(${mine})^2 = ${BigInt(C) * BigInt(C) * BigInt(R)}`)}]], אבל [[${sp(`(${it.disp})^2 = ${it.c * it.c * it.R}`)}]].`;
+    msg = `[[${sp(`(${mine})^2 = ${BigInt(C) * BigInt(C) * BigInt(R)}`)}]], אבל [[${sp(`(${it.disp})^2 = ${it.c * it.c * it.R}`)}]]`;
   } else if (C === it.c && R === it.R) {
     msg = `עוד לא פישטתם: [[${R}]] מתחלק ב-[[${big(R)}]]`;
   } else {
-    msg = `[[${sp(mine)}]] שווה ל-[[${sp(it.disp)}]], אבל אפשר להמשיך: [[${R}]] מתחלק ב-[[${big(R)}]].`;
+    msg = `[[${sp(mine)}]] שווה ל-[[${sp(it.disp)}]], אבל אפשר להמשיך: [[${R}]] מתחלק ב-[[${big(R)}]]`;
   }
   if (bad.length > 1) msg += ' גם בשורה אחרת יש טעות.';
   return { msg, bad };

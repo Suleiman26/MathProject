@@ -64,7 +64,7 @@ export function check(it, place) {
     const j = place[`c${i}`];
     if (j === i) continue;
     const [a, n] = ps[i], [b, k] = ps[j];
-    const head = `את [[${chain(b, k)}]] שמתם ליד [[${pw(a, n)}]], אבל [[${chain(b, k)} = ${pw(b, k)}]].`;
+    const head = `את [[${chain(b, k)}]] שמתם ליד [[${pw(a, n)}]], אבל [[${chain(b, k)} = ${pw(b, k)}]]`;
     if (b === n && k === a) return { err: `${head} ב-[[${pw(a, n)}]] כופלים את ${a} בעצמו ${n} פעמים.` };
     if (b === a) return { err: `${head} ספרו כמה פעמים כופלים את ${a}.` };
     return { err: `${head} ב-[[${pw(a, n)}]] כופלים את ${a}.` };

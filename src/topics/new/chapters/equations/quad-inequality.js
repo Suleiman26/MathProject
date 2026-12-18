@@ -138,7 +138,7 @@ const fromGraph = {
     const good = { shape, lo: r1, hi: r2, strict: true };
     return {
       tag: 'קריאת פתרון מגרף',
-      text: `בשרטוט הגרף של פונקציה ריבועית [[f(x)]].\nלפי הגרף, עבור אילו ערכים של [[x]] מתקיים [[f(x) ${op} 0]]?`,
+      text: `בשרטוט הגרף של פונקציה ריבועית [[f(x)]]\nלפי הגרף, עבור אילו ערכים של [[x]] מתקיים [[f(x) ${op} 0]]?`,
       // board #118: the graph is drawn by the step-by-step screen, where the student marks the range on it
       quad: { mode: 'graph', A, r1, r2, op, x: [x0, x1], y: [y0, y1], pts },
       hint: `[[f(x) ${op} 0]] פירושו שהגרף נמצא ${op === '>' ? 'מעל ציר' : 'מתחת לציר'} ה-[[x]]. מצאו בשרטוט את נקודות החיתוך עם הציר, ובדקו בין אילו ערכים של [[x]] זה קורה.`,

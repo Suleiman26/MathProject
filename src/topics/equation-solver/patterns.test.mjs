@@ -227,7 +227,7 @@ test("all texts: math parses with n, no empty parts, double row asked by stage o
       if (f.byStage) {
         assert.equal(askNext(f), "כמה גפרורים צריך בשלב 4?");
         assert.equal(askFar(f, 10), "כמה גפרורים צריך בשלב 10?");
-        assert.equal(askRule(f), "כתבו ביטוי למספר הגפרורים בשלב [[n]].");
+        assert.equal(askRule(f), "כתבו ביטוי למספר הגפרורים בשלב [[n]]");
         for (const t of texts) assert.ok(!/ב-?\[\[n\]\] ריבועים|בשביל \d+ ריבועים/.test(t), t);
       }
     }

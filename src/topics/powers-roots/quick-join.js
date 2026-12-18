@@ -56,7 +56,7 @@ export function checkValue(it, vals) {
   const rep = `[[${sp(`${it.c}^${it.n}`)}]] הוא [[${sp(Array(it.n).fill(it.c).join(' · '))}]]`;
   if (x === BigInt(it.c * it.n)) return { msg: `${rep}, לא [[${sp(`${it.c} · ${it.n}`)}]]` };
   if (isTen(it.c) && isTen(x)) return { msg: `ספרו את האפסים: ב-[[${it.c}]] יש ${zeros(it.c) === 1 ? 'אפס אחד' : `${zeros(it.c)} אפסים`}, וב-[[${sp(Array(it.n).fill(it.c).join(' · '))}]] יש [[${it.n}]] פעמים ${zeros(it.c) === 1 ? 'אפס אחד' : `${zeros(it.c)} אפסים`}: ${zeros(it.v)} אפסים.` };
-  return { msg: `בדקו שוב: ${rep}.` };
+  return { msg: `בדקו שוב: ${rep}` };
 }
 
 export const TEXT = {

@@ -74,9 +74,9 @@ test('every "(a + b + …) : n = m" and every "m · n = s" in the texts is right
       }
       for (const m of s.matchAll(/([\d.]+) · (\d+) = (\d+)/g)) assert.ok(eq(Number(m[1]) * Number(m[2]), Number(m[3])), s);
       // ONEK / MULADD: "the mean grew only by …" is the real difference
-      if (c.kind === 'ONEK') { const { xs, k } = c.data; assert.ok(s.endsWith(`רק ב-[[${nf(k / xs.length)}]].`), s); }
-      if (c.kind === 'MULADD') { const { xs, k } = c.data; assert.ok(s.endsWith(`כלומר ב-[[${nf(avg(xs) * (k - 1))}]].`), s); assert.notEqual(avg(xs) * (k - 1), k); }
-      if (c.kind === 'ONEKN') { const { xs, k } = c.data; assert.ok(c.text.includes(`מתוך [[${xs.length}]] נתונים, הממוצע גדל ב-[[${nf(k / xs.length)}]].`), c.text); }
+      if (c.kind === 'ONEK') { const { xs, k } = c.data; assert.ok(s.endsWith(`רק ב-[[${nf(k / xs.length)}]]`), s); }
+      if (c.kind === 'MULADD') { const { xs, k } = c.data; assert.ok(s.endsWith(`כלומר ב-[[${nf(avg(xs) * (k - 1))}]]`), s); assert.notEqual(avg(xs) * (k - 1), k); }
+      if (c.kind === 'ONEKN') { const { xs, k } = c.data; assert.ok(c.text.includes(`מתוך [[${xs.length}]] נתונים, הממוצע גדל ב-[[${nf(k / xs.length)}]]`), c.text); }
       if (c.kind === 'HALF') { const m = avg(c.data.xs); assert.notEqual(c.data.xs.filter((x) => x > m).length, c.data.xs.filter((x) => x < m).length); }
     }
   }

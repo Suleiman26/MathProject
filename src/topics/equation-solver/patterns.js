@@ -143,7 +143,7 @@ export const titleN = (f, n) => (f.byStage ? `שלב ${n}` : `${n} ${f.noun}`);
 const atStage = (n) => `בשלב ${n}`;
 export const askNext = (f) => `כמה גפרורים צריך ${forN(f, 4)}?`;
 export const askFar = (f, m) => `כמה גפרורים צריך ${forN(f, m)}?`;
-export const askRule = (f) => `כתבו ביטוי למספר הגפרורים ${forN(f, '[[n]]')}.`;
+export const askRule = (f) => `כתבו ביטוי למספר הגפרורים ${forN(f, '[[n]]')}${f.byStage ? '' : '.'}`;
 export const intro = (f) => (f.byStage
   ? 'בכל שלב מוסיפים עוד טור של 2 ריבועים. התבוננו בציורים וחפשו את החוקיות.'
   : `בכל שלב מוסיפים עוד ${f.one}. התבוננו בציורים וחפשו את החוקיות.`);

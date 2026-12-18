@@ -34,7 +34,7 @@ export function mulSolved(it, v) {
 }
 export function lesson(it, v) {
   const twin = it.twin ? ` כאן יצא אותו דבר, כי [[${sp(`${powQ(it, v)} = ${mulQ(it, v)}`)}]]` : '';
-  return `חזקה של חזקה: כופלים את המעריכים, [[${sp(`${powQ(it, v)} = ${pw(v, powE(it))}`)}]]. כפל חזקות עם אותו בסיס: מחברים את המעריכים, [[${sp(`${mulQ(it, v)} = ${pw(v, mulE(it))}`)}]].${twin}`;
+  return `חזקה של חזקה: כופלים את המעריכים, [[${sp(`${powQ(it, v)} = ${pw(v, powE(it))}`)}]]. כפל חזקות עם אותו בסיס: מחברים את המעריכים, [[${sp(`${mulQ(it, v)} = ${pw(v, mulE(it))}`)}]]${twin}`;
 }
 
 export const NOTE = 'כתבו בתיבה מספר שלם: המעריך.';
@@ -46,7 +46,7 @@ export function checkPow(it, v, vals) {
   if (e === powE(it)) return { ok: true };
   const once = `[[${sp(powQ(it, v))}]] הוא מכפלה של [[${it.n}]] גורמים [[${sp(pw(v, it.m))}]]`;
   if (e === it.m + it.n) return { msg: `כאן יש חזקה של חזקה: ${once}, ולכן כופלים את המעריכים.` };
-  return { msg: `בדקו שוב: ${once}.` };
+  return { msg: `בדקו שוב: ${once}` };
 }
 export function checkMul(it, v, vals) {
   const r = readAll(vals, 1, NOTE);

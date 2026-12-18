@@ -77,17 +77,17 @@ export const NAMES_OF_BOXES = ['ממוצע', 'חציון'];
 export function msgFor(it, i, v) {
   const { n, sum, mean, median, top, sorted, people } = it;
   if (i === 0) {
-    if (same(v, sum)) return `ממוצע: ${N(sum)} הוא סכום המשכורות. כדי לקבל ממוצע מחלקים אותו במספר העובדים, ${N(n)}.`;
-    if (same(v, median)) return `ממוצע: ${N(v)} הוא החציון. הממוצע הוא סכום כל המשכורות חלקי ${N(n)}.`;
-    if (same(v, (sum - top) / (n - 1))) return `ממוצע: שכחתם את המשכורת של ${it.place.boss}. מחברים את כל ${N(n)} המשכורות ומחלקים ב-${N(n)}.`;
-    if (same(v, sum / (n - 1))) return `ממוצע: יש ${N(n)} משכורות, ולכן מחלקים את הסכום ב-${N(n)}.`;
-    return `ממוצע: לא מדויק. מחברים את כל ${N(n)} המשכורות (גם של ${it.place.boss}) ומחלקים ב-${N(n)}.`;
+    if (same(v, sum)) return `ממוצע: ${N(sum)} הוא סכום המשכורות. כדי לקבל ממוצע מחלקים אותו במספר העובדים, ${N(n)}`;
+    if (same(v, median)) return `ממוצע: ${N(v)} הוא החציון. הממוצע הוא סכום כל המשכורות חלקי ${N(n)}`;
+    if (same(v, (sum - top) / (n - 1))) return `ממוצע: שכחתם את המשכורת של ${it.place.boss}. מחברים את כל ${N(n)} המשכורות ומחלקים ב-${N(n)}`;
+    if (same(v, sum / (n - 1))) return `ממוצע: יש ${N(n)} משכורות, ולכן מחלקים את הסכום ב-${N(n)}`;
+    return `ממוצע: לא מדויק. מחברים את כל ${N(n)} המשכורות (גם של ${it.place.boss}) ומחלקים ב-${N(n)}`;
   }
   if (same(v, mean)) return `חציון: ${N(v)} הוא הממוצע. החציון הוא המשכורת שבאמצע, אחרי שמסדרים מהקטנה לגדולה.`;
   if (same(v, shownMiddle(people.map((p) => p.pay)))) return 'חציון: קודם מסדרים את המשכורות מהקטנה לגדולה, ורק אז מוצאים את האמצעית.';
   if (n % 2 === 0 && (same(v, sorted[n / 2 - 1]) || same(v, sorted[n / 2]))) return `חציון: יש ${N(n)} משכורות, מספר זוגי, ולכן יש שתי משכורות אמצעיות. החציון הוא הממוצע שלהן.`;
   return n % 2
-    ? `חציון: לא מדויק. מסדרים את ${N(n)} המשכורות מהקטנה לגדולה, והחציון הוא המשכורת במקום ה-${N((n + 1) / 2)}.`
+    ? `חציון: לא מדויק. מסדרים את ${N(n)} המשכורות מהקטנה לגדולה, והחציון הוא המשכורת במקום ה-${N((n + 1) / 2)}`
     : `חציון: לא מדויק. מסדרים את ${N(n)} המשכורות מהקטנה לגדולה, והחציון הוא הממוצע של שתי המשכורות האמצעיות.`;
 }
 
@@ -96,7 +96,7 @@ export const check = (it, vals) => checkBoxes([it.mean, it.median], vals, (i, v)
 export const story = (it) => `${it.place.at} עובדים ${N(it.n)} אנשים. אלה המשכורות שלהם בחודש אחד, בשקלים:`;
 export const meanLine = (it) => `ממוצע: סכום המשכורות חלקי ${N(it.n)}, [[${`${th(it.sum)} : ${it.n} = ${th(it.mean)}`.replace(/ /g, '\u00a0')}]]`;
 export const medianLine = (it) => (it.n % 2
-  ? `חציון: המשכורת במקום ה-${N((it.n + 1) / 2)}, ${N(it.median)}.`
+  ? `חציון: המשכורת במקום ה-${N((it.n + 1) / 2)}, ${N(it.median)}`
   : `חציון: הממוצע של שתי האמצעיות, [[${`(${th(it.sorted[it.n / 2 - 1])} + ${th(it.sorted[it.n / 2])}) : 2 = ${th(it.median)}`.replace(/ /g, '\u00a0')}]]`);
 /** the middle places of the sorted list (to mark them) */
 export const middle = (n) => (n % 2 ? [(n - 1) / 2] : [n / 2 - 1, n / 2]);

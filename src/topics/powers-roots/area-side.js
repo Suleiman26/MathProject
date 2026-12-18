@@ -40,8 +40,8 @@ export function check(it, v, vals) {
   const { w, a, A, E } = it;
   const div = `[[${sp(`${A} ÷ ${w}`)}]]`;
   if (c !== it.c) {
-    if (c === A - w) return { msg: `את המקדמים מחלקים, לא מחסרים: ${div}.` };
-    if (c === A) return { msg: `גם המקדם מתחלק: ${div}.` };
+    if (c === A - w) return { msg: `את המקדמים מחלקים, לא מחסרים: ${div}` };
+    if (c === A) return { msg: `גם המקדם מתחלק: ${div}` };
     return { msg: `בדקו את המקדם: איזה מספר כפול [[${w}]] נותן [[${A}]]?` };
   }
   if (e === E + a) return { msg: 'המקדם נכון. בחילוק חזקות עם אותו בסיס מחסרים את המעריכים, לא מחברים.' };

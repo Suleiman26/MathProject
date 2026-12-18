@@ -86,7 +86,7 @@ export function msgFor(it, v) {
   return `ספרו כמה פעמים מופיע כל מספר. השכיח היחיד מופיע יותר פעמים מכל מספר אחר.`;
 }
 export const check = (it, vals) => checkExact([it.ans], vals, (i, v) => msgFor(it, v), ['מספר הפעמים']);
-export const solvedLine = (it) => `${N(it.M)} מופיע ${times(it.a)}, ו-${N(it.T)} ${it.b ? `מופיע ${times(it.b)}` : 'לא מופיע'}. אחרי ${times(it.ans)} ${N(it.T)} יופיע ${times(it.a + 1)}, יותר מ-${N(it.M)}.`;
+export const solvedLine = (it) => `${N(it.M)} מופיע ${times(it.a)}, ו-${N(it.T)} ${it.b ? `מופיע ${times(it.b)}` : 'לא מופיע'}. אחרי ${times(it.ans)} ${N(it.T)} יופיע ${times(it.a + 1)}, יותר מ-${N(it.M)}`;
 
 export const ask2 = (it) => `ואם מוסיפים את ${N(it.T)} בדיוק ${times(it.k)}, מה יהיה השכיח?`;
 export const opts2 = (it) => [

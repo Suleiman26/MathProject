@@ -206,7 +206,7 @@ export function whyNot(q) {
     const where = allSides ? 'הצלע השלישית' : isAngle ? 'הזווית שביניהן' : 'הצלע שביניהן';
     const sameTxt = joinHe(same.map((x) => eqPair(q, x)));
     return {
-      reason: `${head}: ${sameTxt}. אבל ${where} לא: ${withVal(q.L1, p.el1, p.v1)} ו-${withVal(q.L2, p.el2, p.v2)}.`,
+      reason: `${head}: ${sameTxt}. אבל ${where} לא: ${withVal(q.L1, p.el1, p.v1)} ו-${withVal(q.L2, p.el2, p.v2)}`,
       confusion: `אולי חשבתם על ${th}, כי הנתונים נמצאים בדיוק במקומות של ${th}? אבל כדי לחפוף, כל שלושת הזוגות צריכים להיות שווים, וכאן זוג אחד שונה. תמיד משווים את המספרים של כל זוג.`,
       hot: bad,
     };

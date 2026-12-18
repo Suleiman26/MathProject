@@ -92,9 +92,9 @@ export function msgFor(it, i, v) {
   }
   const name = i === 0 ? 'ממוצע' : 'חציון';
   const what = i === 0 ? 'גם הממוצע' : 'גם הנתון האמצעי';
-  if (same(v, it.old[i])) return `${name}: ${e} ${mv} ב-${N(k)}, ולכן ${what} ${mv} ב-${N(k)}. הוא לא נשאר ${N(it.old[i])}.`;
-  if (same(v, it.old[i] - it.k)) return `${name}: ${mv === 'ירד' ? 'המחירים ירדו ולא עלו' : 'הנתונים גדלו ולא קטנו'}. ${what} ${mv} ב-${N(k)}.`;
-  return `${name}: ${e} ${mv} ב-${N(k)}, ולכן ${what} ${mv} בדיוק ב-${N(k)}.`;
+  if (same(v, it.old[i])) return `${name}: ${e} ${mv} ב-${N(k)}, ולכן ${what} ${mv} ב-${N(k)}. הוא לא נשאר ${N(it.old[i])}`;
+  if (same(v, it.old[i] - it.k)) return `${name}: ${mv === 'ירד' ? 'המחירים ירדו ולא עלו' : 'הנתונים גדלו ולא קטנו'}. ${what} ${mv} ב-${N(k)}`;
+  return `${name}: ${e} ${mv} ב-${N(k)}, ולכן ${what} ${mv} בדיוק ב-${N(k)}`;
 }
 
 export const check = (it, vals) => checkBoxes(it.ans, vals, (i, v) => msgFor(it, i, v), NAMES_OF_BOXES);

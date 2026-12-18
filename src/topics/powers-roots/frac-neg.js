@@ -67,18 +67,18 @@ export function check(it, vals) {
   const ax = Math.abs(x), ay = Math.abs(y), sx = Math.sign(x) * Math.sign(y);
   const A = a ** n, B = b ** n;
   const signNote = () => (neg(it) ? (n % 2 ? 'ובמעריך אי-זוגי המינוס שבסוגריים נשאר.' : 'ובמעריך זוגי המינוס שבסוגריים נעלם.') : 'והמינוס במעריך לא הופך את המספר לשלילי.');
-  if (same(ax, ay, A, B)) return { msg: `מעריך שלילי הופך את השבר: ${flip}.${sx * Math.sign(it.num) < 0 ? ` ${signNote()}` : ''}` };
+  if (same(ax, ay, A, B)) return { msg: `מעריך שלילי הופך את השבר: ${flip}${n === 1 ? '.' : ''}${sx * Math.sign(it.num) < 0 ? ` ${signNote()}` : ''}` };
   if (same(ax, ay, B, A)) {
-    if (!neg(it)) return { msg: `המינוס במעריך לא הופך את המספר לשלילי, הוא רק הופך את השבר: ${flip}.` };
-    return { msg: n % 2 ? `מעריך אי-זוגי: המינוס שבתוך הסוגריים נשאר, ${flip}.` : `מעריך זוגי: מינוס כפול מינוס הוא פלוס, ${flip}.` };
+    if (!neg(it)) return { msg: `המינוס במעריך לא הופך את המספר לשלילי, הוא רק הופך את השבר: ${flip}${n === 1 ? '.' : ''}` };
+    return { msg: n % 2 ? `מעריך אי-זוגי: המינוס שבתוך הסוגריים נשאר, ${flip}${n === 1 ? '.' : ''}` : `מעריך זוגי: מינוס כפול מינוס הוא פלוס, ${flip}${n === 1 ? '.' : ''}` };
   }
   // flipped but not raised (2/3 → 3/2): the most common slip. Before the "multiplied" test, which compared by ratio
   // and so read (b·n)/(a·n) = b/a as "b · n"
-  if (n > 1 && same(ax, ay, b, a)) return { msg: `הפכתם את השבר, ועכשיו מעלים בחזקה: ${flip}` };
+  if (n > 1 && same(ax, ay, b, a)) return { msg: `הפכתם את השבר, ועכשיו מעלים בחזקה: ${flip}${n === 1 ? '.' : ''}` };
   const bn = ax === b * n && (ay === a * n || ay === A), an = a > 1 && ax === B && ay === a * n;
   if (n > 1 && (bn || an)) return { msg: rep(bn ? b : a, n) };
-  if (n > 1 && a > 1 && (same(ax, ay, B, a) || same(ax, ay, b, A))) return { msg: `גם המונה וגם המכנה מקבלים את המעריך: ${flip}.` };
-  return { msg: `הופכים את השבר ומעלים בחזקה: ${flip}.` };
+  if (n > 1 && a > 1 && (same(ax, ay, B, a) || same(ax, ay, b, A))) return { msg: `גם המונה וגם המכנה מקבלים את המעריך: ${flip}${n === 1 ? '.' : ''}` };
+  return { msg: `הופכים את השבר ומעלים בחזקה: ${flip}${n === 1 ? '.' : ''}` };
 }
 
 export const TEXT = {
