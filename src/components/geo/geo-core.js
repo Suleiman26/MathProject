@@ -18,6 +18,8 @@
      circles: [{ c:'O', r }]  arcs: [{ c:'O', r, from, to }]   (degrees, counter-clockwise, maths)
      grid:    true                                   dot paper: the lattice of whole points (one unit ≥ 22px)
      notes:   [{ at:'A', text:'קיר', dir:[0,1] }]    free texts (story drawings), placed like the others
+     frame:   [[x0, y0], [x1, y1]]                   K0b live figures: a fixed frame (with a fixed pad: never rescales)
+     handles: ['C']                                  K0b: points with a drag handle (their letters keep clear of it)
    layout(fig, { W:288, H:200|240|288 }) → L, everything in screen pixels of a `0 0 W H` viewBox.
    THE ONE TEXT PLACER: every text (letters → values → "?" → expressions → notes, in that order) goes through ONE
    search against every segment (sides, altitudes, diagonals, extensions), every arc / circle / mark and every text
@@ -176,6 +178,9 @@ export function textErrors(L) { return L.texts.flatMap((l, i) => errorsOf(L, l, 
 /* ── layout ──────────────────────────────────────────────────────────────── */
 const sameRay = (p, q) => dot(p, q) > 1 - 1e-9;
 
+/** maths ↔ screen with a layout's fit (y up in maths, down on screen) */
+export const toScreen = (L, p) => [L.fit.ox + (p[0] - L.fit.x0) * L.fit.s, L.fit.oy + (L.fit.y1 - p[1]) * L.fit.s];
+export const toMath = (L, q) => [L.fit.x0 + (q[0] - L.fit.ox) / L.fit.s, L.fit.y1 - (q[1] - L.fit.oy) / L.fit.s];
 export function layout(fig, opt = {}) {
   const W = opt.W || STAGE_W, H = opt.H || 240;
   for (const pad of opt.pad ? [opt.pad] : [30, 36, 42, 50]) {
@@ -190,6 +195,7 @@ function fitScale(fig, W, H, pad) {
   const names = Object.keys(fig.points), raw = fig.points;
   const ext = [];
   for (const n of names) ext.push(raw[n]);
+  if (fig.frame) ext.push(...fig.frame);                 // a live figure: a FIXED frame, so a drag never rescales it
   for (const c of fig.circles || []) { const o = raw[c.c]; ext.push([o[0] - c.r, o[1] - c.r], [o[0] + c.r, o[1] + c.r]); }
   for (const c of fig.arcs || []) { const o = raw[c.c]; ext.push([o[0] - c.r, o[1] - c.r], [o[0] + c.r, o[1] + c.r]); }
   const xs = ext.map((p) => p[0]), ys = ext.map((p) => p[1]);
@@ -209,6 +215,7 @@ function build(fig, W, H, pad) {
   for (const n of Object.keys(fig.points)) pts[n] = to(fig.points[n]);
   const L = { W, H, s, pts, lines: [], polys: [], regions: [], angles: [], marks: { ticks: [], squares: [], arcs: [], chevrons: [] },
     circles: [], arcsC: [], dots: [], texts: [], hits: [], obs: [], gridDots: [], errors: [] };
+  L.fit = { s, x0, y1, ox, oy };                           // maths ↔ screen (K0b: handles, taps, pieces)
 
   // dot paper
   if (fig.grid) {
@@ -233,6 +240,13 @@ function build(fig, W, H, pad) {
 
   // unnamed points: small dots (feet, grid points of the exercise)
   for (const n of Object.keys(pts)) if (isUnnamed(n) && !(fig.hide || []).includes(n)) L.dots.push({ id: n, c: pts[n] });
+
+  // K0b: a dragged point's handle (visible r 9, pressed r 11) is an obstacle, so its letter never sits under it
+  for (const n of fig.handles || []) {
+    if (!pts[n]) continue;
+    const ring = arcPoly(pts[n], [1, 0], [1, 0], 12, true, 16);
+    for (let i = 0; i < ring.length - 1; i++) L.obs.push({ id: `hd:${n}`, a: ring[i], b: ring[i + 1] });
+  }
 
   // circles and free arcs (maths degrees, counter-clockwise → screen)
   for (const c of fig.circles || []) {
@@ -518,6 +532,10 @@ export function anchorOf(L, id) {
       read as one of the halves (a whole angle with a diagonal through it is an authoring error: mark the half). */
 export function honestyIssues(fig, opt = {}) {
   const out = [], P0 = fig.points, allow = opt.allow || [];
+  // K0b live figures: `shown` = the parts whose TRUE measure is printed on screen right now (the read-out under the
+  // stage: 'AB' sides, 'A' vertices). A printed number tells the truth, so such a part never "suggests" by its look;
+  // every mark must still be true (ticks only when exactly equal, the square only when exactly 90°).
+  const shown = new Set((opt.shown || []).map((x) => (x.length === 2 ? [...x].sort().join('') : x)));
   const pairKey = (a, b) => [a, b].sort().join('');
   const allowed = (a1, b1, a2, b2) => allow.some((x) => {
     const [p, q] = String(x).split('=');
@@ -533,13 +551,14 @@ export function honestyIssues(fig, opt = {}) {
       const [a1, b1, l1] = sides[i], [a2, b2, l2] = sides[j];
       const near = Math.abs(l1 - l2) / Math.max(l1, l2) < 0.08;
       const t1 = ticksOf(a1, b1), t2 = ticksOf(a2, b2);
-      if (near && !(t1 && t1 === t2) && !allowed(a1, b1, a2, b2)) out.push(`${pg.id}: ${a1}${b1} ≈ ${a2}${b2} unmarked`);
+      const printed = shown.has(pairKey(a1, b1)) && shown.has(pairKey(a2, b2));
+      if (near && !printed && !(t1 && t1 === t2) && !allowed(a1, b1, a2, b2)) out.push(`${pg.id}: ${a1}${b1} ≈ ${a2}${b2} unmarked`);
     }
     const ang = interiorAngles(P);
     ang.forEach((d, i) => {
       if (d < 84 || d > 96) return;
       const v = pg.pts[i];
-      const marked = (fig.angles || []).some((a) => a.v === v && a.right);
+      const marked = (fig.angles || []).some((a) => a.v === v && a.right) || shown.has(v);
       if (!marked) out.push(`${pg.id}: ∢${v} = ${d.toFixed(1)}° looks right unmarked`);
     });
   }

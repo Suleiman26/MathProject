@@ -9,7 +9,8 @@
    ✓ / ✕ badges are placed by geo-core badgeSpot (beside the part, off the figure, never on a line, mark or text).
    Selected = a thicker accent stroke + a hatched area, so it never reads like the asked part (the only solid fill).
    Props: fig, h (200 | 240 | 288 | 'auto' = the lowest that draws it as big), states {id: state}, label (aria-label,
-   Hebrew), paper ('plain' | 'dots'), children (more SVG on top). A story prop lives in the figure: fig.props =
+   Hebrew), paper ('plain' | 'dots'), children (more SVG on top; a function gets the layout L: K0b handles, taps),
+   pad (a live figure: a FIXED padding + fig.frame, so a drag never rescales the drawing). A story prop lives in the figure: fig.props =
    [{ src, along:['T','F'], w, tilt }] lays a picture along a segment (never carries a measure; its outline is an
    obstacle for the placer).
    Styles: src/styles/qt-geo-kit.css. */
@@ -26,11 +27,11 @@ export function stateOf(states, ...ids) {
   return '';
 }
 
-export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse, children, className = '' }) {
+export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse, children, className = '', pad }) {
   const H = h === 'auto' ? bestH(fig) : [200, 240, 288].includes(h) ? h : 240;
   const hatch = `gkh${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const hfill = (s) => (s === 'selected' ? { fill: `url(#${hatch})` } : undefined);
-  const L = useMemo(() => layout(fig, { W: STAGE_W, H }), [fig, H]);
+  const L = useMemo(() => layout(fig, { W: STAGE_W, H, pad }), [fig, H, pad]);
   const polyOf = (lineId) => (fig.polys || []).find((p) => p.pts.some((q, i) => `s:${[q, p.pts[(i + 1) % p.pts.length]].sort().join('')}` === lineId));
   const st = (id, extra) => stateOf(states, id, extra);
   const cls = (s) => (s ? ` is-${s}` : '');
@@ -97,7 +98,7 @@ export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse,
             <circle r="8.5" /><path d={BADGE[b.s]} />
           </g>
         ))}
-        {children}
+        {typeof children === 'function' ? children(L) : children}
       </svg>
     </div>
   );

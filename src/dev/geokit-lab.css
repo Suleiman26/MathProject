@@ -60,3 +60,44 @@ body:has(.gkl) { margin: 0; background: var(--surface-2, #faf9f7); }
   .gkl { --gkl-pad: 10px; }
   .gkl-frame { border-radius: 14px; }
 }
+/* K0b part (src/dev/GeoKitLive.jsx). Prefix gkv-. */
+.gkv-hero { margin-top: 44px; padding-top: 22px; border-top: 2px solid var(--line); }
+.gkv-h1 { font-size: clamp(1.3rem, 4.6vw, 2rem); }
+.gkv-h3 { margin: 22px 0 6px; font-size: .98rem; font-weight: 800; color: var(--ink-2); }
+.gkv-demos { display: grid; grid-template-columns: 1fr; gap: 18px 28px; margin-top: 8px; }
+.gkv-demo { min-width: 0; padding: 14px 0 6px; border-top: 1px dashed var(--line-strong); }
+.gkv-demo:first-child { border-top: 0; padding-top: 4px; }
+.gkv-ask { margin: 0 0 2px; font-weight: 600; color: var(--ink); line-height: 1.55; text-wrap: pretty; text-align: center; }
+.gkv-sum { margin: 2px 0 0; text-align: center; color: var(--ink-2); font-size: .9rem; }
+.gkv-sum b { color: var(--ink); font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
+.gkv-check { display: block; width: 100%; max-width: 400px; min-height: 48px; margin: 12px auto 0; }
+.gkv-fb { max-width: 400px; margin: 10px auto 0; }
+.gkv-states, .gkv-bn-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px 8px; }
+@media (min-width: 700px) { .gkv-states { grid-template-columns: repeat(7, minmax(0, 132px)); } .gkv-mini { max-width: 132px; } .gkv-demos:not(.gkv-one) .gkv-ask { min-height: 3.2em; } }
+.gkv-bn-states { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.gkv-tile { margin: 0; min-width: 0; display: grid; justify-items: center; align-content: start; gap: 4px; }
+.gkv-tile figcaption { font-size: .82rem; font-weight: 600; color: var(--ink-2); text-align: center; }
+.gkv-mini { display: block; width: 100%; max-width: 120px; height: auto; overflow: visible; background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+.gkv-hd { cursor: default; }
+.gkv-sl-states, .gkv-nl-states, .gkv-tap-states, .gkv-pc-states { display: grid; grid-template-columns: 1fr; gap: 6px 22px; }
+.gkv-sl-states .gkv-tile, .gkv-nl-states .gkv-tile { padding: 4px 0 8px; border-bottom: 1px dashed var(--line); }
+:is(.gkv-sl-states, .gkv-nl-states, .gkv-tap-states, .gkv-pc-states) .gkv-tile { justify-items: stretch; }
+.gkv-sl-states .gk-sl { margin-top: 0; }
+.gkv-nl-states .gk-nl { margin-top: 0; }
+.gkv-pc-states { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.gkv-pc-states .gk-stage { --gk-w: 100%; margin: 0; }
+.gkv-pc-states .gk-pc-tools { display: none; }
+.gkv-pc-states .gkv-tile, .gkv-pc-states .gk-pcs { width: 100%; }
+.gkv-bn-states .gk-bn-card { pointer-events: none; }
+@media (min-width: 700px) {
+  .gkv-demos { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .gkv-demos.gkv-one { grid-template-columns: minmax(0, 640px); justify-content: center; }
+  .gkv-demo { border-top: 0; padding-top: 4px; }
+  .gkv-sl-states, .gkv-nl-states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gkv-tap-states { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gkv-pc-states { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .gkv-demos:not(.gkv-one) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gkv-sl-states, .gkv-nl-states, .gkv-tap-states { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -10,6 +10,7 @@ import Readout from '@/components/geo/Readout';
 import { GeoHost, MoreBtn, MorePanel } from '@/components/geo/GeoHost';
 import { rng, polyAngles, interiorAngles, roundToSum } from '@/components/geo/geo-core';
 import GeoKitDemo from './GeoKitDemo';
+import GeoKitLive from './GeoKitLive';
 import { FAMILIES, EQ_LONGEST, exprFig } from '@/components/geo/geo-samples';
 import data from '@/admin/qtypes/data.json';
 
@@ -182,6 +183,8 @@ export default function GeoKitLab() {
           <li>תנועה: מצב 160ms · הצמדה 240ms · חשיפה 450ms · נכון: פעימה אחת 500ms, בלי קונפטי</li>
         </ul>
       </section>
+
+      <GeoKitLive />
     </main>
   );
 }
