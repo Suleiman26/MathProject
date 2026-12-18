@@ -41,7 +41,7 @@ export function trayOf(C, E, ways, rand) {
     for (const [x, k] of cnt) need.set(x, Math.max(need.get(x) || 0, k));
   }
   if (!need.has(1)) need.set(1, 1);
-  const bad = (x) => !Number.isInteger(x) || x < 2 || x > 64 || x === C || need.has(x);
+  const bad = (x) => !Number.isInteger(x) || x < 2 || x > 32 || x === C || need.has(x);
   const slips = [];
   for (const w of ways) { slips.push(C / w.o, E - w.o); }
   const extra = [];
@@ -122,6 +122,7 @@ export const TEXT = {
   ways: (n) => (n === 2 ? 'יש כאן שתי דרכים' : `יש כאן ${n} דרכים`),
   wayN: (k) => `דרך ${k}`,
   fill: 'גררו אריח לכל אחד משלושת המקומות',
+  one: 'חסר המעריך של האות. אם אין מעריך, שימו 1',
   check: 'בדיקה',
   show: 'הצגת הדרכים',
   win: (n) => (n === 2 ? 'כל הכבוד! מצאתם את שתי הדרכים' : `כל הכבוד! מצאתם את כל ${n} הדרכים`),

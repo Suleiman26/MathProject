@@ -74,7 +74,7 @@ export default function RootFill() {
   function verify() {
     if (!open) return;
     lastCheck.current = now();
-    if (again.current === live) return; // the same fillings as the last wrong check: not a new try
+    if (again.current === live) { setBad(it.temps.map((t, k) => (lock[k] ? null : note(t, vals[k])))); return; } // the same fillings as the last wrong check: red again, not a new try
     if (!vals.every((v, k) => lock[k] || isFull(v))) { say('warn', TEXT.fill); return; }
     const ok = it.temps.map((t, k) => lock[k] || holds(t, vals[k]));
     setLock(ok);

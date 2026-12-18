@@ -20,6 +20,8 @@ test('brute force: every value-correct filling of the tray is a listed way, ever
     const card = makeCard(r, s % POOL.length);
     assert.ok(card.tiles.includes(1), 'tile 1 always there');
     assert.ok(!card.tiles.includes(card.C), 'never the tile C');
+    const need = new Set(card.ways.flatMap((w) => [w.c, w.i, w.o]));
+    assert.ok(card.tiles.every((x) => need.has(x) || x <= 32), `distractors ≤ 32: ${card.tiles}`);
     assert.ok(card.ways.length >= 2 && card.ways.length <= 3);
     const extra = card.tiles.length - [...new Set(card.ways.flatMap((w) => [w.c, w.i, w.o]))].length;
     assert.ok(extra >= 2 && extra <= 5, `distractors ${card.tiles}`);

@@ -63,6 +63,12 @@ test('lesson offers another right filling, never the one built or its mirror', (
   void values;
 });
 
+test('a note that ends in x^0 ends in 1', () => {
+  const n = note({ fam: 'RD', v: 'x', T: 1, rhs: 'x' }, [4, 2]);
+  assert.ok(n.includes('= x^2 ÷ x^2 = 1]]'), n);
+  assert.ok(!/x\^0/.test(n));
+});
+
 test('texts are clean', () => {
   for (const x of Object.values(TEXT)) clean(typeof x === 'function' ? `${x(1)} ${x(2)}` : x);
 });

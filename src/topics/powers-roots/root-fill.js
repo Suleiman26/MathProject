@@ -97,7 +97,7 @@ export const holds = (tp, [a, b]) => a !== b && FAMS[tp.fam].val(a, b) === tp.T;
 export function note(tp, [a, b]) {
   const f = FAMS[tp.fam];
   const got = f.val(a, b);
-  return `[[${f.show(tp.v, a, b)} = ${f.mid(tp.v, a, b)} = ${pw(tp.v, got)}]], ולא [[${tp.rhs}]]`;
+  return `[[${f.show(tp.v, a, b)} = ${f.mid(tp.v, a, b)} = ${got === 0 ? '1' : pw(tp.v, got)}]], ולא [[${tp.rhs}]]`; // x^0 is written 1
 }
 
 /** the closing lines: the rule, then another filling that is also right (when a template has one).
@@ -105,7 +105,7 @@ export function note(tp, [a, b]) {
 const SYM = ['RS', 'RR'];
 export function lesson(card, used) {
   const v = card.v;
-  const out = [`שורש מחלק את המעריך ב-2: [[√(${pw(v, 8)}) = ${pw(v, 4)}]], ו-[[(√${v})^6 = ${pw(v, 3)}]]`];
+  const out = [`שורש מחלק את המעריך ב-2: [[√(${pw(v, 8)}) = ${pw(v, 4)}]], וגם [[(√${v})^6 = ${pw(v, 3)}]]`];
   for (let k = 0; k < card.temps.length; k++) {
     const t = card.temps[k];
     const mine = used && used[k] ? used[k].join() : '';
@@ -118,8 +118,8 @@ export function lesson(card, used) {
 
 export const TEXT = {
   title: 'מה היה בפנים?',
-  intro: 'גררו אריחים למקומות הריקים, או לחצו על אריח ואז על מקום, כך ששני השוויונות יתקיימו. בכל תבנית כל אריח משמש פעם אחת לכל היותר.',
-  note: (v) => `בכל התבניות כאן [[${v}]] הוא מספר חיובי`,
+  intro: 'גררו אריחים למקומות הריקים, או לחצו על אריח ואז על מקום, כך ששני השוויונות יתקיימו.',
+  note: (v) => `בתרגיל הזה [[${v}]] הוא מספר חיובי`,
   label: 'השלימו את המעריכים',
   fill: 'השלימו את שני המקומות בכל שוויון',
   check: 'בדיקה',

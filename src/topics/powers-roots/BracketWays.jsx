@@ -72,8 +72,8 @@ export default function BracketWays() {
     if (!open) return;
     lastCheck.current = now();
     const g = again.current;
-    if (g && g === keyOf(vals)) return; // the same filling as the last wrong check: not a new try
-    if (!isFull(vals)) { say('warn', TEXT.fill); return; }
+    if (g && g === keyOf(vals)) { setBad(true); return; } // the same filling as the last wrong check: red again, not a new try
+    if (!isFull(vals)) { say('warn', vals[1] === null && vals[0] !== null && vals[2] !== null ? TEXT.one : TEXT.fill); return; }
     const r = judge(it, vals, found);
     if (r.kind === 'dup') { say('warn', r.msg); return; }
     if (r.kind === 'new') {
