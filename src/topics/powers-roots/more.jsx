@@ -73,6 +73,8 @@ import GrowShrink from './GrowShrink';
 import RootLine from './RootLine';
 import MatchExpr from './MatchExpr';
 import SortRoots from './SortRoots';
+import ExpRule from './ExpRule';
+import OneOrNot from './OneOrNot';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -133,6 +135,7 @@ const MORE3 = [
   { id: 'pr-3-1-c', label: 'פירמידת כפל', Comp: MulPyramid, group: 'א. כפל פשוט' },
   { id: 'pr-3-2-g', label: 'שני סוגריים', Comp: TwoBrackets, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-2-b', label: 'המעריך הפנימי', Comp: InnerExp, group: 'ב. חזקה של חזקה + כפל' },
+  { id: 'pr-3-2-e', label: 'כופלים, מחברים או מחסרים?', Comp: ExpRule, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-3-a', label: 'מקדם שלילי', Comp: SignCoef, group: 'ג. חזקה עם מקדם' },
   { id: 'pr-3-3-b', label: 'המקדם שנשכח', Comp: LostCoef, group: 'ג. חזקה עם מקדם' },
   { id: 'pr-3-4-g', label: 'בודקים בכפל', Comp: BackCheck, group: 'ד. חילוק' },
@@ -142,6 +145,7 @@ const MORE3 = [
   { id: 'pr-3-5-c', label: 'פשטו ואז הציבו', Comp: ZeroSub, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-g', label: 'אפס שמתגלה בסוף', Comp: ZeroEnd, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-d', label: 'ה-x שמקלקל', Comp: ZeroBreak, group: 'ה. חזקה אפס' },
+  { id: 'pr-3-5-f', label: 'אחד או לא אחד?', Comp: OneOrNot, group: 'ה. חזקה אפס' },
   { id: 'pr-3-6-h', label: 'מי גדול יותר?', Comp: WhoBigger, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-a', label: 'איזו כתיבה נכונה?', Comp: WhichWrite, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-g', label: 'מציבים שלושה מספרים', Comp: ThreeSubs, group: 'ו. חזקה שלילית' },
