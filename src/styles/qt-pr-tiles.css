@@ -1,0 +1,80 @@
+/* Shared tool "number tiles into a template" (qtypes batch pr-tiles: pr-3-3-f, pr-5-1-e):
+   src/topics/powers-roots/TileTemplate.jsx. Prefix ptt-. Powers-roots page only.
+   The template is drawn big and left-to-right; a slot is ≥ 44px (an exponent slot sits raised, like an exponent);
+   the tray of tiles sits right under it. Tiles take touch-action:none (a touch drag starts on them); everything
+   else scrolls the page as usual. States on .ptt: is-placing (a tile is lifted), is-ok, is-bad, is-shown. */
+@layer page {
+  html[data-page="powers-roots"] #root .ptt { --ptt-up: 44px; --ptt-lift: 18px; position: relative; }
+  html[data-page="powers-roots"] #root .ptt-line { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 0 10px; direction: ltr; }
+  html[data-page="powers-roots"] #root .ptt-lead { display: inline-flex; align-items: flex-end; white-space: nowrap; padding-bottom: 6px; line-height: 1.15; }
+  html[data-page="powers-roots"] #root .ptt-expr { display: flex; align-items: flex-end; justify-content: center; flex-wrap: wrap; gap: 6px 0; min-height: 84px; padding: 14px 2px 6px; font-size: 1.85rem; line-height: 1; color: var(--ink); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root .ptt-side { display: inline-flex; align-items: flex-end; flex-wrap: nowrap; gap: 2px; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .ptt-side :is(.ptt-v, .ptt-tx, .ptt-m) { line-height: 1.15; padding-bottom: 1px; }
+  html[data-page="powers-roots"] #root .ptt-v { font-style: italic; font-weight: 700; padding-inline: 1px 2px; }
+  html[data-page="powers-roots"] #root .ptt-tx { font-weight: 500; color: var(--ink-2); font-size: 1.12em; }
+  html[data-page="powers-roots"] #root .ptt-tx.is-op { font-size: 1em; font-weight: 700; color: var(--ink-3); margin-inline: .18em; }
+  html[data-page="powers-roots"] #root .ptt-up { font-size: .6em; line-height: 0; vertical-align: .9em; }
+  html[data-page="powers-roots"] #root .ptt-m .nw-m sup { font-size: .62em; }
+  html[data-page="powers-roots"] #root .ptt-root.mp-rad { align-items: stretch; padding-left: .56em; }
+  html[data-page="powers-roots"] #root .ptt-root > .mp-rad-b { display: inline-flex; align-items: flex-end; gap: 2px; padding: 5px 3px 0 4px; }
+
+  /* a slot: a dashed place, or the tile sitting in it */
+  html[data-page="powers-roots"] #root .ptt-slot { flex: none; display: grid; width: 52px; height: 58px; }
+  html[data-page="powers-roots"] #root .ptt-slot.is-up { width: var(--ptt-up); height: var(--ptt-up); margin-bottom: var(--ptt-lift); }
+  html[data-page="powers-roots"] #root .ptt-slot:has(.is-wide) { width: 64px; }
+  html[data-page="powers-roots"] #root .ptt-slot.is-up:has(.is-wide) { width: 54px; }
+  html[data-page="powers-roots"] #root .ptt-hole { all: unset; box-sizing: border-box; width: 100%; height: 100%; display: grid; place-items: center; border-radius: 12px; border: 2px dashed var(--line-strong); background: var(--surface-2); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: border-color 160ms ease, background-color 160ms ease; }
+  html[data-page="powers-roots"] #root .ptt-hole:disabled { cursor: default; }
+  html[data-page="powers-roots"] #root .ptt-hole:focus-visible { outline: 3px solid var(--a-200); outline-offset: 2px; }
+  html[data-page="powers-roots"] #root .ptt-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--line-strong); transition: background-color 160ms ease, transform 160ms var(--ease-out); }
+  html[data-page="powers-roots"] #root .ptt.is-placing .ptt-hole { border-color: var(--a-500); background: var(--surface); }
+  html[data-page="powers-roots"] #root .ptt.is-placing .ptt-dot { background: var(--a-500); transform: scale(1.3); }
+  @media (hover: hover) { html[data-page="powers-roots"] #root .ptt.is-placing .ptt-hole:hover { border-color: var(--a-700); background: var(--a-50); } }
+  html[data-page="powers-roots"] #root .ptt-slot.is-over .ptt-hole, html[data-page="powers-roots"] #root .ptt-slot.is-over .ptt-tile { border-color: var(--a-700); background: var(--a-50); box-shadow: 0 0 0 3px var(--a-100); }
+
+  /* a tile */
+  html[data-page="powers-roots"] #root .ptt-tile { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; min-width: 48px; height: 52px; padding: 0 10px; border-radius: 12px; background: var(--surface); border: 1.5px solid var(--line-strong); box-shadow: 0 1px 0 rgba(28, 27, 25, .05), 0 3px 8px rgba(28, 27, 25, .07); font-family: var(--font); font-size: 1.35rem; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; color: var(--ink); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 160ms var(--ease-out), border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, opacity 160ms ease; }
+  html[data-page="powers-roots"] #root .ptt-tile.is-wide { min-width: 58px; }
+  @media (hover: hover) { html[data-page="powers-roots"] #root .ptt-tile:not(:disabled) { cursor: grab; } html[data-page="powers-roots"] #root .ptt-tile:not(:disabled):hover { border-color: var(--a-500); } }
+  html[data-page="powers-roots"] #root .ptt-tile:focus-visible { outline: 3px solid var(--a-200); outline-offset: 2px; }
+  html[data-page="powers-roots"] #root .ptt-tile:disabled { cursor: default; touch-action: auto; }
+  html[data-page="powers-roots"] #root .ptt-tile.is-sel { border: 2px solid var(--a-600); background: var(--a-50); color: var(--a-900); transform: translateY(-4px); box-shadow: 0 8px 18px rgba(28, 27, 25, .14); }
+  html[data-page="powers-roots"] #root .ptt-tile.is-lifted { opacity: .3; }
+  html[data-page="powers-roots"] #root .ptt-tile.in-slot { width: 100%; height: 100%; min-width: 0; padding: 0; font-size: 1.5rem; border-color: var(--a-500); color: var(--a-900); box-shadow: 0 2px 6px rgba(28, 27, 25, .08); animation: ptt-in 220ms var(--ease-out) both; }
+  html[data-page="powers-roots"] #root .ptt-slot.is-up .ptt-tile.in-slot { font-size: 1.2rem; }
+  html[data-page="powers-roots"] #root .ptt.is-ok .ptt-tile.in-slot { background: var(--ok-50); border-color: var(--ok-500); color: var(--ok-800); box-shadow: none; animation: none; }
+  html[data-page="powers-roots"] #root .ptt.is-bad .ptt-tile.in-slot:not(.is-sel) { background: var(--bad-50); border-color: var(--bad-500); color: var(--bad-700); }
+  html[data-page="powers-roots"] #root .ptt.is-shown .ptt-tile.in-slot { background: var(--surface-2); border-color: var(--line-strong); color: var(--ink-2); box-shadow: none; animation: none; }
+
+  /* the tray: right under the template; a used tile leaves a dashed socket (nothing jumps) */
+  html[data-page="powers-roots"] #root .ptt-tray { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 6px 0 0; padding: 12px; border-radius: 18px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 160ms ease, background-color 160ms ease; }
+  html[data-page="powers-roots"] #root .ptt-tray.is-over { background: var(--a-50); box-shadow: inset 0 0 0 2px var(--a-500); }
+  html[data-page="powers-roots"] #root .ptt-tray.is-nudge { animation: ptt-nudge 520ms var(--ease-out); }
+  html[data-page="powers-roots"] #root .ptt-socket { box-sizing: border-box; width: 48px; height: 52px; border-radius: 12px; border: 1.5px dashed var(--line-strong); opacity: .7; }
+  html[data-page="powers-roots"] #root .ptt-socket.is-wide { width: 58px; }
+
+  /* the drag ghost: above the finger */
+  html[data-page="powers-roots"] #root .ptt-ghost { position: fixed; z-index: 60; transform: translate(-50%, calc(-100% - 16px)); pointer-events: none; display: grid; place-items: center; min-width: 52px; height: 56px; padding: 0 12px; box-sizing: border-box; border-radius: 12px; background: var(--surface); border: 2px solid var(--a-600); box-shadow: 0 14px 30px rgba(28, 27, 25, .24); font-size: 1.45rem; font-weight: 800; color: var(--a-900); }
+  html[data-page="powers-roots"] #root .ptt.is-dragging { user-select: none; -webkit-user-select: none; }
+
+  @media (min-width: 640px) {
+    html[data-page="powers-roots"] #root .ptt-expr { font-size: 2.1rem; }
+    html[data-page="powers-roots"] #root .ptt-tray { width: fit-content; min-width: 300px; max-width: 520px; box-sizing: border-box; margin-inline: auto; gap: 10px; padding-inline: 16px; }
+    html[data-page="powers-roots"] #root .ptt-slot { width: 56px; height: 62px; }
+    html[data-page="powers-roots"] #root .ptt { --ptt-up: 48px; }
+  }
+  @media (max-width: 380px) {
+    html[data-page="powers-roots"] #root .ptt { --ptt-lift: 16px; }
+    html[data-page="powers-roots"] #root .ptt-expr { font-size: 1.55rem; padding-inline: 0; }
+    html[data-page="powers-roots"] #root .ptt-slot { width: 48px; height: 54px; }
+    html[data-page="powers-roots"] #root .ptt-tray { gap: 6px; padding: 10px 6px; }
+    html[data-page="powers-roots"] #root .ptt-tile { min-width: 44px; height: 48px; padding: 0 8px; font-size: 1.25rem; }
+    html[data-page="powers-roots"] #root .ptt-socket { width: 44px; height: 48px; }
+  }
+  @keyframes ptt-in { from { transform: scale(.86); opacity: .4; } }
+  @keyframes ptt-nudge { 30% { box-shadow: inset 0 0 0 2px var(--a-500); background: var(--a-50); } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="powers-roots"] #root :is(.ptt-tile.in-slot, .ptt-tray.is-nudge) { animation: none; }
+    html[data-page="powers-roots"] #root .ptt-tile.is-sel { transform: none; }
+  }
+}

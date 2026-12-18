@@ -75,6 +75,8 @@ import MatchExpr from './MatchExpr';
 import SortRoots from './SortRoots';
 import ExpRule from './ExpRule';
 import OneOrNot from './OneOrNot';
+import BracketWays from './BracketWays';
+import RootFill from './RootFill';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -138,6 +140,7 @@ const MORE3 = [
   { id: 'pr-3-2-e', label: 'כופלים, מחברים או מחסרים?', Comp: ExpRule, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-3-a', label: 'מקדם שלילי', Comp: SignCoef, group: 'ג. חזקה עם מקדם' },
   { id: 'pr-3-3-b', label: 'המקדם שנשכח', Comp: LostCoef, group: 'ג. חזקה עם מקדם' },
+  { id: 'pr-3-3-f', label: 'מה היה בסוגריים?', Comp: BracketWays, group: 'ג. חזקה עם מקדם' },
   { id: 'pr-3-4-g', label: 'בודקים בכפל', Comp: BackCheck, group: 'ד. חילוק' },
   { id: 'pr-3-4-b', label: 'מהשטח לצלע', Comp: AreaSide, group: 'ד. חילוק' },
   { id: 'pr-3-4-c', label: 'שתי אותיות ומעריך סמוי', Comp: TwoLetDiv, group: 'ד. חילוק' },
@@ -188,6 +191,7 @@ const MORE5 = [
   { id: 'pr-5-2-a', label: 'שורש של חזקה: מה נכון?', Comp: RootPower },
   { id: 'pr-5-3-a', label: 'מקדם בחזקה שלילית', Comp: NegCoef },
   { id: 'pr-5-1-d', label: 'בודקים עם מספר', Comp: NumCheck },
+  { id: 'pr-5-1-e', label: 'מה היה בפנים?', Comp: RootFill },
 ];
 
 let lastType5 = null; // chapter 5: the chip chosen last, kept while the page is open

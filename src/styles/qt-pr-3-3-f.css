@@ -1,0 +1,32 @@
+/* "מה היה בסוגריים?" (qtypes pr-3-3-f): src/topics/powers-roots/BracketWays.jsx. Prefix pbw-. Powers-roots page only.
+   The way-cards row (dashed → found green → shown grey), the target before the template. The template and tray
+   are the shared tool (src/styles/qt-pr-tiles.css). */
+@layer page {
+  html[data-page="powers-roots"] #root .pbw :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="powers-roots"] #root .pbw-ways { list-style: none; margin: 0 0 4px; padding: 0; display: flex; gap: 8px; justify-content: center; }
+  html[data-page="powers-roots"] #root .pbw-way { flex: 1 1 0; max-width: 150px; min-width: 0; min-height: 50px; box-sizing: border-box; display: grid; place-items: center; padding: 6px 4px; border-radius: 14px; border: 1.5px dashed var(--line-strong); font-size: 1.12rem; color: var(--ink); }
+  html[data-page="powers-roots"] #root .pbw-wayn { font-size: .85rem; font-weight: 600; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .pbw-way.is-found { border: 1.5px solid var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .pbw-way.is-shown { border: 1.5px solid var(--line-strong); background: var(--surface-2); color: var(--ink-2); }
+  html[data-page="powers-roots"] #root .pbw-way.is-new { animation: pbw-pop 420ms var(--ease-out) both; }
+  html[data-page="powers-roots"] #root .pbw-target { font-size: 1.85rem; color: var(--ink); padding-top: 10px; }
+  html[data-page="powers-roots"] #root .pbw-target .nw-m sup { font-size: .62em; }
+  html[data-page="powers-roots"] #root .pbw-eq { margin-inline: .3em 0; font-weight: 700; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .pbw-fb .nw-m { font-size: 1.06em; }
+  /* the coefficient box sits a little below the line, so its digit lines up with the letter */
+  html[data-page="powers-roots"] #root .pbw .ptt-slot:not(.is-up) { margin-bottom: -8px; }
+  html[data-page="powers-roots"] #root .pbw .ptt-expr { padding-bottom: 14px; }
+  html[data-page="powers-roots"] #root .pbw .pbw-eqline { margin-top: -6px; direction: rtl; }
+  html[data-page="powers-roots"] #root .pbw .pbw-eqline :is(.pk-glue, .nw-m) { white-space: nowrap; }
+  @media (min-width: 640px) {
+    html[data-page="powers-roots"] #root .pbw-target { font-size: 2.1rem; }
+    html[data-page="powers-roots"] #root .pbw-way { font-size: 1.2rem; min-height: 54px; }
+  }
+  @media (max-width: 380px) {
+    html[data-page="powers-roots"] #root .pbw-target { font-size: 1.6rem; padding-top: 8px; }
+    html[data-page="powers-roots"] #root .pbw-way { font-size: 1rem; min-height: 46px; border-radius: 12px; }
+    html[data-page="powers-roots"] #root .pbw-ways { gap: 6px; }
+  }
+  @keyframes pbw-pop { 0% { transform: scale(.9); opacity: .3; } 60% { transform: scale(1.04); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .pbw-way.is-new { animation: none; } }
+}

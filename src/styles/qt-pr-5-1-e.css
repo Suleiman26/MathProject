@@ -1,0 +1,37 @@
+/* "מה היה בפנים?" (qtypes pr-5-1-e): src/topics/powers-roots/RootFill.jsx. Prefix prf-. Powers-roots page only.
+   Two numbered equality panels (each: the shared tool's template + its own tray, src/styles/qt-pr-tiles.css),
+   their states (right = locked green with ✓, wrong = red + its steps under it, shown = grey), the "x > 0" line. */
+@layer page {
+  html[data-page="powers-roots"] #root .prf :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="powers-roots"] #root .prf-note { margin: -4px 0 10px; font-size: .88rem; font-weight: 600; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .prf-eq { position: relative; margin: 0 0 12px; padding: 4px 8px 10px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--line); transition: border-color 160ms ease, background-color 160ms ease; }
+  html[data-page="powers-roots"] #root .prf-eq .ptt-tray { background: var(--surface-2); }
+  html[data-page="powers-roots"] #root .prf-num { position: absolute; top: 8px; inset-inline-start: 8px; width: 26px; height: 26px; border-radius: 999px; display: grid; place-items: center; font-size: .82rem; font-weight: 800; color: var(--ink-2); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+  html[data-page="powers-roots"] #root .prf-eq.is-ok { border-color: var(--ok-500); background: var(--ok-50); }
+  html[data-page="powers-roots"] #root .prf-eq.is-ok .prf-num { color: #fff; background: var(--ok-600); box-shadow: none; }
+  html[data-page="powers-roots"] #root .prf-eq.is-bad { border-color: var(--bad-500); background: var(--bad-50); }
+  html[data-page="powers-roots"] #root .prf-eq.is-bad .prf-num { color: #fff; background: var(--bad-500); box-shadow: none; }
+  html[data-page="powers-roots"] #root .prf-eq.is-bad .ptt-tray { background: var(--surface); }
+  html[data-page="powers-roots"] #root .prf-eq.is-shown { border-color: var(--line-strong); }
+  html[data-page="powers-roots"] #root .prf-why { margin: 8px 0 0; text-align: center; font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--bad-800); }
+  html[data-page="powers-roots"] #root .prf-why :is(.pk-glue, .nw-m) { white-space: nowrap; }
+  html[data-page="powers-roots"] #root .prf-ln + .prf-ln { margin-top: -4px; }
+  html[data-page="powers-roots"] #root .prf-also { margin: 2px 0 0; text-align: center; font-size: .98rem; font-weight: 600; line-height: 1.7; color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .prf-also :is(.pk-glue, .nw-m) { white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pk-banner .prf-ln :is(.pk-glue, .nw-m), html[data-page="powers-roots"] #root .pk-end .prf-ln :is(.pk-glue, .nw-m) { white-space: nowrap; }
+  @media (min-width: 640px) {
+    html[data-page="powers-roots"] #root .prf-eq { padding: 6px 16px 14px; max-width: 620px; margin-inline: auto; }
+  }
+  @media (max-width: 420px) {
+    html[data-page="powers-roots"] #root .prf-eq .ptt-tray { gap: 6px; padding: 10px 4px; }
+    html[data-page="powers-roots"] #root .prf-eq .ptt-tile { min-width: 44px; height: 48px; padding: 0 6px; }
+    html[data-page="powers-roots"] #root .prf-eq .ptt-socket { width: 44px; height: 48px; }
+  }
+  @media (max-width: 380px) {
+    html[data-page="powers-roots"] #root .prf-step.pk-step-card { padding-inline: 6px; }
+    html[data-page="powers-roots"] #root .prf-eq { padding: 2px 3px 6px; }
+    html[data-page="powers-roots"] #root .prf-eq .ptt-expr { padding-top: 34px; }
+    html[data-page="powers-roots"] #root .prf-num { top: 6px; inset-inline-start: 6px; width: 22px; height: 22px; }
+    html[data-page="powers-roots"] #root .prf-why { font-size: .92rem; }
+  }
+}
