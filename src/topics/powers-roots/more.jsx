@@ -79,6 +79,8 @@ import BracketWays from './BracketWays';
 import RootFill from './RootFill';
 import BaseDisguise from './BaseDisguise';
 import SplitBase from './SplitBase';
+import TwoPans from './TwoPans';
+import WeightsBalloons from './WeightsBalloons';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -148,6 +150,7 @@ const MORE3 = [
   { id: 'pr-3-4-g', label: 'בודקים בכפל', Comp: BackCheck, group: 'ד. חילוק' },
   { id: 'pr-3-4-b', label: 'מהשטח לצלע', Comp: AreaSide, group: 'ד. חילוק' },
   { id: 'pr-3-4-c', label: 'שתי אותיות ומעריך סמוי', Comp: TwoLetDiv, group: 'ד. חילוק' },
+  { id: 'pr-3-4-e', label: 'מאזניים של שני צדדים', Comp: TwoPans, group: 'ד. חילוק' },
   { id: 'pr-3-5-b', label: 'השלימו כך שייצא 1', Comp: MakeOne, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-c', label: 'פשטו ואז הציבו', Comp: ZeroSub, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-g', label: 'אפס שמתגלה בסוף', Comp: ZeroEnd, group: 'ה. חזקה אפס' },
@@ -157,6 +160,7 @@ const MORE3 = [
   { id: 'pr-3-6-a', label: 'איזו כתיבה נכונה?', Comp: WhichWrite, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-g', label: 'מציבים שלושה מספרים', Comp: ThreeSubs, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-e', label: 'ככל ש-x גדל', Comp: GrowShrink, group: 'ו. חזקה שלילית' },
+  { id: 'pr-3-6-d', label: 'משקולות ובלונים', Comp: WeightsBalloons, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-7-g', label: 'שלוש אותיות', Comp: ThreeLetters, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-b', label: 'איפה השתבש?', Comp: WhereWrong, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-d', label: 'התאמת ביטויים', Comp: MatchExpr, group: 'ז. ביטוי מעורב' },

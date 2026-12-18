@@ -1,0 +1,46 @@
+/* "משקולות ובלונים" (qtypes pr-3-6-d): src/topics/powers-roots/WeightsBalloons.jsx. Prefix pwb-. Powers-roots page only.
+   The balance is the shared tool (qt-pr-balance.css, peb-); the card frame, check row, messages and closing are the
+   kit's (qt-pr-2-kit.css, pk-). Here: the key (weight = x, balloon = x⁻¹), the running-total pill under each pan
+   and the two counters (− n +, 44px taps) side by side even at 320px. */
+@layer page {
+  html[data-page="powers-roots"] #root .pwb-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 4px; }
+  html[data-page="powers-roots"] #root .pwb-kchip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 10px; border-radius: 999px;
+    font-size: .92rem; font-weight: 600; color: var(--ink-2); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html[data-page="powers-roots"] #root .pwb-kchip .nw-m { color: var(--ink) !important; }
+  html[data-page="powers-roots"] #root .pwb :is(.pwb-kchip, .pwb-gname) .peb-u { width: 15px; height: 13px; margin-top: 3px; }
+  html[data-page="powers-roots"] #root .pwb :is(.pwb-kchip, .pwb-gname) .peb-bl { width: 13px; margin-top: 0; }
+
+  /* the running total under each pan */
+  html[data-page="powers-roots"] #root .pwb-sum {
+    display: inline-flex; align-items: baseline; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: .88em;
+    color: var(--ink); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  html[data-page="powers-roots"] #root .pwb-sum-l { font-size: .8rem; font-weight: 600; color: var(--ink-3); }
+  html[data-page="powers-roots"] #root .peb-good .pwb-sum { background: var(--ok-50); box-shadow: inset 0 0 0 1px var(--ok-200); color: var(--ok-800); }
+
+  /* the two counters */
+  html[data-page="powers-roots"] #root .pwb-ctl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 460px; margin: 16px auto 0; }
+  html[data-page="powers-roots"] #root .pwb-grp { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 6px; border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); min-width: 0; }
+  html[data-page="powers-roots"] #root .pwb-gname { display: inline-flex; align-items: center; gap: 6px; font-size: .95rem; font-weight: 700; color: var(--ink-2); }
+  html[data-page="powers-roots"] #root .pwb-row { display: flex; align-items: center; justify-content: center; gap: 4px; direction: ltr; }
+  html[data-page="powers-roots"] #root .pwb-pm {
+    flex: none; width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 50%; font: inherit; font-size: 1.4rem; font-weight: 700; line-height: 1;
+    color: var(--a-700); background: var(--surface); border: 1.5px solid var(--line-strong); cursor: pointer;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 120ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="powers-roots"] #root .pwb-pm:not(:disabled):hover { border-color: var(--a-500); background: var(--a-50); }
+  }
+  html[data-page="powers-roots"] #root .pwb-pm:not(:disabled):active { transform: scale(.92); }
+  html[data-page="powers-roots"] #root .pwb-pm:focus-visible { outline: 2px solid var(--a-500); outline-offset: 2px; }
+  html[data-page="powers-roots"] #root .pwb-pm:disabled { opacity: .35; cursor: default; }
+  html[data-page="powers-roots"] #root .pwb-n { min-width: 1.8em; text-align: center; font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
+  html[data-page="powers-roots"] #root .pwb-check:disabled { opacity: .5; cursor: default; }
+  @media (max-width: 360px) {
+    html[data-page="powers-roots"] #root .pwb-row { gap: 2px; }
+    html[data-page="powers-roots"] #root .pwb-n { min-width: 1.5em; }
+  }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .pwb-pm { transition: none; } }
+}
