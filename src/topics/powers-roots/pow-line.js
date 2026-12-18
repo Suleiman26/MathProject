@@ -71,11 +71,20 @@ export const TEXT = {
 export const question = () => 'מקמו על הציר את חמש החזקות של [[2]]';
 
 /** a chip with exponent e dropped on (where, i) → { ok, msg } | { trap, msg } */
-export function check(e, where, i) {
+export function check(e, where, i, before = 0) {
   const v = val(e);
   const p = placeVal(where, i);
   if (same(v, p)) return { ok: true, msg: `נכון: [[${worked(e)}]]` };
   const P = fmt(p);
+  // the first wrong drop of a chip: a hint without the value (the worked value would give the place away)
+  if (!before) {
+    if (e < 0 && p.n === 0) return { trap: 'zero', msg: 'חזקה של 2 אף פעם לא מגיעה ל-0: היא קטנה מ-1 אבל גדולה מ-0. חפשו בקטע המוגדל.' };
+    if (e < 0) return { trap: where === 'm' ? (p.n === 2 ** -e ? 'flip' : 'big') : 'frac', msg: `[[${pw(e)}]] אינו [[${P}]]: המינוס במעריך הופך את החזקה לשבר, [[1]] חלקי חזקה של [[2]]. חפשו בקטע המוגדל.` };
+    if (e === 0 && p.n === 0) return { trap: 'zero0', msg: 'חזקה עם מעריך 0 אינה שווה 0.' };
+    if (where === 'm' && e >= 2 && i === 2 * e) return { trap: 'twice', msg: `[[${pw(e)}]] אינו [[2 · ${e}]]: המעריך אומר כמה פעמים כופלים את 2 בעצמו.` };
+    if (where === 'm' && e >= 1 && i === e) return { trap: 'exp', msg: 'המעריך אומר כמה פעמים כופלים את 2, לא איפה המספר על הציר.' };
+    return { trap: 'other', msg: `[[${pw(e)}]] אינו [[${P}]]: המעריך אומר כמה פעמים כופלים את 2.` };
+  }
   if (e < 0) {
     if (p.n === 0) return { trap: 'zero', msg: `[[${worked(e)}]], קטן מ-1 אבל גדול מ-0. חזקה של 2 אף פעם לא מגיעה ל-0.` };
     if (where === 'm' && p.n === 2 ** -e) return { trap: 'flip', msg: `[[${pw(e)}]] אינו [[${P}]]: המינוס במעריך הופך את החזקה לשבר, [[${worked(e)}]]. חפשו אותו בקטע המוגדל.` };

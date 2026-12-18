@@ -116,6 +116,8 @@ export function check2(rows, vals) {
   let msg;
   if (BigInt(C) * BigInt(C) * BigInt(R) !== BigInt(it.c * it.c * it.R)) {
     msg = `[[${sp(`(${mine})^2 = ${BigInt(C) * BigInt(C) * BigInt(R)}`)}]], אבל [[${sp(`(${it.disp})^2 = ${it.c * it.c * it.R}`)}]].`;
+  } else if (C === it.c && R === it.R) {
+    msg = `עוד לא פישטתם: [[${R}]] מתחלק ב-[[${big(R)}]]`;
   } else {
     msg = `[[${sp(mine)}]] שווה ל-[[${sp(it.disp)}]], אבל אפשר להמשיך: [[${R}]] מתחלק ב-[[${big(R)}]].`;
   }
@@ -127,5 +129,5 @@ export const answerLine = (it) => sp(`${it.disp} = ${dispOf(it.C, it.r)}`);
 export function lesson(items) {
   const it = items.find((x) => !x.simple);
   const steps = `${it.disp} = ${it.c > 1 ? `${it.c} · ` : ''}√${it.k * it.k} · √${it.r} = ${dispOf(it.C, it.r)}`;
-  return `מפושט עד הסוף: במספר שבשורש לא נשאר ריבוע, חוץ מ-1. מוציאים את הריבוע הגדול ביותר: [[${sp(steps)}]]`;
+  return `מפושט עד הסוף: במספר שבשורש לא נשאר מחלק שהוא ריבוע, חוץ מ-1. מוציאים את הריבוע הגדול ביותר: [[${sp(steps)}]]`;
 }

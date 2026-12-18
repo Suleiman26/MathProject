@@ -32,3 +32,10 @@ test('deck: every kind about a fifth, no item twice within 10', () => {
   for (let i = 0; i < N; i++) { const { it } = d(); k[it.kind] = (k[it.kind] || 0) + 1; assert.ok(!last.includes(it)); last.push(it); if (last.length > 10) last.shift(); }
   for (const x of KINDS) assert.ok(Math.abs(k[x] / N - 0.2) < 0.03, x);
 });
+
+test('review fix: (−a)⁰ read as −1 gets its own message on every N card', () => {
+  for (const it of ITEMS.filter((x) => x.kind === 'N')) {
+    assert.ok(![it.val, it.zero, it.base].includes(it.neg1));
+    const m = check(it, [String(it.neg1)]).msg; assert.match(m, /לא \[\[-1\]\]/); cleanText(assert, m);
+  }
+});

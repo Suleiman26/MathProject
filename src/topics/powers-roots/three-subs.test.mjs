@@ -1,13 +1,12 @@
 // node --test src/topics/powers-roots/three-subs.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FRACS, row, power, solvedLine, valueText, whole, check, rowMsg, lesson, makeDeck } from './three-subs.js';
+import { row, power, solvedLine, valueText, whole, check, rowMsg, lesson, makeDeck } from './three-subs.js';
 import { evaluate, eqQ, toQ, cleanText, seeded } from './pow-eval.mjs';
 
 const ALL = [];
 for (let n = 1; n <= 3; n++) {
   for (let k = 2; k <= 9; k++) { ALL.push(row('W', n, k)); ALL.push(row('N', n, k)); }
-  for (const f of FRACS) if (f[1] ** n <= 125) ALL.push(row('F', n, f));
 }
 const Qv = (rw) => evaluate(valueText(rw), {});
 test('every row: the SHOWN power, each solved piece and the value text equal x^(-n) at the shown x (exact BigInt)', () => {
@@ -32,22 +31,41 @@ test('right values ok (equal fractions, minus below); wrong rows counted, named,
       const r = rowMsg(rw, 'x', x, y); assert.ok(r.msg && r.msg.startsWith('בשורה של')); cleanText(assert, r.msg);
     }
   }
-  assert.ok(check([row('F', 2, [2, 3])], 'x', ['9', '0']).note);
+  assert.ok(check([row('W', 2, 3)], 'x', ['1', '0']).note);
   assert.ok(check([row('W', 2, 5)], 'x', ['']).empty);
 });
-test('deck: three different kinds per card; "makes it small" / "makes it negative" never solve a card; n shares; values in range', () => {
+test('deck: two kinds per card (the math partner\'s note: a positive and a negative); "makes it small" / "makes it negative" never solve a card; n shares; values in range', () => {
   const d = makeDeck(seeded(12)); const N = 4000; const ns = { 1: 0, 2: 0, 3: 0 }; let negVal = 0;
   for (let i = 0; i < N; i++) {
     const c = d(); ns[c.n]++;
-    assert.deepEqual(c.rows.map((r) => r.kind).sort(), ['F', 'N', 'W']);
+    assert.deepEqual(c.rows.map((r) => r.kind).sort(), ['N', 'W']);
     // look rules: "a negative exponent makes it small" (the fraction only raised, never flipped) and "makes it negative"
-    const small = c.rows.flatMap((r) => { const x = evaluate(r.x, {}); const ax = x.n < 0n ? -x.n : x.n; const v = r.kind === 'F' ? [ax ** BigInt(c.n), x.d ** BigInt(c.n)] : [1n, ax ** BigInt(c.n)]; return whole(r) ? [String(v[0])] : v.map(String); });
+    const small = c.rows.flatMap((r) => { const x = evaluate(r.x, {}); const ax = x.n < 0n ? -x.n : x.n; const v = [1n, ax ** BigInt(c.n)]; return whole(r) ? [String(v[0])] : v.map(String); });
     const negs = c.rows.flatMap((r) => (whole(r) ? [String(-r.num)] : [String(-r.num), String(r.den)]));
-    assert.ok(!check(c.rows, c.v, small).ok);
+    // with two rows (positive, negative) "1 over |x|^n" is right when n is even: (−3)^{−2} = 1/9 is true math, not a cue
+    if (c.n % 2) assert.ok(!check(c.rows, c.v, small).ok); else assert.ok(check(c.rows, c.v, small).ok);
     assert.ok(!check(c.rows, c.v, negs).ok);
     for (const r of c.rows) { assert.ok(Math.abs(r.num) <= 125 && r.den <= 729); if (r.num < 0) negVal++; }
     cleanText(assert, c.steps[0].ask); cleanText(assert, c.lesson);
   }
   assert.ok(Math.abs(ns[2] / N - 0.5) < 0.03 && Math.abs(ns[3] / N - 0.3) < 0.03, JSON.stringify(ns));
   console.log(`three-subs: n shares ${JSON.stringify(ns)}, negative values on ${(negVal / N).toFixed(3)} of cards`);
+});
+
+test('review fix: with n = 1 no first message shows the value; every row is two boxes; ask ends without a full stop', () => {
+  for (let k = 2; k <= 9; k++) for (const kind of ['W', 'N']) {
+    const rw = row(kind, 1, k);
+    for (const [x, y] of [[-rw.num, rw.den], [k, 1], [rw.num + 1, rw.den], [1, 10], [3, 7]]) {
+      if (x * rw.den === rw.num * y) continue;
+      const m = rowMsg(rw, 'x', x, y).msg; cleanText(assert, m);
+      assert.ok(!m.includes(`{1|${k}}`) && !m.includes(`{1|-${k}}`) && !m.includes(`{1|(-${k})}`), m);
+    }
+  }
+  assert.ok(lesson('x', 1).includes('{1|x}') && !lesson('x', 1).includes('x^1'));
+  const d = makeDeck(seeded(5));
+  for (let i = 0; i < 300; i++) {
+    const c = d();
+    assert.equal(c.rows.length, 2); assert.ok(c.rows.some((r) => r.k > 0 && r.kind === 'W') && c.rows.some((r) => r.kind === 'N'));
+    assert.ok(c.steps[0].rows.every((rw) => rw[1].t === 'frac')); assert.ok(!/\]\]\.$/.test(c.steps[0].ask));
+  }
 });

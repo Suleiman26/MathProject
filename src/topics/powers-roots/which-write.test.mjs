@@ -39,3 +39,13 @@ test('look rules stay near chance: none of them right on more than half the card
   assert.ok(Math.abs(pos0 / N - 0.25) < 0.03);
   console.log(`which-write: ${Object.entries(hit).map(([k, n]) => `${k} ${(n / N).toFixed(3)}`).join(', ')}`);
 });
+
+test('review fix: N3 "top" names the letter that stayed on top; N4 "drop" and N5 "flip" get the right diagnosis', () => {
+  for (const it of ITEMS) for (const L of PAIRS) {
+    const [v, w] = L; const o = options(it, L);
+    if (it.form === 'N3') { const m = why(it, L, 'top'); assert.ok(m.includes(`ל-[[${v}]]`) && m.includes(`${v}^${it.a}`), m); }
+    if (it.form === 'N4') { const m = why(it, L, 'drop'); assert.ok(/נשארת במכנה/.test(m) && !/למחוק את המינוס/.test(m), m); }
+    if (it.form === 'N5') { const m = why(it, L, 'flip'); assert.ok(/למחוק את המינוס/.test(m) && m.includes(`${v}^${it.a}`), m); }
+    for (const k of Object.keys(o)) if (k !== 'R') cleanText(assert, why(it, L, k));
+  }
+});

@@ -2,12 +2,12 @@
    Two steps: simplify an expression with a zero power to v^e (type e), then put v = c and compute (type c^e).
    Pure logic, no React. Screen: ./PowSteps.jsx (via ./ZeroSub.jsx). Tests: node --test src/topics/powers-roots/zero-sub.test.mjs
    Forms: Z1 v^a · v^0 ÷ v^b · Z2 (v^z)^0 · v^a ÷ v^b · Z3 v^a · k^0 ÷ v^b · Z4 (kv)^0 · v^a ÷ v^b.
-   e = a − b: 0 (10%), 1 (15%), 2 (40%), 3 (35%); b 2–5; c 2–5 with c^e ≤ 125, never c = e = 2 (c · e = c^e). */
+   e = a − b: 0 (10%), 1 (5%), 2 (45%), 3 (40%); b 2–5; c 2–5 with c^e ≤ 125, never c = e = 2 (c · e = c^e). */
 import { ri, pw, sp, readAll, deckOf, weighted, BASE_TEXT, countLine } from './pow-typed.js';
 
 export const LETTERS = ['x', 'y', 'a', 'b', 'm', 'n', 't'];
 export const FORMS = ['Z1', 'Z2', 'Z3', 'Z4'];
-export const E_SHARE = [[0, 10], [1, 15], [2, 40], [3, 35]];
+export const E_SHARE = [[0, 10], [1, 5], [2, 45], [3, 40]]; // e = 1 rare: there step 2 is "x = 3" copied
 
 function buildItems() {
   const out = [];

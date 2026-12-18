@@ -49,3 +49,9 @@ test('look shortcuts stay near chance over 6000 cards: bigger exponent, bigger b
   assert.ok(Math.abs(eq / N - 0.16) < 0.03, `eq ${eq / N}`);
   console.log(`bigger-power shortcuts: exp ${(ex / N).toFixed(3)} base ${(bs / N).toFixed(3)} left ${(left / N).toFixed(3)} equal ${(eq / N).toFixed(3)} items ${ITEMS.length}`);
 });
+
+test('review fix: most cards rewrite BOTH powers (p, q ≥ 2); step 2 never says "tap the bigger" (equal cards exist)', () => {
+  const d = makeDeck(seeded(21)); const N = 4000; let both = 0;
+  for (let i = 0; i < N; i++) { const c = d(); if (c.it.p > 1 && c.it.q > 1) both++; assert.ok(!/לחצו על הגדולה/.test(c.steps[1].ask)); }
+  assert.ok(both / N > 0.6, String(both / N));
+});

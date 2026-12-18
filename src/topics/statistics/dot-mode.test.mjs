@@ -61,3 +61,11 @@ test('deck: never the same story twice in a row', () => {
   const d = makeDeck(seeded(3)); let last = '';
   for (let t = 0; t < 200; t++) { const it = d(); assert.notEqual(it.st.key, last); last = it.st.key; }
 });
+
+test('review fix: boundary messages never say "the dots above k" (reads as "greater than k")', () => {
+  const r = seeded(31);
+  for (let t = 0; t < 3000; t++) {
+    const it = make(r);
+    for (let v = 0; v <= it.n; v++) { const m = msg2(it, v); assert.ok(!/שמעל|שמעליו/.test(m), m); assert.ok(!/undefined/.test(m), m); }
+  }
+});

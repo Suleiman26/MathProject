@@ -58,8 +58,13 @@ export function why(it, L, key) {
   const { a, b } = it;
   const negV = `[[${sp(`${v}^{-${a}}`)}]]`;
   if (key === 'neg') return 'מעריך שלילי לא הופך את הביטוי לשלילי. הוא מעביר את החזקה לצד השני של קו השבר.';
+  // N4 "drop" = x³y² on top: x³ moved up right, but y² (positive, already below) moved up too
+  if (key === 'drop' && it.form === 'N4') return `רק ${negV} עולה למונה, כי רק לה יש מעריך שלילי. [[${sp(P(w, b))}]] נשארת במכנה.`;
   if (key === 'drop') return 'לא מספיק למחוק את המינוס: מעריך שלילי מעביר את החזקה לצד השני של קו השבר, ושם המעריך שלה חיובי.';
-  if (key === 'top') return `גם ל-[[${w}]] יש מעריך שלילי, ולכן גם [[${sp(P(w, b))}]] יורדת למכנה.`;
+  // N3 "top" = x³ over y²: the letter that wrongly stayed on top is v
+  if (key === 'top') return `גם ל-[[${v}]] יש מעריך שלילי, ולכן גם [[${sp(P(v, a))}]] יורדת למכנה.`;
+  // N5 "flip" = y² over x³: here the minus was only erased (x did not move)
+  if (key === 'flip' && it.form === 'N5') return `לא מספיק למחוק את המינוס: מעריך שלילי מעביר את החזקה לצד השני של קו השבר, ולכן [[${sp(P(v, a))}]] עולה למונה.`;
   const neg = it.form === 'N2' ? `[[${sp(`${w}^{-${b}}`)}]]` : negV;
   const stay = it.form === 'N2' ? `[[${sp(P(v, a))}]]` : `[[${sp(P(w, b))}]]`;
   const where = it.form === 'N4' ? 'במכנה' : it.form === 'N5' ? 'במונה' : 'במונה';

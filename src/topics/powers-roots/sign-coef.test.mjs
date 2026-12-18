@@ -39,3 +39,10 @@ test('no one-feature sign rule wins far above chance (≤ 62% over the deck)', (
   for (const [k, h] of Object.entries(hit)) assert.ok(h / N <= 0.62, `${k} ${(h / N).toFixed(3)}`);
   assert.ok(Math.abs(neg / N - 0.57) < 0.03, String(neg / N));
 });
+
+test('review fix: the lesson never says the outer minus "stays" on a card where the result is plus', () => {
+  for (const it of ITEMS) {
+    const l = lesson(it); cleanText(assert, l);
+    if (it.c > 0 && KINDS[it.kind].outside) assert.ok(!/נשאר בסוף/.test(l), JSON.stringify(it));
+  }
+});

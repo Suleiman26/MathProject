@@ -93,3 +93,12 @@ test('deck: kinds one quarter each (±3%), no item twice within 10 of its kind',
   }
   for (const k of KINDS) assert.ok(Math.abs(n[k] / N - 0.25) < 0.03, `${k} ${n[k]}`);
 });
+
+test('review fix: 5–6 digit whole answers are read (√40000 typed 20000 is a counted mistake, not "type a whole number")', () => {
+  for (const it of items('ROUND').filter((x) => x.r >= 200)) {
+    const r = check(it, [String(it.r * it.r / 2)]); assert.ok(r.msg && !r.note, JSON.stringify(r)); assert.ok(r.msg.includes(`${it.r * it.r / 2}`));
+  }
+  const fr = items('FR')[0];
+  assert.ok(check(fr, ['-2', '-3']).note, 'both minus: a note'); assert.ok(!check(fr, ['-2', '-3']).msg);
+  assert.ok(items('DEC').every((x) => x.r !== '0.45') && /0\.45/.test(TEXT.dec));
+});

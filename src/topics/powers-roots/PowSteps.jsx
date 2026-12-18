@@ -46,7 +46,7 @@ function Glued({ text }) {
   for (let i = 0; i < seg.length; i++) {
     const s = seg[i];
     if (!s.startsWith('[[')) { out.push(s); continue; }
-    const before = /(?:^|\s)((?:ו-|ב-|ל-|מ-|כ-|\()?)$/.exec(out.length ? out[out.length - 1] : '');
+    const before = /(?:^|\s)((?:ו-|ב-|ל-|מ-|כ-|ש-|ה-|\()?)$/.exec(out.length ? out[out.length - 1] : '');
     const pre = before ? before[1] : '';
     if (pre) out[out.length - 1] = out[out.length - 1].slice(0, -pre.length);
     const after = /^[,.:;?)]+/.exec(seg[i + 1] || '');
@@ -120,10 +120,14 @@ export default function PowSteps({ mod, id, Fig }) {
     window.addEventListener('click', guard, true);
     return () => window.removeEventListener('click', guard, true);
   }, []);
+  // a message: into view above the open site keypad (review 2026-12-18: the red box could stay half under it).
+  // A second pass after the keypad has settled (it opens / grows its page padding in the same moments); bringUp is
+  // idempotent, so it only scrolls when the message still ends under the keypad. The rows stay in view (keep).
   useEffect(() => {
     if (!msg) return undefined;
     const t = setTimeout(() => bringUp(msgRef.current, rows.current), 160);
-    return () => clearTimeout(t);
+    const t2 = setTimeout(() => { if (kpOpen()) bringUp(msgRef.current, rows.current); }, 480);
+    return () => { clearTimeout(t); clearTimeout(t2); };
   }, [msg]);
   // a step closed: the next step (or the end) comes into view, the exercise kept under the top bar
   useEffect(() => {

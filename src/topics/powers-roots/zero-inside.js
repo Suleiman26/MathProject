@@ -29,9 +29,9 @@ function buildItems() {
   }
   for (let a = 2; a <= 9; a++) {
     const z = { kind: 'N', zb: `(-${a})` };
-    out.push({ ...z, q: `(-${a})^0 + ${a}^2`, mid: `1 + ${a * a}`, val: 1 + a * a, zero: a * a, base: -a + a * a });
-    out.push({ ...z, q: `${a}^2 + (-${a})^0`, mid: `${a * a} + 1`, val: 1 + a * a, zero: a * a, base: -a + a * a });
-    out.push({ ...z, q: `${a}^2 - (-${a})^0`, mid: `${a * a} - 1`, val: a * a - 1, zero: a * a, base: a * a + a });
+    out.push({ ...z, q: `(-${a})^0 + ${a}^2`, mid: `1 + ${a * a}`, val: 1 + a * a, zero: a * a, base: -a + a * a, neg1: a * a - 1 });
+    out.push({ ...z, q: `${a}^2 + (-${a})^0`, mid: `${a * a} + 1`, val: 1 + a * a, zero: a * a, base: -a + a * a, neg1: a * a - 1 });
+    out.push({ ...z, q: `${a}^2 - (-${a})^0`, mid: `${a * a} - 1`, val: a * a - 1, zero: a * a, base: a * a + a, neg1: a * a + 1 });
   }
   return out;
 }
@@ -52,6 +52,8 @@ export function check(it, vals) {
   const z = `[[${sp(`${it.zb}^0 = 1`)}]]`;
   if (x === it.zero) return { msg: `${z}, לא 0. כך יוצא [[${sp(`${it.q} = ${it.mid}`)}]]` };
   if (x === it.base) return { msg: `${z}, לא [[${it.zb}]]. כך יוצא [[${sp(`${it.q} = ${it.mid}`)}]]` };
+  // kind N's own trap: (−3)⁰ read as −1
+  if (it.neg1 !== undefined && x === it.neg1) return { msg: `${z}, לא [[-1]]: גם מספר שלילי בחזקת 0 שווה 1` };
   return { msg: `חשבו קודם כל חזקה (וזכרו ש-${z}), ואז לפי סדר הפעולות: [[${sp(`${it.q} = ${it.mid}`)}]]` };
 }
 

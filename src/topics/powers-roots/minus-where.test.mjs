@@ -41,3 +41,11 @@ test('cards: F1, F2, F3 + F4 or F5, a right check per step; look rules near half
   assert.ok(r2 / steps < 0.56, String(r2 / steps)); assert.ok(r3 / steps < 0.45, String(r3 / steps));
   console.log(`minus-where: random ${(rnd / steps).toFixed(3)}, "any minus negative" ${(r2 / steps).toFixed(3)}, "ignore exponent minus" ${(r3 / steps).toFixed(3)}`);
 });
+
+test('review fix: on (−a)^{−n} the sign message names the exponent as it is on screen, −n', () => {
+  let seen = 0;
+  for (const n of [2, 3]) for (const key of ['P', 'NP', 'S', 'NS']) {
+    const m = why('F3', 2, n, key); if (/המעריך \[\[/.test(m)) { seen++; assert.ok(m.includes(`המעריך [[-${n}]]`), m); }
+  }
+  assert.ok(seen >= 2);
+});

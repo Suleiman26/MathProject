@@ -44,7 +44,7 @@ export function checkPow(it, v, vals) {
   if (!r.nums) return r;
   const [e] = r.nums;
   if (e === powE(it)) return { ok: true };
-  const once = `[[${sp(powQ(it, v))}]] הוא [[${sp(pw(v, it.m))}]] כפול עצמו [[${it.n}]] פעמים`;
+  const once = `[[${sp(powQ(it, v))}]] הוא מכפלה של [[${it.n}]] גורמים [[${sp(pw(v, it.m))}]]`;
   if (e === it.m + it.n) return { msg: `כאן יש חזקה של חזקה: ${once}, ולכן כופלים את המעריכים.` };
   return { msg: `בדקו שוב: ${once}.` };
 }

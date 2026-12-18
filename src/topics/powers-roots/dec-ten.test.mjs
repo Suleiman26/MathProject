@@ -41,3 +41,12 @@ test('deck: a quarter of the steps have a non-negative exponent; the two steps d
   assert.ok(Math.abs(pos / (2 * N) - 0.25) < 0.03, String(pos / (2 * N)));
   console.log(`dec-ten: non-negative exponent on ${(pos / (2 * N)).toFixed(3)} of the steps`);
 });
+
+test('review fix: a wrong exponent never prints the answer on the first try; the note example is never an answer', () => {
+  for (let e = -6; e <= 6; e++) for (let x = -8; x <= 8; x++) {
+    if (x === e) continue;
+    const m = checkX(e, [String(x)]).msg; if (!m) continue;
+    if (e > 0) { assert.ok(!m.includes(`10^{${e}}`) && !m.includes(`10^${e}`), m); assert.ok(!/ואחריו 1 אפסים/.test(m), m); }
+  }
+  const nv = checkV(2, ['1/100']); assert.ok(nv.note && !/0\.01|100/.test(nv.note), JSON.stringify(nv));
+});

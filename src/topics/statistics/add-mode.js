@@ -49,7 +49,7 @@ export function make(r = Math.random, key = 'm1') {
     if (shown.every((v, i) => i === 0 || shown[i - 1] <= v)) continue;
     const ans = a - b + 1;
     const o = pick(r, ['M', 'both', 'T']);
-    const k = o === 'M' ? ans - 2 : o === 'both' ? ans - 1 : ans + (r() < 0.5 ? 0 : 1);
+    const k = o === 'M' ? ans - 2 : o === 'both' ? ans - 1 : ans + (r() < 0.5 ? 1 : 2); // T: always MORE than the least, so step 2 really asks about another number
     return { key, story: pick(r, STORIES), list: shown, M, T, a, b, ans, k, outcome: o };
   }
   throw new Error('no exercise');
@@ -78,9 +78,10 @@ export function msgFor(it, v) {
   const x = v.d === 1 ? v.n : null;
   const has = b ? `${N(T)} כבר מופיע ${times(b)}` : `${N(T)} עוד לא מופיע ברשימה`;
   if (x === ans - 1) return `אחרי ${times(x)} ${N(T)} יופיע ${times(a)}, בדיוק כמו ${N(M)}. אז יש שני שכיחים, ${N(M)} ו-${N(T)}. צריך עוד פעם אחת.`;
-  if (x !== null && x > ans) return `גם כך ${N(T)} יהיה השכיח היחיד, אבל אפשר פחות. ${has}, ו-${N(M)} מופיע ${times(a)}.`;
   if (b && x === a + 1) return `לא מתחילים מאפס: ${has}. כמה פעמים חסרות לו כדי לעבור את ${N(M)}?`;
   if (x === a && b) return `לא מתחילים מאפס: ${has}. ספרו כמה פעמים מופיע ${N(M)}, ו-${N(T)} צריך להופיע יותר.`;
+  if (x !== null && x > ans) return `גם כך ${N(T)} יהיה השכיח היחיד, אבל אפשר פחות. ${has}, ו-${N(M)} מופיע ${times(a)}.`;
+  if (x === 0 && !b) return `לא מספיק. ${N(M)} מופיע ${times(a)}, ו-${N(T)} עדיין לא יופיע בכלל. ספרו שוב.`;
   if (x !== null && x >= 0 && x < ans - 1) return `לא מספיק. ${N(M)} מופיע ${times(a)}, ו-${N(T)} יופיע רק ${times(b + x)}. ספרו שוב.`;
   return `ספרו כמה פעמים מופיע כל מספר. השכיח היחיד מופיע יותר פעמים מכל מספר אחר.`;
 }

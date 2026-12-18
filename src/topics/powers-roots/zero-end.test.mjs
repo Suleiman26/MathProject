@@ -38,3 +38,15 @@ test('deck: e = 0 on ~40% (the best constant guess), each other e ~20%, no item 
   assert.ok(Math.abs(by[0] / N - 0.4) < 0.03 && by.slice(1).every((n) => Math.abs(n / N - 0.2) < 0.03), by.join(','));
   console.log(`zero-end: e shares ${by.map((n) => (n / N).toFixed(3)).join(' / ')}`);
 });
+
+test('review fix: e = 0 — the first wrong value does not print the answer 1; the second does; e = 1 cards have no copy step', () => {
+  for (const it of ITEMS.filter((x) => x.e === 0)) for (const c of [2, 5, 7]) {
+    const m0 = check2(it, 'x', c, [String(c)], 0).msg; assert.ok(!m0.includes('[[1]]') && !/שווה 1/.test(m0), m0); cleanText(assert, m0);
+    assert.ok(check2(it, 'x', c, [String(c)], 1).msg.includes('[[1]]'));
+  }
+  const d = makeDeck(seeded(8));
+  for (let i = 0; i < 400; i++) {
+    const card = d(); assert.equal(card.steps.length, card.it.e === 1 ? 1 : 2);
+    if (card.it.e === 0) { const s2 = card.steps[1]; const a = s2.check([String(card.c)]).msg, b = s2.check([String(card.c)]).msg; assert.ok(!a.includes('[[1]]') && b.includes('[[1]]')); }
+  }
+});

@@ -1,7 +1,7 @@
 /* qtypes st-2-3-f "נתון אחד מושך": node --test src/topics/statistics/one-pull.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { make, makeDeck, dec, meanOf, msg1, msg2, check2, head, goalLine, solved1, solved2, ask2, MAX } from './one-pull.js';
+import { make, makeDeck, dec, meanOf, msg1, msg2, check2, head, goalLine, solved1, solved2, ask2, MAX, plotMax } from './one-pull.js';
 
 const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
 /* independent: the mean in thousandths, by whole-number arithmetic only (n divides 1000·sum for n = 4, 5, 8) */
@@ -54,4 +54,14 @@ test('anti-guessing: "type 1", "type the rise : 5", "type the rise"', () => {
 test('deck: never the same (n, answer) twice in a row', () => {
   const d = makeDeck(seeded(3)); let last = null;
   for (let t = 0; t < 200; t++) { const it = d(); if (last) assert.ok(it.n !== last.n || it.d.n * last.d.d !== last.d.n * it.d.d); last = it; }
+});
+
+test('review fix: the chart is scaled to the card (both answers and the target fit; never the whole 0–60 for small cards)', () => {
+  const r = seeded(13); let small = 0; const T = 3000;
+  for (let t = 0; t < T; t++) {
+    const it = make(r); const P = plotMax(it);
+    assert.ok(P <= MAX && P % 10 === 0 && it.x + it.R <= P && 2 * it.T <= P && Math.max(...it.fixed) <= P);
+    if (P < MAX) small++;
+  }
+  assert.ok(small / T > 0.3, `scaled cards ${small}`);
 });

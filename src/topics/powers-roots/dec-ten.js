@@ -37,7 +37,7 @@ export function solvedV(e) {
 const digits = (k) => (k === 1 ? 'ספרה אחת' : `${k} ספרות`);
 
 export const NOTE_X = 'כתבו בתיבה מספר שלם: המעריך (עם הסימן, אם צריך).';
-export const NOTE_V = 'כתבו בתיבה מספר, למשל 0.01 או 100.';
+export const NOTE_V = 'כתבו בתיבה מספר עשרוני, לא שבר (למשל 0.5 או 20).'; // examples that are never an answer
 
 /** step X: the exponent of `decOf(e) = 10^□` */
 export function checkX(e, vals) {
@@ -49,7 +49,7 @@ export function checkX(e, vals) {
   if (e === 0) return { msg: `[[${sp('10^0 = 1')}]]: כל מספר (חוץ מ-0) בחזקת 0 שווה 1.` };
   if (e > 0) {
     if (x === -e) return { msg: `[[${D}]] גדול מ-1, ולכן המעריך חיובי: 1 ואחריו ${e === 1 ? 'אפס אחד' : `${e} אפסים`}.` };
-    return { msg: `[[${sp(`10^{${e}}`)}]] הוא 1 ואחריו ${e} אפסים. כמה אפסים יש ב-[[${D}]]?` };
+    return { msg: `[[${sp(`10^{k}`)}]] הוא 1 ואחריו k אפסים. כמה אפסים יש ב-[[${D}]]?` }; // the rule with a letter: e itself is the answer
   }
   if (x === -e) return { msg: `[[${D}]] קטן מ-1, ולכן המעריך שלילי.` };
   if (x === e + 1 && e < -1) return { msg: `סופרים את כל הספרות אחרי הנקודה, כולל ה-1: ב-[[${D}]] יש ${digits(-e)} אחרי הנקודה.` };

@@ -67,7 +67,7 @@ export const TEXT = {
   label1: 'מה הטווח בכל קבוצה?', // fixed: names the stats rows
   label2: 'איפה הציונים קרובים יותר?',
 };
-export const story = (it) => `הציונים במבחן בשתי קבוצות. בשתיהן הממוצע ${N(it.m)}.`;
+export const story = (it) => `הציונים במבחן בשתי ${it.names[0].startsWith('כיתה') ? 'כיתות' : 'קבוצות'}. בשתיהן הממוצע ${N(it.m)}`;
 export const rows = (it) => it.names.map((nm) => ({ name: nm }));
 
 /** the message for a wrong range v ({ n, d }) of group g */

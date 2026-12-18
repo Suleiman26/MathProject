@@ -53,7 +53,7 @@ export function check(it, L, vals) {
 export const TEXT = {
   ...BASE_TEXT,
   title: 'שתי אותיות ומעריך סמוי',
-  intro: 'חלקו את הביטויים. לאות בלי מעריך יש מעריך 1. כתבו את המעריך של כל אות.',
+  intro: 'חלקו את הביטויים וכתבו את המעריך של כל אות.', // the "^1" point is met in the message and the lesson, not given away here
   label: 'פשטו את המנה',
 };
 export { countLine };

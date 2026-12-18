@@ -44,3 +44,19 @@ test('deck: values > 1 on 55–70% (not always), negative values ≈ 10%, no ite
   assert.ok(big / N > 0.55 && big / N < 0.7, String(big / N)); assert.ok(Math.abs(negs / N - 0.1) < 0.025, String(negs / N));
   console.log(`frac-neg: value > 1 on ${(big / N).toFixed(3)}, negative ${(negs / N).toFixed(3)}`);
 });
+
+test('review fix: "flipped but not raised" gets its own diagnosis (never "b^n is not b · n"); always two boxes', () => {
+  for (const it of ITEMS) {
+    const { a, b, n } = it;
+    if (n > 1) {
+      const m = check(it, [String(b), String(a)]).msg;
+      assert.match(m, /הפכתם את השבר, ועכשיו מעלים בחזקה/, JSON.stringify(it)); assert.ok(!/ לא \[\[/.test(m), m); cleanText(assert, m);
+    }
+    if (whole(it)) { assert.ok(check(it, [String(it.num), '1']).ok); assert.ok(check(it, [String(it.num), '']).ok); }
+    else { const r = check(it, [String(it.num), '']); assert.ok(r.msg && !r.ok, JSON.stringify(r)); } // a whole number on a fraction card: counted
+    cleanText(assert, lesson(it));
+    if (it.kind === 'N') assert.ok(!/לא הופך את התוצאה לשלילית/.test(lesson(it)));
+  }
+  const d = makeDeck(seeded(3));
+  for (let i = 0; i < 300; i++) assert.equal(d().steps[0].row[1].t, 'frac');
+});

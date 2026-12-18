@@ -21,6 +21,9 @@ export function dec(a) {
   const i = Math.floor(t / 1000), f = String(t % 1000).padStart(3, '0').replace(/0+$/, '');
   return (x.n < 0 ? '-' : '') + i + (f ? `.${f}` : '');
 }
+/** the chart's top for one card: about max(x + R, 2·T), rounded up to 10, never above the slider's MAX (the plot
+    used to be 0–60 always, so small values sat in its bottom 15%); a slider value above it is drawn clipped */
+export const plotMax = (it) => Math.min(MAX, Math.ceil(Math.max(it.x + it.R, 2 * it.T, ...it.fixed) / 10) * 10);
 export const meanOf = (fixed, x) => q(fixed.reduce((s, v) => s + v, 0) + x, fixed.length + 1);
 
 /** one exercise: { key, n, fixed, T, x, R, d (q), x0 (the slider at the start) } */

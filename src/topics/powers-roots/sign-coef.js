@@ -47,7 +47,12 @@ export function solvedLine(it, v) {
   const inside = mono(K.inside && K.odd ? -it.K : it.K, v, it.e);
   return `${question(it, v)} = -(${inside}) = ${res}`;
 }
-export const lesson = () => 'מינוס בתוך הסוגריים מקבל את המעריך: במעריך זוגי יוצא פלוס, במעריך אי-זוגי המינוס נשאר. מינוס מחוץ לסוגריים לא מקבל את המעריך, והוא נשאר בסוף.';
+const LESSON_IN = 'מינוס בתוך הסוגריים מקבל את המעריך: במעריך זוגי יוצא פלוס, במעריך אי-זוגי המינוס נשאר.';
+/** kinds D / E (minus inside AND outside): the outer minus flips what came out of the brackets ("stays at the end"
+    read as a contradiction next to −(−4b)³ = 64b³) */
+export const lesson = (it) => (it && KINDS[it.kind] && KINDS[it.kind].inside && KINDS[it.kind].outside
+  ? `${LESSON_IN} מינוס מחוץ לסוגריים לא מקבל את המעריך, והוא הופך את הסימן של מה שיצא מהסוגריים.`
+  : `${LESSON_IN} מינוס מחוץ לסוגריים לא מקבל את המעריך, והוא נשאר בסוף.`);
 
 export const NOTE = 'כתבו בכל תיבה מספר שלם: המקדם (עם הסימן) והמעריך.';
 

@@ -77,3 +77,10 @@ test('deck: the idea first, every card in a round, never again within 8', () => 
   for (let i = 0; i < ids.length; i++) for (let j = Math.max(0, i - 8); j < i; j++) assert.notEqual(ids[i], ids[j]);
   assert.equal(new Set(ids).size, CARDS.length);
 });
+
+test('review fix: never "הוא יש בו"; no written ^1 in the formula or the lesson', () => {
+  for (const it of CARDS) for (let a = EMIN; a <= EMAX; a++) for (let b = EMIN; b <= EMAX; b++) {
+    const r = check(it, a, b, 0); if (r.msg) { assert.ok(!/הוא יש בו/.test(r.msg), r.msg); assert.ok(!/\^1(?!\d)/.test(r.msg), r.msg); }
+    const l = lesson(it, a, b); assert.ok(!/\^1(?!\d)/.test(l), l); cleanText(assert, l);
+  }
+});

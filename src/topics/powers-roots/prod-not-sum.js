@@ -36,9 +36,12 @@ export function checkSides(it, e, vals) {
   const [x, y] = r.nums;
   if (x === e.lv && y === e.rv) return { ok: true };
   const [p, q, c] = inner(it, e);
-  if (x !== e.lv) return { msg: `באגף שמאל קודם מה שבסוגריים: [[${sp(`${p} ${e.op} ${q} = ${c}`)}]], ואז [[${sp(`${c}^${it.n}`)}]]` };
-  return { msg: `באגף ימין מחשבים כל חזקה לבד, [[${sp(`${p}^${it.n} = ${p ** it.n}`)}]] ו-[[${sp(`${q}^${it.n} = ${q ** it.n}`)}]], ואז ${VERB[e.op]}.` };
+  if (x !== e.lv) return { msg: `בשורה הראשונה קודם מה שבסוגריים: [[${sp(`${p} ${e.op} ${q} = ${c}`)}]], ואז [[${sp(`${c}^${it.n}`)}]]` };
+  return { msg: `בשורה השנייה מחשבים כל חזקה לבד, [[${sp(`${p}^${it.n} = ${p ** it.n}`)}]] ו-[[${sp(`${q}^${it.n} = ${q ** it.n}`)}]], ואז ${VERB[e.op]}.` };
 }
+/** the screen reader's words for a line: (2 · 3)^2 = 2^2 · 3^2 → "סוגריים 2 כפול 3, בחזקת 2 שווה …" */
+export const words = (t) => t.replace(/\(([^)]*)\)\^(\d)/g, 'סוגריים $1, בחזקת $2,').replace(/\^(\d)/g, ' בחזקת $1')
+  .replace(/·/g, 'כפול').replace(/\+/g, 'ועוד').replace(/ - /g, ' פחות ').replace(/=/g, 'שווה').replace(/,\s*שווה/g, ' שווה').replace(/\s+/g, ' ').trim();
 export function checkTruth(e, key) {
   if ((key === 'T') === isTrue(e)) return { ok: true };
   if (isTrue(e)) return { msg: `שני האגפים יצאו [[${e.lv}]], ולכן השוויון נכון.` };
@@ -95,7 +98,7 @@ export function makeDeck(r = Math.random) {
       key: `ps,${it.a},${it.b},${it.n},${it.other},${prodFirst},${r()}`,
       it, prodFirst, eqs,
       q: eqs.map((e) => `${e.L} = ${e.R}`),
-      qAria: eqs.map((e) => `${e.L} שווה ${e.R}`).join(', וגם '),
+      qAria: eqs.map((e) => words(`${e.L} = ${e.R}`)).join(', וגם '),
       lesson: lesson(it, it.other),
       steps,
     };

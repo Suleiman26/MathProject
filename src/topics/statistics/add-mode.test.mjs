@@ -39,7 +39,7 @@ test('wrong answers: the "two modes" trap and others get their own message; not 
   const it = make(seeded(3));
   const v = (x) => check(it, [String(x)]);
   assert.match(v(it.ans - 1).msgs[0], /שני שכיחים/);
-  assert.match(v(it.ans + 1).msgs[0], /אפשר פחות/);
+  assert.match(v(it.ans + 1).msgs[0], /אפשר פחות|לא מתחילים מאפס/); // a + 1 when b = 1: forgot the ones already there
   assert.equal(v(it.ans + 0.5).ok[0], false);
   assert.ok(check(it, ['abc']).note);
   assert.ok(check(it, ['']).empty);
@@ -63,4 +63,15 @@ test('anti-guessing: step 2 answers about a third each; "a − b" and "a" shortc
 test('deck: never the same pair twice in a row', () => {
   const d = makeDeck(seeded(5)); let last = '';
   for (let t = 0; t < 300; t++) { const it = d(); assert.notEqual(`${it.M}${it.T}`, last); last = `${it.M}${it.T}`; }
+});
+
+test('review fix: step 2 of a "T" card never repeats step 1 (k ≠ the least); every message can be reached', () => {
+  const r = seeded(77);
+  for (let t = 0; t < 3000; t++) { const it = make(r); if (it.outcome === 'T') assert.ok(it.k > it.ans); }
+  let it; do it = make(r); while (it.b < 2);
+  assert.match(msgFor(it, { n: it.a, d: 1 }), /לא מתחילים מאפס/);
+  assert.match(msgFor(it, { n: it.a + 1, d: 1 }), /לא מתחילים מאפס/);
+  do it = make(r); while (it.b !== 0);
+  const z = msgFor(it, { n: 0, d: 1 });
+  assert.match(z, /עדיין לא יופיע בכלל/); assert.ok(!z.includes('[[0]]'));
 });

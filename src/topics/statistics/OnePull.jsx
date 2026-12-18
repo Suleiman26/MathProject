@@ -13,13 +13,14 @@ import '@/styles/qt-st-2-3-f.css';
 import StepRun, { RUN_TEXT } from './more-run';
 import { Glued, bringUp, now, AGAIN_MS } from './more-ui';
 import { M } from '../new/rich';
-import { makeDeck, TEXT, MAX, ORD, dec, meanOf, head, goalLine, msg1, solved1, ask2, ROWS, check2, solved2, lesson } from './one-pull';
+import { makeDeck, TEXT, MAX, plotMax, ORD, dec, meanOf, head, goalLine, msg1, solved1, ask2, ROWS, check2, solved2, lesson } from './one-pull';
 
 const pct = (a) => `${Math.max(0, Math.min(100, a * 100))}%`;
 
 function Chart({ it, x }) {
   const m = meanOf(it.fixed, x);
   const vals = [...it.fixed, x];
+  const P = plotMax(it);
   return (
     <div className="sop-chart">
       <div className="sop-legend" aria-live="polite">
@@ -28,10 +29,10 @@ function Chart({ it, x }) {
       </div>
       <div className="sop-plot" dir="ltr" style={{ '--sop-n': it.n }} aria-hidden="true">
         {vals.map((v, i) => (
-          <div key={i} className={`sop-bar${i === it.n - 1 ? ' is-move' : ''}`} style={{ height: pct(v / MAX) }} />
+          <div key={i} className={`sop-bar${i === it.n - 1 ? ' is-move' : ''}${v > P ? ' is-clip' : ''}`} style={{ height: pct(v / P) }} />
         ))}
-        <div className="sop-line is-goal" style={{ bottom: pct(it.T / MAX) }} />
-        <div className="sop-line is-mean" style={{ bottom: pct(m.n / m.d / MAX) }} />
+        <div className="sop-line is-goal" style={{ bottom: pct(it.T / P) }} />
+        <div className="sop-line is-mean" style={{ bottom: pct(m.n / m.d / P) }} />
       </div>
       <div className="sop-vals" dir="ltr" style={{ '--sop-n': it.n }} aria-hidden="true">
         {vals.map((v, i) => <span key={i} className={i === it.n - 1 ? 'is-move' : ''}><M s={String(v)} /></span>)}

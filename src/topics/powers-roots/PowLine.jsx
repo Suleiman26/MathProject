@@ -60,6 +60,7 @@ export default function PowLine() {
   const [done, setDone] = useState(false);
   const [count, setCount] = useState(0);
   const seq = useRef(0);
+  const miss = useRef({});                      // wrong drops per chip on this exercise: the value shows from the 2nd
   const press = useRef(null);                   // the pointer on a chip { e, x, y, id, moved }
   const noClick = useRef(false);
   const lastPut = useRef(-1e9);
@@ -95,7 +96,8 @@ export default function PowLine() {
   function put(e, where, i) {
     if (done || e === null || placed[e] !== undefined) return;
     lastPut.current = now();
-    const r = check(e, where, i);
+    const r = check(e, where, i, miss.current[e] || 0);
+    if (!r.ok) miss.current[e] = (miss.current[e] || 0) + 1;
     seq.current += 1;
     setSel(null);
     if (r.ok) {
@@ -158,6 +160,7 @@ export default function PowLine() {
     endAt.current = now();
     setIt(deck.current());
     setRound((c) => c + 1);
+    miss.current = {};
     setPlaced({}); setSel(null); setDrag(null); setMsg(null); setDone(false);
     setTimeout(() => toPanel(top.current), 80);
   }

@@ -65,3 +65,24 @@ test('deck: never the same story twice in a row', () => {
   const d = makeDeck(seeded(3)); let last = '';
   for (let t = 0; t < 200; t++) { const it = d(); assert.notEqual(it.st.key, last); last = it.st.key; }
 });
+
+test('review fix: a non-whole place shows "n : 2 = …" only when it is true; one word for the sorted list', () => {
+  const r = seeded(5);
+  let it; do it = make(r); while (it.n % 2 === 0);
+  const half = check2(it, [String(it.n / 2)]).msgs[0];
+  assert.ok(half.includes(`${it.n} : 2 = ${it.n / 2}`), half);
+  const other = check2(it, [String(it.n / 2 + 1)]).msgs[0];
+  assert.ok(!/ : 2 = /.test(other), other); assert.match(other, /מקום הוא מספר שלם/);
+  for (let t = 0; t < 300; t++) {
+    const x = make(r);
+    for (const s of [ask2(x), ...check2(x, x.mids.map(() => '0.5')).msgs, ...check2(x, x.mids.map(() => '99')).msgs, msg3(x, x.mode[0])]) assert.ok(!/בשורה המסודרת|מקום בשורה|באמצע השורה/.test(s), s);
+  }
+});
+
+test('review fix: a wrong median that is a table value is never called "the place"', () => {
+  const r = seeded(9);
+  for (let t = 0; t < 4000; t++) {
+    const it = make(r);
+    for (const p of it.mids) if (it.vals.includes(p) && !(p === it.med.n && it.med.d === 1)) assert.ok(!/הוא המקום/.test(msg3(it, { n: p, d: 1 })));
+  }
+});

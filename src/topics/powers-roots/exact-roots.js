@@ -31,10 +31,11 @@ export const TEXT = {
   both: 'השלימו את המונה ואת המכנה.',
   whole: 'כתבו בכל תיבה מספר שלם.',
   int: 'כתבו מספר שלם.',
-  dec: 'כתבו מספר עשרוני, למשל 0.5',
+  dec: 'כתבו מספר עשרוני, למשל 0.45',
   zero: 'המכנה לא יכול להיות 0.',
   reduce: 'נכון, ועכשיו צמצמו את השבר עד הסוף.',
   neg: 'שורש הוא אף פעם לא מספר שלילי.',
+  pos: 'כתבו מונה ומכנה חיוביים.',
 };
 export { countLine };
 
@@ -91,6 +92,7 @@ export function checkFr(it, vals, before = 0) {
   if (Number.isNaN(n) || Number.isNaN(d)) return { note: TEXT.whole };
   if (d === 0) return { note: TEXT.zero };
   const { a, b } = it;
+  if (n < 0 && d < 0) return { note: TEXT.pos }; // −2/−3 is positive: a writing note, not a mistake
   if (n < 0 || d < 0) return { msg: TEXT.neg };
   if (B(n) * B(b) === B(d) * B(a)) return n === a && d === b ? { ok: true } : { note: TEXT.reduce };
   let msg;
@@ -111,9 +113,15 @@ export function checkDec(it, vals, before = 0) {
   const vt = decText(v.n, digits);
   return { msg: withHint(it, `[[${sp(`${vt}^2 = ${decText(v.n * v.n, 2 * digits)}`)}]], ולא [[${it.N}]].`, before) };
 }
+/** a whole number of up to 6 digits (the box takes 6: halving √40000 gives 20000) | '' | NaN */
+function readInt6(s) {
+  const t = String(s == null ? '' : s).replace(/[−–]/g, '-').trim();
+  if (!t) return '';
+  return /^-?\d{1,6}$/.test(t) ? parseInt(t, 10) : NaN;
+}
 /** ROUND / PROD: one box, a whole number */
 export function checkInt(it, vals, before = 0) {
-  const v = readInt(vals[0]);
+  const v = readInt6(vals[0]);
   if (v === '') return { empty: true };
   if (Number.isNaN(v)) return { note: TEXT.int };
   if (v < 0) return { msg: TEXT.neg };

@@ -87,7 +87,8 @@ export function makeDeck(rand = Math.random, { idea = false } = {}) {
   };
 }
 
-export const expr = (a, b) => `2^${a} · 5^${b}`;
+const pw = (b, e) => (e === 1 ? `${b}` : `${b}^${e}`); // never a written ^1
+export const expr = (a, b) => `${pw(2, a)} · ${pw(5, b)}`;
 
 /** the sliders at (a, b); wrongBefore = counted wrong tries so far → { ok } | { trap, msg } */
 export function check(it, a, b, wrongBefore = 0) {
@@ -99,22 +100,22 @@ export function check(it, a, b, wrongBefore = 0) {
   const second = it.kind === 'lead'
     ? (f.lead !== it.d ? `מתחיל בספרה ${f.lead}, וצריך ${it.d}.` : '')
     : (f.len !== it.D ? `יש בו ${LEN(f.len)}, וצריך ${it.D}.` : '');
-  if (second) parts.push(zBad ? `בנוסף, הוא ${second}` : second);
+  if (second) parts.push(zBad ? `בנוסף, ${it.kind === 'lead' ? 'הוא ' : ''}${second}` : second); // "הוא יש בו" was broken Hebrew
   let msg = `[[${expr(a, b)} = ${f.s}]] ${parts.join(' ')}`;
   if (wrongBefore >= 1 && zBad) msg += ` רמז: כל זוג של [[2]] ו-[[5]] נותן [[10]], ולכן מספר האפסים הוא המעריך הקטן.`;
   else if (wrongBefore >= 1) msg += ' מה שנשאר אחרי הזוגות קובע את תחילת המספר.';
   return { trap: zBad ? (second ? 'both' : 'zeros') : (it.kind === 'lead' ? 'lead' : 'len'), msg };
 }
 
-const pw = (b, e) => (e === 1 ? `${b}` : `${b}^${e}`);
 /** the closing line for the pair the student reached */
 export function lesson(it, a, b) {
   const k = Math.min(a, b);
   const { s } = facts(a, b);
-  const ten = `(2 · 5)^${k}`;
+  const ten = k === 1 ? '(2 · 5)' : `(2 · 5)^${k}`;
+  const tk = pw(10, k);
   let eq;
-  if (a === b) eq = `[[${expr(a, b)} = ${ten}]], כלומר [[10^${k} = ${s}]]`;
-  else if (a > b) eq = `[[${expr(a, b)} = ${pw(2, a - b)} · ${ten}]], כלומר [[${2 ** (a - b)} · 10^${k} = ${s}]]`;
-  else eq = `[[${expr(a, b)} = ${pw(5, b - a)} · ${ten}]], כלומר [[${5 ** (b - a)} · 10^${k} = ${s}]]`;
+  if (a === b) eq = `[[${expr(a, b)} = ${ten}]], כלומר [[${tk} = ${s}]]`;
+  else if (a > b) eq = `[[${expr(a, b)} = ${pw(2, a - b)} · ${ten}]], כלומר [[${2 ** (a - b)} · ${tk} = ${s}]]`;
+  else eq = `[[${expr(a, b)} = ${pw(5, b - a)} · ${ten}]], כלומר [[${5 ** (b - a)} · ${tk} = ${s}]]`;
   return `${eq}. כל זוג של [[2]] ו-[[5]] נותן [[10]]. כאן יש ${TEXT.pairs(k)}, ולכן ${ZW[k]} בסוף, ומה שנשאר קובע את תחילת המספר.`;
 }

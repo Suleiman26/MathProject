@@ -28,6 +28,7 @@ function buildItems() {
 }
 export const ITEMS = buildItems();
 export const BUCKETS = [['X', 42], ['S', 42], ['E', 16]];
+export const BOTH_SHARE = 0.75;
 
 /** the card's two sides in screen order */
 export function sides(it, swap) {
@@ -85,9 +86,15 @@ export const TEXT = {
 export { countLine };
 
 export function makeDeck(r = Math.random) {
+  // pools per bucket and "both exponents ≥ 2": when p or q is 1 one box is a plain copy (3⁸ → 3⁸), so those are a
+  // minority (BOTH_SHARE of the cards); the idea's own example rewrites both powers
   const by = {};
-  for (const it of ITEMS) (by[it.win] = by[it.win] || []).push(it);
-  const next = deckOf((rr) => { const pool = by[weighted(rr, BUCKETS)]; return pool[ri(rr, 0, pool.length - 1)]; }, r, 10, (x, y) => x === y);
+  for (const it of ITEMS) { const key = `${it.win}${it.p > 1 && it.q > 1 ? 2 : 1}`; (by[key] = by[key] || []).push(it); }
+  const next = deckOf((rr) => {
+    const w = weighted(rr, BUCKETS);
+    const pool = by[`${w}${rr() < BOTH_SHARE ? 2 : 1}`] || by[`${w}2`] || by[`${w}1`];
+    return pool[ri(rr, 0, pool.length - 1)];
+  }, r, 10, (x, y) => x === y);
   return () => {
     const it = next();
     const swap = r() < 0.5;
@@ -116,7 +123,7 @@ export function makeDeck(r = Math.random) {
         },
         {
           label: TEXT.label2,
-          ask: `[[${sp(P(L.A, k))}]] מול [[${sp(P(R.A, k))}]]: לחצו על הגדולה.`,
+          ask: `[[${sp(P(L.A, k))}]] מול [[${sp(P(R.A, k))}]]: מי גדולה יותר?`,
           choices: [{ key: 'L', s: P(L.base, L.e) }, { key: 'R', s: P(R.base, R.e) }, { key: 'E', text: TEXT.equal }],
           check: (key) => checkPick(sd, k, key),
           solvedText: pickText(sd, k),

@@ -42,7 +42,7 @@ export function solvedLine(it) {
 export function aria(it) {
   return `בסוגריים ${neg(it) ? 'מינוס ' : ''}${it.a} חלקי ${it.b}, בחזקת מינוס ${it.n}`;
 }
-export const lesson = (it) => `מעריך שלילי הופך את השבר: [[${sp(`${question(it)} = ${flippedPow(it)}`)}]]. המינוס במעריך לא הופך את התוצאה לשלילית.`;
+export const lesson = (it) => `מעריך שלילי הופך את השבר: [[${sp(`${question(it)} = ${flippedPow(it)}`)}]]. ${neg(it) ? 'הסימן נקבע רק לפי המינוס שבסוגריים והמעריך.' : 'המינוס במעריך לא הופך את התוצאה לשלילית.'}`;
 
 export const NOTE_F = 'כתבו מספר שלם במונה ובמכנה (המינוס, אם יש, במונה).';
 export const NOTE_W = 'כתבו בתיבה מספר שלם (עם הסימן, אם צריך).';
@@ -55,10 +55,12 @@ const same = (x, y, p, q) => x * q === p * y;
 export function check(it, vals) {
   const { a, b, n } = it;
   let x, y;
-  if (whole(it)) { const r = readAll(vals, 1, NOTE_W); if (!r.nums) return r; [x] = r.nums; y = 1; } else {
-    const r = readAll(vals, 2, NOTE_F); if (!r.nums) return r; [x, y] = r.nums;
-    if (y === 0) return { note: 'במכנה אי אפשר לכתוב 0.' };
-  }
+  // always numerator / denominator boxes (one box told the student "the answer is whole"); a number with an empty
+  // denominator is read as a whole number, so 8 and 8/1 are both right on a whole card
+  const v = vals || [];
+  const filled = (i) => String(v[i] == null ? '' : v[i]).trim() !== '';
+  const r = readAll(filled(0) && !filled(1) ? [v[0], '1'] : v, 2, NOTE_F); if (!r.nums) return r; [x, y] = r.nums;
+  if (y === 0) return { note: 'במכנה אי אפשר לכתוב 0.' };
   if (same(x, y, it.num, it.den)) return { ok: true };
   // with exponent −1 the flipped fraction IS the answer: say the rule without numbers
   const flip = n === 1 ? 'המונה יורד למכנה, והמכנה עולה למונה' : `[[${sp(`${question(it)} = ${flippedPow(it)}`)}]]`;
@@ -70,9 +72,11 @@ export function check(it, vals) {
     if (!neg(it)) return { msg: `המינוס במעריך לא הופך את המספר לשלילי, הוא רק הופך את השבר: ${flip}.` };
     return { msg: n % 2 ? `מעריך אי-זוגי: המינוס שבתוך הסוגריים נשאר, ${flip}.` : `מעריך זוגי: מינוס כפול מינוס הוא פלוס, ${flip}.` };
   }
-  if (n > 1 && (same(ax, ay, b * n, Math.max(a * n, 1)) || same(ax, ay, b * n, A) || (a > 1 && same(ax, ay, B, a * n)))) {
-    return { msg: `${rep(ax === b * n || same(ax, ay, b * n, A) ? b : a, n)}.` };
-  }
+  // flipped but not raised (2/3 → 3/2): the most common slip. Before the "multiplied" test, which compared by ratio
+  // and so read (b·n)/(a·n) = b/a as "b · n"
+  if (n > 1 && same(ax, ay, b, a)) return { msg: `הפכתם את השבר, ועכשיו מעלים בחזקה: ${flip}` };
+  const bn = ax === b * n && (ay === a * n || ay === A), an = a > 1 && ax === B && ay === a * n;
+  if (n > 1 && (bn || an)) return { msg: rep(bn ? b : a, n) };
   if (n > 1 && a > 1 && (same(ax, ay, B, a) || same(ax, ay, b, A))) return { msg: `גם המונה וגם המכנה מקבלים את המעריך: ${flip}.` };
   return { msg: `הופכים את השבר ומעלים בחזקה: ${flip}.` };
 }
@@ -98,9 +102,7 @@ export function makeDeck(r = Math.random) {
   }, r, 10, (x, y) => x === y);
   return () => {
     const it = next();
-    const row = whole(it)
-      ? [{ t: 'm', s: `${question(it)} =` }, { t: 'in', aria: 'הערך', wide: true, max: 5 }]
-      : [{ t: 'm', s: `${question(it)} =` }, { t: 'frac', aria: ['המונה', 'המכנה'], max: 5 }];
+    const row = [{ t: 'm', s: `${question(it)} =` }, { t: 'frac', aria: ['המונה', 'המכנה'], max: 5 }];
     return {
       key: `fn,${it.kind},${it.a},${it.b},${it.n},${r()}`,
       it,

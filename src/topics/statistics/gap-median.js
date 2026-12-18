@@ -18,10 +18,11 @@ export function make(r = Math.random, key = 'x1') {
   const odd = r() < ODD_SHARE;
   const story = pick(r, STORIES);
   const big = story.startsWith('ציוני');
+  const top = story.startsWith('מספר הצעדים') ? 20 : 40; // up to 20,000 steps a day, believable
   for (let t = 0; t < 5000; t++) {
     const n = odd ? pick(r, [5, 7]) : pick(r, [4, 6, 6, 8]);
     const set = new Set();
-    while (set.size < n) set.add(big ? ri(r, 8, 20) * 5 : ri(r, 2, 40));
+    while (set.size < n) set.add(big ? ri(r, 8, 20) * 5 : ri(r, 2, top));
     const full = [...set].sort((a, b) => a - b);
     const gap = odd ? (n - 1) / 2 : n / 2 - 1 + (r() < 0.5 ? 0 : 1);
     const x = full[gap];

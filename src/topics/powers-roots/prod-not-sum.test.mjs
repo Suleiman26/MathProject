@@ -34,3 +34,11 @@ test('deck: the true equality is first about half the time; 4 steps; no card twi
   }
   assert.ok(Math.abs(first / N - 0.5) < 0.03); assert.ok(Math.abs(sum / N - 0.7) < 0.04);
 });
+
+test('review fix: messages name the rows ("השורה הראשונה / השנייה"), qAria in words', () => {
+  const d = makeDeck(seeded(4));
+  for (let i = 0; i < 200; i++) {
+    const c = d(); assert.ok(!/[\^·=]/.test(c.qAria), c.qAria);
+    for (const e of c.eqs) for (const v of [[e.lv + 1, e.rv], [e.lv, e.rv + 1]]) { const m = checkSides(c.it, e, v.map(String)).msg; assert.ok(m && !/באגף/.test(m), m); }
+  }
+});

@@ -2,7 +2,7 @@
 /* "חציון מטבלת שכיחויות" (qtypes st-2-4-a): a chip of tab "תרגול נוסף" in chapter "2. מדדים סטטיסטיים", group "חציון"
    (list ./more.jsx; link …&type=st-2-4-a). A vertical frequency table (value | frequency; fits 320px). Step 1: how many
    data. Step 2: the middle place(s) (one box, or two for an even count). Then the table gets a 3rd column "מקומות"
-   (1–3, 4–8, …) and the row(s) holding the middle place(s) light up. Step 3: the median.
+   (1–3, 4–8, …) Step 3: the median; only after it the row(s) holding the middle place(s) light up.
    Frame: ./more-run.jsx. Logic: ./freq-median.js. Styles: src/styles/qt-st-2-4-a.css (sft-*). */
 import React from 'react';
 import '@/styles/qt-st-2-4-a.css';
@@ -20,7 +20,7 @@ function Table({ it, showPlaces, done }) {
       </thead>
       <tbody>
         {it.vals.map((v, i) => {
-          const mid = showPlaces && it.rows.includes(i);
+          const mid = done && it.rows.includes(i); // lit only after step 3: finding the row is the skill
           return (
             <tr key={v} className={`${mid ? 'is-mid' : ''}${mid && done ? ' is-done' : ''}`}>
               <td><M s={String(v)} /></td>

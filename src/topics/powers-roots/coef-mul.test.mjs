@@ -34,3 +34,11 @@ test('deck: no card twice within 10, never the same letter twice in a row', () =
     assert.notEqual(c.v, pv); pv = c.v; assert.ok(LETTERS.includes(c.v)); assert.equal(c.steps.length, 1);
   }
 });
+
+test('review fix: forgetting the ^1 of a bare letter (3x⁵ · 4x → 12x⁵) gets the "^1" message, not "you multiplied"', () => {
+  let seen = 0;
+  for (const it of ITEMS) if ((it.m === 1 || it.n === 1) && it.m + it.n - 1 !== it.e) {
+    seen++; assert.match(check(it, 'x', [String(it.c), String(it.m + it.n - 1)]).msg, /מעריך \[\[1\]\]/);
+  }
+  assert.ok(seen > 0);
+});

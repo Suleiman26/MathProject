@@ -37,7 +37,7 @@ export const joinSolved = (it) => `${question(it)} = (${it.a} · ${it.b})^${it.n
 export const valueSolved = (it) => `${it.c}^${it.n} = ${fmt(it.v)}`;
 export const lesson = (it) => `כשהמעריכים שווים, אפשר לכפול קודם את הבסיסים: [[${sp(`${question(it)} = (${it.a} · ${it.b})^${it.n}`)}]], ואת [[${sp(`${it.c}^${it.n}`)}]] קל לחשב בראש.`;
 
-export const NOTE1 = 'כתבו בתיבה מספר שלם: הבסיס של החזקה האחת.';
+export const NOTE1 = 'כתבו בתיבה מספר שלם: הבסיס של החזקה המאוחדת.';
 export const NOTE2 = 'כתבו בתיבה מספר שלם, בלי נקודה.';
 
 export function checkJoin(it, vals) {
@@ -55,7 +55,7 @@ export function checkValue(it, vals) {
   if (x === it.v) return { ok: true };
   const rep = `[[${sp(`${it.c}^${it.n}`)}]] הוא [[${sp(Array(it.n).fill(it.c).join(' · '))}]]`;
   if (x === BigInt(it.c * it.n)) return { msg: `${rep}, לא [[${sp(`${it.c} · ${it.n}`)}]]` };
-  if (isTen(it.c) && isTen(x)) return { msg: `ספרו את האפסים: ב-[[${it.c}]] יש ${zeros(it.c) === 1 ? 'אפס אחד' : `${zeros(it.c)} אפסים`}, ו-[[${it.n}]] פעמים [[${it.c}]] נותן ${zeros(it.v)} אפסים.` };
+  if (isTen(it.c) && isTen(x)) return { msg: `ספרו את האפסים: ב-[[${it.c}]] יש ${zeros(it.c) === 1 ? 'אפס אחד' : `${zeros(it.c)} אפסים`}, וב-[[${sp(Array(it.n).fill(it.c).join(' · '))}]] יש [[${it.n}]] פעמים ${zeros(it.c) === 1 ? 'אפס אחד' : `${zeros(it.c)} אפסים`}: ${zeros(it.v)} אפסים.` };
   return { msg: `בדקו שוב: ${rep}.` };
 }
 

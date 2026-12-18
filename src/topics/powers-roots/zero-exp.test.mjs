@@ -37,3 +37,10 @@ test('guessing: "always 0" ≈ 50%, "copy the exponent" and the look rule lower;
   assert.ok(Math.abs(z / N - 0.5) < 0.03, String(z / N)); assert.ok(seen / N < 0.3); assert.ok(look / N < 0.6); assert.equal(one, 0);
   console.log(`zero-exp: always-0 ${(z / N).toFixed(3)}, copy-the-exponent ${(seen / N).toFixed(3)}, look rule ${(look / N).toFixed(3)}`);
 });
+
+test('review fix: kind Z never says "the exponent (החזקה) must be 1"; the lesson is true for every card', () => {
+  for (const it of ITEMS.filter((x) => x.kind === 'Z')) for (const x of [1, 2, it.b]) {
+    const m = check(it, [String(x)]).msg; if (m) assert.ok(!/החזקה צריכה להיות 1/.test(m), m);
+  }
+  assert.ok(ITEMS.every((it) => it.b > 1)); assert.match(lesson(), /גדול מ-1/);
+});

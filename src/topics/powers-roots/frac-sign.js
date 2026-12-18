@@ -74,10 +74,14 @@ export function check(it, vals) {
     if (y === 0) return { note: 'במכנה אי אפשר לכתוב 0.' };
     if (x * it.den === it.num * y) return { ok: true };
     const ax = Math.abs(x), ay = Math.abs(y);
-    if (ax * it.den === Math.abs(it.num) * ay) return { msg: signMsg(it) };
+    if (ax * it.den === Math.abs(it.num) * ay) {
+      // kind F has no minus at all: the signed-card message would confirm the minus and show a −a not on the card
+      if (it.kind === 'F') return { msg: `אין כאן מינוס: [[{${a}|${b}}]] חיובי, וגם החזקה שלו חיובית` };
+      return { msg: signMsg(it) };
+    }
     if (ax === a ** n && ay === b) return { msg: `גם המכנה מקבל את המעריך: [[${sp(`${question(it)} = {${it.kind === 'FN' ? `(-${a})` : a}^${n}|${b}^${n}}`)}]]` };
-    if (ax === a * n && a * n !== a ** n) return { msg: `${rep(a, n)}.` };
-    if (ay === b * n) return { msg: `${rep(b, n)}.` };
+    if (ax === a * n && a * n !== a ** n) return { msg: rep(a, n) };
+    if (ay === b * n && b * n !== b ** n) return { msg: rep(b, n) }; // b = n = 2: 2 · 2 = 2², no such slip
     return { msg: `המונה והמכנה מקבלים כל אחד את המעריך: [[${sp(`${question(it)} = {${it.kind === 'FN' ? `(-${a})` : a}^${n}|${b}^${n}}`)}]]` };
   }
   const r = readAll(vals, 1, NOTE_P);
@@ -86,7 +90,7 @@ export function check(it, vals) {
   if (x === it.num) return { ok: true };
   const ax = Math.abs(x);
   if (ax === Math.abs(it.num)) return { msg: signMsg(it) };
-  if (ax === (a * b) * n) return { msg: `${rep(a * b, n)}.` };
+  if (ax === (a * b) * n) return { msg: rep(a * b, n) };
   if (it.kind === 'P') {
     if (ax === a ** n * b) return { msg: `גם [[${b}]] בתוך הסוגריים מקבל את המעריך: [[${sp(`(-${a} · ${b})^${n} = (-${a})^${n} · ${b}^${n}`)}]]` };
     if (ax === a * b ** n) return { msg: `גם [[-${a}]] בתוך הסוגריים מקבל את המעריך: [[${sp(`(-${a} · ${b})^${n} = (-${a})^${n} · ${b}^${n}`)}]]` };

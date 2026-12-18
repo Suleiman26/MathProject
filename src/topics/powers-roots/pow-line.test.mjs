@@ -71,3 +71,12 @@ test('guessing: a random place wins ≤ 1/8; "exponent as the place" never; "2 �
   for (const e of EXPS) if (e >= 0 && 2 * e <= TICKS) assert.equal(!!check(e, "m", 2 * e).ok, e === 1 || e === 2); // 2 · 1 = 2¹ and 2 · 2 = 2² are true facts
   for (const e of EXPS) if (e < 0) { assert.ok(!check(e, 'm', -e).ok); assert.ok(!check(e, 'm', 2 ** -e).ok); }
 });
+
+test('review fix: the first wrong drop of a chip never shows its value; the second does', () => {
+  for (const e of [-3, -2, -1, 0, 1, 2, 3, 4]) for (const where of ['m', 'l']) for (let i = 0; i <= TICKS; i++) {
+    const r0 = check(e, where, i, 0); if (r0.ok) continue;
+    cleanText(assert, r0.msg); assert.ok(!r0.msg.includes(worked(e)), r0.msg);
+    assert.ok(!/\[\[(\d+|\{1\|\d+\})\]\]/.test(r0.msg.replace('[[1]] חלקי', '').replace(/\[\[2\]\]/g, '')) || /אינו/.test(r0.msg), r0.msg);
+    assert.ok(check(e, where, i, 1).msg.includes(worked(e)));
+  }
+});

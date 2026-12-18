@@ -76,7 +76,10 @@ export function check(it, vals, before = 0) {
     const inner = it.kind === 'SAME' ? b * b : b * it.d;
     if (v === a * c) msg = `שכחתם את השורשים: [[${sp(rootsPart(it))}]].`;
     else if (v === a * c * inner) msg = `[[${sp(rootsPart(it))}]], ולא [[${inner}]].`;
-    else msg = RULE;
+    else {
+      const d2 = it.kind === 'SAME' ? b : it.d; // the split, without the values: the student finishes it
+      msg = `${RULE} [[${sp(`${a}√${b} · ${c}√${d2} = ${a} · ${c} · √${b} · √${d2}`)}]]`;
+    }
     if (before >= 1) msg += ` המקדמים: [[${sp(`${a} · ${c} = ${a * c}`)}]]`;
   }
   return { msg };

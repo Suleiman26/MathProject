@@ -101,3 +101,11 @@ test('deck: the idea first; 1/2/3 simplified as the bag; look rules near chance 
   for (const [k, [s, n]] of Object.entries(rules)) { share[k] = s / n; assert.ok(s / n > 0.35 && s / n < 0.65, `${k} ${(s / n).toFixed(3)}`); }
   console.log('simplified share overall', (all[0] / all[1]).toFixed(3), JSON.stringify(Object.fromEntries(Object.entries(share).map(([k, v]) => [k, +v.toFixed(3)]))));
 });
+
+test('review fix: retyping the same writing (2√18 → 2, 18) says "not simplified yet", not "2√18 = 2√18"', () => {
+  for (const R of NS_LIST) for (let c = 1; c <= 5; c++) {
+    const it = item(c, R);
+    const m = check2([it], [String(it.c), String(it.R)]).msg; assert.match(m, /עוד לא פישטתם/); textOk(assert, m);
+  }
+  assert.match(lesson([item(2, 18)]), /מחלק שהוא ריבוע/);
+});

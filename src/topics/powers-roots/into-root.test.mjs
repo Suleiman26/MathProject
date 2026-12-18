@@ -54,3 +54,7 @@ test('deck: no item twice within 10, every item reachable', () => {
   }
   assert.equal(hit.size, items().length);
 });
+
+test('review fix: typing a² (forgot b) is "forgot b" even when a + b = a² (3√6 typed 9)', () => {
+  for (const it of items()) if (it.a * it.b !== it.s) assert.match(check(it, [String(it.s)]).msg, /שכחתם את/);
+});

@@ -10,6 +10,10 @@
   html[data-page="powers-roots"] #root .pps .nw-fr > span:last-child { padding-top: .12em; }
   html[data-page="powers-roots"] #root .pps .nw-slot { display: inline-block; width: 1.3em; height: 1.2em; vertical-align: -.22em; margin: 0 .12em; border-radius: 9px; border: 2px dashed var(--a-300, #c4b5fd); background: var(--a-50, #f5f3ff); }
   html[data-page="powers-roots"] #root .pps sup .nw-slot { width: 1em; height: 1em; border-radius: 6px; border-width: 1.5px; vertical-align: 0; }
+  /* the missing exponent in the question and in the red message: a clear slot (it was a faint 1.5px pale square,
+     "(2⁸)^□" read as "2⁸·"); white inside on the pink message so it stands out there too */
+  html[data-page="powers-roots"] #root .pps :is(.pps-q, .pps-fb) sup .nw-slot { width: .95em; height: .95em; border-width: 2px; border-color: var(--a-500, #8b5cf6); vertical-align: -.05em; }
+  html[data-page="powers-roots"] #root .pps .pps-fb .nw-slot { background: #fff; border-color: var(--a-600, #7c3aed); }
   html[data-page="powers-roots"] #root .pps :is(.nw-m, .nw-v) { color: inherit !important; }
 
   html[data-page="powers-roots"] #root .pps-card { scroll-margin-top: 76px; }

@@ -38,3 +38,7 @@ test('one law for both ("always multiply" / "always add") never solves a card; t
   assert.ok(Math.abs(pf / N - 0.5) < 0.03);
   console.log(`pow-or-mul: always-multiply ${(mulAll / N).toFixed(3)} always-add ${(addAll / N).toFixed(3)}`);
 });
+
+test('review fix: (x³)² is "a product of 2 factors x³", never "x³ times itself 2 times"', () => {
+  for (const it of ITEMS) { const m = checkPow(it, 'x', [String(it.m + it.n)]).msg; if (m) assert.ok(!/כפול עצמו/.test(m), m); }
+});

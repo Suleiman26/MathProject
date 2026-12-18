@@ -45,3 +45,10 @@ test('deck: kinds one third each (±3%), no item twice within 10 of its kind', (
   }
   for (const k of KINDS) assert.ok(Math.abs(n[k] / N - 1 / 3) < 0.03, `${k} ${n[k]}`);
 });
+
+test('review fix: an unknown wrong product shows the split from the card on the first try', () => {
+  for (const it of items('PAIR').concat(items('SAME'))) {
+    const m = check(it, ['1'], 0).msg; assert.ok(m.includes(`${it.a}√${it.b}`) && m.includes('√'), m); textOk(assert, m);
+    assert.ok(!m.includes(`= ${it.N}`), m);
+  }
+});

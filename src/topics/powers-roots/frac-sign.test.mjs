@@ -42,3 +42,16 @@ test('signs: on signed cards, "minus at the end" is right about half the time; k
   for (const [k, w] of [['F', 0.2], ['FN', 0.2], ['P', 0.3], ['Q', 0.3]]) assert.ok(Math.abs(kinds[k] / N - w) < 0.03, k);
   console.log(`frac-sign: minus share on signed cards ${(neg / signed).toFixed(3)}`);
 });
+
+test('review fix: a minus added on a plain fraction gets "no minus here"; never "b^n is b · b, not b · b"', () => {
+  for (const it of ITEMS) {
+    if (it.kind === 'F') {
+      const m = check(it, [String(-it.num), String(it.den)]).msg;
+      assert.match(m, /אין כאן מינוס/); assert.ok(!m.includes(`-${it.a}`), m); cleanText(assert, m);
+    }
+    if (isFrac(it)) for (let x = 1; x <= 40; x++) for (const y of [it.b * it.n, it.b ** it.n + 1]) {
+      const m = check(it, [String(x), String(y)]).msg; if (!m) continue;
+      const g = m.match(/\[\[([^\]]+)\]\], לא \[\[([^\]]+)\]\]/); if (g) assert.notEqual(g[1].replace(/\s/g, ''), g[2].replace(/\s/g, ''), m);
+    }
+  }
+});

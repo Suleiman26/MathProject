@@ -39,8 +39,9 @@ export function check(it, v, vals) {
     if (c === a || c === b) return { msg: `שני המקדמים נכפלים זה בזה: ${ab}.` };
     return { msg: `בדקו את המקדם: כופלים את שני המקדמים, ${ab}.` };
   }
-  if (e === m * n) return { msg: 'המקדם נכון. בכפל חזקות עם אותו בסיס מחברים את המעריכים, לא כופלים.' };
+  // first: with m or n = 1, m · n = m + n − 1, so the "forgot the ^1" slip would be read as "multiplied"
   if ((m === 1 || n === 1) && e === m + n - 1) return { msg: `המקדם נכון. ל-[[${v}]] בלי מעריך יש מעריך [[1]]: [[${sp(`${v} = ${v}^1`)}]]` };
+  if (e === m * n) return { msg: 'המקדם נכון. בכפל חזקות עם אותו בסיס מחברים את המעריכים, לא כופלים.' };
   return { msg: `המקדם נכון. בדקו את המעריך: [[${sp(`${pw(v, m)} · ${pw(v, n)} = ${v}^{?}`)}]]` };
 }
 

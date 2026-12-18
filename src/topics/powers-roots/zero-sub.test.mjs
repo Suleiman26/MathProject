@@ -27,13 +27,15 @@ test('right answers ok; mistakes are counted, clean messages', () => {
   cleanText(assert, lesson());
   assert.ok(check2(ITEMS[0], 'x', ['']).empty); assert.ok(check2(ITEMS[0], 'x', ['1/2']).note);
 });
-test('shortcuts: "c · e" is right only when e = 1 (≤ 18% of cards); e share as planned', () => {
+test('shortcuts: "c · e" is right only when e = 1 (≤ 8% of cards); e share as planned', () => {
   const d = makeDeck(seeded(9)); const N = 20000; let cxe = 0, plus = 0; const eN = [0, 0, 0, 0];
   for (let i = 0; i < N; i++) {
     const { it } = d(); eN[it.e]++;
     if (it.c * it.e === it.val) { cxe++; assert.equal(it.e, 1); }
     if (it.c + it.e === it.val) plus++;
   }
-  assert.ok(cxe / N <= 0.18, String(cxe / N)); assert.ok(plus / N <= 0.05, String(plus / N));
-  assert.ok(Math.abs(eN[0] / N - 0.1) < 0.02 && Math.abs(eN[2] / N - 0.4) < 0.02, eN.join());
+  assert.ok(cxe / N <= 0.08, String(cxe / N)); assert.ok(plus / N <= 0.05, String(plus / N));
+  assert.ok(Math.abs(eN[0] / N - 0.1) < 0.02 && Math.abs(eN[2] / N - 0.45) < 0.02, eN.join());
+  // review fix: step 2 checks nothing when e = 1 (copy the x) → rare; e = 0 (always 1) stays the rare surprise
+  assert.ok(eN[1] / N < 0.08 && (eN[0] + eN[1]) / N < 0.18, eN.join());
 });

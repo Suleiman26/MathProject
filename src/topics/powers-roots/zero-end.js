@@ -109,13 +109,15 @@ export function check1(it, v, vals) {
 }
 
 /** step 2: the value at v = c */
-export function check2(it, v, c, vals) {
+export function check2(it, v, c, vals, before = 0) {
   const r = readAll(vals, 1, NOTE2);
   if (!r.nums) return r;
   const [x] = r.nums;
   const e = it.e;
   const val = c ** e;
   if (x === val) return { ok: true };
+  // e = 0: the value (1) only from the second wrong try; first the rule without it
+  if (e === 0 && !before) return { msg: `חזקה עם מעריך 0 אינה שווה 0 ואינה שווה לבסיס. מה הערך של [[${sp(`${c}^0`)}]]?` };
   if (e === 0) return { msg: `[[${sp(`${c}^0`)}]] הוא [[1]], לא [[${x}]]: כל מספר (שאינו 0) בחזקת 0 שווה 1.` };
   if (e === 1) return { msg: `[[${sp(`${v}^1 = ${v}`)}]], ולכן הערך הוא הערך של [[${v}]]` };
   if (x === c * e) return { msg: `[[${sp(`${c}^${e}`)}]] הוא [[${sp(Array(e).fill(c).join(' · '))}]], לא [[${sp(`${c} · ${e}`)}]]` };
@@ -153,6 +155,7 @@ export function makeDeck(r = Math.random) {
     do v = LETTERS[ri(r, 0, LETTERS.length - 1)]; while (v === lastV);
     lastV = v;
     const c = pickC(it.e, r);
+    let tries = 0; // wrong tries of step 2 on this card
     return {
       key: `ze,${it.form},${it.a},${it.b},${it.c},${it.d},${v},${c},${r()}`,
       it, v, c,
@@ -161,11 +164,12 @@ export function makeDeck(r = Math.random) {
       lesson: lesson(it, v),
       steps: [
         { label: TEXT.label1, row: [{ t: 'pow', base: v, aria: 'המעריך' }], check: (vals) => check1(it, v, vals), solved: solved1(it, v) },
-        {
+        // e = 1: step 2 would only copy the x of the question, so the card ends after step 1
+        ...(it.e === 1 ? [] : [{
           label: TEXT.label2, ask: ask2(v, c),
-          row: [{ t: 'm', s: `${it.e === 1 ? v : `${v}^${it.e}`} =` }, { t: 'in', aria: 'הערך', ph: 'ערך', wide: true }],
-          check: (vals) => check2(it, v, c, vals), solved: solved2(it, v, c),
-        },
+          row: [{ t: 'm', s: `${v}^${it.e} =` }, { t: 'in', aria: 'הערך', ph: 'ערך', wide: true }],
+          check: (vals) => { const res = check2(it, v, c, vals, tries); if (res.msg) tries += 1; return res; }, solved: solved2(it, v, c),
+        }]),
       ],
     };
   };

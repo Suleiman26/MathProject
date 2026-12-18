@@ -32,3 +32,10 @@ test('deck: no card twice within 10', () => {
   const d = makeDeck(seeded(3)); const last = [];
   for (let i = 0; i < 2000; i++) { const c = d(); assert.ok(!last.includes(c.it)); last.push(c.it); if (last.length > 10) last.shift(); assert.equal(c.steps.length, 2); }
 });
+
+test('review fix: the zeros message never says "3 times 100" (= 300) gives 6 zeros', () => {
+  for (const it of ITEMS) for (const x of [10n, 100n, 1000n, 10n ** 7n]) {
+    const m = checkValue(it, [x.toString()]).msg; if (!m) continue;
+    cleanText(assert, m); assert.ok(!/פעמים \[\[\d+\]\] נותן/.test(m), m);
+  }
+});
