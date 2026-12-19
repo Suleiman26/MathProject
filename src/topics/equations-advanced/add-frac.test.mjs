@@ -45,8 +45,8 @@ test('2000 cards: numerator / LCD equals the shown sum, the 3 options differ, th
     // K1 / K2 results never reduce: the numerator has no zero in common with the LCD
     if (it.kind === 'K1' || it.kind === 'K2') for (const d of [d1, d2]) { const z = -Number(d.replace('x', '').replace(/\s/g, '') || 0); assert.notEqual(fx(numer)(z), 0); }
     for (const p of mathOf(lesson(it))) void p;
-    const ps = mathOf(lesson(it)).map((m) => m.replace(/^= /, ''));
-    for (let i = 1; i < ps.length; i++) assert.ok(same(ps[0], ps[i]), lesson(it));
+    const ps = mathOf(lesson(it));
+    for (let i = 0; i < ps.length; i++) assert.ok(same(it.q, ps[i]), lesson(it));
     const [sl, sr] = mathOf(solved2(it))[0].split(' = '); assert.ok(same(sl, sr));
     assert.doesNotMatch(lesson(it) + solved2(it) + it.q, /\+ -|- -|\]\]\./);
     assert.ok(check2(it, it.ans.map(String)).ok.every(Boolean) && check2(it, it.ans.map((v) => `+${v}`)).ok.every(Boolean));

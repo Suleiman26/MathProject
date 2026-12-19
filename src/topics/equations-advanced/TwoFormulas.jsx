@@ -9,12 +9,8 @@ import StepRun from '../statistics/more-run';
 import { Glued } from '../statistics/more-ui';
 import Slots from './Slots';
 import { SIGNED } from './more-kit';
-import { makeDeck, TEXT, rows, parts, check, solved, lesson } from './two-formulas';
+import { makeDeck, TEXT, rows, parts, check, lesson } from './two-formulas';
 
-function Eq({ s }) {
-  const t = s.replace(/^\[\[|\]\]$/g, ''), k = t.indexOf(' = ');
-  return <div className="q63c-solved"><Slots lead={`${t.slice(0, k)} =`} parts={[t.slice(k + 3)]} /></div>;
-}
 export default function TwoFormulas() {
   return (
     <StepRun
@@ -35,7 +31,7 @@ export default function TwoFormulas() {
             )}
           </>
         ),
-        steps: [{ kind: 'num', label: TEXT.label, rows: rows(), check: (v) => check(it, v), solved: <Eq s={solved(it)} /> }],
+        steps: [{ kind: 'num', label: TEXT.label, rows: rows(), check: (v) => check(it, v), solved: <p className="srn-solved-ln"><Glued text={`התוצאה: [[${it.result}]]`} /></p> }] /* the expression is right above: its long left side overflowed at 320px */,
         lesson: lesson(it),
       })}
     />

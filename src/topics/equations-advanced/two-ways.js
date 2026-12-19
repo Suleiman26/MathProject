@@ -95,5 +95,5 @@ export function lesson(it) {
   const { p, q, X, C } = it;
   const f2 = poly([2, p + q]);
   const prod = p + q === 0 ? `${par(p - q)} * 2x` : `${par(p - q)}(${f2})`;
-  return `[[${it.expr}]] [[= ${it.result}]] בשתי הדרכים. כאן הפירוק קצר יותר: [[${prod} = ${poly([X, C])}]]`;
+  return `בשתי הדרכים התוצאה היא [[${it.result}]], וכאן הפירוק קצר יותר: [[${prod} = ${poly([X, C])}]]`; // Hebrew between the pieces: [[A]] [[= B]] would flow right-to-left
 }

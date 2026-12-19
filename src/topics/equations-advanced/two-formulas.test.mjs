@@ -19,8 +19,8 @@ test('2000 cards: the result equals the question, x² cancels, one right answer,
     assert.ok(it.ans.every((v) => v !== 0));
     // one right answer: a linear result is fixed by its two values
     assert.ok(check(it, it.ans.map(String)).ok.every(Boolean) && check(it, it.ans.map((v) => `+${v}`)).ok.every(Boolean));
-    const ps = [...lesson(it).matchAll(/\[\[([^\]]*)\]\]/g)].map((m) => m[1].replace(/^= /, ''));
-    assert.equal(ps.length, 3); assert.ok(same(ps[0], ps[1]) && same(ps[1], ps[2]));
+    const ps = [...lesson(it).matchAll(/\[\[([^\]]*)\]\]/g)].map((m) => m[1]);
+    assert.equal(ps.length, 2); assert.ok(same(it.expr, ps[0]) && same(ps[0], ps[1]));
     const [l, r] = solved(it).slice(2, -2).split(' = '); assert.ok(same(l, r));
     assert.doesNotMatch(lesson(it) + solved(it), /\+ -|- -|\]\]\./);
   }

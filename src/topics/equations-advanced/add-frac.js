@@ -140,6 +140,6 @@ export function check2(it, vals) {
 export const intro2 = (it) => `המונה מעל המכנה [[${it.lcd.t}]] (בלי לצמצם):`;
 export const solved2 = (it) => `[[${it.q} = {${it.numTxt}|${it.lcd.t}}]]`;
 export function lesson(it) {
-  const mid = `{${it.mid}|${it.lcd.t}}`, fin = `{${it.numTxt}|${it.lcd.t}}`;
-  return mid === fin ? `[[${it.q}]] [[= ${fin}]]` : `[[${it.q}]] [[= ${mid}]] [[= ${fin}]]`;
+  const mid = `{${it.mid}|${it.lcd.t}}`, fin = `{${it.numTxt}|${it.lcd.t}}`; // Hebrew between the pieces (no "[[A]] [[= B]]": it flows right-to-left)
+  return mid === fin ? `מרחיבים כל שבר ומחברים: [[${fin}]]` : `מרחיבים כל שבר: [[${mid}]], כלומר [[${fin}]]`;
 }

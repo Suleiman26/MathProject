@@ -58,7 +58,8 @@ test('2000 cards: RIGHT lines are equal, WRONG lines differ, exactly one step-2 
     if (it.kind === 'A2') { const m = /= -?\{(\d+)\|(\d+)\}$/.exec(it.line); if (m) assert.notEqual(m[1], m[2]); assert.doesNotMatch(it.line, /= -?1$/); }
     if (it.good) {
       const [l, r] = mathOf(why1(it))[0].split(' = '); assert.ok(sameAt(l, r), why1(it));
-      assert.equal(why2(it).length > 0, true);
+      for (const m of mathOf(lesson(it))) if (m.includes(' = ')) { const [l, r] = m.split(' = '); assert.ok(sameAt(l, r), m); }
+      assert.ok(sameAt(mathOf(lesson(it))[1], it.line.split(' = ')[1]));
       continue;
     }
     // step 2: the truth of each statement, decided mechanically from the shown text

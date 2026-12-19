@@ -55,5 +55,5 @@ export function check(it, vals) {
   return { ok: res.ok, msgs: [msg(it, a, c)] };
 }
 export const solved = (it) => `[[${it.expr} = ${it.result}]]`;
-/** three pieces, so it wraps only between them at 320px */
-export const lesson = (it) => `[[${it.expr}]] [[= ${it.open}]] [[= ${it.result}]]`;
+/** pieces joined by Hebrew words (math pieces side by side would flow right-to-left) */
+export const lesson = (it) => `פותחים כל נוסחה: [[${it.open}]], כלומר [[${it.result}]]`;

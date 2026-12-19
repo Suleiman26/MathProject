@@ -102,7 +102,7 @@ export function wrong2(it) {
 }
 export const why2 = (it) => (it.cls === 'A' ? `את [[${it.frac}]] אי אפשר לצמצם` : `התוצאה הנכונה: [[${it.right}]]`);
 export const lesson = (it) => {
-  if (it.good) return `הצמצום נכון: ${factLine(it)}`;
+  if (it.good) return `הצמצום נכון: [[${it.frac} = {${it.fac}|${it.X}}]], כלומר [[${it.Atxt}]]`;
   if (it.cls === 'A') return `מצמצמים רק גורם של כל המונה ושל כל המכנה. את [[${it.frac}]] אי אפשר לצמצם`;
-  return `מצמצמים גורם של כל המונה: [[${it.frac} = {${it.fac}|${it.X}}]] [[= ${it.right}]]`;
+  return `מצמצמים גורם של כל המונה: [[${it.frac} = {${it.fac}|${it.X}}]], כלומר [[${it.right}]]`;
 };

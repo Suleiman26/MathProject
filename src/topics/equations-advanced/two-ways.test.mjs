@@ -33,7 +33,7 @@ test('2000 cards: every shown line is a true identity, one right answer per box,
     assert.ok(it.ans3.every((v) => v !== 0));
     for (const s of [...solved1(it), solved2(it), solved3(it)]) assert.ok(eqHolds(s), s);
     const ps = [...lesson(it).matchAll(/\[\[([^\]]*)\]\]/g)].map((m) => m[1]);
-    assert.ok(same(ps[0], ps[1].replace(/^= /, '')) && eqHolds(ps[2]), lesson(it));
+    assert.ok(same(it.expr, ps[0]) && eqHolds(ps[1]) && same(ps[1].split(' = ')[1], ps[0]), lesson(it));
     assert.doesNotMatch(lesson(it), /\]\]\.|\+ -|\^(?![23])/);
     assert.ok(check1(it, it.ans1.map(String)).ok.every(Boolean) && check2(it, it.ans2.map((v) => `+${v}`)).ok.every(Boolean) && check3(it, it.ans3.map(String)).ok.every(Boolean));
   }
