@@ -1,0 +1,10 @@
+/* "סכום של שני ריבועים" (qtypes ea-6-5-g): src/topics/equations-advanced/SumSquares.jsx. Prefix q65g-.
+   Equations-advanced page only. The solved line is drawn by Slots (it wraps only at "="); "x =" rows read left to right. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q65g .q65g-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .q65g .q65g-intro .qea-line, html[data-page="equations-advanced"] #root .q65g .qea-hint { text-align: center; }
+  html[data-page="equations-advanced"] #root .q65g .q65g-intro .qea-hint { margin-bottom: 4px; }
+  html[data-page="equations-advanced"] #root .q65g .q65g-solved .eas { margin: 0 0 4px; font-size: 1.05rem; justify-content: flex-end; }
+  html[data-page="equations-advanced"] #root .q65g .stn-row { grid-template-columns: 2.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q65g .stn-name { direction: ltr; text-align: end; font-weight: 700; }
+}

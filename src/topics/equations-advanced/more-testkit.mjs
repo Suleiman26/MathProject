@@ -11,3 +11,17 @@ export function toJs(s) {
 export const fx = (s) => new Function('x', `return (${toJs(s)});`);
 export const ev = (s, x = 0) => fx(s)(x);
 export const clean = (s) => !/undefined|NaN|null|\[object/.test(String(s));
+/** batch 4: the house rules on one shown text → a list of problems ([] = fine): no full stop right after math, never
+    two math pieces side by side (only spaces / punctuation between them: RTL reverses them), never "+ -", raised powers
+    only inside [[ ]], nothing undefined */
+export function lint(s) {
+  const t = String(s), out = [];
+  if (!clean(t)) out.push('undefined/NaN');
+  if (/\]\]\./.test(t)) out.push('full stop after math');
+  if (/\]\][\s,:;.]*\[\[/.test(t)) out.push('two math pieces side by side');
+  if (/\+ -|- -/.test(t)) out.push('+ -');
+  if (/\^/.test(t.replace(/\[\[.*?\]\]/g, ''))) out.push('^ outside math');
+  return out;
+}
+/** the math pieces of a text */
+export const pieces = (s) => [...String(s).matchAll(/\[\[(.*?)\]\]/g)].map((m) => m[1]);

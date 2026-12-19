@@ -1,9 +1,10 @@
 'use client';
-/* Tab "תרגול נוסף" of chapters "1 — חוק הפילוג המורחב", "2 — פירוק לגורמים" and "3 — שברים אלגבריים" (qtypes ea-*):
+/* Tab "תרגול נוסף" of chapters "1 — חוק הפילוג המורחב", "2 — פירוק לגורמים", "3 — שברים אלגבריים" and "6 — הכל יחד" (qtypes ea-*):
    each chapter's extra question types, one chip each (shared chip row: src/components/MoreTab.jsx). Mounted from
    Topic.jsx through the chapters' `extra` lists (CH1_EXTRA / CH2_EXTRA after END ORIGINAL: no display patch; CH3_EXTRA
-   needs the 1-line display patch `extra={CH3_EXTRA}` at ch. 3's NewChapter, tools/display-patches.json). A new type =
-   one more entry in MORE1, MORE2 or MORE3. MORE1 and MORE3: no `group` (Fable 2026-12-19: a group row repeated the
+   needs the 1-line display patch `extra={CH3_EXTRA}` at ch. 3's NewChapter, tools/display-patches.json; ch. 6 has no
+   `extra`: its tab is a SOLVE_TABS entry after END ORIGINAL, no display patch). A new type =
+   one more entry in MORE1, MORE2, MORE3 or MORE6. MORE1 and MORE3: no `group` (Fable 2026-12-19: a group row repeated the
    chapter's own tabs). MORE2 has 12 types (batches 2–3), so 4 groups of 3, named by what the student does and checked against the chapter's own buttons
    (הוצאת גורם משותף, פירוק טרינום, פירוק בעזרת כפל מקוצר, איזו שיטה מתאימה?, מעורב: פירוק לגורמים): no group name repeats
    or nearly repeats one ("מוציאים גורם" would echo "הוצאת גורם משותף", so the first group is "לפני הסוגריים"). Every type runs in the statistics StepRun frame (../statistics/more-run.jsx).
@@ -27,6 +28,12 @@ import Garden from './Garden';
 import UndefinedAt from './UndefinedAt';
 import ReduceCheck from './ReduceCheck';
 import AddFrac from './AddFrac';
+import ZeroOut from './ZeroOut';
+import MissingC from './MissingC';
+import OneRoot from './OneRoot';
+import FracRoots from './FracRoots';
+import SumSquares from './SumSquares';
+import Consecutive from './Consecutive';
 
 export const MORE1 = [
   { id: 'ea-1-1-c', label: 'בדיקה בהצבה', Comp: CheckSub },
@@ -57,9 +64,22 @@ export const MORE3 = [
   { id: 'ea-3-1-b', label: 'מותר או אסור', Comp: ReduceCheck },
 ];
 
+/* chapter 6 "הכל יחד" (batch 4): its tab is a SOLVE_TABS entry after END ORIGINAL (Topic.jsx: SolveSM draws <Ch6More/>
+   for 'more'), not an `extra` list. Order = the chapter's own: מכנה x, then פתרון עם פירוק, then פתרון עם פיתוח.
+   No `group` (6 types). */
+export const MORE6 = [
+  { id: 'ea-7-2-a', label: 'אפס נפסל', Comp: ZeroOut },
+  { id: 'ea-7-2-b', label: 'המספר החסר', Comp: MissingC },
+  { id: 'ea-6-4-b', label: 'כמה פתרונות?', Comp: OneRoot },
+  { id: 'ea-6-4-a', label: 'תשובה בשבר', Comp: FracRoots },
+  { id: 'ea-6-5-g', label: 'סכום ריבועים', Comp: SumSquares },
+  { id: 'ea-6-5-h', label: 'מספרים עוקבים', Comp: Consecutive },
+];
+
 let lastType1 = null; // the chip chosen last, kept while the page is open (the extra tab unmounts when left)
 let lastType2 = null;
 let lastType3 = null;
+let lastType6 = null;
 
 export function Ch1More() {
   const [type, setType] = useState(() => lastType1 || MORE1[0].id);
@@ -75,4 +95,9 @@ export function Ch3More() {
   const [type, setType] = useState(() => lastType3 || MORE3[0].id);
   const pick = (id) => { lastType3 = id; setType(id); };
   return <MoreTab types={MORE3} active={type} onPick={pick} />;
+}
+export function Ch6More() {
+  const [type, setType] = useState(() => lastType6 || MORE6[0].id);
+  const pick = (id) => { lastType6 = id; setType(id); };
+  return <MoreTab types={MORE6} active={type} onPick={pick} />;
 }

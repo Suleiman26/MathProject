@@ -1,0 +1,10 @@
+/* "מצאו את המספר שבאגף ימין" (qtypes ea-7-2-b): src/topics/equations-advanced/MissingC.jsx. Prefix q72b-.
+   Equations-advanced page only. The "c =" / "x =" rows read left to right. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q72b .q72b-eq { font-size: 1.3rem; }
+  html[data-page="equations-advanced"] #root .q72b > .srn-card > .qea-line { text-align: center; margin-bottom: 6px; }
+  html[data-page="equations-advanced"] #root .q72b .q72b-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .q72b .q72b-intro .qea-line, html[data-page="equations-advanced"] #root .q72b .qea-hint { text-align: center; }
+  html[data-page="equations-advanced"] #root .q72b .stn-row { grid-template-columns: 2.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q72b .stn-name { direction: ltr; text-align: end; font-weight: 700; }
+}

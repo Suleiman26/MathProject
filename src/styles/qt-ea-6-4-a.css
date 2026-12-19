@@ -1,0 +1,8 @@
+/* "הפרש ריבועים עם מקדם" (qtypes ea-6-4-a): src/topics/equations-advanced/FracRoots.jsx. Prefix q64a-.
+   Equations-advanced page only. Step 2: two fraction rows (numerator over denominator). */
+@layer page {
+  html[data-page="equations-advanced"] #root .q64a .q64a-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .q64a .q64a-intro .qea-line, html[data-page="equations-advanced"] #root .q64a .qea-hint { text-align: center; }
+  html[data-page="equations-advanced"] #root .q64a .q64a-hint2 { margin: 14px 0 8px; }
+  html[data-page="equations-advanced"] #root .q64a .stn-row:not(.stn-row--fr) { grid-template-columns: 1.6em 112px 0; }
+}

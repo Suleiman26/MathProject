@@ -18,8 +18,8 @@ import LcdArrows from '../../components/LcdArrows';
 import DistributeArrows from '../../components/DistributeArrows';
 // Board #177: ch. 2's mixed practice = factoring only (common factor, trinomial, formula).
 import MixFactor from './MixFactor';
-// qtypes (2026-12-19): the "תרגול נוסף" tab of ch. 1, 2 and 3 (an `extra` entry, after END ORIGINAL; ch. 3 by a 1-line display patch).
-import { Ch1More, Ch2More, Ch3More } from './more';
+// qtypes (2026-12-19): the "תרגול נוסף" tab of ch. 1, 2, 3 and 6 (an `extra` entry after END ORIGINAL; ch. 3 by a 1-line display patch; ch. 6 through SOLVE_TABS after END ORIGINAL).
+import { Ch1More, Ch2More, Ch3More, Ch6More } from './more';
 import { parseEquation as eqbParse } from '../../components/eqbox/eq-core';
 // ===== BEGIN ORIGINAL =====
 
@@ -2559,7 +2559,7 @@ const CH2_EXTRA = [
 const CH3_EXTRA = [{ id:'more', name:'תרגול נוסף', render:()=><Ch3More/> }];                      // qtypes batch 3 (display patch at ch. 3's NewChapter)
 
 // ch. 6 › the tabs: the chapter's own equations, and solving with factoring / expansion (from the old ch. 6)
-const SOLVE_TABS = [{ k:'combo', label:'משוואות עם מכנה' }, { k:'gimel', label:'פתרון עם פירוק' }, { k:'dalet', label:'פתרון עם פיתוח' }];
+const SOLVE_TABS = [{ k:'combo', label:'משוואות עם מכנה' }, { k:'gimel', label:'פתרון עם פירוק' }, { k:'dalet', label:'פתרון עם פיתוח' }, { k:'more', label:'תרגול נוסף' }];   // qtypes batch 4
 function SolveTabs({ sub, onPick }) {
   return (
     <div className="sub-tabs">
@@ -2567,7 +2567,10 @@ function SolveTabs({ sub, onPick }) {
         <button key={t.k} className={`sub-tab${sub===t.k?' active':''}`} onClick={()=>onPick(t.k)}>{t.label}</button>))}
     </div>);
 }
-function SolveSM({ kind }) {
+// Section5 (inside ORIGINAL) draws <SolveSM kind={smSub}/> for every tab but 'combo': 'more' = the qtypes tab (MORE6 in
+// ./more.jsx), the others the levels below. SolveSM has no hooks, so the two kinds never share hook state.
+function SolveSM({ kind }) { return kind==='more' ? <Ch6More/> : <SolveLevels kind={kind}/>; }
+function SolveLevels({ kind }) {
   const [level, setLevel] = useState(1);
   return (<>
     <LevelRow level={level} onPick={setLevel} levels={[[1,'לינארית'],[2,'ריבועית']]}/>

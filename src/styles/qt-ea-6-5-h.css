@@ -1,0 +1,10 @@
+/* "ריבועים של מספרים עוקבים" (qtypes ea-6-5-h): src/topics/equations-advanced/Consecutive.jsx. Prefix q65h-.
+   Equations-advanced page only. The four equations are one column; the step-3 rows carry words ("המספר הקטן"). */
+@layer page {
+  html[data-page="equations-advanced"] #root .q65h .q65h-story .qea-line { margin: 0 0 6px; }
+  html[data-page="equations-advanced"] #root .q65h .q65h-story { margin-bottom: 8px; }
+  html[data-page="equations-advanced"] #root .q65h .srn-opts.is-many .srn-opt { text-align: center; direction: ltr; }
+  html[data-page="equations-advanced"] #root .q65h .q65h-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .q65h .q65h-intro :is(.qea-line, .qea-hint) { text-align: center; }
+  html[data-page="equations-advanced"] #root .q65h .stn-row { grid-template-columns: auto 112px 0; }
+}

@@ -140,3 +140,25 @@ export const minusLine = (coefs) => `[[-(${poly(coefs)}) = ${poly(coefs.map((c) 
 export const minusAll = (coefs) => `המינוס לפני הסוגריים חל על כל האיברים: ${minusLine(coefs)}`;
 /** an exact value as math text: 2, {4|3}, -{1|2} */
 export const ratStr = (n, d) => fracStr(n, d);
+
+/* ── batch 4 (qtypes ea-7-2-a, ea-7-2-b, ea-6-4-b, ea-6-4-a, ea-6-5-g, ea-6-5-h; chapter 6 "הכל יחד") ── */
+export const MOVE_SIGN = 'מעבירים איבר לאגף השני: הסימן שלו מתהפך';
+export const SQ_NEVER_NEG = 'ריבוע של מספר אף פעם לא שלילי';
+/** a value as math text: a number, or [n, d] (an exact fraction) */
+const valStr = (g) => (Array.isArray(g) ? ratStr(g[0], g[1]) : num(g));
+/** "בהצבה של x = 3 אגף שמאל שווה 6, לא 0" (no full stop; the caller makes sure got ≠ want) */
+export const subMsg = (v, got, want, what = 'אגף שמאל') => `בהצבה של [[x = ${num(v)}]] ${what} שווה [[${valStr(got)}]], לא [[${valStr(want)}]]`;
+/**
+ * Order-free "x =" rows (pairBoxes): per wrong v, in order: not whole → מחפשים מספרים שלמים; a right root typed in two
+ * boxes → את אותו ערך כתבתם פעמיים; extra(i, v, nums) (optional, the type's own message, or null); else
+ * subMsg(v, valueAt(v), want). valueAt = the card's own left side (from its numbers). names: without ה.
+ */
+export function rootBoxes(roots, vals, valueAt, want, names, extra = null) {
+  return noStop(pairBoxes(roots, vals, (i, v, nums) => {
+    if (!Number.isInteger(v)) return 'מחפשים מספרים שלמים';
+    if (roots.includes(v) && nums.filter((x) => x === v).length > 1) return 'את אותו ערך כתבתם פעמיים';
+    const e = extra && extra(i, v, nums);
+    if (e) return e;
+    return subMsg(v, valueAt(v), want);
+  }, names));
+}

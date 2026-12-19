@@ -100,3 +100,21 @@ test('batch 3: squares, sqMsg, minusAll, ratStr, and the test parser reads {a|b}
   assert.equal(fx('{3|x} + {2|x + 1}')(1), 4); assert.equal(fx('-{1|2}')(0), -0.5); assert.equal(fx('{3(x + 1) + 2x|x(x + 1)}')(1), 4);
   assert.equal(fx('{x^3 + 2x^2|x}')(2), 8); assert.equal(fx('x != 3')(2), true);
 });
+
+import { subMsg, rootBoxes, MOVE_SIGN, SQ_NEVER_NEG } from './more-kit.js';
+test('batch 4: subMsg, rootBoxes (order-free, twice, whole, extra), constants without a full stop', () => {
+  assert.equal(subMsg(3, 6, 0), 'בהצבה של [[x = 3]] אגף שמאל שווה [[6]], לא [[0]]');
+  assert.equal(subMsg(-2, [9, 2], 4, 'הביטוי [[x^2]]'), 'בהצבה של [[x = -2]] הביטוי [[x^2]] שווה [[{9|2}]], לא [[4]]');
+  const f = (x) => x * x - x; // roots 0, 1
+  assert.deepEqual(rootBoxes([0, 1], ['1', '0'], f, 0, ['פתרון הראשון', 'פתרון השני']).ok, [true, true]);
+  assert.deepEqual(rootBoxes([0, 1], ['+1', '0'], f, 0, ['א', 'ב']).ok, [true, true]);
+  const twice = rootBoxes([0, 1], ['1', '1'], f, 0, ['א', 'ב']);
+  assert.deepEqual(twice.ok, [true, false]); assert.deepEqual(twice.msgs, ['את אותו ערך כתבתם פעמיים']);
+  assert.deepEqual(rootBoxes([0, 1], ['2', '0'], f, 0, ['א', 'ב']).msgs, ['בהצבה של [[x = 2]] אגף שמאל שווה [[2]], לא [[0]]']);
+  assert.deepEqual(rootBoxes([0, 1], ['0.5', '0'], f, 0, ['א', 'ב']).msgs, ['מחפשים מספרים שלמים']);
+  assert.deepEqual(rootBoxes([0, 1], ['4', '0'], f, 0, ['א', 'ב'], (i, v) => (v === 4 ? 'ארבע' : null)).msgs, ['ארבע']);
+  const blank = rootBoxes([0, 1], ['1', ''], f, 0, ['פתרון הראשון', 'פתרון השני']);
+  assert.match(blank.note, /השלימו גם את הפתרון השני/);
+  assert.ok(rootBoxes([0, 1], ['', ''], f, 0, ['א', 'ב']).empty);
+  for (const t of [MOVE_SIGN, SQ_NEVER_NEG]) assert.doesNotMatch(t, /\.|\[\[/);
+});

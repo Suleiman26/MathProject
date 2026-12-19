@@ -1,0 +1,10 @@
+/* "אפס נפסל" (qtypes ea-7-2-a): src/topics/equations-advanced/ZeroOut.jsx. Prefix q72a-. Equations-advanced page only.
+   The equation has fractions: drawn a little larger; the "x =" rows read left to right. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q72a .q72a-eq { font-size: 1.3rem; }
+  html[data-page="equations-advanced"] #root .q72a .q72a-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .q72a .q72a-intro .qea-line, html[data-page="equations-advanced"] #root .q72a .qea-hint { text-align: center; }
+  html[data-page="equations-advanced"] #root .q72a .srn-ask { text-align: center; }
+  html[data-page="equations-advanced"] #root .q72a .stn-row { grid-template-columns: 2.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q72a .stn-name { direction: ltr; text-align: end; font-weight: 700; }
+}

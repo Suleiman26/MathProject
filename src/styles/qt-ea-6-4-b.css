@@ -1,0 +1,9 @@
+/* "כמה פתרונות?" (qtypes ea-6-4-b): src/topics/equations-advanced/OneRoot.jsx. Prefix q64b-. Equations-advanced page only.
+   The "x =" rows read left to right. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q64b .q64b-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .q64b .q64b-intro .qea-line, html[data-page="equations-advanced"] #root .q64b .qea-hint { text-align: center; }
+  html[data-page="equations-advanced"] #root .q64b .srn-ask { text-align: center; }
+  html[data-page="equations-advanced"] #root .q64b .stn-row { grid-template-columns: 2.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q64b .stn-name { direction: ltr; text-align: end; font-weight: 700; }
+}
