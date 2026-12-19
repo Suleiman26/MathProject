@@ -1,0 +1,9 @@
+/* "חיבור וחיסור שברים" (qtypes ea-3-1-a, not live yet): src/topics/equations-advanced/AddFrac.jsx. Prefix q31a-.
+   Equations-advanced page only. Step 1 options are fractions' denominators; step 2 rows are named by the template's letters. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q31a .q31a-q { font-size: 1.35rem; }
+  html[data-page="equations-advanced"] #root .q31a .srn-ask { text-align: center; }
+  html[data-page="equations-advanced"] #root .q31a .stn-row { grid-template-columns: 1.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q31a .qea-line, html[data-page="equations-advanced"] #root .q31a .qea-hint { text-align: center; }
+  html[data-page="equations-advanced"] #root .q31a .q31a-intro { margin-top: 14px; }
+}

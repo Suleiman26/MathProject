@@ -2,7 +2,7 @@
    bag: a balanced deck of kinds (each kind exactly its weight per round, shuffled); deckOf: a card deck that never
    deals the same card twice in a row; polynomial helpers (coefficients highest power first). Pure, no React.
    Tests: node --test src/topics/equations-advanced/more-kit.test.mjs (and every type's own test). */
-import { num } from '../new/core.js';
+import { num, poly, factor, fracStr } from '../new/core.js';
 import { checkBoxes, readNum } from '../statistics/num-check.js';
 
 export const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
@@ -114,3 +114,29 @@ export function withFixed(r, deck, fixed) {
     return it;
   };
 }
+
+/* ── batch 3 (qtypes ea-6-3-g, ea-6-3-c, ea-6-3-b, ea-3-1-c, ea-3-1-b, ea-3-1-a): squares, the minus before brackets ── */
+/** (x + p)^2 as math text: 3 → "(x + 3)^2", −3 → "(x - 3)^2" */
+export const sqStr = (p) => `${factor(p)}^2`;
+/** the coefficients of (x + p)^2: [1, 2p, p²] */
+export const sqCoefs = (p) => [1, 2 * p, p * p];
+/** (x + b)(x - b) as math text */
+export const dsqStr = (b) => `(x + ${b})(x - ${b})`;
+/** a whole number > 0 is wanted (a box whose sign is printed) */
+export const POS_WHOLE = 'כתבו מספר שלם, גדול מ-[[0]]';
+/** the message for a wrong box of a printed square expansion (x ± |p|)^2 = x^2 ± ▢x + ▢ (signs printed, numbers
+    without a sign). role 'mid' | 'const'. No number of the answer is named (Fable 2026-12-19: no full stop after math). */
+export function sqMsg(p, role, v) {
+  if (!Number.isInteger(v) || v === 0) return POS_WHOLE;
+  if (v < 0) return NOSIGN;
+  if (role === 'mid') {
+    if (v === Math.abs(p)) return `זו המכפלה של [[x]] ו-[[${Math.abs(p)}]], ובאיבר האמצעי היא מופיעה פעמיים`;
+    return 'האיבר האמצעי הוא פעמיים המכפלה של שני האיברים שבסוגריים';
+  }
+  return 'המספר החופשי הוא המספר שבסוגריים בריבוע';
+}
+/** the minus before brackets, on the card's own bracket (coefficients, highest power first): never "+ -" */
+export const minusLine = (coefs) => `[[-(${poly(coefs)}) = ${poly(coefs.map((c) => -c))}]]`;
+export const minusAll = (coefs) => `המינוס לפני הסוגריים חל על כל האיברים: ${minusLine(coefs)}`;
+/** an exact value as math text: 2, {4|3}, -{1|2} */
+export const ratStr = (n, d) => fracStr(n, d);

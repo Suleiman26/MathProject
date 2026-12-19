@@ -1,0 +1,8 @@
+/* "שתי דרכים, תוצאה אחת" (qtypes ea-6-3-g): src/topics/equations-advanced/TwoWays.jsx. Prefix q63g-. Equations-advanced page only.
+   Rows are named by the template's letters; solved lines are drawn by Slots (they wrap only at "="). */
+@layer page {
+  html[data-page="equations-advanced"] #root .q63g .stn-row { grid-template-columns: 1.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q63g .qea-line, html[data-page="equations-advanced"] #root .q63g .qea-hint { text-align: center; }
+  html[data-page="equations-advanced"] #root .q63g .q63g-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .q63g .q63g-solved .eas { margin: 0 0 4px; font-size: 1.05rem; justify-content: flex-end; }
+}

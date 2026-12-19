@@ -1,0 +1,8 @@
+/* "מתי השבר לא מוגדר?" (qtypes ea-3-1-c): src/topics/equations-advanced/UndefinedAt.jsx. Prefix q31c-. Equations-advanced page only.
+   The fraction is the question, drawn large; step 2 rows read "x =" left to right. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q31c .q31c-frac { font-size: 1.35rem; }
+  html[data-page="equations-advanced"] #root .q31c .srn-ask { text-align: center; }
+  html[data-page="equations-advanced"] #root .q31c .stn-row { grid-template-columns: 2.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q31c .stn-name { direction: ltr; text-align: end; font-weight: 700; }
+}

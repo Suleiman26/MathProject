@@ -1,0 +1,8 @@
+/* "צמצום מותר או אסור?" (qtypes ea-3-1-b): src/topics/equations-advanced/ReduceCheck.jsx. Prefix q31b-. Equations-advanced page only.
+   The reduction is the question, drawn large; step 2's statements are wide buttons (text + math, may take 2–3 lines). */
+@layer page {
+  html[data-page="equations-advanced"] #root .q31b .qea-line { text-align: center; }
+  html[data-page="equations-advanced"] #root .q31b .q31b-line { font-size: 1.3rem; }
+  html[data-page="equations-advanced"] #root .q31b .srn-ask { text-align: center; }
+  html[data-page="equations-advanced"] #root .q31b .srn-opts.is-wide .srn-opt { text-align: start; line-height: 1.6; }
+}

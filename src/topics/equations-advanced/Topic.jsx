@@ -18,8 +18,8 @@ import LcdArrows from '../../components/LcdArrows';
 import DistributeArrows from '../../components/DistributeArrows';
 // Board #177: ch. 2's mixed practice = factoring only (common factor, trinomial, formula).
 import MixFactor from './MixFactor';
-// qtypes (2026-12-19): the "תרגול נוסף" tab of ch. 1 and ch. 2 (an `extra` entry, after END ORIGINAL).
-import { Ch1More, Ch2More } from './more';
+// qtypes (2026-12-19): the "תרגול נוסף" tab of ch. 1, 2 and 3 (an `extra` entry, after END ORIGINAL; ch. 3 by a 1-line display patch).
+import { Ch1More, Ch2More, Ch3More } from './more';
 import { parseEquation as eqbParse } from '../../components/eqbox/eq-core';
 // ===== BEGIN ORIGINAL =====
 
@@ -2481,7 +2481,7 @@ function App() {
       {tab===5&&<Section5/>}
       {tab===6&&<NewChapter ch={shortMult} extra={CH1_EXTRA}/>}
       {tab===7&&<NewChapter ch={factoring} extra={CH2_EXTRA}/>}
-      {tab===8&&<NewChapter ch={algFractions}/>}
+      {tab===8&&<NewChapter ch={algFractions} extra={CH3_EXTRA}/>}
     </div>);
 }
 
@@ -2556,6 +2556,7 @@ const CH2_EXTRA = [
   { id:'mix-sm', name:'מעורב: פירוק לגורמים', render:()=><MixSM/> },
   { id:'more', name:'תרגול נוסף', render:()=><Ch2More/> },                                         // qtypes: last, so stored indexes stay valid
 ];
+const CH3_EXTRA = [{ id:'more', name:'תרגול נוסף', render:()=><Ch3More/> }];                      // qtypes batch 3 (display patch at ch. 3's NewChapter)
 
 // ch. 6 › the tabs: the chapter's own equations, and solving with factoring / expansion (from the old ch. 6)
 const SOLVE_TABS = [{ k:'combo', label:'משוואות עם מכנה' }, { k:'gimel', label:'פתרון עם פירוק' }, { k:'dalet', label:'פתרון עם פיתוח' }];

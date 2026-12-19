@@ -1,0 +1,6 @@
+/* "הגינה השתנתה" (qtypes ea-6-3-b): src/topics/equations-advanced/Garden.jsx. Prefix q63b-. Equations-advanced page only. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q63b .q63b-story { margin: 0 0 6px; }
+  html[data-page="equations-advanced"] #root .q63b .q63b-story .qea-line { margin: 0 0 6px; font-weight: 600; }
+  html[data-page="equations-advanced"] #root .q63b .stn-row { grid-template-columns: auto 112px auto; }
+}

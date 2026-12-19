@@ -1,0 +1,8 @@
+/* "פישוט עם שתי נוסחאות" (qtypes ea-6-3-c): src/topics/equations-advanced/TwoFormulas.jsx. Prefix q63c-. Equations-advanced page only.
+   Rows are named by the template's letters; solved lines are drawn by Slots (they wrap only at "="). */
+@layer page {
+  html[data-page="equations-advanced"] #root .q63c .stn-row { grid-template-columns: 1.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q63c .qea-line, html[data-page="equations-advanced"] #root .q63c .qea-hint { text-align: center; }
+  html[data-page="equations-advanced"] #root .q63c .q63c-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .q63c .q63c-solved .eas { margin: 0 0 4px; font-size: 1.05rem; justify-content: flex-end; }
+}

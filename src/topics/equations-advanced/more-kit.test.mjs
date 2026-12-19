@@ -80,3 +80,23 @@ test('batch-2 decks: never the same exercise twice in a row, also next to a fixe
     for (let i = 0; i < 12; i++) { const it = d(); assert.notEqual(it.sig, last, `seed ${seed} card ${i}`); last = it.sig; }
   }
 });
+
+import { sqStr, sqCoefs, dsqStr, sqMsg, minusAll, minusLine, ratStr, NOSIGN as NOSIGN3, POS_WHOLE } from './more-kit.js';
+import { fx } from './more-testkit.mjs';
+test('batch 3: squares, sqMsg, minusAll, ratStr, and the test parser reads {a|b}', () => {
+  assert.equal(sqStr(3), '(x + 3)^2'); assert.equal(sqStr(-3), '(x - 3)^2'); assert.equal(dsqStr(2), '(x + 2)(x - 2)');
+  for (const p of [-7, -2, 1, 5]) for (const x of [-3, 0, 2, 7]) {
+    assert.equal(fx(sqStr(p))(x), sqCoefs(p).reduce((a, c) => a * x + c, 0));
+  }
+  assert.equal(sqMsg(3, 'mid', 3), 'זו המכפלה של [[x]] ו-[[3]], ובאיבר האמצעי היא מופיעה פעמיים');
+  assert.equal(sqMsg(-3, 'mid', 3), 'זו המכפלה של [[x]] ו-[[3]], ובאיבר האמצעי היא מופיעה פעמיים');
+  assert.match(sqMsg(3, 'mid', 9), /פעמיים המכפלה/); assert.match(sqMsg(3, 'const', 6), /בריבוע/);
+  assert.equal(sqMsg(3, 'const', -9), NOSIGN3); assert.equal(sqMsg(3, 'mid', 2.5), POS_WHOLE); assert.equal(sqMsg(3, 'mid', 0), POS_WHOLE);
+  for (const t of [sqMsg(3, 'mid', 3), sqMsg(3, 'mid', 9), sqMsg(3, 'const', 1)]) assert.doesNotMatch(t, /\]\]\.|\./);
+  assert.equal(minusLine([1, -6, 9]), '[[-(x^2 - 6x + 9) = -x^2 + 6x - 9]]');
+  assert.equal(minusLine([1, -3]), '[[-(x - 3) = -x + 3]]'); assert.match(minusAll([1, 0, -4]), /-\(x\^2 - 4\) = -x\^2 \+ 4/);
+  for (const c of [[1, -6, 9], [1, 3], [1, 0, -4]]) { const [l, r] = minusLine(c).slice(2, -2).split(' = '); for (const x of [-2, 1, 3]) assert.ok(fx(l)(x) === fx(r)(x)); }
+  assert.equal(ratStr(4, 2), '2'); assert.equal(ratStr(8, 6), '{4|3}'); assert.equal(ratStr(1, -2), '-{1|2}');
+  assert.equal(fx('{3|x} + {2|x + 1}')(1), 4); assert.equal(fx('-{1|2}')(0), -0.5); assert.equal(fx('{3(x + 1) + 2x|x(x + 1)}')(1), 4);
+  assert.equal(fx('{x^3 + 2x^2|x}')(2), 8); assert.equal(fx('x != 3')(2), true);
+});
