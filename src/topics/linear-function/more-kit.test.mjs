@@ -1,7 +1,7 @@
 /* qtypes batch lf-1 kit: node --test src/topics/linear-function/more-kit.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pt, minus, plus, fracStr, wholeRatio, readNumOrFrac, shuffle, makeDeck } from './more-kit.js';
+import { pt, minus, plus, fracStr, wholeRatio, readNumOrFrac, shuffle, makeDeck, lineStr, slopeTrap } from './more-kit.js';
 
 const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
 
@@ -49,4 +49,27 @@ test('shuffle keeps the items; the deck never repeats a card signature twice in 
   const keys = new Set();
   for (let t = 0; t < 500; t++) { const it = deck(); assert.notEqual(it.sig, last); last = it.sig; keys.add(it.key); }
   assert.equal(keys.size, 500);
+});
+
+test('lineStr: m = ±1 as x / -x, b = 0 left out, a negative b as " - 4", the flipped form', () => {
+  assert.equal(lineStr(3, -2), 'y = 3x - 2');
+  assert.equal(lineStr(-1, 1), 'y = -x + 1');
+  assert.equal(lineStr(1, -5), 'y = x - 5');
+  assert.equal(lineStr(2, 0), 'y = 2x');
+  assert.equal(lineStr(-4, 1, true), 'y = 1 - 4x');
+  assert.equal(lineStr(3, -2, true), 'y = -2 + 3x');
+  assert.equal(lineStr(-1, 7, true), 'y = 7 - x');
+  assert.equal(lineStr(2, 0, true), 'y = 2x');
+});
+
+test('slopeTrap: flip / sign / nodiv, never on the right value', () => {
+  assert.equal(slopeTrap(6, 2, 3), null);
+  assert.equal(slopeTrap(6, 2, 1 / 3), 'flip');
+  assert.equal(slopeTrap(6, 2, -3), 'sign');
+  assert.equal(slopeTrap(6, 2, 6), 'nodiv');
+  assert.equal(slopeTrap(6, 2, 5), null);
+  assert.equal(slopeTrap(4, 4, 1), null);        // slope 1: flip = right, so no key
+  assert.equal(slopeTrap(3, 1, 3), null);        // Δx = 1: "nodiv" = right, so no key
+  assert.equal(slopeTrap(0, 3, 0), null);
+  assert.equal(slopeTrap(2, 0, 2), null);        // no slope at all
 });

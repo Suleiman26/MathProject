@@ -16,4 +16,12 @@
   @media (hover: hover) and (pointer: fine) {
     html[data-page="linear-function"] .gk-host-row .gk-host-btn:not(.active):not(.gk-on):hover { border-color: var(--line-strong); color: var(--ink); }
   }
+  /* batch lf-2: a type marks a step's intro with "lf-ltr": its rows "y =", "x =", "m =", "b =" read left to right
+     (Fable batch 1: in RTL they draw as "= y" beside the box) */
+  html[data-page="linear-function"] #root .srn-numwrap:has(> .lf-ltr) .stn-row { direction: ltr; grid-template-columns: 2.6em 112px; }
+  html[data-page="linear-function"] #root .srn-numwrap:has(> .lf-ltr) .stn-row .stn-unit { display: none; }
+  html[data-page="linear-function"] #root .srn-numwrap:has(> .lf-ltr) .stn-name { text-align: end; font-size: 1.1rem; }
+  @media (min-width: 640px) {
+    html[data-page="linear-function"] #root .srn-numwrap:has(> .lf-ltr) .stn-row { grid-template-columns: auto 112px; }
+  }
 }

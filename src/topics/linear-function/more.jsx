@@ -5,10 +5,14 @@
    ?ch=<chapter>&sub=תרגול נוסף&type=<id>). Every Comp loads only when its chip is opened (lazyType).
      1                 "1. קריאת נקודות"   (Topic.jsx Chapter1, through GeoHost: a row "תרגול · תרגול נוסף" above it)
      5                 "5. חישוב שיפוע"    (Topic.jsx Chapter3, through GeoHost)
+     6                 "6. משוואת y=mx+b"  (Topic.jsx ChapterLineEq: LF_TAB6 adds a 4th button "תרגול נוסף" to its own
+                                            LINE_TABS row; empty list → no button; batch lf-2)
+     9                 "9. ישר מ-2 נקודות" (Topic.jsx Chapter6, through GeoHost; batch lf-2)
      'functions-intro' "3. מבוא לפונקציות" (an engine chapter: NewChapter below adds the tab to the engine's `extra`)
    Topic.jsx imports NewChapter from here instead of ../new/Mount, so ch.3 needs no ORIGINAL change; ch.1 and ch.5
-   are one display patch each (tools/display-patches.json).
-   inNw: ch.1 / ch.5 are not engine chapters, so their types get the engine's nw-* styles (MOUNT_CSS: M math, .nw
+   are one display patch each, ch.6 / ch.9 one more each (tools/display-patches.json).
+   No `group` in ch.6: all its types are unit "תרגול" (add groups to all of them when "משוואה וגרף" types arrive).
+   inNw: ch.1 / ch.5 / ch.6 / ch.9 are not engine chapters, so their types get the engine's nw-* styles (MOUNT_CSS: M math, .nw
    .card / .banner), as equation-solver's ChapterMore does. Ch.3 types render inside the engine and need no wrapper. */
 import React from 'react';
 import Mount from '../new/Mount';
@@ -32,13 +36,27 @@ export const LF_MORE = {
   'functions-intro': [
     { id: 'lf-3-1-b', label: 'פונקציה או לא?', Comp: lazyType(() => import('./FnOrNot')) },
     { id: 'lf-3-1-h', label: 'מחירון: מה אומר כל מספר?', Comp: lazyType(() => import('./PriceRule')) },
+    // lf-3-1-g
   ],
   5: [
     { id: 'lf-5-1-a', label: 'אופקי ואנכי', Comp: inNw(lazyType(() => import('./FlatSteep'))) },
     { id: 'lf-5-1-c', label: 'מצאו את השיעור החסר', Comp: inNw(lazyType(() => import('./MissingCoord'))) },
     { id: 'lf-5-1-g', label: 'איזו רמפה תלולה יותר?', Comp: inNw(lazyType(() => import('./Ramps'))) },
   ],
+  6: [
+    // lf-6-2-b
+    // lf-6-2-c
+    // lf-6-2-g
+  ],
+  9: [
+    // lf-9-1-b
+    // lf-9-1-g
+  ],
 };
+
+/* chapter 6's own sub-row (Topic.jsx LINE_TABS) gets a 4th button only when its list has a type */
+function Ch6More() { return <MorePanel list={LF_MORE[6]} />; }
+export const LF_TAB6 = LF_MORE[6].length ? [{ k: 'more', t: 'תרגול נוסף', comp: Ch6More }] : [];
 
 /** the engine chapter (../new/Mount), plus a "תרגול נוסף" tab when LF_MORE has types for it */
 export function NewChapter({ ch, extra = [] }) {

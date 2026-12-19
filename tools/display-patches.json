@@ -953,6 +953,18 @@
       "old": "  {label:'5. חישוב שיפוע',comp:Chapter3},\n",
       "new": "  {label:'5. חישוב שיפוע',comp:()=><GeoHost Base={Chapter3} list={LF_MORE[5]}/>},\n",
       "count": 1
+    },
+    {
+      "why": "qtypes: תרגול נוסף tab in ch.6 (LINE_TABS) and ch.9 (GeoHost)",
+      "old": "];\nfunction ChapterLineEq(){\n",
+      "new": "  ...LF_TAB6,\n];\nfunction ChapterLineEq(){\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes: תרגול נוסף tab in ch.6 (LINE_TABS) and ch.9 (GeoHost)",
+      "old": "  {label:'9. ישר מ-2 נקודות',comp:Chapter6},\n",
+      "new": "  {label:'9. ישר מ-2 נקודות',comp:()=><GeoHost Base={Chapter6} list={LF_MORE[9]}/>},\n",
+      "count": 1
     }
   ],
   "equation-solver": [

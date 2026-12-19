@@ -6,9 +6,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 // Chapter 3 (fixes board #84, Sulaiman 2026-11-21) comes from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/),
-// mounted through ./more.jsx, which adds its "תרגול נוסף" tab (qtypes batch lf-1, 2026-12-19). Chapters 1 and 5 get
-// the same tab through GeoHost (a row "תרגול · תרגול נוסף" above the chapter; display patches in tools/display-patches.json).
-import { NewChapter, LF_MORE } from './more';
+// mounted through ./more.jsx, which adds its "תרגול נוסף" tab (qtypes batch lf-1, 2026-12-19). Chapters 1, 5 and 9 get
+// the same tab through GeoHost (a row "תרגול · תרגול נוסף" above the chapter); chapter 6 gets it as a 4th button of its
+// own LINE_TABS (LF_TAB6, batch lf-2). Display patches in tools/display-patches.json.
+import { NewChapter, LF_MORE, LF_TAB6 } from './more';
 import { GeoHost } from '@/components/geo/GeoHost';
 // EqBox phase 2 (2026-12-07): chapters 9–10 isolate y with the shared equation tool (PointSlopeEditor).
 import EqBox from '@/components/eqbox/EqBox';
@@ -1404,6 +1405,7 @@ const LINE_TABS=[
   {k:'explain',t:'הסבר',comp:ChapterLineEqIntro},
   {k:'practice',t:'תרגול',comp:ChapterIdEq},
   {k:'graph',t:'משוואה וגרף',comp:()=><LineGraphPractice kit={LF_KIT}/>},
+  ...LF_TAB6,
 ];
 function ChapterLineEq(){
   const KEY='mp-lf-ch6-tab';
@@ -1438,7 +1440,7 @@ const CHAPTERS=[
   {label:'6. משוואת y=mx+b',comp:ChapterLineEq},
   {label:'7. סידור וזיהוי',comp:ChapterRearrangeIdEq},
   {label:'8. ישר מ-m ונקודה',comp:Chapter5},
-  {label:'9. ישר מ-2 נקודות',comp:Chapter6},
+  {label:'9. ישר מ-2 נקודות',comp:()=><GeoHost Base={Chapter6} list={LF_MORE[9]}/>},
 ];
 
 function App(){

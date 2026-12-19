@@ -48,6 +48,26 @@ export function readNumOrFrac(s) {
   return b === 0 || !Number.isFinite(a / b) ? null : a / b;
 }
 
+/** the line as text (batch lf-2): 3, -2 → 'y = 3x - 2'; -1, 1 → 'y = -x + 1'; 2, 0 → 'y = 2x';
+    flip (the free number first) 3, 1 → 'y = 1 + 3x', -4, 1 → 'y = 1 - 4x' (with b = 0 there is nothing to flip) */
+export function lineStr(m, b, flip = false) {
+  const mx = m === 1 ? 'x' : m === -1 ? '-x' : `${m}x`;
+  if (!b) return `y = ${mx}`;
+  if (flip) return `y = ${b} ${m < 0 ? '-' : '+'} ${mx.replace(/^-/, '')}`;
+  return `y = ${mx} ${b < 0 ? '-' : '+'} ${Math.abs(b)}`;
+}
+
+/** a typed slope v for the slope dy/dx → the slip it shows: 'flip' (dx/dy), 'sign' (−dy/dx), 'nodiv' (dy), or null.
+    Never a key when v is the right slope (so a right value never gets a trap message) */
+export function slopeTrap(dy, dx, v) {
+  const near = (a, b) => Math.abs(a - b) < 1e-6;
+  if (v == null || !Number.isFinite(v) || !dx || near(v, dy / dx)) return null;
+  if (dy && near(v, dx / dy)) return 'flip';
+  if (near(v, -dy / dx)) return 'sign';
+  if (near(v, dy)) return 'nodiv';
+  return null;
+}
+
 /** the shared checkMixed notes end with ".": none right after math (house rule), e.g. "השלימו גם את [[a]]" */
 export function noDotNote(r) {
   if (r && r.note) r.note = r.note.replace(/\]\]\.$/, ']]');
