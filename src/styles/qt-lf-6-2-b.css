@@ -1,0 +1,7 @@
+/* qtypes lf-6-2-b "הנקודה על הישר?" (src/topics/linear-function/PointOnLine.jsx). Prefix lf6b-. Frame: qt-st-run.css /
+   qt-st-num.css; the row "y =" reads left to right through qt-lf-host.css (.lf-ltr). Yes / no side by side. */
+@layer page {
+  html[data-page="linear-function"] #root .lf6b .lf6b-head { font-size: 1.08rem; }
+  html[data-page="linear-function"] #root .lf6b .lf6b-solved { font-size: 1.1rem; }
+  html[data-page="linear-function"] #root .lf6b .srn-opt { text-align: center; }
+}

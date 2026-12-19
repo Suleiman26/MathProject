@@ -1,0 +1,25 @@
+/* ExprStep (src/components/expr-step/ExprStep.jsx): one typed expression, checked by value. Prefix exs-.
+   Display only, any topic page. The prefix ("y =") and the box read left to right; the box takes the row's width
+   (up to 300px) so "3(x + 2) - 4" fits at 320px. Box colours only through .exs-in.bad (and the card's "done"). */
+@layer page {
+  html[data-page] #root :is(.exs-step, .exs-fb) :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page] #root .exs-label { margin-bottom: 10px; }
+  html[data-page] #root .exs-q { margin: 0 0 12px; line-height: 1.75; font-weight: 600; text-wrap: pretty; }
+  html[data-page] #root .exs-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto; max-width: 360px; cursor: text; direction: ltr; }
+  html[data-page] #root .exs-pre { flex: none; font-size: 1.2rem; font-weight: 700; color: var(--ink-2, #44423d); white-space: nowrap; }
+  html[data-page] #root .exs-in {
+    box-sizing: border-box; flex: 1 1 auto; width: 100%; max-width: 300px; min-width: 0; height: 50px; margin: 0; padding: 0 12px;
+    direction: ltr; text-align: left; font-family: var(--font); font-size: 1.25rem; font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums; border-radius: 12px;
+  }
+  html[data-page] #root .exs-in.bad { --mp-in-b: var(--bad-500, #ef4444); border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: exs-shake 300ms ease; }
+  html[data-page] #root .exs-go { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 2px; }
+  html[data-page] #root .exs-go .btn { min-height: 48px; min-width: 132px; margin: 0; }
+  html[data-page] #root .exs-fb, html[data-page] #root .exs-warn { margin: 12px 0 0; line-height: 1.75; font-weight: 600; text-wrap: pretty; }
+  html[data-page] #root .exs-solved { animation: exs-in 280ms var(--ease-out, ease-out) both; }
+  html[data-page] #root .exs-solved p { margin: 0 0 6px; line-height: 1.75; }
+  html[data-page] #root .exs-tick { float: inline-start; display: inline-grid; place-items: center; width: 26px; height: 26px; margin-inline-end: 8px; border-radius: 999px; background: var(--ok-100, #dcfce7); color: var(--ok-800, #166534); font-weight: 800; font-size: .85rem; }
+  @keyframes exs-shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+  @keyframes exs-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page] #root .exs-in.bad, html[data-page] #root .exs-solved { animation: none; } }
+}

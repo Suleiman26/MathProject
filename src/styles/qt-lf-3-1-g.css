@@ -1,0 +1,8 @@
+/* qtypes lf-3-1-g "כלל ממילים" (src/topics/linear-function/WordRule.jsx). Prefix lf3g-. Frame: qt-st-run.css /
+   qt-st-num.css; the typed rule: expr-step.css (ExprStep). The story is the question here: full ink. */
+@layer page {
+  html[data-page="linear-function"] #root .lf3g .lf3g-story { color: var(--ink); font-size: 1.05rem; font-weight: 600; }
+  html[data-page="linear-function"] #root .lf3g .lf3g-rule { font-size: 1.15rem; }
+  html[data-page="linear-function"] #root .lf3g .stn-row { grid-template-columns: auto 112px; }
+  html[data-page="linear-function"] #root .lf3g .stn-row .stn-unit { display: none; }
+}

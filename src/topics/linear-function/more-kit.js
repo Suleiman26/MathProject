@@ -2,7 +2,7 @@
    Math text goes inside [[…]] in the rich syntax of src/topics/new/rich.jsx: `{n|d}` is a stacked fraction, `y_2`
    a subscript, "-" is drawn as "−". Never `^` or `a/b` in text a student sees.
    Tests: node --test src/topics/linear-function/more-kit.test.mjs */
-import { readNum } from '../statistics/num-check.js';
+import { readNum, same } from '../statistics/num-check.js';
 
 export const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
 export const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
@@ -72,6 +72,25 @@ export function slopeTrap(dy, dx, v) {
 export function noDotNote(r) {
   if (r && r.note) r.note = r.note.replace(/\]\]\.$/, ']]');
   return r;
+}
+
+/** number boxes read with readNumOrFrac (batch lf-2). answers: the right numbers; names: each box's name for the
+    notes (math in [[…]]); msgFor(i, v, all) → the line for a wrong box.
+    → { empty } | { missing, note } (not counted) | { ok: [bool], read, msgs } */
+export function checkNums(answers, vals, msgFor, names) {
+  const blank = vals.map((v) => !String(v == null ? '' : v).trim());
+  if (blank.every(Boolean)) return { empty: true };
+  const read = vals.map(readNumOrFrac);
+  const miss = read.map((v, i) => (v === null ? i : -1)).filter((i) => i >= 0);
+  if (miss.length) {
+    const list = miss.map((i) => names[i]);
+    const last = list[list.length - 1];
+    const what = list.length < 2 ? last : `${list.slice(0, -1).join(', ')} ו${last.startsWith('[[') ? '-' : ''}${last}`;
+    const note = miss.every((i) => blank[i]) ? `השלימו גם את ${what}` : `בתיבה של ${what} כתבו מספר בלבד`;
+    return { missing: miss, note };
+  }
+  const ok = read.map((v, i) => same(v, answers[i]));
+  return { ok, read, msgs: ok.map((x, i) => (x ? null : msgFor(i, read[i], read))).filter(Boolean) };
 }
 
 /** a deck: every card's `key` differs from the one before (make(r, n) → a card with a `key` and a `kind`) */

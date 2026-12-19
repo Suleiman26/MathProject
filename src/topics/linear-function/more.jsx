@@ -36,7 +36,7 @@ export const LF_MORE = {
   'functions-intro': [
     { id: 'lf-3-1-b', label: 'פונקציה או לא?', Comp: lazyType(() => import('./FnOrNot')) },
     { id: 'lf-3-1-h', label: 'מחירון: מה אומר כל מספר?', Comp: lazyType(() => import('./PriceRule')) },
-    // lf-3-1-g
+    { id: 'lf-3-1-g', label: 'כלל ממילים', Comp: lazyType(() => import('./WordRule')) },
   ],
   5: [
     { id: 'lf-5-1-a', label: 'אופקי ואנכי', Comp: inNw(lazyType(() => import('./FlatSteep'))) },
@@ -44,13 +44,13 @@ export const LF_MORE = {
     { id: 'lf-5-1-g', label: 'איזו רמפה תלולה יותר?', Comp: inNw(lazyType(() => import('./Ramps'))) },
   ],
   6: [
-    // lf-6-2-b
-    // lf-6-2-c
-    // lf-6-2-g
+    { id: 'lf-6-2-b', label: 'הנקודה על הישר?', Comp: inNw(lazyType(() => import('./PointOnLine'))) },
+    { id: 'lf-6-2-c', label: 'חיתוך עם ציר x', Comp: inNw(lazyType(() => import('./XCross'))) },
+    { id: 'lf-6-2-g', label: 'מי תלול יותר?', Comp: inNw(lazyType(() => import('./Steeper'))) },
   ],
   9: [
-    // lf-9-1-b
-    // lf-9-1-g
+    { id: 'lf-9-1-b', label: 'על ישר אחד?', Comp: inNw(lazyType(() => import('./Collinear'))) },
+    { id: 'lf-9-1-g', label: 'המשיכו את הישר', Comp: inNw(lazyType(() => import('./ExtendLine'))) },
   ],
 };
 

@@ -1,0 +1,8 @@
+/* qtypes lf-9-1-g "המשיכו את הישר" (src/topics/linear-function/ExtendLine.jsx). Prefix lf9g-. Frame: qt-st-run.css /
+   qt-st-num.css; rows "m =", "b =", "y =" read left to right through qt-lf-host.css (.lf-ltr). */
+@layer page {
+  html[data-page="linear-function"] #root .lf9g .lf9g-head { font-size: 1.08rem; }
+  html[data-page="linear-function"] #root .lf9g .lf9g-ln { font-size: 1.05rem; }
+  /* y = mx + b: m on the left on a wide screen too */
+  html[data-page="linear-function"] #root .lf9g .srn-numwrap:has(> .lf-ltr) .stn-rows { direction: ltr; }
+}

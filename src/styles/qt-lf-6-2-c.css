@@ -1,0 +1,9 @@
+/* qtypes lf-6-2-c "חיתוך עם ציר x" (src/topics/linear-function/XCross.jsx). Prefix lf6c-. Frame: qt-st-run.css /
+   qt-st-num.css; rows "x =", "y =" read left to right through qt-lf-host.css (.lf-ltr). The four domains two by two. */
+@layer page {
+  html[data-page="linear-function"] #root .lf6c .lf6c-head { font-size: 1.15rem; }
+  html[data-page="linear-function"] #root .lf6c .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+  html[data-page="linear-function"] #root .lf6c .srn-opts.is-many .srn-opt { text-align: center; font-size: 1.1rem; }
+  /* the point is (x, y): x on the left on a wide screen too */
+  html[data-page="linear-function"] #root .lf6c .srn-numwrap:has(> .lf-ltr) .stn-rows { direction: ltr; }
+}

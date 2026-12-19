@@ -1,0 +1,8 @@
+/* qtypes lf-6-2-g "מי תלול יותר?" (src/topics/linear-function/Steeper.jsx). Prefix lf6g-. Frame: qt-st-run.css.
+   The two lines one under the other, their equations aligned; the four answers of step 1 two by two. */
+@layer page {
+  html[data-page="linear-function"] #root .lf6g .lf6g-lines { display: grid; gap: 4px; margin: 0 0 12px; }
+  html[data-page="linear-function"] #root .lf6g .lf6g-line { margin: 0; font-size: 1.08rem; }
+  html[data-page="linear-function"] #root .lf6g .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+  html[data-page="linear-function"] #root .lf6g .srn-opt { text-align: center; }
+}
