@@ -1,0 +1,7 @@
+/* "פירוק פותר משוואה" (qtypes ea-2-2-c): src/topics/equations-advanced/SolveEq.jsx. Prefix q22c-. Equations-advanced page only.
+   Step 1 rows are named by the template's letters, step 2 rows "x =" (read left to right). */
+@layer page {
+  html[data-page="equations-advanced"] #root .q22c .stn-row { grid-template-columns: 2.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q22c .stn-name { direction: ltr; text-align: end; font-weight: 700; }
+  html[data-page="equations-advanced"] #root .q22c .qea-line, html[data-page="equations-advanced"] #root .q22c .qea-hint { text-align: center; }
+}

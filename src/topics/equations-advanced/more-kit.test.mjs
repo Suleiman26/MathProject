@@ -24,3 +24,40 @@ test('polynomials and the test parser agree', () => {
   assert.equal(ev('50^2 + 2 * 50 * 1 + 1^2'), 2601); assert.equal(ev('2,500 - 9'), 2491); assert.equal(ev('-2x(2x + 5)', 1), -14);
   assert.equal(toJs('3x(2x - 1)'), '3*x*(2*x - 1)');
 });
+
+import { pairBoxes, pairMsg, withFixed, par } from './more-kit.js';
+test('pairBoxes: order-free, each answer used once, "+5" = 5, notes like checkBoxes', () => {
+  const m = (i, v) => `m${v}`;
+  assert.deepEqual(pairBoxes([3, -5], ['-5', '3'], m, ['a', 'b']).ok, [true, true]);
+  assert.deepEqual(pairBoxes([3, -5], ['+3', '−5'], m, ['a', 'b']).ok, [true, true]);
+  const r = pairBoxes([3, -5], ['3', '3'], m, ['a', 'b']); assert.deepEqual(r.ok, [true, false]); assert.deepEqual(r.msgs, ['m3']);
+  assert.deepEqual(pairBoxes([3, -5], ['7', '7'], m, ['a', 'b']).msgs, ['m7'], 'equal messages once');
+  assert.ok(pairBoxes([3, -5], ['', ''], m, ['a', 'b']).empty);
+  assert.match(pairBoxes([3, -5], ['3', ''], m, ['מספר השני', 'b']).note || pairBoxes([3, -5], ['3', ''], m, ['a', 'מספר השני']).note, /השלימו/);
+});
+test('pairMsg: every branch is true for the pair typed', () => {
+  for (let m = -9; m <= 9; m++) for (let n = -9; n <= 9; n++) {
+    if (!m || !n || m === n || m === -n) continue;
+    const s = m + n, c = m * n;
+    for (let a = -20; a <= 20; a++) for (let b = -20; b <= 20; b += 3) {
+      if ((a === m && b === n) || (a === n && b === m)) continue;
+      const t = pairMsg(c, s, a, b);
+      const eqs = [...t.matchAll(/\[\[([^\]]*=[^\]]*)\]\]/g)].map((x) => x[1]);
+      for (const e of eqs) { const [l, rr] = e.split(' = '); assert.equal(ev(l), ev(rr), t); }
+      if (/המכפלה נכונה/.test(t)) { assert.equal(a * b, c); assert.notEqual(a + b, s); }
+      else if (/הסכום נכון/.test(t)) { assert.equal(a + b, s); assert.notEqual(a * b, c); }
+      else assert.match(t, /^מחפשים שני מספרים/);
+    }
+  }
+  assert.equal(pairMsg(-15, -2, 2.5, 1), 'מחפשים מספרים שלמים');
+  assert.match(pairMsg(-15, -2, 0, -2), /^מחפשים שני מספרים/);
+  assert.equal(par(-3), '(-3)');
+});
+test('withFixed: each fixed card once, among the first 8', () => {
+  for (let seed = 1; seed < 300; seed++) {
+    let n = 0; const d = withFixed(seeded(seed), () => ({ sig: `r${n++}` }), [(k) => ({ sig: 'F1', k }), (k) => ({ sig: 'F2', k })]);
+    const got = Array.from({ length: 40 }, d).map((x) => x.sig);
+    assert.ok(got.indexOf('F1') >= 0 && got.indexOf('F1') < 8 && got.indexOf('F2') < 8 && got.indexOf('F2') >= 0);
+    assert.equal(got.filter((x) => x === 'F1').length, 1);
+  }
+});

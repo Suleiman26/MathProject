@@ -3,6 +3,7 @@
    deals the same card twice in a row; polynomial helpers (coefficients highest power first). Pure, no React.
    Tests: node --test src/topics/equations-advanced/more-kit.test.mjs (and every type's own test). */
 import { num } from '../new/core.js';
+import { checkBoxes, readNum } from '../statistics/num-check.js';
 
 export const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
 export const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
@@ -50,3 +51,54 @@ export const valAt = (coefs, x) => coefs.reduce((acc, c) => acc * x + c, 0);
 export function eqPoly(p, q) { const d = addPoly(p, q, -1); return d.every((v) => v === 0); }
 /** a number for the middle of a product: −3 → "(-3)" */
 export const par = (v) => (v < 0 ? `(${num(v)})` : num(v));
+
+/* ── batch 2 (qtypes ea-2-2-a, ea-2-2-c, ea-2-3-c, ea-6-1-g): order-free pairs, the trinomial message, fixed cards ── */
+/** the chapter's typing line under a (x + ▢) template (factoring.js SIGNED) */
+export const SIGNED = 'מספר שלילי כותבים עם מינוס, למשל [[-4]]';
+/** under a template whose signs are printed (x^2 - ▢x + ▢): the boxes take numbers without a sign */
+export const PRINTED = 'הסימנים כבר כתובים: בתיבות כותבים מספרים בלי סימן';
+export const NOSIGN = 'הסימן כבר כתוב: כתבו מספר בלי מינוס';
+/** "+5" typed = 5 (one leading plus) */
+export const plus = (vals) => vals.map((v) => String(v ?? '').trim().replace(/^\+/, ''));
+
+/**
+ * Like checkBoxes (../statistics/num-check.js: same { empty } / { missing, note } / { ok, msgs }), but ORDER-FREE:
+ * box i is right when its number equals an answer not used by an earlier box (3, −5 = −5, 3; 3, 3 → the second
+ * box is wrong). msgFor(i, v, nums) gets every typed number; equal messages are shown once.
+ */
+export function pairBoxes(answers, vals, msgFor, names) {
+  const vs = plus(vals);
+  const base = checkBoxes(answers.map(() => 0), vs, () => '', names);
+  if (base.empty || base.missing) return base;
+  const nums = vs.map(readNum);
+  const left = [...answers];
+  const ok = nums.map((v) => { const k = left.findIndex((a) => Math.abs(a - v) < 1e-9); if (k < 0) return false; left.splice(k, 1); return true; });
+  const msgs = [];
+  ok.forEach((x, i) => { if (!x) { const m = msgFor(i, nums[i], nums); if (m && !msgs.includes(m)) msgs.push(m); } });
+  return { ok, msgs };
+}
+
+/** the message for a wrong typed pair a, b of the trinomial x² + sx + c (the right pair is unique, so a wrong pair
+    never has both the product and the sum right); always true for the pair typed */
+export function pairMsg(c, s, a, b) {
+  if (!Number.isInteger(a) || !Number.isInteger(b)) return 'מחפשים מספרים שלמים';
+  const gen = `מחפשים שני מספרים: המכפלה [[${num(c)}]] והסכום [[${num(s)}]]`;
+  if (a === 0 || b === 0) return gen;
+  const P = a * b, S = a + b;
+  if (P === c && S !== s) return `המכפלה נכונה, [[${par(a)} * ${par(b)} = ${num(P)}]], אבל הסכום [[${par(a)} + ${par(b)} = ${num(S)}]] ולא [[${num(s)}]]`;
+  if (S === s && P !== c) return `הסכום נכון, [[${par(a)} + ${par(b)} = ${num(S)}]], אבל המכפלה [[${par(a)} * ${par(b)} = ${num(P)}]] ולא [[${num(c)}]]`;
+  return gen;
+}
+
+/** a deck that deals each of Sulaiman's own cards once, at a random place among the first 8, then only `deck` */
+export function withFixed(r, deck, fixed) {
+  const at = shuffle(r, [0, 1, 2, 3, 4, 5, 6, 7]).slice(0, fixed.length);
+  let n = 0, last = '';
+  return () => {
+    const k = at.indexOf(n);
+    let it = k >= 0 ? fixed[k](`f${n + 1}`) : deck();
+    if (k < 0 && it.sig === last) it = deck();
+    n += 1; last = it.sig;
+    return it;
+  };
+}

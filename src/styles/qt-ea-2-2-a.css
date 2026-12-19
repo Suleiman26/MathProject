@@ -1,0 +1,10 @@
+/* "טבלת מכפלה וסכום" (qtypes ea-2-2-a): src/topics/equations-advanced/ProductSum.jsx. Prefix q22a-. Equations-advanced page only.
+   The 4–6 pairs are a table of two columns (a pair and its sign-flipped twin side by side), also on a phone. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q22a .stn-row { grid-template-columns: 1.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q22a .q22a-cap { text-align: center; }
+  html[data-page="equations-advanced"] #root .q22a .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+  html[data-page="equations-advanced"] #root .q22a .srn-opts.is-many .srn-opt { text-align: center; }
+  html[data-page="equations-advanced"] #root .q22a .q22a-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .q22a .qea-hint { text-align: center; }
+}

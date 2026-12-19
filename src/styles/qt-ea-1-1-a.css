@@ -1,0 +1,5 @@
+/* "מה חסר בריבוע?" (qtypes ea-1-1-a): src/topics/equations-advanced/MissingSq.jsx. Prefix q11a-. Equations-advanced page only. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q11a .stn-row { grid-template-columns: 1.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q11a .qea-line, html[data-page="equations-advanced"] #root .q11a .qea-hint { text-align: center; }
+}

@@ -1,0 +1,6 @@
+/* "באיזו שיטה מפרקים?" (qtypes ea-2-3-a): src/topics/equations-advanced/WhichMethod.jsx. Prefix q23a-. Equations-advanced page only.
+   The expression of each step is its question, drawn large and centred. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q23a .qea-line { text-align: center; }
+  html[data-page="equations-advanced"] #root .q23a .srn-ask { text-align: center; font-size: 1.15rem; font-weight: 700; }
+}

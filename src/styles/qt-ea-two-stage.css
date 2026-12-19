@@ -1,0 +1,7 @@
+/* Two-stage factoring (qtypes ea-6-1-g, ea-2-3-c): src/topics/equations-advanced/TwoStage.jsx. Prefix q2s-.
+   Equations-advanced page only. Rows are named by the template's letters. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q2s .stn-row { grid-template-columns: 1.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q2s .qea-line, html[data-page="equations-advanced"] #root .q2s .qea-hint { text-align: center; }
+  html[data-page="equations-advanced"] #root .q2s .q2s-intro { margin-top: 14px; }
+}
