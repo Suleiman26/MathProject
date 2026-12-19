@@ -1,40 +1,40 @@
 /* The exercise frame of the statistics "תרגול נוסף" types of chapters 1, 3, 4 (qtypes st-1-1-g, st-3-1-g, st-3-1-b,
-   st-3-1-c, st-4-1-c): src/topics/statistics/more-run.jsx. Prefix srn-. Statistics page only.
+   st-3-1-c, st-4-1-c): src/topics/statistics/more-run.jsx. Prefix srn-. Any topic page (html[data-page], same specificity; widened 2026-12-19 so every topic can use StepRun).
    Card top (title + count), choice steps (answer pills: right green, wrong red, the right one outlined after a miss),
    the end banner / card and the quiet "תרגיל אחר". Each type adds its own head styles in its own file. */
 @layer page {
-  html[data-page="statistics"] #root .srn :is(.nw-m, .nw-v) { color: inherit !important; }
-  html[data-page="statistics"] #root .srn-card { scroll-margin-top: 76px; }
-  html[data-page="statistics"] #root .srn-card:focus { outline: none; }
-  html[data-page="statistics"] #root .srn-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
-  html[data-page="statistics"] #root .srn-tag { border: 0; padding: 0; margin: 0; }
-  html[data-page="statistics"] #root .srn-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
-  html[data-page="statistics"] #root .srn-story { margin: 0 0 12px; line-height: 1.75; color: var(--ink-2, #44423d); text-wrap: pretty; }
-  html[data-page="statistics"] #root .srn-q { margin: 0 0 12px; line-height: 1.7; font-weight: 700; color: var(--ink, #1c1b19); text-wrap: pretty; }
-  html[data-page="statistics"] #root .srn-step + .srn-step,
-  html[data-page="statistics"] #root .srn-numwrap + .srn-step,
-  html[data-page="statistics"] #root .srn-step + .srn-numwrap,
-  html[data-page="statistics"] #root .srn-numwrap + .srn-numwrap { margin-top: 12px; }
-  html[data-page="statistics"] #root .srn-label { margin-bottom: 6px; }
-  html[data-page="statistics"] #root .srn-ask { margin: 0 0 10px; line-height: 1.6; font-weight: 600; color: var(--ink, #1c1b19); text-wrap: pretty; }
-  html[data-page="statistics"] #root .srn-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 440px; margin: 0 auto; }
-  html[data-page="statistics"] #root .srn-opts.is-many { grid-template-columns: 1fr; max-width: 520px; }
-  html[data-page="statistics"] #root .srn-opt { margin: 0; min-width: 0; min-height: 52px; padding: 9px 12px; font-size: 1rem; font-weight: 700; border-radius: 14px; line-height: 1.45; text-wrap: pretty; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  html[data-page="statistics"] #root .srn-opts.is-many .srn-opt { text-align: start; font-weight: 600; }
-  html[data-page="statistics"] #root .srn-opt:disabled { cursor: default; opacity: 1; }
-  html[data-page="statistics"] #root .srn-opt.srn-off { opacity: .5; box-shadow: none; }
-  html[data-page="statistics"] #root .srn-opt.srn-reveal { background: var(--surface, #fff); border: 2px dashed var(--ok-500, #22c55e); color: var(--ok-800, #166534); box-shadow: none; }
-  html[data-page="statistics"] #root .srn-fb { margin: 10px 0 0; font-weight: 600; line-height: 1.8; text-wrap: pretty; }
-  html[data-page="statistics"] #root .srn-why { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); font-weight: 600; line-height: 1.8; text-wrap: pretty; }
-  html[data-page="statistics"] #root .srn-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
-  html[data-page="statistics"] #root .srn-lesson { margin: 0 0 12px; text-wrap: pretty; }
-  html[data-page="statistics"] #root .srn-end .srn-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
-  html[data-page="statistics"] #root :is(.srn-end, .srn-banner) .btn { min-height: 48px; min-width: 160px; }
-  html[data-page="statistics"] #root .srn-skip { margin: 4px 0 14px; }
-  html[data-page="statistics"] #root .srn-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
-  html[data-page="statistics"] #root .srn-solved-ln { margin: 0 0 4px !important; font-weight: 600; line-height: 1.8; text-wrap: pretty; }
+  html[data-page] #root .srn :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page] #root .srn-card { scroll-margin-top: 76px; }
+  html[data-page] #root .srn-card:focus { outline: none; }
+  html[data-page] #root .srn-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line, #e7e5e0); padding-bottom: 8px; margin-bottom: 10px; }
+  html[data-page] #root .srn-tag { border: 0; padding: 0; margin: 0; }
+  html[data-page] #root .srn-count { font-size: .85rem; font-weight: 600; color: var(--ok-700, #15803d); background: var(--ok-50, #f0fdf4); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+  html[data-page] #root .srn-story { margin: 0 0 12px; line-height: 1.75; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page] #root .srn-q { margin: 0 0 12px; line-height: 1.7; font-weight: 700; color: var(--ink, #1c1b19); text-wrap: pretty; }
+  html[data-page] #root .srn-step + .srn-step,
+  html[data-page] #root .srn-numwrap + .srn-step,
+  html[data-page] #root .srn-step + .srn-numwrap,
+  html[data-page] #root .srn-numwrap + .srn-numwrap { margin-top: 12px; }
+  html[data-page] #root .srn-label { margin-bottom: 6px; }
+  html[data-page] #root .srn-ask { margin: 0 0 10px; line-height: 1.6; font-weight: 600; color: var(--ink, #1c1b19); text-wrap: pretty; }
+  html[data-page] #root .srn-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 440px; margin: 0 auto; }
+  html[data-page] #root .srn-opts.is-many { grid-template-columns: 1fr; max-width: 520px; }
+  html[data-page] #root .srn-opt { margin: 0; min-width: 0; min-height: 52px; padding: 9px 12px; font-size: 1rem; font-weight: 700; border-radius: 14px; line-height: 1.45; text-wrap: pretty; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  html[data-page] #root .srn-opts.is-many .srn-opt { text-align: start; font-weight: 600; }
+  html[data-page] #root .srn-opt:disabled { cursor: default; opacity: 1; }
+  html[data-page] #root .srn-opt.srn-off { opacity: .5; box-shadow: none; }
+  html[data-page] #root .srn-opt.srn-reveal { background: var(--surface, #fff); border: 2px dashed var(--ok-500, #22c55e); color: var(--ok-800, #166534); box-shadow: none; }
+  html[data-page] #root .srn-fb { margin: 10px 0 0; font-weight: 600; line-height: 1.8; text-wrap: pretty; }
+  html[data-page] #root .srn-why { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); font-weight: 600; line-height: 1.8; text-wrap: pretty; }
+  html[data-page] #root .srn-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page] #root .srn-lesson { margin: 0 0 12px; text-wrap: pretty; }
+  html[data-page] #root .srn-end .srn-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
+  html[data-page] #root :is(.srn-end, .srn-banner) .btn { min-height: 48px; min-width: 160px; }
+  html[data-page] #root .srn-skip { margin: 4px 0 14px; }
+  html[data-page] #root .srn-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+  html[data-page] #root .srn-solved-ln { margin: 0 0 4px !important; font-weight: 600; line-height: 1.8; text-wrap: pretty; }
   @media (min-width: 640px) {
-    html[data-page="statistics"] #root .srn-opts.is-many.is-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 620px; }
-    html[data-page="statistics"] #root .srn-opts.is-many.is-wide .srn-opt { text-align: center; }
+    html[data-page] #root .srn-opts.is-many.is-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 620px; }
+    html[data-page] #root .srn-opts.is-many.is-wide .srn-opt { text-align: center; }
   }
 }
