@@ -2369,6 +2369,59 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/ReduceCheck.jsx, reduce-check.js"
+    },
+    {
+      "id": "pp-2-2-c",
+      "date": "2026-12-19",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › הזזה אופקית › שתי תשובות",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-2-c",
+      "type": "שתי תשובות",
+      "desc": "מחפשים p כך ש-y = (x − p)² (או y = −(x − p)²) תעבור דרך נקודה נתונה. קודם בוחרים כמה ערכים של p מתאימים: שניים, אחד (הנקודה על ציר x) או אף אחד (הריבוע לא יכול להיות שלילי). כשיש שניים מקלידים את שניהם, בכל סדר. לטעות מוצגת ההצבה של המספר שהוקלד.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/TwoAnswers.jsx, two-answers.js"
+    },
+    {
+      "id": "pp-2-3-a",
+      "date": "2026-12-19",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › הזזה משולבת › פותחים את הסוגריים",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-3-a",
+      "type": "פותחים את הסוגריים",
+      "desc": "מ-y = a(x − p)² + k לצורה y = ax² + bx + c בשני שלבים: פותחים את הריבוע (m, n), ואז מקלידים b ו-c. לטעות מוצג ערך הנוסחה שלהם מול הערך הנכון בנקודה, ושורה לפי סוג הטעות (כפל כל איבר בכל איבר, סימן, המספר שלפני הסוגריים, המספר שבסוף).",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/OpenBrackets.jsx, open-brackets.js"
+    },
+    {
+      "id": "pp-2-3-g",
+      "date": "2026-12-19",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › הזזה משולבת › מנהרה ומזרקה",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-3-g",
+      "type": "מנהרה ומזרקה",
+      "desc": "תקרה של מנהרה או סילון של מזרקה, y = a(x − p)² + k עם מינוס לפני הסוגריים. מקלידים את הנקודה הגבוהה ביותר (מרחק וגובה) ואחר כך את הגובה במרחק אחר. הודעה לכל טעות: שכחו להעלות בריבוע, הסימן, המרחק נמדד מהקיר.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/HighPoint.jsx, high-point.js"
+    },
+    {
+      "id": "pp-5-1-a",
+      "date": "2026-12-19",
+      "tab": "5. קודקוד ממשוואה › תרגול נוסף › קודקוד שאינו שלם",
+      "href": "/topics/parabola-practice?ch=5.%20%D7%A7%D7%95%D7%93%D7%A7%D7%95%D7%93%20%D7%9E%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-5-1-a",
+      "type": "קודקוד שאינו שלם",
+      "desc": "קודקוד שה-x שלו חצי וה-y שלו רבע או חצי, כמו בדוגמה x² − 3x + 2 → (1.5, −0.25). מקלידים x ואז y, במספר עשרוני או כשבר (3/2; במקלדת של האתר יש מקש /). לטעות ב-x מוצג שהערכים משני צדיו לא שווים; לטעות ב-y שורה לפי סוג הטעות.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/HalfVertex.jsx, half-vertex.js"
     }
   ]
 }
