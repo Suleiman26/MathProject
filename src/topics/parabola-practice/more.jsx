@@ -25,6 +25,8 @@ export const PP_MORE = {
     { id: 'pp-4-1-b', label: 'הערך הקטן ביותר', Comp: lazyType(() => import('./types/MinValue.jsx')) },
   ],
   'קודקוד ממשוואה': [
+    // batch 4 (plan-parabola-practice-4.md)
+    { id: 'pp-5-1-a', label: 'קודקוד שאינו שלם', Comp: lazyType(() => import('./types/HalfVertex.jsx')) },
     { id: 'pp-5-1-c', label: 'מצאו את b', Comp: lazyType(() => import('./types/FindB.jsx')) },
   ],
   // batch 3 (plan-parabola-practice-3.md): chapters 7, 9, 10, keys = SECTION_NAMES letter for letter (Latin y, slashes)
@@ -47,6 +49,10 @@ export const SHIFTS_MORE = [
   { id: 'pp-2-1-c', label: 'טבלה שזזה', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/ShiftTable.jsx')) },
   { id: 'pp-2-2-a', label: 'מינוס זה שמאלה?', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/MinusLeft.jsx')) },
   { id: 'pp-2-2-b', label: 'הנקודה הנמוכה', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/LowPoint.jsx')) },
+  // batch 4 (plan-parabola-practice-4.md): groups stay in the order אנכית → אופקית → משולבת
+  { id: 'pp-2-2-c', label: 'שתי תשובות', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/TwoAnswers.jsx')) },
+  { id: 'pp-2-3-a', label: 'פותחים את הסוגריים', group: 'הזזה משולבת', Comp: lazyType(() => import('./types/OpenBrackets.jsx')) },
+  { id: 'pp-2-3-g', label: 'מנהרה ומזרקה', group: 'הזזה משולבת', Comp: lazyType(() => import('./types/HighPoint.jsx')) },
 ];
 
 export const SHIFTS_EXTRA = SHIFTS_MORE.length ? [{ id: 'more', name: 'תרגול נוסף', render: () => <MorePanel list={SHIFTS_MORE} /> }] : [];
