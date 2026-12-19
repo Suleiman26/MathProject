@@ -45,4 +45,22 @@
   @media (min-width: 640px) {
     html[data-page="parabola-practice"] #root .ppt .stn-rows { grid-template-columns: repeat(5, 84px); gap: 10px 14px; }
   }
+
+  /* batch 3: RangeStep (pp-9-1-a; his chapter-9 rows MonoRows inside a step card). Phones: one compact line per row
+     (label, box < box) so both rows, "בדיקה" and the message fit above the site keypad at 320×568; his chapter 9 is not
+     touched (scoped to .ppr-step) */
+  html[data-page="parabola-practice"] #root .ppr-step .pp-mon-hint { margin-top: 0; }
+  html[data-page="parabola-practice"] #root .ppr-ask { display: flex; flex-direction: column; }
+  @media (max-width: 480px) {
+    /* the message right under the rows, "בדיקה" after it: with the keypad open its ✓ checks, and the message stays above it */
+    html[data-page="parabola-practice"] #root .ppr-ask > :is(.stn-fb, .stn-warn) { order: 1; margin-top: 10px; }
+    html[data-page="parabola-practice"] #root .ppr-ask > .stn-go { order: 2; }
+    html[data-page="parabola-practice"] #root .ppr-ask > .stn-fb { padding-block: 8px; font-size: 15px; line-height: 1.55; }
+    html[data-page="parabola-practice"] #root .ppr-step .pp-range { gap: 6px; margin-top: 8px; padding: 6px 8px; }
+    html[data-page="parabola-practice"] #root .ppr-step .pp-range-l { flex: 1 1 auto; min-width: 0; font-size: 14.5px; white-space: nowrap; }
+    html[data-page="parabola-practice"] #root .ppr-step .pp-range-m { gap: 4px; }
+    html[data-page="parabola-practice"] #root .card .ppr-step .pp-range .pp-rv { width: 48px !important; padding: 0 2px; }
+    html[data-page="parabola-practice"] #root .ppr-step .pp-gt { font-size: 22px; }
+    html[data-page="parabola-practice"] #root .ppr-step .pp-mon-hint { font-size: 13.5px; line-height: 1.5; margin-bottom: 6px; }
+  }
 }

@@ -35,14 +35,15 @@ export function rangeMsg(it, res, R, F) {
   if (res.code === 'empty') return { kind: 'warn', lines: ['השלימו את שתי השורות: [[x]] במשבצת אחת ומספר בשנייה'] };
   if (res.code === 'form') return { kind: 'warn', lines: ['בכל שורה [[x]] במשבצת אחת ומספר בשנייה'] };
   if (res.code === 'num') return { kind: 'err', lines: [`הגבול בין העלייה לירידה הוא ה-[[x]] של הקודקוד, [[x = ${num(it.h)}]]`] };
-  // 'dir': the first wrong row, its own claim failing at two real points on the side it names (Fable SHOULD: the row as read)
+  // 'dir': the first wrong row, its own claim failing at two real points on the side it names (Fable SHOULD: the row as read;
+  // short, so it fits above the site keypad at 320×568)
   const isRise = !res.rise;
   const row = isRise ? R : F;
   const [p, q] = row.dir === 'gt' ? [it.h + 1, it.h + 2] : [it.h - 2, it.h - 1];
   const y1 = y(it, p), y2 = y(it, q);
   return {
     kind: 'err',
-    lines: [`לפי מה שכתבתם היא ${isRise ? 'עולה' : 'יורדת'} כאשר [[${rowText(row)}]], אבל מ-[[x = ${num(p)}]] ל-[[x = ${num(q)}]] הערך ${y2 > y1 ? 'עולה' : 'יורד'} מ-[[${num(y1)}]] ל-[[${num(y2)}]]`],
+    lines: [`כאשר [[${rowText(row)}]] היא לא ${isRise ? 'עולה' : 'יורדת'}: מ-[[x = ${num(p)}]] ל-[[x = ${num(q)}]] הערך ${y2 > y1 ? 'עולה' : 'יורד'} מ-[[${num(y1)}]] ל-[[${num(y2)}]]`],
   };
 }
 export const solved = (it) => {

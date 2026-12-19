@@ -67,9 +67,9 @@ test('messages: dir values are the real y and really go the stated way; the row 
       const m = rangeMsg(it, res, monoRow(a), monoRow(b));
       assert.equal(m.kind, 'err');
       const ln = m.lines[0];
-      const g = ln.match(/היא (עולה|יורדת) כאשר \[\[(.+?)\]\], אבל מ-\[\[x = (-?\d+)\]\] ל-\[\[x = (-?\d+)\]\] הערך (עולה|יורד) מ-\[\[(-?\d+)\]\] ל-\[\[(-?\d+)\]\]$/);
+      const g = ln.match(/^כאשר \[\[(.+?)\]\] היא לא (עולה|יורדת): מ-\[\[x = (-?\d+)\]\] ל-\[\[x = (-?\d+)\]\] הערך (עולה|יורד) מ-\[\[(-?\d+)\]\] ל-\[\[(-?\d+)\]\]$/);
       assert.ok(g, ln);
-      const [, claim, rowTxt, p, q, went, y1, y2] = g;
+      const [, rowTxt, claim, p, q, went, y1, y2] = g;
       assert.equal(Number(y1), y(it, Number(p))); assert.equal(Number(y2), y(it, Number(q)));
       assert.ok(Number(p) < Number(q));
       assert.equal(went === 'עולה', Number(y2) > Number(y1));

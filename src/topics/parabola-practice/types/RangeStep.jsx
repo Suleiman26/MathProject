@@ -52,7 +52,8 @@ export default function RangeStep({ label, a, h, msg, solved, onEnd }) {
   useEffect(() => {
     if (!note) return undefined;
     const t = setTimeout(() => {
-      if (kpOpen()) keepAboveKeypad([msgRef.current, goRef.current], ask.current);
+      // with the keypad: his hint may scroll away, the first row stays under the top bar (phones 320×568)
+      if (kpOpen()) keepAboveKeypad([msgRef.current, goRef.current], (ask.current && ask.current.querySelector('.pp-range')) || ask.current);
       else bringUp(msgRef.current, ask.current);
     }, 160);
     return () => clearTimeout(t);
