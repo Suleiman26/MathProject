@@ -1888,6 +1888,91 @@
       ],
       "level": "easy",
       "ref": "src/topics/equations-advanced/BiggestFactor.jsx, biggest-factor.js"
+    },
+    {
+      "id": "lf-1-1-c",
+      "date": "2026-12-19",
+      "tab": "1. קריאת נקודות › תרגול נוסף › כמה צעדים ביניהן?",
+      "href": "/topics/linear-function?ch=1.%20%D7%A7%D7%A8%D7%99%D7%90%D7%AA%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-1-1-c",
+      "type": "כמה צעדים ביניהן?",
+      "desc": "שתי נקודות עם אותו y (או אותו x), בלי גרף. מקלידים את המרחק ביניהן. משוב לטעויות הנפוצות: מרחק שלילי, חיבור כשהנקודות באותו צד של 0, חיסור כשהן משני הצדדים, ספירת נקודות במקום צעדים.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "easy",
+      "ref": "src/topics/linear-function/StepsApart.jsx, steps-apart.js"
+    },
+    {
+      "id": "lf-3-1-b",
+      "date": "2026-12-19",
+      "tab": "3. מבוא לפונקציות › תרגול נוסף › פונקציה או לא?",
+      "href": "/topics/linear-function?ch=3.%20%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-3-1-b",
+      "type": "פונקציה או לא?",
+      "desc": "טבלת x ו-y (4–5 עמודות). מחליטים אם זו פונקציה, ואז בוחרים את הסיבה מתוך ארבע. y שחוזר, טבלה לא מסודרת ומספר העמודות מופיעים בחצי מהטבלאות משני הסוגים, כך שהם לא מסגירים את התשובה. אחרי הסיבה מסומנות שתי העמודות עם אותו x.",
+      "answer": [
+        "true-false",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/linear-function/FnOrNot.jsx, fn-or-not.js, XYTable.jsx"
+    },
+    {
+      "id": "lf-3-1-h",
+      "date": "2026-12-19",
+      "tab": "3. מבוא לפונקציות › תרגול נוסף › מחירון: מה אומר כל מספר?",
+      "href": "/topics/linear-function?ch=3.%20%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-3-1-h",
+      "type": "מחירון: מה אומר כל מספר?",
+      "desc": "5 סיפורי מחירון (בריכה, מונית, באולינג, חניון, חוג) בטבלה, לפעמים בקפיצות של 2. מקלידים את הכלל y = ax + b, מחשבים מחיר רחוק (8–20 יחידות), ובוחרים מה אומר כל מספר בכלל: מה משלמים פעם אחת ומה על כל יחידה.",
+      "answer": [
+        "type-numbers",
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/PriceRule.jsx, price-rule.js, XYTable.jsx"
+    },
+    {
+      "id": "lf-5-1-a",
+      "date": "2026-12-19",
+      "tab": "5. חישוב שיפוע › תרגול נוסף › אופקי ואנכי",
+      "href": "/topics/linear-function?ch=5.%20%D7%97%D7%99%D7%A9%D7%95%D7%91%20%D7%A9%D7%99%D7%A4%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-5-1-a",
+      "type": "אופקי ואנכי",
+      "desc": "שתי נקודות: מקלידים את הפרש ה-y ואת הפרש ה-x (בכל סדר עקבי), בוחרים את השיפוע (0, אינו מוגדר, או מספר) ואת צורת הישר. 40% עם אותו y, 40% עם אותו x ו-20% ישרים רגילים, כך ש\"תמיד 0\" לא עובד.",
+      "answer": [
+        "type-numbers",
+        "choice",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/FlatSteep.jsx, flat-steep.js"
+    },
+    {
+      "id": "lf-5-1-c",
+      "date": "2026-12-19",
+      "tab": "5. חישוב שיפוע › תרגול נוסף › מצאו את השיעור החסר",
+      "href": "/topics/linear-function?ch=5.%20%D7%97%D7%99%D7%A9%D7%95%D7%91%20%D7%A9%D7%99%D7%A4%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-5-1-c",
+      "type": "מצאו את השיעור החסר",
+      "desc": "נתונים השיפוע (±2 עד ±4) ונקודה אחת; בנקודה השנייה שיעור אחד הוא k. בוחרים את המשוואה הנכונה מתוך ארבע (הפוכה, סדר חיסור מעורב, פלוס), ומקלידים את k. כל ערך שגוי מקבל את השיפוע שהוא נותן באמת.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/MissingCoord.jsx, missing-coord.js"
+    },
+    {
+      "id": "lf-5-1-g",
+      "date": "2026-12-19",
+      "tab": "5. חישוב שיפוע › תרגול נוסף › איזו רמפה תלולה יותר?",
+      "href": "/topics/linear-function?ch=5.%20%D7%97%D7%99%D7%A9%D7%95%D7%91%20%D7%A9%D7%99%D7%A4%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-5-1-g",
+      "type": "איזו רמפה תלולה יותר?",
+      "desc": "שתי רמפות, לכל אחת עלייה ואורך אופקי. מקלידים את שני השיפועים (מספר עשרוני או שבר כמו 3/12) ובוחרים את התלולה, או ששתיהן תלולות באותה מידה. ברוב התרגילים הרמפה הגבוהה או הקצרה אינה התלולה.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/Ramps.jsx, ramps.js"
     }
   ]
 }
