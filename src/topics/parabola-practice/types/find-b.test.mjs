@@ -25,6 +25,7 @@ test('step 1 messages: line 1 is the typed b failing (its true vertex x, reduced
     for (const t of [2 * a * h, -2 * h, -a * h, it.b + 1, 0, it.b * 2]) {
       if (t === it.b) continue;
       const ms = msg1(it, t);
+      if (!Number.isInteger(t)) { assert.deepEqual(ms, ['כאן [[b]] הוא מספר שלם']); continue; }
       assert.ok(ms.length <= 2);
       const g = /\[\[x = (-?)(?:\{(\d+)\|(\d+)\}|([\d.]+))\]\]/.exec(ms[0]);
       const v = (g[1] ? -1 : 1) * (g[4] !== undefined ? Number(g[4]) : Number(g[2]) / Number(g[3]));
@@ -37,6 +38,7 @@ test('step 1 messages: line 1 is the typed b failing (its true vertex x, reduced
       assert.ok(elCount(ms.join(' '), 2) < 40);
     }
   }
+  for (const it of cards.slice(0, 200)) assert.deepEqual(msg1(it, it.b + 0.001), ['כאן [[b]] הוא מספר שלם']);
   assert.equal(vx(2, 6), '-{3|2}');
   assert.equal(vx(-2, 6), '{3|2}');
   assert.equal(vx(0.5, -4), '4');

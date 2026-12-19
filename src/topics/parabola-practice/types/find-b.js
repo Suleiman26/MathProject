@@ -47,6 +47,7 @@ export function vx(a, t) {
   return a === 0.5 ? num(-t) : fracStr(-t, 2 * a);
 }
 export function msg1(it, t) {
+  if (!Number.isInteger(t)) return ['כאן [[b]] הוא מספר שלם'];   // a typed decimal: no rounded vertex x stated as a fact
   const out = [`עם [[b = ${num(t)}]] מקבלים [[x = ${vx(it.a, t)}]], ולא [[${num(it.h)}]]`];
   const { a, h } = it;
   if (same(t, 2 * a * h)) out.push('שימו לב למינוס בנוסחה [[x = {-b|2a}]]');

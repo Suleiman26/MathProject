@@ -66,6 +66,14 @@ test('messages are true on their card; ≤ 40 elements', () => {
   }
 });
 
+test('a typed decimal (4.1, 0.3): no float noise in any message (Fable MUST)', () => {
+  for (const it of cards) for (const t of [4.1, 0.3, -2.7]) {
+    if (Math.abs(t - it.h) < 1e-9) continue;
+    const m = msg(it, t);
+    assert.ok(!/\d\.\d{4,}/.test(m), m);
+  }
+});
+
 test('words: 0 × "קודקוד" (texts and JSX), no full stop after math', () => {
   for (const it of cards.slice(0, 500)) for (const t of [TEXT.head, TEXT.ask1, TEXT.lesson, TEXT.title, TEXT.label1, solved(it), msg(it, it.h + 1), msg(it, it.x1)]) {
     assert.ok(!t.includes('קודקוד'), t);

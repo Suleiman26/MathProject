@@ -12,7 +12,7 @@ export default function MinValue() {
       makeDeck={makeDeck}
       cls="ppv"
       view={(it) => ({
-        title: TEXT.title,
+        title: label1(it),
         head: (
           <>
             <p className="srn-story"><Glued text={TEXT.head} /></p>

@@ -36,6 +36,7 @@ test('small helpers', () => {
 
 test('batch 2 helpers: dist, axisCurve (whole y at whole x, axis h), readRows', () => {
   assert.equal(dist(0.5), 'חצי יחידה'); assert.equal(dist(1), 'יחידה אחת'); assert.equal(dist(1.5), '[[1.5]] יחידות');
+  assert.equal(units(4.1 - 1), '[[3.1]] יחידות'); assert.equal(dist(4.1 - 1), '[[3.1]] יחידות');
   assert.equal(andDist(1), 'ויחידה אחת'); assert.equal(andDist(0.5), 'וחצי יחידה'); assert.equal(andDist(4), 'ו-[[4]] יחידות');
   const r = rng(4);
   for (let i = 0; i < 2000; i++) {

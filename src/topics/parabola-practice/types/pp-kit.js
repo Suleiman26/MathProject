@@ -24,13 +24,13 @@ export const fv = (a, p, k) => `${a === 1 ? '' : a === -1 ? '-' : (a < 0 ? '-' :
 
 export const pt = (x, y) => `(${num(x)}, ${num(y)})`;
 /** "יחידה אחת" / "[[3]] יחידות" */
-export const units = (n) => (n === 1 ? 'יחידה אחת' : `[[${n}]] יחידות`);
+export const units = (n) => (Math.abs(n - 1) < 1e-9 ? 'יחידה אחת' : `[[${num(n)}]] יחידות`);   // num: no float noise (4.1 − 1 → 3.1)
 /** a Latin letter inside a Hebrew label (LRI … PDI) */
 export const ltr = (s) => `⁦${s}⁩`;
 /** "חצי יחידה" / "יחידה אחת" / "[[3]] יחידות" (distances on a half axis can be 0.5, 1.5 …) */
 export const dist = (n) => (Math.abs(n - 0.5) < 1e-9 ? 'חצי יחידה' : units(n));
 /** the same after "ו": "וחצי יחידה" / "ויחידה אחת" / "ו-[[3]] יחידות" */
-export const andDist = (n) => (n === 1 || Math.abs(n - 0.5) < 1e-9 ? `ו${dist(n)}` : `ו-${dist(n)}`);
+export const andDist = (n) => (Math.abs(n - 1) < 1e-9 || Math.abs(n - 0.5) < 1e-9 ? `ו${dist(n)}` : `ו-${dist(n)}`);
 export const signOpts = (v) => [{ key: 'pos', text: `[[0 < ${v}]]` }, { key: 'neg', text: `[[${v} < 0]]` }];
 
 /* ── a parabola with a given axis (chapter 3: pp-3-1-c, pp-3-1-a; no formula is ever shown) ──

@@ -26,7 +26,8 @@ test('cards: twin = (2h − x0, y0), same distance, other side; h ≠ 0; on-axis
 test('never right by luck: −x0, x0, x0 + 2h, h − x0, h + x0, |x0 − h|', () => {
   for (const it of cards) {
     const { h, x0 } = it;
-    for (const v of [-x0, x0, x0 + 2 * h, h - x0, h + x0, Math.abs(x0 - h)]) assert.notEqual(v, it.ax);
+    for (const v of [-x0, x0, x0 + 2 * h, x0 - 2 * h, h - x0, h + x0, Math.abs(x0 - h)]) assert.notEqual(v, it.ax);
+    for (const t of [4.1, 0.3, -2.7]) assert.ok(!/\d\.\d{4,}/.test(msgX(it, t)), msgX(it, t));
   }
 });
 
