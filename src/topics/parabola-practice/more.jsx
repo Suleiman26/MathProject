@@ -27,6 +27,19 @@ export const PP_MORE = {
   'קודקוד ממשוואה': [
     { id: 'pp-5-1-c', label: 'מצאו את b', Comp: lazyType(() => import('./types/FindB.jsx')) },
   ],
+  // batch 3 (plan-parabola-practice-3.md): chapters 7, 9, 10, keys = SECTION_NAMES letter for letter (Latin y, slashes)
+  'חיתוך ציר y': [
+    { id: 'pp-7-1-c', label: 'מה היה בהתחלה?', Comp: lazyType(() => import('./types/StartValue.jsx')) },
+    { id: 'pp-7-1-b', label: 'מצאו את b ואת c', Comp: lazyType(() => import('./types/FindBC.jsx')) },
+  ],
+  'עלייה/ירידה': [
+    { id: 'pp-9-1-g', label: 'עולה או יורדת כאן?', Comp: lazyType(() => import('./types/RiseHere.jsx')) },
+    { id: 'pp-9-1-a', label: 'בלי גרף', Comp: lazyType(() => import('./types/MonoNoGraph.jsx')) },
+  ],
+  'חיוביות/שליליות': [
+    { id: 'pp-10-1-c', label: 'חיובי או שלילי כאן?', Comp: lazyType(() => import('./types/SignHere.jsx')) },
+    { id: 'pp-10-1-a', label: 'בלי שורשים', Comp: lazyType(() => import('./types/NoRoots.jsx')) },
+  ],
 };
 
 export const SHIFTS_MORE = [

@@ -96,3 +96,12 @@ export function readRows(vals, names) {
   const what = list(missing.map((i) => names[i]));
   return { missing, note: blank ? `השלימו גם את ${what}` : `בתיבה של ${what} כתבו מספר בלבד` };
 }
+
+/* ── batch 3: where a value lies (pp-9-1-g: splits = [h]; pp-10-1-c: splits = [r1, r2], r1 < r2) ──
+   → 'left' (below every split) | 'at' (on one) | 'between' (between two) | 'right' (above every split) */
+export function placeOf(v, splits) {
+  if (splits.some((s) => Math.abs(v - s) < 1e-9)) return 'at';
+  if (v < splits[0]) return 'left';
+  if (v > splits[splits.length - 1]) return 'right';
+  return 'between';
+}

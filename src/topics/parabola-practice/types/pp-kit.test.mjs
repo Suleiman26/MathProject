@@ -52,3 +52,15 @@ test('batch 2 helpers: dist, axisCurve (whole y at whole x, axis h), readRows', 
   assert.match(readRows(['x', '2'], ['א', 'ב']).note, /בתיבה של א כתבו מספר בלבד/);
   assert.deepEqual(readRows(['−3', '1,5'], ['א', 'ב']).nums, [-3, 1.5]);
 });
+
+test('placeOf (batch 3): left / at / between / right', async () => {
+  const { placeOf } = await import('./pp-kit.js');
+  assert.equal(placeOf(0, [3]), 'left');
+  assert.equal(placeOf(3, [3]), 'at');
+  assert.equal(placeOf(5, [3]), 'right');
+  assert.equal(placeOf(-4, [-1, 3]), 'left');
+  assert.equal(placeOf(0, [-1, 3]), 'between');
+  assert.equal(placeOf(-1, [-1, 3]), 'at');
+  assert.equal(placeOf(3, [-1, 3]), 'at');
+  assert.equal(placeOf(5, [-1, 3]), 'right');
+});
