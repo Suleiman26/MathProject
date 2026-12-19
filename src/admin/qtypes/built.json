@@ -2054,6 +2054,91 @@
       ],
       "level": "medium",
       "ref": "src/topics/parabola-practice/types/FindB.jsx, find-b.js"
+    },
+    {
+      "id": "lf-6-2-b",
+      "date": "2026-12-19",
+      "tab": "6. משוואת y=mx+b › תרגול נוסף › הנקודה על הישר?",
+      "href": "/topics/linear-function?ch=6.%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20y%3Dmx%2Bb&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-6-2-b",
+      "type": "הנקודה על הישר?",
+      "desc": "משוואת ישר ונקודה P שרק ה-x שלה גלוי. מציבים ומקלידים את ה-y שיוצא, ורק אז רואים את P כולה ומחליטים אם היא על הישר. בחצי מהתרגילים היא לא, ולרוב ה-y שלה הוא בדיוק תוצאה של טעות נפוצה (שכחו את b, סימן, 3x כ-3 + x).",
+      "answer": [
+        "type-number",
+        "true-false"
+      ],
+      "level": "easy",
+      "ref": "src/topics/linear-function/PointOnLine.jsx, point-on-line.js"
+    },
+    {
+      "id": "lf-6-2-c",
+      "date": "2026-12-19",
+      "tab": "6. משוואת y=mx+b › תרגול נוסף › חיתוך עם ציר x",
+      "href": "/topics/linear-function?ch=6.%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20y%3Dmx%2Bb&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-6-2-c",
+      "type": "חיתוך עם ציר x",
+      "desc": "משוואת ישר. מקלידים את נקודת החיתוך עם ציר x, ואז בוחרים את כל תחום החיוביות מתוך ארבעה (x > r, x < r, x > 0, x < 0). בחירה של x > 0 או x < 0 מקבלת נקודה מחושבת שמראה למה זה לא כל התחום.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/XCross.jsx, x-cross.js"
+    },
+    {
+      "id": "lf-6-2-g",
+      "date": "2026-12-19",
+      "tab": "6. משוואת y=mx+b › תרגול נוסף › מי תלול יותר?",
+      "href": "/topics/linear-function?ch=6.%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20y%3Dmx%2Bb&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-6-2-g",
+      "type": "מי תלול יותר?",
+      "desc": "שתי משוואות ישרים בלי גרף. בוחרים איזה ישר עולה, איזה חותך את ציר y גבוה יותר, ואיזה תלול יותר (או שהם תלולים באותה מידה). בחצי מהתרגילים התלול יותר הוא דווקא בעל השיפוע הקטן יותר (השלילי).",
+      "answer": [
+        "choice",
+        "choice",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/linear-function/Steeper.jsx, steeper.js"
+    },
+    {
+      "id": "lf-9-1-b",
+      "date": "2026-12-19",
+      "tab": "9. ישר מ-2 נקודות › תרגול נוסף › על ישר אחד?",
+      "href": "/topics/linear-function?ch=9.%20%D7%99%D7%A9%D7%A8%20%D7%9E-2%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-9-1-b",
+      "type": "על ישר אחד?",
+      "desc": "שלוש נקודות. מקלידים את השיפוע AB ואת השיפוע BC (שלם או חצי, גם כשבר 3/2), ומחליטים אם שלושתן על ישר אחד. יש תרגילים שבהם y עולה באותו מספר בכל פעם אבל x לא, ותרגילים על ישר אחד עם צעדים לא שווים.",
+      "answer": [
+        "type-numbers",
+        "true-false"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/Collinear.jsx, collinear.js"
+    },
+    {
+      "id": "lf-9-1-g",
+      "date": "2026-12-19",
+      "tab": "9. ישר מ-2 נקודות › תרגול נוסף › המשיכו את הישר",
+      "href": "/topics/linear-function?ch=9.%20%D7%99%D7%A9%D7%A8%20%D7%9E-2%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-9-1-g",
+      "type": "המשיכו את הישר",
+      "desc": "שתי נקודות. מקלידים את m ואת b של המשוואה, ואז את y בנקודה רחוקה (x בין 10 ל-40 או בין −30 ל-−10) שאי אפשר לקרוא משרטוט.",
+      "answer": [
+        "type-numbers",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/ExtendLine.jsx, extend-line.js"
+    },
+    {
+      "id": "lf-3-1-g",
+      "date": "2026-12-19",
+      "tab": "3. מבוא לפונקציות › תרגול נוסף › כלל ממילים",
+      "href": "/topics/linear-function?ch=3.%20%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-3-1-g",
+      "type": "כלל ממילים",
+      "desc": "כלל במילים (שש צורות, למשל \"המספר שגדול ממנו פי 3, ועוד 2\"). מחשבים מה מתאים למספר אחד, ואז מקלידים את הכלל אחרי y =. הבדיקה לפי ערך, כך שכל צורה שקולה נכונה (3(x+2) או 3x+6), ולכל טעות סדר, סימן או החלפת מספרים יש משוב משלה.",
+      "answer": [
+        "type-number",
+        "type-expr"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/WordRule.jsx, word-rule.js, src/components/expr-step/ExprStep.jsx"
     }
   ]
 }
