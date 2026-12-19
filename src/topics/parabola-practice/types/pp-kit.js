@@ -2,6 +2,7 @@
    No React. Math text uses the [[…]] syntax of src/topics/new/rich.jsx: x^2, {1|2} (a stacked half), "-" → "−".
    Tests: node --test src/topics/parabola-practice/types/pp-kit.test.mjs */
 import { num, signed } from '../../new/core.js';
+import { readNum } from '../../statistics/num-check.js';
 
 /** a coefficient's size as math text: 0.5 → "{1|2}", 2 → "2" */
 const size = (v) => (Math.abs(v - 0.5) < 1e-9 ? '{1|2}' : num(v));
@@ -26,7 +27,21 @@ export const pt = (x, y) => `(${num(x)}, ${num(y)})`;
 export const units = (n) => (n === 1 ? 'יחידה אחת' : `[[${n}]] יחידות`);
 /** a Latin letter inside a Hebrew label (LRI … PDI) */
 export const ltr = (s) => `⁦${s}⁩`;
+/** "חצי יחידה" / "יחידה אחת" / "[[3]] יחידות" (distances on a half axis can be 0.5, 1.5 …) */
+export const dist = (n) => (Math.abs(n - 0.5) < 1e-9 ? 'חצי יחידה' : units(n));
+/** the same after "ו": "וחצי יחידה" / "ויחידה אחת" / "ו-[[3]] יחידות" */
+export const andDist = (n) => (n === 1 || Math.abs(n - 0.5) < 1e-9 ? `ו${dist(n)}` : `ו-${dist(n)}`);
 export const signOpts = (v) => [{ key: 'pos', text: `[[0 < ${v}]]` }, { key: 'neg', text: `[[${v} < 0]]` }];
+
+/* ── a parabola with a given axis (chapter 3: pp-3-1-c, pp-3-1-a; no formula is ever shown) ──
+   y = a((x − h)^2 − w^2) + k = a(x − u)(x − v) + k with u, v = h ∓ w: w = 0 for a whole h, ½ for a half h, so y is
+   whole at every whole x (a, k whole). Equal values only at mirror points x, 2h − x (the curve is monotone on each side). */
+export function axisCurve(r, h, as = [1, -1, 2, -2], ks = [-6, 6]) {
+  const a = pick(r, as);
+  const k = ks[0] + Math.floor(r() * (ks[1] - ks[0] + 1));
+  return { a, h, k, w: Number.isInteger(h) ? 0 : 0.5 };
+}
+export const yAt = (c, x) => c.a * ((x - c.h) ** 2 - c.w ** 2) + c.k;
 
 /* ── randomness ── */
 export function rng(seed = 1) {
@@ -65,4 +80,19 @@ export function elCount(text, lines = 0) {
     n += 2 + (s.match(/[a-z]/g) || []).length + (s.match(/\^/g) || []).length + 3 * (s.match(/\{[^}|]*\|/g) || []).length;
   }
   return n;
+}
+
+/* ── number boxes (batch 2) ──
+   vals: the typed texts; names: each box's name for the notes ("הציר", "הערך ב-⁦x = 2⁩").
+   → { empty } | { missing, note } (a note, not counted) | { nums } */
+const list = (a) => (a.length < 2 ? a[0] : `${a.slice(0, -1).join(', ')} ו${a[a.length - 1]}`);
+export function readRows(vals, names) {
+  const txt = vals.map((v) => String(v == null ? '' : v).trim());
+  if (txt.every((t) => !t)) return { empty: true };
+  const nums = txt.map(readNum);
+  const missing = nums.map((v, i) => (v === null ? i : -1)).filter((i) => i >= 0);
+  if (!missing.length) return { nums };
+  const blank = missing.every((i) => !txt[i]);
+  const what = list(missing.map((i) => names[i]));
+  return { missing, note: blank ? `השלימו גם את ${what}` : `בתיבה של ${what} כתבו מספר בלבד` };
 }

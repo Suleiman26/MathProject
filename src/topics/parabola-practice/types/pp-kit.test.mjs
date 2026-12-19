@@ -1,7 +1,7 @@
 // node --test src/topics/parabola-practice/types/pp-kit.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fq, fv, pt, units, ltr, rng, shuffle, deckOf, elCount, signOpts } from './pp-kit.js';
+import { fq, fv, pt, units, ltr, rng, shuffle, deckOf, elCount, signOpts, dist, andDist, axisCurve, yAt, readRows } from './pp-kit.js';
 
 test('fq: ½ stacked, ±1 hidden, zero terms dropped, no "+ -"', () => {
   assert.equal(fq(1, 0, -4), 'x^2 - 4');
@@ -32,4 +32,22 @@ test('small helpers', () => {
   const d = deckOf((rr, key) => ({ key, sig: rr() < 0.5 ? 'a' : 'b' }), rng(2));
   let last = null;
   for (let i = 0; i < 200; i++) { const it = d(); assert.notEqual(it.sig, last); last = it.sig; }
+});
+
+test('batch 2 helpers: dist, axisCurve (whole y at whole x, axis h), readRows', () => {
+  assert.equal(dist(0.5), 'חצי יחידה'); assert.equal(dist(1), 'יחידה אחת'); assert.equal(dist(1.5), '[[1.5]] יחידות');
+  assert.equal(andDist(1), 'ויחידה אחת'); assert.equal(andDist(0.5), 'וחצי יחידה'); assert.equal(andDist(4), 'ו-[[4]] יחידות');
+  const r = rng(4);
+  for (let i = 0; i < 2000; i++) {
+    const h = (Math.floor(r() * 20) - 10) / 2;
+    const c = axisCurve(r, h);
+    for (let x = -10; x <= 10; x++) {
+      assert.ok(Number.isInteger(yAt(c, x)));
+      assert.equal(yAt(c, x), yAt(c, 2 * h - x));
+    }
+  }
+  assert.ok(readRows(['', ' '], ['א', 'ב']).empty);
+  assert.match(readRows(['3', ''], ['א', 'ב']).note, /השלימו גם את ב/);
+  assert.match(readRows(['x', '2'], ['א', 'ב']).note, /בתיבה של א כתבו מספר בלבד/);
+  assert.deepEqual(readRows(['−3', '1,5'], ['א', 'ב']).nums, [-3, 1.5]);
 });

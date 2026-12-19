@@ -15,10 +15,23 @@ export const PP_MORE = {
     { id: 'pp-1-1-b', label: 'סימנים מהגרף', Comp: lazyType(() => import('./types/GraphSigns.jsx')) },
     { id: 'pp-1-1-c', label: 'תמיד, לפעמים, אף פעם', Comp: lazyType(() => import('./types/SometimesClaim.jsx')) },
   ],
+  // batch 2 (plan-parabola-practice-2.md): chapters 3, 4, 5 get their row by their key alone (no new patch)
+  'ציר סימטריה': [
+    { id: 'pp-3-1-c', label: 'ציר מטבלה', Comp: lazyType(() => import('./types/TableAxis.jsx')) },
+    { id: 'pp-3-1-a', label: 'ציר משתי נקודות', Comp: lazyType(() => import('./types/TwoPointAxis.jsx')) },
+    { id: 'pp-3-1-b', label: 'הנקודה במראה', Comp: lazyType(() => import('./types/MirrorPoint.jsx')) },
+  ],
+  'קודקוד מגרף': [
+    { id: 'pp-4-1-b', label: 'הערך הקטן ביותר', Comp: lazyType(() => import('./types/MinValue.jsx')) },
+  ],
+  'קודקוד ממשוואה': [
+    { id: 'pp-5-1-c', label: 'מצאו את b', Comp: lazyType(() => import('./types/FindB.jsx')) },
+  ],
 };
 
 export const SHIFTS_MORE = [
   { id: 'pp-2-1-b', label: 'כמה פעמים פוגשת?', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/MeetAxis.jsx')) },
+  { id: 'pp-2-1-c', label: 'טבלה שזזה', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/ShiftTable.jsx')) },
   { id: 'pp-2-2-a', label: 'מינוס זה שמאלה?', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/MinusLeft.jsx')) },
   { id: 'pp-2-2-b', label: 'הנקודה הנמוכה', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/LowPoint.jsx')) },
 ];
