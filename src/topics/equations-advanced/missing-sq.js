@@ -61,5 +61,5 @@ export const solved = (it) => `[[${it.left} = ${it.right}]]`;
 export function lesson(it) {
   const { n, b, σ } = it;
   const a = n === 1 ? 'x' : `${n}x`, aa = n === 1 ? 'x^2' : `(${n}x)^2`;
-  return `[[${it.right} = ${aa} ${sg(σ)} 2 * ${a} * ${b} + ${b}^2]], כלומר [[${it.left}]]`;
+  return `[[${it.right}]] הוא [[${aa} ${sg(σ)} 2 * ${a} * ${b} + ${b}^2]], כלומר [[${it.left}]]`; // short math pieces: fits 320px
 }

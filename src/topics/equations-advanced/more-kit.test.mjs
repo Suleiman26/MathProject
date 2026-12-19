@@ -61,3 +61,16 @@ test('withFixed: each fixed card once, among the first 8', () => {
     assert.equal(got.filter((x) => x === 'F1').length, 1);
   }
 });
+
+import { makeDeck as d1 } from './product-sum.js';
+import { makeDeck as d2 } from './solve-eq.js';
+import { makeDeck as d3 } from './missing-sq.js';
+import { makeDeck as d4 } from './cf-formula.js';
+import { makeDeck as d5 } from './cf-trinomial.js';
+import { makeDeck as d6 } from './which-method.js';
+test('batch-2 decks: every card has its own key (a repeated key kept the old step open in the browser)', () => {
+  for (const mk of [d1, d2, d3, d4, d5, d6]) for (let seed = 1; seed < 40; seed++) {
+    const d = mk(seeded(seed)); const keys = Array.from({ length: 30 }, () => d().key);
+    assert.equal(new Set(keys).size, keys.length, keys.join());
+  }
+});

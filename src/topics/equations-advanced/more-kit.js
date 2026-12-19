@@ -96,7 +96,7 @@ export function withFixed(r, deck, fixed) {
   let n = 0, last = '';
   return () => {
     const k = at.indexOf(n);
-    let it = k >= 0 ? fixed[k](`f${n + 1}`) : deck();
+    let it = k >= 0 ? fixed[k](`fixed-${n + 1}`) : deck(); // own key prefix: never equal to a deck card's key (React keeps a step's state by key)
     if (k < 0 && it.sig === last) it = deck();
     n += 1; last = it.sig;
     return it;

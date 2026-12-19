@@ -19,7 +19,7 @@ test('2000 cards: kinds 4:4:2, the filled template is a true identity with ONE s
     else for (let a = 1; a <= 200; a++) if (holds(tplWith(it, [a]))) sols += 1;
     assert.equal(sols, 1, tplWith(it, it.ans));
     assert.ok(holds(solved(it).replace(/\[\[|\]\]/g, '')));
-    const [l1] = /\[\[([^\]]*)\]\]/.exec(lesson(it)).slice(1); assert.ok(holds(l1.replace(/\*/g, '*')), l1);
+    const ps = [...lesson(it).matchAll(/\[\[([^\]]*)\]\]/g)].map((x) => x[1]); assert.equal(ps.length, 3); assert.ok(holds(`${ps[0]} = ${ps[1]}`) && holds(`${ps[1]} = ${ps[2]}`), ps.join(' ; '));
     assert.equal(rows(it).length, it.ans.length);
   }
   assert.ok(Math.abs(k.A / 2000 - 0.4) < 0.03 && Math.abs(k.C / 2000 - 0.2) < 0.03, JSON.stringify(k));

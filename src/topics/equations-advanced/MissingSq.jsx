@@ -11,6 +11,12 @@ import Slots from './Slots';
 import { PRINTED } from './more-kit';
 import { makeDeck, TEXT, rows, check, solved, lesson } from './missing-sq';
 
+/** the template split at its "=" (two groups, so it may wrap there at 320px) */
+function halves(parts) {
+  const k = parts.findIndex((p) => p.includes(' = '));
+  const [a, b] = parts[k].split(' = ');
+  return [[...parts.slice(0, k), a].filter(Boolean), [`= ${b}`, ...parts.slice(k + 1)]];
+}
 export default function MissingSq() {
   return (
     <StepRun
@@ -21,7 +27,7 @@ export default function MissingSq() {
         head: (
           <>
             <p className="qea-line">{TEXT.head}</p>
-            <Slots parts={it.parts} fill={st[0] ? Object.fromEntries(it.letters.map((l, i) => [l, String(it.ans[i])])) : {}} />
+            <Slots parts={halves(it.parts)[0]} tail={halves(it.parts)[1]} fill={st[0] ? Object.fromEntries(it.letters.map((l, i) => [l, String(it.ans[i])])) : {}} />
             {!st[0] && <p className="qea-hint"><Glued text={PRINTED} /></p>}
           </>
         ),
