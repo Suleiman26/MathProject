@@ -2422,6 +2422,88 @@
       ],
       "level": "medium",
       "ref": "src/topics/parabola-practice/types/HalfVertex.jsx, half-vertex.js"
+    },
+    {
+      "id": "ea-7-2-a",
+      "date": "2026-12-19",
+      "tab": "6 — הכל יחד › תרגול נוסף › אפס נפסל",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-7-2-a",
+      "type": "אפס נפסל",
+      "desc": "משוואה עם x במכנה: כופלים ב-x ומשלימים את המשוואה הריבועית, פותרים אותה, ובוחרים אילו פתרונות מתקבלים. בחלק מהכרטיסים x = 0 נפסל, ובחלק שני הפתרונות נשארים.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/ZeroOut.jsx, zero-out.js"
+    },
+    {
+      "id": "ea-7-2-b",
+      "date": "2026-12-19",
+      "tab": "6 — הכל יחד › תרגול נוסף › המספר החסר",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-7-2-b",
+      "type": "מצאו את המספר שבאגף ימין",
+      "desc": "משוואה עם מספר חסר c ופתרון אחד נתון: מציבים ומוצאים את c, משלימים את המשוואה הריבועית, ומוצאים את הפתרון השני.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/MissingC.jsx, missing-c.js"
+    },
+    {
+      "id": "ea-6-4-b",
+      "date": "2026-12-19",
+      "tab": "6 — הכל יחד › תרגול נוסף › כמה פתרונות?",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-4-b",
+      "type": "כמה פתרונות?",
+      "desc": "טרינום שהוא ריבוע שלם, שווה 0, מספר ריבועי או מספר שלילי: מפרקים לריבוע, בוחרים כמה פתרונות יש (אין, אחד או שניים) ומקלידים אותם.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/equations-advanced/OneRoot.jsx, one-root.js"
+    },
+    {
+      "id": "ea-6-4-a",
+      "date": "2026-12-19",
+      "tab": "6 — הכל יחד › תרגול נוסף › תשובה בשבר",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-4-a",
+      "type": "הפרש ריבועים עם מקדם",
+      "desc": "הפרש ריבועים עם מקדם לפני x² (למשל 4x² − 25 = 0 או 4x² = 25): מפרקים, ומקלידים את שני הפתרונות כשברים.",
+      "answer": [
+        "type-numbers",
+        "type-fraction"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/FracRoots.jsx, frac-roots.js"
+    },
+    {
+      "id": "ea-6-5-g",
+      "date": "2026-12-19",
+      "tab": "6 — הכל יחד › תרגול נוסף › סכום ריבועים",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-5-g",
+      "type": "סכום של שני ריבועים",
+      "desc": "סכום או הפרש של שני ריבועים שווה מספר: מפתחים ומכנסים (בסכום x² לא מתבטל, בהפרש כן), ואז פותרים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SumSquares.jsx, sum-squares.js"
+    },
+    {
+      "id": "ea-6-5-h",
+      "date": "2026-12-19",
+      "tab": "6 — הכל יחד › תרגול נוסף › מספרים עוקבים",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-5-h",
+      "type": "ריבועים של מספרים עוקבים",
+      "desc": "חידה: ההפרש בין הריבועים של שני מספרים טבעיים (עוקבים, או שההפרש ביניהם 2 או 3). בוחרים משוואה מתוך ארבע, מפתחים, ומוצאים את שני המספרים.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/Consecutive.jsx, consecutive.js"
     }
   ]
 }
