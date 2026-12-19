@@ -63,7 +63,7 @@ export const termVals = (it) => [it.shown[0] * it.x0 * it.x0, it.shown[1] * it.x
 export const sqSlip = (it) => it.E - 2 * it.shown[0] * it.x0 * it.x0;
 
 export function msgFor(it, i, v) {
-  if (i === 0) { const [b1, b2] = brackets(it); return `חשבו כל סוגריים לבד ([[${b1}]] ו-[[${b2}]]), ואז כפלו`; }
+  if (i === 0) { const [b1, b2] = brackets(it); return `חשבו כל סוגריים לבד: [[${b1}]] ו-[[${b2}]], ואז כפלו`; }
   if (it.x0 < 0 && v === sqSlip(it)) return `[[(${num(it.x0)})^2 = ${it.x0 * it.x0}]]: ריבוע של מספר שלילי הוא חיובי`;
   return `הציבו [[x = ${num(it.x0)}]] בכל איבר של [[${it.exp}]], ואז חשבו`;
 }

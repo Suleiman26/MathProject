@@ -23,6 +23,7 @@ const F = {
   T3: (a) => ({ lt: sq(lin(1, -a)), rt: poly([1, -2 * a, a * a]), lp: mulPoly(L(1, -a), L(1, -a)), rp: [1, -2 * a, a * a] }),
   T4: (a) => ({ lt: sq(linR(a, 1)), rt: poly([1, 2 * a, a * a]), lp: mulPoly(L(1, a), L(1, a)), rp: [1, 2 * a, a * a] }),
   T5: (a) => ({ lt: sq(lin(-1, -a)), rt: sq(lin(1, a)), lp: mulPoly(L(-1, -a), L(-1, -a)), rp: mulPoly(L(1, a), L(1, a)) }),
+  T6: (a, b) => ({ lt: lin(1, a) + lin(1, -b), rt: poly([1, a - b, -a * b]), lp: mulPoly(L(1, a), L(1, -b)), rp: [1, a - b, -a * b] }),
   // sometimes (exactly one x)
   S1: (a) => ({ lt: sq(lin(1, a)), rt: poly([1, 0, a * a]), lp: mulPoly(L(1, a), L(1, a)), rp: [1, 0, a * a] }),
   S2: (a) => ({ lt: sq(lin(1, -a)), rt: poly([1, 0, -a * a]), lp: mulPoly(L(1, -a), L(1, -a)), rp: [1, 0, -a * a] }),
@@ -30,16 +31,21 @@ const F = {
   S4: (a) => ({ lt: lin(1, -a) + lin(1, a), rt: sq(lin(1, -a)), lp: mulPoly(L(1, -a), L(1, a)), rp: mulPoly(L(1, -a), L(1, -a)) }),
   S5: (a) => ({ lt: lin(1, a) + lin(1, -a), rt: sq(lin(1, a)), lp: mulPoly(L(1, a), L(1, -a)), rp: mulPoly(L(1, a), L(1, a)) }),
   S6: (a, b) => ({ lt: sq(lin(1, a)), rt: sq(lin(1, b)), lp: mulPoly(L(1, a), L(1, a)), rp: mulPoly(L(1, b), L(1, b)) }),
+  S7: (a) => ({ lt: sq(lin(1, a)), rt: poly([1, a, a * a]), lp: mulPoly(L(1, a), L(1, a)), rp: [1, a, a * a] }),            // forgot the 2
+  S8: (a) => ({ lt: lin(1, a) + lin(1, -a), rt: poly([1, 2 * a, -a * a]), lp: mulPoly(L(1, a), L(1, -a)), rp: [1, 2 * a, -a * a] }),
   // never
   N1: (a) => ({ lt: sq(lin(1, a)), rt: poly([1, 2 * a, 0]), lp: mulPoly(L(1, a), L(1, a)), rp: [1, 2 * a, 0] }),
   N2: (a) => ({ lt: lin(1, a) + lin(1, -a), rt: poly([1, 0, a * a]), lp: mulPoly(L(1, a), L(1, -a)), rp: [1, 0, a * a] }),
   N3: (a) => ({ lt: sq(lin(1, -a)), rt: poly([1, -2 * a, -a * a]), lp: mulPoly(L(1, -a), L(1, -a)), rp: [1, -2 * a, -a * a] }),
   N4: (a) => ({ lt: sq(lin(1, a)), rt: poly([1, 2 * a, -a * a]), lp: mulPoly(L(1, a), L(1, a)), rp: [1, 2 * a, -a * a] }),
+  N5: (a) => ({ lt: sq(lin(1, a)), rt: poly([1, 2 * a, 2 * a]), lp: mulPoly(L(1, a), L(1, a)), rp: [1, 2 * a, 2 * a] }),      // the "3² = 6" slip (a ≥ 3)
+  N6: (a, b) => ({ lt: lin(1, a) + lin(1, -b), rt: poly([1, a - b, a * b]), lp: mulPoly(L(1, a), L(1, -b)), rp: [1, a - b, a * b] }),  // constant sign
 };
 export const POOLS = {
-  always: [['T1', 1], ['T2', 3], ['T3', 2], ['T4', 2], ['T5', 1]],
-  some: [['S1', 2], ['S2', 4], ['S3', 1], ['S4', 1], ['S5', 1], ['S6', 3]],   // x = 0 in 3 of 12
-  never: [['N1', 2], ['N2', 1], ['N3', 2], ['N4', 2]],
+  // 12 per answer; features balanced: + / − ending trinomial, product on the left, both sides squares, x² ± a² (test)
+  always: [['T1', 2], ['T2', 3], ['T3', 2], ['T4', 1], ['T5', 1], ['T6', 3]],
+  some: [['S1', 1], ['S2', 3], ['S3', 1], ['S4', 1], ['S5', 1], ['S6', 3], ['S7', 1], ['S8', 1]],   // x = 0 in 4 of 12
+  never: [['N1', 3], ['N2', 1], ['N3', 2], ['N4', 2], ['N5', 2], ['N6', 2]],
 };
 
 /** after the x² cancels: L − R = u·x + w → the kind and (for "some") the one x */
@@ -55,6 +61,8 @@ export function make(r = Math.random, ans = 'always', key = 'a1') {
   for (let t = 0; t < 400; t++) {
     let a = ri(r, 1, 9), b = 0;
     if (form === 'S3' && a < 2) continue;
+    if (form === 'N5' && a < 3) continue;
+    if (form === 'T6' || form === 'N6') { b = ri(r, 1, 9); if (b === a) continue; }
     if (form === 'S6') { a = nz(r, -9, 9); b = nz(r, -9, 9, [a, -a]); if ((a + b) % 2 !== 0) continue; }
     const f = F[form](a, b);
     const s = solve(f.lp, f.rp);
@@ -85,7 +93,7 @@ export function wrong1(it, said) {
 export function why1(it) {
   if (it.ans === 'always') return `בשני האגפים יוצא [[${poly(it.lp)}]]`;
   if (it.ans === 'never') return `אחרי פתיחה וכינוס נשאר [[${leftover(it)}]], וזה לא נכון לאף [[x]]`;
-  return 'נכון, לא לכל [[x]]. עכשיו מצאו מתי';
+  return 'יש [[x]] אחד שבו השוויון נכון, מצאו אותו';
 }
 export const rows2 = [{ name: 'x =' }];
 /** step 2 (only "some"): vals [text] → { empty } | { missing, note } | { ok: [bool], msgs } */

@@ -45,12 +45,13 @@ const dv = (it) => `(${it.Gd})`;
 export function msg2(it, i, v) {
   const [t0, t1] = terms(it);
   if (i === 0) {
-    if (v === -it.p) return `חלקו: [[${t0} : ${dv(it)}]]. מינוס חלקי מינוס הוא פלוס`;
+    if (v === -it.p) return `מינוס חלקי מינוס הוא פלוס: [[${t0} : ${dv(it)}]]`;
     return `חלקו את [[${t0}]] ב-[[${dv(it)}]]`;
   }
   if (v === -it.q) return 'כשמוציאים גורם שלילי, הסימן של כל איבר בסוגריים מתהפך';
   return `כפלו בחזרה: [[${it.Gd}]] כפול המספר צריך לתת [[${t1}]]`;
 }
-export const check2 = (it, vals) => checkBoxes([it.p, it.q], vals, (i, v) => msg2(it, i, v), ['מקדם של x', 'מספר']);
+const plus = (vals) => vals.map((v) => String(v ?? '').trim().replace(/^\+/, '')); // "+5" = 5 (the sign is typed in the box)
+export const check2 = (it, vals) => checkBoxes([it.p, it.q], plus(vals), (i, v) => msg2(it, i, v), ['מקדם של x', 'מספר']);
 export const lesson = (it) => `הוצאת מינוס הופכת את הסימן של כל איבר בסוגריים: [[${result(it)}]]`;
 export { readNum };

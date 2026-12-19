@@ -29,6 +29,8 @@ test('balance: answers 1/3 each, zero answers ≤ 1/3 of "some", no surface feat
     'x² + a² on the right': (c) => !bracket(c.rt) && c.rp[1] === 0 && c.rp[2] > 0,
     'x² − a² on the right': (c) => !bracket(c.rt) && c.rp[1] === 0 && c.rp[2] < 0,
     'product on the left': (c) => /\)\(/.test(c.lt),
+    '+ ending trinomial on the right': (c) => !bracket(c.rt) && c.rp.every((v) => v !== 0) && c.rp[2] > 0,
+    '− ending trinomial on the right': (c) => !bracket(c.rt) && c.rp.every((v) => v !== 0) && c.rp[2] < 0,
   };
   for (const [k, f] of Object.entries(feats)) {
     const sub = cs.filter(f); assert.ok(sub.length > 1000, k);
