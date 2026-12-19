@@ -1,0 +1,12 @@
+/* "חשבון בראש עם נוסחה" (qtypes ea-6-2-a): src/topics/equations-advanced/MentalSq.jsx. Prefix q62a-. Equations-advanced page only.
+   Box names are math ("2·50·1", "50²"): drawn left-to-right; the formula line above step 2; options centred, 2 × 2 on wide screens. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q62a .stn-name { direction: ltr; unicode-bidi: isolate; text-align: center; font-variant-numeric: tabular-nums; }
+  html[data-page="equations-advanced"] #root .q62a .stn-row { grid-template-columns: 5.2em 112px 0; }
+  html[data-page="equations-advanced"] #root .q62a-formula { font-size: 1.02rem; margin: 6px 0 10px; }
+  html[data-page="equations-advanced"] #root .q62a .srn-opts.is-many .srn-opt { text-align: center; }
+  @media (min-width: 640px) {
+    html[data-page="equations-advanced"] #root .q62a .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html[data-page="equations-advanced"] #root .q62a .stn-row { grid-template-columns: auto 112px 0; }
+  }
+}

@@ -1,0 +1,8 @@
+/* "תמיד, לפעמים, אף פעם" (qtypes ea-6-2-b): src/topics/equations-advanced/AlwaysSome.jsx. Prefix q62b-. Equations-advanced page only.
+   The question line, the equality big and centred; the three answers centred (one column on phones, a row on wide screens). */
+@layer page {
+  html[data-page="equations-advanced"] #root .q62b-ask { text-align: center; margin-bottom: 2px; }
+  html[data-page="equations-advanced"] #root .q62b .srn-opts.is-many .srn-opt { text-align: center; }
+  html[data-page="equations-advanced"] #root .q62b .stn-row { grid-template-columns: 2.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q62b .stn-name { direction: ltr; unicode-bidi: isolate; }
+}

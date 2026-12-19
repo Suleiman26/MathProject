@@ -1,0 +1,17 @@
+/* Shared by the equations-advanced "תרגול נוסף" types (qtypes ea-*; list src/topics/equations-advanced/more.jsx).
+   Prefix qea- / eas- (the lettered template, Slots.jsx). Equations-advanced page only.
+   Chapter 2 draws its sub-chapters inside one card (.sc-flow): there the exercise card is flattened (no card in a card). */
+@layer page {
+  html[data-page="equations-advanced"] #root .qea :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="equations-advanced"] #root .sc-extra .srn-card { box-shadow: none; border: 1px solid var(--line, #e7e5e0); padding-inline: 12px; }
+  @media (max-width: 480px) {
+    html[data-page="equations-advanced"] #root .sc-extra .srn-card { border: 0; border-top: 1px solid var(--line, #e7e5e0); border-radius: 0; padding-inline: 2px; }
+  }
+  html[data-page="equations-advanced"] #root .qea-eq { margin: 0 0 12px; text-align: center; font-size: 1.15rem; font-weight: 700; line-height: 1.7; }
+  html[data-page="equations-advanced"] #root .qea-line { margin: 0 0 10px; font-weight: 600; color: var(--ink-2, #44423d); line-height: 1.7; text-wrap: pretty; }
+  html[data-page="equations-advanced"] #root .qea-hint { margin: 0 0 12px; font-size: .92rem; color: var(--ink-3, #8a877f); line-height: 1.7; text-wrap: pretty; }
+  html[data-page="equations-advanced"] #root .eas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; margin: 0 0 12px; font-size: 1.15rem; font-weight: 700; }
+  html[data-page="equations-advanced"] #root .eas-lead, html[data-page="equations-advanced"] #root .eas-tpl { display: inline-flex; align-items: center; white-space: nowrap; }
+  html[data-page="equations-advanced"] #root .eas-slot { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 4px; margin: 0 2px; border: 2px dashed var(--a-500, #f97316); border-radius: 8px; color: var(--a-700, #c2410c); font-size: .85em; font-weight: 800; line-height: 1; }
+  html[data-page="equations-advanced"] #root .eas-slot.is-full { border-style: solid; border-color: var(--ok-500, #22c55e); background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); }
+}

@@ -18,6 +18,8 @@ import LcdArrows from '../../components/LcdArrows';
 import DistributeArrows from '../../components/DistributeArrows';
 // Board #177: ch. 2's mixed practice = factoring only (common factor, trinomial, formula).
 import MixFactor from './MixFactor';
+// qtypes (2026-12-19): the "תרגול נוסף" tab of ch. 1 and ch. 2 (an `extra` entry, after END ORIGINAL).
+import { Ch1More, Ch2More } from './more';
 import { parseEquation as eqbParse } from '../../components/eqbox/eq-core';
 // ===== BEGIN ORIGINAL =====
 
@@ -2548,10 +2550,11 @@ function MixSM() {
     </div>);
 }
 
-const CH1_EXTRA = [{ id:'special', name:'מקרים מיוחדים', render:()=><SpecialCases/> }];
+const CH1_EXTRA = [{ id:'special', name:'מקרים מיוחדים', render:()=><SpecialCases/> }, { id:'more', name:'תרגול נוסף', render:()=><Ch1More/> }];
 const CH2_EXTRA = [
   { id:'factor-sm', name:'פירוק בעזרת כפל מקוצר', before:'factor-which', render:()=><FactorSM/> },   // board #177: before "which method fits"
   { id:'mix-sm', name:'מעורב: פירוק לגורמים', render:()=><MixSM/> },
+  { id:'more', name:'תרגול נוסף', render:()=><Ch2More/> },                                         // qtypes: last, so stored indexes stay valid
 ];
 
 // ch. 6 › the tabs: the chapter's own equations, and solving with factoring / expansion (from the old ch. 6)

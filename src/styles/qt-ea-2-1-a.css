@@ -1,0 +1,6 @@
+/* "גורם משותף שלילי" (qtypes ea-2-1-a): src/topics/equations-advanced/NegFactor.jsx. Prefix q21a-. Equations-advanced page only.
+   The box rows are named by the template's letters (א, ב, ג): short names, so the boxes sit close to them. */
+@layer page {
+  html[data-page="equations-advanced"] #root .q21a .stn-row { grid-template-columns: 1.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .q21a .qea-hint { text-align: center; }
+}
