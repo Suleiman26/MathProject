@@ -3,15 +3,16 @@
    on its own from ONE bag of pools over the whole deck (so a card is not "one of each": step 3 is not found by
    elimination). Pools (weight of 35):
      TRI    x² + sx + c = (x + m)(x + n), m, n ∈ ±1..9, m ≠ ±n                          6   → טרינום
-     NONE3  x² + sx + c, no whole pair (s² − 4c not a square)                           6   → לא מתפרק
-     NONE2a x² + c (c ∈ 2..20)   NONE2b px + q (p ≥ 2, gcd 1)                          2+2 → לא מתפרק
+     NONE3  x² + sx + c, no whole pair, sized like TRI: c = m·n (m, n ∈ ±1..9), s = m + n ± 1 or ± 2   6 → לא מתפרק
+     NONE2a x² + c (c ∈ 2..20)   NONE2b px + q (p ≥ 2, gcd 1)                          1+2 → לא מתפרק
      NONE3n px² + sx + c, p ∈ 2..5, gcd(p, s, c) = 1, s² − 4pc not a square (Fable)    4   → לא מתפרק
-     NONE2n px² + q, p ∈ 2..5, q > 0, gcd 1 (Fable)                                     3   → לא מתפרק
+     NONE2n px² ± q, p ∈ 2..5, q ∈ ±1..15, gcd 1, never 4x² − k² (Fable; one weight from NONE2a)  4 → לא מתפרק
      CF2a   gpx² + gqx (g ∈ 1..6; g = 1: x² + 5x)   CF2b gpx + gq (g ∈ 2..6)           2+2 → גורם משותף
      CF3    g(x² + sx + c), g ∈ 2..5, the inner does NOT split (cf is the only method)  4   → גורם משותף
      CFsq   g(px² + q), g ∈ 2..6, p ∈ 1..3, never g(x² − k²) (Fable)                    4   → גורם משותף
    No x² − b² and no perfect squares (not among his 3 options). Surface rules measured in the test (all ≤ 60%):
-   x² coefficient ≥ 2 → גורם משותף; "ax² + number" → לא מתפרק; 3 terms; monic 3 terms; blind לא מתפרק.
+   x² coefficient ≥ 2 → גורם משותף; "ax² + number" → לא מתפרק; "ax² − number" → גורם משותף (the printed sign,
+   Fable 2026-12-19); 3 terms; monic 3 terms; a big free number / x coefficient; blind לא מתפרק.
    "x in both of 2 terms → גורם משותף" stays 100%: that is the rule itself.
    Sulaiman's own card (5x² + 15x, x² + 7x + 10, x² + x + 4) is dealt once among the first 8.
    Pure logic, no React. UI: ./WhichMethod.jsx. Tests: node --test src/topics/equations-advanced/which-method.test.mjs */
@@ -22,11 +23,18 @@ import { tri, fac } from './product-sum.js';
 export const TEXT = { title: 'באיזו שיטה מפרקים?', head: 'באיזו שיטה מפרקים כל ביטוי?', labels: ['1. ביטוי ראשון', '2. ביטוי שני', '3. ביטוי שלישי'] };
 export const OPTS = [{ key: 'cf', text: 'גורם משותף' }, { key: 'tri', text: 'טרינום' }, { key: 'none', text: 'לא מתפרק במספרים שלמים' }];
 export const POOLS = ['TRI', 'NONE3', 'NONE2a', 'NONE2b', 'NONE3n', 'NONE2n', 'CF2a', 'CF2b', 'CF3', 'CFsq'];
-export const WEIGHTS = [6, 6, 2, 2, 4, 3, 2, 2, 4, 4];
+export const WEIGHTS = [6, 6, 1, 2, 4, 4, 2, 2, 4, 4];
 export const CLS = { TRI: 'tri', NONE3: 'none', NONE2a: 'none', NONE2b: 'none', NONE3n: 'none', NONE2n: 'none', CF2a: 'cf', CF2b: 'cf', CF3: 'cf', CFsq: 'cf' };
 
 const isSq = (d) => d >= 0 && Number.isInteger(Math.sqrt(d));
 /** x² + sx + c with no whole pair */
+/** NONE3: sized like TRI (c = m·n, s next to m + n), so a big number never tells the class */
+function noPairLikeTri(r) {
+  for (;;) {
+    const m = nz(r, -9, 9), n = nz(r, -9, 9), c = m * n, s = m + n + (r() < 0.5 ? -1 : 1) * ri(r, 1, 2);
+    if (s !== 0 && !isSq(s * s - 4 * c)) return [s, c];
+  }
+}
 function noPair(r, cmax) {
   let s, c;
   do { s = nz(r, -12, 12); c = nz(r, -cmax, cmax); } while (isSq(s * s - 4 * c));
@@ -57,13 +65,13 @@ export function makeExpr(r, pool, key) {
   let g, p, q, s, c, m, n;
   switch (pool) {
     case 'TRI': m = nz(r, -9, 9); n = nz(r, -9, 9, [m, -m]); return build(pool, { m, n }, key);
-    case 'NONE3': [s, c] = noPair(r, 30); return build(pool, { s, c }, key);
+    case 'NONE3': [s, c] = noPairLikeTri(r); return build(pool, { s, c }, key);
     case 'NONE2a': return build(pool, { c: ri(r, 2, 20) }, key);
     case 'NONE2b': do { p = ri(r, 2, 9); q = nz(r, -9, 9); } while (gcd(p, q) !== 1); return build(pool, { p, q }, key);
     case 'NONE3n':
       do { p = ri(r, 2, 5); s = nz(r, -12, 12); c = nz(r, -15, 15); } while (gcd(gcd(p, s), c) !== 1 || isSq(s * s - 4 * p * c));
       return build(pool, { p, s, c }, key);
-    case 'NONE2n': do { p = ri(r, 2, 5); q = ri(r, 1, 15); } while (gcd(p, q) !== 1); return build(pool, { p, q }, key);
+    case 'NONE2n': do { p = ri(r, 2, 5); q = nz(r, -15, 15); } while (gcd(p, q) !== 1 || (p === 4 && q < 0 && isSq(-q))); return build(pool, { p, q }, key);
     case 'CF2a': do { g = ri(r, 1, 6); p = ri(r, 1, 5); q = nz(r, -9, 9); } while (gcd(p, q) !== 1); return build(pool, { g, p, q }, key);
     case 'CF2b': do { g = ri(r, 2, 6); p = ri(r, 1, 5); q = nz(r, -9, 9); } while (gcd(p, q) !== 1); return build(pool, { g, p, q }, key);
     case 'CF3': g = ri(r, 2, 5); [s, c] = noPair(r, 20); return build(pool, { g, s, c }, key);

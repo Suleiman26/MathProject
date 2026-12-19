@@ -46,6 +46,10 @@ test('no surface rule wins far above chance; step 3 is not found by elimination'
     monic3tri: rate((e) => e.terms === 3 && e.lead === 1, 'tri'),
     twoTerms: Math.max(...['cf', 'none'].map((k) => rate((e) => e.terms === 2, k))),
     linear: Math.max(...['cf', 'none'].map((k) => rate((e) => e.lead === 0, k))),
+    sqMinusCf: rate((e) => /^\d*x\^2 - \d+$/.test(e.expr), 'cf'),       // "ax² − number" → גורם משותף (Fable 2026-12-19)
+    sqPlusNone: rate((e) => /^\d*x\^2 \+ \d+$/.test(e.expr), 'none'),  // "ax² + number" → לא מתפרק
+    bigFreeTri: rate((e) => e.lead === 1 && e.terms === 3 && Math.abs(coefs(e.expr)[2]) > 30, 'tri'),
+    bigXTri: rate((e) => e.lead === 1 && e.terms === 3 && Math.abs(coefs(e.expr)[1]) > 12, 'tri'),
   };
   let diff = 0, hit = 0;
   for (const c of cs) {
@@ -56,6 +60,8 @@ test('no surface rule wins far above chance; step 3 is not found by elimination'
   r.elim = hit / diff;
   console.log('ea-2-3-a:', Object.entries(r).map(([k, v]) => `${k} ${(v * 100).toFixed(1)}%`).join(', '));
   assert.ok(r.blindNone <= 0.5 && r.lead2cf <= 0.6 && r.sqPlusNum <= 0.6 && r.three <= 0.6 && r.monic3tri <= 0.6 && r.twoTerms <= 0.6 && r.linear <= 0.6, JSON.stringify(r));
+  assert.ok(r.sqMinusCf <= 0.6 && r.sqPlusNone <= 0.6, `sign rules (measured 48.9% / 58.8%) ${r.sqMinusCf} / ${r.sqPlusNone}`);
+  assert.ok(r.bigFreeTri <= 0.6 && r.bigXTri <= 0.6, `number size (measured 49.5% / 48.7%) ${r.bigFreeTri} / ${r.bigXTri}`);
   assert.ok(r.elim <= 0.45, `elimination ${r.elim}`);
 });
 test('every wrong-tap message and every why is true for its expression', () => {

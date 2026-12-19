@@ -48,6 +48,8 @@ test('role messages are true for the number typed (card\'s own sign), every wron
       if (it.kind === 'B' && r === it.n * it.b) assert.match(t, /מופיעה פעמיים/);
     }
     assert.match(msg(it, 0, 2.5), /שלם/);
+    const note = check(it, it.ans.map((v, i) => (i === 0 ? 'אבג' : String(v)))).note;
+    assert.doesNotMatch(note, /התיבה|\]\]\./, note); assert.match(note, /מספר|מקדם/);
   }
   for (const k of ['mid-A', 'mid-C']) assert.ok(seen.has(k), k);
   assert.ok([...seen].filter((s) => s.startsWith('B-')).length === 2, [...seen].join());

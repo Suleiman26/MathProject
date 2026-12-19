@@ -36,7 +36,7 @@ export const MORE2 = [
   { id: 'ea-1-1-a', label: 'מה חסר בריבוע', Comp: MissingSq, group: G2 },
   { id: 'ea-6-1-g', label: 'גורם ואז נוסחה', Comp: CfFormula, group: G3 },
   { id: 'ea-2-3-c', label: 'פירוק בשני שלבים', Comp: CfTrinomial, group: G3 },
-  { id: 'ea-2-3-a', label: 'בוחרים שיטה', Comp: WhichMethod, group: G3 },
+  { id: 'ea-2-3-a', label: 'מתפרק או לא?', Comp: WhichMethod, group: G3 }, // not "בוחרים שיטה": it read as the track button "איזו שיטה מתאימה?"
 ];
 
 let lastType1 = null; // the chip chosen last, kept while the page is open (the extra tab unmounts when left)

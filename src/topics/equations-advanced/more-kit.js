@@ -59,6 +59,8 @@ export const SIGNED = 'מספר שלילי כותבים עם מינוס, למש�
 export const PRINTED = 'הסימנים כבר כתובים: בתיבות כותבים מספרים בלי סימן';
 export const NOSIGN = 'הסימן כבר כתוב: כתבו מספר בלי מינוס';
 /** "+5" typed = 5 (one leading plus) */
+/** a note that ends with math gets no full stop after it (the rule: none right after math) */
+export const noStop = (res) => (res && res.note ? { ...res, note: res.note.replace(/\]\]\.$/, ']]') } : res);
 export const plus = (vals) => vals.map((v) => String(v ?? '').trim().replace(/^\+/, ''));
 
 /**
@@ -90,14 +92,24 @@ export function pairMsg(c, s, a, b) {
   return gen;
 }
 
-/** a deck that deals each of Sulaiman's own cards once, at a random place among the first 8, then only `deck` */
+/** a deck that deals each of Sulaiman's own cards once, at a random place among the first 8, then only `deck`.
+    A deck card is redrawn while it equals the card before it or a fixed card not dealt yet (never the same exercise
+    twice in a row, Fable 2026-12-19); a fixed card equal to the card before it waits one draw. */
 export function withFixed(r, deck, fixed) {
   const at = shuffle(r, [0, 1, 2, 3, 4, 5, 6, 7]).slice(0, fixed.length);
+  const sigs = fixed.map((f) => f('probe').sig);
   let n = 0, last = '';
+  const due = [];
   return () => {
     const k = at.indexOf(n);
-    let it = k >= 0 ? fixed[k](`fixed-${n + 1}`) : deck(); // own key prefix: never equal to a deck card's key (React keeps a step's state by key)
-    if (k < 0 && it.sig === last) it = deck();
+    if (k >= 0) due.push(k);
+    let it = null;
+    if (due.length && sigs[due[0]] !== last) it = fixed[due.shift()](`fixed-${n + 1}`); // own key prefix: never equal to a deck card's key (React keeps a step's state by key)
+    if (!it) {
+      const ahead = at.map((p, i) => (p > n || due.includes(i) ? sigs[i] : null)).filter(Boolean);
+      it = deck();
+      for (let t = 0; t < 30 && (it.sig === last || ahead.includes(it.sig)); t++) it = deck();
+    }
     n += 1; last = it.sig;
     return it;
   };

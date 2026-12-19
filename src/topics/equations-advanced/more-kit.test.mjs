@@ -74,3 +74,9 @@ test('batch-2 decks: every card has its own key (a repeated key kept the old ste
     assert.equal(new Set(keys).size, keys.length, keys.join());
   }
 });
+test('batch-2 decks: never the same exercise twice in a row, also next to a fixed card (3000 decks)', () => {
+  for (const mk of [d1, d2, d3, d4, d5]) for (let seed = 1; seed < 600; seed++) {
+    const d = mk(seeded(seed)); let last = '';
+    for (let i = 0; i < 12; i++) { const it = d(); assert.notEqual(it.sig, last, `seed ${seed} card ${i}`); last = it.sig; }
+  }
+});

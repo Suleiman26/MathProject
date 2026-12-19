@@ -9,7 +9,7 @@
    among the first 8.
    Pure logic, no React. UI: ./MissingSq.jsx. Tests: node --test src/topics/equations-advanced/missing-sq.test.mjs */
 import { num, term } from '../new/core.js';
-import { ri, gcd, bag, deckOf, withFixed, plus, NOSIGN } from './more-kit.js';
+import { ri, gcd, bag, deckOf, withFixed, plus, noStop, NOSIGN } from './more-kit.js';
 import { checkBoxes } from '../statistics/num-check.js';
 
 export const TEXT = { title: 'מה חסר בריבוע?', label: 'משלימים את המספרים', head: 'השלימו את המספרים החסרים' };
@@ -56,7 +56,9 @@ export function msg(it, i, v) {
   if (i === 1) return `[[${sq(v, b, σ)}]] נותן באמצע [[${term(2 * v * b * σ, 'x')}]], לא [[${term(2 * n * b * σ, 'x')}]]`;
   return 'המקדם של [[x^2]] הוא המקדם שבסוגריים בריבוע';
 }
-export const check = (it, vals) => checkBoxes(it.ans, plus(vals), (i, v) => msg(it, i, v), it.letters.map((l) => `תיבה ${l}`));
+/** the boxes' names for the notes (empty / not a number), by their role (Fable 2026-12-19: not "בתיבה של התיבה ב") */
+const NAMES = { A: ['מספר החופשי', 'מספר שבסוגריים'], B: ['מקדם של [[x]]'], C: ['מקדם של [[x^2]]', 'מקדם שבסוגריים'] };
+export const check = (it, vals) => noStop(checkBoxes(it.ans, plus(vals), (i, v) => msg(it, i, v), NAMES[it.kind]));
 export const solved = (it) => `[[${it.left} = ${it.right}]]`;
 export function lesson(it) {
   const { n, b, σ } = it;
