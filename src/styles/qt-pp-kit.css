@@ -1,0 +1,23 @@
+/* Shared parts of the quadratic-function "תרגול נוסף" types (qtypes pp-*): src/topics/parabola-practice/types/pp-kit.jsx.
+   Prefix ppk-. Parabola page only. Also: the "תרגול · תרגול נוסף" row and its panel take the page's own outer box
+   (Section1 is .section, 900px), while the exercise card keeps its reading width from the same (right) edge. */
+@layer page {
+  html[data-page="parabola-practice"] #root .content:is(.gk-host, .gk-host-panel) { max-width: 900px; padding-inline: 16px; }
+  html[data-page="parabola-practice"] #root .content.gk-host { margin-top: 24px; }
+  html[data-page="parabola-practice"] #root .gk-host-panel > .gk-more { max-width: 728px; margin-inline-start: 0; }
+
+  html[data-page="parabola-practice"] #root .ppk-graph { margin: 4px 0 12px; padding: 6px 4px; border-radius: 14px; background: #fff; border: 1px solid var(--line, #e7e5e0); }
+  html[data-page="parabola-practice"] #root .ppk-graph .pp-mg { margin: 0 auto; max-width: 320px; }
+  html[data-page="parabola-practice"] #root .ppk-cap { margin: -6px 0 10px; text-align: center; font-size: .92rem; font-weight: 700; color: var(--a-700, #0f766e); }
+  html[data-page="parabola-practice"] #root .ppk .srn-fb { white-space: pre-line; }
+  html[data-page="parabola-practice"] #root .ppk :is(.srn-opt, .srn-fb, .srn-why, .stn-fb) :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="parabola-practice"] #root .ppk .srn-opt .nw-m { font-size: 1.06em; }
+
+  html[data-page="parabola-practice"] #root .ppk-claim { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--a-50, #fff7ed); border: 1px solid var(--line, #e7e5e0); border-inline-start: 4px solid var(--a-600, #ea580c); font-size: 1.05rem; font-weight: 600; line-height: 1.7; color: var(--ink, #1c1b19); }
+  html[data-page="parabola-practice"] #root .ppk-claim-t { font-weight: 800; color: var(--a-600, #ea580c); }
+
+  html[data-page="parabola-practice"] #root .ppk-say { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 14px; }
+  html[data-page="parabola-practice"] #root .ppk-who { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--a-50, #fff7ed); border: 2px solid var(--a-500, #f97316); color: var(--a-600, #ea580c); }
+  html[data-page="parabola-practice"] #root .ppk-bubble { position: relative; flex: 1; min-width: 0; margin: 2px 0 0; padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); font-size: 1.05rem; font-weight: 600; line-height: 1.7; color: var(--ink, #1c1b19); text-wrap: pretty; }
+  html[data-page="parabola-practice"] #root .ppk-name { font-weight: 800; color: var(--a-600, #ea580c); }
+}

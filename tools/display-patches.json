@@ -5245,6 +5245,18 @@
       "old": "            <Graph a={a} b={b} c={c} roots={roots} />\n",
       "new": "            <RootsGraph a={a} b={b} c={c} roots={roots} />\n",
       "count": 1
+    },
+    {
+      "why": "qtypes: 'תרגול נוסף' tab for chapters 1 and 2 (GeoHost row; SubFlow extra tab)",
+      "old": "const SectionShifts = () => <NewChapter ch={parabolaShifts} />;\n",
+      "new": "const SectionShifts = () => <NewChapter ch={parabolaShifts} extra={SHIFTS_EXTRA} />;\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes: 'תרגול נוסף' tab for chapters 1 and 2 (GeoHost row; SubFlow extra tab)",
+      "old": "      <SectionComp key={active} />\n",
+      "new": "      <GeoHost key={active} Base={SectionComp} list={PP_MORE[SECTION_NAMES[active]]} />\n",
+      "count": 1
     }
   ],
   "intersection": [

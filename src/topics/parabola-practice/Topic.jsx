@@ -20,6 +20,8 @@ import parabolaShifts from '../new/chapters/equations/parabola-shifts.js';
 import { fmtQ, vertexYCheck, pointCheck, rootsFunction, yIntFunction } from './practice';
 import { VertexYError, PointError, RootsAnswer, RootsResult, RootsGraph } from './practice-ui';
 import ShapeFit from './ShapeFit';
+// qtypes "תרגול נוסף" (chapter 1: GeoHost row; chapter 2: a SubFlow extra tab): ./more.jsx
+import { GeoHost } from '@/components/geo/GeoHost'; import { PP_MORE, SHIFTS_EXTRA } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const { useState, useEffect, useRef, useCallback } = React;
@@ -1137,7 +1139,7 @@ function Section10() {
 }
 
 // ── Main App ──────────────────────────────────────────────────────────────────
-const SectionShifts = () => <NewChapter ch={parabolaShifts} />;
+const SectionShifts = () => <NewChapter ch={parabolaShifts} extra={SHIFTS_EXTRA} />;
 const SECTIONS = [Section1, SectionShifts, Section2, Section3, Section4, Section5, Section6, Section7, Section8, Section9, Section10];
 const SECTION_NAMES = [
   'השפעת מקדמים', 'הזזות של פרבולה', 'ציר סימטריה', 'קודקוד מגרף', 'קודקוד ממשוואה',
@@ -1157,7 +1159,7 @@ function App() {
           </button>
         ))}
       </nav>
-      <SectionComp key={active} />
+      <GeoHost key={active} Base={SectionComp} list={PP_MORE[SECTION_NAMES[active]]} />
     </div>
   );
 }
