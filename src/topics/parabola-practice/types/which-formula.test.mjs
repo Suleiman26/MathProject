@@ -73,7 +73,7 @@ test('picture-blind strategies stay near 25%', () => {
   }
 });
 
-test('one feature ignored: never the width ≤ 65% (it is the point of the idea); the shares', () => {
+test('one feature ignored: never the width ≤ 55% (it is the point of the idea); the shares', () => {
   const r = rng(9);
   const ignoring = (k) => rate((it) => {
     const R = it.opts.find((o) => o.key === it.right);
@@ -81,12 +81,13 @@ test('one feature ignored: never the width ≤ 65% (it is the point of the idea)
     return ok[Math.floor(r() * ok.length)].key;
   });
   const w = ignoring(1), s = ignoring(0), c = ignoring(2);
-  assert.ok(w <= 0.65, `ignores width ${w}`);
-  assert.ok(s <= 0.85 && c <= 0.85, `ignores sign ${s}, c ${c}`);
+  assert.ok(w <= 0.55, `ignores width ${w}`);
+  assert.ok(s <= 0.8 && c <= 0.8, `ignores sign ${s}, c ${c}`);
   console.log(`  ignores width ${w.toFixed(3)}, ignores sign ${s.toFixed(3)}, ignores c ${c.toFixed(3)}`);
   const kinds = { parity: 0, sign: 0, c: 0 };
   for (const it of cards) kinds[it.kind] += 1;
-  assert.ok(Math.abs(kinds.parity / N - 0.25) < 0.03);
+  assert.equal(kinds.parity, 0);
+  assert.ok(Math.abs(kinds.sign / N - 0.5) < 0.03);
 });
 
 test('messages: true for the card, ≤ 2 lines, small enough for the stats (≤ 40 elements)', () => {
@@ -98,7 +99,11 @@ test('messages: true for the card, ≤ 2 lines, small enough for the stats (≤ 
       const lines = m.split('\n');
       assert.ok(lines.length >= 1 && lines.length <= 2);
       if (Math.sign(o.a) !== Math.sign(it.a)) assert.match(m, it.a > 0 ? /מעלה \(∪\), ולכן \[\[0 < a\]\]/ : /מטה \(∩\), ולכן \[\[a < 0\]\]/);
-      if (Math.abs(o.a) !== Math.abs(it.a)) assert.match(m, Math.abs(it.a) > Math.abs(o.a) ? /צרה יותר/ : /רחבה יותר/);
+      if (Math.abs(o.a) !== Math.abs(it.a)) {
+        const { x0, y0 } = it.g, v = o.a * x0 * x0 + o.c;
+        if (v !== y0) assert.ok(m.includes(`עוברת ב-[[(${x0}, ${y0})]]`) && m.includes(`[[y = ${v}]]`), m);
+        else { assert.match(m, Math.abs(it.a) > Math.abs(o.a) ? /צרה יותר/ : /רחבה יותר/); assert.notEqual(o.c, it.c); }
+      }
       if (o.c !== it.c) assert.ok(m.includes(it.c === 0 ? 'עוברת בראשית' : `(0, ${it.c})`));
       if (it.c === 0) assert.ok(!m.includes('[[(0, 0)]]'));
       longest = Math.max(longest, elCount(m) + 1);

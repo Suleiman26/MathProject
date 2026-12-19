@@ -16,7 +16,7 @@ export default function MinusLeft() {
         head: <Say who={sayWho(it)} text={claim(it)} />,
         steps: [
           { kind: 'choice', label: TEXT.label1, opts: TF, right: right1(it), wrong: wrong1(it) },
-          { kind: 'choice', label: TEXT.label2, ask: TEXT.ask2, opts: it.opts, right: 'zero', why: TEXT.why2, wrong: (said) => wrong2(it, said) },
+          { kind: 'choice', label: TEXT.label2, ask: TEXT.ask2, opts: it.opts, right: it.right2, why: TEXT.why2, wrong: (said) => wrong2(it, said) },
         ],
         lesson: TEXT.lesson,
       })}

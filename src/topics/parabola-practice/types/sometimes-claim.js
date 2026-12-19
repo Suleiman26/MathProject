@@ -1,19 +1,21 @@
 /* "תמיד, לפעמים, אף פעם" (qtypes pp-1-1-c), chapter "1. השפעת מקדמים". We know only the signs of a and c (b is any
    number). The claim "הפרבולה חותכת את ציר x" (claim X; the plan's V+ / V− / Y claims wait for Sulaiman).
-   Step 1: תמיד / לפעמים / אף פעם. Step 2: the right reason (3 options). Pure logic. Tests: ./sometimes-claim.test.mjs
+   Step 1: תמיד / לפעמים / אף פעם (with claim X alone "אף פעם" is never right, so step 1 is really 2 answers, 50%,
+   until Sulaiman answers about the other claims). Step 2: the right reason (3 options). Pure logic. Tests: ./sometimes-claim.test.mjs
    The cells (a, c signs): a·c < 0 → תמיד (y = ax^2 + bx + c has (0, c) on the side the parabola opens away from);
-   a·c > 0 → לפעמים (b moves the vertex up and down too: x^2 + 4x + 1 crosses, x^2 + 1 does not).
+   a·c > 0 → לפעמים (b moves the vertex sideways and changes its height too, along y = c − ax^2: x^2 + 4x + 1 crosses,
+   x^2 + 1 does not).
    Reasons (every wrong one is false in its cell; none says the verdict word):
      must(o, s)  "פתוחה כלפי o ועוברת ב-(0, c) ש-s לציר x, ולכן חייבת לחצות אותו": true iff a·c < 0 (head's signs)
      all(o, s)   same opening words, false end "ולכן כל הפרבולה s לציר x": always false
-     moves       "b מזיז את הקודקוד גם למעלה ולמטה, ולכן יש b ש… ויש b ש…": true iff a·c > 0
+     moves       "b מזיז את הקודקוד הצידה וגם משנה את הגובה שלו, ולכן יש b ש… ויש b ש…": true iff a·c > 0
      opens       "b קובע לאן הפרבולה פתוחה, ולכן יש b ש… ויש b ש…": always false (same end as moves)
      sideways    "b מזיז את הקודקוד רק ימינה או שמאלה, ולכן הגובה שלו נשאר c": always false (Sulaiman's task 4 belief)
-     anyOpen(o)  "פתוחה כלפי o, ולכן היא חותכת את ציר x בכל מקרה": always false (x^2 + 1)
+     anyOpen(o)  "כל פרבולה שפתוחה כלפי o חותכת את ציר x" (short / long): plainly false, a general claim (x^2 + 1)
    Composition (Fable review MUST 2: no surface win once the verdict is known):
      תמיד card:    must ✓, all, anyOpen (both distractors in a short or a long wording, 50/50)
      לפעמים card:  moves ✓, opens (short / long), and sideways or must or all (⅓ each)
-   Tests: "לפעמים → an option about b" ≈ 43%, "תמיד → the head's signs" ≈ 33%, "the option whose ending fits the
+   Tests: "לפעמים → an option about b" ≈ 48%, "תמיד → the head's signs" ≈ 50%, "the option whose ending fits the
    verdict" 50%, longest ≈ 37%, shortest ≈ 13%, middle length ≈ 50%. */
 import { pt, pick, shuffle, deckOf } from './pp-kit.js';
 
@@ -41,12 +43,12 @@ export function reasonText(k, sa, sc, v = 0) {
   switch (k) {
     case 'must': return `${base}, ולכן חייבת לחצות אותו`;
     case 'all': return v ? `${base}, ולכן כל הפרבולה נמצאת ${sideW(sc)} לציר [[x]]` : `${base}, ולכן כולה ${sideW(sc)} לציר`;
-    case 'moves': return `[[b]] מזיז את הקודקוד גם למעלה ולמטה, ולכן ${both}`;
-    case 'opens': return v ? `[[b]] קובע אם הפרבולה פתוחה כלפי מעלה או כלפי מטה, ולכן ${both}` : `[[b]] קובע לאן הפרבולה פתוחה, ולכן ${both}`;
+    case 'moves': return `[[b]] מזיז את הקודקוד הצידה וגם משנה את הגובה שלו, ולכן ${both}`;
+    case 'opens': return v ? `[[b]] קובע אם הפרבולה תהיה פתוחה כלפי מעלה או כלפי מטה, ולכן ${both}` : `[[b]] קובע לאן הפרבולה פתוחה, ולכן ${both}`;
     case 'sideways': return '[[b]] מזיז את הקודקוד רק ימינה או שמאלה, ולכן הגובה שלו נשאר [[c]]';
     case 'anyOpen': return v
-      ? `פתוחה ${openW(sa)}, ולכן הענפים שלה ${sa > 0 ? 'עולים' : 'יורדים'} בלי סוף והיא חותכת את ציר [[x]] בכל מקרה`
-      : `פתוחה ${openW(sa)}, ולכן היא חותכת את ציר [[x]] בכל מקרה`;
+      ? `הענפים של פרבולה שפתוחה ${openW(sa)} ${sa > 0 ? 'עולים' : 'יורדים'} בלי סוף, ולכן כל פרבולה כזאת חותכת את ציר [[x]]`
+      : `כל פרבולה שפתוחה ${openW(sa)} חותכת את ציר [[x]]`;
     default: throw new Error(k);
   }
 }

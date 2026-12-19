@@ -35,22 +35,36 @@ test('shares: true 50 ± 3%, swapped ≈ 35%, vertical ≈ 15%; p > 0 about half
   assert.ok(Math.abs(cards.filter((it) => it.p > 0).length / N - 0.5) < 0.03);
 });
 
-test('reasons: exactly one true ("zero" really solves it), wrong solve says −p, no "קודקוד"; verdict-agree rate', () => {
-  let agree = 0;
+test('reasons: the 2×2 is complete, exactly one true; surface strategies ≤ 55%, blind 25%', () => {
+  const r = rng(13);
+  const share = (choose) => cards.filter((it) => { const pool = it.opts.filter(choose(it)); return pool[Math.floor(r() * pool.length)].key === it.right2; }).length / N;
   for (const it of cards) {
-    const z = it.opts.find((o) => o.key === 'zero'), s = it.opts.find((o) => o.key === 'solve');
-    assert.ok(z.text.endsWith(`[[x = ${it.p}]]`) && s.text.endsWith(`[[x = ${-it.p}]]`));
-    const inside = (x) => x - it.p;
-    assert.equal(inside(it.p), 0);
-    assert.notEqual(inside(-it.p), 0);
-    assert.equal(it.opts.length, 3);
-    for (const o of it.opts) assert.ok(!o.text.includes('קודקוד'));
-    // a student who maps "zero at x = q" to "moves to q" keeps the options that agree with the verdict
-    // (the wrong solve still says "sideways", so it agrees only with "not up or down")
-    const agrees = it.opts.filter((o) => o.key === 'zero' || (o.key === 'solve' && it.kind === 'vertical'));
-    if (agrees[Math.floor((it.p + 7) % agrees.length)].key === 'zero') agree += 1;
+    assert.equal(it.opts.length, 4);
+    assert.deepEqual(it.opts.map((o) => o.key).sort(), ['ff', 'ft', 'tf', 'tt']);
+    const [x] = turn(it);
+    // true = the zero really solves the bracket AND (0, 0) really goes to the turning point
+    const truth = it.opts.filter((o) => o.zero - it.p === 0 && o.to === x);
+    assert.equal(truth.length, 1);
+    assert.equal(truth[0].key, it.right2);
+    for (const o of it.opts) {
+      assert.ok(o.text.includes(`[[x = ${o.zero}]]`) && o.text.includes(`(${o.to}, 0)`));
+      assert.ok(!o.text.includes('קודקוד'));
+      assert.ok(elCount(o.text) + 1 < 40);
+    }
+    assert.equal(new Set(it.opts.map((o) => o.text)).size, 4);
   }
-  console.log(`  "pick the reason that agrees with the verdict": ${(agree / N).toFixed(3)}`);
+  // a student who knows the verdict keeps the options whose (0, 0) → (q, 0) agrees with it
+  const agree = share((it) => (o) => {
+    const [dx] = said(it);
+    if (it.kind === 'vertical') return true;               // every option is a sideways move: all agree with "not up/down"
+    return it.truth ? o.to === dx : o.to !== dx;
+  });
+  const zeroOnly = share((it) => (o) => o.zero === it.p);
+  const blind = share(() => () => true);
+  console.log(`  verdict-agree ${agree.toFixed(3)}, true-zero-only ${zeroOnly.toFixed(3)}, blind ${blind.toFixed(3)}`);
+  assert.ok(agree <= 0.55 && zeroOnly <= 0.55, `${agree} ${zeroOnly}`);
+  assert.ok(Math.abs(blind - 0.25) < 0.03);
+  for (let p = 0; p < 4; p++) assert.ok(Math.abs(cards.filter((it) => it.opts[p].key === it.right2).length / N - 0.25) < 0.03);
 });
 
 test('messages: true for the card, gender agrees, ≤ 40 elements, no "קודקוד"', () => {
@@ -59,11 +73,17 @@ test('messages: true for the card, gender agrees, ≤ 40 elements, no "קודק�
     assert.equal(g[it.who], it.verb);
     assert.ok(sayWho(it).endsWith(':'));
     const m1 = wrong1(it);
-    if (it.truth) assert.ok(m1.startsWith('זה נכון') && m1.includes(`(${it.p}, 0)`));
-    if (it.kind === 'swap') assert.ok(m1.includes(it.p > 0 ? 'מימין' : 'משמאל'));
+    if (it.truth) assert.equal(m1, 'זה נכון, ובשלב הבא בוחרים למה');
+    if (it.kind === 'swap') assert.ok(m1.includes(it.p > 0 ? 'ימינה' : 'שמאלה'));
+    assert.ok(!m1.includes('(0, 0)'));
     if (it.kind === 'vertical') assert.match(m1, /לא למעלה או למטה/);
     for (const o of it.opts) assert.ok(!m1.includes(o.text), `step 1 message gives step 2 away: ${m1}`);
-    for (const o of it.opts) if (o.key !== 'zero') { const m = wrong2(it, o.key); assert.ok(m && elCount(m) + 1 < 40); }
+    for (const o of it.opts) if (o.key !== it.right2) {
+      const m = wrong2(it, o.key);
+      assert.ok(m && elCount(m) + 1 < 40);
+      if (o.zero !== it.p) assert.ok(m.includes(`[[x = ${it.p}]], לא כאשר [[x = ${-it.p}]]`));
+      else assert.ok(m.includes(`מתאפסים: [[x = ${it.p}]]`));
+    }
     for (const m of [m1, claim(it), TEXT.lesson, TEXT.why2]) { assert.ok(elCount(m) + 1 < 40); assert.ok(!m.includes('קודקוד')); }
     if (Math.abs(it.p) === 1) assert.match(claim(it), /יחידה אחת/);
   }

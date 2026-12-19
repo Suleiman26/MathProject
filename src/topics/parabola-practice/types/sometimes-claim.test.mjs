@@ -82,7 +82,7 @@ test('surface strategies: verdicts ½ each, surface wins on step 2 ≤ 60%, long
   const shortest = cards.filter((it) => it.opts.reduce((a, b) => (b.text.length < a.text.length ? b : a)).key === it.right2).length / N;
   // "same ending as the verdict": 'must' says crossing for sure, moves/opens say "יש b … ויש b"
   const ending = cards.filter((it) => {
-    const pool = it.opts.filter((o) => (it.verdict === 'always' ? /חייבת|בכל מקרה/ : /ויש \[\[b\]\]/).test(o.text));
+    const pool = it.opts.filter((o) => (it.verdict === 'always' ? /חייבת|חותכת את ציר \[\[x\]\]$/ : /ויש \[\[b\]\]/).test(o.text));
     return pool[Math.floor(r() * pool.length)].key === it.right2;
   }).length / N;
   const middle = cards.filter((it) => [...it.opts].sort((a, b) => a.text.length - b.text.length)[1].key === it.right2).length / N;

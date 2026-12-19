@@ -38,7 +38,7 @@ export const head = (it) => `הפרבולה ${before(it)} חותכת את ציר
 export const ask1 = (it) => `מה שיעור ה-[[y]] של ${P(it)} אחרי ההזזה?`;
 
 export function msgFor(it, v) {
-  if (same(v, it.c0)) return `זו ${P(it)} לפני ההזזה. אחריה היא ${it.up ? 'עולה' : 'יורדת'} ${units(it.d)}`;
+  if (same(v, it.c0)) return `זה שיעור ה-[[y]] של ${P(it)} לפני ההזזה. אחריה היא ${it.up ? 'עולה' : 'יורדת'} ${units(it.d)}`;
   if (same(v, it.up ? it.c0 - it.d : it.c0 + it.d)) return it.up
     ? `בהזזה למעלה שיעור ה-[[y]] של כל נקודה גדל ב-[[${it.d}]]`
     : `בהזזה למטה שיעור ה-[[y]] של כל נקודה קטן ב-[[${it.d}]]`;

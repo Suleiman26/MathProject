@@ -2,9 +2,10 @@
    y = a(x − p)^2 (a ∈ {1, 2, −1}, p ∈ ±{1…6}): "it is y = ax^2 moved … ". Step 1 נכון / לא נכון, step 2 the reason.
    Claims: true 50%, the sign swapped 35% (the classic mistake), "the number in the brackets moves it up / down" 15%.
    Chapter 2 never says "קודקוד" (board #140): the reasons talk about where the bracket is 0 and about the point (0, 0).
-   Reasons (Fable review SHOULD 1): the two "מתאפס" options stop at the zero, so the student links the zero to the
-   direction himself: right "x − 3 מתאפס כאשר x = 3", wrong solve "… כאשר x = −3", and one of "the sign is the
-   direction" / "the number moves it up or down". Pure logic, no React. Tests: ./minus-left.test.mjs */
+   Reasons (Fable result review M1): 4 options, a 2×2 of "where the bracket is 0" (x = p true / x = −p false) × "where
+   (0, 0) goes" ((p, 0) / (−p, 0)); right = true zero + (p, 0). So "the option that agrees with the verdict" and "the only
+   true zero" each keep 2 options (≤ 50%), blind 25%: the student needs the zero AND its link to the shift.
+   Pure logic, no React. Tests: ./minus-left.test.mjs */
 import { fv, pt, units, pick, shuffle, deckOf } from './pp-kit.js';
 
 export const TEXT = {
@@ -27,15 +28,12 @@ export function make(r = Math.random, key = 'n1') {
   const kind = u < SHARE.true ? 'true' : u < SHARE.true + SHARE.swap ? 'swap' : 'vertical';
   const dir = kind === 'true' ? hWord(p) : kind === 'swap' ? hWord(-p) : vWord(p);
   const [who, verb] = pick(r, PEOPLE);
-  const third = pick(r, ['sign', 'number']);
-  const opts = shuffle(r, [
-    { key: 'zero', text: `[[${inner(p)}]] מתאפס כאשר [[x = ${p}]]` },
-    { key: 'solve', text: `[[${inner(p)}]] מתאפס כאשר [[x = ${-p}]]` },
-    third === 'sign'
-      ? { key: 'sign', text: p > 0 ? 'המינוס בסוגריים אומר שזזים שמאלה' : 'הפלוס בסוגריים אומר שזזים ימינה' }
-      : { key: 'number', text: `המספר [[${Math.abs(p)}]] שבסוגריים ${p > 0 ? 'מוריד' : 'מעלה'} את הפרבולה ${units(Math.abs(p))}` },
-  ]);
-  return { key, a, p, kind, dir, truth: kind === 'true', who, verb, opts, sig: `${a}|${p}|${kind}` };
+  // key = zero (t: x = p, f: x = −p) + where (0, 0) goes (t: (p, 0), f: (−p, 0))
+  const opts = shuffle(r, ['tt', 'ff', 'tf', 'ft'].map((k) => ({
+    key: k, zero: k[0] === 't' ? p : -p, to: k[1] === 't' ? p : -p,
+    text: `[[${inner(p)}]] מתאפס כאשר [[x = ${k[0] === 't' ? p : -p}]], ולכן [[(0, 0)]] עוברת ל-[[${pt(k[1] === 't' ? p : -p, 0)}]]`,
+  })));
+  return { key, a, p, kind, dir, truth: kind === 'true', who, verb, opts, right2: 'tt', sig: `${a}|${p}|${kind}` };
 }
 export const makeDeck = (r = Math.random) => deckOf(make, r, 'n');
 
@@ -47,12 +45,11 @@ export const right1 = (it) => (it.truth ? 'yes' : 'no');
 
 /** step 1, wrong: the fact, never the text of a step-2 option (that would hand over the reason) */
 export function wrong1(it) {
-  if (it.truth) return `זה נכון: הנקודה [[(0, 0)]] באמת עוברת ל-[[${pt(it.p, 0)}]], ובשלב הבא בוחרים למה`;
-  if (it.kind === 'swap') return `הנקודה [[(0, 0)]] עוברת ל-[[${pt(it.p, 0)}]], ${it.p > 0 ? 'מימין' : 'משמאל'} לראשית, ובשלב הבא בוחרים למה`;
+  if (it.truth) return 'זה נכון, ובשלב הבא בוחרים למה';
+  if (it.kind === 'swap') return `ההזזה היא ${hWord(it.p)}, ובשלב הבא בוחרים למה`;
   return 'מספר בתוך הסוגריים מזיז את הפרבולה ימינה או שמאלה, לא למעלה או למטה';
 }
 export function wrong2(it, said) {
-  if (said === 'solve') return `[[${inner(it.p)} = 0]] כאשר [[x = ${it.p}]]`;
-  if (said === 'sign') return 'הסימן שבסוגריים הפוך לכיוון ההזזה';
-  return 'מספר בתוך הסוגריים לא מזיז למעלה או למטה';
+  if (said[0] === 'f') return `[[${inner(it.p)} = 0]] כאשר [[x = ${it.p}]], לא כאשר [[x = ${-it.p}]]`;
+  return `הנקודה [[(0, 0)]] עוברת למקום שבו הסוגריים מתאפסים: [[x = ${it.p}]]`;
 }
