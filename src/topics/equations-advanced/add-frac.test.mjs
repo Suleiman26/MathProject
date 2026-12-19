@@ -87,3 +87,13 @@ test('messages: step 1 true for each wrong option (fixed common-denominator defi
   }
   for (const n of ['straight', 'first', 'minus', 'own']) assert.ok(seen.has(n), n);
 });
+
+test('the lesson names the operation of its card (K3 subtraction: "ומחסרים", never "ומחברים")', () => {
+  let k3minus = 0;
+  for (const it of cards(83, 4000)) {
+    const l = lesson(it);
+    if (it.op < 0) assert.doesNotMatch(l, /ומחברים/, l); else assert.doesNotMatch(l, /ומחסרים/, l);
+    if (it.kind === 'K3' && it.op < 0) { k3minus += 1; assert.match(l, /ומחסרים/); }
+  }
+  assert.ok(k3minus > 100, String(k3minus));
+});

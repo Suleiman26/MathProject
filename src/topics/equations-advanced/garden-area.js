@@ -26,6 +26,8 @@ export const OPTS = [{ key: 'up', text: 'גדל' }, { key: 'down', text: 'קטן
 export const KINDS = ['SQ', 'APART', 'CLOSER', 'TOSQ', 'OVER', 'SWAP', 'FAR'];
 export const WEIGHTS = [6, 2, 2, 2, 1, 3, 2];
 
+/** a length change: 1 → "במטר אחד", else "ב-[[c]] מטרים" (never "ב-1 מטרים") */
+export const byM = (c) => (c === 1 ? 'במטר אחד' : `ב-[[${c}]] מטרים`);
 const side = (v) => sum([[1, 'x'], [v, '']]); // x + 4, x - 4, x
 /** the area as a product of the two sides (x · x → x^2) */
 const prod = (s1, s2) => (s1 === 'x' && s2 === 'x' ? 'x^2' : `(${s1})(${s2})`);
@@ -47,12 +49,12 @@ function build(kind, d, c, key) {
   it.openBefore = sum([[1, 'x^2'], [-d * d, '']]);
   it.openAfter = sum([[1, 'x^2'], [-dn * dn, '']]);
   if (d === 0) {
-    it.story = [`גינה ריבועית שצלעה [[x]] מטרים ([[x]] גדול מ-[[${c}]])`, `צלע אחת הוארכה ב-[[${c}]] מטרים והשנייה קוצרה ב-[[${c}]] מטרים`];
+    it.story = [`גינה ריבועית שצלעה [[x]] מטרים ([[x]] גדול מ-[[${c}]])`, `צלע אחת הוארכה ${byM(c)} והשנייה קוצרה ${byM(c)}`];
   } else {
     const [lw, ww] = long ? ['קוצר', 'הוארך'] : ['הוארך', 'קוצר'];
     it.story = [
       `גינה מלבנית: אורכה [[${it.sidesBefore[0]}]] מטרים ורוחבה [[${it.sidesBefore[1]}]] מטרים ([[x]] גדול מ-[[${bound}]])`,
-      `האורך ${lw} ב-[[${c}]] מטרים והרוחב ${ww} ב-[[${c}]] מטרים`,
+      `האורך ${lw} ${byM(c)} והרוחב ${ww} ${byM(c)}`,
     ];
   }
   return it;

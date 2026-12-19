@@ -141,5 +141,5 @@ export const intro2 = (it) => `המונה מעל המכנה [[${it.lcd.t}]] (ב�
 export const solved2 = (it) => `[[${it.q} = {${it.numTxt}|${it.lcd.t}}]]`;
 export function lesson(it) {
   const mid = `{${it.mid}|${it.lcd.t}}`, fin = `{${it.numTxt}|${it.lcd.t}}`; // Hebrew between the pieces (no "[[A]] [[= B]]": it flows right-to-left)
-  return mid === fin ? `מרחיבים כל שבר ומחברים: [[${fin}]]` : `מרחיבים כל שבר: [[${mid}]], כלומר [[${fin}]]`;
+  return mid === fin ? `מרחיבים כל שבר ${it.op > 0 ? 'ומחברים' : 'ומחסרים'}: [[${fin}]]` : `מרחיבים כל שבר: [[${mid}]], כלומר [[${fin}]]`;
 }

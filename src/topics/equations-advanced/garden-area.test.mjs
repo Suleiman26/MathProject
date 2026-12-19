@@ -15,7 +15,7 @@ test('2000 cards: the amount is the change of the SHOWN areas (the same for ever
     // the sides as the story prints them, the change as the student would compute it
     const [s1, s2] = mathOf(it.story[0]).filter((m) => /x [+-]|^x$/.test(m)).slice(0, 2);
     const before = it.d === 0 ? ['x', 'x'] : [s1, s2];
-    const c = Number(mathOf(it.story[1])[0]);
+    const c = /במטר אחד/.test(it.story[1]) ? 1 : Number(mathOf(it.story[1])[0]);
     assert.equal(c, it.c);
     const lengthened = /הוארכה|האורך הוארך/.test(it.story[1]);
     const after = [`${before[0]} ${lengthened ? '+' : '-'} ${c}`, `${before[1]} ${lengthened ? '-' : '+'} ${c}`];
@@ -71,4 +71,15 @@ test('step 2 messages: each fires only on a wrong value and is true for its card
     }
   }
   assert.ok(seen.size >= 6, [...seen].join(' | '));
+});
+
+test('Hebrew: no "1 מטרים" / "[[1]] מטרים" in any student text over 10,000 cards; c = 1 reads "במטר אחד"', () => {
+  let ones = 0;
+  for (const it of cards(54, 10000)) {
+    const texts = [...it.story, why(it), wrong1(it), lesson(it)];
+    if (it.right !== 'same') { texts.push(solved2(it)); for (let v = -2; v <= 120; v++) if (v !== it.amount) texts.push(msg2(it, v)); }
+    for (const t of texts) assert.doesNotMatch(t, /\[\[1\]\] (מטרים|מ״ר)|(^|\s|-)1 (מטרים|מ״ר)/, t);
+    if (it.c === 1) { ones += 1; assert.match(it.story[1], /במטר אחד/); }
+  }
+  assert.ok(ones > 300, String(ones));
 });
