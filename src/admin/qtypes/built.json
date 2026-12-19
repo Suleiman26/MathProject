@@ -1973,6 +1973,87 @@
       ],
       "level": "medium",
       "ref": "src/topics/linear-function/Ramps.jsx, ramps.js"
+    },
+    {
+      "id": "pp-2-1-c",
+      "date": "2026-12-19",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › הזזה אנכית › טבלה שזזה",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-1-c",
+      "type": "טבלה שזזה",
+      "desc": "טבלת ערכים של y = x², ‏y = −x² או y = 2x², והפרבולה מוזזת למעלה או למטה ב־1 עד 6. מקלידים את חמשת הערכים החדשים (טבלה שנייה מופיעה עם הערכים), ואז בוחרים איזו נקודה מחוץ לטבלה נמצאת על הפרבולה החדשה, מתוך ארבע: איזה שיעור זז × לאיזה כיוון. רק אפשרות אחת נמצאת על הפרבולה (נבדק).",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/parabola-practice/types/ShiftTable.jsx, shift-table.js"
+    },
+    {
+      "id": "pp-3-1-c",
+      "date": "2026-12-19",
+      "tab": "3. ציר סימטריה › תרגול נוסף › ציר מטבלה",
+      "href": "/topics/parabola-practice?ch=3.%20%D7%A6%D7%99%D7%A8%20%D7%A1%D7%99%D7%9E%D7%98%D7%A8%D7%99%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-3-1-c",
+      "type": "ציר מטבלה",
+      "desc": "טבלת ערכים של פרבולה (6 עמודות, בלי נוסחה). מקלידים את ציר הסימטריה (שלם או חצי, כמו 1.5), ואז את ה־y ב־x שמחוץ לטבלה. בחצי מהתרגילים הציר באמצע בין שתי עמודות, כך ש\"ה־x של הערך הקטן ביותר\" מצליח רק בכחצי; \"להעתיק את העמודה שבקצה\" מצליח בכרבע.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/TableAxis.jsx, table-axis.js"
+    },
+    {
+      "id": "pp-3-1-a",
+      "date": "2026-12-19",
+      "tab": "3. ציר סימטריה › תרגול נוסף › ציר משתי נקודות",
+      "href": "/topics/parabola-practice?ch=3.%20%D7%A6%D7%99%D7%A8%20%D7%A1%D7%99%D7%9E%D7%98%D7%A8%D7%99%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-3-1-a",
+      "type": "ציר משתי נקודות",
+      "desc": "בלי גרף: שתי נקודות באותו גובה, ובחצי מהתרגילים גם נקודה שלישית שאינה תאומה. מקלידים את ציר הסימטריה (ב־30% חצי). הסכום, המרחק, חצי המרחק והממוצע של שלוש הנקודות אף פעם אינם הציר.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "easy",
+      "ref": "src/topics/parabola-practice/types/TwoPointAxis.jsx, two-point-axis.js"
+    },
+    {
+      "id": "pp-3-1-b",
+      "date": "2026-12-19",
+      "tab": "3. ציר סימטריה › תרגול נוסף › הנקודה במראה",
+      "href": "/topics/parabola-practice?ch=3.%20%D7%A6%D7%99%D7%A8%20%D7%A1%D7%99%D7%9E%D7%98%D7%A8%D7%99%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-3-1-b",
+      "type": "הנקודה במראה",
+      "desc": "נתונים ציר הסימטריה x = h ונקודה על הפרבולה; מקלידים את הנקודה התאומה. השיקוף מעבר לציר y, הנקודה עצמה ושאר הטעויות הנפוצות אף פעם אינם התשובה, ולכל אחת הודעה משלה. נקודה שעל הציר עצמו: כבויה עד תשובת סולימאן.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/parabola-practice/types/MirrorPoint.jsx, mirror-point.js"
+    },
+    {
+      "id": "pp-4-1-b",
+      "date": "2026-12-19",
+      "tab": "4. קודקוד מגרף › תרגול נוסף › הערך הקטן ביותר",
+      "href": "/topics/parabola-practice?ch=4.%20%D7%A7%D7%95%D7%93%D7%A7%D7%95%D7%93%20%D7%9E%D7%92%D7%A8%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-4-1-b",
+      "type": "הערך הקטן ביותר",
+      "desc": "גרף של פרבולה עם נקודה בקודקוד (בלי שיעורים). מקלידים את הערך הקטן ביותר (∪) או הגדול ביותר (∩), ואז בוחרים אילו ערכים הפונקציה מקבלת: ‎k ≤ y‏, ‎k < y‏, ‎y ≤ k‏ או ‎y < k‏ (אותו k), רק אחת נכונה.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/parabola-practice/types/MinValue.jsx, min-value.js"
+    },
+    {
+      "id": "pp-5-1-c",
+      "date": "2026-12-19",
+      "tab": "5. קודקוד ממשוואה › תרגול נוסף › מצאו את b",
+      "href": "/topics/parabola-practice?ch=5.%20%D7%A7%D7%95%D7%93%D7%A7%D7%95%D7%93%20%D7%9E%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-5-1-c",
+      "type": "מצאו את b",
+      "desc": "משוואה שהמקדם b חסר בה וה־x של הקודקוד נתון; מקלידים את b. לטעות מוצג ה־x שה־b שלהם נותן באמת, ושורה לפי סוג הטעות (מינוס, a, ‏2a). אחר כך בוחרים מבין ארבע פרבולות עם a אחר את זו שהקודקוד שלה באותו x (העתקת b מהשלב הקודם אף פעם לא נכונה).",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/FindB.jsx, find-b.js"
     }
   ]
 }
