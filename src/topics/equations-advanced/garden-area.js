@@ -13,7 +13,7 @@
    (גדל 5 : לא השתנה 3 : קטן 2 of 10), so only the real rule works: compare the difference between the sides before and
    after. "square → קטן" and "the long side lengthened → קטן" are right on 100%: that IS the rule (the difference grows).
    Amounts ≤ 99 and never equal to c. The bound printed is max(d, |d′|) (every side stays positive).
-   Pure logic, no React. Tests: node --test src/topics/equations-advanced/garden.test.mjs */
+   Pure logic, no React. Tests: node --test src/topics/equations-advanced/garden-area.test.mjs */
 import { num, sum } from '../new/core.js';
 import { ri, bag, deckOf, withFixed, plus, noStop } from './more-kit.js';
 import { checkBoxes } from '../statistics/num-check.js';

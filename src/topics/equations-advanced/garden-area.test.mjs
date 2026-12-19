@@ -1,8 +1,8 @@
-// qtypes ea-6-3-b "הגינה השתנתה": node --test src/topics/equations-advanced/garden.test.mjs
+// qtypes ea-6-3-b "הגינה השתנתה": node --test src/topics/equations-advanced/garden-area.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from './more-kit.js';
-import { makeDeck, KINDS, WEIGHTS, why, wrong1, msg2, check2, solved2, lesson } from './garden.js';
+import { makeDeck, KINDS, WEIGHTS, why, wrong1, msg2, check2, solved2, lesson } from './garden-area.js';
 import { fx, clean } from './more-testkit.mjs';
 
 const cards = (seed, n) => { const d = makeDeck(seeded(seed)); return Array.from({ length: n }, d); };
