@@ -1,9 +1,10 @@
-/* Shared parts of the quadratic-function "תרגול נוסף" types (qtypes pp-*): src/topics/parabola-practice/types/pp-kit.jsx.
+/* Shared parts of the quadratic-function "תרגול נוסף" types (qtypes pp-*): src/topics/parabola-practice/types/pp-ui.jsx.
    Prefix ppk-. Parabola page only. Also: the "תרגול · תרגול נוסף" row and its panel take the page's own outer box
    (Section1 is .section, 900px), while the exercise card keeps its reading width from the same (right) edge. */
 @layer page {
   html[data-page="parabola-practice"] #root .content:is(.gk-host, .gk-host-panel) { max-width: 900px; padding-inline: 16px; }
   html[data-page="parabola-practice"] #root .content.gk-host { margin-top: 24px; }
+  html[data-page="parabola-practice"] #root .gk-host-btn { min-width: 72px; }
   html[data-page="parabola-practice"] #root .gk-host-panel > .gk-more { max-width: 728px; margin-inline-start: 0; }
 
   html[data-page="parabola-practice"] #root .ppk-graph { margin: 4px 0 12px; padding: 6px 4px; border-radius: 14px; background: #fff; border: 1px solid var(--line, #e7e5e0); }

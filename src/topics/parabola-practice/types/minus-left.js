@@ -45,10 +45,10 @@ export const sayWho = (it) => `${it.who} ${it.verb}:`;
 export const claim = (it) => `הפרבולה [[y = ${formula(it)}]] היא [[y = ${base(it)}]] אחרי הזזה של ${units(Math.abs(it.p))} ${it.dir}`;
 export const right1 = (it) => (it.truth ? 'yes' : 'no');
 
+/** step 1, wrong: the fact, never the text of a step-2 option (that would hand over the reason) */
 export function wrong1(it) {
-  const z = `[[${inner(it.p)}]] מתאפס כאשר [[x = ${it.p}]]`;
-  if (it.truth) return `זה נכון: ${z}, ולכן הנקודה [[(0, 0)]] עוברת ל-[[${pt(it.p, 0)}]]`;
-  if (it.kind === 'swap') return `${z}, כלומר ${it.p > 0 ? 'מימין' : 'משמאל'} ל-[[0]]`;
+  if (it.truth) return `זה נכון: הנקודה [[(0, 0)]] באמת עוברת ל-[[${pt(it.p, 0)}]], ובשלב הבא בוחרים למה`;
+  if (it.kind === 'swap') return `הנקודה [[(0, 0)]] עוברת ל-[[${pt(it.p, 0)}]], ${it.p > 0 ? 'מימין' : 'משמאל'} לראשית, ובשלב הבא בוחרים למה`;
   return 'מספר בתוך הסוגריים מזיז את הפרבולה ימינה או שמאלה, לא למעלה או למטה';
 }
 export function wrong2(it, said) {

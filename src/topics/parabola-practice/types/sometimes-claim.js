@@ -68,7 +68,8 @@ const no = (it) => q(...WITNESS[it.sa].no);
 
 /** step 1, a wrong verdict */
 export function wrong1(it, said) {
-  if (it.verdict === 'always') return reasonText('must', it.sa, it.sc);
+  // never the text of a step-2 option (it would hand over the reason)
+  if (it.verdict === 'always') return 'בכל [[b]] שתבחרו היא חותכת את ציר [[x]], ובשלב הבא בוחרים למה';
   return said === 'always'
     ? `לא תמיד: למשל [[y = ${no(it)}]] לא חותכת את ציר [[x]]`
     : `לפעמים כן: למשל [[y = ${yes(it)}]] חותכת אותו`;

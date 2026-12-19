@@ -2,9 +2,9 @@
 /* "כמה פעמים פוגשת?" (qtypes pp-2-1-b): chip of tab "תרגול נוסף" in chapter "2. הזזות של פרבולה", group "הזזה אנכית"
    (list ../more.jsx; link ?ch=2. הזזות של פרבולה&sub=תרגול נוסף&type=pp-2-1-b). A drawn parabola is moved up / down:
    type the y of its lowest / highest point, then choose how many points it shares with the x-axis. Once step 2 is
-   over the picture shows the moved parabola. Frame: PPRun (./pp-kit.jsx). Logic: ./meet-axis.js */
+   over the picture shows the moved parabola. Frame: PPRun (./pp-ui.jsx). Logic: ./meet-axis.js */
 import React from 'react';
-import { PPRun, GraphHead, Glued } from './pp-kit';
+import { PPRun, GraphHead, Glued } from './pp-ui';
 import { makeDeck, TEXT, COUNT_OPTS, rows, label1, head, ask1, check, solved, countLine, lesson, graph } from './meet-axis';
 
 export default function MeetAxis() {

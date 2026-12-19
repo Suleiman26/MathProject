@@ -1,9 +1,9 @@
 'use client';
 /* "איזו נוסחה?" (qtypes pp-1-1-a): chip of tab "תרגול נוסף" in chapter "1. השפעת מקדמים" (list ../more.jsx;
    link ?ch=1. השפעת מקדמים&sub=תרגול נוסף&type=pp-1-1-a). A drawn parabola, four formulas, one tap.
-   Frame: PPRun (./pp-kit.jsx → statistics StepRun). Logic: ./which-formula.js */
+   Frame: PPRun (./pp-ui.jsx → statistics StepRun). Logic: ./which-formula.js */
 import React from 'react';
-import { PPRun, GraphHead, Glued } from './pp-kit';
+import { PPRun, GraphHead, Glued } from './pp-ui';
 import { makeDeck, TEXT, wrongFor, why, alt } from './which-formula';
 
 export default function WhichFormula() {

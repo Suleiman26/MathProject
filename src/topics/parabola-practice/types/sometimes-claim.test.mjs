@@ -104,6 +104,10 @@ test('messages: right for the card, no full stop after math, ≤ 40 elements', (
       assert.ok(elCount(m) + 1 < 40, m);
       assert.ok(!/\]\]\./.test(m), m);
     }
+    for (const v of ['always', 'some', 'never']) if (v !== it.verdict) {
+      const m = wrong1(it, v);
+      for (const o of it.opts) assert.ok(!m.includes(o.text) && !o.text.includes(m), `step 1 message gives step 2 away: ${m}`);
+    }
     if (it.verdict === 'some') {
       assert.match(wrong1(it, 'always'), /^לא תמיד/);
       assert.match(wrong1(it, 'never'), /^לפעמים כן/);

@@ -1,9 +1,9 @@
 'use client';
 /* "הנקודה הנמוכה" (qtypes pp-2-2-b): chip of tab "תרגול נוסף" in chapter "2. הזזות של פרבולה", group "הזזה אופקית"
    (list ../more.jsx; link ?ch=2. הזזות של פרבולה&sub=תרגול נוסף&type=pp-2-2-b). From y = a(x − p)^2: type its lowest
-   point, then choose which way y = ax^2 moved. Frame: PPRun (./pp-kit.jsx). Logic: ./low-point.js */
+   point, then choose which way y = ax^2 moved. Frame: PPRun (./pp-ui.jsx). Logic: ./low-point.js */
 import React from 'react';
-import { PPRun, Glued } from './pp-kit';
+import { PPRun, Glued } from './pp-ui';
 import { makeDeck, TEXT, rows, head, ask2, check, solved, wrong2, why2 } from './low-point';
 
 export default function LowPoint() {

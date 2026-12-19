@@ -1,9 +1,9 @@
 'use client';
 /* "סימנים מהגרף" (qtypes pp-1-1-b): chip of tab "תרגול נוסף" in chapter "1. השפעת מקדמים" (list ../more.jsx;
    link ?ch=1. השפעת מקדמים&sub=תרגול נוסף&type=pp-1-1-b). A drawn parabola; the sign of a, then the sign of c.
-   Frame: PPRun (./pp-kit.jsx → statistics StepRun). Logic: ./graph-signs.js */
+   Frame: PPRun (./pp-ui.jsx → statistics StepRun). Logic: ./graph-signs.js */
 import React from 'react';
-import { PPRun, GraphHead, Glued } from './pp-kit';
+import { PPRun, GraphHead, Glued } from './pp-ui';
 import { makeDeck, TEXT, WIN, optsA, optsC, rightA, rightC, lineA, wrongC, whyC, alt } from './graph-signs';
 
 export default function GraphSigns() {

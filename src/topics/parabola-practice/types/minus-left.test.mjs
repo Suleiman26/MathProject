@@ -62,6 +62,7 @@ test('messages: true for the card, gender agrees, ≤ 40 elements, no "קודק�
     if (it.truth) assert.ok(m1.startsWith('זה נכון') && m1.includes(`(${it.p}, 0)`));
     if (it.kind === 'swap') assert.ok(m1.includes(it.p > 0 ? 'מימין' : 'משמאל'));
     if (it.kind === 'vertical') assert.match(m1, /לא למעלה או למטה/);
+    for (const o of it.opts) assert.ok(!m1.includes(o.text), `step 1 message gives step 2 away: ${m1}`);
     for (const o of it.opts) if (o.key !== 'zero') { const m = wrong2(it, o.key); assert.ok(m && elCount(m) + 1 < 40); }
     for (const m of [m1, claim(it), TEXT.lesson, TEXT.why2]) { assert.ok(elCount(m) + 1 < 40); assert.ok(!m.includes('קודקוד')); }
     if (Math.abs(it.p) === 1) assert.match(claim(it), /יחידה אחת/);
