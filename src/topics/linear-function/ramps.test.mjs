@@ -54,7 +54,8 @@ test('step 1: decimals and plain fractions by value; trap messages; notes', () =
   assert.match(check1(it, ['5', '0.25']).msgs[0], /רמפה א: הפכתם/);
   assert.match(check1(it, ['2', '0.25']).msgs[0], /\[\[2\]\] הוא הגובה/);
   assert.match(check1(it, ['10', '0.25']).msgs[0], /האורך האופקי\./);
-  assert.match(check1(it, ['0.3', '0.25']).msgs[0], /\{2\|10\}/);
+  assert.equal(check1(it, ['0.3', '0.25']).msgs[0], 'רמפה א: השיפוע הוא העלייה חלקי האורך האופקי');
+  assert.doesNotMatch(check1(it, ['0.3', '0.25']).msgs[0], /\{/, 'the message does not hand out the fraction');
   assert.equal(check1(it, ['', '']).empty, true);
   assert.match(check1(it, ['0.2', '']).note, /השלימו גם את רמפה ב/);
   assert.match(check1(it, ['abc', '3/0']).note, /רמפה א ורמפה ב כתבו מספר עשרוני או שבר/);

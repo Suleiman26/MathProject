@@ -51,7 +51,8 @@ test('every message rule fires, in order, and stays small and true', () => {
   const zero = { kind: 'sameY', p: 0, q: -5, c: 0, ans: 5 };
   assert.doesNotMatch(msgFor(zero, 4), /צדדים|באותו צד/);
   // −3 and 3: ||p|−|q|| = 0 → the "0" rule fires first (true: the shared y has difference 0)
-  assert.match(msgFor({ kind: 'sameY', p: -3, q: 3, c: 0, ans: 6 }, 0), /הפרש ה-\[\[y\]\] הוא \[\[0\]\]/);
+  assert.match(msgFor({ kind: 'sameY', p: -3, q: 3, c: 0, ans: 6 }, 0), /אותו \[\[y\]\], לכן סופרים לאורך ציר ה-\[\[x\]\]/);
+  assert.equal(question({ A: { x: 6, y: 6 }, B: { x: 6, y: -2 } }), 'הנקודות [[A(6, 6)]] ו-[[B(6, -2)]]: מה המרחק ביניהן?');
   const r = seeded(2);
   for (let t = 0; t < 600; t++) {
     const it = make(r);

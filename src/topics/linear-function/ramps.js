@@ -59,7 +59,7 @@ export function msg1(it, i, v) {
   if (same(v, run / rise)) return `${nm}: הפכתם. השיפוע הוא העלייה חלקי האורך האופקי`;
   if (same(v, rise)) return `${nm}: [[${rise}]] הוא הגובה. השיפוע הוא העלייה חלקי האורך האופקי`;
   if (same(v, run)) return `${nm}: [[${run}]] הוא האורך האופקי. השיפוע הוא העלייה חלקי האורך האופקי`;
-  return `${nm}: השיפוע הוא [[{${rise}|${run}}]]. חלקו את המונה במכנה`;
+  return `${nm}: השיפוע הוא העלייה חלקי האורך האופקי`;
 }
 /** { empty } | { missing, note } | { ok, msgs } (both slopes, by value) */
 export function check1(it, vals) {

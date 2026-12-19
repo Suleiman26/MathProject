@@ -48,6 +48,12 @@ export function readNumOrFrac(s) {
   return b === 0 || !Number.isFinite(a / b) ? null : a / b;
 }
 
+/** the shared checkMixed notes end with ".": none right after math (house rule), e.g. "השלימו גם את [[a]]" */
+export function noDotNote(r) {
+  if (r && r.note) r.note = r.note.replace(/\]\]\.$/, ']]');
+  return r;
+}
+
 /** a deck: every card's `key` differs from the one before (make(r, n) → a card with a `key` and a `kind`) */
 export function makeDeck(make, r = Math.random) {
   let n = 0, last = null;

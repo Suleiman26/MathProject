@@ -10,13 +10,14 @@ const small = (s) => clean(s) && (s.match(/\[\[/g) || []).length <= 4 && s.lengt
 
 test('cards: every guard on 3000 cards; Δx = 2 tables 30%; the far n is not in the table', () => {
   const r = seeded(21);
-  let two = 0;
+  let two = 0, big = 0;
   for (let t = 0; t < 3000; t++) {
     const it = make(r);
     const { a, b, xs, ys, n } = it;
     assert.ok(a >= 4 && a <= 30 && b >= 10 && b <= 60 && b !== a && b !== 2 * a);
     assert.ok(it.step === 1 ? xs.join() === '1,2,3' : xs.join() === '2,4,6');
     if (it.step === 2) { two++; assert.equal(n % 2, 0); }
+    if (b > a) big++;
     assert.ok(n >= 8 && n <= 20 && !xs.includes(n) && it.ans === a * n + b && it.ans <= 700);
     ys.forEach((y, i) => assert.equal(y, a * xs[i] + b));
     assert.equal(new Set(it.opts).size, 3);
@@ -31,6 +32,7 @@ test('cards: every guard on 3000 cards; Δx = 2 tables 30%; the far n is not in 
     assert.deepEqual(check2(it, [String(it.ans)]).ok, [true]);
   }
   assert.ok(Math.abs(two / 3000 - 0.3) <= 0.04, `Δx=2 ${two / 3000}`);
+  assert.ok(Math.abs(big / 3000 - 0.5) <= 0.04, `the fee is the bigger number ${big / 3000}`);
 });
 
 test('every message rule fires, and every message is true on a Δx = 2 table too', () => {
@@ -55,8 +57,8 @@ test('every message rule fires, and every message is true on a Δx = 2 table too
     // T / U message compares with the real first row
     const tm = msg3(it, 'T');
     assert.equal(tm, msg3(it, 'U'));
-    assert.ok(tm.includes(`בטבלה ${count(s, x1)} ${costs(s, x1)} [[${y1}]]`));
-    assert.ok(tm.endsWith(`לא [[${x1 === 1 ? a : b}]]`));
+    assert.equal(tm, `בטבלה ${s.two} ${costs(s, 2)} [[${2 * a + b}]], לא [[${b}]]`);
+    assert.ok(it.xs.includes(2) && it.ys[it.xs.indexOf(2)] === 2 * a + b, 'the x = 2 row is in the table');
     for (const k of ['R', 'S', 'T', 'U']) assert.ok(small(optText(it, k)) || optText(it, k).length <= 90, optText(it, k));
     for (const txt of [story(it), intro2(it), rows2(it)[0].name, solved2(it), ask3(it), msg3(it, 'S'), tm, why3(it), ...sw, ...y1a]) assert.ok(small(txt), txt);
   }

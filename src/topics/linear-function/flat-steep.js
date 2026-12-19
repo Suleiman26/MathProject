@@ -8,7 +8,7 @@
    ordinary "[[0]]", "השיפוע אינו מוגדר", "[[m]]", "[[Δy]]" (the same "forgot to divide" trap). Nothing in step 2
    says אופקי / אנכי (step 3 asks it). */
 import { checkMixed, same } from '../statistics/num-check.js';
-import { ri, pick, shuffle, pt, minus } from './more-kit.js';
+import { ri, pick, shuffle, pt, minus, noDotNote } from './more-kit.js';
 
 export const TEXT = {
   title: 'אופקי ואנכי',
@@ -68,7 +68,7 @@ export const MSG1 = {
   order: 'שימו לב לעקביות: חיסרתם בסדר אחר ב-[[y]] וב-[[x]]',
 };
 export function check1(it, vals) {
-  const base = checkMixed([it.dy, it.dx], vals, () => '', NAMES);
+  const base = noDotNote(checkMixed([it.dy, it.dx], vals, () => '', NAMES));
   if (base.empty || base.note) return base;
   const [vy, vx] = base.read;
   if ((same(vy, it.dy) && same(vx, it.dx)) || (same(vy, -it.dy) && same(vx, -it.dx))) return { ok: [true, true], msgs: [] };
@@ -92,7 +92,7 @@ export function msg2(it, key) {
     if (key === 'undef') return `[[0]] במונה מותר: [[{0|${dx}} = 0]]`;
     return `השיפוע הוא הפרש ה-[[y]] חלקי הפרש ה-[[x]]: [[{0|${dx}} = 0]]`;
   }
-  if (key === 'dy') return `[[${dy}]] הוא רק הפרש ה-[[y]]. מחלקים אותו בהפרש ה-[[x]]: [[{${dy}|${dx}} = ${m}]]`;
+  if (key === 'dy') return `[[${dy}]] הוא רק הפרש ה-[[y]], וצריך לחלק אותו בהפרש ה-[[x]]: [[{${dy}|${dx}} = ${m}]]`;
   if (key === 'zero') return 'הפרש ה-[[y]] אינו [[0]], לכן השיפוע אינו [[0]]';
   return 'הפרש ה-[[x]] אינו [[0]], לכן אפשר לחלק';
 }

@@ -10,7 +10,7 @@
    one: the "most like the others" option is then right 1 time in 3 (≈ 28% overall, test). Second point minus
    first point, written with minus() (brackets around a negative). Every wrong option has another solution. */
 import { checkMixed, same } from '../statistics/num-check.js';
-import { ri, pick, shuffle, minus, plus, fracStr, wholeRatio } from './more-kit.js';
+import { ri, pick, shuffle, minus, plus, fracStr, wholeRatio, noDotNote } from './more-kit.js';
 
 export const TEXT = {
   title: 'מצאו את השיעור החסר',
@@ -52,7 +52,7 @@ export function make(r = Math.random) {
 const C = (it, p, c) => (it.hid.p === p && it.hid.c === c ? 'k' : it.P[p][c]);
 const val = (it, p, c, k) => (it.hid.p === p && it.hid.c === c ? k : it.P[p][c]);
 export const pointText = (it, p) => `(${C(it, p, 'x')}, ${C(it, p, 'y')})`;
-export const head = (it) => `השיפוע בין [[${pointText(it, 0)}]] ל-[[${pointText(it, 1)}]] הוא [[${it.m}]]. מצאו את [[k]]`;
+export const head = (it) => `מצאו את [[k]], אם השיפוע בין [[${pointText(it, 0)}]] ל-[[${pointText(it, 1)}]] הוא [[${it.m}]]`;
 
 /* each option: { num, den } as texts and as functions of k */
 function parts(it, key) {
@@ -64,7 +64,7 @@ function parts(it, key) {
   const sY = (k) => val(it, 1, 'y', k) + val(it, 0, 'y', k), sX = (k) => val(it, 1, 'x', k) + val(it, 0, 'x', k);
   switch (key) {
     case 'R': return { n: yT, d: xT, fn: Y, fd: X };
-    case 'F': return { n: xT, d: yT, fn: X, fd: Y };
+    case 'F': return { n: xR, d: yR, fn: (k) => -X(k), fd: (k) => -Y(k) }; // reversed in both parts: every part appears twice
     case 'Mx': return { n: yT, d: xR, fn: Y, fd: (k) => -X(k) };
     case 'FM': return { n: xT, d: yR, fn: X, fd: (k) => -Y(k) };
     // plus: a + in the part with k, the other part first minus second (it shares no more with R than the others do)
@@ -93,7 +93,7 @@ export function msg2(it, v) {
   const [a, b] = wholeRatio(n, d);
   return `עם [[k = ${v}]] השיפוע יוצא [[${fracStr(a, b)}]] ולא [[${it.m}]]`;
 }
-export const check2 = (it, vals) => checkMixed([it.ans], vals, (i, v) => msg2(it, v), ['[[k]]']);
+export const check2 = (it, vals) => noDotNote(checkMixed([it.ans], vals, (i, v) => msg2(it, v), ['[[k]]']));
 export const solved2 = (it) => `[[k = ${it.ans}]]`;
 
 export function lesson(it) {

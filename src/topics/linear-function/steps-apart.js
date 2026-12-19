@@ -6,7 +6,7 @@
    "same sign" nor "opposite"). Which point is bigger is random.
    Shortcuts (test): always |p| + |q| right in 55%, always ||p| − |q|| in 55%, max(|p|, |q|) in 10%. */
 import { checkMixed, same } from '../statistics/num-check.js';
-import { ri, pick, pt, minus } from './more-kit.js';
+import { ri, pick, pt, minus, noDotNote } from './more-kit.js';
 
 export const TEXT = {
   title: 'כמה צעדים ביניהן?',
@@ -43,7 +43,7 @@ export function make(r = Math.random) {
 const ax = (it) => (it.kind === 'sameY' ? 'x' : 'y');   // the axis we count along
 const other = (it) => (it.kind === 'sameY' ? 'y' : 'x'); // the shared coordinate
 
-export const question = (it) => `מה המרחק בין הנקודות [[${pt('A', it.A.x, it.A.y)}]] ו-[[${pt('B', it.B.x, it.B.y)}]]?`;
+export const question = (it) => `הנקודות [[${pt('A', it.A.x, it.A.y)}]] ו-[[${pt('B', it.B.x, it.B.y)}]]: מה המרחק ביניהן?`;
 export const rows = () => [{ name: 'המרחק', unit: 'יחידות' }];
 
 /** the message for a wrong distance v, in this order (first match wins) */
@@ -51,14 +51,14 @@ export function msgFor(it, v) {
   const { p, q, ans } = it;
   const k = signKind(p, q);
   if (same(v, -ans)) return 'מרחק הוא תמיד מספר חיובי: מחסרים את הקטן מהגדול';
-  if (same(v, 0)) return `לשתי הנקודות אותו [[${other(it)}]], ולכן הפרש ה-[[${other(it)}]] הוא [[0]]. סופרים לאורך ציר ה-[[${ax(it)}]]`;
+  if (same(v, 0)) return `לשתי הנקודות אותו [[${other(it)}]], לכן סופרים לאורך ציר ה-[[${ax(it)}]]`;
   if (k === 'opp' && same(v, Math.abs(Math.abs(p) - Math.abs(q)))) return 'הנקודות משני הצדדים של ה-[[0]]: סופרים עד [[0]] ומשם ממשיכים, כלומר מחברים';
   if ((k === 'neg' || k === 'pos') && same(v, Math.abs(p) + Math.abs(q))) return 'שתי הנקודות באותו צד של ה-[[0]]: לא מחברים, מחסרים את הקטן מהגדול';
   if (same(v, ans + 1)) return 'ספרתם נקודות ולא צעדים: מ-[[1]] עד [[3]] יש רק [[2]] צעדים';
   return `בדקו שוב: המרחק הוא ההפרש בין שיעורי ה-[[${ax(it)}]], הגדול פחות הקטן`;
 }
 
-export const check = (it, vals) => checkMixed([it.ans], vals, (i, v) => msgFor(it, v), ['המרחק']);
+export const check = (it, vals) => noDotNote(checkMixed([it.ans], vals, (i, v) => msgFor(it, v), ['המרחק']));
 
 export function solvedLine(it) {
   const big = Math.max(it.p, it.q), small = Math.min(it.p, it.q);

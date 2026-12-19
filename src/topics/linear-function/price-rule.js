@@ -8,7 +8,7 @@
    numbers as the prices of one and of two items, in either order (always false: b ≠ a + b, a ≠ a + b), so the
    "most like the others" option is R only half the time. */
 import { checkMixed, same } from '../statistics/num-check.js';
-import { ri, pick, shuffle } from './more-kit.js';
+import { ri, pick, shuffle, noDotNote } from './more-kit.js';
 
 /* every Hebrew form a message needs (Fable review): f = feminine item */
 export const STORIES = [
@@ -35,9 +35,10 @@ export const costs = (s, n) => (n === 1 ? 'עולה' : s.f ? 'עולות' : 'ע�
 export function make(r = Math.random) {
   const s = pick(r, STORIES);
   const step = r() < 0.3 ? 2 : 1;
+  const big = r() < 0.5; // the fee is the bigger number on half the cards (else "the bigger is the fee" wins step 3)
   for (;;) {
     const a = ri(r, 4, 30), b = ri(r, 10, 60);
-    if (b === a || b === 2 * a) continue;
+    if (b === a || b === 2 * a || (b > a) !== big) continue;
     const xs = [1, 2, 3].map((k) => k * step);
     const n = step === 2 ? 2 * ri(r, 4, 10) : ri(r, 8, 20);
     if (xs.includes(n) || a * n + b > 700) continue;
@@ -68,7 +69,7 @@ export function msg1(it, i, v, all) {
   if (same(v, y1)) return '[[b]] הוא המחיר כאשר [[x = 0]]';
   return `בדקו: הציבו [[x = ${x1}]] בכלל. צריך לצאת [[${y1}]]`;
 }
-export const check1 = (it, vals) => checkMixed([it.a, it.b], vals, (i, v, all) => msg1(it, i, v, all), ['[[a]]', '[[b]]']);
+export const check1 = (it, vals) => noDotNote(checkMixed([it.a, it.b], vals, (i, v, all) => msg1(it, i, v, all), ['[[a]]', '[[b]]']));
 export const solved1 = (it) => `[[${rule(it)}]]`;
 
 /* step 2: n items */
@@ -80,8 +81,8 @@ export function msg2(it, v) {
   if (same(v, (y1 * n) / x1)) return `המחיר לא גדל פי [[${n / x1}]]: את [[${b}]] משלמים רק פעם אחת`;
   return `הציבו [[x = ${n}]] בכלל [[${rule(it)}]]`;
 }
-export const check2 = (it, vals) => checkMixed([it.ans], vals, (i, v) => msg2(it, v), [`המחיר של ${count(it.s, it.n)}`]);
-export const solved2 = (it) => `[[y = ${it.a} * ${it.n} + ${it.b} = ${it.ans}]] ₪`;
+export const check2 = (it, vals) => noDotNote(checkMixed([it.ans], vals, (i, v) => msg2(it, v), [`המחיר של ${count(it.s, it.n)}`]));
+export const solved2 = (it) => `[[y = ${it.a} * ${it.n} + ${it.b} = ${it.ans}]] שקלים`;
 
 /* step 3: what the numbers mean */
 export const ask3 = (it) => `בכלל [[${rule(it)}]], מה אומר כל מספר?`;
@@ -93,9 +94,9 @@ export function optText(it, k) {
   return `[[${a}]] הוא המחיר של ${s.one}, ו-[[${b}]] הוא המחיר של ${s.two}`;
 }
 export function msg3(it, k) {
-  const { s, a, b, x1, y1 } = it;
+  const { s, a, b } = it;
   if (k === 'S') return `[[${a}]] נוסף על כל ${s.item}. [[${b}]] נשאר אותו דבר`;
-  // T / U: compare with the first table row
-  return `בטבלה ${count(s, x1)} ${costs(s, x1)} [[${y1}]], לא [[${x1 === 1 ? a : b}]]`;
+  // T / U both claim b is the price of two: the x = 2 row is in both tables
+  return `בטבלה ${s.two} ${costs(s, 2)} [[${2 * a + b}]], לא [[${b}]]`;
 }
 export const why3 = (it) => `את [[${it.b}]] משלמים פעם אחת. [[${it.a}]] נוסף על כל ${it.s.item}`;
