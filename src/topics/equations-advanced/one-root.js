@@ -49,7 +49,7 @@ export function msg1(it, v) {
   if (v < 0) return NOSIGN;
   if (v === 2 * R) return `האיבר האמצעי [[${num(-2 * it.r)}x]] הוא פעמיים המכפלה של [[x]] והמספר שבסוגריים`;
   if (v === it.r * it.r) return `[[${it.r * it.r}]] הוא המספר שבסוגריים בריבוע`;
-  return it.r > 0 ? 'בדקו בפתיחה: [[(x - a)^2 = x^2 - 2ax + a^2]]' : 'בדקו בפתיחה: [[(x + a)^2 = x^2 + 2ax + a^2]]';
+  return it.r > 0 ? 'בדקו בפתיחה: [[(x - a)^2]] שווה [[x^2 - 2ax + a^2]]' : 'בדקו בפתיחה: [[(x + a)^2]] שווה [[x^2 + 2ax + a^2]]';
 }
 export const check1 = (it, vals) => noStop(checkBoxes([Math.abs(it.r)], plus(vals), (i, v) => msg1(it, v), ['מספר בסוגריים']));
 export const solved1 = (it) => `[[${it.left} = ${it.sq}]]`;

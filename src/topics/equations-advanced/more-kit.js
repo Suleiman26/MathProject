@@ -144,6 +144,9 @@ export const ratStr = (n, d) => fracStr(n, d);
 /* ── batch 4 (qtypes ea-7-2-a, ea-7-2-b, ea-6-4-b, ea-6-4-a, ea-6-5-g, ea-6-5-h; chapter 6 "הכל יחד") ── */
 export const MOVE_SIGN = 'מעבירים איבר לאגף השני: הסימן שלו מתהפך';
 export const SQ_NEVER_NEG = 'ריבוע של מספר אף פעם לא שלילי';
+/** minusAll for a narrow card: the two sides as two math pieces joined by Hebrew, so the line can wrap at 320px
+    (one piece "-(x^2 - 10x + 25) = -x^2 + 10x - 25" was 347px wide inside the feedback) */
+export const minusSplit = (coefs) => `המינוס לפני הסוגריים חל על כל האיברים, ולכן [[-(${poly(coefs)})]] שווה [[${poly(coefs.map((c) => -c))}]]`;
 /** a value as math text: a number, or [n, d] (an exact fraction) */
 const valStr = (g) => (Array.isArray(g) ? ratStr(g[0], g[1]) : num(g));
 /** "בהצבה של x = 3 אגף שמאל שווה 6, לא 0" (no full stop; the caller makes sure got ≠ want) */

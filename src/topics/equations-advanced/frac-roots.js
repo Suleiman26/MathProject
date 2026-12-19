@@ -39,7 +39,7 @@ export function msgs1(it, va, vb) {
   if (va !== m && vb !== n && va === n && vb === m) return [`המקדם של [[x]] בא מ-[[${M}x^2]], והמספר מ-[[${N}]]`];
   const out = [];
   const add = (t) => { if (!out.includes(t)) out.push(t); };
-  const gen = 'בדקו בכפל: [[(ax - b)(ax + b) = a^2x^2 - b^2]]';
+  const gen = 'בדקו בכפל: [[(ax - b)(ax + b)]] שווה [[a^2x^2 - b^2]]';
   [[va, m, M, 'א'], [vb, n, N, 'ב']].forEach(([v, want, sq, box]) => {
     if (v === want) return;
     if (!Number.isInteger(v) || v === 0) add(POS_WHOLE);

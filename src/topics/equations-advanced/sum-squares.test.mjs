@@ -39,7 +39,7 @@ test('messages: true for their card; step 2 values are the card\'s own left side
       const ms = msgs1(it, [va, vb, vc]); assert.ok(ms.length >= 1);
       for (const t of ms) {
         assert.deepEqual(lint(t), [], t);
-        if (/המינוס/.test(t)) { assert.equal(it.kind, 'DIFF'); const [l, r] = pieces(t)[0].split(' = '); for (const x of XS) assert.ok(Math.abs(fx(l)(x) - fx(r)(x)) < 1e-9); assert.equal(fx(l.slice(1))(2), fx(it.expr.slice(it.expr.lastIndexOf('(')))(2)); }
+        if (/המינוס/.test(t)) { assert.equal(it.kind, 'DIFF'); const [l, r] = pieces(t); for (const x of XS) assert.ok(Math.abs(fx(l)(x) - fx(r)(x)) < 1e-9); assert.equal(fx(l.slice(1))(2), fx(it.expr.slice(it.expr.lastIndexOf('(')))(2)); }
         if (/x\]\] ו-\[\[/.test(t)) { assert.equal(it.kind, 'SUM'); assert.ok(vb !== 0); }
         if (/לא מתבטל, כי/.test(t)) assert.equal(it.kind, 'SUM');
       }

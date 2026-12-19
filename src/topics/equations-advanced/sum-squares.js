@@ -9,7 +9,7 @@
    Shortcuts: "plus → (2, 0, 2a²)" and "minus → א = 0" 100%: the rule itself (the idea: check what is left).
    Pure logic, no React. Tests: node --test src/topics/equations-advanced/sum-squares.test.mjs */
 import { num, poly } from '../new/core.js';
-import { ri, nz, pick, bag, deckOf, withFixed, plus, noStop, sqStr, sqCoefs, minusAll, rootBoxes, valAt } from './more-kit.js';
+import { ri, nz, pick, bag, deckOf, withFixed, plus, noStop, sqStr, sqCoefs, minusSplit, rootBoxes, valAt } from './more-kit.js';
 import { checkBoxes, readNum } from '../statistics/num-check.js';
 
 export const TEXT = {
@@ -47,7 +47,7 @@ export function msgs1(it, [va, vb, vc]) {
   const sum = kind === 'SUM';
   const out = [];
   const add = (t) => { if (!out.includes(t)) out.push(t); };
-  const minus = minusAll(sqCoefs(-p));
+  const minus = minusSplit(sqCoefs(-p));
   if (va !== A) {
     if (sum && va === 0) add('בסכום [[x^2]] לא מתבטל, כי [[x^2 + x^2 = 2x^2]]');
     else if (va === 1) add('יש [[x^2]] בכל אחד מהריבועים');

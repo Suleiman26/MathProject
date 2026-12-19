@@ -3,6 +3,12 @@
    Chapter 2 draws its sub-chapters inside one card (.sc-flow): there the exercise card is flattened (no card in a card). */
 @layer page {
   html[data-page="equations-advanced"] #root .qea :is(.nw-m, .nw-v) { color: inherit !important; }
+  /* fractions {a|b} (rich.jsx .nw-fr): the engine CSS (src/topics/new/engine-css.js) is on the page only in chapters drawn
+     by the "חדש" engine (ch. 3); chapter 6 (batch 4) needs its own copy, same rules */
+  html[data-page="equations-advanced"] #root .qea .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .86em; line-height: 1.2; margin: 0 .14em; }
+  html[data-page="equations-advanced"] #root .qea .nw-fr > span { padding: 0 .3em; }
+  html[data-page="equations-advanced"] #root .qea .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+  html[data-page="equations-advanced"] #root .qea .nw-fr > span:last-child { padding-top: 1px; }
   html[data-page="equations-advanced"] #root .sc-extra .srn-card { box-shadow: none; border: 1px solid var(--line, #e7e5e0); padding-inline: 12px; }
   @media (max-width: 480px) {
     html[data-page="equations-advanced"] #root .sc-extra .srn-card { border: 0; border-top: 1px solid var(--line, #e7e5e0); border-radius: 0; padding-inline: 2px; }

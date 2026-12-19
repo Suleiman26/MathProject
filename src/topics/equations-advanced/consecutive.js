@@ -9,7 +9,7 @@
    answers depend only on d (the expansion itself); step 3 is not free (2x + d² = N is never printed before it).
    Pure logic, no React. Tests: node --test src/topics/equations-advanced/consecutive.test.mjs */
 import { num } from '../new/core.js';
-import { ri, bag, deckOf, withFixed, shuffle, plus, noStop, sqMsg, sqCoefs, minusAll } from './more-kit.js';
+import { ri, bag, deckOf, withFixed, shuffle, plus, noStop, sqMsg, sqCoefs, minusSplit } from './more-kit.js';
 import { checkBoxes, readNum } from '../statistics/num-check.js';
 
 export const TEXT = {
@@ -60,10 +60,10 @@ export function msgs2(it, [va, vb]) {
   const { d, who } = it, big = who === 'BIG';
   const out = [];
   const add = (t) => { if (!out.includes(t)) out.push(t); };
-  if (va !== 2 * d) add(big && va === -2 * d ? minusAll(sqCoefs(-d)) : sqMsg(d, 'mid', va));
+  if (va !== 2 * d) add(big && va === -2 * d ? minusSplit(sqCoefs(-d)) : sqMsg(d, 'mid', va));
   if (vb !== d * d) {
     if (!big && vb === 0) add(`המספר [[${d}^2]] נשאר, ורק [[x^2]] מתבטל`);
-    else if (big && vb === -d * d) add(minusAll(sqCoefs(-d)));
+    else if (big && vb === -d * d) add(minusSplit(sqCoefs(-d)));
     else add(sqMsg(d, 'const', vb));
   }
   return out;
