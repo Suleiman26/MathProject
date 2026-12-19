@@ -2139,6 +2139,85 @@
       ],
       "level": "medium",
       "ref": "src/topics/linear-function/WordRule.jsx, word-rule.js, src/components/expr-step/ExprStep.jsx"
+    },
+    {
+      "id": "ea-2-2-a",
+      "date": "2026-12-19",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › מכפלה וסכום",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-2-2-a",
+      "type": "טבלת מכפלה וסכום",
+      "desc": "טרינום x² + sx + c וטבלה של כל זוגות המספרים השלמים שהמכפלה שלהם c (4 או 6 שורות, כל שורה יכולה להיות הנכונה). בוחרים את הזוג שהסכום שלו המקדם של x, ואז מפרקים טרינום אחר עם אותו c (סכום של שורה אחרת).",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/ProductSum.jsx, product-sum.js"
+    },
+    {
+      "id": "ea-2-2-c",
+      "date": "2026-12-19",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › פותרים משוואה",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-2-2-c",
+      "type": "פירוק פותר משוואה",
+      "desc": "משוואה x² + sx + c = 0. מפרקים ל-(x + א)(x + ב), ואז מקלידים את שני הפתרונות (בכל סדר). הודעה לכל טעות: סימן שלא התהפך, אותו פתרון פעמיים, או הצבה שלא נותנת 0.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SolveEq.jsx, solve-eq.js"
+    },
+    {
+      "id": "ea-1-1-a",
+      "date": "2026-12-19",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › מה חסר בריבוע",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-1-1-a",
+      "type": "מה חסר בריבוע?",
+      "desc": "שוויון בין ביטוי פתוח לריבוע של דו-איבר עם מספרים חסרים: המספר החופשי והמספר שבסוגריים, האיבר האמצעי, או המקדם של x² (20%). הסימנים כתובים, ההודעות מחשבות את האיבר האמצעי שהמספר שהוקלד נותן.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/MissingSq.jsx, missing-sq.js"
+    },
+    {
+      "id": "ea-6-1-g",
+      "date": "2026-12-19",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › גורם ואז נוסחה",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-1-g",
+      "type": "גורם משותף ואז נוסחה",
+      "desc": "ביטוי כמו 2x² − 18 או 3x² − 12x + 12: מוציאים גורם משותף, ואז מזהים נוסחה בסוגריים (הפרש ריבועים או ריבוע של סכום/הפרש). 30% מהתרגילים לא מתוקנים (8x² − 18 = 2(2x − 3)(2x + 3)), כדי שהגורם לא יהיה תמיד המקדם של x².",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/TwoStage.jsx, cf-formula.js, two-stage.js"
+    },
+    {
+      "id": "ea-2-3-c",
+      "date": "2026-12-19",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › פירוק בשני שלבים",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-2-3-c",
+      "type": "פירוק מלא בשני שלבים",
+      "desc": "ביטוי כמו 3x² − 12x − 15: מקלידים את הגורם המשותף ואת מה שנשאר בסוגריים, ואז את שני המספרים של הטרינום (בכל סדר).",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/TwoStage.jsx, cf-trinomial.js, two-stage.js"
+    },
+    {
+      "id": "ea-2-3-a",
+      "date": "2026-12-19",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › מתפרק או לא?",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-2-3-a",
+      "type": "באיזו שיטה מפרקים?",
+      "desc": "שלושה ביטויים, ולכל אחד בוחרים: גורם משותף, טרינום או לא מתפרק במספרים שלמים. הביטויים נבחרים כל אחד לבד (לא אחד מכל סוג), וגם ביטויים לא מתוקנים שלא מתפרקים, כך שאף כלל שטחי לא מנצח מעל 60%.",
+      "answer": [
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/WhichMethod.jsx, which-method.js"
     }
   ]
 }
