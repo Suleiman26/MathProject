@@ -91,7 +91,7 @@ export function makeDeck(r = Math.random) {
 export const FIXED = [(key) => ({ key, sig: 'fixed', items: [build('CF2a', { g: 5, p: 1, q: 3 }, `${key}-0`), build('TRI', { m: 2, n: 5 }, `${key}-1`), build('NONE3', { s: 1, c: 4 }, `${key}-2`)] })];
 
 const absl = (v) => num(Math.abs(v));
-const noCommonMonic = (e) => `המקדם של [[x^2]] הוא [[1]], וב-[[${num(e.c)}]] אין [[x]]: אין גורם משותף`;
+const noCommonMonic = (e) => `המקדם של [[x^2]] הוא [[1]], וב-[[${absl(e.c)}]] אין [[x]]: אין גורם משותף`; // the number as printed, no "ב-−5"
 const noPairLine = (e) => `אין שני מספרים שלמים שהמכפלה שלהם [[${num(e.c)}]] והסכום שלהם [[${num(e.s)}]]`;
 function noCommon(e) {
   if (e.pool === 'NONE3' || e.pool === 'NONE2a') return noCommonMonic(e);
@@ -101,16 +101,16 @@ function noCommon(e) {
 const cfLine = (e) => `לכל האיברים יש גורם משותף, [[${e.G}]]: מוציאים אותו${e.pool === 'CF3' ? ', ומה שנשאר בסוגריים לא מתפרק' : ''}`;
 /** the message for a wrong tap: right class × said */
 export function wrong(e, said) {
-  if (e.cls === 'cf') return said === 'tri' ? cfLine(e) : `הביטוי מתפרק: [[${e.expr} = ${e.f}]]`;
-  if (e.cls === 'tri') return said === 'cf' ? noCommonMonic(e) : `הביטוי מתפרק: [[${e.expr} = ${e.f}]]`;
+  if (e.cls === 'cf') return said === 'tri' ? cfLine(e) : `הביטוי מתפרק: [[${e.f}]]`; // short math: fits 320px in WebKit
+  if (e.cls === 'tri') return said === 'cf' ? noCommonMonic(e) : `הביטוי מתפרק: [[${e.f}]]`;
   if (said === 'cf') return noCommon(e);
   if (e.pool === 'NONE3') return noPairLine(e);
   if (e.terms === 2) return 'טרינום הוא ביטוי עם שלושה איברים, וכאן יש שניים';
   return 'אין גורם משותף, והביטוי לא מתפרק במספרים שלמים';
 }
 export function why(e) {
-  if (e.cls === 'cf') return `[[${e.expr} = ${e.f}]]${e.pool === 'CF3' ? ', ומה שנשאר בסוגריים לא מתפרק' : ''}`;
-  if (e.cls === 'tri') return `[[${e.expr} = ${e.f}]]`;
+  if (e.cls === 'cf') return `מוציאים את [[${e.G}]]: [[${e.f}]]${e.pool === 'CF3' ? ', ומה שנשאר בסוגריים לא מתפרק' : ''}`;
+  if (e.cls === 'tri') return `מתפרק לשני סוגריים: [[${e.f}]]`;
   if (e.pool === 'NONE3') return noPairLine(e);
   if (e.terms === 2) return 'אין גורם משותף, ויש רק שני איברים: זה לא טרינום';
   return 'אין גורם משותף, והביטוי לא מתפרק במספרים שלמים';

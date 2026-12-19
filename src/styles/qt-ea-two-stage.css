@@ -5,3 +5,7 @@
   html[data-page="equations-advanced"] #root .q2s .qea-line, html[data-page="equations-advanced"] #root .q2s .qea-hint { text-align: center; }
   html[data-page="equations-advanced"] #root .q2s .q2s-intro { margin-top: 14px; }
 }
+@layer page {
+  /* a solved line drawn by Slots (wraps at "="): the size of the other solved lines, not a template */
+  html[data-page="equations-advanced"] #root .q2s .q2s-solved .eas { margin: 0; font-size: 1.05rem; justify-content: flex-end; }
+}

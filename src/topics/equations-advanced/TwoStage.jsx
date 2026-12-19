@@ -14,7 +14,11 @@ import { rows1, check1, solved1 } from './two-stage';
 import * as formula from './cf-formula';
 import * as trinomial from './cf-trinomial';
 
-const line = (s) => <p className="srn-solved-ln"><Glued text={s} /></p>;
+/** a solved equality "[[A = B]]" as two nowrap groups, so it may wrap at its "=" (6x² − 78x + 216 = 6(x² − 13x + 36) at 320px) */
+function line(s) {
+  const t = s.replace(/^\[\[|\]\]$/g, ''), k = t.indexOf(' = ');
+  return <div className="q2s-solved"><Slots lead={`${t.slice(0, k)} =`} parts={[t.slice(k + 3)]} /></div>;
+}
 
 function TwoStage({ lg, cls }) {
   return (
