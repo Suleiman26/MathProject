@@ -2,6 +2,7 @@
    The "put x = …" line under the equality, centred; the two box rows (במכפלה / בפתיחה). */
 @layer page {
   html[data-page="equations-advanced"] #root .q11c-put { text-align: center; }
+  html[data-page="equations-advanced"] #root .q11c-ask { text-align: center; margin-bottom: 2px; }
   html[data-page="equations-advanced"] #root .q11c .stn-row { grid-template-columns: 4.6em 112px 0; }
   @media (min-width: 640px) { html[data-page="equations-advanced"] #root .q11c .stn-row { grid-template-columns: auto 112px 0; } }
 }

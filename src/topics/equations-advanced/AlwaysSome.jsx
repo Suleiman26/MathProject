@@ -8,7 +8,8 @@ import '@/styles/qt-ea-more.css';
 import '@/styles/qt-ea-6-2-b.css';
 import StepRun from '../statistics/more-run';
 import { Glued } from '../statistics/more-ui';
-import { makeDeck, TEXT, OPTS, eqText, wrong1, why1, rows2, check2, solved2, lesson } from './always-some';
+import Slots from './Slots';
+import { makeDeck, TEXT, OPTS, wrong1, why1, rows2, check2, solved2, lesson } from './always-some';
 
 export default function AlwaysSome() {
   return (
@@ -23,7 +24,7 @@ export default function AlwaysSome() {
           head: (
             <>
               <p className="qea-line q62b-ask">מתי השוויון נכון?</p>
-              <p className="qea-eq"><Glued text={`[[${eqText(it)}]]`} /></p>
+              <Slots lead={`${it.lt} =`} parts={[it.rt]} />
             </>
           ),
           steps,

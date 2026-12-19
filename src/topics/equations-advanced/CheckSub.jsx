@@ -8,7 +8,8 @@ import '@/styles/qt-ea-more.css';
 import '@/styles/qt-ea-1-1-c.css';
 import StepRun from '../statistics/more-run';
 import { Glued } from '../statistics/more-ui';
-import { makeDeck, TEXT, head, put, rows, check, solvedLines, OPTS, rightKey, wrong2, why2, lesson } from './check-sub';
+import Slots from './Slots';
+import { makeDeck, TEXT, put, rows, check, solvedLines, OPTS, rightKey, wrong2, why2, lesson } from './check-sub';
 
 export default function CheckSub() {
   return (
@@ -19,7 +20,9 @@ export default function CheckSub() {
         title: TEXT.title,
         head: (
           <>
-            <p className="qea-eq"><Glued text={head(it)} /></p>
+            {/* the equality may wrap only at "=" (a 320px phone in WebKit overflowed with it on one line) */}
+            <p className="qea-line q11c-ask">{TEXT.ask1}</p>
+            <Slots lead={`${it.prod} =`} parts={[it.exp]} />
             <p className="qea-line q11c-put"><Glued text={put(it)} /></p>
           </>
         ),

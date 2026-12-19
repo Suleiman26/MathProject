@@ -1,5 +1,6 @@
 'use client';
-/* A math line with small lettered empty boxes (qtypes ea-2-1-a, ea-2-1-g: the head of the type, not an input).
+/* A math line with small lettered empty boxes (qtypes ea-2-1-a, ea-2-1-g: the head of the type, not an input);
+   without letters it is a long equality that may wrap only at "=" (ea-1-1-c, ea-6-2-b).
    parts: math strings and box letters ('א', 'ב', 'ג'); fill: { letter: math text } once that box is known.
    Drawn left-to-right on one line (it wraps only between `lead` and the template). Styles: src/styles/qt-ea-more.css (eas-*). */
 import React from 'react';

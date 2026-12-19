@@ -8,7 +8,7 @@ import { sum, num, poly } from '../new/core.js';
 import { ri, nz, pick, wpick, bag, deckOf, mulPoly, valAt, par } from './more-kit.js';
 import { checkBoxes } from '../statistics/num-check.js';
 
-export const TEXT = { title: 'בדיקה בהצבה', label1: '1. מציבים בשני הביטויים', label2: '2. מה מסיקים?', ask2: 'הפתיחה…' };
+export const TEXT = { title: 'בדיקה בהצבה', ask1: 'האם השוויון נכון?', label1: '1. מציבים בשני הביטויים', label2: '2. מה מסיקים?', ask2: 'הפתיחה…' };
 /* one round of 14: 7 right (3 plain, 2 with a = −b, 2 px-cards), 7 wrong (5 plain, 2 px-cards) */
 const KINDS = ['r1', 'r0', 'rp', 'w1', 'wp'];
 const WEIGHTS = [3, 2, 2, 5, 2];
@@ -63,7 +63,7 @@ export const termVals = (it) => [it.shown[0] * it.x0 * it.x0, it.shown[1] * it.x
 export const sqSlip = (it) => it.E - 2 * it.shown[0] * it.x0 * it.x0;
 
 export function msgFor(it, i, v) {
-  if (i === 0) { const [b1, b2] = brackets(it); return `חשבו כל סוגריים לבד: [[${b1}]] ו-[[${b2}]], ואז כפלו`; }
+  if (i === 0) { const [b1, b2] = brackets(it); return `חשבו כל סוגריים לבד: [[${b1}]] וגם [[${b2}]], ואז כפלו`; }
   if (it.x0 < 0 && v === sqSlip(it)) return `[[(${num(it.x0)})^2 = ${it.x0 * it.x0}]]: ריבוע של מספר שלילי הוא חיובי`;
   return `הציבו [[x = ${num(it.x0)}]] בכל איבר של [[${it.exp}]], ואז חשבו`;
 }
