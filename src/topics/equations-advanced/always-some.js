@@ -101,8 +101,8 @@ export function check2(it, vals) {
 }
 export const solved2 = (it) => { const [l] = at(it, it.x); return `[[x = ${num(it.x)}]]: בשני האגפים יוצא [[${num(l)}]]`; };
 export function lesson(it) {
-  if (it.ans === 'always') return `[[${eqText(it)}]] נכון לכל [[x]]: בשני האגפים יוצא [[${poly(it.lp)}]]`;
-  if (it.ans === 'never') return `[[${eqText(it)}]] לא נכון אף פעם: נשאר [[${leftover(it)}]]`;
+  if (it.ans === 'always') return `נכון לכל [[x]]: בשני האגפים יוצא [[${poly(it.lp)}]]`;
+  if (it.ans === 'never') return `לא נכון אף פעם: אחרי פתיחה וכינוס נשאר [[${leftover(it)}]]`;
   const [l] = at(it, it.x);
-  return `[[${eqText(it)}]] נכון רק כש-[[x = ${num(it.x)}]]: שם בשני האגפים יוצא [[${num(l)}]]`;
+  return `נכון רק כש-[[x = ${num(it.x)}]]: שם בשני האגפים יוצא [[${num(l)}]]`;
 }

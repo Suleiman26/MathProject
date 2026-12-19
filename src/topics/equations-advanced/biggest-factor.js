@@ -48,5 +48,5 @@ export function wrong(it, said) {
   if (lo === 'x') return `גם זה פירוק נכון, אבל בסוגריים [[(${o.inn})]] עוד יש [[x]] בשני האיברים`;
   return `גם זה פירוק נכון, אבל בסוגריים [[(${o.inn})]] עוד אפשר להוציא [[${lo}]]`;
 }
-export const why = (it) => { const o = it.opts.find((x) => x.key === 'right'); return `[[${o.out}(${o.inn})]]: בסוגריים כבר אין גורם משותף`; };
+export const why = (it) => { const o = it.opts.find((x) => x.key === 'right'); return `ב-[[${o.out}(${o.inn})]] בסוגריים כבר אין גורם משותף`; };
 export const lesson = () => 'כל הפירוקים שווים בערכם. פירוק מלא הוא זה עם הגורם המשותף הגדול ביותר';

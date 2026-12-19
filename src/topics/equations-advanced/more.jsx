@@ -20,9 +20,9 @@ export const MORE1 = [
   { id: 'ea-6-2-b', label: 'תמיד, לפעמים, אף פעם', group: 'מקרים מיוחדים', Comp: AlwaysSome },
 ];
 export const MORE2 = [
-  { id: 'ea-2-1-a', label: 'גורם משותף שלילי', group: 'הוצאת גורם משותף', Comp: NegFactor },
+  { id: 'ea-2-1-a', label: 'גורם שלילי', group: 'הוצאת גורם משותף', Comp: NegFactor },
   { id: 'ea-2-1-g', label: 'נשאר 1', group: 'הוצאת גורם משותף', Comp: OneLeft },
-  { id: 'ea-2-1-c', label: 'הגורם הגדול ביותר', group: 'הוצאת גורם משותף', Comp: BiggestFactor },
+  { id: 'ea-2-1-c', label: 'הגורם הגדול', group: 'הוצאת גורם משותף', Comp: BiggestFactor },
 ];
 
 let lastType1 = null; // the chip chosen last, kept while the page is open (the extra tab unmounts when left)

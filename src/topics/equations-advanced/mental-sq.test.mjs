@@ -45,8 +45,8 @@ test('messages true for their kind; parts and results add up', () => {
     if (it.kind === 'down') { assert.match(msg3(it, R * R + 2 * R * d + d * d), /מחסירים/); assert.match(msg3(it, R * R + d * d), /שכחתם/); }
     if (it.kind === 'prod') { assert.match(msg3(it, R * R + d * d), /מחסירים/); assert.doesNotMatch(msg3(it, 1), /\+/); }
     if (it.kind === 'down') assert.doesNotMatch(msg3(it, 1), /\d \+ \d+ \+/);
-    for (const s of [head(it), solved2(it), solved3(it), lessonOf(it), msg2(it, 0, 1), msg2(it, 1, 1)]) assert.ok(clean(s), s);
-    for (const [, s] of solved2(it).matchAll(w)) { const [l, r] = s.split(' = '); assert.equal(ev(l), ev(r)); }
+    for (const s of [head(it), ...solved2(it), solved3(it), lessonOf(it), msg2(it, 0, 1), msg2(it, 1, 1)]) assert.ok(clean(s), s);
+    for (const [, s] of solved2(it).join(' ').matchAll(w)) { const [l, r] = s.split(' = '); assert.equal(ev(l), ev(r)); }
     const sv = /\[\[(.*) = (.*) = (.*)\]\]/.exec(solved3(it)); assert.equal(ev(sv[1]), ev(sv[3])); assert.equal(ev(sv[2]), ev(sv[3]));
   }
 });

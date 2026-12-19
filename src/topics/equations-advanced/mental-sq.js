@@ -43,8 +43,8 @@ export function wrong1(it, said) {
   return `חסר בו האיבר האמצעי [[2 * ${R} * ${d}]], ו-[[${d}^2]] בנוסחה מתווסף, לא מוחסר`; // 'diff' on a "below" card
 }
 export const why1 = (it) => (it.kind === 'prod'
-  ? `[[${it.R - it.d} = ${it.R} - ${it.d}]] ו-[[${it.R + it.d} = ${it.R} + ${it.d}]]`
-  : `[[${it.n} = ${Rd(it)}]], ולכן [[${it.n}^2 = (${Rd(it)})^2]]`);
+  ? `כי [[${it.R - it.d} = ${it.R} - ${it.d}]] ו-[[${it.R + it.d} = ${it.R} + ${it.d}]]`
+  : `כי [[${it.n} = ${Rd(it)}]]`);
 
 /** the formula line above step 2 */
 export const formula = (it) => (it.kind === 'prod'
@@ -62,11 +62,12 @@ export function msg2(it, i, v) {
   return `[[${base}^2 = ${base} * ${base}]]`;
 }
 export const check2 = (it, vals) => checkBoxes(parts(it), vals, (i, v) => msg2(it, i, v), NAMES2(it));
+/** one line per part */
 export const solved2 = (it) => {
   const p = parts(it);
   return it.kind === 'prod'
-    ? `[[${it.R}^2 = ${th(p[0])}]], [[${it.d}^2 = ${p[1]}]]`
-    : `[[${it.R}^2 = ${th(p[0])}]], [[2 * ${it.R} * ${it.d} = ${p[1]}]], [[${it.d}^2 = ${p[2]}]]`;
+    ? [`[[${it.R}^2 = ${th(p[0])}]]`, `[[${it.d}^2 = ${p[1]}]]`]
+    : [`[[${it.R}^2 = ${th(p[0])}]]`, `[[2 * ${it.R} * ${it.d} = ${p[1]}]]`, `[[${it.d}^2 = ${p[2]}]]`];
 };
 
 /** "2500 + 100 + 1" with the card's own signs */
@@ -87,7 +88,4 @@ export function msg3(it, v) {
 }
 export const check3 = (it, vals) => checkBoxes([it.target], vals, (i, v) => msg3(it, v), ['תוצאה']);
 export const solved3 = (it) => `[[${task(it)} = ${joinText(it)} = ${th(it.target)}]]`;
-export const lesson = (it) => `[[${task(it)} = ${joinText(it)} = ${th(it.target)}]]. הנוסחה הופכת תרגיל קשה לשלושה קלים`;
-export const lessonOf = (it) => (it.kind === 'prod'
-  ? `[[${task(it)} = ${joinText(it)} = ${th(it.target)}]]. הנוסחה הופכת כפל קשה לחיסור קל`
-  : lesson(it));
+export const lessonOf = (it) => `${it.kind === 'prod' ? 'הנוסחה הופכת כפל קשה לחיסור קל' : 'הנוסחה הופכת תרגיל קשה לשלושה קלים'}: [[${task(it)} = ${joinText(it)} = ${th(it.target)}]]`;

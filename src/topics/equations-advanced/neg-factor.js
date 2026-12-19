@@ -52,5 +52,5 @@ export function msg2(it, i, v) {
   return `כפלו בחזרה: [[${it.Gd}]] כפול המספר צריך לתת [[${t1}]]`;
 }
 export const check2 = (it, vals) => checkBoxes([it.p, it.q], vals, (i, v) => msg2(it, i, v), ['מקדם של x', 'מספר']);
-export const lesson = (it) => `[[${result(it)}]]: הוצאת מינוס הופכת את הסימן של כל איבר בסוגריים`;
+export const lesson = (it) => `הוצאת מינוס הופכת את הסימן של כל איבר בסוגריים: [[${result(it)}]]`;
 export { readNum };

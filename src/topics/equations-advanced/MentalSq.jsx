@@ -21,7 +21,7 @@ export default function MentalSq() {
         head: <p className="qea-eq"><Glued text={head(it)} /></p>,
         steps: [
           { kind: 'choice', label: TEXT.label1, ask: TEXT.ask1, opts: it.opts, right: 'right', wide: false, why: why1(it), wrong: (said) => wrong1(it, said) },
-          { kind: 'num', label: TEXT.label2, rows: rows2(it), check: (v) => check2(it, v), solved: line(solved2(it)),
+          { kind: 'num', label: TEXT.label2, rows: rows2(it), check: (v) => check2(it, v), solved: <>{solved2(it).map((l, i) => <p className="srn-solved-ln" key={i}><Glued text={l} /></p>)}</>,
             intro: <p className="qea-eq q62a-formula"><Glued text={formula(it)} /></p> },
           { kind: 'num', label: TEXT.label3, rows: rows3(it), check: (v) => check3(it, v), solved: line(solved3(it)) },
         ],

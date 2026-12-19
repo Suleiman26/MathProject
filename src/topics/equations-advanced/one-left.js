@@ -54,7 +54,7 @@ export function msgFor(it, i, v) {
 }
 export const check = (it, vals) => checkBoxes(it.ans, vals, (i, v) => msgFor(it, i, v), NAMES);
 export function lesson(it) {
-  if (it.kind === 'none') return `[[${result(it)}]]: כאן אף איבר לא שווה לגורם, ולכן אין [[1]]`;
+  if (it.kind === 'none') return `כאן אף איבר לא שווה לגורם, ולכן אין [[1]]: [[${result(it)}]]`;
   const i = it.kind === 'first' ? 0 : 1;                                  // the term that equals the factor
-  return `[[${result(it)}]]: האיבר [[${termAbs(it, i)}]] לא נעלם, נשאר ממנו [[1]]`;
+  return `האיבר [[${termAbs(it, i)}]] לא נעלם, נשאר ממנו [[1]]: [[${result(it)}]]`;
 }
