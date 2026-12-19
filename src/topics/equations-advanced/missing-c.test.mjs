@@ -59,5 +59,6 @@ test('messages: true for their card, every value ≠ right; shortcuts measured',
     if (it.c - 2 * it.a - it.x1 === it.x2) sumr += 1;
     if (Math.abs(it.x2) === 1) one += 1;
   }
+  for (const [a, x1] of [[-6, 4], [6, -9]]) { const it = cards(1, 1)[0]; Object.assign(it, { a, x1, c: (x1 + a) ** 2 / x1 }); it.A = 2 * a - it.c; it.B = a * a; for (const t of msgs2(it, 2 * a, 0)) assert.deepEqual(lint(t), [], t); }
   console.log(`  ea-7-2-b: x2 = a²/x1 ${Math.round(100 * prod / n)}% and x2 = c − 2a − x1 ${Math.round(100 * sumr / n)}% (the math, Vieta: not taught); x2 = ±1 on ${Math.round(100 * one / n)}%; step-3 number printed earlier 0% (fixed card excluded)`);
 });

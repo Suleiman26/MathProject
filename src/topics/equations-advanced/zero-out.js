@@ -9,7 +9,7 @@
    Sulaiman's own card {(x + 2)^2|x} = {4|x} + 5 (ZERO, r = 1) is dealt once among the first 8.
    Shortcuts (test): "0 among the roots → drop it" 100% = the rule itself; blind "שני הפתרונות" 40%; "ב = 0" right on
    60% of step-1 cards. Pure logic, no React. Tests: node --test src/topics/equations-advanced/zero-out.test.mjs */
-import { num, poly, factor } from '../new/core.js';
+import { num, poly, factor, term } from '../new/core.js';
 import { nz, bag, deckOf, withFixed, plus, noStop, sqStr, MOVE_SIGN, rootBoxes, valAt } from './more-kit.js';
 import { checkBoxes, readNum } from '../statistics/num-check.js';
 
@@ -62,7 +62,7 @@ export function msgs1(it, va, vb) {
   const { a, b, m, A, B } = it;
   const out = [];
   const add = (t) => { if (t && !out.includes(t)) out.push(t); };
-  if (va !== A && vb !== B && va === 2 * a && vb === a * a - b - m) { add(`גם [[${num(m)}]] נכפל ב-[[x]], כלומר [[${num(m)} * x = ${num(m)}x]]`); return out; }
+  if (va !== A && vb !== B && va === 2 * a && vb === a * a - b - m) { add(`גם [[${num(m)}]] נכפל ב-[[x]], כלומר [[${num(m)} * x = ${term(m, 'x')}]]`); return out; }
   if (va !== A) {
     if (va === 2 * a + m) add(MOVE_SIGN);
     else if (va === a - m) add(TEXT.mid);

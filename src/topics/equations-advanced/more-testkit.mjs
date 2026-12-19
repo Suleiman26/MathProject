@@ -20,6 +20,7 @@ export function lint(s) {
   if (/\]\]\./.test(t)) out.push('full stop after math');
   if (/\]\][\s,:;.]*\[\[/.test(t)) out.push('two math pieces side by side');
   if (/\+ -|- -/.test(t)) out.push('+ -');
+  if (/(^|[^\d.])1x/.test(t.replace(/\[\[|\]\]/g, ' '))) out.push('1x');
   if (/\^/.test(t.replace(/\[\[.*?\]\]/g, ''))) out.push('^ outside math');
   return out;
 }

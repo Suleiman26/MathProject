@@ -44,6 +44,7 @@ test('messages: true for their card; step 2 values are the card\'s own left side
         if (/לא מתבטל, כי/.test(t)) assert.equal(it.kind, 'SUM');
       }
     }
+    if (it.kind === 'DIFF') for (const vb of [2 * it.a, -2 * it.a]) assert.match(msgs1(it, [0, vb, 0])[0], /המינוס לפני הסוגריים/);
     for (let v = -25; v <= 25; v++) if (!it.roots.includes(v)) {
       const res = check2(it, it.roots.length === 1 ? [String(v)] : [String(v), String(it.roots[1])]);
       assert.equal(res.ok[0], false); const t = res.msgs[0]; assert.deepEqual(lint(t), [], t);

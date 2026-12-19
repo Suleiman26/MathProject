@@ -54,5 +54,6 @@ test('messages: true for their card (BIG cards too), every value ≠ right', () 
       if (/^עם/.test(t)) { const [a, b, diff, want] = pieces(t).map(Number); assert.equal(b - a, d); assert.equal(b * b - a * a, diff); assert.equal(want, N); assert.notEqual(diff, N); }
     }
     assert.equal(rows3().length, 2);
+    if (it.who === 'SMALL') assert.ok(msgs2(it, [-2 * d, d * d]).includes('המקדם של [[x]] כאן חיובי'));
   }
 });

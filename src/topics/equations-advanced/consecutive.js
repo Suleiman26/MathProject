@@ -60,7 +60,7 @@ export function msgs2(it, [va, vb]) {
   const { d, who } = it, big = who === 'BIG';
   const out = [];
   const add = (t) => { if (!out.includes(t)) out.push(t); };
-  if (va !== 2 * d) add(big && va === -2 * d ? minusSplit(sqCoefs(-d)) : sqMsg(d, 'mid', va));
+  if (va !== 2 * d) add(big && va === -2 * d ? minusSplit(sqCoefs(-d)) : va < 0 ? 'המקדם של [[x]] כאן חיובי' : sqMsg(d, 'mid', va)); // no sign is printed before א
   if (vb !== d * d) {
     if (!big && vb === 0) add(`המספר [[${d}^2]] נשאר, ורק [[x^2]] מתבטל`);
     else if (big && vb === -d * d) add(minusSplit(sqCoefs(-d)));

@@ -57,7 +57,7 @@ export function msgs1(it, [va, vb, vc]) {
   if (vb !== B) {
     if (sum) add(`[[${2 * a}x]] ו-[[-${2 * a}x]] מתבטלים`);
     else if (vb === 0) add(minus);
-    else if (Math.abs(vb) === 2 * a) add(TEXT.mid);
+    else if (Math.abs(vb) === 2 * a) add(minus); // the minus before the second bracket turns −2ax into +2ax (Fable 2026-12-19)
     else add(TEXT.gen);
   }
   if (vc !== C) {

@@ -9,7 +9,7 @@
    Bag: x1 > 0 3 : x1 < 0 1; the x1 = ±a^2 cards (x2 = ±1) are drawn half as often (blind "1" in step 3: 39% → about 27%). Sulaiman's own card a = 3, x1 = 1 (c = 16, x2 = 9) is dealt once among the first 8 (there
    x2 = a^2: his card is kept as it is, only the deck avoids it).
    Pure logic, no React. Tests: node --test src/topics/equations-advanced/missing-c.test.mjs */
-import { num, poly, factor } from '../new/core.js';
+import { num, poly, factor, term } from '../new/core.js';
 import { pick, bag, deckOf, withFixed, plus, noStop, sqStr, MOVE_SIGN, subMsg, valAt } from './more-kit.js';
 import { checkBoxes, readNum } from '../statistics/num-check.js';
 
@@ -75,9 +75,9 @@ export function msgs2(it, va, vb) {
   const { a, c, A, B } = it;
   const out = [];
   const add = (t) => { if (t && !out.includes(t)) out.push(t); };
-  const gen = `פתחו את [[${sqStr(a)}]] והעבירו את [[${num(c)}x]] לאגף שמאל`;
+  const gen = `פתחו את [[${sqStr(a)}]] והעבירו את [[${term(c, 'x')}]] לאגף שמאל`;
   if (va !== A) {
-    if (va === 2 * a) add(`גם [[${num(c)}]] נכפל ב-[[x]]: באגף ימין [[${num(c)}x]]`);
+    if (va === 2 * a) add(`גם [[${num(c)}]] נכפל ב-[[x]]: באגף ימין [[${term(c, 'x')}]]`);
     else if (va === 2 * a + c) add(MOVE_SIGN);
     else if (va === a - c) add(TEXT.mid);
     else add(gen);
