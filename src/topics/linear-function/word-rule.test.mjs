@@ -97,5 +97,5 @@ test('step 2: equivalent forms right, every slip ≠ answer and fires its line, 
   }
   console.log(`step-2 slips fired: ${[...fired].sort().join(' ')}`);
   assert.ok(fired.size >= 20);
-  assert.doesNotMatch(TEXT.lesson + TEXT.ask2, /\]\]\.$/);
+  assert.doesNotMatch(TEXT.lesson + TEXT.ask2, /\]\]\./);
 });

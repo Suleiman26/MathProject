@@ -87,5 +87,5 @@ test('step 2: exactly one option is the whole positive domain; every wrong line 
   console.log(`"always x > r": ${((100 * alwaysGt) / N).toFixed(1)}%; subset counter-points shown ${sub}`);
   assert.ok(Math.abs((100 * alwaysGt) / N - 50) < 4);
   assert.ok(sub > 0);
-  assert.doesNotMatch(TEXT.lesson + TEXT.ask2, /\]\]\.$/);
+  assert.doesNotMatch(TEXT.lesson + TEXT.ask2, /\]\]\./);
 });

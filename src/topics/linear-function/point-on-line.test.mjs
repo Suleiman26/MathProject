@@ -64,7 +64,7 @@ test('step 1: every slip rule fires, right value is right, no line holds P\'s y;
     assert.ok(it.on ? /ולכן הנקודה על הישר$/.test(y) : /ולכן הנקודה לא על הישר$/.test(y));
   }
   assert.deepEqual([...fired].sort(), ['add', 'bSign', 'neg', 'noB']);
-  assert.doesNotMatch(TEXT.lesson, /\]\]\.$/);
+  assert.doesNotMatch(TEXT.lesson, /\]\]\./);
 });
 
 test('shortcut: "always on" is right 50%', () => {

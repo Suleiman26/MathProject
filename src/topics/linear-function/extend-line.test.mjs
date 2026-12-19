@@ -54,7 +54,8 @@ test('step 1: every rule fires, no slip equals a right value, lines true', () =>
     assert.ok(other.includes('[[A]]'));
     assert.ok(check1(it, [String(it.m + 9), String(it.b + 1000)]).msgs[1].startsWith('קודם'));
     for (const l of solved1(it)) assert.ok(small(l), l);
-    assert.ok(solved1(it)[1].endsWith(`[[${it.line}]]`));
+    assert.ok(solved1(it)[1].endsWith(`[[b = ${it.b}]]`));
+    assert.equal(solved1(it)[2], `המשוואה: [[${it.line}]]`);
   }
   assert.ok(fired.size >= 5);
 });

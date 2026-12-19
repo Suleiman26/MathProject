@@ -61,7 +61,8 @@ export function check1(it, vals) {
 }
 export const solved1 = (it) => [
   `[[m = {${minus(it.B.y, it.A.y)}|${minus(it.B.x, it.A.x)}} = ${it.m}]]`,
-  `[[${it.A.y} = ${it.m} · ${br(it.A.x)} + b]], [[b = ${it.b}]]: [[${it.line}]]`,
+  `מציבים את [[A]]: [[${it.A.y} = ${it.m} · ${br(it.A.x)} + b]], ולכן [[b = ${it.b}]]`,
+  `המשוואה: [[${it.line}]]`,
 ];
 
 /* step 2 */
