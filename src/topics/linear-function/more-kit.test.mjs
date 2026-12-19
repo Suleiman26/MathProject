@@ -72,4 +72,7 @@ test('slopeTrap: flip / sign / nodiv, never on the right value', () => {
   assert.equal(slopeTrap(3, 1, 3), null);        // Δx = 1: "nodiv" = right, so no key
   assert.equal(slopeTrap(0, 3, 0), null);
   assert.equal(slopeTrap(2, 0, 2), null);        // no slope at all
+  assert.equal(slopeTrap(2, 4, 2), null);        // ±2 over Δx = 4: both "flipped" and "not divided" → neutral
+  assert.equal(slopeTrap(-2, 4, -2), null);
+  assert.equal(slopeTrap(2, 4, -0.5), 'sign');   // still one slip
 });

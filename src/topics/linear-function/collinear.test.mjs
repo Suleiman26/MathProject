@@ -36,7 +36,7 @@ test('cards: every slope typeable (whole or half, never 0 / ±1), whole points, 
 
 test('shortcuts: "even y steps ⇒ yes", "even x steps ⇒ yes", "always yes", "both even ⇒ yes"', () => {
   const r = seeded(43);
-  let ey = 0, ex = 0, ay = 0, both = 0;
+  let ey = 0, ex = 0, ay = 0, both = 0, neither = 0;
   for (let t = 0; t < N; t++) {
     const it = make(r);
     const sayY = it.dy1 === it.dy2, sayX = it.d1 === it.d2;
@@ -44,13 +44,15 @@ test('shortcuts: "even y steps ⇒ yes", "even x steps ⇒ yes", "always yes", "
     if (sayX === it.col) ex++;
     if (it.col) ay++;
     if ((sayX && sayY) === it.col) both++;
+    if ((!sayX && !sayY) === it.col) neither++;
   }
   const pc = (a) => (100 * a) / N;
-  console.log(`even y ⇒ yes ${pc(ey).toFixed(1)}%, even x ⇒ yes ${pc(ex).toFixed(1)}%, always yes ${pc(ay).toFixed(1)}%, both even ⇒ yes ${pc(both).toFixed(1)}%`);
+  console.log(`even y ⇒ yes ${pc(ey).toFixed(1)}%, even x ⇒ yes ${pc(ex).toFixed(1)}%, always yes ${pc(ay).toFixed(1)}%, both even ⇒ yes ${pc(both).toFixed(1)}%, both differ ⇒ yes ${pc(neither).toFixed(1)}%`);
   assert.ok(pc(ey) <= 50);
-  assert.ok(pc(ex) <= 55);
+  assert.ok(pc(ex) <= 58); // ≈ 55–56 since Fable's 0.8 → 0.4 (more "C off" cards with a different Δx)
   assert.ok(Math.abs(pc(ay) - 50) < 4);
   assert.ok(pc(both) <= 68);
+  assert.ok(pc(neither) <= 72); // was ≈ 88 before Fable's change
 });
 
 test('step 1 checker: decimals and "3/2" accepted, trap keys never on a right value; step 2 lines true', () => {
@@ -69,8 +71,9 @@ test('step 1 checker: decimals and "3/2" accepted, trap keys never on a right va
       const k = slopeTrap(it.dy1, it.d1, v);
       if (k) fired.add(k);
       if (v !== it.m1) { assert.deepEqual(res.ok, [false, true]); assert.ok(res.msgs[0].startsWith(NAMES[0])); assert.ok(small(res.msgs[0])); }
-      // flipped and "not divided" can be the same number (dy² = dx): then either line is true
-      if (k && !(flip === nodiv && ['flip', 'nodiv'].includes(key))) assert.equal(k, key);
+      // flipped and "not divided" the same number (dy² = dx): no slip key, the neutral line (Fable)
+      if (flip === nodiv && key !== 'sign') assert.equal(k, null);
+      else if (k) assert.equal(k, key);
     }
     for (const l of solved1(it)) assert.ok(small(l), l);
     assert.equal(right2(it), it.col ? 'yes' : 'no');

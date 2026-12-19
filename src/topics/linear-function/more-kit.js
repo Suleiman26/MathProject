@@ -58,14 +58,16 @@ export function lineStr(m, b, flip = false) {
 }
 
 /** a typed slope v for the slope dy/dx → the slip it shows: 'flip' (dx/dy), 'sign' (−dy/dx), 'nodiv' (dy), or null.
-    Never a key when v is the right slope (so a right value never gets a trap message) */
+    Never a key when v is the right slope (so a right value never gets a trap message), nor when v fits two slips */
 export function slopeTrap(dy, dx, v) {
   const near = (a, b) => Math.abs(a - b) < 1e-6;
   if (v == null || !Number.isFinite(v) || !dx || near(v, dy / dx)) return null;
-  if (dy && near(v, dx / dy)) return 'flip';
-  if (near(v, -dy / dx)) return 'sign';
-  if (near(v, dy)) return 'nodiv';
-  return null;
+  const keys = [];
+  if (dy && near(v, dx / dy)) keys.push('flip');
+  if (near(v, -dy / dx)) keys.push('sign');
+  if (near(v, dy)) keys.push('nodiv');
+  // a value that fits two slips (Δx = 4, Δy = ±2: ±2 is "flipped" AND "not divided") gets the neutral line (Fable)
+  return keys.length === 1 ? keys[0] : null;
 }
 
 /** the shared checkMixed notes end with ".": none right after math (house rule), e.g. "השלימו גם את [[a]]" */

@@ -5,7 +5,7 @@
    ±2.5 (Fable MUST: typeable; never ±1, where "flipped" = right; never 0). A half slope sits over an even Δx, so every
    point is whole. A half slope on 25% of cards (typed "1.5"; "3/2" also accepted).
    Kinds: on one line 50% (equal Δx on 30% of these, so "even steps ⇒ yes" fails), off 50%: the same Δy over a
-   different Δx (50% of off: "y goes up evenly" looks like a line) or C off by 1..2 in y (Δx equal on 80% of these,
+   different Δx (50% of off: "y goes up evenly" looks like a line) or C off by 1..2 in y (Δx equal on 40% of these: Fable,
    Δy always different). Shortcut rates: see the test. */
 import { ri, pick, pt, minus, checkNums, slopeTrap } from './more-kit.js';
 
@@ -26,7 +26,7 @@ const isHalf = (s) => !Number.isInteger(s);
 export function make(r = Math.random) {
   const col = r() < 0.5;
   const kind = col ? (r() < 0.3 ? 'colEq' : 'colDiff') : (r() < 0.5 ? 'offDy' : 'offE');
-  const eqX = kind === 'colEq' || (kind === 'offE' && r() < 0.8);
+  const eqX = kind === 'colEq' || (kind === 'offE' && r() < 0.4);
   const wantHalf = r() < 0.25;
   for (;;) {
     const d1 = ri(r, 1, 4);
