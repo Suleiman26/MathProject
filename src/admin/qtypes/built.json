@@ -2218,6 +2218,89 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/WhichMethod.jsx, which-method.js"
+    },
+    {
+      "id": "pp-9-1-g",
+      "date": "2026-12-19",
+      "tab": "9. עלייה/ירידה › תרגול נוסף › עולה או יורדת כאן?",
+      "href": "/topics/parabola-practice?ch=9.%20%D7%A2%D7%9C%D7%99%D7%99%D7%94%2F%D7%99%D7%A8%D7%99%D7%93%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-9-1-g",
+      "type": "עולה או יורדת כאן?",
+      "desc": "נוסחה בלי גרף: מקלידים את ה־x של הקודקוד, ואז לשלושה ערכי x בוחרים: הפונקציה עולה, יורדת, או שזה הקודקוד. תמיד יש ערך בין 0 לקודקוד, כך ש\"להשוות ל־0\" אף פעם לא מצליח; הקודקוד ברשימה בחצי מהתרגילים. הדוגמה של סולימאן היא אחד התרגילים.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/parabola-practice/types/RiseHere.jsx, rise-here.js, vertex-x.js"
+    },
+    {
+      "id": "pp-9-1-a",
+      "date": "2026-12-19",
+      "tab": "9. עלייה/ירידה › תרגול נוסף › בלי גרף",
+      "href": "/topics/parabola-practice?ch=9.%20%D7%A2%D7%9C%D7%99%D7%99%D7%94%2F%D7%99%D7%A8%D7%99%D7%93%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-9-1-a",
+      "type": "בלי גרף",
+      "desc": "רק הנוסחה: מקלידים את ה־x של הקודקוד, בוחרים לאן הפרבולה פתוחה, וכותבים את תחומי העלייה והירידה בשורות של פרק 9 עצמו. לטעות בכיוון מוצגים שני ערכים אמיתיים מהצד שהתלמידים כתבו, שמראים שהטענה שלהם לא נכונה.",
+      "answer": [
+        "type-number",
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/MonoNoGraph.jsx, mono-no-graph.js, RangeStep.jsx"
+    },
+    {
+      "id": "pp-10-1-c",
+      "date": "2026-12-19",
+      "tab": "10. חיוביות/שליליות › תרגול נוסף › חיובי או שלילי כאן?",
+      "href": "/topics/parabola-practice?ch=10.%20%D7%97%D7%99%D7%95%D7%91%D7%99%D7%95%D7%AA%2F%D7%A9%D7%9C%D7%99%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-10-1-c",
+      "type": "חיובי או שלילי כאן?",
+      "desc": "בלי גרף ובלי נוסחה: רק כיוון הפתיחה והנקודות שבהן הגרף חותך את ציר x. לארבעה ערכי x בוחרים: חיובית, שלילית או שווה 0. תמיד ערך אחד בין השורשים ואחד מכל צד; שורש ברשימה ב־60% מהתרגילים.",
+      "answer": [
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/parabola-practice/types/SignHere.jsx, sign-here.js"
+    },
+    {
+      "id": "pp-10-1-a",
+      "date": "2026-12-19",
+      "tab": "10. חיוביות/שליליות › תרגול נוסף › בלי שורשים",
+      "href": "/topics/parabola-practice?ch=10.%20%D7%97%D7%99%D7%95%D7%91%D7%99%D7%95%D7%AA%2F%D7%A9%D7%9C%D7%99%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-10-1-a",
+      "type": "בלי שורשים",
+      "desc": "פרבולות בלי שורשים או עם שורש אחד: בוחרים אם הפונקציה חיובית (או שלילית) לכל x, או לכל x חוץ מנקודה אחת שבה היא 0. אחר כך מקלידים איפה היא 0, או את הערך הקטן / הגדול ביותר. ההודעות בשלב הראשון לא מגלות את התשובה של השלב השני.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/NoRoots.jsx, no-roots.js"
+    },
+    {
+      "id": "pp-7-1-c",
+      "date": "2026-12-19",
+      "tab": "7. חיתוך ציר y › תרגול נוסף › מה היה בהתחלה?",
+      "href": "/topics/parabola-practice?ch=7.%20%D7%97%D7%99%D7%AA%D7%95%D7%9A%20%D7%A6%D7%99%D7%A8%20y&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-7-1-c",
+      "type": "מה היה בהתחלה?",
+      "desc": "נוסחה מסיפור (חממה או כדור), בחצי מהתרגילים בצורה המוזזת: בוחרים מה אומר המספר האחרון (בהתחלה או בשיא), ואז מקלידים את הערך שלא כתוב בנוסחה (השיא או ההתחלה). אף הודעה לא מגלה את התשובה של השלב השני.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "easy",
+      "ref": "src/topics/parabola-practice/types/StartValue.jsx, start-value.js"
+    },
+    {
+      "id": "pp-7-1-b",
+      "date": "2026-12-19",
+      "tab": "7. חיתוך ציר y › תרגול נוסף › מצאו את b ואת c",
+      "href": "/topics/parabola-practice?ch=7.%20%D7%97%D7%99%D7%AA%D7%95%D7%9A%20%D7%A6%D7%99%D7%A8%20y&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-7-1-b",
+      "type": "מצאו את b ואת c",
+      "desc": "פרבולה שעוברת דרך שתי נקודות, אחת מהן על ציר y: מקלידים את c ואז את b. לטעות ב־c ההודעה לא מגלה את c; לטעות ב־b מוצג החישוב עם ה־b של התלמידים בנקודה השנייה.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/FindBC.jsx, find-bc.js"
     }
   ]
 }
