@@ -1,0 +1,8 @@
+/* qtypes lf-5-1-g "איזו רמפה תלולה יותר?" (src/topics/linear-function/Ramps.jsx). Prefix lf5g-. Frame:
+   qt-st-run.css / qt-st-num.css. The two ramps are a short list with an accent mark. */
+@layer page {
+  html[data-page="linear-function"] #root .lf5g .lf5g-ramps { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+  html[data-page="linear-function"] #root .lf5g .lf5g-ramps li { position: relative; margin: 0; padding-inline-start: 16px; line-height: 1.7; font-weight: 600; color: var(--ink); text-wrap: pretty; }
+  html[data-page="linear-function"] #root .lf5g .lf5g-ramps li::before { content: ''; position: absolute; inset-inline-start: 0; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--a-500); transform: rotate(45deg); }
+  html[data-page="linear-function"] #root .lf5g .lf5g-intro { font-weight: 600; color: var(--ink-2); }
+}

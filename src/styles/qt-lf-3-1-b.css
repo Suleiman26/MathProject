@@ -1,0 +1,5 @@
+/* qtypes lf-3-1-b "פונקציה או לא?" (src/topics/linear-function/FnOrNot.jsx). Prefix lf3b-. Frame: qt-st-run.css;
+   table: qt-lf-table.css. The two yes / no answers sit side by side; the four reasons one under the other. */
+@layer page {
+  html[data-page="linear-function"] #root .lf3b .lft-wrap { margin-top: 8px; }
+}

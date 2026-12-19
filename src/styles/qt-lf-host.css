@@ -1,0 +1,19 @@
+/* linear-function "תרגול נוסף" row of chapters 1 and 5 (qtypes batch lf-1; GeoHost row "תרגול · תרגול נוסף",
+   src/topics/linear-function/more.jsx). This topic's own CSS has no .sub-tabs / .sub-tab-btn rules, so the row
+   came out as two touching buttons: it gets the same look as the engine chapter 3's second-level tabs
+   (mp.css "second-level tabs": tinted pill when chosen), 44px to press. Prefix: none of its own (GeoHost classes,
+   scoped to this page only). */
+@layer page {
+  html[data-page="linear-function"] .gk-host-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 10px; }
+  html[data-page="linear-function"] .gk-host-row .gk-host-btn {
+    min-height: 44px; margin: 0; padding: 8px 18px; border-radius: var(--r-pill);
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-size: .9rem; font-weight: 500; line-height: 1.2; box-shadow: none;
+  }
+  html[data-page="linear-function"] .gk-host-row .gk-host-btn:is(.active, .gk-on) {
+    background: var(--a-50); border-color: var(--a-300); color: var(--a-800); font-weight: 600; box-shadow: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="linear-function"] .gk-host-row .gk-host-btn:not(.active):not(.gk-on):hover { border-color: var(--line-strong); color: var(--ink); }
+  }
+}

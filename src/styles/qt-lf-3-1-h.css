@@ -1,0 +1,12 @@
+/* qtypes lf-3-1-h "מחירון: מה אומר כל מספר?" (src/topics/linear-function/PriceRule.jsx). Prefix lf3h-.
+   Frame: qt-st-run.css / qt-st-num.css; table: qt-lf-table.css. The rule rows "a =" / "b =" read left to right
+   (Fable review: in RTL they would draw as "= a" beside the box). */
+@layer page {
+  html[data-page="linear-function"] #root .lf3h .srn-numwrap:has(> .lf3h-intro1) .stn-row { direction: ltr; grid-template-columns: 2.6em 112px; }
+  html[data-page="linear-function"] #root .lf3h .srn-numwrap:has(> .lf3h-intro1) .stn-row .stn-unit { display: none; }
+  html[data-page="linear-function"] #root .lf3h .srn-numwrap:has(> .lf3h-intro1) .stn-name { text-align: end; font-size: 1.1rem; }
+  html[data-page="linear-function"] #root .lf3h .lf3h-rule { font-size: 1.1rem; }
+  @media (min-width: 640px) {
+    html[data-page="linear-function"] #root .lf3h .srn-numwrap:has(> .lf3h-intro1) .stn-row { grid-template-columns: auto 112px; }
+  }
+}

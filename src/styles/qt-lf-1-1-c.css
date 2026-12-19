@@ -1,0 +1,5 @@
+/* qtypes lf-1-1-c "כמה צעדים ביניהן?" (src/topics/linear-function/StepsApart.jsx). Prefix lf1c-. The frame and the
+   number step come from qt-st-run.css / qt-st-num.css (any topic page). */
+@layer page {
+  html[data-page="linear-function"] .lf1c .lf1c-q { font-size: 1.08rem; line-height: 1.8; }
+}
