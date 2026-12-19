@@ -75,7 +75,7 @@ test('step 2: any order; duplicate rule; line 1 recomputed for every wrong t; li
       if (it.ans.includes(t)) continue;
       const r = check(it, [String(p1), String(t)]);
       assert.deepEqual(r.ok, [true, false]);
-      const m = /^עם \[\[p = (-?[\d.]+)\]\] מקבלים \[\[(-?)\((-?\d+) - \(?(-?[\d.]+)\)?\)\^2 = (-?[\d.]+)\]\], ולא \[\[(-?\d+)\]\]$/.exec(r.msgs[0]);
+      const m = /^עם \[\[p = (-?[\d.]+)\]\] מקבלים \[\[(-?)\((-?\d+) - \(?(-?[\d.]+)\)?\)\^2\]\], כלומר \[\[(-?[\d.]+)\]\], ולא \[\[(-?\d+)\]\]$/.exec(r.msgs[0]);
       assert.ok(m, r.msgs[0]);
       assert.equal(Number(m[1]), t);
       assert.equal(Number(m[4]), t);
@@ -88,6 +88,7 @@ test('step 2: any order; duplicate rule; line 1 recomputed for every wrong t; li
       assert.equal(r.msgs.length, slip ? 2 : 1);
       if (slip) assert.equal(r.msgs[1], `[[${it.d * it.d}]] הוא הריבוע: חפשו מספר שהריבוע שלו [[${it.d * it.d}]]`);
       assert.ok(elCount(r.msgs.join(' '), 2) <= 40, r.msgs.join(' '));
+      for (const g of r.msgs.join(' ').matchAll(/\[\[(.*?)\]\]/g)) assert.ok(g[1].replace(/\^/g, '').length <= 18, `piece too wide at 320px: ${g[1]}`);
       const both = check(it, [String(t), String(t + 100)]);
       assert.deepEqual(both.ok, [false, false]);
       assert.equal(both.msgs.length, 2);

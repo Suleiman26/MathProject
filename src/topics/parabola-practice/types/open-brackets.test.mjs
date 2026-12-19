@@ -10,13 +10,16 @@ const share = (f) => cards.filter(f).length / N;
 const near = (v, want, tol = 0.02) => assert.ok(Math.abs(v - want) <= tol, `${v} vs ${want}`);
 /** evaluate a math text side: "2·(-1)^2 - 12·(-1) + 5", "-2(1 - 3)^2 - 1" */
 const ev = (s) => Function(`return (${s.replace(/·/g, '*').replace(/\^/g, '**').replace(/(\d)\(/g, '$1*(').replace(/^-\(/, '-1*(').replace(/\)\(/g, ')*(').replace(/\((-[\d.]+)\)\*\*/g, '(($1))**')});`)();
-const lineOK = (msg) => {
-  const g = /^עם מה שכתבתם, ב-\[\[x = (-?\d+)\]\] מקבלים \[\[(.*) = (-?[\d.]+)\]\], אבל \[\[(.*) = (-?[\d.]+)\]\]$/.exec(msg);
+const lineOK = (msg, A, B, C) => {
+  const g = /^עם מה שכתבתם, ב-\[\[x = (-?\d+)\]\] מקבלים \[\[(-?[\d.]+)\]\], אבל \[\[(.*)\]\] הוא \[\[(-?[\d.]+)\]\]$/.exec(msg);
   assert.ok(g, msg);
-  assert.ok(Math.abs(ev(g[2]) - Number(g[3])) < 1e-9, msg);
-  assert.ok(Math.abs(ev(g[4]) - Number(g[5])) < 1e-9, msg);
-  assert.notEqual(g[3], g[5], msg);
-  return Number(g[1]);
+  const x = Number(g[1]);
+  assert.ok(Math.abs(A * x * x + B * x + C - Number(g[2])) < 1e-9, msg);
+  assert.ok(Math.abs(ev(g[3]) - Number(g[4])) < 1e-9, msg);
+  assert.notEqual(g[2], g[4], msg);
+  assert.ok([1, 2].includes(x), msg);
+  for (const p of msg.matchAll(/\[\[(.*?)\]\]/g)) assert.ok(p[1].replace(/\^/g, '').length <= 18, `piece too wide at 320px: ${p[1]}`);
+  return x;
 };
 
 test('cards: shapes, identities at 5 points, c ≠ 0, c ≠ p^2 (a ≠ 1), b / c never a number of the head', () => {
@@ -53,7 +56,7 @@ test('step 1 messages: line 1 recomputed and separating; line 2 only on its real
       if (m === it.m && n === it.n) continue;
       const r = check1(it, [String(m), String(n)]);
       assert.deepEqual(r.ok, [m === it.m, n === it.n]);
-      lineOK(r.msgs[0]);
+      lineOK(r.msgs[0], 1, m, n);
       const s = slip1(it, m, n);
       if (m === 0) assert.match(s, /כפלו כל איבר/);
       else if (m === -p) assert.ok(s.includes(`[[(x ${p > 0 ? '-' : '+'} ${Math.abs(p)})(x ${p > 0 ? '-' : '+'} ${Math.abs(p)})]]`), s);
@@ -75,13 +78,13 @@ test('step 2 messages: line 1 recomputed; every slip value ≠ the right value; 
     for (const [b, c] of slips) {
       if (b === it.b && c === it.c) continue;
       const r = check2(it, [String(b), String(c)]);
-      lineOK(r.msgs[0]);
+      lineOK(r.msgs[0], a, b, c);
       const s = slip2(it, b, c);
       if (s && s.includes('המינוס')) assert.ok(a < 0);
       if (s && s.includes('כופל כל איבר')) assert.ok(Math.abs(a) === 2 && s.includes(`[[${a}]]`));
       if (s && s.includes('נכנס ל-')) assert.ok(c === a * p * p && s.includes(`[[${k}]]`));
       if (s && s.includes('כפול הריבוע')) assert.ok(Math.abs(a) === 2 && c === a * a * p * p + k);
-      for (const t of r.msgs) assert.ok(!t.includes(`[[${it.b}]]`) || b === it.b, t);
+      if (s) assert.ok(!s.includes(`[[${it.b}]]`) && !s.includes(`[[${it.c}]]`) || [a, k].includes(it.b) || [a, k].includes(it.c), s);
       longest = Math.max(longest, elCount(r.msgs.join(' '), 2));
     }
     // slip values differ from the right value on their card kinds (so line 2 never fires on a right box)
@@ -107,6 +110,6 @@ test('texts: no "קודקוד", no "+ -", no "1x", no ">", no full stop after ma
   assert.equal(head(f), 'פותחים את הסוגריים של [[y = (x - 2)^2 - 1]]');
   assert.equal(solved1(f), '[[(x - 2)^2 = x^2 - 4x + 4]]');
   assert.equal(solved2(f), '[[y = x^2 - 4x + 3]]');
-  assert.equal(line1(f, 1, -2, 4), 'עם מה שכתבתם, ב-[[x = 1]] מקבלים [[1^2 - 2·1 + 4 = 3]], אבל [[(1 - 2)^2 = 1]]');
+  assert.equal(line1(f, 1, -2, 4), 'עם מה שכתבתם, ב-[[x = 1]] מקבלים [[3]], אבל [[(1 - 2)^2]] הוא [[1]]');
   assert.ok(ask2({ ...f, a: 2 }).includes('[[y = 2x^2 + bx + c]]') && ask2({ ...f, a: -1 }).includes('[[y = -x^2 + bx + c]]'));
 });

@@ -1,7 +1,7 @@
 // node --test src/topics/parabola-practice/types/half-vertex.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { make, makeDeck, readHalf, check1, check2, msg1, msg2, head, solved1, solved2, subst, TEXT } from './half-vertex.js';
+import { make, makeDeck, readHalf, check1, check2, msg1, msg2, head, solved1, solved2, TEXT } from './half-vertex.js';
 import { rng, elCount } from './pp-kit.js';
 
 const N = 5000;
@@ -78,16 +78,13 @@ test('step 2 messages: every slip value ≠ k; first that fits; else-line substi
     for (const t of slips) assert.ok(Math.abs(t - k) > 1e-9, `${t} vs ${k}`);
     for (const t of [...slips, k + 7, -k]) {
       const m = msg2(it, t);
-      if (!m.startsWith('[[') && m.includes('הציבו [[x =')) {
-        const e = /: \[\[(.*)\]\]$/.exec(m);
-        if (e) assert.ok(Math.abs(Function(`return ${e[1].replace(/·/g, '*').replace(/\^/g, '**')};`)() - k) < 1e-9, m);
-      }
+      if (m.startsWith('הציבו [[x =') && h * h !== k) assert.ok(m.endsWith(`[[${h < 0 ? `(${h})` : h}^2 = ${h * h}]]`), m);
+      for (const g of m.matchAll(/\[\[(.*?)\]\]/g)) assert.ok(g[1].replace(/\^/g, '').length <= 18, `piece too wide at 320px: ${g[1]}`);
       assert.ok(!m.includes(`[[${k}]]`) && !m.includes(`= ${k}`), m);
       longest = Math.max(longest, elCount(m, 1));
     }
     assert.match(msg2(it, y(it, h + 0.5)), /המדויק/);
     if (h < 0) assert.match(msg2(it, -a * h * h + b * h + c), /מספר חיובי/);
-    assert.ok(subst(it, h).startsWith(`${a}·`));
   }
   assert.ok(longest <= 40, String(longest));
 });
@@ -101,5 +98,5 @@ test('texts: no ">", no "^" outside math, no full stop right after math; fixed c
   const f = Array.from({ length: 8 }, ((d) => () => d())(makeDeck(rng(8)))).find((c) => c.key.startsWith('fixed'));
   assert.equal(head(f), 'מצאו את הקודקוד של הפרבולה [[y = x^2 - 3x + 2]]');
   assert.equal(solved2(f), 'הקודקוד: [[(1.5, -0.25)]]');
-  assert.equal(msg2(f, 3), 'הציבו [[x = 1.5]] במשוואה: [[1·1.5^2 - 3·1.5 + 2]]');
+  assert.equal(msg2(f, 3), 'הציבו [[x = 1.5]] במשוואה, ושימו לב: [[1.5^2 = 2.25]]');
 });

@@ -69,7 +69,8 @@ export function why1(it) {
 export function fail(it, t) {
   const tt = t < 0 ? `(${num(t)})` : num(t);
   const v = it.a * (it.x0 - t) ** 2;
-  return `עם [[p = ${num(t)}]] מקבלים [[${it.a === 1 ? '' : '-'}(${num(it.x0)} - ${tt})^2 = ${num(v)}]], ולא [[${num(it.y0)}]]`;
+  // the expression and its value in two math pieces: one long piece does not wrap and overflows the box at 320px
+  return `עם [[p = ${num(t)}]] מקבלים [[${it.a === 1 ? '' : '-'}(${num(it.x0)} - ${tt})^2]], כלומר [[${num(v)}]], ולא [[${num(it.y0)}]]`;
 }
 const isAns = (it, t) => it.ans.some((v) => same(v, t));
 export function check(it, vals) {

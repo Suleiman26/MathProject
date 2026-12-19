@@ -3,7 +3,8 @@
    y = a(x − p)^2 + k: a ∈ {1, 1, −1, 2, −2}, p ∈ ±{1…6} with |a|·p^2 ≤ 32, k ∈ ±{1…9}; b = −2ap, c = ap^2 + k, c ≠ 0,
    c ≠ p^2 when a ≠ 1, and b, c never a number of the head (a, ±p, k). Step 1: (x − p)^2 = x^2 + mx + n (m = −2p, n = p^2).
    Step 2: y = ax^2 + bx + c. Number boxes only (an expression box would accept the bracket form retyped).
-   A wrong answer: line 1 = the student's numbers failing at the first x of [1, 2, −1, 3, −2] where both sides differ;
+   A wrong answer: line 1 = the student's numbers failing at the first x of [1, 2, −1, 3, −2] where both sides differ
+   (their value, then the right side and its value: short math pieces, since a piece never wraps at 320px);
    line 2 = the first slip that fits (fixed order), each a true fact wherever it fires.
    Chapter 2 never says "קודקוד" (board #140). Pure logic, no React. Tests: ./open-brackets.test.mjs */
 import { fq, fv, ltr, pick, deckOf, readRows } from './pp-kit.js';
@@ -47,13 +48,6 @@ const tmpl = (a) => `y = ${a === 1 ? '' : a === -1 ? '-' : num(a)}x^2 + bx + c`;
 export const ask2 = (it) => `כתבו את [[y = ${fv(it.a, it.p, it.k)}]] בצורה [[${tmpl(it.a)}]]: מהם [[b]] ו-[[c]]?`;
 
 const X = (x) => (x < 0 ? `(${num(x)})` : num(x));
-/** A·x^2 + B·x + C at x as a substitution line: "2·1^2 - 12·1 + 5" (A always written, zero terms dropped) */
-function subst(A, B, C, x, showA) {
-  let s = showA ? `${num(A)}·${X(x)}^2` : `${X(x)}^2`;
-  if (!same(B, 0)) s += ` ${signed(B)}·${X(x)}`;
-  if (!same(C, 0)) s += ` ${signed(C)}`;
-  return s;
-}
 /** a(x − p)^2 + k at x, written as the head writes it: "2(1 - 3)^2 - 1" */
 const right = (a, p, k, x) => `${a === 1 ? '' : a === -1 ? '-' : num(a)}(${X(x)} ${signed(-p)})^2${k === 0 ? '' : ` ${signed(k)}`}`;
 /** the first test x where the typed A x^2 + B x + C and the right side differ */
@@ -63,7 +57,8 @@ export function line1(it, step, B, C) {
   const a = step === 1 ? 1 : it.a, k = step === 1 ? 0 : it.k;
   const f = (x) => a * (x - it.p) ** 2 + k;
   const x = testX(a, B, C, f);
-  return `עם מה שכתבתם, ב-[[x = ${num(x)}]] מקבלים [[${subst(a, B, C, x, step === 2)} = ${num(a * x * x + B * x + C)}]], אבל [[${right(a, it.p, k, x)} = ${num(f(x))}]]`;
+  // short math pieces only (a math piece never wraps: a whole substitution line overflowed the box at 320px)
+  return `עם מה שכתבתם, ב-[[x = ${num(x)}]] מקבלים [[${num(a * x * x + B * x + C)}]], אבל [[${right(a, it.p, k, x)}]] הוא [[${num(f(x))}]]`;
 }
 export function slip1(it, m, n) {
   const { p } = it;

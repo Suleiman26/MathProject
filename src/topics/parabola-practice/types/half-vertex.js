@@ -9,7 +9,7 @@ import { fq, ltr, pick, deckOf } from './pp-kit.js';
 import { VX, vxRows, yOf } from './vertex-x.js';
 import { withFixed } from '../../equations-advanced/more-kit.js';
 import { readNum, same } from '../../statistics/num-check.js';
-import { num, signed } from '../../new/core.js';
+import { num } from '../../new/core.js';
 
 export const TEXT = {
   title: 'קודקוד שאינו שלם', label1: VX.label, label2: `ה-${ltr('y')} של הקודקוד`,
@@ -77,8 +77,6 @@ export function check1(it, vals) {
 export const solved1 = (it) => `הקודקוד ב-[[x = ${num(it.h)}]]`;
 
 const X = (x) => (x < 0 ? `(${num(x)})` : num(x));
-/** "1·1.5^2 - 3·1.5 + 2" (a always written, a negative x in brackets) */
-export const subst = (it, x) => `${num(it.a)}·${X(x)}^2 ${signed(it.b)}·${X(x)}${it.c === 0 ? '' : ` ${signed(it.c)}`}`;
 /** step 2: the line for a wrong t (first that fits) */
 export function msg2(it, t) {
   const { a, b, c, h } = it;
@@ -88,7 +86,8 @@ export function msg2(it, t) {
   if (Math.abs(a) === 2 && same(t, h * h + b * h + c)) return `גם [[${num(a)}]] שלפני [[x^2]] נכנס לחישוב`;
   if (same(t, c)) return `[[${num(c)}]] הוא הערך כאשר [[x = 0]]`;
   if (same(t, h)) return `[[${num(h)}]] הוא ה-[[x]] של הקודקוד: הציבו אותו במשוואה`;
-  return `הציבו [[x = ${num(h)}]] במשוואה: [[${subst(it, h)}]]`;
+  // the whole substitution overflowed at 320px; the square of the half helps, unless it IS the answer (h^2 = k)
+  return same(h * h, it.k) ? `הציבו [[x = ${num(h)}]] במשוואה` : `הציבו [[x = ${num(h)}]] במשוואה, ושימו לב: [[${X(h)}^2 = ${num(h * h)}]]`;
 }
 export function check2(it, vals) {
   const rd = readRowsHalf(vals, [`ה-${ltr('y')} של הקודקוד`]);
