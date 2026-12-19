@@ -5,6 +5,8 @@
   html[data-page="linear-function"] #root .lf3h .srn-numwrap:has(> .lf3h-intro1) .stn-row { direction: ltr; grid-template-columns: 2.6em 112px; }
   html[data-page="linear-function"] #root .lf3h .srn-numwrap:has(> .lf3h-intro1) .stn-row .stn-unit { display: none; }
   html[data-page="linear-function"] #root .lf3h .srn-numwrap:has(> .lf3h-intro1) .stn-name { text-align: end; font-size: 1.1rem; }
+  /* on a wide screen the two rows sit side by side: a on the left, b on the right, as in y = ax + b */
+  html[data-page="linear-function"] #root .lf3h .srn-numwrap:has(> .lf3h-intro1) .stn-rows { direction: ltr; }
   html[data-page="linear-function"] #root .lf3h .lf3h-rule { font-size: 1.1rem; }
   @media (min-width: 640px) {
     html[data-page="linear-function"] #root .lf3h .srn-numwrap:has(> .lf3h-intro1) .stn-row { grid-template-columns: auto 112px; }
