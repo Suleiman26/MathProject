@@ -26,7 +26,7 @@
   html[data-page] #root .srn-opt.srn-reveal { background: var(--surface, #fff); border: 2px dashed var(--ok-500, #22c55e); color: var(--ok-800, #166534); box-shadow: none; }
   html[data-page] #root .srn-fb { margin: 10px 0 0; font-weight: 600; line-height: 1.8; text-wrap: pretty; }
   html[data-page] #root .srn-why { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--ok-50, #f0fdf4); color: var(--ok-800, #166534); font-weight: 600; line-height: 1.8; text-wrap: pretty; }
-  html[data-page] #root .srn-banner { font-size: 1.08rem; font-weight: 600; line-height: 1.8; }
+  html[data-page] #root .srn-banner { padding: 20px; font-size: 1.08rem; font-weight: 600; line-height: 1.8; }  /* some topic pages gave .banner no padding (text touched the edges at 320) */
   html[data-page] #root .srn-lesson { margin: 0 0 12px; text-wrap: pretty; }
   html[data-page] #root .srn-end .srn-lesson { font-size: 1.02rem; font-weight: 600; line-height: 1.8; text-align: center; color: var(--ink, #1c1b19); }
   html[data-page] #root :is(.srn-end, .srn-banner) .btn { min-height: 48px; min-width: 160px; }
