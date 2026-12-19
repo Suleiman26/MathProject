@@ -21,9 +21,23 @@ test('cards: S and V answers by direct substitution of the shown formula; all fo
     assert.ok(means[it.right]);
     assert.notEqual(it.ans, it.N, 'step 2 never asks for the written number');
     assert.notEqual(start, top);
-    if (it.story === 'b' && it.form === 'S') assert.equal(it.B, 20);
+    if (it.story === 'b' && it.form === 'S') assert.ok([20, 30].includes(it.B));
+    if (it.story === 'b') assert.ok(it.q <= 57 && it.C >= 1, 'a ball between 1 m and 57 m');
+    if (it.story === 'g' && it.form === 'S') assert.ok(it.p >= 3);
     if (it.story === 'g' && it.form === 'S') assert.ok(it.q <= 40 && it.C !== it.p);
   }
+});
+
+test('top − start is not one constant (Fable result MUST): per story and form more than one value; both ball B appear', () => {
+  for (const st of ['g', 'b']) for (const fm of ['S', 'V']) {
+    const diffs = new Set(cards.filter((it) => it.story === st && it.form === fm).map((it) => it.q - it.C));
+    assert.ok(diffs.size > 1, `${st}${fm}: ${[...diffs]}`);
+  }
+  const bs = new Set(cards.filter((it) => it.story === 'b' && it.form === 'S').map((it) => it.B));
+  assert.deepEqual([...bs].sort(), [20, 30]);
+  const sum = cards.filter((it) => it.form === 'S').filter((it) => it.B + it.C === it.ans).length / cards.filter((it) => it.form === 'S').length;
+  console.log(`pp-7-1-c: "add the last two numbers" on S cards ${sum.toFixed(3)}`);
+  assert.ok(sum < 0.28);   // only the ball cards with B = 20 (5p^2 = 10p at p = 2): half of the ball S cards, 12.5% of the deck
 });
 
 test('the fixed card: y = −t^2 + 8t + 12: 12 is the start, the top 28', () => {

@@ -1,8 +1,9 @@
 /* "מה היה בהתחלה?" (qtypes pp-7-1-c), chapter "7. חיתוך ציר y" (plan-parabola-practice-3.md + Fable MUSTs).
    A story formula, both ∩: greenhouse (temperature, t hours) or ball (height, t seconds). Forms 50 / 50, drawn first:
-     S  y = At^2 + Bt + C: the last number is the START (t = 0). Greenhouse A = −1, top time h ∈ 2…6, C ∈ 6…20, h^2 + C ≤ 40,
-        C ≠ h (Fable MUST 2: "after how many hours" would also be true); ball A = −5, B = 20 only (top at t = 2: Fable MUST 1,
-        with B = 10 the t = 1 value is the top and the messages would print it), C ∈ 3…12 (never 1 or 2: no time).
+     S  y = At^2 + Bt + C: the last number is the START (t = 0). Greenhouse A = −1, top time h ∈ 3…6, C ∈ 6…20, h^2 + C ≤ 40,
+        C ≠ h (Fable MUST 2: "after how many hours" would also be true); ball A = −5, B = 20 or 30 (top at t = 2 or 3, never
+        t = 1: Fable MUST 1, the t = 1 value would be the top; two B so "top − start" is not one constant: Fable result MUST),
+        C ∈ 3…12 (never 1 or 2: no time; C = 3 with p = 3 dropped), top ≤ 57 m.
      V  y = A(t − p)^2 + q: the last number is the TOP. Greenhouse p ∈ 2…5, start q − p^2 ∈ 4…20; ball p ∈ {1, 2}, start ∈ 1…12.
    Step 1: what the last number N means (4 meanings in story words; S → the start, V → the top). Step 2: the value that is
    NOT written (S → the top, V → the start). No step-1 or step-2 message ever prints the step-2 answer (checked here, per card).
@@ -115,12 +116,12 @@ export function make(r = Math.random, key = 'v1') {
   for (;;) {
     let it;
     if (form === 'S' && story === 'g') {
-      const h = ri(r, 2, 6), c = ri(r, 6, 20);
+      const h = ri(r, 3, 6), c = ri(r, 6, 20);                       // h ≥ 3 (Fable SHOULD: with h = 2 "add the last two numbers" is the top)
       if (h * h + c > 40 || c === h) continue;
       it = card(key, story, form, -1, h, h * h + c, r);
     } else if (form === 'S') {
-      const c = ri(r, 3, 12);
-      it = card(key, story, form, -5, 2, 20 + c, r);
+      const c = ri(r, 3, 12), p = ri(r, 2, 3);                      // B = 20 or 30 (Fable result MUST: top − start not one constant)
+      it = card(key, story, form, -5, p, 5 * p * p + c, r);
     } else if (story === 'g') {
       const p = ri(r, 2, 5), s = ri(r, 4, 20);
       it = card(key, story, form, -1, p, s + p * p, r);
