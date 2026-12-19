@@ -35,4 +35,14 @@
   html[data-page="parabola-practice"] #root .ppk-tbl :is(th, td) :is(.nw-m, .nw-v) { color: inherit !important; }
   html[data-page="parabola-practice"] #root .ppk-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 4px 0 14px; padding: 0; list-style: none; }
   html[data-page="parabola-practice"] #root .ppk-chip { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line, #e7e5e0); border-bottom-width: 2px; font-size: 1.08rem; font-weight: 700; color: var(--ink, #1c1b19); }
+  /* pp-2-1-c: the 5 value boxes as a small grid, x ascending left → right like the table, name above its box
+     (phone: 3 + 2, so the message still fits above the keypad; wide: one row of 5) */
+  html[data-page="parabola-practice"] #root .ppt .stn-rows { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 84px)); direction: ltr; gap: 8px 10px; }
+  html[data-page="parabola-practice"] #root .ppt .stn-row { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 3px; }
+  html[data-page="parabola-practice"] #root .ppt .stn-name { direction: rtl; white-space: nowrap; font-size: .92rem; }
+  html[data-page="parabola-practice"] #root .ppt .stn-in { width: 100%; max-width: 84px; }
+  html[data-page="parabola-practice"] #root .ppt .stn-unit { display: none; }
+  @media (min-width: 640px) {
+    html[data-page="parabola-practice"] #root .ppt .stn-rows { grid-template-columns: repeat(5, 84px); gap: 10px 14px; }
+  }
 }
