@@ -2301,6 +2301,74 @@
       ],
       "level": "medium",
       "ref": "src/topics/parabola-practice/types/FindBC.jsx, find-bc.js"
+    },
+    {
+      "id": "ea-6-3-c",
+      "date": "2026-12-19",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › שתי נוסחאות",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-3-c",
+      "type": "פישוט עם שתי נוסחאות",
+      "desc": "ביטוי כמו (x + 4)² − (x + 2)(x − 2): ריבוע והפרש ריבועים עם מינוס ביניהם. משלימים את התוצאה בתיבות אx + ב (x² מתבטל). ב-40% מהתרגילים הסדר הפוך, והמינוס הופך את הסימנים. הודעה לכל טעות: מינוס רק על x², האיבר האמצעי בלי \"פעמיים\", b במקום b².",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/TwoFormulas.jsx, two-formulas.js"
+    },
+    {
+      "id": "ea-6-3-g",
+      "date": "2026-12-19",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › שתי דרכים",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-3-g",
+      "type": "שתי דרכים, תוצאה אחת",
+      "desc": "(x + p)² − (x + q)² בשלושה שלבים: פותחים את שני הריבועים, מפרקים בהפרש ריבועים, ומקלידים את התוצאה (שתי הדרכים נותנות אותה תוצאה). ב-40% מהתרגילים q = −p, כמו בדוגמה של סולימאן.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/TwoWays.jsx, two-ways.js"
+    },
+    {
+      "id": "ea-6-3-b",
+      "date": "2026-12-19",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › הגינה",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-3-b",
+      "type": "הגינה השתנתה",
+      "desc": "גינה ריבועית או מלבנית: צלע אחת מתארכת והשנייה מתקצרת באותו מספר. בוחרים אם השטח גדל, קטן או לא השתנה, ואז בכמה מ״ר. במלבן התשובה תלויה בהפרש בין הצלעות לפני ואחרי (גם \"לא השתנה\": אותה גינה מסובבת).",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/Garden.jsx, garden-area.js"
+    },
+    {
+      "id": "ea-3-1-c",
+      "date": "2026-12-19",
+      "tab": "3 — שברים אלגבריים › תרגול נוסף › מתי לא מוגדר",
+      "href": "/topics/equations-advanced?ch=3%20%E2%80%94%20%D7%A9%D7%91%D7%A8%D7%99%D7%9D%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-3-1-c",
+      "type": "מתי השבר לא מוגדר?",
+      "desc": "שבר אלגברי: בוחרים בכמה ערכים של x הוא לא מוגדר (אין, אחד או שניים), ואז מקלידים אותם בכל סדר. מכנים מכמה סוגים: לינארי, ריבוע של ביטוי, הפרש ריבועים, טרינום, גורם משותף, מכפלה כתובה, ו-x² + c שאין לו ערכים כאלה.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/equations-advanced/UndefinedAt.jsx, undefined-at.js"
+    },
+    {
+      "id": "ea-3-1-b",
+      "date": "2026-12-19",
+      "tab": "3 — שברים אלגבריים › תרגול נוסף › מותר או אסור",
+      "href": "/topics/equations-advanced?ch=3%20%E2%80%94%20%D7%A9%D7%91%D7%A8%D7%99%D7%9D%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-3-1-b",
+      "type": "צמצום מותר או אסור?",
+      "desc": "צמצום שמישהו כתב: מחליטים אם הוא נכון, ואם לא, בוחרים מה הטעות מתוך שלושה משפטים שנכתבו על מה שצומצם (רק אחד מהם נכון). טעות בשלב הראשון מראה הצבה שבה השבר והתשובה שונים.",
+      "answer": [
+        "true-false",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/ReduceCheck.jsx, reduce-check.js"
     }
   ]
 }
