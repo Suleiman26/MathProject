@@ -1,0 +1,28 @@
+/* What the sorting types of batch 2 add to the shared step (src/styles/qt-sort.css): lf-7-1-e, lf-9-1-f, lf-5-1-e, pp-2-2-e,
+   pp-4-1-e, ix-3-2-e. Prefix qs2-; everything sits under .qs2 (the class of their StepRun), so no other sorting type changes. */
+@layer page {
+  /* boxes with a name of two or three words: it wraps in its own column beside the cards (one under the other on a phone) */
+  .qs2-names .qso .is-rows .gk-bn-head > span:first-child { max-width: 4.6em; line-height: 1.25; text-align: start; }
+  .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 76px; }
+
+  /* ix-3-2-e: a pair of parabolas on one card */
+  .qs2 .qso-txt:has(.qs2-line) { display: grid; gap: 2px; justify-items: center; direction: ltr; font-size: 1rem; }
+  .qs2 .qs2-line { display: block; white-space: nowrap; }
+
+  /* lf-5-1-e: the segments */
+  .qs2-graph { max-width: 380px; margin: 0 auto 10px; }
+  .qs2-graph svg { display: block; width: 100%; height: auto; }
+
+  @media (max-width: 359.98px) {
+    .qs2 .qso .gk-bn-card { padding-inline: 4px; }
+    .qs2-names .qso .is-rows .gk-bn-head { padding-inline: 8px; }
+    .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 66px; }
+    .qs2-names .qso .is-rows .gk-bn-head > span:first-child { font-size: .92rem; }
+    .qs2-graph { max-width: 250px; }
+  }
+  @media (min-width: 560px) {
+    .qs2-names .qso .is-rows .gk-bn-head > span:first-child { max-width: none; text-align: center; }
+    .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 0; }
+    .qs2-two .qso .is-rows .gk-bn-bins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+}
