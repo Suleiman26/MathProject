@@ -18,6 +18,10 @@ import FirstEquation from './types/FirstEquation';
 import RightTriangle from './types/RightTriangle';
 import FramePath from './types/FramePath';
 
+/* qs-6-1-g "מסגרת ושביל" is built and tested but OFF: its picture is a new drawing in this topic and waits for Abed's
+   approval. To switch it on: change false to true here, and add its entry to src/admin/qtypes/built.json. */
+const FRAME_PATH_ON = false;
+
 export const MORE = {
   2: [
     { id: 'qs-2-1-c', label: 'מכפלה ואפס', Comp: ZeroProduct },
@@ -33,7 +37,7 @@ export const MORE = {
   6: [
     { id: 'qs-6-1-b', label: 'קודם המשוואה', Comp: FirstEquation },
     { id: 'qs-6-1-a', label: 'משולש ויתר', Comp: RightTriangle },
-    { id: 'qs-6-1-g', label: 'מסגרת ושביל', Comp: FramePath },
+    ...(FRAME_PATH_ON ? [{ id: 'qs-6-1-g', label: 'מסגרת ושביל', Comp: FramePath }] : []),
   ],
 };
 /** chapters 2–5 whose tab row gets the button (chapter 6 is drawn by the "חדש" engine: CH6_EXTRA) */

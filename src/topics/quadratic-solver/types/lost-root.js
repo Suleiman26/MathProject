@@ -3,10 +3,11 @@
    missing / corrected solution (no step 2 when all is right). Kinds (bag 12):
      LOSTX 3   divided both sides by x: 0 is lost            LOSTB 1  divided by a bracket: its root is lost
      WRONG 2   factored correctly, one solution has the wrong sign
-     WRONG1 1  one solution, with the wrong sign, nothing lost (Fable 2026-12-21: counting his solutions wins only 50%)
-     FULL2 2   divided by a NUMBER, factored, both right     FULL1 3  one solution and it is all (2: x² cancels; 1: ax² = 0)
+     WRONG1 2  one solution and it is wrong, nothing lost: half the wrong sign, half subtracted instead of divided (3x = 12 → 9)
+     FULL2 2   divided by a NUMBER, factored, both right     FULL1 2  one solution and it is all (1: x² cancels; 1: ax² = 0)
    r ∈ ±2..9. Sulaiman's own card x^2 = 5x is dealt once among the first 8.
-   Shortcuts: step 1 blind 5/12; "divided by x → missing" is the rule itself; typing 0 in step 2: 3/7.
+   Shortcuts (weights: Fable 2026-12-21): step 1 blind 1/3; by the number of his solutions 1/2; "divided by x → missing" is the
+   rule itself, with "else all right" 2/3; typing 0 in step 2: 3/8; "the other sign" in step 2: 3/4 of the WRONG cards.
    Pure logic, no React. Tests: lost-root.test.mjs */
 import { num, poly, bag, deckOf, withFixed, pick, nz, pm, ri, plus, noStop, checkBoxes, readNum, fac, isFar, FAR } from './qs-kit.js';
 
@@ -42,9 +43,10 @@ const wrong2 = (key, a, r) => build('WRONG', key, {
   eq: `${poly([a, -a * r, 0])} = 0`, p: [a, -a * r, 0], q: [0, 0, 0], wrote: [0, -r], roots: [0, r], miss: r, bad: -r,
   lines: [m(`${poly([a, -a * r, 0])} = 0`), t('דני הוציא גורם משותף'), m(`${X1(a)}${fac(-r)} = 0`), xs(0, -r)],
 });
-const cancel = (kind, key, k, s) => build(kind, key, {
-  eq: `${poly([1, k, 0])} = ${poly([1, 0, k * s])}`, p: [1, k, 0], q: [1, 0, k * s], wrote: [kind === 'WRONG1' ? -s : s], roots: [s], miss: s, bad: -s, k, c: k * s,
-  lines: [m(`${poly([1, k, 0])} = ${poly([1, 0, k * s])}`), t('דני חיסר [[x^2]] משני האגפים'), m(`${X1(k)} = ${num(k * s)}`), m(`x = ${num(kind === 'WRONG1' ? -s : s)}`)],
+/* bad: what he wrote on a WRONG1 card */
+const cancel = (kind, key, k, s, bad = -s) => build(kind, key, {
+  eq: `${poly([1, k, 0])} = ${poly([1, 0, k * s])}`, p: [1, k, 0], q: [1, 0, k * s], wrote: [kind === 'WRONG1' ? bad : s], roots: [s], miss: s, bad, k, c: k * s,
+  lines: [m(`${poly([1, k, 0])} = ${poly([1, 0, k * s])}`), t('דני חיסר [[x^2]] משני האגפים'), m(`${X1(k)} = ${num(k * s)}`), m(`x = ${num(kind === 'WRONG1' ? bad : s)}`)],
 });
 const zero = (key, a) => build('FULL1', key, {
   eq: `${X2(a)} = 0`, p: [a, 0, 0], q: [0, 0, 0], wrote: [0], roots: [0], zero: true,
@@ -61,11 +63,17 @@ export function make(r = Math.random, kind = 'LOSTX', key = 'l1') {
   if (kind === 'WRONG') return wrong2(key, pick(r, [1, 1, 2, 3]), root);
   if (kind === 'FULL2') return full2(key, ri(r, 2, 5), root);
   if (kind === 'ZERO') return zero(key, ri(r, 2, 9));
+  if (kind === 'WRONG1' && r() < 0.5) {
+    for (let t = 0; t < 400; t++) { // kx = ks, he subtracted k: x = ks - k (at most 9, like a true solution)
+      const k = pm(r, 2, 6), s = pm(r, 2, 9), bad = k * s - k;
+      if (Math.abs(bad) <= 9 && bad !== s && bad !== -s) return cancel(kind, key, k, s, bad);
+    }
+  }
   return cancel(kind, key, pm(r, 2, 6), root);
 }
 export const FIXED = [(key) => lostX(key, 1, 5)];
 export function makeDeck(r = Math.random) {
-  return withFixed(r, deckOf(r, bag(r, ['LOSTX', 'LOSTB', 'WRONG', 'WRONG1', 'FULL2', 'FULL1', 'ZERO'], [3, 1, 2, 1, 2, 2, 1]), make, 'l'), FIXED);
+  return withFixed(r, deckOf(r, bag(r, ['LOSTX', 'LOSTB', 'WRONG', 'WRONG1', 'FULL2', 'FULL1', 'ZERO'], [3, 1, 2, 2, 2, 1, 1]), make, 'l'), FIXED);
 }
 
 const at = ([a, b, c], x) => a * x * x + b * x + c;
@@ -108,7 +116,7 @@ export const solved2 = (it) => (it.roots.length > 1 ? `הפתרונות: [[x = $
 export function lesson(it) {
   if (it.right === 'LOST') return `הביטוי [[${it.by}]] יכול להיות [[0]], ולכן לא מחלקים בו: מוציאים גורם משותף`;
   if (it.kind === 'WRONG') return `הגורם [[${fac(-it.miss).slice(1, -1)}]] שווה [[0]] כאשר [[x = ${num(it.miss)}]]`;
-  if (it.kind === 'WRONG1') return `מ-[[${X1(it.k)} = ${num(it.c)}]] מקבלים [[x = ${num(it.miss)}]]`;
+  if (it.kind === 'WRONG1') return `מ-[[${X1(it.k)} = ${num(it.c)}]] מקבלים [[x = ${num(it.miss)}]]${it.bad === -it.miss ? '' : `, כי מחלקים ב-[[${num(it.k)}]]`}`;
   if (it.kind === 'FULL1' && !it.zero) return 'כשאין [[x^2]] אחרי הסידור, יש פתרון אחד';
   return 'מותר לחלק במספר שאינו [[0]]: אף פתרון לא הולך לאיבוד';
 }

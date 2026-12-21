@@ -31,13 +31,14 @@ test('the verdict from the SHOWN lines; every line but the slip follows; bag; fi
     }
     if (it.right === 'LOST') { const [e] = pieces(lesson(it)); assert.equal(fx(e)(it.miss), 0); }
   }
-  near(share(cs, (c) => c.right === 'FULL'), 5 / 12); near(share(cs, (c) => c.right === 'LOST'), 4 / 12); near(share(cs, (c) => c.right === 'WRONG'), 3 / 12);
+  near(share(cs, (c) => c.right === 'FULL'), 4 / 12); near(share(cs, (c) => c.right === 'LOST'), 4 / 12); near(share(cs, (c) => c.right === 'WRONG'), 4 / 12);
   noRepeat(cs); keysUnique(cs); fixedDealt(makeDeck, (c) => c.eq === 'x^2 = 5x');
 });
 test('shortcut rates', () => {
   const best = (f) => { const g = {}; for (const c of cs) { const k = f(c); (g[k] ||= {})[c.right] = (g[k][c.right] || 0) + 1; } return Object.values(g).reduce((s, o) => s + Math.max(...Object.values(o)), 0) / cs.length; };
   const one = best((c) => c.wrote.length), neg = best((c) => c.wrote.some((x) => x < 0)), two = cs.filter((c) => c.right !== 'FULL');
   const nodiv = share(cs.filter((c) => c.right !== 'LOST'), (c) => c.right === 'FULL');
-  console.log(`  qs-2-1-b: blind ${pct(share(cs, (c) => c.right === 'FULL'))}, by the number of his solutions ${pct(one)}, by a negative number ${pct(neg)}, "not divided by x → right" ${pct(nodiv)} of those cards; step 2 typing 0 ${pct(share(two, (c) => c.miss === 0))}`);
-  assert.ok(one < 0.54 && neg < 0.55);
+  const lazy = share(cs, (c) => c.right === (c.right === 'LOST' ? 'LOST' : 'FULL')), sign = share(cs.filter((c) => c.right === 'WRONG'), (c) => c.miss === -c.bad);
+  console.log(`  qs-2-1-b: blind ${pct(share(cs, (c) => c.right === 'FULL'))}, by the number of his solutions ${pct(one)}, by a negative number ${pct(neg)}, "not divided by x → right" ${pct(nodiv)} of those cards; step 2 typing 0 ${pct(share(two, (c) => c.miss === 0))}, "the other sign" ${pct(sign)} of the WRONG cards; "divided by x → missing, else right" ${pct(lazy)}`);
+  assert.ok(one < 0.54 && neg < 0.55); near(nodiv, 1 / 2); near(lazy, 2 / 3); near(sign, 3 / 4);
 });
