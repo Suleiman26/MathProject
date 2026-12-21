@@ -2720,6 +2720,102 @@
       ],
       "level": "medium",
       "ref": "src/topics/inequalities/TidyFirst.jsx, tidy-first.js"
+    },
+    {
+      "id": "qs-2-1-c",
+      "date": "2026-12-21",
+      "tab": "2. גורם משותף › תרגול נוסף › מכפלה ואפס",
+      "href": "/topics/quadratic-solver?ch=2.%20%D7%92%D7%95%D7%A8%D7%9D%20%D7%9E%D7%A9%D7%95%D7%AA%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-2-1-c",
+      "type": "רק כשהמכפלה שווה 0",
+      "desc": "משוואה בצורת מכפלה: כשהיא שווה 0 מקלידים את שני הפתרונות, וכשמאיה כתבה שני מספרים מציבים ובוחרים כמה מהם פתרונות (גם כשהמכפלה שווה מספר אחר).",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadratic-solver/types/ZeroProduct.jsx, zero-product.js"
+    },
+    {
+      "id": "qs-2-1-b",
+      "date": "2026-12-21",
+      "tab": "2. גורם משותף › תרגול נוסף › פתרון שאבד",
+      "href": "/topics/quadratic-solver?ch=2.%20%D7%92%D7%95%D7%A8%D7%9D%20%D7%9E%D7%A9%D7%95%D7%AA%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-2-1-b",
+      "type": "הפתרון שהלך לאיבוד",
+      "desc": "הפתרון של דני, שורה אחר שורה: בוחרים אם הכול נכון, חסר פתרון או כתוב פתרון שגוי, ומקלידים את הפתרון החסר או המתוקן.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/LostRoot.jsx, lost-root.js"
+    },
+    {
+      "id": "qs-3-1-b",
+      "date": "2026-12-21",
+      "tab": "3. בידוד x² › תרגול נוסף › סוגריים בריבוע",
+      "href": "/topics/quadratic-solver?ch=3.%20%D7%91%D7%99%D7%93%D7%95%D7%93%20x%C2%B2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-3-1-b",
+      "type": "ריבוע של ביטוי בסוגריים",
+      "desc": "ריבוע של סוגריים שווה מספר: מקלידים את שני הערכים של הסוגריים, ואז את שני הפתרונות, בלי לפתוח סוגריים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/SquareBracket.jsx, square-bracket.js"
+    },
+    {
+      "id": "qs-3-1-c",
+      "date": "2026-12-21",
+      "tab": "3. בידוד x² › תרגול נוסף › סיפור קצר",
+      "href": "/topics/quadratic-solver?ch=3.%20%D7%91%D7%99%D7%93%D7%95%D7%93%20x%C2%B2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-3-1-c",
+      "type": "שלושה שטיחים",
+      "desc": "סיפור על שטח או על מספר שמוביל למשוואה עם x² בלבד: מוצאים את x², מחליטים אם מתאימה תשובה אחת או שתיים, ועונים.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/ShortStory.jsx, short-story.js"
+    },
+    {
+      "id": "qs-4-1-b",
+      "date": "2026-12-21",
+      "tab": "4. נוסחת השורשים › תרגול נוסף › כמה פתרונות?",
+      "href": "/topics/quadratic-solver?ch=4.%20%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%94%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-4-1-b",
+      "type": "כמה פתרונות?",
+      "desc": "מחשבים רק את Δ ובוחרים: אין פתרון, פתרון אחד או שני פתרונות, בלי לפתור.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadratic-solver/types/HowMany.jsx, how-many.js"
+    },
+    {
+      "id": "qs-6-1-b",
+      "date": "2026-12-21",
+      "tab": "6. שאלות מילוליות › תרגול נוסף › קודם המשוואה",
+      "href": "/topics/quadratic-solver?ch=6.%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9E%D7%99%D7%9C%D7%95%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-6-1-b",
+      "type": "קודם המשוואה",
+      "desc": "סיפור על שני מספרים (מכפלה או סכום ריבועים): בוחרים משוואה מארבע, פותרים, ומחליטים אם גם הזוג השלילי מתאים.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/FirstEquation.jsx, first-equation.js"
+    },
+    {
+      "id": "qs-6-1-a",
+      "date": "2026-12-21",
+      "tab": "6. שאלות מילוליות › תרגול נוסף › משולש ויתר",
+      "href": "/topics/quadratic-solver?ch=6.%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9E%D7%99%D7%9C%D7%95%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-6-1-a",
+      "type": "משולש ישר זווית עם יתר",
+      "desc": "משולש, מלבן עם אלכסון או סולם על קיר: משלימים את המשוואה לפי משפט פיתגורס, מסדרים אותה, ומקלידים את שני האורכים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/RightTriangle.jsx, right-triangle.js"
     }
   ]
 }
