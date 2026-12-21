@@ -2994,6 +2994,86 @@
       ],
       "level": "medium",
       "ref": "src/topics/linear-function/StillLine.jsx, still-line.js"
+    },
+    {
+      "id": "pp-9-1-b",
+      "date": "2026-12-21",
+      "tab": "9. עלייה/ירידה › תרגול נוסף › עד איזה מחיר?",
+      "href": "/topics/parabola-practice?ch=9.%20%D7%A2%D7%9C%D7%99%D7%99%D7%94%2F%D7%99%D7%A8%D7%99%D7%93%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-9-1-b",
+      "type": "עד איזה מחיר?",
+      "desc": "רווח של דוכן לפי המחיר (פרבולה ∩) או טמפרטורה בלילה במדבר (∪). מוצאים את המחיר הטוב ביותר או את השעה הקרה ביותר, ואז כותבים מתי הפונקציה עולה ומתי היא יורדת.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/BestPrice.jsx, best-price.js"
+    },
+    {
+      "id": "pp-8-1-c",
+      "date": "2026-12-21",
+      "tab": "8. שורשים › תרגול נוסף › איזה זמן מתאים?",
+      "href": "/topics/parabola-practice?ch=8.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-8-1-c",
+      "type": "איזה זמן מתאים?",
+      "desc": "גובה של כדור לפי הזמן. מסדרים את המשוואה, פותרים, ובוחרים איזה זמן עונה על השאלה: מתי הכדור נוחת, מתי הוא מגיע לראשונה לגובה מסוים, מתי בדרך למטה, או שני הזמנים.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/BallTime.jsx, ball-time.js"
+    },
+    {
+      "id": "pp-11-1-b",
+      "date": "2026-12-21",
+      "tab": "11. חקירה מלאה › תרגול נוסף › מהסיכום לפונקציה",
+      "href": "/topics/parabola-practice?ch=11.%20%D7%97%D7%A7%D7%99%D7%A8%D7%94%20%D7%9E%D7%9C%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-11-1-b",
+      "type": "מהסיכום לפונקציה",
+      "desc": "נתונים הקודקוד והשורשים. מוצאים את a מהקודקוד, פותחים סוגריים ומקלידים את b ואת c. לכל טעות שורה לפי מה שהוקלד.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/FromSummary.jsx, from-summary.js"
+    },
+    {
+      "id": "pp-11-1-c",
+      "date": "2026-12-21",
+      "tab": "11. חקירה מלאה › תרגול נוסף › גשר בצורת קשת",
+      "href": "/topics/parabola-practice?ch=11.%20%D7%97%D7%A7%D7%99%D7%A8%D7%94%20%D7%9E%D7%9C%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-11-1-c",
+      "type": "גשר בצורת קשת",
+      "desc": "קשת של גשר או שער: הרוחב על הקרקע, הנקודה הגבוהה ביותר, ובאיזה חלק של הקשת הגובה לפחות L מטרים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/ArchBridge.jsx, arch-bridge.js"
+    },
+    {
+      "id": "pp-11-1-a",
+      "date": "2026-12-21",
+      "tab": "11. חקירה מלאה › תרגול נוסף › לא תמיד יש שורשים",
+      "href": "/topics/parabola-practice?ch=11.%20%D7%97%D7%A7%D7%99%D7%A8%D7%94%20%D7%9E%D7%9C%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-11-1-a",
+      "type": "לא תמיד יש שורשים",
+      "desc": "חקירה מלאה מהנוסחה בלבד לפונקציה בלי שורשים, עם שורש אחד או עם שורשים שהם חצאים: כמה שורשים, השורשים, הקודקוד, חיוביות, ותחומי עלייה וירידה.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/NotAlwaysRoots.jsx, not-always-roots.js"
+    },
+    {
+      "id": "pp-6-1-a",
+      "date": "2026-12-21",
+      "tab": "6. שרטוט חופשי › תרגול נוסף › איזו סקיצה?",
+      "href": "/topics/parabola-practice?ch=6.%20%D7%A9%D7%A8%D7%98%D7%95%D7%98%20%D7%97%D7%95%D7%A4%D7%A9%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-6-1-a",
+      "type": "איזו סקיצה?",
+      "desc": "נתונים הסימן של a והקודקוד. קודם כמה נקודות משותפות יש לפרבולה ולציר x, ואז בוחרים את הסקיצה המתאימה מתוך ארבע.",
+      "answer": [
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/WhichSketch.jsx, SketchStep.jsx, which-sketch.js"
     }
   ]
 }
