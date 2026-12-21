@@ -26,10 +26,13 @@ export const DEG = <span className="qcir-u">°</span>;
 /** no unit, in a step whose other rows have one: keeps the boxes in one column */
 export const NO_UNIT = <span className="qcir-u" />;
 export const CM = 'ס"מ';
-export const Head = ({ text }) => <p className="srn-story qcir-q"><Glued text={text} /></p>;
+/** Glued text in which a number and its unit stay on one line (with a "ב-" before it and the punctuation after it) */
+const WITH_UNIT = /((?:\S*-)?\[\[[^\]]*\]\] (?:ס"מ|סמ"ר|מטר)[.,:;?]?)/;
+const Txt = ({ text }) => String(text).split(WITH_UNIT).map((t, i) => (i % 2 ? <span className="stn-glue" key={i}><Glued text={t} /></span> : <Glued text={t} key={i} />));
+export const Head = ({ text }) => <p className="srn-story qcir-q"><Txt text={text} /></p>;
 export const Note = ({ text }) => <p className="qcir-note"><Glued text={text} /></p>;
 export const Ask = ({ text }) => <p className="srn-ask"><Glued text={text} /></p>;
-export const Solved = ({ text }) => <p className="srn-solved-ln"><Glued text={text} /></p>;
+export const Solved = ({ text }) => <p className="srn-solved-ln"><Txt text={text} /></p>;
 export function Lines({ items, name = 'שורה' }) {
   return (
     <ol className="qcir-lines">

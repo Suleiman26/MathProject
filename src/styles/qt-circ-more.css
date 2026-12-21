@@ -3,8 +3,6 @@
 @layer page {
   /* the "תרגול · תרגול נוסף" row: air between it and the chips / the card under it */
   html[data-page="circle"] #root .content.gk-host { margin-bottom: 10px; }
-  /* the open one of the two ("תרגול") filled like the page's own open tab (topic-fixes.css colours) */
-  html[data-page="circle"] #root .sub-tab-btn.gk-on { background: #0369a1; border-color: #0369a1; color: #fff; }
   html[data-page="circle"] #root .qcir :is(.srn-opt, .srn-fb, .srn-why, .stn-fb, .stn-warn, .srn-lesson) :is(.nw-m, .nw-v) { color: inherit !important; }
   html[data-page="circle"] #root .qcir-q { font-size: 1.08rem; font-weight: 600; color: var(--ink, #1c1b19); }
   html[data-page="circle"] #root .qcir-note { margin: -4px 0 12px; font-size: .95rem; font-weight: 600; color: var(--ink-2, #44423d); }
@@ -39,6 +37,13 @@
     html[data-page="circle"] #root .qcir .stn-in { height: 44px; }
   }
 
+  /* the narrowest phones (320): name, box and unit fit inside the step card */
+  @media (max-width: 350px) {
+    html[data-page="circle"] #root .qcir .stn-row:not(.stn-row--fr) { grid-template-columns: 76px 92px 28px; gap: 8px; }
+    html[data-page="circle"] #root .qcir .stn-row:has(.qcir-u) { grid-template-columns: 80px 1.2em 92px; gap: 6px; }
+    html[data-page="circle"] #root .qcir .stn-in:not(.stn-in--fr) { width: 92px; }
+  }
+
   /* cir-4-1-b: the students' solution, numbered lines */
   html[data-page="circle"] #root .qcir-lines { margin: 0 auto 14px; padding: 4px 14px; max-width: 420px; list-style: none; border-radius: 14px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); }
   html[data-page="circle"] #root .qcir-lines li { display: flex; align-items: center; gap: 14px; min-height: 44px; }
@@ -46,3 +51,7 @@
   html[data-page="circle"] #root .qcir-ln { flex: none; font-size: .92rem; font-weight: 700; color: var(--ink-2, #44423d); }
   html[data-page="circle"] #root .qcir-lm { flex: 1; text-align: center; font-size: 1.15rem; }
 }
+
+/* the open one of the two ("תרגול") filled like the page's own open tab. Outside the layer on purpose: the circle's
+   .sub-tab-btn colours in topic-fixes.css are in no layer, so a rule inside @layer page never wins over them */
+html[data-page="circle"] #root .sub-tab-btn.gk-on { background: #0369a1; border-color: #0369a1; color: #fff; }

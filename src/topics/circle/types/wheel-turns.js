@@ -79,5 +79,5 @@ const C = (it) => dec(3.14 * it.d);
 export const solved1 = (it) => `ההיקף הוא [[${C(it)}]] ס"מ, וזו הדרך בסיבוב אחד`;
 /* the calculation and its result as two pieces joined by a word: one piece would be too wide at 320 */
 export const solved2 = (it) => (it.kind === 'TURNS'
-  ? `[[${dec(it.dist)}]] מטר הם [[${dec(it.dist * 100)}]] ס"מ, ו-[[${dec(it.dist * 100)} : ${C(it)}]] הם [[${it.n}]] סיבובים`
+  ? `[[${dec(it.dist)}]] מטר הם [[${dec(it.dist * 100)}]] ס"מ. מחלקים בהיקף: [[${dec(it.dist * 100)} : ${C(it)}]], כלומר [[${it.n}]] סיבובים`
   : `[[${it.n} * ${C(it)}]] הם [[${dec(it.dist * 100)}]] ס"מ, כלומר [[${dec(it.dist)}]] מטר`);
