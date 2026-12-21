@@ -66,7 +66,7 @@ export const FIRST = [round(2, [
 export function why(c) {
   if (c.minus) return `לפני [[y]] יש ${c.minus === -1 ? 'מינוס' : `[[${c.minus}]]`}: אחרי שמעבירים את [[${c.move}]], מחלקים את כל האיברים ב-[[${c.minus}]]`;
   if (c.move && c.by) return `קודם מעבירים את [[${c.move}]] לאגף השני, והסימן שלו מתהפך. אחר כך מחלקים את כל האיברים ב-[[${c.by}]]`;
-  if (c.move) return `[[${c.move}]] עוד באותו אגף עם [[y]]: כשמעבירים אותו, הסימן שלו מתהפך`;
+  if (c.move) return `האיבר [[${c.move}]] עוד באותו אגף עם [[y]], וכשמעבירים אותו הסימן שלו מתהפך`;
   return `ליד [[y]] יש [[${c.by}]]: מחלקים ב-[[${c.by}]] את כל האיברים, גם את [[${c.x}]]`;
 }
 export const spec = (it) => ({ cards: it.cards, boxes: boxesOf(it.k), why });

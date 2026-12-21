@@ -46,10 +46,10 @@ export const makeDeck = (r = Math.random) => firstThen(FIRST, deckOf(make, r, 'w
 export function why(c, said) {
   const side = said === 'right' || said === 'left';
   if (c.inside) {
-    if (!side) return 'המספר נמצא בתוך הסוגריים: הוא מזיז לצדדים, ולא משנה את הגובה';
+    if (!side) return 'המספר נמצא בתוך הסוגריים, ולכן הוא מזיז לצדדים ולא משנה את הגובה';
     return `הנקודה הנמוכה נמצאת במקום שבו הסוגריים מתאפסים: [[x ${c.v[0] > 0 ? '-' : '+'} ${c.n} = 0]]`;
   }
-  if (side) return 'המספר נמצא מחוץ לריבוע: הוא משנה את הגובה, ולא מזיז לצדדים';
+  if (side) return 'המספר נמצא מחוץ לריבוע, ולכן הוא משנה את הגובה ולא מזיז לצדדים';
   return `הנקודה הנמוכה היא כש-[[x = 0]], ושם [[y = ${c.v[1]}]]`;
 }
 export const spec = (it) => ({ cards: it.cards, boxes: BOXES, why });

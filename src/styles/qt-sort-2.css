@@ -2,22 +2,35 @@
    pp-4-1-e, ix-3-2-e. Prefix qs2-; everything sits under .qs2 (the class of their StepRun), so no other sorting type changes. */
 @layer page {
   /* boxes with a name of two or three words: it wraps in its own column beside the cards (one under the other on a phone) */
-  .qs2-names .qso .is-rows .gk-bn-head > span:first-child { max-width: 4.6em; line-height: 1.25; text-align: start; }
+  .qs2-names .qso .is-rows .gk-bn-head > span:first-child { max-width: 64px; line-height: 1.25; text-align: start; }
   .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 76px; }
 
   /* ix-3-2-e: a pair of parabolas on one card */
   .qs2 .qso-txt:has(.qs2-line) { display: grid; gap: 2px; justify-items: center; direction: ltr; font-size: 1rem; }
   .qs2 .qs2-line { display: block; white-space: nowrap; }
 
+  /* pp-2-2-e: formulas with brackets in four boxes, two by two */
+  .qs2-tight .qso .is-grid .gk-bn-bins .gk-bn-card { padding-inline: 4px; }
+
+  /* lf-5-1-e: an order in one row. The ✕ between two places sits on their seam and takes no column of its own (in the shared
+     grid of four it pushed the 4th place to a second line); both of its places turn red */
+  .qs2 .qso .is-row .gk-bn-bins { display: flex; }
+  .qs2 .qso .is-row .gk-bn-bins > .gk-bn-zone { flex: 1 1 0; min-width: 0; }
+  .qs2 .qso .is-row .gk-bn-seam { flex: 0 0 24px; margin-inline: -15px; align-self: center; }
+  .qs2 .qso .is-row .gk-bn-zone:has(+ .gk-bn-seam) { box-shadow: inset 0 0 0 2px var(--bad-500); background: var(--bad-50); }
+
   /* lf-5-1-e: the segments */
   .qs2-graph { max-width: 380px; margin: 0 auto 10px; }
   .qs2-graph svg { display: block; width: 100%; height: auto; }
 
   @media (max-width: 359.98px) {
-    .qs2 .qso .gk-bn-card { padding-inline: 4px; }
+    .qs2 .qso .gk-bn-tray .gk-bn-card { padding-inline: 4px; }
+    .qs2-names .qso .gk-bn-bins .gk-bn-card { padding-inline: 7px; }
     .qs2-names .qso .is-rows .gk-bn-head { padding-inline: 8px; }
-    .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 66px; }
-    .qs2-names .qso .is-rows .gk-bn-head > span:first-child { font-size: .92rem; }
+    .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 68px; }
+    .qs2-names .qso .is-rows .gk-bn-head > span:first-child { max-width: 60px; font-size: .92rem; }
+    .qs2-tight .qso .is-grid .gk-bn-zone:not(.gk-bn-tray) { padding-inline: 3px; }
+    .qs2-tight .qso .is-grid .gk-bn-bins .gk-bn-card { padding-inline: 1px; font-size: .92rem; }
     .qs2-graph { max-width: 250px; }
   }
   @media (min-width: 560px) {

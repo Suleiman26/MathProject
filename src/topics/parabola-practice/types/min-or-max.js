@@ -61,6 +61,6 @@ export const makeDeck = (r = Math.random) => firstThen(FIRST, deckOf(make, r, 'm
 export function why(c) {
   const vertex = c.form.startsWith('sq'), where = vertex ? 'הסוגריים' : '[[x^2]]';
   const sign = Math.abs(c.a) === 1 ? `לפני ${where} ${c.a > 0 ? 'אין' : 'יש'} מינוס` : `המקדם של [[x^2]] הוא [[${c.a}]], ${c.a > 0 ? 'חיובי' : 'שלילי'}`;
-  return `${sign}: הפרבולה פתוחה ${c.a > 0 ? 'למעלה, ולכן יש לה נקודה נמוכה ביותר' : 'למטה, ולכן יש לה נקודה גבוהה ביותר'}`;
+  return `${sign}. הפרבולה פתוחה ${c.a > 0 ? 'למעלה, ולכן יש לה נקודה נמוכה ביותר' : 'למטה, ולכן יש לה נקודה גבוהה ביותר'}`;
 }
 export const spec = (it) => ({ cards: it.cards, boxes: BOXES, why, layout: 'rows' });

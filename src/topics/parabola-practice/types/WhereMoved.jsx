@@ -12,7 +12,7 @@ export default function WhereMoved() {
   return (
     <PPRun
       makeDeck={makeDeck}
-      cls="qs2"
+      cls="qs2 qs2-tight"
       view={(it) => ({ title: TEXT.title, steps: [sortStep({ label: TEXT.label, ask: TEXT.ask, ...spec(it) })], lesson: TEXT.lesson })}
     />
   );
