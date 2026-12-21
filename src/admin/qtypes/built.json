@@ -3127,6 +3127,76 @@
       ],
       "level": "medium",
       "ref": "src/topics/circle/types/ChordDist.jsx, chord-dist.js"
+    },
+    {
+      "id": "ix-1-1-g",
+      "date": "2026-12-21",
+      "tab": "1. ישר–ישר › תרגול נוסף › מתי הישרים לא נפגשים?",
+      "href": "/topics/intersection?ch=1.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%99%D7%A9%D7%A8&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-1-1-g",
+      "type": "השיפוע שמונע פגישה",
+      "desc": "ישר אחד נתון (לפעמים צריך קודם לבודד את y), ובשני חסר השיפוע. מקלידים את ה-m שבשבילו אין נקודת חיתוך, ואז את נקודת החיתוך ל-m אחר.",
+      "answer": [
+        "type-number",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/NoMeet.jsx, no-meet.js"
+    },
+    {
+      "id": "ix-1-1-b",
+      "date": "2026-12-21",
+      "tab": "1. ישר–ישר › תרגול נוסף › שתי חבילות גלישה",
+      "href": "/topics/intersection?ch=1.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%99%D7%A9%D7%A8&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-1-1-b",
+      "type": "שתי חבילות גלישה",
+      "desc": "שני מחירונים (גלישה, חדר כושר או השכרת אופניים). מקלידים מתי המחירים שווים וכמה משלמים אז, ובוחרים מתי אחת האפשרויות זולה יותר.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/TwoPlans.jsx, two-plans.js"
+    },
+    {
+      "id": "ix-1-1-c",
+      "date": "2026-12-21",
+      "tab": "1. ישר–ישר › תרגול נוסף › נקודה עם שברים",
+      "href": "/topics/intersection?ch=1.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%99%D7%A9%D7%A8&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-1-1-c",
+      "type": "נקודת חיתוך עם שברים",
+      "desc": "שני ישרים שנפגשים בין קווי הרשת. פותרים את המשוואה בכלי \"אותה פעולה בשני האגפים\", מקלידים את y כשבר, ובסוף רואים את הנקודה בגרף.",
+      "answer": [
+        "eqbox",
+        "type-fraction"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/FracPoint.jsx, frac-point.js"
+    },
+    {
+      "id": "ix-2-1-a",
+      "date": "2026-12-21",
+      "tab": "2. ישר–פרבולה › תרגול נוסף › כמה נקודות משותפות?",
+      "href": "/topics/intersection?ch=2.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-2-1-a",
+      "type": "משיק נטוי ואין חיתוך",
+      "desc": "פרבולה וישר נטוי. מקלידים את המשוואה המסודרת ואת Δ, מחליטים אם יש שתי נקודות, נקודה אחת או אין נקודות, ומוצאים אותן. שום דבר לא מגלה מראש כמה יש.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/HowManyCommon.jsx, how-many-common.js"
+    },
+    {
+      "id": "ix-3-2-a",
+      "date": "2026-12-21",
+      "tab": "3. פרבולה–פרבולה › תרגול נוסף › מי מעל מי?",
+      "href": "/topics/intersection?ch=3.%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-3-2-a",
+      "type": "איפה אחת מעל השנייה?",
+      "desc": "שתי פרבולות. מקלידים איפה הן נפגשות ואת שני הערכים בנקודת בדיקה ביניהן, ובוחרים את כל התחום שבו אחת מעל השנייה. בסוף הגרף עם התחום הצבוע.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/WhoAbove.jsx, who-above.js"
     }
   ]
 }
