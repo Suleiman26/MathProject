@@ -1,0 +1,5 @@
+/* "סוגריים בריבוע" (qtypes qs-3-1-b): src/topics/quadratic-solver/types/SquareBracket.jsx. Prefix q31b-. The row's name is
+   the bracket ("x − 1 ="), wider than "x =". Quadratic-solver page only. */
+@layer page {
+  html[data-page="quadratic-solver"] #root .qsk.q31b .stn-row { grid-template-columns: 4em 112px 0; }
+}

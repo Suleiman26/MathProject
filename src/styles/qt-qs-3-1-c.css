@@ -1,0 +1,6 @@
+/* "סיפור קצר" (qtypes qs-3-1-c): src/topics/quadratic-solver/types/ShortStory.jsx. Prefix q31c-. The answer's unit
+   ("מטרים") needs a column of its own beside the box. Quadratic-solver page only. */
+@layer page {
+  html[data-page="quadratic-solver"] #root .qsk.q31c .stn-row { grid-template-columns: 3em 112px minmax(0, 3.6em); }
+  html[data-page="quadratic-solver"] #root .qsk.q31c .stn-row:has(.stn-unit:empty) { grid-template-columns: 3em 112px 0; }
+}

@@ -1,0 +1,6 @@
+/* "משולש ויתר" (qtypes qs-6-1-a): src/topics/quadratic-solver/types/RightTriangle.jsx. Prefix q61a-. Row names up to
+   "הניצב הארוך" and a unit beside each box. Quadratic-solver page only. */
+@layer page {
+  html[data-page="quadratic-solver"] #root .q61a .stn-row { grid-template-columns: minmax(1.4em, max-content) 112px max-content; }
+  html[data-page="quadratic-solver"] #root .q61a .stn-rows { justify-items: end; }
+}

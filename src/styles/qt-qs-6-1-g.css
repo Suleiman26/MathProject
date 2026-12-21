@@ -1,0 +1,16 @@
+/* "מסגרת ושביל" (qtypes qs-6-1-g): src/topics/quadratic-solver/types/FramePath.jsx, picture FramePic.jsx. Prefix q61g-.
+   Quadratic-solver page only. */
+@layer page {
+  html[data-page="quadratic-solver"] #root .q61g .q61g-pic { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto 4px; }
+  html[data-page="quadratic-solver"] #root .q61g .q61g-strip { fill: var(--a-200, #99f6e4); stroke: var(--a-700, #0f766e); stroke-width: 2; }
+  html[data-page="quadratic-solver"] #root .q61g .q61g-in { fill: #fff; stroke: var(--a-700, #0f766e); stroke-width: 2; }
+  html[data-page="quadratic-solver"] #root .q61g .q61g-in.is-garden { fill: var(--ok-50, #f0fdf4); }
+  html[data-page="quadratic-solver"] #root .q61g .q61g-wall { fill: var(--ink-2, #44423d); }
+  html[data-page="quadratic-solver"] #root .q61g .q61g-pic text { text-anchor: middle; dominant-baseline: central; font-family: var(--font); font-weight: 700; }
+  html[data-page="quadratic-solver"] #root .q61g .q61g-wt { fill: #fff; font-size: 14px; }
+  html[data-page="quadratic-solver"] #root .q61g .q61g-n { fill: var(--ink, #1c1b19); font-size: 18px; }
+  html[data-page="quadratic-solver"] #root .q61g .q61g-x { fill: var(--a-900, #134e4a); font-size: 18px; font-style: italic; }
+  html[data-page="quadratic-solver"] #root .q61g .stn-row { grid-template-columns: minmax(1.4em, max-content) 112px max-content; }
+  html[data-page="quadratic-solver"] #root .q61g .stn-rows { justify-items: end; }
+  html[data-page="quadratic-solver"] #root .q61g .stn-name { direction: ltr; }
+}

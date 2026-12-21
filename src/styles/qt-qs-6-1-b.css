@@ -1,0 +1,8 @@
+/* "קודם המשוואה" (qtypes qs-6-1-b): src/topics/quadratic-solver/types/FirstEquation.jsx. Prefix q61b-. The four equations
+   side by side in pairs on a wide screen, one under the other on a phone. Quadratic-solver page only. */
+@layer page {
+  @media (min-width: 640px) {
+    html[data-page="quadratic-solver"] #root .q61b .srn-step .srn-opts.is-many:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    html[data-page="quadratic-solver"] #root .q61b .srn-step .srn-opts.is-many:has(> :nth-child(4)) .srn-opt { text-align: center; }
+  }
+}
