@@ -39,7 +39,7 @@
   /* 3 boxes, one under the other: the title at the side */
   .qso .is-rows .gk-bn-bins { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { display: flex; flex-wrap: wrap; justify-content: flex-start; margin-inline-start: 64px; }
-  .qso .is-rows .gk-bn-slot { flex: 1 1 44px; }
+  .qso .is-rows .gk-bn-slot { flex: 1 1 28px; }   /* fits beside two short cards; the whole box takes the tap */
 
   /* 2 boxes side by side, 4 boxes two by two: the title on top */
   .qso :is(.is-cols, .is-grid) .gk-bn-bins { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

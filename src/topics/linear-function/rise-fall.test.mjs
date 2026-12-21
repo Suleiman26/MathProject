@@ -19,8 +19,11 @@ test('3000 rounds: boxes from the shown text, reasons, shortcuts', () => {
     rules: {
       'first sign': (t) => (/x/.test(t) ? (/^y = -/.test(t) ? 'down' : 'up') : 'flat'),
       'any minus': (t) => (/x/.test(t) ? (/-/.test(t) ? 'down' : 'up') : 'flat'),
+      'middle sign': (t) => (/x/.test(t) ? (/ - /.test(t) ? 'down' : 'up') : 'flat'),
+      'free number, other sign': (t) => { const b = /^y = (-?)\d+ [+-]/.exec(t) || /x ([+-]) /.exec(t); return !/x/.test(t) ? 'flat' : !b ? null : b[1] === '-' ? 'up' : 'down'; },
       'always up': () => 'up',
     },
+    max: 0.8,   // each trick fails on at least one card of every dealt round (round: 0)
   });
   assert.ok(out.empty > 0.03);
 });

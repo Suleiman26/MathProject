@@ -16,6 +16,7 @@ export function lint(text, { fb = false } = {}) {
   assert.ok(!/(^|[^\d.])-?1[xπ](?![a-z])/.test(s), `1x ${at}`);
   assert.ok(!/\]\]\./.test(s), `full stop after maths ${at}`);
   assert.ok(!/\]\]\s*\[\[/.test(s), `two maths pieces side by side ${at}`);
+  assert.ok(!/[ובלמ]-\[\[-/.test(s), `a Hebrew dash touches a minus ${at}`);
   assert.ok(!/\d\.\d{3,}/.test(s), `raw float ${at}`);
   assert.ok(!/\+ -|- -/.test(s), `two signs ${at}`);
   assert.ok(!/[\^*]/.test(s.replace(/\[\[.*?\]\]/g, '')), `^ or * outside maths ${at}`);
