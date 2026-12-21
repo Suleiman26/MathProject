@@ -152,7 +152,7 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
   useEffect(() => {
     const el = layout && lift && root.current && root.current.querySelector(`[data-card="${lift}"]`);
     if (!el || typeof IntersectionObserver === 'undefined') { setPinned(false); return undefined; }
-    const io = new IntersectionObserver(([e]) => setPinned(e.intersectionRatio < 0.6), { rootMargin: '-60px 0px 0px 0px', threshold: [0, 0.6, 1] });
+    const io = new IntersectionObserver(([e]) => setPinned(e.intersectionRatio < 0.6 && e.boundingClientRect.top < 60), { rootMargin: '-60px 0px 0px 0px', threshold: [0, 0.6, 1] });
     io.observe(el);
     return () => io.disconnect();
   }, [lift, layout, place]);
