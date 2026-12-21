@@ -8,6 +8,8 @@
    ("parabola lessons"). */
 import React from 'react';
 import { Root } from '@/components/Root';
+import { MorePanel, MORE_LABEL } from '@/components/geo/GeoHost';
+import { FULL_MORE } from './more';
 
 /* ── small pieces ─────────────────────────────────────────────────────────── */
 const L = ({ children }) => <bdi className="pp-ltr" dir="ltr">{children}</bdi>;
@@ -152,12 +154,15 @@ function Teach({ l, explain }) {
    explanation and practice; at the end of the explanation a pointer to the practice; the practice is what exists now").
    Tabs look like the other sub-chapter tabs (.sub-tabs.sc-tabs); &sub=הסבר / &sub=תרגול open each (TopicView clicks
    the .sub-tab with that text). His practice is the rest of the card, right after this block: while the explanation
-   is open it is only hidden (CSS ".pp-split[data-tab=explain] ~ *"), so a half-done investigation keeps its answers. */
+   is open it is only hidden (CSS ".pp-split[data-tab=explain] ~ *"), so a half-done investigation keeps its answers.
+   A third tab "תרגול נוסף" (qtypes pp-11-1-*, 2026-12-21) shows FULL_MORE of ./more.jsx; his practice is hidden the same way. */
 const SPLIT = [{ k: 'explain', t: 'הסבר' }, { k: 'practice', t: 'תרגול' }];
+const SPLIT_MORE = [...SPLIT, { k: 'more', t: MORE_LABEL }];
 function Split({ id, l, explain }) {
   const key = 'mp-pp-tab-' + id;
   const [tab, setTab] = React.useState(() => { try { return localStorage.getItem(key) === 'practice' ? 'practice' : 'explain'; } catch (e) { return 'explain'; } });
   const top = React.useRef(null);
+  const tabs = id === 'full' && FULL_MORE.length ? SPLIT_MORE : SPLIT;
   const go = (k, scroll) => {
     setTab(k);
     try { localStorage.setItem(key, k); } catch (e) {}
@@ -166,7 +171,7 @@ function Split({ id, l, explain }) {
   return (
     <div className="pp-learn pp-split" data-tab={tab} ref={top}>
       <div className="sub-tabs sc-tabs" role="tablist" aria-label="תת-פרקים">
-        {SPLIT.map((s) => (
+        {tabs.map((s) => (
           <button key={s.k} type="button" role="tab" aria-selected={tab === s.k} className={`sub-tab ${tab === s.k ? 'active' : ''}`} onClick={() => go(s.k, false)}>{s.t}</button>
         ))}
       </div>
@@ -176,6 +181,7 @@ function Split({ id, l, explain }) {
           <div className="sc-next"><button type="button" className="sc-next-btn" onClick={() => go('practice', true)}>לתרגול ←</button></div>
         </div>
       )}
+      {tab === 'more' && <MorePanel list={FULL_MORE} />}
     </div>
   );
 }

@@ -2268,8 +2268,8 @@ html[data-page="parabola-practice"] #root .pp-ring { transform-box: fill-box; tr
 @media (prefers-reduced-motion: reduce) { html[data-page="parabola-practice"] #root .pp-ring { animation: none; } }
 /* board #145: the climber and the slider stand on the curve with a soft contact shadow of their own */
 html[data-page="parabola-practice"] #root .pp-fig { filter: drop-shadow(0 1.5px 1.5px rgb(30 27 75 / .22)); }
-/* board #146: chapter 11 in two sub-chapters; his practice (the rest of the card) waits while the explanation is open */
-html[data-page="parabola-practice"] #root .pp-split[data-tab="explain"] ~ * { display: none !important; }
+/* board #146: chapter 11 in two sub-chapters; his practice (the rest of the card) waits while the explanation (or "תרגול נוסף") is open */
+html[data-page="parabola-practice"] #root .pp-split:is([data-tab="explain"], [data-tab="more"]) ~ * { display: none !important; }
 html[data-page="parabola-practice"] #root .pp-split .sc-tabs { margin-bottom: 18px; }
 html[data-page="parabola-practice"] #root .pp-split[data-tab="practice"] .sc-tabs { margin-bottom: 4px; }
 html[data-page="parabola-practice"] #root .pp-split { scroll-margin-top: 80px; }

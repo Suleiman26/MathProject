@@ -29,20 +29,36 @@ export const PP_MORE = {
     { id: 'pp-5-1-a', label: 'קודקוד שאינו שלם', Comp: lazyType(() => import('./types/HalfVertex.jsx')) },
     { id: 'pp-5-1-c', label: 'מצאו את b', Comp: lazyType(() => import('./types/FindB.jsx')) },
   ],
+  // batch 5 (plan-parabola-practice-5.md): chapters 6 and 8 get their row by their key alone
+  'שרטוט חופשי': [
+    { id: 'pp-6-1-a', label: 'איזו סקיצה?', Comp: lazyType(() => import('./types/WhichSketch.jsx')) },
+  ],
   // batch 3 (plan-parabola-practice-3.md): chapters 7, 9, 10, keys = SECTION_NAMES letter for letter (Latin y, slashes)
   'חיתוך ציר y': [
     { id: 'pp-7-1-c', label: 'מה היה בהתחלה?', Comp: lazyType(() => import('./types/StartValue.jsx')) },
     { id: 'pp-7-1-b', label: 'מצאו את b ואת c', Comp: lazyType(() => import('./types/FindBC.jsx')) },
   ],
+  'שורשים': [
+    { id: 'pp-8-1-c', label: 'איזה זמן מתאים?', Comp: lazyType(() => import('./types/BallTime.jsx')) },
+  ],
   'עלייה/ירידה': [
     { id: 'pp-9-1-g', label: 'עולה או יורדת כאן?', Comp: lazyType(() => import('./types/RiseHere.jsx')) },
     { id: 'pp-9-1-a', label: 'בלי גרף', Comp: lazyType(() => import('./types/MonoNoGraph.jsx')) },
+    { id: 'pp-9-1-b', label: 'עד איזה מחיר?', Comp: lazyType(() => import('./types/BestPrice.jsx')) },
   ],
   'חיוביות/שליליות': [
     { id: 'pp-10-1-c', label: 'חיובי או שלילי כאן?', Comp: lazyType(() => import('./types/SignHere.jsx')) },
     { id: 'pp-10-1-a', label: 'בלי שורשים', Comp: lazyType(() => import('./types/NoRoots.jsx')) },
   ],
 };
+
+/* batch 5: chapter 11 "חקירה מלאה" already has its own row "הסבר | תרגול" (Split in ./lessons.jsx), so it is NOT a PP_MORE key
+   (GeoHost would add a second "תרגול"): Split adds a third tab "תרגול נוסף" with this list. */
+export const FULL_MORE = [
+  { id: 'pp-11-1-b', label: 'מהסיכום לפונקציה', Comp: lazyType(() => import('./types/FromSummary.jsx')) },
+  { id: 'pp-11-1-c', label: 'גשר בצורת קשת', Comp: lazyType(() => import('./types/ArchBridge.jsx')) },
+  { id: 'pp-11-1-a', label: 'לא תמיד יש שורשים', Comp: lazyType(() => import('./types/NotAlwaysRoots.jsx')) },
+];
 
 export const SHIFTS_MORE = [
   { id: 'pp-2-1-b', label: 'כמה פעמים פוגשת?', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/MeetAxis.jsx')) },
