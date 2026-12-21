@@ -53,3 +53,14 @@
   @media (min-width: 640px) { html[data-page="inequalities"] #root .iqk:not(.iqk-ends) .stn-row { grid-template-columns: auto 112px; } }
   @media (prefers-reduced-motion: reduce) { html[data-page="inequalities"] #root .iqk-chip { transition: none; } }
 }
+
+/* the number line types (SayOnLine, TwoParts, AndOr, FlipOrder; the line itself: qt-line.css) */
+@layer page {
+  html[data-page="inequalities"] #root :is(.iql-say, .iql-or, .iql-two, .iql-do) { line-height: 1.45; }
+  html[data-page="inequalities"] #root .iqk-given:is(.iql-say, .iql-or, .iql-two) { margin-bottom: 8px; }
+  html[data-page="inequalities"] #root .iql-say { font-size: 1.18rem; }
+  html[data-page="inequalities"] #root :is(.iql-or, .iql-two) p { margin: 0; direction: ltr; }
+  html[data-page="inequalities"] #root .iql-orword { display: block; font-size: 1.05rem; line-height: 1.2; color: var(--ink-2); }
+  html[data-page="inequalities"] #root .iqk-given p { margin: 0; }
+  html[data-page="inequalities"] #root .iql-do { font-size: 1.1rem; font-weight: 600; color: var(--ink-2); }
+}

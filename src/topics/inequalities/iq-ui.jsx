@@ -5,7 +5,8 @@
    SegLine   a segment between two numbers in the look of Sulaiman's small ray drawing (IqMiniLine, ./Topic.jsx): 300 wide,
              circles r 9, every whole number from lo − 1 to hi + 1. His NumberLineStatic is 640 wide for −15…15, so on a phone
              a full and an empty circle look the same. (IqMiniLine itself is imported only by WhatsWrong.jsx: no import circle.)
-   PickMany  a StepRun 'own' step: number chips to mark, one "בדיקה". { label, ask, items: [number], check(marked) →
+   PickMany  a StepRun 'own' step: number chips to mark, one "בדיקה". { label, ask, items: [number] or [{ key: number, text }]
+             (then check gets the keys), none = its own yellow note, check(marked) →
              { ok: true } | { msg, bad? }, solved, onEnd }. One .step-card with a FIXED .step-label (names every stats row).
              Nothing marked → a yellow note (not a try, not counted). Wrong → ONE new small "fb err" (one stats row per
              check), the chip it talks about outlined (bad). Right → the chips go, `solved` is drawn, the card turns "done",
@@ -53,7 +54,7 @@ export function SegLine({ lo, hi, cl, ch }) {
 
 export const NONE_MARKED = 'סמנו לפחות מספר אחד';
 
-export function PickMany({ label, ask, items, check, solved, onEnd }) {
+export function PickMany({ label, ask, items, check, solved, none = NONE_MARKED, onEnd }) {
   const [on, setOn] = useState([]);
   const [msg, setMsg] = useState(null);          // { kind: 'err' | 'warn', text, bad, seq }
   const [tries, setTries] = useState(0);
@@ -97,7 +98,7 @@ export function PickMany({ label, ask, items, check, solved, onEnd }) {
     if (status !== 'open') return;
     const g = again.current;
     if (g && now() - g.at < AGAIN_MS && g.v === live.current) return;
-    if (!on.length) { say({ kind: 'warn', text: NONE_MARKED }); return; }
+    if (!on.length) { say({ kind: 'warn', text: none }); return; }
     const r = check([...on].sort((p, q) => p - q));
     if (r.ok) { end('done'); return; }
     again.current = { at: now(), v: live.current };
@@ -118,9 +119,9 @@ export function PickMany({ label, ask, items, check, solved, onEnd }) {
         <div className="stn-ask" ref={askRef}>
           <p className="srn-ask"><Glued text={ask} /></p>
           <div className="iqk-chips" dir="ltr" role="group" aria-label={label}>
-            {items.map((v) => (
+            {items.map((q) => (typeof q === 'number' ? { key: q, text: `[[${num(q)}]]` } : q)).map(({ key: v, text }) => (
               <button key={v} type="button" aria-pressed={on.includes(v)} onClick={() => toggle(v)}
-                className={`iqk-chip${on.includes(v) ? ' is-on' : ''}${msg && msg.bad === v ? ' is-bad' : ''}`}><Glued text={`[[${num(v)}]]`} /></button>
+                className={`iqk-chip${on.includes(v) ? ' is-on' : ''}${msg && msg.bad === v ? ' is-bad' : ''}`}><Glued text={text} /></button>
             ))}
           </div>
           <div className={`stn-go${tries >= 3 ? ' has-show' : ''}`}>
