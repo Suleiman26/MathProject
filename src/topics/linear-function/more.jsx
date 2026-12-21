@@ -45,6 +45,7 @@ export const LF_MORE = {
     { id: 'lf-5-1-a', label: 'אופקי ואנכי', Comp: inNw(lazyType(() => import('./FlatSteep'))) },
     { id: 'lf-5-1-c', label: 'מצאו את השיעור החסר', Comp: inNw(lazyType(() => import('./MissingCoord'))) },
     { id: 'lf-5-1-g', label: 'איזו רמפה תלולה יותר?', Comp: inNw(lazyType(() => import('./Ramps'))) },
+    { id: 'lf-5-1-e', label: 'מהקטן לגדול', Comp: inNw(lazyType(() => import('./SlopeOrder'))) },
   ],
   6: [
     { id: 'lf-6-2-b', label: 'הנקודה על הישר?', Comp: inNw(lazyType(() => import('./PointOnLine'))) },
@@ -58,6 +59,7 @@ export const LF_MORE = {
     { id: 'lf-7-1-c', label: 'אותו ישר בתחפושת', Comp: inNw(lazyType(() => import('./SameLine'))) },
     { id: 'lf-7-1-a', label: 'שיפוע שהוא שבר', Comp: inNw(lazyType(() => import('./FracSlope'))) },
     { id: 'lf-7-1-d', label: 'הישר לא זז', Comp: inNw(lazyType(() => import('./StillLine'))) },
+    { id: 'lf-7-1-e', label: 'ממיינים לפי שיפוע', Comp: inNw(lazyType(() => import('./BySlope'))) },
   ],
   8: [
     { id: 'lf-8-1-b', label: 'מקביל דרך נקודה', Comp: inNw(lazyType(() => import('./Parallel'))) },
@@ -66,6 +68,7 @@ export const LF_MORE = {
   9: [
     { id: 'lf-9-1-b', label: 'על ישר אחד?', Comp: inNw(lazyType(() => import('./Collinear'))) },
     { id: 'lf-9-1-g', label: 'המשיכו את הישר', Comp: inNw(lazyType(() => import('./ExtendLine'))) },
+    { id: 'lf-9-1-f', label: 'זוג אחר', Comp: inNw(lazyType(() => import('./OtherPair'))) },
   ],
 };
 

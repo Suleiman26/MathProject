@@ -24,6 +24,7 @@ export const PP_MORE = {
   ],
   'קודקוד מגרף': [
     { id: 'pp-4-1-b', label: 'הערך הקטן ביותר', Comp: lazyType(() => import('./types/MinValue.jsx')) },
+    { id: 'pp-4-1-e', label: 'איזה ערך יש לה?', Comp: lazyType(() => import('./types/MinOrMax.jsx')) },
   ],
   'קודקוד ממשוואה': [
     // batch 4 (plan-parabola-practice-4.md)
@@ -69,6 +70,7 @@ export const SHIFTS_MORE = [
   { id: 'pp-2-2-b', label: 'הנקודה הנמוכה', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/LowPoint.jsx')) },
   // batch 4 (plan-parabola-practice-4.md): groups stay in the order אנכית → אופקית → משולבת
   { id: 'pp-2-2-c', label: 'שתי תשובות', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/TwoAnswers.jsx')) },
+  { id: 'pp-2-2-e', label: 'לאן היא זזה?', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/WhereMoved.jsx')) },
   { id: 'pp-2-3-a', label: 'פותחים את הסוגריים', group: 'הזזה משולבת', Comp: lazyType(() => import('./types/OpenBrackets.jsx')) },
   { id: 'pp-2-3-g', label: 'מנהרה ומזרקה', group: 'הזזה משולבת', Comp: lazyType(() => import('./types/HighPoint.jsx')) },
 ];
