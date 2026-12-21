@@ -1,0 +1,25 @@
+/* Quadratic-function "תרגול נוסף", batch 5 (qtypes pp-9-1-b, pp-8-1-c, pp-11-1-a/b/c, pp-6-1-a). Prefix pp5-.
+   Parabola page only; the frame is qt-st-run.css + qt-pp-kit.css. */
+@layer page {
+  /* the card's formula on a line of its own */
+  html[data-page="parabola-practice"] #root .pp5-f { margin: 0 0 14px; padding: 10px 8px; border-radius: 12px; background: var(--a-50, #fff7ed); text-align: center; font-size: clamp(1.08rem, 5vw, 1.3rem); font-weight: 700; color: var(--ink, #1c1b19); }
+  /* pp-11-1-b: the summary of the investigation */
+  html[data-page="parabola-practice"] #root .pp5-sum { margin: 0 0 14px; border: 1px solid var(--line, #e7e5e0); border-radius: 12px; background: #fff; overflow: hidden; }
+  html[data-page="parabola-practice"] #root .pp5-sum > div { display: grid; grid-template-columns: 96px 1fr; }
+  html[data-page="parabola-practice"] #root .pp5-sum > div + div { border-top: 1px solid var(--line, #e7e5e0); }
+  html[data-page="parabola-practice"] #root .pp5-sum dt { padding: 10px 12px; background: var(--surface-2, #f7f6f3); font-weight: 700; color: var(--ink-2, #44423d); }
+  html[data-page="parabola-practice"] #root .pp5-sum dd { margin: 0; padding: 10px 14px; font-size: 1.1rem; font-weight: 700; color: var(--ink, #1c1b19); }
+  /* pp-6-1-a: the two facts, the four sketches */
+  html[data-page="parabola-practice"] #root .pp5-facts { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  html[data-page="parabola-practice"] #root .pp5-facts li { padding: 10px 14px; border-radius: 12px; background: var(--a-50, #fff7ed); font-size: 1.08rem; font-weight: 700; color: var(--ink, #1c1b19); }
+  @media (min-width: 640px) { html[data-page="parabola-practice"] #root .pp5-facts { grid-template-columns: 1fr 1fr; } }
+  html[data-page="parabola-practice"] #root .pp5-sks { max-width: 380px; gap: 10px; }
+  html[data-page="parabola-practice"] #root .pp5-skb { display: block; padding: 6px; aspect-ratio: 1; background: #fff; }
+  html[data-page="parabola-practice"] #root .pp5-sk { display: block; width: 100%; height: 100%; overflow: visible; }
+  html[data-page="parabola-practice"] #root .pp5-ax { fill: none; stroke: var(--ink-3, #78716c); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  html[data-page="parabola-practice"] #root .pp5-axt { font: italic 700 11px/1 Georgia, "Times New Roman", serif; fill: var(--ink-2, #44423d); }
+  html[data-page="parabola-practice"] #root .pp5-cv { fill: none; stroke: var(--a-600, #ea580c); stroke-width: 3; stroke-linecap: round; }
+  html[data-page="parabola-practice"] #root .pp5-dot { fill: var(--ink, #1c1b19); stroke: #fff; stroke-width: 1.2; }
+  html[data-page="parabola-practice"] #root .pp5-skb.correct { background: var(--ok-50, #f0fdf4); border: 2px solid var(--ok-500, #22c55e); }
+  html[data-page="parabola-practice"] #root .pp5-skb.wrong { background: var(--bad-50, #fef2f2); border: 2px solid var(--bad-500, #ef4444); }
+}

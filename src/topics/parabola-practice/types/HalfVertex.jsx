@@ -8,8 +8,8 @@ import React, { useEffect, useRef } from 'react';
 import { PPRun, Glued } from './pp-ui';
 import { makeDeck, TEXT, rows1, rows2, head, check1, check2, solved1, solved2 } from './half-vertex';
 
-/** every number box inside `el`, now and later, asks the keypad for a "/" key */
-function useSlashKey(ref) {
+/** every number box inside `el`, now and later, asks the keypad for a "/" key (also used by NotAlwaysRoots.jsx) */
+export function useSlashKey(ref) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
