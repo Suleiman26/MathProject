@@ -42,7 +42,10 @@ test('kinds 45/20/35; shortcuts', () => {
   near(share((it) => it.up), 0.5);
   for (let i = 0; i < 4; i++) near(share((it) => it.opts4[i].key === it.right4), 0.25);
   const four = (it) => Math.abs(it.a) === 4;
-  const bySize = share((it) => (four(it) ? it.kind === 'H' : it.kind === 'N')); assert.ok(bySize <= 0.6);
+  const bySize = share((it) => (four(it) ? it.kind === 'H' : it.kind === 'N')); assert.ok(bySize <= 0.5);
+  const best = (f) => { const m = {}; for (const c of cards) { const k = f(c); m[k] = m[k] || {}; m[k][c.kind] = (m[k][c.kind] || 0) + 1; } return Object.values(m).reduce((s, x) => s + Math.max(...Object.values(x)), 0) / N; };
+  const surface = { 'c odd': (c) => c.c % 2 === 0, 'sign of a': (c) => c.up, '|b| > 8': (c) => Math.abs(c.b) > 8, '|c| > 20': (c) => Math.abs(c.c) > 20, '|c| < 10': (c) => Math.abs(c.c) < 10 };
+  for (const [name, f] of Object.entries(surface)) assert.ok(best(f) <= 0.56, `${name}: ${best(f)}`);
   const H = cards.filter((c) => c.kind === 'H');
   console.log('  11-1-a: "never" on step 1', share((it) => it.kind === 'N').toFixed(3), '| step 1 by the size of a', bySize.toFixed(3), '| step 4 "outside"', share((it) => it.up, H).toFixed(3));
 });

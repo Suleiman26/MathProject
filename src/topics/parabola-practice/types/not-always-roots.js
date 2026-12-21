@@ -1,7 +1,8 @@
 /* "לא תמיד יש שורשים" (qtypes pp-11-1-a, his "חקירה בלי שורשים"), chapter "11. חקירה מלאה" (plan-parabola-practice-5.md +
    Fable review 1221-b). A whole investigation from the formula only. Kinds:
    N 45% no roots: vertex (h, k), h ∈ ±{1…4}, k ∈ 1…6 with the sign of a, k ≠ ±h, |c| ≤ 40; O 20% one root: k = 0;
-     both: a = ±4 on half of them, else ±1, ±2 (with ±1, ±2 only, "4 → two roots, else none" won step 1 on 80%);
+     both: a = ±4 on 3 of 4, else ±1, ±2 (else "4 → two roots" alone wins step 1; Fable result review 1221-c); with a = ±4
+     k is mostly odd, since c is always odd on H ("c odd → two roots");
    H 35% half roots: a = ±4, roots p/2 < q/2 with p, q odd, |p|, |q| ≤ 7, p + q ≠ 0 divisible by 4 (h, k whole).
    Steps: how many roots (Δ) → H only: the roots → the vertex → the sign (N / O: the 2×2 options of ./no-roots.js;
    H: all the x where it is positive, between / outside × the right / the opposite signs) → rising and falling.
@@ -50,10 +51,10 @@ export function make(r = Math.random, key = 'i1') {
     const [p, q] = pick(r, PAIRS), a = pick(r, [4, -4]);
     return card(key, kind, a, (p + q) / 4, -a * ((q - p) / 4) ** 2, [p / 2, q / 2], r);
   }
-  const a = pick(r, [-1, 1]) * pick(r, [1, 2, 4, 4]);
+  const a = pick(r, [-1, 1]) * pick(r, [1, 2, 4, 4, 4, 4, 4, 4]);
   for (;;) {
     const h = pick(r, [-1, 1]) * ri(r, 1, 4);
-    const k = kind === 'O' ? 0 : Math.sign(a) * ri(r, 1, 6);
+    const k = kind === 'O' ? 0 : Math.sign(a) * (Math.abs(a) === 4 ? pick(r, [1, 3, 5, 1, 3, 5, 2, 4]) : ri(r, 1, 6));
     if (Math.abs(k) === Math.abs(h) || Math.abs(a * h * h + k) > 40) continue;
     return card(key, kind, a, h, k, [], r);
   }

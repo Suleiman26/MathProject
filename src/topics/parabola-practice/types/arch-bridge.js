@@ -38,12 +38,20 @@ export const height = (it, x) => clean(-it.m * x * x + it.b * x);
 export const ask1 = (it) => `מה הרוחב של ${NAME[it.story]} על הקרקע?`;
 export const rows1 = [{ name: 'הרוחב', unit: 'מטרים' }];
 const EXACT = 'כמעט: כתבו את המספר המדויק';
+/** the height at a typed x: { near } (within 0.005 of `target`), or { text } to print, null when it needs more than two
+    decimals (never a rounded height shown as exact: x = 0.5 → 1.9375; Fable result review 1221-c) */
+function shown(it, t, target) {
+  const v = -it.m * t * t + it.m * it.w * t;
+  if (Math.abs(v - target) < 0.005) return { near: true };
+  return { text: Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 && num(t) === String(Math.round(t * 1e9) / 1e9) ? num(v) : null };
+}
 export function msg1(it, t) {
   if (same(t, 0)) return 'ב-[[x = 0]] הקשת מתחילה. איפה היא נגמרת?';
   if (t < 0) return 'רוחב לא יכול להיות מספר שלילי';
   if (same(t, it.w / 2)) return `[[${num(t)}]] הוא רק חצי מהדרך, הקשת עוד לא חזרה לקרקע`;
-  const v = num(height(it, t));
-  return v === '0' ? EXACT : `ב-[[x = ${num(t)}]] הגובה הוא [[${v}]] ולא [[0]]`;
+  const v = shown(it, t, 0);
+  if (v.near) return EXACT;
+  return v.text ? `ב-[[x = ${num(t)}]] הגובה הוא [[${v.text}]] ולא [[0]]` : 'במספר שכתבתם הגובה הוא לא [[0]], והקשת לא על הקרקע';
 }
 export function check1(it, vals) {
   const rd = readRows(vals, ['הרוחב']);
@@ -55,8 +63,9 @@ export const solved1 = (it) => `הקשת על הקרקע ב-[[x = 0]] וב-[[x =
 export const rows2 = [{ name: ltr('x =') }, { name: 'הגובה', unit: 'מטרים' }];
 export function msgX(it, t) {
   if (same(t, 0) || same(t, it.w)) return `ב-[[x = ${num(t)}]] הקשת על הקרקע`;
-  const v = num(height(it, t));
-  return v === num(it.H) ? EXACT : `ב-[[x = ${num(t)}]] הגובה הוא [[${v}]], ויש נקודה גבוהה יותר`;
+  const v = shown(it, t, it.H);
+  if (v.near) return EXACT;
+  return v.text ? `ב-[[x = ${num(t)}]] הגובה הוא [[${v.text}]], ויש נקודה גבוהה יותר` : 'ב-[[x]] שכתבתם הקשת לא הכי גבוהה, יש נקודה גבוהה יותר';
 }
 export function check2(it, vals) {
   const rd = readRows(vals, [`ה-${ltr('x')}`, 'הגובה']);
@@ -71,11 +80,12 @@ export const rows3 = [{ name: `מ-${ltr('x =')}` }, { name: `עד ${ltr('x =')}`
 /** i: 0 the "from" box, 1 the "to" box */
 export function msg3(it, i, t) {
   if (t < 0) return 'הקשת מתחילה רק ב-[[x = 0]]';
-  if (t > it.w) return `ב-[[x = ${num(t)}]] הקשת כבר נגמרה`;
+  if (t > it.w && num(t) !== num(it.w)) return `ב-[[x = ${num(t)}]] הקשת כבר נגמרה`;
   if (i === 0 && same(t, it.w - it.s)) return `ב-[[x = ${num(t)}]] החלק הזה נגמר. איפה הוא מתחיל?`;
   if (i === 1 && same(t, it.s)) return `ב-[[x = ${num(t)}]] החלק הזה מתחיל. איפה הוא נגמר?`;
-  const v = num(height(it, t));
-  return v === num(it.L) ? EXACT : `ב-[[x = ${num(t)}]] הגובה הוא [[${v}]] ולא [[${num(it.L)}]]`;
+  const v = shown(it, t, it.L);
+  if (v.near) return EXACT;
+  return v.text ? `ב-[[x = ${num(t)}]] הגובה הוא [[${v.text}]] ולא [[${num(it.L)}]]` : `ב-[[x]] שכתבתם הגובה הוא לא [[${num(it.L)}]] מטרים`;
 }
 export function check3(it, vals) {
   const rd = readRows(vals, ['ההתחלה', 'הסוף']);

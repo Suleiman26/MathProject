@@ -1,7 +1,7 @@
 // node --test src/topics/parabola-practice/types/arch-bridge.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { make, makeDeck, ARCHES, TEXT, title, head, formula, height, ask1, check1, solved1, check2, solved2, ask3, check3, solved3 } from './arch-bridge.js';
+import { make, makeDeck, ARCHES, TEXT, msg1, msgX, msg3, title, head, formula, height, ask1, check1, solved1, check2, solved2, ask3, check3, solved3 } from './arch-bridge.js';
 import { rng } from './pp-kit.js';
 import { lint, lintRes, mode } from './pp-5.testkit.mjs';
 
@@ -43,6 +43,21 @@ test('messages: heights recomputed; never "L and not L"', () => {
     for (const v of [[s, s], [w - s, w - s], [it.L, w - s], [s, w], [0, w], [-1, w + 5], [w / 2, w / 2], [s + 0.5, w - s]]) chk(check3(it, v.map(String)));
     const one = check3(it, [String(s), String(w)]); assert.deepEqual(one.ok, [true, false]); assert.equal(one.msgs.length, 1);
   }
+});
+test('a height that needs more than two decimals is never printed (0.5 → 1.9375): a generic line instead', () => {
+  let generic = 0;
+  for (const it of cards) for (const t of [0.5, 0.1, 1.25, 2.75, 3.3, 1.9999999, 2.0004, it.w - 0.3, it.w + 0.7, it.w + 1e-7, it.w / 2 + 0.01, it.w / 2 + 0.5]) {
+    const v = -it.m * t * t + it.m * it.w * t;
+    for (const [m, target] of [[msg1(it, t), 0], [msgX(it, t), it.H], [msg3(it, 0, t), it.L], [msg3(it, 1, t), it.L]]) {
+      lint(m, { msg: true });
+      const g = /x = ([\d.]+)\]\] הגובה הוא \[\[(-?[\d.]+)\]\]/.exec(m);
+      if (g) { assert.ok(Number(g[1]) === t && Math.abs(Number(g[2]) - v) < 1e-9 && !/\.\d{3}/.test(g[2]), `${m} (${v})`); assert.ok(Math.abs(v - target) >= 0.005); }
+      else if (/שכתבתם/.test(m)) { generic += 1; assert.ok(Math.abs(v - target) >= 0.005); }
+      else if (/כמעט/.test(m)) assert.ok(Math.abs(v - target) < 0.005);
+    }
+  }
+  assert.ok(generic > 0);
+  const f = cards.find((c) => c.m === 0.25 && c.w === 16); assert.equal(msg1(f, 0.5), 'במספר שכתבתם הגובה הוא לא [[0]], והקשת לא על הקרקע');
 });
 test('texts and the fixed card', () => {
   for (const it of cards.slice(0, 1500)) for (const t of [title(it), head(it), formula(it), ask1(it), solved1(it), solved2(it), ask3(it), solved3(it), ...Object.values(TEXT)]) lint(t);
