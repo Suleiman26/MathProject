@@ -7,12 +7,15 @@ import * as C from '../../components/eqbox/eq-core.js';
 import { seeded, N, good, goodAt, eq, pct, deckOk, lineFromText } from './lf3-testkit.mjs';
 
 test("cards: both lines read from the shown text; the kind is what really happened; both can be drawn", () => {
-  const r = seeded(43); const n = {}, y2 = {};
+  const r = seeded(43); const n = {}, y2 = {}, hows = {};
   for (let t = 0; t < N; t++) {
     const it = make(r), a = lineFromText(it.eq), d = lineFromText(it.d.text);
     eq(a.m, it.m); eq(a.b, it.b); eq(d.m, it.d.m); eq(d.b, it.d.b);
     const kind = Math.abs(a.m - d.m) > 1e-9 ? 'slope' : Math.abs(a.b - d.b) > 1e-9 ? 'free' : 'same';
     assert.equal(kind, it.kind); n[kind] = (n[kind] || 0) + 1;
+    hows[it.how] = (hows[it.how] || 0) + 1;
+    assert.equal(opts2().filter((o) => o.key === kind).length, 1);
+    if (it.how === 'freeSign') { eq(d.m, a.m); eq(d.b, -a.b); assert.ok(msg2(it).includes(`המספר החופשי הוא [[${d.b}]] ולא [[${a.b}]]`), msg2(it)); }
     const w = /^[23]y/.test(it.d.text) ? 'ky' : 'y'; (y2[w] ||= {})[kind] = (y2[w][kind] || 0) + 1;
     assert.ok(drawable(it.m, it.b) && drawable(it.d.m, it.d.b), it.d.text);
     good(`[[${it.eq}]]`, ask2(it), msg2(it), line(it), opts2().map((o) => o.text));
@@ -20,7 +23,8 @@ test("cards: both lines read from the shown text; the kind is what really happen
   console.log(JSON.stringify(n), JSON.stringify(y2));
   const best = Object.values(y2).reduce((s, o) => s + Math.max(...Object.values(o)), 0);
   console.log(`constant ${pct(Math.max(...Object.values(n)), N).toFixed(1)}%, by the look of her line ${pct(best, N).toFixed(1)}%`);
-  for (const k of Object.values(n)) assert.ok(Math.abs(pct(k, N) - 33.3) < 3); assert.ok(pct(best, N) < 55);
+  for (const k of Object.values(n)) assert.ok(Math.abs(pct(k, N) - 33.3) < 3); assert.ok(pct(best, N) < 40);
+  assert.equal(Object.keys(hows).length, 6); for (const k of Object.values(hows)) assert.ok(Math.abs(pct(k, N) - 16.7) < 3);
   deckOk(deck, FIXED, seeded); good(Object.values(TEXT));
   assert.equal(FIXED.d.text, 'y - 4x = 3');
 });

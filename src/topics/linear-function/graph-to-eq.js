@@ -85,7 +85,8 @@ export function check2(it, typed) {
   return { ok: false, msg: MSG2.generic, why: 'generic' };
 }
 export const eqText = (it) => (it.m % 1 ? lineFrac(it.m * 2, 2, it.b) : lineFrac(it.m, 1, it.b));
+/** the changes from the left dot to the right one, in words: no unreduced fraction, no minus under a bar */
 export const solved2 = (it) => {
-  const dy = it.y - it.b, slope = it.m % 1 ? `${it.m < 0 ? '-' : ''}{1|2}` : `${it.m}`;
-  return [`[[m = {${dy}|${it.x}} = ${slope}]]`, `[[${eqText(it)}]]`];
+  const s = Math.sign(it.x), slope = it.m % 1 ? `${it.m < 0 ? '-' : ''}{1|2}` : `${it.m}`;
+  return [`השינוי ב-[[y]] הוא [[${s * (it.y - it.b)}]] והשינוי ב-[[x]] הוא [[${Math.abs(it.x)}]], ולכן [[m = ${slope}]]`, `[[${eqText(it)}]]`];
 };

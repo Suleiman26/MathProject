@@ -4,9 +4,10 @@
    Pure logic, no React. Tests: node --test src/topics/linear-function/still-line.test.mjs
    Card: k 2 or 3, m in ±1..±3, b in ±1..±4. Dana's line, a third each:
      same   all terms divided "y - 2x = 3", or the x term moved correctly "2y = 4x + 6"
-     free   only one side divided "y - 2x = 6": same slope, another free number
-     slope  one term not divided "y - 4x = 3", or the x term moved without its sign "2y = -4x + 6" (so that "2y = …" is
-            not always "the same line")
+     free   only one side divided "y - 2x = 6", or the x term moved correctly but the number lost its sign
+            "2y = 4x - 6": same slope, another free number
+     slope  one term not divided "y - 4x = 3", or the x term moved without its sign "2y = -4x + 6"
+   Each kind has one "y …" and one "2y = …" form, so the look of her line says nothing.
    Every line can be drawn in the window (more-kit drawable). Sulaiman's own card (2y − 4x = 6) is dealt once among the
    first 8. */
 import { ri, pick, lineStr, sumStr, drawable, makeDeck } from './more-kit.js';
@@ -24,7 +25,7 @@ export const TEXT = {
   lesson: 'כשעושים אותה פעולה על כל המשוואה, הישר לא זז. טעות בצעד נותנת ישר אחר',
 };
 export const KINDS = ['same', 'free', 'slope'];
-export const HOWS = { same: ['divided', 'moved'], free: ['oneSide'], slope: ['oneTerm', 'movedSign'] };
+export const HOWS = { same: ['divided', 'moved'], free: ['oneSide', 'freeSign'], slope: ['oneTerm', 'movedSign'] };
 
 /** Dana's line: { text, m, b } */
 export function dana(k, m, b, how) {
@@ -33,6 +34,7 @@ export function dana(k, m, b, how) {
     case 'divided': return { text: `${L(1, -m)} = ${b}`, m, b };
     case 'moved': return { text: `${k}y = ${sumStr([[k * m, 'x'], [k * b, '']])}`, m, b };
     case 'oneSide': return { text: `${L(1, -m)} = ${k * b}`, m, b: k * b };
+    case 'freeSign': return { text: `${k}y = ${sumStr([[k * m, 'x'], [-k * b, '']])}`, m, b: -b };
     case 'oneTerm': return { text: `${L(1, -k * m)} = ${b}`, m: k * m, b };
     default: return { text: `${k}y = ${sumStr([[-k * m, 'x'], [k * b, '']])}`, m: -m, b };
   }

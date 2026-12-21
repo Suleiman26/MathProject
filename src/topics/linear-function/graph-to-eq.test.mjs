@@ -15,6 +15,8 @@ test('cards: dots on the line and inside the window, shares of slopes', () => {
     if (Math.abs(it.m) === 1) one++; if (it.m % 1) half++;
     eqs[eqText(it)] = (eqs[eqText(it)] || 0) + 1;
     good(solved1(it), solved2(it), eqText(it)); assert.equal(dots(it).length, 2);
+    const [dy, dx] = solved2(it)[0].match(/הוא \[\[(-?\d+)\]\]/g).map((s) => +s.match(/-?\d+/)[0]); assert.ok(dx > 0); eq(dy / dx, it.m);
+    for (const f of solved2(it).join().match(/\{[^}]*\}/g) || []) assert.ok(f === '{1|2}' || f === '{x|2}', f);
     const l = lineFromText(eqText(it).replace(/\{1\|2\}x/, '0.5x')); eq(l.m, it.m); eq(l.b, it.b);
   }
   console.log(`±1 ${pct(one, N).toFixed(1)}%, ±1/2 ${pct(half, N).toFixed(1)}%, best constant equation ${pct(Math.max(...Object.values(eqs)), N).toFixed(1)}%`);
