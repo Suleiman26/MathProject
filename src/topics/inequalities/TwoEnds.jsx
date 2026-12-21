@@ -8,6 +8,7 @@ import { makeDeck, TEXT, rows, check1, solved1, opts2, wrong2, why2 } from './tw
 export default function TwoEnds() {
   return (
     <IQRun
+      cls="iqk-ends"
       makeDeck={makeDeck}
       view={(it) => ({
         title: TEXT.title,

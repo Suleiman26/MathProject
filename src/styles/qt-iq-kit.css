@@ -16,7 +16,11 @@
   html[data-page="inequalities"] #root .iqk :is(.nw-m, .nw-v) { color: inherit !important; }
   html[data-page="inequalities"] #root .iqk .srn-fb { white-space: pre-line; }         /* one line per wrong end */
   html[data-page="inequalities"] #root .iqk .srn-opt:has(> .stn-glue:only-child) { text-align: center; font-size: 1.12rem; }
-  html[data-page="inequalities"] #root .iqk-mid .srn-opt { text-align: center; font-size: 1.12rem; }
+  html[data-page="inequalities"] #root .iqk-mid .srn-opts.is-many .srn-opt { text-align: center; font-size: 1.12rem; }
+  /* chapter 2: the panel sits inside his card, where .center and the end banner lose their look */
+  html[data-page="inequalities"] #root .iqk :is(.srn-skip, .srn-end .center, .srn-banner .center) { text-align: center; }
+  html[data-page="inequalities"] #root .gk-more .iqk .srn-banner { padding: 18px 16px; border: 1px solid var(--ok-200, #bbf7d0); border-radius: 18px; background: var(--ok-50, #f0fdf4); }
+  html[data-page="inequalities"] #root .card .gk-more .iqk .srn-card { padding-bottom: 0; }
   html[data-page="inequalities"] #root .iqk-given { margin: 0 0 12px; text-align: center; font-size: 1.3rem; font-weight: 700; line-height: 1.6; color: var(--ink); }
   html[data-page="inequalities"] #root .iqk-hint { margin: 0 0 12px; font-size: .95rem; font-weight: 500; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
 
@@ -37,9 +41,15 @@
   /* number rows with a longer name ("הקצה השמאלי", "מספר החודשים"); no units here */
   html[data-page="inequalities"] #root .iqk .stn-row { grid-template-columns: minmax(4.2em, max-content) 112px; }
   html[data-page="inequalities"] #root .iqk .stn-unit { display: none; }
+  /* two named ends: the boxes stay one under the other */
+  html[data-page="inequalities"] #root .iqk-ends .stn-row { grid-template-columns: max-content 96px; }
+  html[data-page="inequalities"] #root .iqk-ends .stn-in { width: 96px; }
+  html[data-page="inequalities"] #root .iqk-ends .stn-rows { direction: ltr; }  /* side by side on a computer: the left end on the left */
+  html[data-page="inequalities"] #root .iqk-ends .stn-row { direction: rtl; }
+  html[data-page="inequalities"] #root .iqk-ends .stn-name { white-space: nowrap; font-size: .95rem; width: 6.4em; }
   /* "x = ▢" rows read left to right */
   html[data-page="inequalities"] #root .srn-numwrap:has(> .iqk-ltr) .stn-row { direction: ltr; grid-template-columns: 2.6em 112px; }
   html[data-page="inequalities"] #root .srn-numwrap:has(> .iqk-ltr) .stn-name { direction: ltr; text-align: end; font-size: 1.1rem; }
-  @media (min-width: 640px) { html[data-page="inequalities"] #root .iqk .stn-row { grid-template-columns: auto 112px; } }
+  @media (min-width: 640px) { html[data-page="inequalities"] #root .iqk:not(.iqk-ends) .stn-row { grid-template-columns: auto 112px; } }
   @media (prefers-reduced-motion: reduce) { html[data-page="inequalities"] #root .iqk-chip { transition: none; } }
 }
