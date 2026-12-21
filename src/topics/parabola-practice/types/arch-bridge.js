@@ -52,7 +52,7 @@ export function check1(it, vals) {
 }
 export const solved1 = (it) => `הקשת על הקרקע ב-[[x = 0]] וב-[[x = ${it.w}]], והרוחב [[${it.w}]] מטרים`;
 
-export const rows2 = [{ name: ltr('x =') }, { name: 'הגובה שם', unit: 'מטרים' }];
+export const rows2 = [{ name: ltr('x =') }, { name: 'הגובה', unit: 'מטרים' }];
 export function msgX(it, t) {
   if (same(t, 0) || same(t, it.w)) return `ב-[[x = ${num(t)}]] הקשת על הקרקע`;
   const v = num(height(it, t));

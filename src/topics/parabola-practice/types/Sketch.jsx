@@ -7,10 +7,10 @@ export default function Sketch(s) {
   const g = shape(s);
   const f = (v) => Math.round(v * 100) / 100;
   return (
-    <svg className="pp5-sk" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-      <path className="pp5-ax" d="M4 50H95M91 46.5L95.5 50L91 53.5M50 96V5M46.5 9L50 4.5L53.5 9" />
-      <text className="pp5-axt" x="93" y="62">x</text>
-      <text className="pp5-axt" x="41" y="11">y</text>
+    <svg className="pp5-sk" viewBox="-2 -12 114 114" aria-hidden="true" focusable="false">
+      <path className="pp5-ax" d="M2 50H100M96 46.5L100.5 50L96 53.5M50 98V3M46.5 7L50 2.5L53.5 7" />
+      <text className="pp5-axt" x="106.5" y="53.5" textAnchor="middle">x</text>
+      <text className="pp5-axt" x="50" y="-2.5" textAnchor="middle">y</text>
       <path className="pp5-cv" d={`M${f(g.vx - g.ex)} ${f(g.ey)}Q${g.vx} ${f(g.cy)} ${f(g.vx + g.ex)} ${f(g.ey)}`} />
       <circle className="pp5-dot" cx={g.vx} cy={g.vy} r="3.6" />
     </svg>

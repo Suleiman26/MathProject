@@ -22,4 +22,12 @@
   html[data-page="parabola-practice"] #root .pp5-dot { fill: var(--ink, #1c1b19); stroke: #fff; stroke-width: 1.2; }
   html[data-page="parabola-practice"] #root .pp5-skb.correct { background: var(--ok-50, #f0fdf4); border: 2px solid var(--ok-500, #22c55e); }
   html[data-page="parabola-practice"] #root .pp5-skb.wrong { background: var(--bad-50, #fef2f2); border: 2px solid var(--bad-500, #ef4444); }
+  /* phones: the message right under the boxes, "בדיקה" after it (as RangeStep, qt-pp-kit.css), so a two-line message stays
+     above the site keypad at 320×568 (the keypad's ✓ checks) */
+  @media (max-width: 480px) {
+    html[data-page="parabola-practice"] #root .pp5 .stn-ask:not(.ppr-ask) { display: flex; flex-direction: column; }
+    html[data-page="parabola-practice"] #root .pp5 .stn-ask:not(.ppr-ask) > :is(.stn-fb, .stn-warn) { order: 1; margin-top: 10px; padding-block: 8px; font-size: 15px; }
+    html[data-page="parabola-practice"] #root .pp5 .stn-ask:not(.ppr-ask) > .stn-go { order: 2; }
+    html[data-page="parabola-practice"] #root .pp5 .stn-ask:not(.ppr-ask) .stn-fb-ln { line-height: 1.55; }
+  }
 }

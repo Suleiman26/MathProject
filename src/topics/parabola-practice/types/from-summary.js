@@ -29,7 +29,7 @@ export const FIXED = [(key) => card(key, 2, 1, 2)];
 export const makeDeck = (r = Math.random) => withFixed(r, deckOf(make, r, 's'), FIXED);
 
 export const vertex = (it) => `[[${pt(it.h, it.k)}]]`;
-export const rootsText = (it) => `[[${num(it.roots[0])}]] ו-[[${num(it.roots[1])}]]`;
+export const rootsText = (it) => `[[${num(it.roots[0])}]] וגם [[${num(it.roots[1])}]]`;
 export const brackets = (it) => it.roots.map((x) => factor(-x)).join('');
 export const tmpl = (it) => `y = ${fq(it.a, 0, 0)} + bx + c`;
 
