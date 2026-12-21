@@ -2504,6 +2504,113 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/Consecutive.jsx, consecutive.js"
+    },
+    {
+      "id": "cir-3-1-c",
+      "date": "2026-12-21",
+      "tab": "3. היקף › תרגול נוסף › נתון קוטר",
+      "href": "/topics/circle?ch=3.%20%D7%94%D7%99%D7%A7%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-3-1-c",
+      "type": "נתון קוטר",
+      "desc": "נתון הקוטר (או הרדיוס, חצי מהתרגילים), ומקלידים את ההיקף: פעם עם π ופעם במספר עם π ≈ 3.14. לכל טעות מוכרת (כפל מיותר ב-2, רדיוס במקום קוטר, שטח) שורת הסבר משלה.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/circle/types/DiamCirc.jsx, diam-circ.js"
+    },
+    {
+      "id": "cir-3-1-g",
+      "date": "2026-12-21",
+      "tab": "3. היקף › תרגול נוסף › סרט סביב עוגה",
+      "href": "/topics/circle?ch=3.%20%D7%94%D7%99%D7%A7%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-3-1-g",
+      "type": "סרט סביב עוגה",
+      "desc": "סיפור: סרט סביב עוגה, תחרה סביב מפה או גדר סביב ערוגה עם פתח. מקלידים את ההיקף (π ≈ 3.14) ואז את האורך שצריך, עם התוספת או בלי הפתח.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/Ribbon.jsx, ribbon.js"
+    },
+    {
+      "id": "cir-3-1-b",
+      "date": "2026-12-21",
+      "tab": "3. היקף › תרגול נוסף › הרדיוס גדל",
+      "href": "/topics/circle?ch=3.%20%D7%94%D7%99%D7%A7%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-3-1-b",
+      "type": "הרדיוס גדל ב-1",
+      "desc": "הרדיוס של מעגל קטן ושל מעגל ענק גדל באותו מספר. מקלידים את ההיקף לפני, אחרי ובכמה גדל, ומגלים אותה תוספת. בסוף בוחרים את התוספת במעגל שלישי.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/GrowR.jsx, grow-r.js"
+    },
+    {
+      "id": "cir-4-1-a",
+      "date": "2026-12-21",
+      "tab": "4. שטח › תרגול נוסף › פיצה או שתיים?",
+      "href": "/topics/circle?ch=4.%20%D7%A9%D7%98%D7%97&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-4-1-a",
+      "type": "פיצה גדולה או שתיים קטנות?",
+      "desc": "פיצה אחת גדולה מול 2 עד 4 קטנות באותו מחיר, לפי הקוטר. מקלידים את השטחים עם π ובוחרים איפה יש יותר, או אותה כמות.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/Pizza.jsx, pizza.js"
+    },
+    {
+      "id": "cir-4-1-b",
+      "date": "2026-12-21",
+      "tab": "4. שטח › תרגול נוסף › איפה הטעות?",
+      "href": "/topics/circle?ch=4.%20%D7%A9%D7%98%D7%97&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-4-1-b",
+      "type": "איפה הטעות בשטח?",
+      "desc": "פתרון בשלוש שורות: בוחרים את השורה השגויה (קוטר במקום רדיוס, כפל ב-2 במקום ריבוע, חישוב ריבוע) או אין טעות, ומקלידים את השטח הנכון.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/AreaError.jsx, area-error.js"
+    },
+    {
+      "id": "cir-1-1-a",
+      "date": "2026-12-21",
+      "tab": "1. היכרות › תרגול נוסף › נכון או לא נכון",
+      "href": "/topics/circle?ch=1.%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-1-1-a",
+      "type": "נכון או לא נכון על חלקי המעגל",
+      "desc": "שלושה משפטים על מיתר, קוטר, רדיוס, משיק, קשת וגזרה. לכל משפט בוחרים נכון או לא נכון, ומקבלים הסבר קצר.",
+      "answer": [
+        "true-false"
+      ],
+      "level": "easy",
+      "ref": "src/topics/circle/types/PartsTF.jsx, parts-tf.js"
+    },
+    {
+      "id": "cir-2-1-a",
+      "date": "2026-12-21",
+      "tab": "2. רדיאנים › תרגול נוסף › מחוגי השעון",
+      "href": "/topics/circle?ch=2.%20%D7%A8%D7%93%D7%99%D7%90%D7%A0%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-2-1-a",
+      "type": "המחוגים בשעון",
+      "desc": "מקלידים את הזווית הקטנה שבין המחוגים בשעה עגולה ובחצי שעה. מי ששכח שגם המחוג הקטן זז מקבל שורה על זה.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/Clock.jsx, clock.js"
+    },
+    {
+      "id": "cir-2-1-g",
+      "date": "2026-12-21",
+      "tab": "2. רדיאנים › תרגול נוסף › יותר מסיבוב",
+      "href": "/topics/circle?ch=2.%20%D7%A8%D7%93%D7%99%D7%90%D7%A0%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-2-1-g",
+      "type": "יותר מסיבוב אחד",
+      "desc": "זוויות גדולות מסיבוב שלם (סקייטבורד, גלגל ענק, כיסא): ממעלות לסיבובים שלמים ולמה שנשאר ואז למספר עשרוני, ובכיוון ההפוך מסיבובים למעלות.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/MoreTurns.jsx, more-turns.js"
     }
   ]
 }
