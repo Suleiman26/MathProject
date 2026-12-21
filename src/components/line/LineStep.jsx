@@ -19,7 +19,7 @@
    A check: not a full drawing = a yellow note, no row · wrong = one `fb err` + one ✕ on the axis at the number the message names,
    nowhere else; the first move takes the ✕ away, the message stays · the same drawing again is not a new try · 3 wrong = הצגת התשובה.
    Batch 2 (not built yet): given ends, parts: 'sign', two rows (lanes). Drawing: ./MarkLine.jsx. Styles: src/styles/qt-line.css (qln-) */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-line.css';
 import { FigStep } from '../geo/steps';
 import { Glued } from '../../topics/statistics/more-ui';
@@ -27,7 +27,7 @@ import MarkLine, { PartIcon, sayNum } from './MarkLine';
 import { blank, cfgOf, tapAt, moveEnd, addEnd, dropEnd, setDot, flipPart, pressBtn, witness, missing } from './line-core';
 
 export const LINE_TEXT = {
-  hint: { paint: 'לחיצה על הציר: עיגול · גרירה: הזזה · צביעה: בכפתורים', none: 'לחיצה על הציר: נקודה · גרירה: הזזה' },
+  hint: { paint: 'לחיצה: עיגול · גרירה: הזזה · צביעה: בכפתורים', none: 'לחיצה: נקודה · גרירה: הזזה' },
   none: 'אין פתרון', all: 'כל מספר', seen: 'כבר בדקתם את הסימון הזה', parts: { 2: ['משמאל', 'מימין'], 3: ['משמאל', 'באמצע', 'מימין'] },
 };
 
@@ -49,7 +49,6 @@ function Controls({ p, c, value, set, sel, pick }) {
   const X = ({ i }) => <button type="button" className="qln-x" aria-label={`הסרת העיגול של ${sayNum(value.ends[i].v)}`} onClick={() => drop(i)}><Cross /></button>;
   return (
     <div className="qln-ctl">
-      <p className="qln-hint">{LINE_TEXT.hint[c.parts]}</p>
       {p.live && <p className="qln-live">{p.live(value) ? <Glued text={p.live(value)} /> : <span className="qln-wait" aria-hidden="true">…</span>}</p>}
       {p.dots !== 'full' && value.ends.length > 0 && (
         <div className="qln-ends" dir="ltr">
@@ -94,22 +93,34 @@ function LineStep(p) {
   const { label, ask, truth, answer = truth, done, solved, color = 'var(--a-600)', onEnd } = p;
   const c = cfgOf(p);
   const [sel, pick] = useState(0);
+  /* "בדיקה" again on the drawing just marked wrong: mp-runtime would count the message that still stands as one more wrong try,
+     so the click stops here (window, before its document listener) and only the ✕ comes back */
+  const wrap = useRef(null), now = useRef(null);
+  useEffect(() => {
+    const guard = (e) => {
+      const t = e.target && e.target.closest && e.target.closest('.gk-check'), s = now.current;
+      if (!t || !s || s.locked || !s.tested || !wrap.current.contains(t) || JSON.stringify(s.tested) !== JSON.stringify(s.value)) return;
+      e.stopPropagation(); e.preventDefault(); s.check();
+    };
+    window.addEventListener('click', guard, true);
+    return () => window.removeEventListener('click', guard, true);
+  }, []);
   const result = (s) => (s.bad ? grade(p, s.value).mark : null);
   return (
-    <div className="qln" style={{ '--qln-c': color }}>
+    <div className="qln" ref={wrap} style={{ '--qln-c': color }}>
       <FigStep
         label={label} ask={ask} solved={solved} init={blank()} answer={answer} onEnd={onEnd}
         check={(v) => grade(p, v)} sameNote={(v) => `${LINE_TEXT.seen}: ${grade(p, v).msg}`}
-        stage={(s) => (s.locked && done ? done(s.value) : (
+        stage={(s) => { now.current = s; return s.locked && done ? done(s.value) : (
           <MarkLine
-            c={c} value={s.value} sel={sel} mark={result(s)} locked={s.locked} above={p.above} links={s.locked ? p.to : null}
+            c={c} value={s.value} sel={sel} mark={result(s)} locked={s.locked} above={p.above} links={s.locked ? p.to : null} hint={s.locked ? null : LINE_TEXT.hint[c.parts]}
             onTap={(x) => { const r = tapAt(s.value, x, c); pick(r.i); s.set(r.val); }}
             onAdd={() => { const r = addEnd(s.value, c); pick(r.i); s.set(r.val); }}
             onMove={(i, x) => { const v = moveEnd(s.value, i, x, c); if (v !== s.value) s.set(v); }}
             onPick={pick} onDrop={(i) => { s.set(dropEnd(s.value, i)); pick(0); }} onCheck={s.check}
             onDot={(i) => c.dots === 'pick' && s.set(setDot(s.value, i, !s.value.ends[i].full))}
           />
-        ))}
+        ); }}
         render={(s) => (s.locked ? null : <Controls p={p} c={c} value={s.value} set={s.set} sel={sel} pick={pick} />)}
       />
     </div>

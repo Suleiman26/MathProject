@@ -62,7 +62,7 @@ export function check(it, val) {
 export const spec1 = (it) => ({
   label: TEXT.labels[0], ask: TEXT.ask1, min: -10, max: 10, ends: 2, need: 2, dots: 'full', parts: 'none', nudge: true, color: '#7c3aed',
   above: [it.a, it.b], to: it.to, answer: points(...it.to), check: (v) => check(it, v),
-  solved: `[[${it.a} < ${it.b}]] הפך ל-[[${it.to[0]} ${it.turned ? '>' : '<'} ${it.to[1]}]], ${it.turned ? 'והסימן התהפך' : 'והסימן נשאר'}`.replace('ל-[[-', 'לאי-השוויון [[-'),
+  solved: `עכשיו [[${it.to[0]} ${it.turned ? '>' : '<'} ${it.to[1]}]]: הסימן ${it.turned ? 'התהפך' : 'נשאר'}`,
 });
 
 /** step 2 */

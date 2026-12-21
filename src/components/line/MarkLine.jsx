@@ -17,7 +17,7 @@ const wide = (v) => sayNum(v).length * 7.2;
 /** the axis, a tick on every whole number, as many numbers as fit; `hot` numbers always stand, in colour */
 function Axis({ c, s, y, hot = [], x0 = X0, x1 = X1 }) {
   const vs = Array.from({ length: Math.round(c.max - c.min) + 1 }, (_, i) => c.min + i);
-  const unit = s.toX(1) - s.toX(0), every = unit >= 18 ? 1 : 2;
+  const unit = s.toX(1) - s.toX(0), every = unit > 19 ? 1 : 2;
   const near = (v) => hot.some((h) => h !== v && Math.abs(s.toX(h) - s.toX(v)) < (wide(h) + wide(v)) / 2 + 3);
   return (
     <g className="qln-axis">
@@ -55,7 +55,7 @@ function Ring({ x, y, full, r = 9 }) {
 }
 const dotWord = (e) => (e.full === null ? 'העיגול עוד לא נבחר' : e.full ? 'עיגול מלא' : 'עיגול ריק');
 
-export default function MarkLine({ c, value, sel, mark, locked, above, links, onTap, onAdd, onMove, onPick, onDrop, onDot, onCheck }) {
+export default function MarkLine({ c, value, sel, mark, locked, above, links, hint, onTap, onAdd, onMove, onPick, onDrop, onDot, onCheck }) {
   const s = scale(c), top = above ? 44 : 0, y = 34 + top, ax = 54 + top, H = 84 + top;
   const g = useRef(null);
   const grab = useRef(null);
@@ -122,6 +122,7 @@ export default function MarkLine({ c, value, sel, mark, locked, above, links, on
           ))}
         </g>
       </svg>
+      {hint && <p className="qln-hint">{hint}</p>}
     </div>
   );
 }

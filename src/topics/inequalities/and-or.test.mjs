@@ -6,7 +6,7 @@ import { checkLine, lint } from '../../components/line/line-testkit.mjs';
 import { marksToText } from '../../components/line/line-core.js';
 import { seeded, sat, cardsOf, near, pct, noRepeat, clean } from './iq-testkit.mjs';
 
-const OP = ['and', 'or'], one = (it, i) => sat(it.lines[i].slice(3));
+const OP = ['and', 'or'], one = (it, i) => sat(it.lines[i].slice(8));
 const fits = (it, k) => (x) => (k ? one(it, 0)(x) || one(it, 1)(x) : one(it, 0)(x) && one(it, 1)(x));
 test('every card × every drawing × both steps: only the right set passes, every message is true', () => {
   const out = checkLine({
@@ -20,7 +20,7 @@ test('every card × every drawing × both steps: only the right set passes, ever
       if (/מקיים את שני/.test(msg)) assert.equal(n, 2, msg);
     },
   });
-  for (const it of out.list) { clean(it.lines.map((t) => t.slice(3))); lint(lesson(it)); assert.equal(spec(it, 'or').live, undefined); }
+  for (const it of out.list) { clean(it.lines.map((t) => t.slice(8))); lint(lesson(it)); assert.equal(spec(it, 'or').live, undefined); }
   console.log(`  ineq-3-1-c: ${out.cards} cards, ${out.messages} messages`);
 });
 test('one fixed picture never wins more than a third', () => {
@@ -30,5 +30,5 @@ test('one fixed picture never wins more than a third', () => {
   const a = best((it) => shape(it.truth.and)), o = best((it) => shape(it.truth.or)), both = best((it) => `${shape(it.truth.and)}/${shape(it.truth.or)}`);
   console.log(`  ineq-3-1-c: best fixed picture וגם ${pct(a)}, או ${pct(o)}, both steps ${pct(both)} (before the circles)`);
   for (const v of [a, o, both]) assert.ok(v <= 0.34);
-  assert.deepEqual(cs[0].lines, ['1: [[x < 1]]', '2: [[4 < x]]']);
+  assert.deepEqual(cs[0].lines, ['תנאי 1: [[x < 1]]', 'תנאי 2: [[4 < x]]']);
 });

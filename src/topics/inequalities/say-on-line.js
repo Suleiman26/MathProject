@@ -40,9 +40,9 @@ export function say(it, w) {
     if (it.zero) return isClosed(it.rel) ? `גם [[0]] הוא ${it.kind === 'nonneg' ? 'לא שלילי' : 'לא חיובי'}` : '[[0]] הוא לא חיובי ולא שלילי';
     return isClosed(it.rel) ? `גם ${x} עצמו מתאים למשפט` : `${x} עצמו לא מתאים: הוא לא ${it.rel === 'gt' ? 'גדול' : 'קטן'} ${from(n)}`;
   }
-  const how = it.zero ? (w.x > 0 ? 'מספר חיובי' : 'מספר שלילי') : `${w.x > n ? 'גדול' : 'קטן'} ${from(n)}`;
-  if (w.own) return w.fits ? `${x} מתאים למשפט, אבל העיגול עליו ריק` : `העיגול על ${x} מלא, אבל ${x} הוא ${how}`;
-  return w.said ? `המספר ${x} צבוע, אבל ${x} הוא ${how}` : `המספר ${x} הוא ${how}, ולכן הוא מתאים, אבל הוא לא צבוע`;
+  const how = it.zero ? `הוא ${w.x > 0 ? 'מספר חיובי' : 'מספר שלילי'}` : `${w.x > n ? 'גדול' : 'קטן'} ${from(n)}`;
+  if (w.own) return w.fits ? `${x} מתאים למשפט, אבל העיגול עליו ריק` : `העיגול על ${x} מלא, אבל ${x} ${how}`;
+  return w.said ? `המספר ${x} צבוע, אבל ${x} ${how}` : `המספר ${x} ${how}, ולכן הוא מתאים, אבל הוא לא צבוע`;
 }
 export const live = (val) => { const t = marksToText(val); return t ? `[[${t}]]` : ''; };
 export const spec = (it) => ({

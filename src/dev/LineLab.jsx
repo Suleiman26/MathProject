@@ -28,7 +28,7 @@ export default function LineLab() {
       <style dangerouslySetInnerHTML={{ __html: NW_CSS }} />
       <TopBar title="שלב ציר המספרים" />
       <div id="root">
-        <div className="content" style={{ padding: '12px 16px 40px' }}>
+        <div className="content" style={{ paddingBlock: '12px 40px' }}>
           <div className="sub-tabs" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', margin: '0 0 12px' }}>
             {KINDS.map((k) => <button key={k.id} type="button" className={`sub-tab${k.id === t ? ' active' : ''}`} style={{ minHeight: 44, padding: '8px 12px' }} onClick={() => setT(k.id)}>{k.name}</button>)}
           </div>
