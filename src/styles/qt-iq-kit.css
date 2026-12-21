@@ -1,0 +1,45 @@
+/* Shared parts of the inequalities "תרגול נוסף" types (qtypes ineq-*): src/topics/inequalities/iq-ui.jsx. Prefix iqk-.
+   Inequalities page only. Also the look of chapter 1's "תרגול · תרגול נוסף" row: this topic has no .sub-tab-btn style of its
+   own (as linear-function, src/styles/qt-lf-host.css). */
+@layer page {
+  html[data-page="inequalities"] .gk-host-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 10px; }
+  html[data-page="inequalities"] .gk-host-row .gk-host-btn {
+    min-height: 44px; margin: 0; padding: 8px 18px; border-radius: var(--r-pill);
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-size: .9rem; font-weight: 500; line-height: 1.2; box-shadow: none;
+  }
+  html[data-page="inequalities"] .gk-host-row .gk-host-btn:is(.active, .gk-on) { background: var(--a-50); border-color: var(--a-300); color: var(--a-800); font-weight: 600; box-shadow: none; }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="inequalities"] .gk-host-row .gk-host-btn:not(.active):not(.gk-on):hover { border-color: var(--line-strong); color: var(--ink); }
+  }
+
+  html[data-page="inequalities"] #root .iqk :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="inequalities"] #root .iqk .srn-fb { white-space: pre-line; }         /* one line per wrong end */
+  html[data-page="inequalities"] #root .iqk .srn-opt:has(> .stn-glue:only-child) { text-align: center; font-size: 1.12rem; }
+  html[data-page="inequalities"] #root .iqk-mid .srn-opt { text-align: center; font-size: 1.12rem; }
+  html[data-page="inequalities"] #root .iqk-given { margin: 0 0 12px; text-align: center; font-size: 1.3rem; font-weight: 700; line-height: 1.6; color: var(--ink); }
+  html[data-page="inequalities"] #root .iqk-hint { margin: 0 0 12px; font-size: .95rem; font-weight: 500; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
+
+  html[data-page="inequalities"] #root .iqk-fig { direction: ltr; margin: 0 0 12px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  html[data-page="inequalities"] #root .iqk-line { direction: ltr; display: block; width: 100%; max-width: 380px; margin: 0 auto; }
+  html[data-page="inequalities"] #root .iqk-fig .iq-mini { max-width: 380px; }
+
+  html[data-page="inequalities"] #root .iqk-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 420px; margin: 0 auto; }
+  html[data-page="inequalities"] #root .iqk-chip {
+    min-width: 52px; min-height: 48px; margin: 0; padding: 6px 12px; border: 2px solid var(--line-strong); border-radius: 14px; background: var(--surface); color: var(--ink);
+    font: inherit; font-size: 1.12rem; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  html[data-page="inequalities"] #root .iqk-chip.is-on { background: var(--a-600); border-color: var(--a-600); color: #fff; }
+  html[data-page="inequalities"] #root .iqk-chip.is-bad { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-700, #b91c1c); }
+  html[data-page="inequalities"] #root .iqk-chip:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+
+  /* number rows with a longer name ("הקצה השמאלי", "מספר החודשים"); no units here */
+  html[data-page="inequalities"] #root .iqk .stn-row { grid-template-columns: minmax(4.2em, max-content) 112px; }
+  html[data-page="inequalities"] #root .iqk .stn-unit { display: none; }
+  /* "x = ▢" rows read left to right */
+  html[data-page="inequalities"] #root .srn-numwrap:has(> .iqk-ltr) .stn-row { direction: ltr; grid-template-columns: 2.6em 112px; }
+  html[data-page="inequalities"] #root .srn-numwrap:has(> .iqk-ltr) .stn-name { direction: ltr; text-align: end; font-size: 1.1rem; }
+  @media (min-width: 640px) { html[data-page="inequalities"] #root .iqk .stn-row { grid-template-columns: auto 112px; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="inequalities"] #root .iqk-chip { transition: none; } }
+}
