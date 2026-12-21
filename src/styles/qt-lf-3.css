@@ -1,0 +1,24 @@
+/* The six types of linear-function batch lf-3 (qtypes lf-8-1-b, 6-3-g, 6-3-a, 7-1-c, 7-1-a, 7-1-d;
+   src/topics/linear-function/{Parallel,ReadGraph,GraphToEq,SameLine,FracSlope,StillLine}.jsx). Class lf3 on the frame +
+   one prefix each. Frame: qt-st-run.css / qt-st-num.css; rows "m =" / "b =" read left to right: qt-lf-host.css (.lf-ltr);
+   graph: qt-lf-graph.css; EqStep / FigStep: qt-geo-kit.css. */
+@layer page {
+  html[data-page="linear-function"] #root .lf3 .srn-q { font-size: 1.08rem; }
+  /* one rule in words, always visible (lf-8-1-b: "parallel" is not taught in this topic) */
+  html[data-page="linear-function"] #root .lf3 .lf3-rule { width: fit-content; margin: 0 0 12px; padding: 6px 14px; border-radius: 12px; background: var(--a-50); color: var(--a-800); font-weight: 600; }
+  /* two rows m, b: m first (left) on a wide screen */
+  html[data-page="linear-function"] #root .lf3 .srn-numwrap:has(> .lf-ltr) .stn-rows { direction: ltr; }
+  html[data-page="linear-function"] #root .lf3 .srn-numwrap:has(> .lf-ltr) .stn-row--fr { grid-template-columns: 2.6em 112px; justify-items: center; }
+  html[data-page="linear-function"] #root .lf3 .srn-numwrap:has(> .lf-ltr) .stn-row--fr .stn-name { justify-self: end; }
+
+  /* lf-7-1-c: four equations, two by two when there is room */
+  html[data-page="linear-function"] #root .lf7c-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  html[data-page="linear-function"] #root .lf7c-opt { direction: ltr; min-width: 0; padding-inline: 12px; font-size: 1.08rem; }
+  html[data-page="linear-function"] #root .lf7c-opt .gk-opt-t { text-align: left; }
+  @media (max-width: 419px) { html[data-page="linear-function"] #root .lf7c-opts { grid-template-columns: 1fr; } }
+
+  /* lf-7-1-d: which line is on the graph */
+  html[data-page="linear-function"] #root .lf7d-cap { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; min-height: 2.2em; margin: -4px 0 12px; color: var(--ink-2); font-weight: 600; }
+  html[data-page="linear-function"] #root .lf7d-key { flex: none; width: 24px; height: 0; border-top: 3px solid #0d9488; }
+  html[data-page="linear-function"] #root .lf7d-key.is-b { border-top: 3px dashed #8b5cf6; }
+}
