@@ -26,6 +26,12 @@ export const CIRC_MORE = {
     { id: 'cir-4-1-a', label: 'פיצה או שתיים?', Comp: lazyType(() => import('./types/Pizza.jsx')) },
     { id: 'cir-4-1-b', label: 'איפה הטעות?', Comp: lazyType(() => import('./types/AreaError.jsx')) },
   ],
-  '5. קשת': [],
-  '6. הכל יחד': [],
+  '5. קשת': [
+    { id: 'cir-5-1-g', label: 'איזה חלק?', Comp: lazyType(() => import('./types/ArcPart.jsx')) },
+    { id: 'cir-5-1-a', label: 'מטוטלת', Comp: lazyType(() => import('./types/Pendulum.jsx')) },
+  ],
+  '6. הכל יחד': [
+    { id: 'cir-6-1-c', label: 'כמה סיבובים?', Comp: lazyType(() => import('./types/WheelTurns.jsx')) },
+    { id: 'cir-6-1-a', label: 'מיתר ומרחק', Comp: lazyType(() => import('./types/ChordDist.jsx')) },
+  ],
 };

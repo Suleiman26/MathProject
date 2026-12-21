@@ -17,6 +17,8 @@
   html[data-page="circle"] #root .qcir .stn-row:has(.qcir-u) { grid-template-columns: 5.4em 1.2em 112px; gap: 6px; }
   html[data-page="circle"] #root .qcir .stn-row:has(.qcir-u) .stn-unit { order: 1; text-align: center; }
   html[data-page="circle"] #root .qcir .stn-row:has(.qcir-u) .stn-in { order: 2; }
+  /* a fraction box (cir-5-1-g): its name, then numerator over denominator */
+  html[data-page="circle"] #root .qcir .stn-row.stn-row--fr { grid-template-columns: auto auto; gap: 14px; }
   html[data-page="circle"] #root .qcir .stn-name { white-space: nowrap; }
   html[data-page="circle"] #root .qcir-u { font-size: 1.3rem; font-weight: 700; color: var(--ink, #1c1b19); }
   @media (min-width: 640px) {
