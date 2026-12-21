@@ -35,9 +35,9 @@ const Stops = sample('מקומות לא שווים', {
 }, 'מציבים ובודקים');
 
 const KINDS = [
-  { id: 'graph', name: 'גרף', topic: 'violet', Comp: lazyType(() => import('@/topics/parabola-practice/types/LiftToPoint')) },
+  { id: 'graph', name: 'גרף', topic: 'violet', page: 'parabola-practice', Comp: lazyType(() => import('@/topics/parabola-practice/types/LiftToPoint')) },
   { id: 'count', name: 'מעגל', topic: 'sky', page: 'circle', Comp: lazyType(() => import('@/topics/circle/types/CutCircle')) },
-  { id: 'look', name: 'צעדים', topic: 'blue', Comp: lazyType(() => import('@/topics/linear-function/WalkToAxis')) },
+  { id: 'look', name: 'צעדים', topic: 'blue', page: 'linear-function', Comp: lazyType(() => import('@/topics/linear-function/WalkToAxis')) },
   { id: 'two', name: 'שניים', topic: 'blue', Comp: Two },
   { id: 'stops', name: 'מקומות', topic: 'violet', Comp: Stops },
 ];

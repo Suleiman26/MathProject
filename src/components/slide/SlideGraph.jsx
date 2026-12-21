@@ -4,7 +4,7 @@
      curves  [{ f: (x) => y, tone, key }]  tone: 'base' (given, dashed) · 'tested' (the student's last checked one, grey) ·
              'live' (follows the open slider) · 'ok' (the right one)
      points  [{ x, y, ok }]                a given point; ok = the curve is on it
-     mark    the slider's own number as a tick on the y axis
+     mark    the slider's own number: a dot on the y axis with a short bar to its right (the numbers stand on the left)
      keys    [{ tone, math }]              what each line is, UNDER the picture: no text ever lies on a line */
 import React from 'react';
 import '@/styles/qt-slide.css';
@@ -41,7 +41,8 @@ export default function SlideGraph({ x = [-8, 8], y = [-8, 8], curves = [], poin
         <text x={X(0) + 8} y={Y(y[1]) - 2} className="qsl-name">y</text>
         {mark != null && (
           <g className="qsl-mark" style={{ transform: `translateY(${Y(mark)}px)` }}>
-            <line x1={X(0) - 11} x2={X(0) + 11} y1="0" y2="0" />
+            <line x1={X(0)} x2={X(0) + 11} y1="0" y2="0" />
+            <circle cx={X(0)} cy="0" r="4.6" />
           </g>
         )}
         {points.map((p) => <circle key={`${p.x},${p.y}`} cx={X(p.x)} cy={Y(p.y)} r="5.2" className={`qsl-pt${p.ok ? ' is-ok' : ''}`} />)}

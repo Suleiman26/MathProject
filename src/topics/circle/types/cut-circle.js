@@ -39,8 +39,9 @@ export const inParts = (v) => (v === 2 ? 'בשני חלקים' : `ב-[[${v}]] ח
 export const angleLine = (v) => { const a = angleOf(v); return `${inParts(v)} כל זווית היא ${a.about ? 'בערך ' : ''}[[${a.text}]]`; };
 
 /* step 1 */
-export const ask1 = (it) => `לכמה חלקים שווים מחלקים את המעגל, כדי שכל זווית במרכז תהיה [[${it.deg}°]]? חשבו, ואז הזיזו את המחוון`;
-export const line = (v) => (v === 2 ? 'המעגל מחולק לשני חלקים שווים' : `המעגל מחולק ל-[[${v}]] חלקים שווים`);
+export const ask1 = (it) => `לכמה חלקים שווים מחלקים את המעגל, כדי שכל זווית במרכז תהיה [[${it.deg}°]]? חשבו, ואז הזיזו`;
+/** once the step is over the caption of the picture says it, with the angle */
+export const line = (v, over) => (over ? null : v === 2 ? 'שני חלקים שווים' : `[[${v}]] חלקים שווים`);
 export const check1 = (it, v) => (v === it.n ? { ok: true } : { msg: angleLine(v) });
 export const solved1 = (it) => `[[{360|${it.n}} = ${it.deg}]]: ${inParts(it.n)} כל זווית היא [[${it.deg}°]]`;
 /** the picture; the angle is written only once the exercise is over */
@@ -49,7 +50,7 @@ export const spec = (it) => ({ sliders: SLIDERS, line, check: (v) => check1(it, 
 
 /* step 2 */
 export const ask2 = (it) => `לכמה חלקים שווים מחלקים, אם רוצים שכל זווית תהיה קטנה ב-[[${it.drop}°]] מזו שקיבלתם?`;
-export const rows2 = [{ name: TEXT.slider }];
+export const rows2 = [{ name: 'חלקים' }];
 export function msg2(it, v) {
   if (!Number.isInteger(v) || v < 1) return 'מספר החלקים הוא מספר שלם וחיובי';
   if (v === 1) return 'חלק אחד הוא המעגל כולו: [[360°]]';

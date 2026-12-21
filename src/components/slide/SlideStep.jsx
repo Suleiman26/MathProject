@@ -4,19 +4,22 @@
      SET   slideStep({ label, ask, sliders, line, stage, check, answer, solved, free }): the slider IS the answer. A StepRun
            "own" step on the geometry kit's FigStep (../geo/steps.jsx) and Slider (../geo/Slider.jsx).
              sliders  1 or 2 (./slide-core.js); the start value is never right
-             line(v)  the live line above the slider with the student's own number in it: { a, hot, b? } = maths, hot in colour;
-                      or a Hebrew text with [[maths]]
-             stage({ v, tested, over })  the picture: its live mark follows v; tested = the last value checked and found
-                      wrong (its drawing stays, grey, with its own number, until the next check); over = the step is over.
+             line(v, over)  the live line above the slider with the student's own number in it: { a, hot, b? } = maths, hot in colour;
+                      or a Hebrew text with [[maths]]; null = no line
+             stage({ v, tested, over })  the picture, under the question and above the step card: its live mark follows v;
+                      tested = the last value checked and found wrong (its drawing stays, grey, with its own number, until the
+                      next check); over = the step is over.
                       While over is false it must not use the answer (./slide-testkit.mjs checks it), and it moves with v
              check(v) { ok: true } | { msg }: msg is TRUE for that v and says what v gives, never the right value
              solved   the line under the finished step
-             free     true once the whole exercise is over: the slider opens again and the picture follows it
+             free     true once the whole exercise is over: the slider opens again, now right under the picture, which follows it.
+                      It must leave the step card: any text that changes inside a finished card is a stats row (mp-runtime)
      LOOK  <SlideHead sliders value onChange line?>children</SlideHead> in StepRun's head: a slider that only shows facts, free
            from the start, no "בדיקה", no stats rows. The question lies past its end. useWalk() keeps the place per exercise
            (and how far the student went), so <Trail> can be drawn in the head and again beside the boxes.
    A check: "בדיקה" before any move = a yellow note · wrong = ONE new `fb err` (one stats row) and ✕ on the value; the first
-   move takes only the ✕ away · a value already marked wrong is not a new try · after 3 wrong "הצגת התשובה" · right = done.
+   move takes only the ✕ away · a value already marked wrong is not a new try (the site itself counts a second press on
+   "בדיקה" while the message still stands, in every topic) · after 3 wrong "הצגת התשובה" · right = done.
    Pictures: ./SlideGraph.jsx. Styles: src/styles/qt-slide.css (prefix qsl-). */
 import React, { useState } from 'react';
 import '@/styles/qt-slide.css';
@@ -50,26 +53,29 @@ function Sliders({ sliders, v, onChange, onCheck, mark }) {
 function SlideStep({ label, ask, sliders, line, stage, check, answer, solved, free, onEnd }) {
   const [look, setLook] = useState(null);          // the free value once the exercise is over
   const see = (s) => ({ v: free && look !== null ? look : s.value.v, tested: s.tested ? s.tested.v : null, over: s.locked });
+  const open = (s) => !!free && s.locked;
+  const body = (s) => {
+    const { v, over } = see(s), fr = open(s);
+    return (
+      <div className={`qsl${over ? ' is-over' : ''}${fr ? ' is-free' : ''}`}>
+        {line && <Line line={line(v, over)} />}
+        <Sliders
+          sliders={sliders} v={v} onCheck={over ? undefined : s.check}
+          mark={fr ? undefined : s.ok ? 'ok' : over ? 'locked' : s.bad ? 'bad' : undefined}
+          onChange={(x) => (over ? setLook(x) : s.set({ v: x, moved: true }))}
+        />
+      </div>
+    );
+  };
+  const above = (s) => <>{stage && ask && <p className="qsl-ask"><Glued text={ask} /></p>}{stage && stage(see(s))}{open(s) && body(s)}</>;
   return (
     <FigStep
-      label={label} ask={ask} solved={solved} onEnd={onEnd}
+      label={label} ask={stage ? undefined : ask} solved={solved} onEnd={onEnd}
       init={{ v: startOf(sliders), moved: false }} answer={{ v: answer, moved: true }}
       check={(x) => (x.moved ? check(x.v) : { empty: true, note: NOT_MOVED })}
       sameNote={(x) => `${SEEN}: ${check(x.v).msg}`}
-      stage={stage && ((s) => stage(see(s)))}
-      render={(s) => {
-        const { v, over } = see(s), open = over && free;
-        return (
-          <div className={`qsl${over ? ' is-over' : ''}${open ? ' is-free' : ''}`}>
-            {line && <Line line={line(v)} />}
-            <Sliders
-              sliders={sliders} v={v} onCheck={over ? undefined : s.check}
-              mark={open ? undefined : s.ok ? 'ok' : over ? 'locked' : s.bad ? 'bad' : undefined}
-              onChange={(x) => (over ? setLook(x) : s.set({ v: x, moved: true }))}
-            />
-          </div>
-        );
-      }}
+      stage={stage || free ? above : undefined}
+      render={(s) => (open(s) ? null : body(s))}
     />
   );
 }

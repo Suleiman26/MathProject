@@ -51,7 +51,7 @@ export function trail(it, { v, far, known, open }) {
 }
 
 const way = (it) => (it.x0 > 0 ? 'שמאלה' : 'ימינה');
-export const head = (it) => `הנקודה [[(${it.x0}, ${it.y0})]] נמצאת על ישר. הזיזו אותה לאורך הישר לכיוון ציר [[y]], ושימו לב איך [[y]] משתנה`;
+export const head = (it) => `הנקודה [[(${it.x0}, ${it.y0})]] נמצאת על ישר. הזיזו אותה לאורך הישר לכיוון ציר [[y]], ועקבו אחרי ה-[[y]] שלה`;
 /** "בכל צעד ה-y יורד ב-2" for the walk towards the axis */
 export function stepLine(it) {
   const d = -Math.sign(it.x0) * it.m * it.s;
@@ -63,7 +63,7 @@ function placeOf(it, v) {
   return x === null || h === null || Math.abs(Number(x)) > 200 ? null : `הישר נמצא בגובה [[${h}]] ב-[[x = ${x}]]`;
 }
 
-export const intro1 = 'באיזה גובה הישר פוגש את ציר [[y]]? זה ה-[[b]] במשוואה [[y = mx + b]]';
+export const intro1 = 'מה ה-[[y]] כשמגיעים ל-[[x = 0]]? זה ה-[[b]] ב-[[y = mx + b]]';
 export const rows1 = () => [{ name: 'b =', unit: '' }];
 export function msg1(it, v) {
   if (Math.abs(v - (it.y0 + it.m * it.x0)) < 1e-9) return `כשהולכים ${way(it)}, לכיוון הציר, ${stepLine(it)}`;

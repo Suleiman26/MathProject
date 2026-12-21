@@ -44,7 +44,7 @@ export const formula = (it) => `y = ${base(it)} + k`;
 const at = (it, x) => it.a * x * x;
 
 /* step 1 */
-export const ask1 = (it) => `איזה [[k]] מעביר את הפרבולה [[${formula(it)}]] דרך הנקודה [[${pt(it.x, it.y)}]]? חשבו, ואז הזיזו את המחוון`;
+export const ask1 = (it) => `איזה [[k]] מעביר את [[${formula(it)}]] דרך הנקודה [[${pt(it.x, it.y)}]]? חשבו, ואז הזיזו`;
 export const line = (it) => (k) => ({ a: `y = ${base(it)}`, hot: signed(k) });
 export function check1(it, k) {
   if (same(k, it.k)) return { ok: true };

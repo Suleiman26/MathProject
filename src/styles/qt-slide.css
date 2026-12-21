@@ -8,10 +8,27 @@
   .qsl-line.is-math { font-size: 1.3rem; direction: ltr; unicode-bidi: isolate; }
   .qsl-hot { color: var(--a-700); font-weight: 800; }
   .qsl.is-over:not(.is-free) .qsl-hot { color: var(--ok-700); }
-  .qsl .gk-sl { margin-top: 4px; }
+  /* the label and [ − value + ] in one row, the track under them over the full width: beside the two buttons it had only 60px
+     left on a 320px phone (35 places) */
+  .qsl .gk-sl :is(.gk-sl-top, .gk-sl-row) { display: contents; }
+  .qsl .gk-sl { grid-template-columns: 44px minmax(42px, auto) 44px minmax(0, 1fr); grid-template-areas: "minus out plus label" "track track track track" "ticks ticks ticks ticks"; align-items: center; gap: 0 2px; margin-top: 2px; direction: ltr; }
+  .qsl .gk-sl-label { grid-area: label; direction: rtl; padding-inline-end: 4px; line-height: 1.25; }
+  .qsl .gk-sl-out { grid-area: out; position: relative; justify-content: center; align-self: center; height: 34px; border-radius: 10px; }
+  .qsl .gk-sl.is-bad .gk-sl-out { background: var(--bad-50); box-shadow: inset 0 0 0 1.5px var(--bad-500); }
+  .qsl .gk-sl.is-ok .gk-sl-out { background: var(--ok-50); box-shadow: inset 0 0 0 1.5px var(--ok-500); }
+  .qsl .gk-sl-val { min-width: 2ch; text-align: center; font-size: 1.35rem; }
+  .qsl .gk-sl-badge { position: absolute; top: -11px; left: 50%; width: 18px; height: 18px; margin: 0 0 0 -9px; font-size: .66rem; }
+  .qsl .gk-sl-btn:first-child { grid-area: minus; }
+  .qsl .gk-sl-btn:last-child { grid-area: plus; }
+  .qsl .gk-sl-track { grid-area: track; }
+  .qsl .gk-sl-ticks { grid-area: ticks; margin: -8px 0 0; }
   .qsl .gk-sl-btn { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
-  /* a picture above the step card */
+  .gk-figstep .gk-solved > .gk-tick { flex: none; }
+
+  /* the question, then the picture, both above the step card: picture and slider stay on one phone screen together */
+  .qsl-ask { margin: 0 0 10px; font-size: 1.08rem; font-weight: 700; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+  .qsl-ask :is(.nw-m, .nw-v) { color: inherit !important; }
   .qsl-fig { margin: 0 auto; width: 100%; max-width: 330px; }
   .qsl-fig svg { display: block; width: 100%; height: auto; direction: ltr; overflow: visible; }
   .qsl-grid { stroke: var(--line); stroke-width: 1; }
@@ -26,6 +43,7 @@
   .qsl-curve.is-ok { stroke: var(--ok-600); }
   .qsl-mark { transition: transform 120ms cubic-bezier(.2, .8, .2, 1); }
   .qsl-mark line { stroke: var(--a-600); stroke-width: 5; stroke-linecap: round; }
+  .qsl-mark circle { fill: var(--a-600); stroke: #fff; stroke-width: 1; }
   .qsl-pt { fill: #f97316; stroke: #fff; stroke-width: 2; }
   .qsl-pt.is-ok { fill: var(--ok-600); }
   .qsl-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; min-height: 1.7em; margin-top: 2px; font-size: .95rem; font-weight: 700; color: var(--ink-2); }
@@ -37,14 +55,15 @@
 
   /* LOOK: the walk so far */
   .qsl-head { max-width: 440px; margin: 0 auto 14px; }
-  .qsl-trail { margin: 6px auto 4px; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; }
-  .qsl-trail :is(th, td) { box-sizing: border-box; min-width: 41px; height: 34px; padding: 0 4px; text-align: center; font-size: 1.02rem; font-weight: 700; color: var(--ink); }
-  .qsl-trail th { min-width: 30px; background: var(--surface-2, #f7f6f3); color: var(--ink-2); font-size: 1.1rem; }
+  .qsl-trail { width: 100%; max-width: 330px; table-layout: fixed; margin: 6px auto 4px; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; }
+  .qsl-trail :is(th, td) { box-sizing: border-box; height: 34px; padding: 0; text-align: center; font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+  .qsl-trail th { width: 26px; background: var(--surface-2, #f7f6f3); color: var(--ink-2); font-size: 1.1rem; }
   .qsl-trail tr + tr > * { border-top: 1px solid var(--line); }
   .qsl-trail td { border-left: 1px solid var(--line); }
   .qsl-trail tr:first-child td { font-weight: 600; color: var(--ink-2); }
-  .qsl-trail td.is-gap { min-width: 22px; width: 22px; padding: 0; color: var(--ink-3); }
-  .qsl-trail td.is-axis { background: var(--surface-2, #f7f6f3); box-shadow: inset 2.5px 0 0 var(--ink), inset -2.5px 0 0 var(--ink); }
+  .qsl-trail td.is-gap { width: 20px; color: var(--ink-3); }
+  .qsl-trail td.is-axis { background: var(--surface-2, #f7f6f3); }
+  .qsl-trail tr:first-child td.is-axis:not(.is-here) { background: var(--ink-2); color: #fff; font-weight: 800; }
   .qsl-trail td.is-axis.is-empty { color: var(--a-700); font-weight: 800; font-size: 1.15rem; }
   .qsl-trail td.is-here { background: var(--a-50); color: var(--a-800); font-weight: 800; }
   .qsl-trail b { display: inline-block; font-weight: inherit; animation: qsl-in 200ms cubic-bezier(.2, .8, .2, 1) 1; }
@@ -53,6 +72,6 @@
   .qsl-again { display: none; }
   html.kp-open .qsl-again { display: block; }
 
-  @media (min-width: 640px) { .qsl-trail :is(th, td) { min-width: 56px; height: 38px; } .qsl-trail td.is-gap { min-width: 30px; } }
+  @media (min-width: 640px) { .qsl-trail { max-width: 400px; } .qsl-trail :is(th, td) { height: 38px; } }
   @media (prefers-reduced-motion: reduce) { .qsl-mark { transition: none; } .qsl-trail b { animation: none; } }
 }
