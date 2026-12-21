@@ -1,6 +1,6 @@
 /* "הרימו עד הנקודה" (qtypes pp-2-1-d), chapter "2. הזזות של פרבולה", group "הזזה אנכית" (slider plan 2026-12-21 + Fable review).
    Step 1 (slider = the answer): a point is marked; set k so that y = ax^2 + k passes through it. While the slider moves only the
-   formula and a tick at height k on the y axis follow it; a parabola is drawn only after a check (the student's own one).
+   formula and a dot at height k on the y axis follow it; a parabola is drawn only after a check (the student's own one).
    Step 2: the same with a point far outside the picture, typed: trial and error on the graph does not solve it.
    Cards: a ∈ ±1, ±2; x ∈ ±1..±3, both heights −6..6, k ∈ −6..6 without 0 (152 cards). k = −6..6 and a window of ±8 (not ±8 in
    ±8, Fable MUST 5): every parabola the slider can give shows at least 2 units of itself. First: his two examples.

@@ -42,8 +42,7 @@
   .qsl-curve.is-live { stroke: var(--a-600); }
   .qsl-curve.is-ok { stroke: var(--ok-600); }
   .qsl-mark { transition: transform 120ms cubic-bezier(.2, .8, .2, 1); }
-  .qsl-mark line { stroke: var(--a-600); stroke-width: 5; stroke-linecap: round; }
-  .qsl-mark circle { fill: var(--a-600); stroke: #fff; stroke-width: 1; }
+  .qsl-mark circle { fill: var(--a-600); stroke: #fff; stroke-width: 2; }
   .qsl-pt { fill: #f97316; stroke: #fff; stroke-width: 2; }
   .qsl-pt.is-ok { fill: var(--ok-600); }
   .qsl-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; min-height: 1.7em; margin-top: 2px; font-size: .95rem; font-weight: 700; color: var(--ink-2); }
