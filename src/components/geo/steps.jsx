@@ -6,7 +6,9 @@
                 props: label, ask, opts [{ key, text, fig? }], right [keys], why?
      SetStep    type ALL the values, in any order, one chip each (tri-2-1-c)   props: label, ask, right [numbers], unit
      EqStep     pick the equation, then solve it in the shared EqBox (the EQ ideas)
-                props: label, ask, pick? { opts [equations], right }, equation, answer, letter
+                props: label, ask, pick? { opts [equations], right }, equation, answer, letter, solvedText
+                (text, or a function of EqBox's result); not only geometry (2026-12-21): box {} = more EqBox props
+                (goal, chips, cross, domain, whole, hint, onStep…), accept(result) = what counts as solved
      FigStep    a figure task in a step card (TF / SL / DR / GR / PC from K0b on)
                 props: label, ask, init, stage(state) → the figure, render(state) → the controls, check(value) →
                 { ok, msg, empty? }, answer; state = { value, set, locked, shown, bad, ok }.
@@ -182,12 +184,13 @@ export function SetStep({ label, ask, right, unit = '', onEnd }) {
 }
 
 /* ── EqStep ──────────────────────────────────────────────────────────────── */
-export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solvedText, onEnd }) {
+export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solvedText, box = {}, accept = (r) => eqSolved(r, answer), onEnd }) {
   const [phase, setPhase] = useState(pick ? 'pick' : 'solve');
   const [said, setSaid] = useState(null);
   const [tries, setTries] = useState(0);
   const [msg, setMsg] = useState(null);
   const [status, setStatus] = useState('open');
+  const [text, setText] = useState(null);
   const firstTry = useRef(true);
   const seq = useRef(0);
   const { wrap, same, wrongAt, showBlocked } = useCheck(`${phase}:${said}`);
@@ -200,8 +203,9 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
   }
   function show() { if (phase !== 'pick' || showBlocked()) return; firstTry.current = false; setSaid(pick.right); setMsg(null); setPhase('solve'); }
   function solved(r) {
-    if (status !== 'open' || !eqSolved(r, answer)) return;
+    if (status !== 'open' || !accept(r)) return;
     const st = firstTry.current ? 'done' : 'shown';
+    setText(typeof solvedText === 'function' ? solvedText(r) : solvedText || `[[${letter} = ${answer}]]`);
     setStatus(st); onEnd(st);
   }
   return (
@@ -220,9 +224,9 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
       {phase === 'pick' && <Go tries={tries} open onCheck={verify} onShow={show} kpOk={false} />}
       {phase === 'pick' && <Fb msg={msg} />}
       {phase === 'solve' && status === 'open' && (
-        <div className="gk-eqbox"><EqBox key={equation} equation={equation} bare tone="topic" showDone={false} chips={[letter]} onSolved={solved} /></div>
+        <div className="gk-eqbox"><EqBox key={equation} equation={equation} bare tone="topic" showDone={false} chips={[letter]} {...box} onSolved={solved} /></div>
       )}
-      {status !== 'open' && <p className="gk-solved" dir="rtl"><span className="gk-tick" aria-hidden="true">✓</span><Glued text={solvedText || `[[${letter} = ${answer}]]`} /></p>}
+      {status !== 'open' && <p className="gk-solved" dir="rtl"><span className="gk-tick" aria-hidden="true">✓</span><Glued text={text} /></p>}
     </Shell>
   );
 }
