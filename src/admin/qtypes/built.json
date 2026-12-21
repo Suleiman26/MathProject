@@ -2611,6 +2611,115 @@
       ],
       "level": "medium",
       "ref": "src/topics/circle/types/MoreTurns.jsx, more-turns.js"
+    },
+    {
+      "id": "ineq-2-1-b",
+      "date": "2026-12-21",
+      "tab": "2. ציר מספרים › תרגול נוסף › ממילים לסימן",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-1-b",
+      "type": "ממילים לסימן",
+      "desc": "שני משפטים במילים על אותו מספר (גדול מ-, לפחות, לא פחות מ-, לכל היותר, או יותר…). לכל משפט בוחרים את אי-השוויון שמתאים לו מתוך ארבעה.",
+      "answer": [
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/inequalities/WordsSign.jsx, words-sign.js"
+    },
+    {
+      "id": "ineq-2-1-a",
+      "date": "2026-12-21",
+      "tab": "2. ציר מספרים › תרגול נוסף › שני קצוות",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-1-a",
+      "type": "קטע בין שני מספרים",
+      "desc": "קטע על הציר עם עיגול ריק או מלא בכל קצה. מקלידים את שני הקצוות, ובוחרים את אי-השוויון הכפול מתוך ארבעה.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/TwoEnds.jsx, two-ends.js"
+    },
+    {
+      "id": "ineq-2-1-c",
+      "date": "2026-12-21",
+      "tab": "2. ציר מספרים › תרגול נוסף › מה לא נכון כאן?",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-1-c",
+      "type": "מה לא נכון כאן?",
+      "desc": "קרן על הציר ותשובה שכתבו לה. בוחרים מה שגוי: הכיוון, העיגול, שניהם או כלום, ואז בוחרים את אי-השוויון הנכון.",
+      "answer": [
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/WhatsWrong.jsx, whats-wrong.js"
+    },
+    {
+      "id": "ineq-2-2-a",
+      "date": "2026-12-21",
+      "tab": "2. ציר מספרים › תרגול נוסף › זה פתרון?",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-2-a",
+      "type": "זה פתרון?",
+      "desc": "אי-שוויון וחמישה מספרים, ביניהם מספר לא שלם. מציבים כל מספר ומסמנים את כל הפתרונות.",
+      "answer": [
+        "multi-choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/IsSolution.jsx, is-solution.js"
+    },
+    {
+      "id": "ineq-2-3-c",
+      "date": "2026-12-21",
+      "tab": "2. ציר מספרים › תרגול נוסף › מי מתאים?",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-3-c",
+      "type": "סיפור עם שני גבולות",
+      "desc": "סיפור עם שני גבולות (גיל, מספר ילדים, שחקנים). בוחרים אי-שוויון כפול, ואז מסמנים את כל המספרים השלמים שמתאימים.",
+      "answer": [
+        "choice",
+        "multi-choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/WhoFits.jsx, who-fits.js"
+    },
+    {
+      "id": "ineq-1-1-c",
+      "date": "2026-12-21",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › סיפורים",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-c",
+      "type": "סיפור עם לכל היותר או לפחות",
+      "desc": "סיפור (חדר כושר, חיסכון…): בוחרים אי-שוויון, פותרים אותו, ומקלידים את התשובה השלמה שמתאימה לסיפור.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/Stories.jsx, word-stories.js"
+    },
+    {
+      "id": "ineq-4-1-b",
+      "date": "2026-12-21",
+      "tab": "4. אי-שוויון ריבועי › תרגול נוסף › כל מספר או אף מספר",
+      "href": "/topics/inequalities?ch=4.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-4-1-b",
+      "type": "כל מספר, אף מספר או מספר אחד",
+      "desc": "אי-שוויון ריבועי שלפרבולה שלו אין שורשים או יש שורש אחד. בוחרים: כל מספר, אין פתרון, מספר אחד בלבד או כל מספר חוץ מאחד; כשיש מספר מיוחד מקלידים אותו.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/AllNone.jsx, all-none.js"
+    },
+    {
+      "id": "ineq-4-1-a",
+      "date": "2026-12-21",
+      "tab": "4. אי-שוויון ריבועי › תרגול נוסף › קודם לסדר",
+      "href": "/topics/inequalities?ch=4.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-4-1-a",
+      "type": "קודם לסדר",
+      "desc": "אי-שוויון ריבועי שלא מסודר: בוחרים את הצורה שבה הכול באגף אחד, מוצאים את שני השורשים, ובוחרים את הפתרון.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/TidyFirst.jsx, tidy-first.js"
     }
   ]
 }
