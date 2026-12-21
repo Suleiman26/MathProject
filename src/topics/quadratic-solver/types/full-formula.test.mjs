@@ -44,7 +44,8 @@ test('messages of step 3: "divided by 2" only for a × a solution that is not it
       const vals = it.count === 2 ? [String(it.roots[0]), String(v)] : [String(v)], [t] = check3(it, vals).msgs; okText(t, true);
       const from = (f) => it.roots.some((x) => Math.abs(f(x) - v) < 1e-9);
       if (/במקום/.test(t) && /^חילקתם ב-\[\[2\]\]/.test(t)) { hits += 1; assert.ok(it.a !== 1 && from((x) => it.a * x)); }
-      if (/^חילקתם ב-\[\[a\]\]/.test(t)) assert.ok(it.a !== 1 && from((x) => 2 * x)); if (/של \[\[-b\]\]/.test(t)) assert.ok(from((x) => -x));
+      if (it.a === 2 && from((x) => 2 * x) && !from((x) => -x)) assert.match(t, /^חילקתם ב-\[\[2\]\]/);
+      if (/^חילקתם ב-\[\[a\]\]/.test(t)) assert.ok(it.a > 2 && from((x) => 2 * x)); if (/של \[\[-b\]\]/.test(t)) assert.ok(from((x) => -x));
       if (/^בהצבה/.test(t) && !/לא שווים/.test(t)) { const n = nums(t); assert.equal(n[0], v); assert.ok(Math.abs(n[1] - L(v)) < 1e-9 && n[2] === 0 && n[1] !== 0); }
     }
   }
