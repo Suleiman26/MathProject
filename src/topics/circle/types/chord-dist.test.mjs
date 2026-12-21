@@ -21,7 +21,7 @@ test('wrong ideas: never accepted, each gets a true message', () => {
     const no = (x, k = 0) => { assert.equal(x.ok[k], false, it.sig); return x.msgs[0]; };
     assert.match(no(check1(it, [String(m)])), /כולו/); assert.match(no(check1(it, [String(h)])), /המרחק/);
     const s2 = (v) => no(check2(it, [String(Math.round(v * 100) / 100)]));
-    assert.match(s2(a + h), /לא מחברים/); assert.match(s2(r * r), /שורש/); assert.match(s2(Math.sqrt(Math.abs(a * a - h * h))), /מחברים את הריבועים/); assert.match(s2(Math.sqrt(m * m + h * h)), /חצי המיתר/);
+    assert.match(s2(a + h), a + h === Math.abs(a * a - h * h) ? /סכום הריבועים/ : /לא מחברים/); assert.match(s2(r * r), /שורש/); assert.match(s2(Math.sqrt(Math.abs(a * a - h * h))), /מחברים את הריבועים/); assert.match(s2(Math.sqrt(m * m + h * h)), /חצי המיתר/);
     assert.match(s2(2 * r), /הקוטר/); assert.match(s2(Math.max(a, h)), /היתר ארוך/); assert.match(s2(Math.min(a, h)), /היתר ארוך|הריבועים/);
     for (let v = 1; v < 700; v++) if (v !== r) { const t = msg2(it, v); if (/היתר ארוך/.test(t)) assert.ok(v <= Math.max(a, h)); if (/שורש/.test(t)) assert.equal(v, r * r); if (/הקוטר/.test(t)) assert.equal(v, 2 * r); }
     const sw = check3(it, [String(r * r), String(2 * r)]); assert.deepEqual(sw.ok, [false, false]); assert.deepEqual(sw.msgs, ['התחלפו ההיקף והשטח']);
@@ -34,7 +34,7 @@ test('texts', () => {
   for (const it of cards) {
     const { a, h, r, chord } = it;
     [head(it), solved1(it), solved2(it), solved3(it)].forEach((s) => { lint(s); noStop(s); });
-    const ms = [msg1(it, chord), msg1(it, h), msg1(it, 1), ...[a + h, r * r, 2 * r, 1, 500, Math.sqrt(chord * chord + h * h)].map((v) => msg2(it, v)), ...[0, 1].flatMap((i) => [r, 2 * r, r * r, 4 * r * r, 1].map((v) => msg3(it, i, v, [v, v])))];
+    const ms = [msg1(it, chord), msg1(it, h), msg1(it, 1), ...[a + h, Math.abs(a * a - h * h), r * r, 2 * r, 1, 500, Math.sqrt(chord * chord + h * h)].map((v) => msg2(it, v)), ...[0, 1].flatMap((i) => [r, 2 * r, r * r, 4 * r * r, 1].map((v) => msg3(it, i, v, [v, v])))];
     ms.forEach((s) => { lint(s, { fb: true }); noStop(s); });
   }
 });

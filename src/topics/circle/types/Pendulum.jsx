@@ -12,7 +12,7 @@ export default function Pendulum() {
     <CircRun
       makeDeck={makeDeck}
       view={(it) => ({
-        title: TEXT.title,
+        title: TEXT.title[it.story],
         head: <><Head text={head(it)} /><Pic rVal={it.r} arcHighlight={[0, it.deg]} sectorAngle={it.deg} sectorColor="rgba(3,105,161,0.06)" label={`${it.deg}°`} /></>,
         steps: [
           { kind: 'num', label: TEXT.labels[it.kind][0], rows: [{ name: TEXT.rows[0], unit: PI }], check: (v) => check1(it, v), solved: <Solved text={solved1(it)} /> },

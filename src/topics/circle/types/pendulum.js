@@ -1,17 +1,17 @@
 /* "מטוטלת" (qtypes cir-5-1-a), chapter "5. קשת" (plan-circle-2.md + Fable review).
    Stories (bag 2 : 1 : 1): PEND a pendulum (24…90 cm; 30°, 45°, 60°), WIPER a car wiper (30…60 cm; 90°, 120°, 150°),
    SWING a swing (180…300 cm by 10; 30°, 45°, 60°, 90°). The arc's number before π is always whole. ONE way : BACK (there and
-   back) = 2 : 1. Step 1: one arc, with π; step 2: the whole way as a number (π ≈ 3.14). Fixed card (his example): 60 cm,
+   back) = 1 : 1. The card's title goes by the story (the chip stays "מטוטלת"). Step 1: one arc, with π; step 2: the whole way as a number (π ≈ 3.14). Fixed card (his example): 60 cm,
    30°, one way. Angles only from the chapter's own list, so CircleSVG's label places are proven.
    Pure logic, no React. Tests: ./pendulum.test.mjs */
 import { bag, deckOf, withFixed, pick, boxes, near, pi, dec } from './circ-kit.js';
 import { gcd } from '../../equations-advanced/more-kit.js';
 
 export const TEXT = {
-  title: 'מטוטלת',
+  title: { PEND: 'מטוטלת', WIPER: 'מגב של מכונית', SWING: 'נדנדה' },
   labels: { ONE: ['1. אורך הקשת', '2. הדרך'], BACK: ['1. אורך הקשת בכיוון אחד', '2. הדרך הלוך ושוב'] },
   rows: ['הקשת', 'הדרך'],
-  lesson: 'הדרך של הקצה היא קשת: אותו חלק מההיקף כמו שהזווית היא מסיבוב שלם',
+  lesson: 'הדרך היא קשת: אותו חלק מההיקף כמו שהזווית היא מסיבוב שלם',
 };
 const range = (a, b, s) => Array.from({ length: Math.floor((b - a) / s) + 1 }, (_, i) => a + i * s);
 const STORY = {
@@ -29,7 +29,7 @@ export function card(key, story, kind, r, deg) {
 }
 export const FIXED = [(key) => card(key, 'PEND', 'ONE', 60, 30)];
 export function makeDeck(r = Math.random) {
-  const kinds = bag(r, ['ONE', 'BACK'], [2, 1]);
+  const kinds = bag(r, ['ONE', 'BACK'], [1, 1]);
   const degs = Object.fromEntries(Object.keys(STORY).map((s) => [s, bag(r, STORY[s].degs)]));
   const make = (r2, story, key) => { const d = degs[story](); return card(key, story, kinds(), pick(r2, lengths(story, d)), d); };
   return withFixed(r, deckOf(r, bag(r, Object.keys(STORY), [2, 1, 1]), make, 'pm'), FIXED);

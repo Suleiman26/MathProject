@@ -31,6 +31,7 @@ export function msg2(it, v) {
   const { a, h, r, chord } = it, diff = Math.abs(a * a - h * h);
   if (v === r * r) return 'זה [[r^2]], וצריך עוד להוציא שורש';
   if (v === 2 * r) return 'זה הקוטר, לא הרדיוס';   // before the sums: on 3-4-5 the chord + the distance is 10 too
+  if (v === a + h && v === diff) return 'הרדיוס הוא היתר: [[r^2]] הוא סכום הריבועים של הניצבים';   // 3-4-5: 7 is 3 + 4 and also 16 - 9
   if (v === a + h || v === chord + h) return 'לא מחברים את הצלעות: מחברים את הריבועים שלהן';
   if (v === diff || isRoot(v, diff)) return 'הרדיוס הוא היתר, ולכן מחברים את הריבועים';
   if (isRoot(v, chord * chord + h * h)) return 'הניצב הוא חצי המיתר, לא המיתר כולו';

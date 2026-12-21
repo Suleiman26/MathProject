@@ -30,6 +30,7 @@ test('wrong ideas: never accepted, each gets a true message', () => {
 });
 test('texts', () => {
   lint(TEXT.lesson);
+  for (const it of cards) assert.ok(head(it).includes(TEXT.title[it.story]), it.sig);
   for (const it of cards) {
     [head(it), solved1(it), solved2(it)].forEach((s) => { lint(s); noStop(s); });
     [1, 2 * it.r, 2 * it.c, it.c / 2, (it.r * it.c) / 2].forEach((v) => { const s = msg1(it, v); lint(s, { fb: true }); noStop(s); });
@@ -37,6 +38,6 @@ test('texts', () => {
   }
 });
 test('rates', () => {
-  about(share(cards, (it) => it.story === 'PEND'), 0.5); about(share(cards, (it) => it.kind === 'ONE'), 2 / 3);
+  about(share(cards, (it) => it.story === 'PEND'), 0.5); about(share(cards, (it) => it.kind === 'ONE'), 0.5);
   console.log(`cir-5-1-a: ${new Set(cards.map((it) => it.sig)).size} cards, "x 3.14 and done" in step 2 ${share(cards, (it) => passes(check2(it, [String(3.14 * it.c)]))).toFixed(3)} (after the real step)`);
 });
