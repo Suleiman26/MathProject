@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeDeck, spec, why, ends, TEXT, FIXED } from './near-end.js';
-import { sat, clean, cardsOf, near, noRepeat, pieces, seeded } from './iq-testkit.mjs';
+import { sat, clean, cardsOf, near, noRepeat, noDashMinus, pieces, seeded } from './iq-testkit.mjs';
 import { checkDeck } from '../../components/sort/sort-testkit.mjs';
 const cards = cardsOf(makeDeck);
 
@@ -41,7 +41,7 @@ test('kinds, numbers next to the ends, every reason true for its card', () => {
     assert.ok(xs.filter((x) => es.some((e) => x !== e && Math.abs(x - e) <= 0.5)).length >= 2);
     const n = xs.filter(f).length; assert.ok(n >= 2 && n <= 4);
     for (const c of it.cards) {
-      const w = why(it, c), p = pieces(w).map(Number); clean([w]);
+      const w = why(it, c), p = pieces(w).map(Number); clean([w]); noDashMinus([w]);
       if (/עצמו/.test(w)) { assert.equal(p[0], c.x); assert.equal(!/לא נכלל/.test(w), f(c.x)); assert.equal(/מלא|<=/.test(w), f(c.x)); }
       else if (/ומשמאל/.test(w)) assert.ok(p[0] < c.x && c.x < p[1] && f(c.x));
       else { assert.ok(/מימין/.test(w) ? c.x > p[0] : c.x < p[0], w); assert.equal(/של הקו הצבוע/.test(w), f(c.x)); }
@@ -55,5 +55,5 @@ test('his two examples come first', () => {
   assert.deepEqual(a.cards.filter((c) => c.box === 'in').map((c) => c.math), ['-3', '1.9', '0', '-2.99']); assert.equal(a.text, '-3 <= x < 2');
   assert.deepEqual(b.cards.filter((c) => c.box === 'out').map((c) => c.math), ['-1.5', '-2']);
   assert.deepEqual(cards(9, 2).map((c) => c.sig), [a.sig, b.sig]);
-  clean([TEXT.ask, TEXT.lesson, ...Object.values(TEXT.head)]);
+  clean([TEXT.ask, TEXT.lesson, ...Object.values(TEXT.head)]); noDashMinus([TEXT.lesson]);
 });

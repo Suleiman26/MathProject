@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeDeck, spec, why, FIXED, TEXT, BOXES } from './answer-shape.js';
-import { fx, sat, clean, cardsOf, noRepeat, pieces, seeded } from './iq-testkit.mjs';
+import { fx, sat, clean, cardsOf, noRepeat, noDashMinus, pieces, seeded } from './iq-testkit.mjs';
 import { checkDeck } from '../../components/sort/sort-testkit.mjs';
 const cards = cardsOf(makeDeck);
 const XS = Array.from({ length: 121 }, (_, i) => -15 + i / 4);
@@ -44,8 +44,8 @@ test('never exactly one root; reasons, notes and lengths', () => {
       assert.equal(c.note, z.length ? `השורשים: [[${z.join(', ')}]]` : 'אין שורשים');
       const g = fx(c.expr), curve = g(1) + g(-1) - 2 * g(0);
       for (const b of BOXES) if (b.id !== c.box) {
-        const w = why(c, b.id); clean([w]);
-        if (/שני שורשים/.test(w)) assert.deepEqual(pieces(w).map(Number), z);
+        const w = why(c, b.id); clean([w]); noDashMinus([w, c.note]);
+        if (/שני שורשים/.test(w)) assert.deepEqual(pieces(w)[0].split(', ').map(Number), z);
         else if (/הפרבולה/.test(w)) { assert.equal(/מחייכת/.test(w), curve > 0); assert.equal(/אין מינוס/.test(w), curve > 0); assert.equal(/מתחת/.test(w), /</.test(c.math)); assert.equal(/או עליו/.test(w), /=/.test(c.math)); }
         else if (/אין שורשים/.test(w)) assert.equal(z.length, 0);
         else { assert.equal(Number(pieces(w)[1]), g(0)); assert.equal(!/לא נכון/.test(w), sat(`[[${c.math}]]`)(0)); assert.equal(sat(`[[${pieces(w)[2]}]]`)(0), sat(`[[${c.math}]]`)(0)); }
@@ -58,5 +58,5 @@ test('never exactly one root; reasons, notes and lengths', () => {
 test('his example comes first', () => {
   const it = FIXED[0]('x');
   assert.deepEqual(it.cards.map((c) => `${c.math} ${c.box}`), ['(x - 2)(x + 3) < 0 in', 'x^2 - 9 > 0 sides', 'x^2 + 1 > 0 all', 'x^2 + 1 < 0 none', '9 - x^2 < 0 sides']);
-  assert.equal(cards(2, 1)[0].sig, it.sig); clean([TEXT.ask, TEXT.lesson]);
+  assert.equal(cards(2, 1)[0].sig, it.sig); clean([TEXT.ask, TEXT.lesson]); noDashMinus([TEXT.lesson, 'ו-3']); assert.throws(() => noDashMinus(['[[-5]] ו-[[-2]]']));
 });

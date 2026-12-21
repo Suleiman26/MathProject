@@ -65,7 +65,7 @@ const LOOK = { '<': 'מתחת לציר ה-[[x]]', '<=': 'מתחת לציר ה-[[
 /** never the name of the right box (4 boxes) */
 export function why(c, said) {
   if (c.roots) {
-    if (said === 'all' || said === 'none') return `לביטוי יש שני שורשים, [[${num(c.roots[0])}]] ו-[[${num(c.roots[1])}]], ולכן הוא גם חיובי וגם שלילי`;
+    if (said === 'all' || said === 'none') return `לביטוי יש שני שורשים, [[${c.roots.map(num).join(', ')}]], ולכן הוא גם חיובי וגם שלילי`;
     const sign = c.a > 0 ? 'אין מינוס' : 'יש מינוס';
     return `${c.open ? 'כשפותחים סוגריים, ' : ''}לפני [[x^2]] ${sign}: הפרבולה ${c.a > 0 ? 'ישרה (מחייכת)' : 'הפוכה (עצובה)'}, ומחפשים איפה היא ${LOOK[c.op]}`;
   }

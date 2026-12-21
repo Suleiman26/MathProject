@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeDeck, spec, why, lesson, boxAt, FIXED, TEXT, BOXES } from './two-conditions.js';
-import { sat, clean, cardsOf, near, noRepeat, pieces, seeded } from './iq-testkit.mjs';
+import { sat, clean, cardsOf, near, noRepeat, noDashMinus, pieces, seeded } from './iq-testkit.mjs';
 import { checkDeck } from '../../components/sort/sort-testkit.mjs';
 const cards = cardsOf(makeDeck);
 const lines = (it) => it.lines.map((l) => `[[${pieces(l)[0]}]]`);
@@ -37,7 +37,7 @@ test('kinds, the empty box, every reason and the closing line are true', () => {
       assert.ok(Number.isInteger(c.x) && Math.abs(c.x) <= 12);
       assert.equal(c.note, `1: ${f[0](c.x) ? 'כן' : 'לא'}, 2: ${f[1](c.x) ? 'כן' : 'לא'}`);
       for (const b of BOXES) if (b.id !== c.box) {
-        const w = why(it, c, b.id); clean([w]);
+        const w = why(it, c, b.id); clean([w]); noDashMinus([w, l]);
         const i = Number(/בתנאי (\d)/.exec(w)[1]) - 1, ok = f[i](c.x);
         assert.equal(!/וזה לא נכון/.test(w), ok); assert.equal(sat(`[[${pieces(w)[0]}]]`)(0), ok);
         assert.equal(/שוויון/.test(w), c.x === it.conds[i].n);
