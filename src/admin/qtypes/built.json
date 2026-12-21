@@ -3459,6 +3459,58 @@
       ],
       "level": "medium",
       "ref": "src/topics/parabola-practice/types/NarrowWide.jsx, narrow-wide.js"
+    },
+    {
+      "id": "ineq-2-3-e",
+      "date": "2026-12-21",
+      "tab": "2. ציר מספרים › תרגול נוסף › ליד הקצה",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-3-e",
+      "type": "לא רק שלמים",
+      "desc": "תחום (אי-שוויון כפול, קרן או קטע על הציר) ושישה מספרים, רובם צמודים לקצוות: למשל 1.9 ליד 2. ממיינים לשתי קופסאות: בפנים או בחוץ.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/NearEnd.jsx, near-end.js"
+    },
+    {
+      "id": "ineq-2-1-f",
+      "date": "2026-12-21",
+      "tab": "2. ציר מספרים › תרגול נוסף › ליד הקצה",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-3-e",
+      "type": "בפנים או בחוץ?",
+      "desc": "אוחד עם „לא רק שלמים”, כי זו אותה משימה: בחלק מהסיבובים התחום הוא קרן מצוירת על הציר. ממיינים כל מספר: בפנים או בחוץ.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/NearEnd.jsx, near-end.js"
+    },
+    {
+      "id": "ineq-3-1-f",
+      "date": "2026-12-21",
+      "tab": "3. מערכת אי-שוויונות › תרגול נוסף › שני תנאים",
+      "href": "/topics/inequalities?ch=3.%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-3-1-f",
+      "type": "מי מקיים את שניהם?",
+      "desc": "שני אי-שוויונות בשורות ממוספרות, שישה מספרים וארבע קופסאות: רק תנאי 1, רק תנאי 2, שניהם, אף אחד. בסוף רואים את פתרון המערכת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/TwoConditions.jsx, two-conditions.js"
+    },
+    {
+      "id": "ineq-4-1-f",
+      "date": "2026-12-21",
+      "tab": "4. אי-שוויון ריבועי › תרגול נוסף › איזו תשובה תצא?",
+      "href": "/topics/inequalities?ch=4.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-4-1-f",
+      "type": "איזו צורה תהיה לתשובה?",
+      "desc": "חמישה או שישה אי-שוויונות ריבועיים וארבע קופסאות: בין השורשים, משני צדי השורשים, כל מספר, אין פתרון. ממיינים בלי לפתור עד הסוף.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "hard",
+      "ref": "src/topics/inequalities/AnswerShape.jsx, answer-shape.js"
     }
   ]
 }
