@@ -57,6 +57,16 @@ test('EqBox reaches the goal on 400 cards, also × a bigger multiple; accept tak
     assert.deepEqual(rootsOf(fx(r.text.replace(/²/g, '^2').replace(' = 0', ''))), it.roots, r.text); assert.deepEqual(lintW(`[[${r.text}]]`, 24), [], r.text);
   }
 });
+test('EqBox never opens a bracket that still has a denominator: the fractions are cleared first (300 cards, also after ÷ 2)', () => {
+  for (const it of cards(67, 300)) {
+    const { eq } = parseEquation(it.box, { noRatio: true }), half = applyOp(eq, '÷', readOperand('÷', '2', null, false, {}), {}).eq;
+    for (const e of [eq, half]) {
+      assert.ok(!checkGoal(e, BOX.goal, {}));
+      const fr = e.left.filter((x) => !isTerm(x)); assert.equal(fr.length, 2, it.box);
+      for (const x of fr) assert.match(simplifyPicked(e, [x.id]).msg, /את השבר מבטלים קודם/);
+    }
+  }
+});
 test('his own card is dealt early: × 4 → x^2 + 4x - 5 = 0', () => {
   for (let s = 1; s < 60; s++) assert.ok(cards(s, 8).some((it) => it.eq === '{(x + 1)^2|2} - {x^2 - 1|4} = 2' && it.L === 4 && it.quad === 'x^2 + 4x - 5'));
 });

@@ -41,6 +41,7 @@ export function make(r = Math.random, kind = null, key = 'n1') {
     const p = nz(r, -5, 5), d = ri(r, 2, 6), m = nz(r, -6, 6), q = pick(r, [1, 4, 9, 16, 25]);
     const x = (m * d - q - p * p) / (2 * p);
     if (!Number.isInteger(x) || Math.abs(x) > 10 || m * d === p * p) continue;
+    if (p * p === -2 * m * d) continue; // typing -md (the square forgotten) would read as a sign slip (msgs2)
     const it = build(p, d, m, q, shuffle(r, PAIRED), key);
     if (PAIRED.slice(1).some((k) => holds(it, k))) continue;
     return it;

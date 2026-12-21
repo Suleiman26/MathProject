@@ -11,4 +11,5 @@ test('kind → root, factoring, expanding: best / also works (a note) / does not
     assert.equal(row(make(r, 'ROOT')), 'best also also'); assert.equal(row(make(r, 'FACTOR')), 'no best also'); assert.equal(row(make(r, 'EXPAND')), 'no no best');
   }
   assert.equal(row(FIXED[0]('a')), 'best also also'); assert.equal(row(FIXED[1]('b')), 'no best best'); assert.deepEqual(bestWays(FIXED[1]('b')), ['factor', 'expand']);
+  for (const w of ['factor', 'expand']) assert.match(verdict(FIXED[1]('b'), w).best, /קצר כאן באותה מידה/); // either tap says the other is as short
 });

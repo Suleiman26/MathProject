@@ -48,6 +48,8 @@ test('3000 cards from the shown text: one right line, messages true, step lines 
       if (/חסר הריבוע/.test(res.msgs[0])) assert.equal(v + Number(pieces(res.msgs[0])[0]) ** 2, it.B);
       if (/המכפלה של/.test(res.msgs[0]) && /זו/.test(res.msgs[0])) assert.equal(Math.abs(v), Number(pieces(res.msgs[0])[1]));
     }
+    // the square forgotten (-md) is never called a sign slip
+    if (-md !== it.B) assert.doesNotMatch(check2(it, [it.A, -md].map(String)).msgs[0], /לסימן/);
     // step 3
     assert.ok(check3(it, [String(it.x)]).ok[0]);
     for (const v of [it.x + 1, -it.x, 0, 12, 1.5]) {
