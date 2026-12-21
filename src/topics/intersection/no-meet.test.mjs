@@ -22,8 +22,8 @@ test('4000 cards: the shown lines give the answers, ranges, shares, fixed card',
     for (const t of [head(it), TEXT.intro1, solved1(it), intro2(it), solved2(it), TEXT.lesson]) ok(t);
     const c = /(-?)\s?(\d*)x/.exec(t1.replace('y = ', '').replace('+ ', '')); if (c && Number(`${c[1]}${c[2]}`) === it.m1) copy += 1;
   }
-  assert.ok(Math.abs(pc(kinds.std, N) - 50) < 3 && Math.abs(pc(kinds.flip, N) - 20) < 3 && Math.abs(pc(kinds.left, N) - 30) < 3, JSON.stringify(kinds));
-  console.log(`  ix-1-1-g: copy the number before x (with its sign) right ${pc(copy, N).toFixed(1)}% (the rule itself; 30% need tidying)`);
+  assert.ok(Math.abs(pc(kinds.std, N) - 30) < 3 && Math.abs(pc(kinds.flip, N) - 20) < 3 && Math.abs(pc(kinds.left, N) - 50) < 3, JSON.stringify(kinds));
+  console.log(`  ix-1-1-g: copy the number before x (with its sign) right ${pc(copy, N).toFixed(1)}% (the rule itself; 50% need y isolated first)`);
   deckRules(makeDeck, [FIXED[0]('k').sig]);
 });
 

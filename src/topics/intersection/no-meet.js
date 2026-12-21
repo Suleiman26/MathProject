@@ -1,8 +1,8 @@
 /* "מתי הישרים לא נפגשים?" (qtypes ix-1-1-g "השיפוע שמונע פגישה"), tab "תרגול נוסף" of chapter "1. ישר–ישר".
    One line is given, the other is y = mx + b₂ with its slope missing: which m leaves them with no meeting point
    (typed), then the meeting point for another m (typed). Pure logic. Tests: ./no-meet.test.mjs
-   Card: m₁ ±2..±5, b₁ ±1..±8 (≠ ±m₁, Fable), b₂ ≠ 0, b₁, ±m₁; line 1 written y = 3x + 1 (50%), y = 1 + 3x (20%) or
-   y - 3x = 1 (30%, y first); m₂ ±1..±5, ≠ ±m₁, with a whole meeting x ±1..±6, |y| ≤ 20, y ≠ 0, x. */
+   Card: m₁ ±2..±5, b₁ ±1..±8 (≠ ±m₁, Fable), b₂ ≠ 0, b₁, ±m₁; line 1 written y = 3x + 1 (30%), y = 1 + 3x (20%) or
+   y - 3x = 1 (50%, y first; Fable's result review); m₂ ±1..±5, ≠ ±m₁, with a whole meeting x ±1..±6, |y| ≤ 20, y ≠ 0, x. */
 import { ri, pick, nz } from '../equations-advanced/more-kit.js';
 import { num } from '../new/core.js';
 import { lineForm, checkBoxes, makeDeckOf } from './more-kit.js';
@@ -30,7 +30,7 @@ export function make(r, form, key) {
   }
 }
 export const FIXED = [(key) => card(3, 1, -2, 2, 'std', key)];      // his example: m = 3; (-3, -8)
-export const makeDeck = (r = Math.random) => makeDeckOf(r, KINDS, [5, 2, 3], make, 'nm', FIXED);
+export const makeDeck = (r = Math.random) => makeDeckOf(r, KINDS, [3, 2, 5], make, 'nm', FIXED);
 
 export const head = (it) => `נתונים שני ישרים: [[${it.line1}]] וגם [[${it.line2}]]`;
 

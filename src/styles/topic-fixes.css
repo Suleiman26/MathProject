@@ -2339,7 +2339,7 @@ html[data-page="intersection"] #root .ix-chip {
   font-size: .9rem; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 9%, #fff); white-space: nowrap;
 }
 html[data-page="intersection"] #root .ix-chip::before { content: ""; width: 14px; height: 3px; border-radius: 2px; background: var(--c); }
-html[data-page="intersection"] #root .ix-steps { list-style: none; counter-reset: ixs; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+html[data-page="intersection"] #root .ix-steps { list-style: none; counter-reset: ixs; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 html[data-page="intersection"] #root .ix-steps li { counter-increment: ixs; position: relative; padding-inline-start: 36px; min-height: 26px; }
 html[data-page="intersection"] #root .ix-steps li::before {
   content: counter(ixs); position: absolute; inset-inline-start: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%;
@@ -2359,8 +2359,14 @@ html[data-page="intersection"] #root .ix-learn + * { margin-top: 10px; }
 @media (max-width: 420px) {
   html[data-page="intersection"] #root .ix-steps li { padding-inline-start: 0; padding-top: 32px; }
   html[data-page="intersection"] #root .ix-example { padding: 14px 12px 16px; }
-  html[data-page="intersection"] #root .ix-step-m { padding: 8px 6px; }
+  html[data-page="intersection"] #root .ix-step-m { padding: 8px 6px; font-size: clamp(.92rem, 4.1vw, 1.18rem); }
   html[data-page="intersection"] #root .ix-explain { padding: 14px 12px; }
+}
+/* the smallest phones: the long check lines of chapter 2 go on a second row instead of widening the page.
+   No text-wrap: balance here: it broke the line as "... - / 1 = 1 + 2 - 1 = 2", which reads as a wrong equation. */
+@media (max-width: 359px) {
+  html[data-page="intersection"] #root .ix-step-ln { white-space: normal; text-wrap: wrap; line-height: 1.6; }
+  html[data-page="intersection"] #root .ix-step-ln + .ix-step-ln { margin-top: 6px; }
 }
 
 /* ── equations-advanced, board #164/#167 (2026-12-11) ──
