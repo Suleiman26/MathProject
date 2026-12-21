@@ -26,6 +26,7 @@ test('3000 cards: every number is judged by the SHOWN equation, "not" is never a
       assert.deepEqual(lintW(ask(v)), []);
       return k;
     });
+    assert.ok(it.nums.filter((v, i) => ks[i] === 'N' && it.roots.includes(-v)).length <= 1, it.nums.join());
     last4[ks[3]] += 1; const m = [...ks].sort().join(''); mix[m] = (mix[m] || 0) + 1;
     for (const t of [`[[${it.eq}]]`, lesson(it)]) assert.deepEqual(lintW(t, 22), [], t);
   }

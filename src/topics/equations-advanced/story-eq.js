@@ -2,10 +2,10 @@
    Two parts 1/a, 1/b of a whole x (a ≠ b from 2, 3, 4, 5, 6, 8, 10; 1/a + 1/b < 1 and ≠ 1/2, else a wrong equation would
    have the same solution). x = a multiple of L: ≤ 40 in the class story, ≤ 60 in the others. Step 1 the equation (4 options),
    step 2 the equation × L (Slots), step 3 x.
-   Kinds (bag REST 3 : TOGETHER 2): REST "… and N without" → {x|a} + {x|b} + N = x; TOGETHER "both together M" → … = M.
+   Kinds (bag 1 : 1): REST "… and N without" → {x|a} + {x|b} + N = x; TOGETHER "both together M" → … = M.
    Options, balanced 2 × 2 and shuffled: {x|a} or ax × "+ N = x" or "= N", so no half is in the majority. 4 stories (bag).
    His own card (רבע, שליש, 10 בלי חוג → 24) is dealt once among the first 8. x = L on at most ~20%.
-   Shortcuts (test): an option 25%; "ends like REST" 60%. Pure logic. Tests: node --test src/topics/equations-advanced/story-eq.test.mjs */
+   Shortcuts (test): an option 25%; "ends like REST" 50%. Pure logic. Tests: node --test src/topics/equations-advanced/story-eq.test.mjs */
 import { num, term } from '../new/core.js';
 import { pick, shuffle, bag, deckOf, withFixed, lcm, notMult, mulMsgs, slotBoxes, oneX, POS_WHOLE } from './more-kit.js';
 
@@ -14,6 +14,8 @@ export const TEXT = {
 };
 export const DENS = [2, 3, 4, 5, 6, 8, 10];
 export const WORDS = { 2: 'חצי', 3: 'שליש', 4: 'רבע', 5: 'חמישית', 6: 'שישית', 8: 'שמינית', 10: 'עשירית' };
+/** a part as a subject: חצי, שליש, רבע … הוא; חמישית, שישית, שמינית, עשירית … היא */
+export const itIs = (d) => (d >= 5 ? 'היא' : 'הוא');
 export const KINDS = ['REST', 'TOGETHER'];
 /* text(kind, first part, second part, N) → the story; of: "of the whole"; many: the things counted;
    restWrong / togWrong: the message for the wrong ending; whole: the unknown in words */
@@ -80,7 +82,7 @@ export function make(r = Math.random, kind = 'REST|class', key = 's1') {
 }
 export const FIXED = [(key) => build({ a: 4, b: 3, L: 12 }, 'REST', 'class', 24, ['KR', 'FT', 'FR', 'KT'], key)];
 export function makeDeck(r = Math.random) {
-  const nk = bag(r, KINDS, [3, 2]), ns = bag(r, Object.keys(STORIES));
+  const nk = bag(r, KINDS, [1, 1]), ns = bag(r, Object.keys(STORIES));
   return withFixed(r, deckOf(r, () => `${nk()}|${ns()}`, make, 's'), FIXED);
 }
 
@@ -89,7 +91,7 @@ export const ask1 = (it) => `[[x]] הוא ${STORIES[it.story].whole}. איזו �
 export const why1 = (it) => (it.kind === 'REST' ? `שני החלקים ועוד [[${it.c}]] הם יחד ${STORIES[it.story].all}` : `שני החלקים הם יחד [[${it.c}]] ${STORIES[it.story].many}`);
 export function wrong1(it, said) {
   const S = STORIES[it.story];
-  if (said[0] === 'K') return `${WORDS[it.a]} ${S.of} הוא [[{x|${it.a}}]], ו-[[${it.a}x]] גדול ${S.bigger}`;
+  if (said[0] === 'K') return `${WORDS[it.a]} ${S.of} ${itIs(it.a)} [[{x|${it.a}}]], ו-[[${it.a}x]] גדול ${S.bigger}`;
   return it.kind === 'REST' ? S.restWrong(it.c) : S.togWrong(it.c);
 }
 /* step 2 */
@@ -102,7 +104,7 @@ export function msg3(it, v) {
   if (!Number.isInteger(v)) return `${S.whole} הוא מספר שלם`;
   if (v <= 0) return POS_WHOLE;
   const nd = notMult(v, [it.a, it.b]);
-  if (nd) return `${nd}, ו${WORDS[v % it.a ? it.a : it.b]} ${S.of} הוא מספר שלם`;
+  if (nd) { const d = v % it.a ? it.a : it.b; return `${nd}, ו${WORDS[d]} ${S.of} ${itIs(d)} מספר שלם`; }
   const p = v / it.a, q = v / it.b;
   return it.kind === 'REST'
     ? `עם [[${v}]] ${S.many} מקבלים [[${p} + ${q} + ${it.c} = ${p + q + it.c}]], לא [[${v}]]`

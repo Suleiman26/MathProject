@@ -43,9 +43,21 @@ test('3000 cards: the story read back gives the answer, one option is true at it
   }
   const pc = (v) => Math.round((100 * v) / n);
   console.log(`  ea-4-1-c: REST ${pc(cnt.REST)}%; the right option by place ${cnt.pos.map(pc).join('/')}%; x = L ${pc(cnt.xL)}%; stories ${Object.values(st).map(pc).join('/')}%; cards ${seen.size}; pairs ${PAIRS.length}`);
-  assert.ok(Math.abs(cnt.REST / n - 0.6) < 0.03 && cnt.xL / n <= 0.21, String(cnt.xL / n));
+  assert.ok(Math.abs(cnt.REST / n - 0.5) < 0.03 && cnt.xL / n <= 0.21, String(cnt.xL / n));
   for (const p of cnt.pos) assert.ok(Math.abs(p / n - 0.25) < 0.04);
 });
 test('his own card is dealt early', () => {
   for (let s = 1; s < 60; s++) assert.ok(cards(s, 8).some((it) => it.text.startsWith('רבע מתלמידי הכיתה בחוג ספורט, שליש בחוג מוזיקה ו-[[10]] תלמידים בלי חוג.') && it.x === 24 && it.mult === '3x + 4x + 120 = 12x'));
+});
+test('a part and its verb agree: חצי / שליש / רבע הוא, חמישית / שישית / שמינית / עשירית היא', () => {
+  const FEM = ['חמישית', 'שישית', 'שמינית', 'עשירית'], seen = { step1: new Set(), step3: new Set() };
+  const agree = (q, where) => {
+    const m = q.match(/(חצי|שליש|רבע|חמישית|שישית|שמינית|עשירית) (?:מהכיתה|מהמטבעות|מהחרוזים|מהספרים) (הוא|היא) /);
+    assert.ok(m, q); assert.equal(m[2], FEM.includes(m[1]) ? 'היא' : 'הוא', q); seen[where].add(m[1]);
+  };
+  for (const it of cards(22, 3000)) {
+    for (const k of ['KR', 'KT']) agree(wrong1(it, k), 'step1');
+    for (let v = 1; v <= it.a * it.b; v++) if (v % it.a || v % it.b) agree(check3(it, [String(v)]).msgs[0], 'step3');
+  }
+  for (const s of Object.values(seen)) assert.equal(s.size, 7);
 });

@@ -3,7 +3,7 @@
    c ∈ ±1..6 (736 cards). Four numbers, one tap each: a solution / not a solution / must not be substituted.
    (The idea said "tick the solutions"; the plan made it four one-tap questions, so every number gets its own reason.)
    Mix (bag 2 : 1 : 1): S2F1N1 / S1F1N2 / S1F2N1, shuffled: the fourth is not found by elimination.
-   "Not" = −root when it can be, else a number near; its fractions have denominators ≤ 6; never a root, 0 or −q.
+   "Not" = one −root when it can be, the rest numbers near; its fractions have denominators ≤ 6; never a root, 0 or −q.
    His own card {6|x} + {6|x + 3} = 3 with 3, −2, −3, 6 is dealt once among the first 8.
    Shortcuts (test): always "solution" 37.5%, always "not" / "forbidden" 31%.
    Pure logic. Tests: node --test src/topics/equations-advanced/is-root.test.mjs */
@@ -49,7 +49,7 @@ export function make(r = Math.random, mix = 'SSFN', key = 'q1') {
     const it = pick(r, cardsAll()), nN = [...mix].filter((k) => k === 'N').length, nF = [...mix].filter((k) => k === 'F').length, nS = 4 - nN - nF;
     const minus = shuffle(r, it.roots.map((v) => -v).filter((v) => okNot(it, v)));
     const near = shuffle(r, [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6].filter((v) => okNot(it, v) && !minus.includes(v)));
-    const N = [...minus, ...near].slice(0, nN);
+    const N = [...minus.slice(0, 1), ...near].slice(0, nN);   // at most one: a ± pair would answer two taps with one substitution
     if (N.length < nN) continue;
     const F = shuffle(r, [0, -it.q]).slice(0, nF), S = shuffle(r, it.roots).slice(0, nS);
     return build(it, shuffle(r, [...S, ...F, ...N]), key);
