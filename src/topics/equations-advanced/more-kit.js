@@ -217,4 +217,6 @@ export function oneX(answer, vals, msg, name = 'פתרון') {
 export const fracTerm = (n, den, first = false) => `${first ? (n < 0 ? '-' : '') : n < 0 ? '- ' : '+ '}{${Math.abs(n)}|${den}}`;
 /** x + p as a denominator (no brackets): "x + 3", "x - 2" */
 export const lin = (p) => poly([1, p]);
+/** the value message for the arranged quadratic: says WHICH left side (the original equation has another one) */
+export const quadMsg = (v, got) => subMsg(v, got, 0, 'אגף שמאל של המשוואה הריבועית');
 export const NOT_ZERO_DEN = 'ואף אחד מהם לא מאפס את המכנה';

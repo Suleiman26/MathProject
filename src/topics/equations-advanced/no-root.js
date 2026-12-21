@@ -7,7 +7,7 @@
    His own card x + {4|x} = 1 is dealt once among the first 8. Shortcuts (test): blind "אין פתרון" 50%; "a < 0 → two" is
    the maths itself. Pure logic. Tests: node --test src/topics/equations-advanced/no-root.test.mjs */
 import { num, poly } from '../new/core.js';
-import { nz, ri, bag, deckOf, withFixed, fracTerm, slotBoxes, oneX, rootBoxes, subMsg, valAt, MOVE_SIGN } from './more-kit.js';
+import { nz, ri, bag, deckOf, withFixed, fracTerm, slotBoxes, oneX, rootBoxes, valAt, MOVE_SIGN, quadMsg } from './more-kit.js';
 
 export const TEXT = {
   title: 'לפעמים אין', head: 'פתרו את המשוואה',
@@ -71,8 +71,8 @@ export function reason3(it) {
 export const Q = (it, x) => valAt([1, it.A, it.B], x);
 export const rows4 = (it) => it.roots.map(() => ({ name: 'x =' }));
 export const check4 = (it, vals) => (it.kind === 'ONE'
-  ? oneX(it.roots[0], vals, (v) => (Number.isInteger(v) ? subMsg(v, Q(it, v), 0) : 'מחפשים מספר שלם'))
-  : rootBoxes(it.roots, vals, (x) => Q(it, x), 0, ['פתרון הראשון', 'פתרון השני']));
+  ? oneX(it.roots[0], vals, (v) => (Number.isInteger(v) ? quadMsg(v, Q(it, v)) : 'מחפשים מספר שלם'))
+  : rootBoxes(it.roots, vals, (x) => Q(it, x), 0, ['פתרון הראשון', 'פתרון השני'], (i, v) => quadMsg(v, Q(it, v))));
 export const solved4 = (it) => it.roots.map((v) => `[[x = ${num(v)}]]`).join(' או ');
 export function lesson(it) {
   const head = `מתחת לשורש יוצא [[${num(it.D)}]]`;

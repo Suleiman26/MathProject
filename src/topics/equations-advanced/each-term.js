@@ -6,7 +6,7 @@
    His own card x + {3|x + 1} = 3 is dealt once among the first 8; p = 1 (last box = c) is ~12% of the cards.
    Pure logic. Tests: node --test src/topics/equations-advanced/each-term.test.mjs */
 import { num, poly, factor } from '../new/core.js';
-import { ri, nz, deckOf, withFixed, par, fracTerm, lin, slotBoxes, rootBoxes, valAt, MOVE_SIGN, NOT_ZERO_DEN } from './more-kit.js';
+import { ri, nz, deckOf, withFixed, par, fracTerm, lin, slotBoxes, rootBoxes, valAt, MOVE_SIGN, NOT_ZERO_DEN, quadMsg } from './more-kit.js';
 
 export const TEXT = {
   title: 'כופלים כל איבר', head: 'פתרו את המשוואה',
@@ -66,6 +66,6 @@ export const check2 = (it, vals) => slotBoxes([it.A, it.B], vals, (vs) => msgs2(
 export const solved2 = (it) => `[[${it.quad} = 0]]`;
 /* step 3 */
 export const Q = (it, x) => valAt([1, it.A, it.B], x);
-export const check3 = (it, vals) => rootBoxes(it.roots, vals, (x) => Q(it, x), 0, ['פתרון הראשון', 'פתרון השני']);
+export const check3 = (it, vals) => rootBoxes(it.roots, vals, (x) => Q(it, x), 0, ['פתרון הראשון', 'פתרון השני'], (i, v) => quadMsg(v, Q(it, v)));
 export const solved3 = (it) => `[[x = ${num(it.roots[0])}]] או [[x = ${num(it.roots[1])}]]`;
 export const lesson = (it) => `כופלים את כל האיברים ב-[[${it.bracket}]], מסדרים ומקבלים [[${it.quad} = 0]], ולכן ${solved3(it)}, ${NOT_ZERO_DEN}`;

@@ -37,6 +37,7 @@ import OneRoot from './OneRoot';
 import FracRoots from './FracRoots';
 import SumSquares from './SumSquares';
 import Consecutive from './Consecutive';
+import '@/styles/qt-ea-host.css';
 
 export const MORE1 = [
   { id: 'ea-1-1-c', label: 'בדיקה בהצבה', Comp: CheckSub },

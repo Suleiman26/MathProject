@@ -1,0 +1,17 @@
+/* equations-advanced: the row "תרגול · תרגול נוסף" of chapters 4 and 5 (GeoHost, src/topics/equations-advanced/more.jsx).
+   Same look as the topic's other second-level tabs (chapter 6), and a real gap above the chips: without it the chip box
+   covered the bottom 2px of the buttons. Scoped to this page; no prefix of its own (GeoHost classes). */
+@layer page {
+  html[data-page="equations-advanced"] .gk-host-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 18px; }
+  html[data-page="equations-advanced"] .gk-host-row .gk-host-btn {
+    min-height: 44px; margin: 0; padding: 8px 18px; border-radius: var(--r-pill);
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-size: .9rem; font-weight: 500; line-height: 1.2; box-shadow: none;
+  }
+  html[data-page="equations-advanced"] .gk-host-row .gk-host-btn:is(.active, .gk-on) {
+    background: var(--a-50); border-color: var(--a-300); color: var(--a-800); font-weight: 600; box-shadow: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="equations-advanced"] .gk-host-row .gk-host-btn:not(.active):not(.gk-on):hover { border-color: var(--line-strong); color: var(--ink); }
+  }
+}

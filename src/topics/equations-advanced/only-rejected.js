@@ -6,7 +6,7 @@
    Shortcut (test): step 3 blind 50%. "The denominator divides the numerator → none" is the maths itself.
    Pure logic. Tests: node --test src/topics/equations-advanced/only-rejected.test.mjs */
 import { num, poly, term } from '../new/core.js';
-import { nz, bag, deckOf, withFixed, lin, slotBoxes, oneX, subMsg, valAt, MOVE_SIGN } from './more-kit.js';
+import { nz, bag, deckOf, withFixed, lin, slotBoxes, oneX, valAt, MOVE_SIGN, quadMsg } from './more-kit.js';
 
 export const TEXT = {
   title: 'פתרון שנפסל', head: 'פתרו את המשוואה',
@@ -52,7 +52,7 @@ export const check1 = (it, vals) => slotBoxes([it.A, it.B], vals, (vs) => msgs1(
 export const solved1 = (it) => `[[${it.quad} = 0]]`;
 /* step 2 */
 export const Q = (it, x) => valAt([1, it.A, it.B], x);
-export const check2 = (it, vals) => oneX(it.r, vals, (v) => (Number.isInteger(v) ? subMsg(v, Q(it, v), 0) : TEXT.whole));
+export const check2 = (it, vals) => oneX(it.r, vals, (v) => (Number.isInteger(v) ? quadMsg(v, Q(it, v)) : TEXT.whole));
 export const solved2 = (it) => `[[x = ${num(it.r)}]]`;
 /* step 3 */
 export const opts3 = (it) => [{ key: 'KEEP', text: `[[x = ${num(it.r)}]]` }, { key: 'REJECT', text: 'אין פתרון' }];
