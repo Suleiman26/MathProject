@@ -1,7 +1,7 @@
 /* qtypes batch lf-1 kit: node --test src/topics/linear-function/more-kit.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pt, minus, plus, fracStr, wholeRatio, readNumOrFrac, shuffle, makeDeck, lineStr, slopeTrap } from './more-kit.js';
+import { pt, minus, plus, fracStr, wholeRatio, readNumOrFrac, shuffle, makeDeck, lineStr, slopeTrap, short, sumStr, lineFrac, drawable } from './more-kit.js';
 
 const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
 
@@ -75,4 +75,17 @@ test('slopeTrap: flip / sign / nodiv, never on the right value', () => {
   assert.equal(slopeTrap(2, 4, 2), null);        // ±2 over Δx = 4: both "flipped" and "not divided" → neutral
   assert.equal(slopeTrap(-2, 4, -2), null);
   assert.equal(slopeTrap(2, 4, -0.5), 'sign');   // still one slip
+});
+
+test('batch lf-3: short, sumStr, lineFrac, drawable', () => {
+  assert.deepEqual([short(2), short(-0.5), short(1 / 3), short(-0), short(null)], ['2', '-0.5', null, '0', null]);
+  assert.equal(sumStr([[4, 'x'], [-1, 'y'], [0, '']]), '4x - y');
+  assert.equal(sumStr([[-1, 'x'], [2, 'y'], [-3, '']]), '-x + 2y - 3');
+  assert.equal(sumStr([[0, 'x']]), '0');
+  assert.equal(lineFrac(-2, 3, 2), 'y = -{2|3}x + 2');
+  assert.equal(lineFrac(-2, 3, 2, true), 'y = -{2x|3} + 2');
+  assert.equal(lineFrac(1, 4, -1, true), 'y = {x|4} - 1');
+  assert.equal(lineFrac(4, 2, -1), 'y = 2x - 1');
+  assert.ok(drawable(2, 5) && drawable(1, 0) && drawable(0.5, -3) && drawable(9, 4));
+  assert.ok(!drawable(2, 8) && !drawable(-2, 8) && !drawable(1, 30));
 });

@@ -1,0 +1,9 @@
+/* The graph of the linear-function "תרגול נוסף" types of batch lf-3 (src/topics/linear-function/LineGraph.jsx): the topic's
+   own Grid, a little smaller on phones so the question stays near it. Prefix lfg-. */
+@layer page {
+  html[data-page="linear-function"] #root .lfg { max-width: 400px; margin: 0 auto 12px; }
+  @media (max-width: 639px) { html[data-page="linear-function"] #root .card .lfg { margin-inline: auto; max-width: 320px; } }
+  html[data-page="linear-function"] #root .lfg-draw { stroke-dasharray: 900; animation: lfg-draw 620ms cubic-bezier(.3, .7, .2, 1) 1 both; }
+  @keyframes lfg-draw { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="linear-function"] #root .lfg-draw { animation: none; } }
+}

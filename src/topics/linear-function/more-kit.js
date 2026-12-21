@@ -105,3 +105,38 @@ export function makeDeck(make, r = Math.random) {
     return { ...it, key: `c${n}` };
   };
 }
+
+/* ── batch lf-3 ─────────────────────────────────────────────────────────── */
+/** a number for a message: at most 2 decimals, or null when it needs more (0.333… is never shown) */
+export function short(v) {
+  if (v == null || !Number.isFinite(v)) return null;
+  const r = Math.round(v * 100) / 100;
+  if (Math.abs(v - r) > 1e-9 || Math.abs(r) > 1e6) return null;
+  return String(Object.is(r, -0) ? 0 : r);
+}
+/** [[4, 'x'], [-2, 'y'], [3, '']] → '4x - 2y + 3' (a 0 term is dropped, never "1x"); nothing left → '0' */
+export function sumStr(terms) {
+  let out = '';
+  for (const [c, v] of terms) {
+    if (!c) continue;
+    const a = Math.abs(c), body = v ? `${a === 1 ? '' : a}${v}` : `${a}`;
+    out += out ? ` ${c < 0 ? '-' : '+'} ${body}` : `${c < 0 ? '-' : ''}${body}`;
+  }
+  return out || '0';
+}
+/** the line with a slope n/d as a stacked fraction: 1, 2, 3 → 'y = {1|2}x + 3'; whole slopes as lineStr.
+    top: the x sits in the numerator, as EqBox draws it: -2, 3, 2 → 'y = -{2x|3} + 2' */
+export function lineFrac(n, d, b, top = false) {
+  const f = fracStr(n, d);
+  if (!f.includes('{')) return lineStr(Number(f), b);
+  const mx = top ? f.replace(/\{(\d+)\|/, (_, a) => `{${a === '1' ? '' : a}x|`) : `${f}x`;
+  return `y = ${mx}${b ? ` ${b < 0 ? '-' : '+'} ${Math.abs(b)}` : ''}`;
+}
+/** does the topic's LineSeg (window −8..8) draw y = mx + b? It takes the first two of the four border points, so a steep
+    line through an exact corner would come out as one point (nothing drawn): no card may need such a line */
+export function drawable(m, b) {
+  if (!m) return Math.abs(b) <= 8;
+  const p = [[-8, -8 * m + b], [8, 8 * m + b], [(-8 - b) / m, -8], [(8 - b) / m, 8]]
+    .filter(([x, y]) => Math.abs(x) <= 8.01 && Math.abs(y) <= 8.01);
+  return p.length >= 2 && Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) > 1;
+}
