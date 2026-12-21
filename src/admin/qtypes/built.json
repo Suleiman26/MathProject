@@ -3511,6 +3511,48 @@
       ],
       "level": "hard",
       "ref": "src/topics/inequalities/AnswerShape.jsx, answer-shape.js"
+    },
+    {
+      "id": "pp-2-1-d",
+      "date": "2026-12-21",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › הרימו עד הנקודה",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-1-d",
+      "type": "הרימו עד הנקודה",
+      "desc": "נקודה מסומנת על הגרף, והמחוון קובע את k. הפרבולה מצוירת רק אחרי בדיקה, אז מחשבים קודם. אחר כך נקודה רחוקה שלא נכנסת לשרטוט, בהקלדה.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/LiftToPoint.jsx, lift-to-point.js"
+    },
+    {
+      "id": "cir-2-1-e",
+      "date": "2026-12-21",
+      "tab": "2. רדיאנים › תרגול נוסף › מחלקים את המעגל",
+      "href": "/topics/circle?ch=2.%20%D7%A8%D7%93%D7%99%D7%90%D7%A0%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-2-1-e",
+      "type": "מחלקים את המעגל",
+      "desc": "המחוון מחלק את המעגל לחלקים שווים, והזווית מופיעה רק אחרי בדיקה. מוצאים את מספר החלקים לזווית נתונה, ואחר כך לזווית קטנה יותר, בהקלדה.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/CutCircle.jsx, cut-circle.js"
+    },
+    {
+      "id": "lf-8-1-e",
+      "date": "2026-12-21",
+      "tab": "8. ישר מ-m ונקודה › תרגול נוסף › צועדים אל הציר",
+      "href": "/topics/linear-function?ch=8.%20%D7%99%D7%A9%D7%A8%20%D7%9E-m%20%D7%95%D7%A0%D7%A7%D7%95%D7%93%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-8-1-e",
+      "type": "צועדים אל ציר y",
+      "desc": "המחוון מזיז נקודה לאורך ישר ונעצר לפני ציר y. לפי הטבלה מוצאים את b, ואחר כך את ה-y של נקודה בצד השני של הציר. השיפוע לא כתוב.",
+      "answer": [
+        "slider",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/WalkToAxis.jsx, walk-to-axis.js"
     }
   ]
 }
