@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { makeDeck, make, card, CARDS, FIRST, WIN, KMAX, TEXT, spec, pic, ask1, ask2, line, check1, check2, msg2, solved1, solved2, lesson } from './lift-to-point.js';
 import { rng } from './pp-kit.js';
 import { checkSlide, lint } from '../../../components/slide/slide-testkit.mjs';
+import { standing, numbers, names, frame, away, DOT, LINE } from '../../../components/slide/slide-graph.js';
 
 const N = 3000, r0 = rng(3), cards = Array.from({ length: N }, (_, i) => make(r0, `c${i}`));
 const f = (it, x, k) => it.a * x * x + k;
@@ -60,4 +61,28 @@ test('shortcuts of step 1 and texts', () => {
   assert.deepEqual([FIRST[0].y, FIRST[0].Y, FIRST[1].y], [6, 40, -3]); assert.deepEqual(line(FIRST[0])(-3), { a: 'y = x^2', hot: '- 3' });
   assert.equal(check1(FIRST[0], 3).msg, 'עם [[k = 3]] הגובה ב-[[x = -2]] הוא [[7]], והנקודה בגובה [[6]]'); assert.equal(solved1(card('a', -1, 2, -2, 5, 3)), '[[-4 - 2 = -6]], ולכן [[k = -2]]');
   Object.values(TEXT).forEach((s) => lint(s));
+});
+test('no axis number and no letter on a line: every a, every point, every k, in all four states', () => {
+  const { X, Y } = frame(WIN.x, WIN.y), all = numbers(WIN.x, WIN.y), nm = names(WIN.x, WIN.y), ks = Array.from({ length: 2 * KMAX + 1 }, (_, i) => i - KMAX);
+  const left = (p) => standing({ ...WIN, curves: p.curves.map((c) => ({ f: (t) => p.a * t * t + c.c })), points: [p.point] }), id = (l) => l.map((n) => n.axis + n.v).join();
+  // letters: x = [middle line up], y with its tail
+  const letters = [[nm.x[0] - 8, nm.x[1] - 7, nm.x[0], nm.x[1]], [nm.y[0], nm.y[1] - 7, nm.y[0] + 8, nm.y[1] + 3]];
+  let n = 0, least = all.length; const gone = new Set();
+  const clear = (p) => {                     // measured again, without the code that decides: a fine walk along each curve
+    const on = left(p), boxes = [...on.map((q) => q.box), ...letters];
+    for (const c of p.curves) for (let t = -3.8; t <= 3.8; t += 0.004) { const v = p.a * t * t + c.c; if (Math.abs(v) <= 8) for (const b of boxes) assert.ok(away(b, X(t), Y(v)) > LINE / 2 + 0.5, `a ${p.a} c ${c.c} at ${t}`); }
+    for (const b of boxes) assert.ok(away(b, X(p.point.x), Y(p.point.y)) > DOT + 1);
+    n++; least = Math.min(least, on.length); return on;
+  };
+  for (const a of [1, -1, 2, -2]) for (const k of ks) {
+    for (const x of [-3, -1, 2]) {
+      const it = card('t', a, x, k || 1, 7, 3); if (Math.abs(it.y) > 6) continue;
+      const open = ks.map((v) => id(left(pic(it, { v, tested: null, over: false })))); assert.equal(new Set(open).size, 1, 'a number that goes away while the slider moves is a hint');
+      const after = ks.map((v) => id(left(pic(it, { v, tested: k, over: false })))); assert.equal(new Set(after).size, 1);
+      clear(pic(it, { v: 0, tested: null, over: false })); clear(pic(it, { v: 0, tested: k, over: false })); const on = clear(pic(it, { v: k, tested: null, over: true }));
+      if (a === 1 && k === 2) { assert.ok(!on.some((q) => q.axis === 'y' && q.v === 2)); gone.add('y2'); }
+    }
+  }
+  for (const k of ks) for (const q of all) assert.ok(away(q.box, X(0), Y(k)) > DOT + 1, `the dot at ${k} on ${q.axis}${q.v}`);
+  console.log('pp-2-1-d pictures', n, 'numbers left at least', least, 'of', all.length); assert.ok(gone.has('y2') && least >= 10);
 });

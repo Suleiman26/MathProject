@@ -5,28 +5,18 @@
              'live' (follows the open slider) · 'ok' (the right one)
      points  [{ x, y, ok }]                a given point; ok = the curve is on it
      mark    the slider's own number: a dot on the y axis (the axis numbers stand clear, on the left)
-     keys    [{ tone, math }]              what each line is, UNDER the picture: no text ever lies on a line */
+     keys    [{ tone, math }]              what each line is, UNDER the picture
+   No text ever lies on a line: an axis number that a drawn curve or point would touch is left out (./slide-graph.js). */
 import React from 'react';
 import '@/styles/qt-slide.css';
 import { M } from '../../topics/new/rich';
 import { show } from './slide-core';
-
-const U = 13.5, PAD = 13;
+import { DOT, frame, names, standing, trace } from './slide-graph';
 
 export default function SlideGraph({ x = [-8, 8], y = [-8, 8], curves = [], points = [], mark, keys = [], alt }) {
-  const X = (v) => PAD + (v - x[0]) * U, Y = (v) => PAD + (y[1] - v) * U;
-  const W = X(x[1]) + PAD, H = Y(y[0]) + PAD;
+  const { X, Y, W, H } = frame(x, y), nm = names(x, y);
   const all = ([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  const path = (f) => {
-    let d = '', on = false;
-    for (let i = 0; i <= 640; i++) {
-      const t = x[0] + ((x[1] - x[0]) * i) / 640, v = f(t);
-      if (v < y[0] - 0.25 || v > y[1] + 0.25) { on = false; continue; }
-      d += `${on ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(v).toFixed(1)}`; on = true;
-    }
-    return d;
-  };
-  const num = (v) => v !== 0 && v % 2 === 0;
+  const path = (f) => trace(f, x, y).map((q, i, l) => (q ? `${l[i - 1] ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}` : '')).join('');
   return (
     <figure className="qsl-fig">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt}>
@@ -35,16 +25,15 @@ export default function SlideGraph({ x = [-8, 8], y = [-8, 8], curves = [], poin
         <path d={`M${X(x[0])} ${Y(0)}H${X(x[1]) + 6}M${X(0)} ${Y(y[0])}V${Y(y[1]) - 6}`} className="qsl-axis" />
         <path d={`M${X(x[1]) + 11} ${Y(0)}l-7 -4v8zM${X(0)} ${Y(y[1]) - 11}l-4 7h8z`} className="qsl-arrow" />
         {curves.map((c) => <path key={c.key || c.tone} d={path(c.f)} className={`qsl-curve is-${c.tone}`} />)}
-        {all(x).filter(num).map((v) => <text key={`nx${v}`} x={X(v)} y={Y(0) + 12} textAnchor="middle" className="qsl-num">{show(v)}</text>)}
-        {all(y).filter(num).map((v) => <text key={`ny${v}`} x={X(0) - 5} y={Y(v) + 3.5} textAnchor="end" className="qsl-num">{show(v)}</text>)}
-        <text x={X(x[1]) + 5} y={Y(0) - 7} textAnchor="end" className="qsl-name">x</text>
-        <text x={X(0) + 8} y={Y(y[1]) - 2} className="qsl-name">y</text>
+        {standing({ x, y, curves, points }).map((n) => <text key={n.axis + n.v} x={n.at[0]} y={n.at[1]} textAnchor={n.axis === 'x' ? 'middle' : 'end'} className="qsl-num">{show(n.v)}</text>)}
+        <text x={nm.x[0]} y={nm.x[1]} textAnchor="end" className="qsl-name">x</text>
+        <text x={nm.y[0]} y={nm.y[1]} className="qsl-name">y</text>
         {mark != null && (
           <g className="qsl-mark" style={{ transform: `translateY(${Y(mark)}px)` }}>
-            <circle cx={X(0)} cy="0" r="5.2" />
+            <circle cx={X(0)} cy="0" r={DOT} />
           </g>
         )}
-        {points.map((p) => <circle key={`${p.x},${p.y}`} cx={X(p.x)} cy={Y(p.y)} r="5.2" className={`qsl-pt${p.ok ? ' is-ok' : ''}`} />)}
+        {points.map((p) => <circle key={`${p.x},${p.y}`} cx={X(p.x)} cy={Y(p.y)} r={DOT} className={`qsl-pt${p.ok ? ' is-ok' : ''}`} />)}
       </svg>
       {keys.length > 0 && (
         <figcaption className="qsl-keys" dir="ltr">
