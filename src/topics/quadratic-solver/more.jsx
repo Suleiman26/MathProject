@@ -1,5 +1,5 @@
 'use client';
-/* Tab "תרגול נוסף" of chapters 2, 3, 4 and 6 (qtypes qs-*): each chapter's extra question types, one chip each (shared
+/* Tab "תרגול נוסף" of chapters 2–6 (qtypes qs-*): each chapter's extra question types, one chip each (shared
    chip row: src/components/MoreTab.jsx). Types: ./types/. A new type = one more entry in MORE (a chapter without a list
    shows no button). Mounted by 3 one-line display patches inside Topic.jsx App (tools/display-patches.json): the button,
    the panel (chapters 2–5), and `extra={CH6_EXTRA}` at chapter 6's NewChapter.
@@ -14,6 +14,10 @@ import ZeroProduct from './types/ZeroProduct';
 import SquareBracket from './types/SquareBracket';
 import ShortStory from './types/ShortStory';
 import HowMany from './types/HowMany';
+import CommonCoef from './types/CommonCoef';
+import SpecialCases from './types/SpecialCases';
+import FullFormula from './types/FullFormula';
+import OpenFirst from './types/OpenFirst';
 import FirstEquation from './types/FirstEquation';
 import RightTriangle from './types/RightTriangle';
 import FramePath from './types/FramePath';
@@ -26,13 +30,19 @@ export const MORE = {
   2: [
     { id: 'qs-2-1-c', label: 'מכפלה ואפס', Comp: ZeroProduct },
     { id: 'qs-2-1-b', label: 'פתרון שאבד', Comp: LostRoot },
+    { id: 'qs-2-1-a', label: 'מקדם גדול מ-1', Comp: CommonCoef },
   ],
   3: [
     { id: 'qs-3-1-b', label: 'סוגריים בריבוע', Comp: SquareBracket },
     { id: 'qs-3-1-c', label: 'סיפור קצר', Comp: ShortStory },
+    { id: 'qs-3-1-a', label: 'המקרים המיוחדים', Comp: SpecialCases },
   ],
   4: [
     { id: 'qs-4-1-b', label: 'כמה פתרונות?', Comp: HowMany },
+    { id: 'qs-4-1-a', label: 'פתרון בנוסחה', Comp: FullFormula },
+  ],
+  5: [
+    { id: 'qs-5-1-a', label: 'קודם פותחים', Comp: OpenFirst },
   ],
   6: [
     { id: 'qs-6-1-b', label: 'קודם המשוואה', Comp: FirstEquation },
