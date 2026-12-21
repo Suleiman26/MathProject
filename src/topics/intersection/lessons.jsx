@@ -15,13 +15,16 @@ const Fr = ({ n, d }) => <span className="ix-fr" dir="ltr"><span>{n}</span><span
 const FX = ({ children }) => <div className="ix-fx" dir="ltr">{children}</div>;   // a centred formula
 const m = (v) => (v < 0 ? '−' + Math.abs(v) : String(v));
 
-/* ── a small, still graph: the same colours as the practice graph below it (blue / red, green point) ── */
-const BLUE = '#2563eb', RED = '#dc2626', PT = '#16a34a', INK = '#1e293b', NUM = '#64748b', GRID = '#e8ebf3';
-function MiniGraph({ funcs, x, y, points = [], guides = false, alt }) {
+/* ── a small, still graph: the same colours as the practice graph below it (blue / red, green point) ──
+   Also the end graph of two "תרגול נוסף" types (qtypes ix-1-1-c, ix-3-2-a; ./more-ui.jsx): `uy` = px of one y unit
+   (default: the same as x), `ty` = step of the y numbers and lines, `bands` = x ranges [from, to] lit behind the graph;
+   a point without `label` is only a dot. */
+export const BLUE = '#2563eb', RED = '#dc2626', PT = '#16a34a', INK = '#1e293b', NUM = '#64748b', GRID = '#e8ebf3';
+export function MiniGraph({ funcs, x, y, points = [], guides = false, alt, uy = null, ty = 1, bands = [] }) {
   const clip = 'ixc' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
-  const u = Math.min(32, 300 / (x[1] - x[0])), pad = 16;
-  const W = (x[1] - x[0]) * u + pad * 2, H = (y[1] - y[0]) * u + pad * 2;
-  const X = (v) => pad + (v - x[0]) * u, Y = (v) => pad + (y[1] - v) * u;
+  const u = Math.min(32, 300 / (x[1] - x[0])), pad = 16, w = uy || u;
+  const W = (x[1] - x[0]) * u + pad * 2, H = (y[1] - y[0]) * w + pad * 2;
+  const X = (v) => pad + (v - x[0]) * u, Y = (v) => pad + (y[1] - v) * w;
   const path = (f) => {
     let d = '', on = false;
     for (let i = 0; i <= 400; i++) {
@@ -34,11 +37,12 @@ function MiniGraph({ funcs, x, y, points = [], guides = false, alt }) {
   };
   const xs = [], ys = [];
   for (let v = x[0]; v <= x[1]; v++) xs.push(v);
-  for (let v = y[0]; v <= y[1]; v++) ys.push(v);
+  for (let v = y[0]; v <= y[1]; v += ty) ys.push(v);
   return (
     <figure className="ix-mg">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt}>
         <defs><clipPath id={clip}><rect x={X(x[0])} y={Y(y[1])} width={X(x[1]) - X(x[0])} height={Y(y[0]) - Y(y[1])} /></clipPath></defs>
+        {bands.map((b, i) => <rect key={'b' + i} x={X(b[0])} y={Y(y[1])} width={X(b[1]) - X(b[0])} height={Y(y[0]) - Y(y[1])} fill={PT} opacity=".16" />)}
         {xs.map((v) => <line key={'gx' + v} x1={X(v)} x2={X(v)} y1={Y(y[0])} y2={Y(y[1])} stroke={GRID} />)}
         {ys.map((v) => <line key={'gy' + v} x1={X(x[0])} x2={X(x[1])} y1={Y(v)} y2={Y(v)} stroke={GRID} />)}
         <line x1={X(x[0])} x2={X(x[1])} y1={Y(0)} y2={Y(0)} stroke={INK} strokeWidth="1.4" />
@@ -60,7 +64,7 @@ function MiniGraph({ funcs, x, y, points = [], guides = false, alt }) {
           return (
             <g key={'p' + i}>
               <circle cx={X(p.x)} cy={Y(p.y)} r="5.2" fill={PT} stroke="#fff" strokeWidth="1.8" />
-              <text x={X(p.x) + dx} y={Y(p.y) + dy} fontSize="12" fontWeight="700" fill={PT} stroke="#fff" strokeWidth="3.4" paintOrder="stroke" textAnchor={dx < 0 ? 'end' : dx === 0 ? 'middle' : 'start'} direction="ltr">{p.label}</text>
+              {p.label && <text x={X(p.x) + dx} y={Y(p.y) + dy} fontSize="12" fontWeight="700" fill={PT} stroke="#fff" strokeWidth="3.4" paintOrder="stroke" textAnchor={dx < 0 ? 'end' : dx === 0 ? 'middle' : 'start'} direction="ltr">{p.label}</text>}
             </g>
           );
         })}
