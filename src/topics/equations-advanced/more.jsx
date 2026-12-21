@@ -68,18 +68,25 @@ export const MORE3 = [
   { id: 'ea-3-1-b', label: 'מותר או אסור', Comp: ReduceCheck },
 ];
 
-/* chapters 4 and 5 (batch 5): drawn by GeoHost in Topic.jsx, loaded only when opened. Order = the chapter's own levels
-   (4: שבר פשוט, נעלם במכנה; 5: מכנה x, מכנה עם x ומספר, שני שברים). No `group`. */
+/* chapters 4 and 5 (batches 5 and 7): drawn by GeoHost in Topic.jsx, loaded only when opened. Order = the chapter's own levels
+   (4: שבר פשוט, ביטוי במונה, נעלם במכנה; 5: מכנה x, מכנה עם x ומספר, שני שברים). No `group`.
+   ea-5-1-g is not built: waits for Sulaiman (the words הופכי / נגדי, Fable 2026-12-21). */
 export const MORE4 = [
   { id: 'ea-4-1-b', label: 'המכנה הנוח', Comp: lazyType(() => import('./HandyLcd')) },
+  { id: 'ea-4-1-a', label: 'שני מכנים', Comp: lazyType(() => import('./PairDens')) },
   { id: 'ea-4-1-c', label: 'סיפור ומשוואה', Comp: lazyType(() => import('./StoryEq')) },
+  { id: 'ea-4-2-d', label: 'שני צעדים', Comp: lazyType(() => import('./TwoSteps')) },
+  { id: 'ea-4-2-b', label: 'מינוס לפני שבר', Comp: lazyType(() => import('./MinusFrac')) },
   { id: 'ea-4-3-a', label: 'מתי יוצא אפס?', Comp: lazyType(() => import('./ZeroFrac')) },
+  { id: 'ea-4-3-c', label: 'שני ערכים אסורים', Comp: lazyType(() => import('./TwoForbidden')) },
 ];
 export const MORE5 = [
   { id: 'ea-5-1-a', label: 'לפעמים אין', Comp: lazyType(() => import('./NoRoot')) },
   { id: 'ea-5-2-g', label: 'כופלים כל איבר', Comp: lazyType(() => import('./EachTerm')) },
   { id: 'ea-5-2-b', label: 'פתרון שנפסל', Comp: lazyType(() => import('./OnlyRejected')) },
+  { id: 'ea-5-2-c', label: 'כפולה חכמה', Comp: lazyType(() => import('./SmartLcd')) },
   { id: 'ea-5-3-c', label: 'פתרון או לא?', Comp: lazyType(() => import('./IsRoot')) },
+  { id: 'ea-5-3-b', label: 'הפרש ריבועים', Comp: lazyType(() => import('./SqDen')) },
 ];
 
 /* chapter 6 "הכל יחד" (batches 4 and 6): its tab is a SOLVE_TABS entry after END ORIGINAL (Topic.jsx: SolveSM draws

@@ -1,6 +1,7 @@
 /* The "תרגול נוסף" types of chapters 4 and 5 (qtypes ea-4-1-b, 4-1-c, 4-3-a, 5-1-a, 5-2-g, 5-2-b, 5-3-c):
    src/topics/equations-advanced/{HandyLcd,StoryEq,ZeroFrac,NoRoot,EachTerm,OnlyRejected,IsRoot}.jsx, one look for all. Also batch 6, chapter 6 (qtypes ea-7-1-c, 7-3-b, 6-4-c, 6-5-b, 7-1-a):
-   {NextLine,TwoRects,NewSquare,ShortWay,TwoDens}.jsx.
+   {NextLine,TwoRects,NewSquare,ShortWay,TwoDens}.jsx. And batch 7, chapters 4 and 5 (qtypes ea-4-2-d, 4-1-a, 4-2-b, 4-3-c, 5-3-b, 5-2-c):
+   {TwoSteps,PairDens,MinusFrac,TwoForbidden,SqDen,SmartLcd}.jsx.
    Prefix qeb-. Equations-advanced page only. Equations have fractions: drawn a little larger; "x =" rows read left to right. */
 @layer page {
   html[data-page="equations-advanced"] #root .qeb .qeb-eq { font-size: 1.3rem; }
