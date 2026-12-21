@@ -1,0 +1,21 @@
+/* Shared by the quadratic-solver "תרגול נוסף" types (qtypes qs-*, list src/topics/quadratic-solver/more.jsx; screen
+   parts src/topics/quadratic-solver/types/qs-ui.jsx). Prefix qsk- (never qs-: the topic's own), and eas- (the lettered
+   template, ../equations-advanced/Slots.jsx: qt-ea-more.css is scoped to its own page). Quadratic-solver page only. */
+@layer page {
+  html[data-page="quadratic-solver"] #root .qsk :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="quadratic-solver"] #root .qsk .qsk-eq { margin: 0 0 14px; text-align: center; font-size: 1.3rem; font-weight: 700; line-height: 1.7; }
+  html[data-page="quadratic-solver"] #root .qsk .qsk-line { margin: 0 0 10px; font-weight: 600; color: var(--ink-2, #44423d); line-height: 1.7; text-wrap: pretty; }
+  html[data-page="quadratic-solver"] #root .qsk .qsk-hint { margin: 0 0 12px; font-size: .92rem; color: var(--ink-3, #8a877f); line-height: 1.7; text-align: center; text-wrap: pretty; }
+  html[data-page="quadratic-solver"] #root .qsk .qsk-intro { margin-top: 14px; }
+  html[data-page="quadratic-solver"] #root .qsk .qsk-intro .qsk-line { text-align: center; }
+  html[data-page="quadratic-solver"] #root .qsk .qsk-solved .eas { margin: 0 0 4px; font-size: 1.05rem; justify-content: flex-end; }
+  /* what a student wrote (qs-2-1-c, qs-2-1-b) */
+  html[data-page="quadratic-solver"] #root .qsk .qsk-say { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--a-50, #f0fdfa); border-inline-start: 4px solid var(--a-600, #0d9488); font-weight: 600; line-height: 1.8; color: var(--ink, #1c1b19); text-wrap: pretty; }
+  /* "x =" rows read left to right, the name beside its box */
+  html[data-page="quadratic-solver"] #root .qsk.is-x .stn-row { grid-template-columns: 2.6em 112px 0; }
+  html[data-page="quadratic-solver"] #root .qsk.is-x .stn-name { direction: ltr; text-align: end; white-space: nowrap; }
+  html[data-page="quadratic-solver"] #root .qsk .step-label { font-size: .95rem; }
+  html[data-page="quadratic-solver"] #root .eas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; margin: 0 0 12px; font-size: 1.15rem; font-weight: 700; }
+  html[data-page="quadratic-solver"] #root :is(.eas-lead, .eas-tpl) { display: inline-flex; align-items: center; white-space: nowrap; }
+  html[data-page="quadratic-solver"] #root .eas-slot { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 4px; margin: 0 2px; border: 2px dashed var(--a-500, #14b8a6); border-radius: 8px; color: var(--a-700, #0f766e); font-size: .85em; font-weight: 800; line-height: 1; }
+}
