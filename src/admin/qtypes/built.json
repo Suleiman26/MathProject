@@ -3074,6 +3074,59 @@
       ],
       "level": "medium",
       "ref": "src/topics/parabola-practice/types/WhichSketch.jsx, SketchStep.jsx, which-sketch.js"
+    },
+    {
+      "id": "cir-5-1-g",
+      "date": "2026-12-21",
+      "tab": "5. קשת › תרגול נוסף › איזה חלק?",
+      "href": "/topics/circle?ch=5.%20%D7%A7%D7%A9%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-5-1-g",
+      "type": "איזה חלק מהמעגל?",
+      "desc": "נתונים אורך הקשת והיקף המעגל (עם π, ולפעמים בלי). מקלידים איזה חלק מההיקף היא הקשת, כשבר מצומצם, ואז את הזווית המרכזית.",
+      "answer": [
+        "type-fraction",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/ArcPart.jsx, arc-part.js"
+    },
+    {
+      "id": "cir-5-1-a",
+      "date": "2026-12-21",
+      "tab": "5. קשת › תרגול נוסף › מטוטלת",
+      "href": "/topics/circle?ch=5.%20%D7%A7%D7%A9%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-5-1-a",
+      "type": "מטוטלת",
+      "desc": "סיפור: מטוטלת, מגב של מכונית או נדנדה. מקלידים את אורך הקשת עם π, ואז את הדרך במספר (π ≈ 3.14), בכיוון אחד או הלוך ושוב.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/Pendulum.jsx, pendulum.js"
+    },
+    {
+      "id": "cir-6-1-c",
+      "date": "2026-12-21",
+      "tab": "6. הכל יחד › תרגול נוסף › כמה סיבובים?",
+      "href": "/topics/circle?ch=6.%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-6-1-c",
+      "type": "כמה סיבובים עושה הגלגל?",
+      "desc": "קוטר של גלגל ומרחק במטרים: מקלידים את ההיקף ואת מספר הסיבובים. בחלק מהתרגילים הפוך: נתונים הסיבובים ומוצאים את המרחק.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/WheelTurns.jsx, wheel-turns.js"
+    },
+    {
+      "id": "cir-6-1-a",
+      "date": "2026-12-21",
+      "tab": "6. הכל יחד › תרגול נוסף › מיתר ומרחק",
+      "href": "/topics/circle?ch=6.%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-6-1-a",
+      "type": "מיתר ומרחק מהמרכז",
+      "desc": "נתונים אורך של מיתר והמרחק שלו מהמרכז, בלי ציור. מקלידים את חצי המיתר, את הרדיוס לפי פיתגורס, ואת ההיקף והשטח עם π.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/ChordDist.jsx, chord-dist.js"
     }
   ]
 }
