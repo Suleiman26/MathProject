@@ -3252,6 +3252,76 @@
       ],
       "level": "medium",
       "ref": "src/topics/quadratic-solver/types/OpenFirst.jsx, open-first.js"
+    },
+    {
+      "id": "ea-7-1-c",
+      "date": "2026-12-21",
+      "tab": "6 — הכל יחד › תרגול נוסף › איזו שורה?",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-7-1-c",
+      "type": "איזו שורה מתקבלת?",
+      "desc": "משוואה עם אותו מכנה בשני האגפים: בוחרים מתוך ארבע את השורה שמתקבלת אחרי הכפל במכנה, פותחים סוגריים ומכנסים, ומקלידים את הפתרון.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/NextLine.jsx, next-line.js"
+    },
+    {
+      "id": "ea-7-1-a",
+      "date": "2026-12-21",
+      "tab": "6 — הכל יחד › תרגול נוסף › שני מכנים",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-7-1-a",
+      "type": "מכנים שונים, תוצאה ריבועית",
+      "desc": "שני שברים עם מכנים מספריים שונים: מקלידים את המכנה המשותף הקטן ביותר, מסדרים למשוואה ריבועית בכלי המשוואות ומקלידים את שני הפתרונות.",
+      "answer": [
+        "type-numbers",
+        "eqbox"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/TwoDens.jsx, two-dens.js"
+    },
+    {
+      "id": "ea-6-5-b",
+      "date": "2026-12-21",
+      "tab": "6 — הכל יחד › תרגול נוסף › הדרך הקצרה",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-5-b",
+      "type": "הדרך הקצרה",
+      "desc": "לכל משוואה בוחרים קודם דרך: הוצאת שורש, פירוק או פיתוח. דרך שעובדת אבל ארוכה יותר מקבלת הערה ולא נחשבת טעות. אחר כך פותרים.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/ShortWay.jsx, MethodStep.jsx, short-way.js"
+    },
+    {
+      "id": "ea-7-3-b",
+      "date": "2026-12-21",
+      "tab": "6 — הכל יחד › תרגול נוסף › שני מלבנים",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-7-3-b",
+      "type": "שני מלבנים באותו שטח",
+      "desc": "סיפור על שני מלבנים שווי שטח: בוחרים את המשוואה, מעבירים אגף, ומקלידים איזה פתרון מתאים לסיפור ואיזה נפסל.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/TwoRects.jsx, two-rects.js"
+    },
+    {
+      "id": "ea-6-4-c",
+      "date": "2026-12-21",
+      "tab": "6 — הכל יחד › תרגול נוסף › ריבוע חדש",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-4-c",
+      "type": "ריבוע שגדל או קטן",
+      "desc": "מגדילים או מקטינים כל צלע של ריבוע והשטח משתנה פי מספר: בוחרים את המשוואה, מפרקים כהפרש ריבועים, ומקלידים איזה פתרון מתאים ואיזה נפסל.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/NewSquare.jsx, new-square.js"
     }
   ]
 }
