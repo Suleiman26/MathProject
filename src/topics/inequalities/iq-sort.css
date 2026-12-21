@@ -1,0 +1,19 @@
+/* The sorting types of the inequalities topic (qtypes sort-4; prefix iqs-): only what the shared step (src/styles/qt-sort.css)
+   does not know. Imported by TwoConditions.jsx and AnswerShape.jsx. */
+@layer page {
+  /* two numbered conditions, one under the other */
+  html[data-page="inequalities"] #root .iqs-conds { display: grid; justify-content: center; gap: 2px; line-height: 1.5; }
+  html[data-page="inequalities"] #root .iqs-conds p { margin: 0; text-align: start; }
+
+  /* four boxes with long names and long cards: one under the other on a phone, the name in a wider side column */
+  .iqs-shape .qso .is-rows .gk-bn-head > span:first-child { max-width: 70px; line-height: 1.3; text-align: start; }
+  .iqs-shape .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 74px; }
+  /* the one long card, (x - 2)(x + 3) < 0, takes a whole line of the tray; the others stay two in a line */
+  .iqs-shape .qso.is-long .gk-bn-tray .gk-bn-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .iqs-shape .qso.is-long .gk-bn-tray .gk-bn-card[aria-label*=")("] { grid-column: 1 / -1; }
+  @media (min-width: 560px) {
+    .iqs-shape .qso .is-rows .gk-bn-bins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .iqs-shape .qso .is-rows .gk-bn-head > span:first-child { max-width: none; }
+    .iqs-shape .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 0; }
+  }
+}
