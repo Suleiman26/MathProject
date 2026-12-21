@@ -61,6 +61,7 @@ export const LF_MORE = {
   ],
   8: [
     { id: 'lf-8-1-b', label: 'מקביל דרך נקודה', Comp: inNw(lazyType(() => import('./Parallel'))) },
+    { id: 'lf-8-1-e', label: 'צועדים אל הציר', Comp: inNw(lazyType(() => import('./WalkToAxis'))) },
   ],
   9: [
     { id: 'lf-9-1-b', label: 'על ישר אחד?', Comp: inNw(lazyType(() => import('./Collinear'))) },

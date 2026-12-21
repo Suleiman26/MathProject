@@ -64,6 +64,7 @@ export const FULL_MORE = [
 export const SHIFTS_MORE = [
   { id: 'pp-2-1-b', label: 'כמה פעמים פוגשת?', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/MeetAxis.jsx')) },
   { id: 'pp-2-1-c', label: 'טבלה שזזה', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/ShiftTable.jsx')) },
+  { id: 'pp-2-1-d', label: 'הרימו עד הנקודה', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/LiftToPoint.jsx')) },
   { id: 'pp-2-2-a', label: 'מינוס זה שמאלה?', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/MinusLeft.jsx')) },
   { id: 'pp-2-2-b', label: 'הנקודה הנמוכה', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/LowPoint.jsx')) },
   // batch 4 (plan-parabola-practice-4.md): groups stay in the order אנכית → אופקית → משולבת
