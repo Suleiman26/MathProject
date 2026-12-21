@@ -3,18 +3,17 @@
    when is one of them cheaper (4 options: the amount or the price, before or after). Pure logic. Tests: ./two-plans.test.mjs
    Card: "low" starts lower (c₂ ≥ 2, Fable) and costs more per unit, "high" the other way: c₁ = c₂ + d·X, m₁ 2..10,
    m₂ = m₁ + d, d 1..4, X 3..12, c₁ ≤ 60, price ≤ 150, price ≠ X. Which of them is plan א is random; the plan asked
-   about in step 3 is random too. Three stories with their own words (./STORY). x first appears in step 3, explained there. */
+   about in step 3 is random too. Three stories with their own words and title (STORY). x first appears in step 3, explained there. */
 import { ri, pick, shuffle } from '../equations-advanced/more-kit.js';
 import { num } from '../new/core.js';
 import { makeDeckOf, checkBoxes } from './more-kit.js';
 
 export const STORY = {
-  net: { open: 'שתי חבילות גלישה:', plan: 'חבילה', cheap: 'זולה יותר', dear: 'יקרה יותר', per: "לכל ג'יגה", units: "ג'יגה", one: "בג'יגה אחת", count: "מספר הג'יגה", both: 'שתי החבילות', ask1: "בכמה ג'יגה המחירים שווים?" },
-  gym: { open: 'שני מנויים לחדר כושר:', plan: 'מנוי', cheap: 'זול יותר', dear: 'יקר יותר', per: 'לכל כניסה', units: 'כניסות', one: 'בכניסה אחת', count: 'מספר הכניסות', both: 'שני המנויים', ask1: 'בכמה כניסות המחירים שווים?' },
-  bike: { open: 'שני מסלולים להשכרת אופניים:', plan: 'מסלול', cheap: 'זול יותר', dear: 'יקר יותר', per: 'לכל שעה', units: 'שעות', one: 'בשעה אחת', count: 'מספר השעות', both: 'שני המסלולים', ask1: 'בכמה שעות המחירים שווים?' },
+  net: { open: 'שתי חבילות גלישה', plan: 'חבילה', cheap: 'זולה יותר', dear: 'יקרה יותר', per: "לכל ג'יגה", units: "ג'יגה", one: "בג'יגה אחת", count: "מספר הג'יגה", both: 'שתי החבילות', ask1: "בכמה ג'יגה המחירים שווים?" },
+  gym: { open: 'שני מנויים לחדר כושר', plan: 'מנוי', cheap: 'זול יותר', dear: 'יקר יותר', per: 'לכל כניסה', units: 'כניסות', one: 'בכניסה אחת', count: 'מספר הכניסות', both: 'שני המנויים', ask1: 'בכמה כניסות המחירים שווים?' },
+  bike: { open: 'שני מסלולים להשכרת אופניים', plan: 'מסלול', cheap: 'זול יותר', dear: 'יקר יותר', per: 'לכל שעה', units: 'שעות', one: 'בשעה אחת', count: 'מספר השעות', both: 'שני המסלולים', ask1: 'בכמה שעות המחירים שווים?' },
 };
 export const TEXT = {
-  title: 'שתי חבילות גלישה',
   label1: 'מחיר שווה',
   label2: 'המחיר',
   label3: 'מתי כדאי?',

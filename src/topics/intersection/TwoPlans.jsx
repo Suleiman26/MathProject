@@ -7,12 +7,7 @@ import { Glued } from '../statistics/more-ui';
 import { makeDeck, TEXT, S, planLine, rows1, check1, solved1, rows2, check2, solved2, ask3, opts3, msg3, why3 } from './two-plans';
 
 const deck = () => makeDeck();
-const Head = ({ it }) => (
-  <>
-    <P cls="srn-story ixm-open" t={S(it).open} />
-    <ul className="ixm-plans">{[0, 1].map((i) => <li key={i}><Glued text={planLine(it, i)} /></li>)}</ul>
-  </>
-);
+const Head = ({ it }) => <ul className="ixm-plans">{[0, 1].map((i) => <li key={i}><Glued text={planLine(it, i)} /></li>)}</ul>;
 
 export default function TwoPlans() {
   return (
@@ -20,7 +15,7 @@ export default function TwoPlans() {
       makeDeck={deck}
       cls="ixm-two"
       view={(it) => ({
-        title: TEXT.title,
+        title: S(it).open,
         head: <Head it={it} />,
         steps: [
           { kind: 'num', label: TEXT.label1, intro: <P t={S(it).ask1} />, rows: rows1(it), check: (v) => check1(it, v), solved: <Solved t={solved1(it)} /> },

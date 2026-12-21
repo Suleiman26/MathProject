@@ -85,6 +85,7 @@ export const why3 = (it) => (it.kind === 'between'
 export function graphOf(it) {
   const x = [Math.min(it.p - 2, -1), Math.max(it.q + 2, 1)];
   const ys = [0]; for (let v = it.p - 1; v <= it.q + 1; v++) ys.push(val(it, 'f', v), val(it, 'g', v));
+  for (const c of [it.f, it.g]) { const top = -c[1] / (2 * c[0]); if (top > x[0] && top < x[1]) ys.push(at(c, top)); }   // never cut off a vertex
   const lo = Math.min(...ys), hi = Math.max(...ys), ty = [1, 2, 5, 10, 20].find((s) => (hi - lo) / s <= 9) || 40;
   const y = [Math.floor(lo / ty) * ty, Math.ceil(hi / ty) * ty];
   return { x, y, ty, uy: 230 / (y[1] - y[0]), bands: it.kind === 'between' ? [[it.p, it.q]] : [[x[0], it.p], [it.q, x[1]]] };

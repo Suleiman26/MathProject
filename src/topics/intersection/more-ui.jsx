@@ -17,7 +17,7 @@ export const Solved = ({ t }) => <P cls="srn-solved-ln" t={t} />;
 export function EndGraph({ graph, caption }) {
   return (
     <div className="ixm-graph">
-      <MiniGraph {...graph} />
+      <MiniGraph edge {...graph} />
       <p className="ixm-cap"><Glued text={caption} /></p>
     </div>
   );

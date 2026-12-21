@@ -27,6 +27,7 @@ test('4000 cards: meet exactly at p, q; one right region; ranges; shares; fixed 
     const gr = graphOf(it);
     assert.ok(gr.x[0] < it.p && gr.x[1] > it.q && (gr.y[1] - gr.y[0]) % gr.ty === 0 && (gr.y[1] - gr.y[0]) / gr.ty <= 11);
     for (const x of [it.p, it.q]) assert.ok(f(x) >= gr.y[0] && f(x) <= gr.y[1]);
+    for (const c of [it.f, it.g]) { const v = -c[1] / (2 * c[0]), y = c[0] * v * v + c[1] * v + c[2]; if (v > gr.x[0] && v < gr.x[1]) assert.ok(y >= gr.y[0] && y <= gr.y[1]); }
     for (const [a, b] of gr.bands) { const x = (a + b) / 2; assert.ok(F[it.up](x) > F[it.low](x)); }
   }
   assert.ok(Math.abs(pc(btw, N) - 50) < 3 && Math.abs(pc(askF, N) - 50) < 4 && pos.every((p) => Math.abs(pc(p, N) - 25) < 4));

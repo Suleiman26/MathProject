@@ -18,13 +18,14 @@ const m = (v) => (v < 0 ? '−' + Math.abs(v) : String(v));
 /* ── a small, still graph: the same colours as the practice graph below it (blue / red, green point) ──
    Also the end graph of two "תרגול נוסף" types (qtypes ix-1-1-c, ix-3-2-a; ./more-ui.jsx): `uy` = px of one y unit
    (default: the same as x), `ty` = step of the y numbers and lines, `bands` = x ranges [from, to] lit behind the graph;
-   a point without `label` is only a dot. */
+   `edge` = the numbers and the letters x, y stand outside the window, so no graph runs over them; a point without
+   `label` is only a dot. */
 export const BLUE = '#2563eb', RED = '#dc2626', PT = '#16a34a', INK = '#1e293b', NUM = '#64748b', GRID = '#e8ebf3';
-export function MiniGraph({ funcs, x, y, points = [], guides = false, alt, uy = null, ty = 1, bands = [] }) {
+export function MiniGraph({ funcs, x, y, points = [], guides = false, alt, uy = null, ty = 1, bands = [], edge = false }) {
   const clip = 'ixc' + React.useId().replace(/[^a-zA-Z0-9]/g, '');
-  const u = Math.min(32, 300 / (x[1] - x[0])), pad = 16, w = uy || u;
-  const W = (x[1] - x[0]) * u + pad * 2, H = (y[1] - y[0]) * w + pad * 2;
-  const X = (v) => pad + (v - x[0]) * u, Y = (v) => pad + (y[1] - v) * w;
+  const u = Math.min(32, 300 / (x[1] - x[0])), pad = 16, w = uy || u, padL = edge ? 28 : pad;
+  const W = (x[1] - x[0]) * u + padL + pad, H = (y[1] - y[0]) * w + pad * 2;
+  const X = (v) => padL + (v - x[0]) * u, Y = (v) => pad + (y[1] - v) * w;
   const path = (f) => {
     let d = '', on = false;
     for (let i = 0; i <= 400; i++) {
@@ -47,10 +48,10 @@ export function MiniGraph({ funcs, x, y, points = [], guides = false, alt, uy = 
         {ys.map((v) => <line key={'gy' + v} x1={X(x[0])} x2={X(x[1])} y1={Y(v)} y2={Y(v)} stroke={GRID} />)}
         <line x1={X(x[0])} x2={X(x[1])} y1={Y(0)} y2={Y(0)} stroke={INK} strokeWidth="1.4" />
         <line x1={X(0)} x2={X(0)} y1={Y(y[0])} y2={Y(y[1])} stroke={INK} strokeWidth="1.4" />
-        {xs.filter((v) => v !== 0).map((v) => <text key={'nx' + v} x={X(v)} y={Y(0) + 12} textAnchor="middle" fontSize="9.5" fill={NUM}>{m(v)}</text>)}
-        {ys.filter((v) => v !== 0).map((v) => <text key={'ny' + v} x={X(0) - 4} y={Y(v) + 3.5} textAnchor="end" fontSize="9.5" fill={NUM}>{m(v)}</text>)}
-        <text x={X(0) + 6} y={Y(y[1]) + 9} fontSize="11" fontStyle="italic" fill={INK}>y</text>
-        <text x={X(x[1]) - 3} y={Y(0) - 6} textAnchor="end" fontSize="11" fontStyle="italic" fill={INK}>x</text>
+        {xs.filter((v) => edge || v !== 0).map((v) => <text key={'nx' + v} x={X(v)} y={Y(edge ? y[0] : 0) + 12} textAnchor="middle" fontSize="9.5" fill={NUM}>{m(v)}</text>)}
+        {ys.filter((v) => edge || v !== 0).map((v) => <text key={'ny' + v} x={X(edge ? x[0] : 0) - 4} y={Y(v) + 3.5} textAnchor="end" fontSize="9.5" fill={NUM}>{m(v)}</text>)}
+        <text x={X(0) + (edge ? -3 : 6)} y={Y(y[1]) + (edge ? -5 : 9)} fontSize="11" fontStyle="italic" fill={INK}>y</text>
+        <text x={X(x[1]) + (edge ? 13 : -3)} y={Y(0) + (edge ? 4 : -6)} textAnchor="end" fontSize="11" fontStyle="italic" fill={INK}>x</text>
         {/* dashed guides from the point to both axes: the same x and the same y for both graphs */}
         {guides && points.map((p, i) => (
           <g key={'g' + i} stroke={PT} strokeWidth="1.6" strokeDasharray="4 4">

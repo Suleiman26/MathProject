@@ -15,6 +15,7 @@
   @media (hover: hover) and (pointer: fine) {
     html[data-page="intersection"] .gk-host-row .gk-host-btn:not(.active):not(.gk-on):hover { border-color: var(--line-strong); color: var(--ink); }
   }
+  html[data-page="intersection"] .content.gk-host-panel { margin-top: 12px; }
 
   /* rows "x =", "f(1) =" read left to right (in RTL they draw as "= x" beside the box) */
   html[data-page="intersection"] #root .ixm .srn-numwrap:has(> .ixm-ltr) .stn-rows { direction: ltr; }
@@ -33,12 +34,13 @@
   html[data-page="intersection"] #root .ixm-cap { margin: 8px 6px 0; text-align: center; font-size: .95rem; font-weight: 600; line-height: 1.7; color: var(--ink-2, #44423d); text-wrap: pretty; }
 
   /* ix-1-1-b: the two plans */
-  html[data-page="intersection"] #root .ixm-open { margin-bottom: 6px; font-weight: 700; }
   html[data-page="intersection"] #root .ixm-plans { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
   html[data-page="intersection"] #root .ixm-plans li { padding: 10px 12px; border-radius: 12px; background: var(--a-50, #eff6ff); font-weight: 600; line-height: 1.7; color: var(--ink, #1c1b19); text-wrap: pretty; }
   html[data-page="intersection"] #root .ixm-two .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
   html[data-page="intersection"] #root .ixm-two .srn-opts.is-many .srn-opt { text-align: center; font-size: 1.1rem; }
   html[data-page="intersection"] #root .ixm-two .stn-row { grid-template-columns: 3.4em 104px minmax(0, 3.6em); }
+  html[data-page="intersection"] #root .ixm-two .stn-in { width: 100%; }
+  @media (max-width: 359px) { html[data-page="intersection"] #root .ixm-two .stn-row { grid-template-columns: auto 88px auto; justify-content: center; column-gap: 10px; } }
   @media (min-width: 640px) { html[data-page="intersection"] #root .ixm-two .stn-row { grid-template-columns: auto 112px auto; } }
 
   /* ix-2-1-a: two boxes with long names; the line about the minus sign */
