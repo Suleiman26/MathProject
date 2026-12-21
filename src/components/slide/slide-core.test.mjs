@@ -1,6 +1,7 @@
 // node --test src/components/slide/slide-core.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { lint } from './slide-testkit.mjs';
 import { valuesOf, controlOf, ticksOf, crossesZero, startOf, part, withPart, positions, sameValue, passed, further, windowAt, show } from './slide-core.js';
 import { noSubset, checkSlide, checkLook } from './slide-testkit.mjs';
 
@@ -48,4 +49,8 @@ test('the testkit catches what it is there for', () => {
   assert.throws(look(() => [{ q: 'y at 0', value: 8 }]), /prints the answer/); assert.throws(look(() => [], []), /needs the slider/);
   const ints = Array.from({ length: 41 }, (_, i) => i - 20);
   assert.throws(() => noSubset((c) => c < 1, [(c) => c < 0], ints), /also true/); noSubset((c) => c < 1, [(c) => 9 < c, (c) => c < 9, (c) => 1 < c], ints);
+});
+test('the lint stops every Hebrew dash before a minus, and only that', () => {
+  for (const bad of ['מה ש-[[-2x^2]] נותן', 'ב-[[-3]]', 'כש-[[-1]]']) assert.throws(() => lint(bad), /touches a minus/);
+  for (const ok of ['ב-[[x = -3]]', 'מה שהביטוי [[-2x^2]] נותן', 'ש-[[x]] גדל']) lint(ok);
 });

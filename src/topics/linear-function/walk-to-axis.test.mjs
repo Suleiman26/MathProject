@@ -22,7 +22,10 @@ test('cards: whole heights, the axis out of reach, the answers from the table al
     st.forEach((x) => assert.ok(Number.isInteger(yAt(it, x)) && Math.abs(yAt(it, x)) <= 30, `${it.sig} ${x}`));
     assert.ok(Math.min(...st.map(Math.abs)) >= 2 * it.s, 'at least two steps left'); assert.ok(it.b && it.y2 && Number.isInteger(it.y2));
     if (it.s === 2) n.half++; if (it.m < 0) n.neg++;
-    good(head(it), solved1(it), solved2(it), intro2(it)); lint(head(it));
+    good(head(it), solved1(it), solved2(it), intro2(it)); [head(it), ...solved1(it), solved2(it), intro2(it)].forEach((s) => lint(s));
+    // the finished card names m, and says how y changes when x GROWS: the same number, whichever way the walk went
+    const w = /כש-\[\[x\]\] גדל ב-\[\[(\d)\]\] ה-\[\[y\]\] (עולה|יורד) ב-\[\[(\d+)\]\], ולכן \[\[m = (-?)(?:(\d)|\{(\d)\|2\})\]\]/.exec(solved1(it)[1]); assert.ok(w, solved1(it)[1]);
+    eq((w[2] === 'עולה' ? 1 : -1) * w[3] / w[1], it.m); eq((w[4] ? -1 : 1) * (w[5] ? w[5] : w[6] / 2), it.m);
   }
   console.log(`half slopes ${pct(n.half, N).toFixed(1)}%, falling ${pct(n.neg, N).toFixed(1)}%`); good(intro1, TEXT.lesson);
 });
@@ -54,6 +57,6 @@ test('messages: true for the card, never the answer; shortcuts', () => {
   const out = Object.fromEntries(Object.entries(hit).map(([k, v]) => [k, +(v / N).toFixed(3)])); console.log('lf-8-1-e shortcuts', JSON.stringify(out));
   assert.ok(at > N); for (const v of Object.values(out)) assert.ok(v < 0.2);
   assert.equal(msg1(FIRST, 35), 'כשהולכים שמאלה, לכיוון הציר, בכל צעד ה-[[y]] יורד ב-[[2]]'); assert.equal(msg1(FIRST, 5), 'הישר נמצא בגובה [[5]] ב-[[x = 1]], ועל הציר [[x = 0]]');
-  assert.deepEqual(solved1(card(-0.5, 4, 8, -2)), ['בכל צעד של [[2]] יחידות ה-[[y]] עולה ב-[[1]], וב-[[x = 0]] מגיעים ל-[[y = 4]]', '[[b = 4]], והישר הוא [[y = -{1|2}x + 4]]']);
+  assert.deepEqual(solved1(card(-0.5, 4, 8, -2)), ['כשהולכים שמאלה, בכל צעד של [[2]] יחידות ה-[[y]] עולה ב-[[1]], וב-[[x = 0]] מגיעים ל-[[y = 4]], ולכן [[b = 4]]', 'כש-[[x]] גדל ב-[[2]] ה-[[y]] יורד ב-[[1]], ולכן [[m = -{1|2}]] והישר הוא [[y = -{1|2}x + 4]]']);
   const d = deck(seeded(2)); assert.equal(d().sig, FIRST.sig); let last = null; for (let i = 0; i < 60; i++) { const c = d(); assert.notEqual(c.sig, last); last = c.sig; }
 });

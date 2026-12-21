@@ -43,7 +43,7 @@ export const ask1 = (it) => `לכמה חלקים שווים מחלקים את ה
 /** once the step is over the caption of the picture says it, with the angle */
 export const line = (v, over) => (over ? null : v === 2 ? 'שני חלקים שווים' : `[[${v}]] חלקים שווים`);
 export const check1 = (it, v) => (v === it.n ? { ok: true } : { msg: angleLine(v) });
-export const solved1 = (it) => `[[{360|${it.n}} = ${it.deg}]]: ${inParts(it.n)} כל זווית היא [[${it.deg}°]]`;
+export const solved1 = (it) => `[[{360°|${it.n}} = ${it.deg}°]]: ${inParts(it.n)} כל זווית היא [[${it.deg}°]]`;
 /** the picture; the angle is written only once the exercise is over */
 export const pic = (it, { v, over }) => ({ n: v, ok: over && v === it.n, angle: over ? angleLine(v) : null });
 export const spec = (it) => ({ sliders: SLIDERS, line, check: (v) => check1(it, v), answer: it.n, solved: solved1(it), pic: (view) => pic(it, view) });
@@ -60,4 +60,4 @@ export function msg2(it, v) {
   return angleLine(v);
 }
 export const check2 = (it, vals) => boxes([{ num: it.m }], vals, (i, v) => msg2(it, v), [TEXT.slider]);
-export const solved2 = (it) => `הזווית החדשה היא [[${it.deg2}°]], ו-[[{360|${it.deg2}} = ${it.m}]] חלקים`;
+export const solved2 = (it) => `הזווית החדשה היא [[${it.deg2}°]], ו-[[{360°|${it.deg2}°} = ${it.m}]] חלקים`;

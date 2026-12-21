@@ -10,9 +10,10 @@
    They fail on: two right places, a start that is right, fewer than 10 places, a missing / untrue message, a leak, a picture that
    stands still, a maths piece over 18 characters, a message mp-runtime would not count. */
 import assert from 'node:assert/strict';
-import { lint } from '../sort/sort-testkit.mjs';
+import { lint as lintSort } from '../sort/sort-testkit.mjs';
 import { positions, startOf, sameValue, controlOf, valuesOf, ticksOf } from './slide-core.js';
-export { lint };
+/** the shared text rules + no Hebrew letter whose dash touches a minus: "מה ש-−2x² נותן" (any letter, ש too) */
+export function lint(text, o) { lintSort(text, o); assert.ok(!/[א-ת]-\[\[-/.test(String(text)), `a Hebrew dash touches a minus «${text}»`); }
 
 const lintLine = (l) => (typeof l === 'string' ? lint(l) : lint(`[[${[l.a, l.hot, l.b].filter(Boolean).join(' ')}]]`));
 export const bare = (s) => String(s).replace(/\[\[|\]\]/g, '');

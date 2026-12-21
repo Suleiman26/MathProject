@@ -21,7 +21,9 @@
   .qsl .gk-sl-btn:first-child { grid-area: minus; }
   .qsl .gk-sl-btn:last-child { grid-area: plus; }
   .qsl .gk-sl-track { grid-area: track; }
-  .qsl .gk-sl-ticks { grid-area: ticks; margin: -8px 0 0; }
+  /* the numbers stand clear below the handle, also while it is dragged (it grows then) */
+  .qsl .gk-sl-ticks { grid-area: ticks; margin: -1px 0 0; }
+  .qsl .gk-sl-tick { height: 12px; }
   .qsl .gk-sl-btn { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
   .gk-figstep .gk-solved > .gk-tick { flex: none; }

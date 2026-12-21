@@ -79,4 +79,4 @@ export function check2(it, vals) {
   return same(r.nums[0], it.K) ? { ok: [true], msgs: [] } : { ok: [false], msgs: [msg2(it, r.nums[0])] };
 }
 export const solved2 = (it) => `[[${num(at(it, it.X))} ${signed(it.K)} = ${num(it.Y)}]], ולכן [[k = ${num(it.K)}]]`;
-export const lesson = (it) => `ההזזה היא ה-[[y]] של הנקודה פחות מה ש-[[${base(it)}]] נותן באותו [[x]]`;
+export const lesson = (it) => `ההזזה היא ה-[[y]] של הנקודה פחות מה שהביטוי [[${base(it)}]] נותן באותו [[x]]`;

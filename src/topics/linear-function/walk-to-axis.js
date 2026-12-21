@@ -72,7 +72,14 @@ export function msg1(it, v) {
 }
 export const check1 = (it, vals) => checkNums([it.b], vals, (i, v) => msg1(it, v), ['[[b]]']);
 const eq = (it) => lineFrac(it.m * 2, 2, it.b);
-export const solved1 = (it) => [`${stepLine(it)}, וב-[[x = 0]] מגיעים ל-[[y = ${it.b}]]`, `[[b = ${it.b}]], והישר הוא [[${eq(it)}]]`];
+/** the slope as he writes it: 2 · -3 · {3|2} · -{1|2} */
+export const slope = (it) => `${it.m < 0 ? '-' : ''}${Number.isInteger(it.m) ? Math.abs(it.m) : `{${Math.abs(it.m) * 2}|2}`}`;
+/** line 1 in the direction of the walk, line 2 as x grows: only so is the change the slope (Fable; for half the cards the walk
+    goes left, "יורד ב-2" beside y = 2x + 3 would read as m = -2) */
+export const solved1 = (it) => [
+  `כשהולכים ${way(it)}, ${stepLine(it)}, וב-[[x = 0]] מגיעים ל-[[y = ${it.b}]], ולכן [[b = ${it.b}]]`,
+  `כש-[[x]] גדל ב-[[${it.s}]] ה-[[y]] ${it.m > 0 ? 'עולה' : 'יורד'} ב-[[${Math.abs(it.m * it.s)}]], ולכן [[m = ${slope(it)}]] והישר הוא [[${eq(it)}]]`,
+];
 
 export const intro2 = (it) => `ממשיכים על אותו ישר אל הצד השני של הציר. מה ה-[[y]] של הנקודה שבה [[x = ${it.x2}]]?`;
 export const rows2 = () => [{ name: 'y =', unit: '' }];
