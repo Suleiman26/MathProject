@@ -57,15 +57,15 @@ export const rows2 = () => [{ name: 'x =', unit: '' }];
 const near = (a, b) => Math.abs(a - b) < 1e-9;
 export function msg1(it, v) {
   const s = swap1(it);
-  if (Number.isInteger(s) && Math.abs(s) <= 8 && near(v, s)) return `מצאתם את [[x]] כאשר [[y = ${it.x0}]], וצריך הפוך: מתחילים מ-[[${it.x0}]] בציר ה-[[x]]`;
+  if (Number.isInteger(s) && Math.abs(s) <= 8 && near(v, s)) return `מצאתם את [[x]] כאשר [[y = ${it.x0}]], וצריך הפוך: מתחילים מהמספר [[${it.x0}]] בציר ה-[[x]]`;
   const t = short(v);
-  return t === null ? `מתחילים מ-[[${it.x0}]] בציר ה-[[x]] ומגיעים לישר` : `הנקודה [[(${it.x0}, ${t})]] לא על הישר`;
+  return t === null ? `מתחילים מהמספר [[${it.x0}]] בציר ה-[[x]] ומגיעים לישר` : `הנקודה [[(${it.x0}, ${t})]] לא על הישר`;
 }
 export function msg2(it, v) {
   const s = swap2(it);
-  if (Number.isInteger(s) && Math.abs(s) <= 8 && near(v, s)) return `מצאתם את [[y]] כאשר [[x = ${it.y1}]], וצריך הפוך: מתחילים מ-[[${it.y1}]] בציר ה-[[y]]`;
+  if (Number.isInteger(s) && Math.abs(s) <= 8 && near(v, s)) return `מצאתם את [[y]] כאשר [[x = ${it.y1}]], וצריך הפוך: מתחילים מהמספר [[${it.y1}]] בציר ה-[[y]]`;
   const t = short(v);
-  return t === null ? `מתחילים מ-[[${it.y1}]] בציר ה-[[y]] ומגיעים לישר` : `הנקודה [[(${t}, ${it.y1})]] לא על הישר`;
+  return t === null ? `מתחילים מהמספר [[${it.y1}]] בציר ה-[[y]] ומגיעים לישר` : `הנקודה [[(${t}, ${it.y1})]] לא על הישר`;
 }
 export const check1 = (it, vals) => checkNums([it.y0], vals, (i, v) => msg1(it, v), ['[[y]]']);
 export const check2 = (it, vals) => checkNums([it.x1], vals, (i, v) => msg2(it, v), ['[[x]]']);

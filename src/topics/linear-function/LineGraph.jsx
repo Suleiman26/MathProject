@@ -19,7 +19,7 @@ export default function LineGraph({ lines = [], points = [], label }) {
     <div className="svg-wrap lfg" role="img" aria-label={label}>
       <Grid>
         {lines.map((l) => (
-          <g key={`${l.tone}-${l.draw || ''}`} className={l.draw ? 'lfg-draw' : undefined} strokeDasharray={l.dash ? '9 7' : undefined}>
+          <g key={`${l.tone}-${l.draw || ''}`} className={l.draw ? 'lfg-draw' : undefined} strokeDasharray={l.dash ? '8 13' : undefined}>
             <LineSeg x1={0} y1={l.b} x2={1} y2={l.m + l.b} color={LINE[l.tone]} width={l.dash ? 3.5 : 3} />
           </g>
         ))}

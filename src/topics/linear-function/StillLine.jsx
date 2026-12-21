@@ -3,7 +3,7 @@
    Isolate y in the site's shared EqBox (EqStep); the graph above it draws the line of the reached equation again after
    every step (box.onStep → lineOf). Then: what happened to the line in Dana's step? Once answered, her line is drawn
    dashed on the same graph. Frame: ../statistics/more-run.jsx (StepRun). Logic: ./still-line.js.
-   Graph: ./LineGraph.jsx (above the step card, never in it: FigStep's rule, a phone has no room for it inside).
+   Graph: ./LineGraph.jsx (above the step card, never in it: FigStep's rule; beside it on a wide screen).
    Styles: src/styles/qt-lf-3.css. */
 import React, { useMemo, useState } from 'react';
 import '@/styles/qt-lf-3.css';
@@ -24,15 +24,17 @@ function GraphEqStep({ it, dana, ...props }) {
   const lines = [{ m: now.m, b: now.b, tone: 'a', draw: `d${now.n}` }];
   if (dana) lines.push({ ...it.d, tone: 'b', dash: true });
   return (
-    <>
-      <LineGraph label="הישר של המשוואה" lines={lines} />
-      <p className="lf7d-cap" aria-live="polite">
-        {dana
-          ? <><span className="lf7d-key is-b" aria-hidden="true" /><Glued text={`הישר של דנה: [[${it.d.text}]]`} /></>
-          : <><span className="lf7d-key" aria-hidden="true" /><Glued text={`${now.n ? TEXT.after : TEXT.start} [[${eqShow(now.text)}]]`} /></>}
-      </p>
+    <div className="lf7d-two">
+      <div className="lf7d-side">
+        <LineGraph label="הישר של המשוואה" lines={lines} />
+        <p className="lf7d-cap" aria-live="polite">
+          {dana
+            ? <><span className="lf7d-key is-b" aria-hidden="true" /><Glued text={`הישר של דנה: [[${it.d.text}]]`} /></>
+            : <><span className="lf7d-key" aria-hidden="true" /><Glued text={`${now.n ? TEXT.after : TEXT.start} [[${eqShow(now.text)}]]`} /></>}
+        </p>
+      </div>
       <EqStep {...props} box={box} />
-    </>
+    </div>
   );
 }
 

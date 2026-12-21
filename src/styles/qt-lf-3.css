@@ -17,7 +17,14 @@
   html[data-page="linear-function"] #root .lf7c-opt .gk-opt-t { text-align: left; }
   @media (max-width: 419px) { html[data-page="linear-function"] #root .lf7c-opts { grid-template-columns: 1fr; } }
 
-  /* lf-7-1-d: which line is on the graph */
+  /* lf-7-1-d: the graph above the tool; beside it on a wide screen (seen together with
+     every step): this frame takes the topic's whole 768px column, not the geometry kit's 640px */
+  @media (min-width: 900px) {
+    html[data-page="linear-function"] #root .srn.lf7d { max-width: none; }
+    html[data-page="linear-function"] #root .lf7d-two { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 18px; align-items: start; }
+    html[data-page="linear-function"] #root .lf7d-two .lf7d-side { order: 2; }
+    html[data-page="linear-function"] #root .lf7d-two .gk-step { margin-top: 0; min-width: 0; }
+  }
   html[data-page="linear-function"] #root .lf7d-cap { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; min-height: 2.2em; margin: -4px 0 12px; color: var(--ink-2); font-weight: 600; }
   html[data-page="linear-function"] #root .lf7d-key { flex: none; width: 24px; height: 0; border-top: 3px solid #0d9488; }
   html[data-page="linear-function"] #root .lf7d-key.is-b { border-top: 3px dashed #8b5cf6; }
