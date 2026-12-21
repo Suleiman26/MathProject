@@ -85,7 +85,7 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
   const endAt = useRef(0);
   const onDragStart = useRef((id, pointerId, start, el, touch) => {
     const r = el.getBoundingClientRect();
-    const d = { id, x: start[0], y: start[1], dx: start[0] - r.left, dy: start[1] - r.top, w: r.width, h: r.height, over: null, touch: !!touch };
+    const d = { id, x: start[0], y: start[1], y0: start[1], dx: start[0] - r.left, dy: start[1] - r.top, w: r.width, h: r.height, over: null, touch: !!touch };
     dragRef.current = d;
     setDrag(d);
     setLift(null);
@@ -113,7 +113,8 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
     const tend = (e) => { const d = dragRef.current; if (!d || !d.touch) return; const t = e.changedTouches[0]; drop(t ? t.clientX : null, t ? t.clientY : null); };
     let raf = 0;
     const tick = () => {
-      const d = dragRef.current, v = d ? edge(d.y) : 0;
+      const d = dragRef.current, e = d ? edge(d.y) : 0;
+      const v = e && Math.sign(d.y - d.y0) === Math.sign(e) && Math.abs(d.y - d.y0) > SLOP ? e : 0;   // only towards the edge: a card picked up near it stays put
       if (v) { const y = window.scrollY; window.scrollBy({ top: v, behavior: 'instant' }); if (window.scrollY !== y) at(d.x, d.y); }
       raf = requestAnimationFrame(tick);
     };
@@ -166,6 +167,7 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
 
   const stateOf = (id) => {
     if (look && look[id]) return look[id];
+    if (auto && !locked && (byHand === id || (drag && drag.id === id))) return drag ? 'dragging' : 'lifted';   // the ✕ card in the hand looks lifted
     if (per[id]) return per[id];
     if (fixed.includes(id)) return 'ok';
     if (locked) return 'locked';
