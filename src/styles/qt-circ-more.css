@@ -1,0 +1,29 @@
+/* Shared parts of the circle "תרגול נוסף" types (qtypes cir-*): src/topics/circle/types/circ-ui.jsx. Prefix qcir-.
+   Circle page only, inside the type's own card (.qcir): Sulaiman's chapters are not touched. */
+@layer page {
+  html[data-page="circle"] #root .qcir :is(.srn-opt, .srn-fb, .srn-why, .stn-fb, .stn-warn, .srn-lesson) :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="circle"] #root .qcir-q { font-size: 1.08rem; font-weight: 600; color: var(--ink, #1c1b19); }
+  html[data-page="circle"] #root .qcir-note { margin: -4px 0 12px; font-size: .95rem; font-weight: 600; color: var(--ink-2, #44423d); }
+  html[data-page="circle"] #root .qcir-pic { margin: 0 0 10px; }
+  html[data-page="circle"] #root .qcir-pic svg { max-width: 240px; }
+
+  /* box rows: a wider name column on phones (names up to 9 letters); the units π and ° stand right after the number,
+     read left to right like the formula: [26] π */
+  html[data-page="circle"] #root .qcir .stn-row { grid-template-columns: 5.4em 112px minmax(0, 2.4em); }
+  html[data-page="circle"] #root .qcir .stn-row:has(.qcir-u) { grid-template-columns: 5.4em 1.2em 112px; gap: 6px; }
+  html[data-page="circle"] #root .qcir .stn-row:has(.qcir-u) .stn-unit { order: 1; text-align: center; }
+  html[data-page="circle"] #root .qcir .stn-row:has(.qcir-u) .stn-in { order: 2; }
+  html[data-page="circle"] #root .qcir .stn-name { white-space: nowrap; }
+  html[data-page="circle"] #root .qcir-u { font-size: 1.3rem; font-weight: 700; color: var(--ink, #1c1b19); }
+  @media (min-width: 640px) {
+    html[data-page="circle"] #root .qcir .stn-row { grid-template-columns: auto 112px auto; }
+    html[data-page="circle"] #root .qcir .stn-row:has(.qcir-u) { grid-template-columns: auto auto 112px; }
+  }
+
+  /* cir-4-1-b: the students' solution, numbered lines */
+  html[data-page="circle"] #root .qcir-lines { margin: 0 auto 14px; padding: 4px 14px; max-width: 420px; list-style: none; border-radius: 14px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); }
+  html[data-page="circle"] #root .qcir-lines li { display: flex; align-items: center; gap: 14px; min-height: 44px; }
+  html[data-page="circle"] #root .qcir-lines li + li { border-top: 1px solid var(--line, #e7e5e0); }
+  html[data-page="circle"] #root .qcir-ln { flex: none; font-size: .92rem; font-weight: 700; color: var(--ink-2, #44423d); }
+  html[data-page="circle"] #root .qcir-lm { flex: 1; text-align: center; font-size: 1.15rem; }
+}
