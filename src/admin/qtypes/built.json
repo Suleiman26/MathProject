@@ -3322,6 +3322,90 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/NewSquare.jsx, new-square.js"
+    },
+    {
+      "id": "ea-4-1-a",
+      "date": "2026-12-21",
+      "tab": "4 — לינארית עם מכנה › תרגול נוסף › שני מכנים",
+      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-1-a",
+      "type": "שני מכנים שונים",
+      "desc": "משוואה עם שני שברים שהמכנים שלהם מספרים שונים: מקלידים את המכנה המשותף הקטן ביותר ופותרים בכלי המשוואות.",
+      "answer": [
+        "type-numbers",
+        "eqbox"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/PairDens.jsx, pair-dens.js"
+    },
+    {
+      "id": "ea-4-2-d",
+      "date": "2026-12-21",
+      "tab": "4 — לינארית עם מכנה › תרגול נוסף › שני צעדים",
+      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-2-d",
+      "type": "שני צעדים או שלושה?",
+      "desc": "משוואה עם ביטוי במונה: בוחרים אם נוח לחלק כל איבר או לכפול את שני האגפים, ומקלידים את השורה הבאה ואת הפתרון. דרך ארוכה שעובדת מקבלת הערה ולא נחשבת טעות.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/TwoSteps.jsx, MethodStep.jsx, two-steps.js"
+    },
+    {
+      "id": "ea-4-2-b",
+      "date": "2026-12-21",
+      "tab": "4 — לינארית עם מכנה › תרגול נוסף › מינוס לפני שבר",
+      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-2-b",
+      "type": "מינוס לפני שבר",
+      "desc": "שני שברים עם ביטוי במונה, ברוב התרגילים עם מינוס ביניהם: מקלידים את המכנה המשותף, כופלים כל מונה, פותחים סוגריים ומכנסים, ומקלידים את הפתרון.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/MinusFrac.jsx, minus-frac.js"
+    },
+    {
+      "id": "ea-4-3-c",
+      "date": "2026-12-21",
+      "tab": "4 — לינארית עם מכנה › תרגול נוסף › שני ערכים אסורים",
+      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-3-c",
+      "type": "שני ערכים אסורים",
+      "desc": "הנעלם בשני המכנים: מקלידים את שני הערכים האסורים ופותרים בכלי המשוואות. לפעמים אין פתרון.",
+      "answer": [
+        "type-numbers",
+        "eqbox"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/TwoForbidden.jsx, two-forbidden.js"
+    },
+    {
+      "id": "ea-5-2-c",
+      "date": "2026-12-21",
+      "tab": "5 — ריבועית עם מכנה › תרגול נוסף › כפולה חכמה",
+      "href": "/topics/equations-advanced?ch=5%20%E2%80%94%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-5-2-c",
+      "type": "כפולה חכמה",
+      "desc": "שני מכנים עם גורם משותף: בוחרים את המכנה המשותף הנוח מתוך שלושה, כופלים, מסדרים למשוואה ריבועית בכלי המשוואות ומקלידים את שני הפתרונות.",
+      "answer": [
+        "choice",
+        "type-numbers",
+        "eqbox"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SmartLcd.jsx, smart-lcd.js"
+    },
+    {
+      "id": "ea-5-3-b",
+      "date": "2026-12-21",
+      "tab": "5 — ריבועית עם מכנה › תרגול נוסף › הפרש ריבועים",
+      "href": "/topics/equations-advanced?ch=5%20%E2%80%94%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-5-3-b",
+      "type": "הפרש ריבועים",
+      "desc": "מכנה אחד הוא הפרש ריבועים: בוחרים במה כופלים כדי לקבל אותו, פותרים בכלי המשוואות, ומחליטים אם הפתרון מתקבל או שאין פתרון.",
+      "answer": [
+        "choice",
+        "eqbox"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SqDen.jsx, sq-den.js"
     }
   ]
 }
