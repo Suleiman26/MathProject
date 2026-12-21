@@ -3197,6 +3197,61 @@
       ],
       "level": "medium",
       "ref": "src/topics/intersection/WhoAbove.jsx, who-above.js"
+    },
+    {
+      "id": "qs-2-1-a",
+      "date": "2026-12-21",
+      "tab": "2. גורם משותף › תרגול נוסף › מקדם גדול מ-1",
+      "href": "/topics/quadratic-solver?ch=2.%20%D7%92%D7%95%D7%A8%D7%9D%20%D7%9E%D7%A9%D7%95%D7%AA%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-2-1-a",
+      "type": "מקדם גדול מ-1",
+      "desc": "משוואה בלי מספר חופשי עם מקדם לפני x²: משלימים את הגורם המשותף, ומקלידים את שני הפתרונות (גם מספר עשרוני).",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/CommonCoef.jsx, common-coef.js"
+    },
+    {
+      "id": "qs-3-1-a",
+      "date": "2026-12-21",
+      "tab": "3. בידוד x² › תרגול נוסף › המקרים המיוחדים",
+      "href": "/topics/quadratic-solver?ch=3.%20%D7%91%D7%99%D7%93%D7%95%D7%93%20x%C2%B2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-3-1-a",
+      "type": "המקרים המיוחדים",
+      "desc": "מבודדים את x² בכלי המשוואות, מחליטים כמה פתרונות יש, ואז מקלידים אותם או בוחרים את התשובה עם השורש. כולל מקרים בלי פתרון ועם פתרון אחד.",
+      "answer": [
+        "eqbox",
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/SpecialCases.jsx, special-cases.js"
+    },
+    {
+      "id": "qs-4-1-a",
+      "date": "2026-12-21",
+      "tab": "4. נוסחת השורשים › תרגול נוסף › פתרון בנוסחה",
+      "href": "/topics/quadratic-solver?ch=4.%20%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%94%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-4-1-a",
+      "type": "כל סוגי הדיסקרימיננטה",
+      "desc": "מחשבים את שלושת המספרים של נוסחת השורשים, קובעים כמה פתרונות יש, ומקלידים אותם (גם מספר עשרוני).",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/FullFormula.jsx, full-formula.js"
+    },
+    {
+      "id": "qs-5-1-a",
+      "date": "2026-12-21",
+      "tab": "5. סיכום ותרגול › תרגול נוסף › קודם פותחים",
+      "href": "/topics/quadratic-solver?ch=5.%20%D7%A1%D7%99%D7%9B%D7%95%D7%9D%20%D7%95%D7%AA%D7%A8%D7%92%D7%95%D7%9C&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-5-1-a",
+      "type": "קודם לפתוח סוגריים",
+      "desc": "מכפלה או ריבוע שלא שווים 0: פותחים סוגריים ומסדרים, ואז מקלידים את שני הפתרונות.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/OpenFirst.jsx, open-first.js"
     }
   ]
 }
