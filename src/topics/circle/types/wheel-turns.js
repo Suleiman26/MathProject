@@ -1,7 +1,7 @@
 /* "כמה סיבובים עושה הגלגל?" (qtypes cir-6-1-c), chapter "6. הכל יחד" (plan-circle-2.md + Fable review).
    A wheel's diameter in cm. TURNS (weight 3): the distance in metres is given, how many turns; DIST (2): the turns are
    given, how many metres. Step 1: one turn = the circumference (π ≈ 3.14); step 2: the turns / the metres. Turns 50…1000,
-   distance ≤ 1600 m with at most one decimal. TURNS takes N ± max(0.5, 0.2%): the calculator's π and 22/7
+   distance ≤ 1600 m with at most one decimal. TURNS takes N ± max(0.5, 0.25%): the calculator's π and 22/7
    pass too, also with the circumference rounded to one digit (62.9: 499.2 of 500).
    Fixed card (his example): 50 cm, 1570 m. Pure logic, no React. Tests: ./wheel-turns.test.mjs */
 import { readRows } from '../../parabola-practice/types/pp-kit.js';
@@ -47,7 +47,7 @@ export function msg1(it, v) {
   if (v === d) return 'שכחתם לכפול ב-[[3.14]]';
   return 'ההיקף הוא הקוטר כפול [[3.14]]';
 }
-export const turnsOk = (it, v) => Math.abs(v - it.n) <= Math.max(0.5, it.n / 500) + 1e-9;
+export const turnsOk = (it, v) => Math.abs(v - it.n) <= Math.max(0.5, it.n / 400) + 1e-9;
 const about = (v, x) => Math.abs(v - x) <= 0.004 * x + 0.006;
 const ONE_UNIT = 'המרחק במטרים וההיקף בס"מ: עברו קודם ליחידה אחת';
 const HUNDRED = 'במטר אחד יש [[100]] ס"מ';
@@ -66,7 +66,7 @@ export function msg2(it, v) {
 }
 export const check1 = (it, vals) => boxes([{ dec: it.d }], vals, (i, v) => msg1(it, v), ['ההיקף']);
 /** the metres: the kit's rule, and also what an honest circumference rounded to one digit gives (62.9 · 400 : 100 = 251.6) */
-export const distOk = (it, v) => { const k = Math.max(0.1, it.n / 2000) + 1e-9; return v >= 3.14 * it.c - k && v <= 3.1429 * it.c + k; };
+export const distOk = (it, v) => { const k = Math.max(0.1, it.n / 2000 + 0.05) + 1e-9; return v >= 3.14 * it.c - k && v <= 3.1429 * it.c + k; };
 export function check2(it, vals) {
   const turns = it.kind === 'TURNS';
   const r = readRows(vals, [turns ? 'מספר הסיבובים' : 'המרחק']);
