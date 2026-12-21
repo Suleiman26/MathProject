@@ -34,6 +34,7 @@ const inNw = (C) => function InNw() {
 export const LF_MORE = {
   1: [
     { id: 'lf-1-1-c', label: 'כמה צעדים ביניהן?', Comp: inNw(lazyType(() => import('./StepsApart'))) },
+    { id: 'lf-1-1-d', label: 'באיזה רביע?', Comp: inNw(lazyType(() => import('./WhichQuadrant'))) },
   ],
   'functions-intro': [
     { id: 'lf-3-1-b', label: 'פונקציה או לא?', Comp: lazyType(() => import('./FnOrNot')) },
@@ -51,6 +52,7 @@ export const LF_MORE = {
     { id: 'lf-6-2-g', label: 'מי תלול יותר?', Comp: inNw(lazyType(() => import('./Steeper'))) },
     { id: 'lf-6-3-g', label: 'קוראים בלי משוואה', Comp: inNw(lazyType(() => import('./ReadGraph'))) },
     { id: 'lf-6-3-a', label: 'איזו משוואה לישר?', Comp: inNw(lazyType(() => import('./GraphToEq'))) },
+    { id: 'lf-6-2-e', label: 'עולה, יורד או אופקי', Comp: inNw(lazyType(() => import('./RiseFall'))) },
   ],
   7: [
     { id: 'lf-7-1-c', label: 'אותו ישר בתחפושת', Comp: inNw(lazyType(() => import('./SameLine'))) },

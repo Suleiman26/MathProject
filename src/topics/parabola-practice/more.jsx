@@ -14,6 +14,7 @@ export const PP_MORE = {
     { id: 'pp-1-1-a', label: 'איזו נוסחה?', Comp: lazyType(() => import('./types/WhichFormula.jsx')) },
     { id: 'pp-1-1-b', label: 'סימנים מהגרף', Comp: lazyType(() => import('./types/GraphSigns.jsx')) },
     { id: 'pp-1-1-c', label: 'תמיד, לפעמים, אף פעם', Comp: lazyType(() => import('./types/SometimesClaim.jsx')) },
+    { id: 'pp-1-1-e', label: 'מהצרה לרחבה', Comp: lazyType(() => import('./types/NarrowWide.jsx')) },
   ],
   // batch 2 (plan-parabola-practice-2.md): chapters 3, 4, 5 get their row by their key alone (no new patch)
   'ציר סימטריה': [
