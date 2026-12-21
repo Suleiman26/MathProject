@@ -3631,6 +3631,34 @@
       ],
       "level": "medium",
       "ref": "src/topics/linear-function/SlopeOrder.jsx, slope-order.js, Segments.jsx"
+    },
+    {
+      "id": "ineq-2-2-d",
+      "date": "2026-12-21",
+      "tab": "2. ציר מספרים › תרגול נוסף › משפט על הציר",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-2-d",
+      "type": "שלוש שפות בבת אחת",
+      "desc": "משפט במילים (לפחות −2, לא שלילי, קטן מ-3…). שמים קצה על הציר, בוחרים עיגול ריק או מלא וצובעים צד. אי-השוויון בסימנים נכתב לבד לפי מה שציירו.",
+      "answer": [
+        "drag-point",
+        "tap-line"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/SayOnLine.jsx, say-on-line.js; src/components/line/"
+    },
+    {
+      "id": "ineq-1-1-d",
+      "date": "2026-12-21",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › מתי הסימן מתהפך?",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-d",
+      "type": "למה הסימן מתהפך?",
+      "desc": "שני מספרים על הציר ופעולה אחת (למשל כפל ב-(−2)). מסמנים את המקומות החדשים ורואים אם הקווים מצטלבים, ואז מסמנים אילו פעולות מתוך חמש הופכות את הסימן.",
+      "answer": [
+        "drag-point",
+        "multi-choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/FlipOrder.jsx, flip-order.js; src/components/line/"
     }
   ]
 }
