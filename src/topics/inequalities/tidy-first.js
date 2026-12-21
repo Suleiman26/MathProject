@@ -2,7 +2,7 @@
    (choice), find both roots (typed: this catches the lost root), choose the solution.
    SQ x^2 < 9 (k 2…9) 2 : FACT x^2 > 3x (b ±2…9) 2 : GEN x^2 + 2x < 8 1. Half the cards have x^2 on the RIGHT (9 > x^2), so
    "keep the sign you see" is right on half of step 1. Strict 3 : with equality 1.
-   Step 3 options: between, outside, and the two traps x < r2 / x > r2 (what is left after dividing by x or taking a root).
+   Step 3 options: between, outside, and the two traps x < root / x > root (r2, or the root that is not 0: what is left after dividing by x or taking a root).
    Pure logic, no React. Tests: ./tidy-first.test.mjs */
 import { ri, pick, shuffle, bag, deckOf, withFixed, holdsOp, FLIP, rootBoxes, subMsg, MOVE_SIGN, num } from './iq-kit.js';
 import { poly, term } from '../new/core.js';
@@ -27,11 +27,12 @@ function build(key, kind, right, r1, r2, op, o1, o3) {     // op: the sign of th
   ];
   it.opts1 = o1.map((i) => ({ ...O1[i], text: `[[${poly(O1[i].c)} ${O1[i].o} 0]]` }));
   const l = it.strict ? '<' : '<=', g = it.strict ? '>' : '>=';
+  const tr = kind === 'FACT' && r2 === 0 ? r1 : r2;                         // the root that is left after dividing by x
   const O3 = [
     { key: 'in', text: `[[${num(r1)} ${l} x ${l} ${num(r2)}]]`, has: (x) => holdsOp(r1, l, x) && holdsOp(x, l, r2) },
     { key: 'out', text: `[[x ${l} ${num(r1)}]] או [[x ${g} ${num(r2)}]]`, has: (x) => holdsOp(x, l, r1) || holdsOp(x, g, r2) },
-    { key: 'lt', text: `[[x ${l} ${num(r2)}]]`, has: (x) => holdsOp(x, l, r2) },
-    { key: 'gt', text: `[[x ${g} ${num(r2)}]]`, has: (x) => holdsOp(x, g, r2) },
+    { key: 'lt', text: `[[x ${l} ${num(tr)}]]`, has: (x) => holdsOp(x, l, tr) },
+    { key: 'gt', text: `[[x ${g} ${num(tr)}]]`, has: (x) => holdsOp(x, g, tr) },
   ];
   it.opts3 = o3.map((i) => O3[i]);
   it.right3 = op.startsWith('<') ? 'in' : 'out';

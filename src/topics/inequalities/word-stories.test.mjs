@@ -39,6 +39,7 @@ test('messages of steps 2 and 3 are true and fire only on wrong numbers; shortcu
     for (const v of [(B + F) / p, B - F, B / p, Math.floor(it.x), Math.ceil(it.x), Math.round(100 * B / p) / 100, 1, 0, -4, 2.5, it.x + 0.1, it.x + 1e-5, 300]) {
       if (Math.abs(v - it.x) < 1e-6) continue;
       const t = msg2(it, v); clean([t]);
+      if (it.x % 1 && Number.isInteger(v) && Math.abs(v - it.x) < 1) assert.match(t, /בלי לעגל/);   // rounding too early always gets its own line
       if (/לעגל/.test(t)) { assert.ok(it.x % 1 && Number.isInteger(v) && Math.abs(v - it.x) < 1); kinds.add('round'); }
       else if (/בהצבה/.test(t)) { const q = pieces(t); assert.ok(Math.abs(F + p * Number(q[0].slice(4)) - Number(q[1])) < 0.1); assert.notEqual(q[1], q[2]); assert.equal(Number(q[2]), B); kinds.add('sub'); }
       else if (/נשאר לחלק/.test(t)) { assert.equal(v, B - F); kinds.add('div'); }

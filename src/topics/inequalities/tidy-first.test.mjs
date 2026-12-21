@@ -15,6 +15,9 @@ test('3000 cards: one right option in steps 1 and 3 by the shown text, roots, tr
     assert.equal(new Set(it.opts1.map((o) => o.text)).size, 4);
     assert.deepEqual(it.opts3.filter((o) => setOf(sat(o.text)) === want).map((o) => o.key), [it.right3]);
     assert.deepEqual(HALVES.filter((x) => L(x) === 0), [it.r1, it.r2]);
+    // the traps carry the root left after dividing by x / taking a root: never the 0 of a FACT card
+    assert.equal(new Set(it.opts3.map((o) => o.text)).size, 4);
+    if (it.kind === 'FACT') for (const o of it.opts3) if (o.key === 'lt' || o.key === 'gt') assert.equal(Number(pieces(o.text)[0].split(' ').at(-1)), it.r1 || it.r2);
     assert.equal(setOf(sat(it.turned)), want);
     assert.ok(check2(it, [String(it.r2), String(it.r1)]).ok.every(Boolean));
     clean([`[[${it.text}]]`, why1(it), ask2(it), solved2(it), why3(it), lesson(it), ...it.opts1.map((o) => o.text), ...it.opts3.map((o) => o.text)]);
