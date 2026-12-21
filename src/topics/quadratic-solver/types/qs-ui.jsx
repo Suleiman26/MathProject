@@ -11,6 +11,8 @@ import Slots from '../../equations-advanced/Slots';
 import { NW_CSS } from '../../new/engine-css.js';
 
 export { Glued, Slots };
+/** the rows of a template with two lettered boxes */
+export const AB = [{ name: 'א' }, { name: 'ב' }];
 
 export function QsRun(props) {
   return (

@@ -36,16 +36,19 @@ export function makeDeck(r = Math.random) {
 }
 
 export const rows1 = [{ name: 'Δ =' }];
-export function msg1(it, v) {
-  const { a, b, c } = it, bb = b * b, f = 4 * a * c;
-  return slip([
+/** the known slips of Δ and the text of each (also used by qs-4-1-a, ./full-formula.js) */
+export function slips1({ a, b, c }) {
+  const bb = b * b, f = 4 * a * c;
+  return [
     [bb + f, f > 0 ? 'שימו לב לסימן של [[4ac]]: מחסרים אותו' : 'כאן [[4ac]] שלילי, ולכן מחסרים מספר שלילי'],
     ...(b < 0 ? [[-bb - f, '[[b^2]] חיובי גם כאשר [[b]] שלילי']] : []),
     [bb - a * c, 'חסר הכפל ב-[[4]]'],
     ...(a !== 1 ? [[bb - 4 * c, 'כופלים גם ב-[[a]], המקדם של [[x^2]]']] : []),
     [2 * b - f, '[[b^2]] הוא [[b]] כפול עצמו'],
-  ], v, `כאן [[a = ${num(a)}]] ו-[[b = ${num(b)}]] ו-[[c = ${num(c)}]]`);
+  ];
 }
+export const abc = ({ a, b, c }) => `כאן [[a = ${num(a)}]] ו-[[b = ${num(b)}]] ו-[[c = ${num(c)}]]`;
+export const msg1 = (it, v) => slip(slips1(it), v, abc(it));
 export function check1(it, vals) {
   const vs = plus(vals), res = checkBoxes([it.D], vs, () => '', ['דיסקרימיננטה']);
   if (!res.ok || res.ok[0]) return noStop(res);

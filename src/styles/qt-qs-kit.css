@@ -11,10 +11,11 @@
   html[data-page="quadratic-solver"] #root .qsk .qsk-solved .eas { margin: 0 0 4px; font-size: 1.05rem; justify-content: flex-end; }
   /* what a student wrote (qs-2-1-c, qs-2-1-b) */
   html[data-page="quadratic-solver"] #root .qsk .qsk-say { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--a-50, #f0fdfa); border-inline-start: 4px solid var(--a-600, #0d9488); font-weight: 600; line-height: 1.8; color: var(--ink, #1c1b19); text-wrap: pretty; }
-  /* "x =" rows read left to right: x = [box] (a unit, if there is one, at the far left, as in Hebrew text) */
-  html[data-page="quadratic-solver"] #root .qsk.is-x .stn-row { direction: ltr; grid-template-columns: 0 2.6em 112px; }
-  html[data-page="quadratic-solver"] #root .qsk.is-x .stn-unit { order: -1; direction: rtl; text-align: end; white-space: nowrap; }
-  html[data-page="quadratic-solver"] #root .qsk.is-x .stn-name { text-align: end; white-space: nowrap; }
+  /* "x =" rows read left to right: x = [box] (a unit, if there is one, at the far left, as in Hebrew text).
+     is-x: in every step; is-x2: in every step after the first (step 1 has lettered or named boxes) */
+  html[data-page="quadratic-solver"] #root :is(.qsk.is-x .stn-row, .qsk.is-x2 :is(.srn-numwrap, .srn-step) ~ .srn-numwrap .stn-row) { direction: ltr; grid-template-columns: 0 2.6em 112px; }
+  html[data-page="quadratic-solver"] #root :is(.qsk.is-x .stn-unit, .qsk.is-x2 :is(.srn-numwrap, .srn-step) ~ .srn-numwrap .stn-unit) { order: -1; direction: rtl; text-align: end; white-space: nowrap; }
+  html[data-page="quadratic-solver"] #root :is(.qsk.is-x .stn-name, .qsk.is-x2 :is(.srn-numwrap, .srn-step) ~ .srn-numwrap .stn-name) { text-align: end; white-space: nowrap; }
   /* this topic's own CSS has no .center / .banner */
   html[data-page="quadratic-solver"] #root .qsk :is(.center, .srn-banner) { text-align: center; }
   html[data-page="quadratic-solver"] #root .qsk .step-label { font-size: .95rem; }
@@ -24,5 +25,5 @@
 }
 /* no gap under this topic's tab row. Outside the layer: moretab.css is not layered, so a layered rule loses to it */
 html[data-page="quadratic-solver"] #root .sub-tabs + .mt-bar { margin-top: 14px; }
-/* chapter 4 has one type, so its chip row is hidden: the card itself needs the gap */
+/* a chapter with one type (now chapter 5), so its chip row is hidden: the card itself needs the gap */
 html[data-page="quadratic-solver"] #root .sub-tabs + .mt-bar[hidden] + * { margin-top: 14px; }

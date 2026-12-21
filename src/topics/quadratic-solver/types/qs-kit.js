@@ -39,14 +39,24 @@ export function slip(slips, v, neutral) {
 /** rootBoxes, with a far number answered in words */
 export const roots = (rs, vals, valueAt, want, extra = null) => rootBoxes(rs, vals, valueAt, want, NAMES2, (i, v, nums) => (extra && extra(i, v, nums)) || (isFar(v) ? FAR : null));
 
-/** like rootBoxes for solutions that are not all whole (2.5): no "whole numbers" sentence */
-export function solBoxes(rs, vals, valueAt, want, extra = null) {
+/* a number / a value that ends within 2 / 3 decimals (anything longer would be shown rounded, and then not true) */
+const ends = (v, d) => Math.abs(v - Number(v.toFixed(d))) < 1e-9;
+export const DEC2 = 'הפתרון כאן הוא מספר עם שתי ספרות לכל היותר אחרי הנקודה';
+/** what x = v gives, against the card's own equation: right = a number, or a function when x stands on both sides */
+export function putMsg(v, left, right) {
+  const L = left(v), both = typeof right === 'function', R = both ? right(v) : right;
+  if (!ends(L, 3) || !ends(R, 3)) return `בהצבה של [[x = ${num(v)}]] שני האגפים לא שווים`;
+  return both ? `עם [[x = ${num(v)}]] אגף שמאל [[${num(L)}]] ואגף ימין [[${num(R)}]]` : subMsg(v, L, R);
+}
+/** like rootBoxes for solutions that are not all whole (2.5): no "whole numbers" sentence. right as in putMsg */
+export function solBoxes(rs, vals, left, right, extra = null) {
   return noStop(pairBoxes(rs, vals, (i, v, nums) => {
     if (rs.some((x) => Math.abs(x - v) < 1e-9) && nums.filter((x) => x === v).length > 1) return TWICE;
     const e = extra && extra(i, v, nums);
     if (e) return e;
-    return isFar(v) ? FAR : subMsg(v, valueAt(v), want);
-  }, NAMES2.slice(0, rs.length)));
+    if (!ends(v, 2)) return DEC2;
+    return isFar(v) ? FAR : putMsg(v, left, right);
+  }, rs.length === 1 ? ['פתרון'] : NAMES2));
 }
 
 /** (x + a), (x - 3), x, (2x - 6): a factor mx + q as math text */
