@@ -2912,6 +2912,88 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/IsRoot.jsx, is-root.js"
+    },
+    {
+      "id": "lf-8-1-b",
+      "date": "2026-12-21",
+      "tab": "8. ישר מ-m ונקודה › תרגול נוסף › מקביל דרך נקודה",
+      "href": "/topics/linear-function?ch=8.%20%D7%99%D7%A9%D7%A8%20%D7%9E-m%20%D7%95%D7%A0%D7%A7%D7%95%D7%93%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-8-1-b",
+      "type": "מקביל דרך נקודה",
+      "desc": "ישר נתון (גם כתוב הפוך או לא מסודר) ונקודה. מקלידים את השיפוע של הישר המקביל, ואז מציבים את הנקודה ומוצאים את b. הכלל \"לישרים מקבילים יש אותו שיפוע\" כתוב בכל תרגיל.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/Parallel.jsx, parallel.js"
+    },
+    {
+      "id": "lf-6-3-g",
+      "date": "2026-12-21",
+      "tab": "6. משוואת y=mx+b › תרגול נוסף › קוראים בלי משוואה",
+      "href": "/topics/linear-function?ch=6.%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20y%3Dmx%2Bb&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-6-3-g",
+      "type": "קוראים בלי משוואה",
+      "desc": "ישר מצויר ברשת, בלי משוואה. קוראים את y לפי x נתון, ואז את x לפי y נתון. מי שקרא את הצירים הפוך מקבל הסבר, ואחרי כל תשובה הנקודה מצוירת עם קווים מקווקווים לצירים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/linear-function/ReadGraph.jsx, read-graph.js"
+    },
+    {
+      "id": "lf-6-3-a",
+      "date": "2026-12-21",
+      "tab": "6. משוואת y=mx+b › תרגול נוסף › איזו משוואה לישר?",
+      "href": "/topics/linear-function?ch=6.%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20y%3Dmx%2Bb&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-6-3-a",
+      "type": "איזו משוואה לישר?",
+      "desc": "ישר מצויר עם שתי נקודות מסומנות. קוראים את b, ואז מקלידים את כל המשוואה (כל סדר, גם שיפוע חצי: 1/2x, x/2 או 0.5x). הודעה מתאימה לכל טעות: סימן, שיפוע הפוך, שינוי ב-y שלא חולק.",
+      "answer": [
+        "type-numbers",
+        "type-expression"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/GraphToEq.jsx, graph-to-eq.js"
+    },
+    {
+      "id": "lf-7-1-c",
+      "date": "2026-12-21",
+      "tab": "7. סידור וזיהוי › תרגול נוסף › אותו ישר בתחפושת",
+      "href": "/topics/linear-function?ch=7.%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%95%D7%96%D7%99%D7%94%D7%95%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-7-1-c",
+      "type": "אותו ישר בתחפושת",
+      "desc": "ארבע משוואות בצורות שונות. מסמנים את השתיים שמתארות אותו ישר (למשוואה שלישית יש אותו שיפוע אבל מספר חופשי אחר), ואז כותבים את m ואת b.",
+      "answer": [
+        "multi-choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/SameLine.jsx, same-line.js"
+    },
+    {
+      "id": "lf-7-1-a",
+      "date": "2026-12-21",
+      "tab": "7. סידור וזיהוי › תרגול נוסף › שיפוע שהוא שבר",
+      "href": "/topics/linear-function?ch=7.%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%95%D7%96%D7%99%D7%94%D7%95%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-7-1-a",
+      "type": "שיפוע שהוא שבר",
+      "desc": "משוואה כמו 2x + 3y = 6. מסדרים אותה בכלי המשוואות, ואז כותבים את השיפוע כשבר ואת b.",
+      "answer": [
+        "eqbox",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/FracSlope.jsx, frac-slope.js"
+    },
+    {
+      "id": "lf-7-1-d",
+      "date": "2026-12-21",
+      "tab": "7. סידור וזיהוי › תרגול נוסף › הישר לא זז",
+      "href": "/topics/linear-function?ch=7.%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%95%D7%96%D7%99%D7%94%D7%95%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-7-1-d",
+      "type": "הישר לא זז",
+      "desc": "מסדרים משוואה בכלי המשוואות, והישר מצויר מחדש באותו מקום אחרי כל צעד. אחר כך דנה כותבת צעד משלה (נכון או שגוי), ומחליטים אם קיבלה אותו ישר, ישר עם אותו שיפוע או ישר עם שיפוע אחר.",
+      "answer": [
+        "eqbox",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/StillLine.jsx, still-line.js"
     }
   ]
 }
