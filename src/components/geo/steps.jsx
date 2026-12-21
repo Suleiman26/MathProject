@@ -7,8 +7,10 @@
      SetStep    type ALL the values, in any order, one chip each (tri-2-1-c)   props: label, ask, right [numbers], unit
      EqStep     pick the equation, then solve it in the shared EqBox (the EQ ideas)
                 props: label, ask, pick? { opts [equations], right }, equation, answer, letter, solvedText
-                (text, or a function of EqBox's result); not only geometry (2026-12-21): box {} = more EqBox props
-                (goal, chips, cross, domain, whole, hint, onStep…), accept(result) = what counts as solved
+                Not only geometry (2026-12-21): box {} = more EqBox props (goal, chips, cross, domain, whole, hint,
+                onStep…); accept(result) = what counts as solved (refused = a message, counted, the tool starts over);
+                solvedText = text or (result) => text, default the line the student reached; shownText = the line for
+                "הצגת התשובה", which appears after SHOW_AFTER steps in the tool (no shownText = no such button)
      FigStep    a figure task in a step card (TF / SL / DR / GR / PC from K0b on)
                 props: label, ask, init, stage(state) → the figure, render(state) → the controls, check(value) →
                 { ok, msg, empty? }, answer; state = { value, set, locked, shown, bad, ok }.
@@ -184,13 +186,16 @@ export function SetStep({ label, ask, right, unit = '', onEnd }) {
 }
 
 /* ── EqStep ──────────────────────────────────────────────────────────────── */
-export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solvedText, box = {}, accept = (r) => eqSolved(r, answer), onEnd }) {
+const SHOW_AFTER = 8;
+export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solvedText, shownText, refusedText = 'זו לא הצורה שביקשנו, פתרו שוב', box = {}, accept, onEnd }) {
   const [phase, setPhase] = useState(pick ? 'pick' : 'solve');
   const [said, setSaid] = useState(null);
   const [tries, setTries] = useState(0);
   const [msg, setMsg] = useState(null);
   const [status, setStatus] = useState('open');
   const [text, setText] = useState(null);
+  const [round, setRound] = useState(0);
+  const [moves, setMoves] = useState(0);
   const firstTry = useRef(true);
   const seq = useRef(0);
   const { wrap, same, wrongAt, showBlocked } = useCheck(`${phase}:${said}`);
@@ -203,11 +208,20 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
   }
   function show() { if (phase !== 'pick' || showBlocked()) return; firstTry.current = false; setSaid(pick.right); setMsg(null); setPhase('solve'); }
   function solved(r) {
-    if (status !== 'open' || !accept(r)) return;
+    if (status !== 'open') return;
+    if (accept ? !accept(r) : !eqSolved(r, answer)) {
+      if (!accept) return;
+      firstTry.current = false;
+      setMsg({ seq: ++seq.current, text: refusedText }); setRound((n) => n + 1);
+      return;
+    }
+    setMsg(null);
     const st = firstTry.current ? 'done' : 'shown';
-    setText(typeof solvedText === 'function' ? solvedText(r) : solvedText || `[[${letter} = ${answer}]]`);
+    setText(typeof solvedText === 'function' ? solvedText(r) : solvedText || (accept ? `[[${r.text}]]` : `[[${letter} = ${answer}]]`));
     setStatus(st); onEnd(st);
   }
+  function giveUp() { if (status !== 'open') return; setMsg(null); setText(shownText); setStatus('shown'); onEnd('shown'); }
+  const step = (...a) => { setMoves((n) => n + 1); if (box.onStep) box.onStep(...a); };
   return (
     <Shell label={label} ask={ask} status={status} wrap={wrap} cls="gk-eqstep">
       {pick && (
@@ -224,7 +238,11 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
       {phase === 'pick' && <Go tries={tries} open onCheck={verify} onShow={show} kpOk={false} />}
       {phase === 'pick' && <Fb msg={msg} />}
       {phase === 'solve' && status === 'open' && (
-        <div className="gk-eqbox"><EqBox key={equation} equation={equation} bare tone="topic" showDone={false} chips={[letter]} {...box} onSolved={solved} /></div>
+        <div className="gk-eqbox"><EqBox key={`${equation}:${round}`} equation={equation} bare tone="topic" showDone={false} chips={[letter]} {...box} onStep={step} onSolved={solved} /></div>
+      )}
+      {phase === 'solve' && status === 'open' && <Fb msg={msg} />}
+      {phase === 'solve' && status === 'open' && shownText && moves >= SHOW_AFTER && (
+        <div className="gk-go has-show"><button type="button" className="btn gk-show" onClick={giveUp}>{STEP_TEXT.show}</button></div>
       )}
       {status !== 'open' && <p className="gk-solved" dir="rtl"><span className="gk-tick" aria-hidden="true">✓</span><Glued text={text} /></p>}
     </Shell>
