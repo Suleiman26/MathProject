@@ -82,16 +82,23 @@ export const MORE5 = [
   { id: 'ea-5-3-c', label: 'פתרון או לא?', Comp: lazyType(() => import('./IsRoot')) },
 ];
 
-/* chapter 6 "הכל יחד" (batch 4): its tab is a SOLVE_TABS entry after END ORIGINAL (Topic.jsx: SolveSM draws <Ch6More/>
-   for 'more'), not an `extra` list. Order = the chapter's own: מכנה x, then פתרון עם פירוק, then פתרון עם פיתוח.
-   No `group` (6 types). */
+/* chapter 6 "הכל יחד" (batches 4 and 6): its tab is a SOLVE_TABS entry after END ORIGINAL (Topic.jsx: SolveSM draws
+   <Ch6More/> for 'more'), not an `extra` list. 11 types, so 4 groups named by what the student does; no group name repeats
+   one of the chapter's own tabs (משוואות עם מכנה, פתרון עם פירוק, פתרון עם פיתוח) or levels (מכנה מספרי, מכנה x, גורם משותף).
+   ea-7-3-a ("נשאר רק ריבוע") is not built: waits for Sulaiman (Fable 2026-12-21). */
+const S1 = 'מבטלים שברים', S2 = 'בודקים פתרונות', S3 = 'ריבועים', S4 = 'סיפורים';
 export const MORE6 = [
-  { id: 'ea-7-2-a', label: 'אפס נפסל', Comp: ZeroOut },
-  { id: 'ea-7-2-b', label: 'המספר החסר', Comp: MissingC },
-  { id: 'ea-6-4-b', label: 'כמה פתרונות?', Comp: OneRoot },
-  { id: 'ea-6-4-a', label: 'תשובה בשבר', Comp: FracRoots },
-  { id: 'ea-6-5-g', label: 'סכום ריבועים', Comp: SumSquares },
-  { id: 'ea-6-5-h', label: 'מספרים עוקבים', Comp: Consecutive },
+  { id: 'ea-7-1-c', label: 'איזו שורה?', Comp: lazyType(() => import('./NextLine')), group: S1 },
+  { id: 'ea-7-1-a', label: 'שני מכנים', Comp: lazyType(() => import('./TwoDens')), group: S1 },
+  { id: 'ea-7-2-a', label: 'אפס נפסל', Comp: ZeroOut, group: S2 },
+  { id: 'ea-7-2-b', label: 'המספר החסר', Comp: MissingC, group: S2 },
+  { id: 'ea-6-4-b', label: 'כמה פתרונות?', Comp: OneRoot, group: S2 },
+  { id: 'ea-6-4-a', label: 'תשובה בשבר', Comp: FracRoots, group: S3 },
+  { id: 'ea-6-5-g', label: 'סכום ריבועים', Comp: SumSquares, group: S3 },
+  { id: 'ea-6-5-b', label: 'הדרך הקצרה', Comp: lazyType(() => import('./ShortWay')), group: S3 },
+  { id: 'ea-6-5-h', label: 'מספרים עוקבים', Comp: Consecutive, group: S4 },
+  { id: 'ea-7-3-b', label: 'שני מלבנים', Comp: lazyType(() => import('./TwoRects')), group: S4 },
+  { id: 'ea-6-4-c', label: 'ריבוע חדש', Comp: lazyType(() => import('./NewSquare')), group: S4 },
 ];
 
 let lastType1 = null; // the chip chosen last, kept while the page is open (the extra tab unmounts when left)
