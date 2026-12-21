@@ -4239,6 +4239,18 @@
       "old": "      <EqBox key={eqData.key} equation={eq0} goal=\"zero\" chips={['x²','x']} bare tone=\"topic\"\n        hint={false} showGoal={false} showDone={false} onSolved={r=>setSf(stdOf(r))}/>\n      {sf&&sf.mul>1&&<div className=\"qs-goal\">כדי שהמקדמים יהיו מספרים שלמים, כופלים את שני האגפים ב-<M>{sf.mul}</M>: <M>{sideStr(sf.terms)} = 0</M></div>}\n",
       "new": "      <EqBox key={eqData.key} equation={eq0} goal=\"zero\" chips={['x²','x']} bare tone=\"topic\" whole\n        hint={false} showGoal={false} showDone={false} onSolved={r=>setSf(stdOf(r))}/>\n",
       "count": 1
+    },
+    {
+      "why": "qtypes: tab תרגול נוסף (chapters 2-4, 6), locked like תרגול until הבנתי",
+      "old": "      {ch===6&&<NewChapter ch={wordsQuadratic}/>}\n",
+      "new": "      {ch===6&&<NewChapter ch={wordsQuadratic} extra={CH6_EXTRA}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes: tab תרגול נוסף (chapters 2-4, 6), locked like תרגול until הבנתי",
+      "old": "      </div>}\n      {ch>1&&ch<6&&!learned[ch]&&<div className=\"qs-lock\">התרגול נפתח אחרי שקוראים את ההסבר ולוחצים ״הבנתי״.</div>}\n",
+      "new": "        {hasMore(ch)&&<button type=\"button\" className={`sub-tab ${tab==='more'?'active':''}`} data-mp-key=\"תרגול נוסף\" onClick={()=>setTab('more')}>{learned[ch]?'':'🔒 '}תרגול נוסף</button>}\n      </div>}\n      {tab==='more'&&(learned[ch]||moreLink(ch))?<QsMore key={ch} ch={ch}/>:ch>1&&ch<6&&!learned[ch]&&<div className=\"qs-lock\">התרגול נפתח אחרי שקוראים את ההסבר ולוחצים ״הבנתי״.</div>}\n",
+      "count": 1
     }
   ],
   "inequalities": [

@@ -12,6 +12,8 @@ import EqBox from '@/components/eqbox/EqBox';
 // Chapter 6 (fixes board #84, Sulaiman 2026-11-21) comes from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/).
 import NewChapter from '../new/Mount';
 import { wordsQuadratic } from '../new/chapters/equations/word-problems.js';
+// Tab "תרגול נוסף" of chapters 2, 3, 4 and 6 (qtypes qs-*): ./more.jsx.
+import { QsMore, hasMore, moreLink, CH6_EXTRA } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const { useState, useMemo, useRef, useEffect } = React;
@@ -713,12 +715,13 @@ function App(){
       <div className="ch-nav qs-chnav" ref={top}>
         {QS_CH.map((l,i)=><button key={i} type="button" className={`ch-btn ${ch===i+1?'active':''}`} onClick={()=>go(i+1)}>{l}</button>)}
       </div>
-      {ch===6&&<NewChapter ch={wordsQuadratic}/>}
+      {ch===6&&<NewChapter ch={wordsQuadratic} extra={CH6_EXTRA}/>}
       {ch>1&&ch<6&&<div className="sub-tabs">
         <button type="button" className={`sub-tab ${tab==='learn'?'active':''}`} onClick={()=>{setTab('learn')}}>{ch===5?'סיכום':'הסבר ודוגמה'}</button>
         <button type="button" className={`sub-tab ${tab==='practice'?'active':''}`} disabled={!learned[ch]} onClick={()=>setTab('practice')}>{learned[ch]?'':'🔒 '}{ch===5?'תרגול משולב':'תרגול'}</button>
+        {hasMore(ch)&&<button type="button" className={`sub-tab ${tab==='more'?'active':''}`} data-mp-key="תרגול נוסף" onClick={()=>setTab('more')}>{learned[ch]?'':'🔒 '}תרגול נוסף</button>}
       </div>}
-      {ch>1&&ch<6&&!learned[ch]&&<div className="qs-lock">התרגול נפתח אחרי שקוראים את ההסבר ולוחצים ״הבנתי״.</div>}
+      {tab==='more'&&(learned[ch]||moreLink(ch))?<QsMore key={ch} ch={ch}/>:ch>1&&ch<6&&!learned[ch]&&<div className="qs-lock">התרגול נפתח אחרי שקוראים את ההסבר ולוחצים ״הבנתי״.</div>}
       {ch<6&&(ch===1||tab==='learn')&&<Lesson ch={ch} learned={!!learned[ch]} onOk={()=>ok(ch)} onGo={go}/>}
       {ch>1&&ch<6&&tab==='practice'&&learned[ch]&&<>
         {kind!=='none'&&<details className="qs-example qs-info">
