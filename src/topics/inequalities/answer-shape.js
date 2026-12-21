@@ -71,6 +71,6 @@ export function why(c, said) {
   }
   if (said === 'in' || said === 'sides') return 'הריבוע [[x^2]] אף פעם לא שלילי, ולכן הביטוי אף פעם לא שווה [[0]]: אין שורשים';
   const v = c.a * c.n;
-  return `כאשר [[x = 0]] הביטוי שווה [[${v}]], ו-[[${v} ${c.op} 0]] ${holdsOp(v, c.op, 0) ? 'נכון' : 'לא נכון'}`;
+  return `כאשר [[x = 0]] הביטוי שווה [[${v}]], ואי-השוויון [[${v} ${c.op} 0]] ${holdsOp(v, c.op, 0) ? 'נכון' : 'לא נכון'}`;
 }
 export const spec = (it) => ({ cards: it.cards, boxes: BOXES, why, layout: 'rows' });
