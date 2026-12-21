@@ -6,6 +6,7 @@
      CIRC_MORE.rad → a 4th button at the end of chapter 2's own row (Ch6). Never add a key '2. רדיאנים' (a second row).
    Entry: { id, label, Comp: lazyType(() => import('./types/X.jsx')) }. Types: ./types/ (StepRun specs, kit circ-kit.js
    + circ-ui.jsx). A new type of batch 2 = its two files + one line here. */
+import '@/styles/qt-circ-more.css';   // here, not only in the lazy types: it also spaces the row itself
 import { lazyType } from '@/components/geo/GeoHost';
 
 export const CIRC_MORE = {

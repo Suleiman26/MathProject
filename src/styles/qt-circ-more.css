@@ -1,6 +1,10 @@
 /* Shared parts of the circle "תרגול נוסף" types (qtypes cir-*): src/topics/circle/types/circ-ui.jsx. Prefix qcir-.
    Circle page only, inside the type's own card (.qcir): Sulaiman's chapters are not touched. */
 @layer page {
+  /* the "תרגול · תרגול נוסף" row: air between it and the chips / the card under it */
+  html[data-page="circle"] #root .content.gk-host { margin-bottom: 10px; }
+  /* the open one of the two ("תרגול") filled like the page's own open tab (topic-fixes.css colours) */
+  html[data-page="circle"] #root .sub-tab-btn.gk-on { background: #0369a1; border-color: #0369a1; color: #fff; }
   html[data-page="circle"] #root .qcir :is(.srn-opt, .srn-fb, .srn-why, .stn-fb, .stn-warn, .srn-lesson) :is(.nw-m, .nw-v) { color: inherit !important; }
   html[data-page="circle"] #root .qcir-q { font-size: 1.08rem; font-weight: 600; color: var(--ink, #1c1b19); }
   html[data-page="circle"] #root .qcir-note { margin: -4px 0 12px; font-size: .95rem; font-weight: 600; color: var(--ink-2, #44423d); }
@@ -18,6 +22,19 @@
   @media (min-width: 640px) {
     html[data-page="circle"] #root .qcir .stn-row { grid-template-columns: auto 112px auto; }
     html[data-page="circle"] #root .qcir .stn-row:has(.qcir-u) { grid-template-columns: auto auto 112px; }
+  }
+
+  /* phones: the message right under the boxes, "בדיקה" after it (with the keypad open its ✓ checks), so the lines of a
+     three-box step stay above the keypad at 320×568 */
+  @media (max-width: 480px) {
+    html[data-page="circle"] #root .qcir .stn-ask { display: flex; flex-direction: column; }
+    html[data-page="circle"] #root .qcir .stn-ask > :is(.stn-fb, .stn-warn) { order: 1; margin-top: 10px; }
+    html[data-page="circle"] #root .qcir .stn-ask > .stn-go { order: 2; }
+    html[data-page="circle"] #root .qcir .stn-ask > .stn-fb { padding-block: 8px; font-size: 15px; }
+    html[data-page="circle"] #root .qcir .stn-ask .stn-fb-ln { line-height: 1.5; }
+    html[data-page="circle"] #root .qcir .stn-ask .stn-fb-ln + .stn-fb-ln { margin-top: 3px; }
+    html[data-page="circle"] #root .qcir .stn-rows { gap: 6px; }
+    html[data-page="circle"] #root .qcir .stn-in { height: 44px; }
   }
 
   /* cir-4-1-b: the students' solution, numbered lines */

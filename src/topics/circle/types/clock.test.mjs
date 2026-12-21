@@ -1,7 +1,7 @@
 // node --test src/topics/circle/types/clock.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeDeck, make, TEXT, head, time, check, msg, solved, lesson, card } from './clock.js';
+import { makeDeck, TEXT, head, time, check, msg, solved, lesson, card } from './clock.js';
 import { seeded } from './circ-kit.js';
 import { lint, noStop, sample, deckRules, share, about, maths, passes } from './circ-testkit.mjs';
 
@@ -26,7 +26,7 @@ test('messages are true', () => {
     [head(it), solved(it), lesson(it)].forEach((s) => lint(s));
   }
   assert.match(msg(card('t', 'HALF', 12), 180), /בין \[\[12\]\] ל-\[\[1\]\]/);
-  assert.ok(TEXT.labels.length === 1 && make);
+  assert.ok(TEXT.labels.length === 1);
 });
 test('rates', () => {
   about(share(cards, (it) => it.kind === 'FULL'), 0.4);

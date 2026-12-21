@@ -2,7 +2,7 @@
    22 cards: FULL 1:00…11:00 without 6:00 (both angles are 180° there), HALF 12:30 and 1:30…11:30; bag 2 : 3.
    The smaller angle is asked (15°…165°). Words only: a clock face would be a new drawing.
    Fixed cards (his examples): 4:00, 3:30. Pure logic, no React. Tests: ./clock.test.mjs */
-import { bag, deckOf, withFixed, pick, boxes } from './circ-kit.js';
+import { bag, deckOf, withFixed, boxes } from './circ-kit.js';
 
 export const TEXT = { title: 'מחוגי השעון', labels: ['1. הזווית'] };
 /** the next number on the clock (12 → 1) */
@@ -14,9 +14,11 @@ export function card(key, kind, h) {
   return { key, kind, h, ans: Math.min(a, 360 - a), sig: `${kind}${h}` };
 }
 const HOURS = { FULL: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11], HALF: [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] };
-export const make = (r, kind, key) => card(key, kind, pick(r, HOURS[kind]));
 export const FIXED = [(key) => card(key, 'FULL', 4), (key) => card(key, 'HALF', 3)];
-export const makeDeck = (r = Math.random) => withFixed(r, deckOf(r, bag(r, ['FULL', 'HALF'], [2, 3]), make, 'ck'), FIXED);
+export function makeDeck(r = Math.random) {
+  const hour = { FULL: bag(r, HOURS.FULL), HALF: bag(r, HOURS.HALF) };   // no time comes back before its kind is used up
+  return withFixed(r, deckOf(r, bag(r, ['FULL', 'HALF'], [2, 3]), (_, kind, key) => card(key, kind, hour[kind]()), 'ck'), FIXED);
+}
 
 export const time = (it) => `${it.h}:${it.kind === 'HALF' ? '30' : '00'}`;
 export const head = (it) => `מה הזווית הקטנה שבין שני מחוגי השעון בשעה [[${time(it)}]]?`;
