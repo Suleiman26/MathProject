@@ -1,7 +1,7 @@
 // qtypes batch 5, shared helpers (more-kit.js, more-testkit.mjs): node --test src/topics/equations-advanced/b5-kit.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lcm, lcdPairs, notMult, sumQ, mulMsgs, slotBoxes, oneX, subMsg, fracTerm, lin, PRINTED_ONE, ONE_X } from './more-kit.js';
+import { lcm, lcdPairs, notMult, sumQ, mulMsgs, slotBoxes, oneX, subMsg, fracTerm, lin, PRINTED_ONE, ONE_X, boxLin, kLin, ONE_X_SIGNED } from './more-kit.js';
 import { lintW, widthOf } from './more-testkit.mjs';
 
 test('lcdPairs: L is the least common multiple, the type is right', () => {
@@ -38,4 +38,9 @@ test('mulMsgs / slotBoxes / oneX: a message for every wrong triple, never the ri
   assert.deepEqual(oneX(3, ['4'], (v) => `ערך ${v}`).msgs, ['ערך 4']); assert.ok(oneX(3, ['+3'], () => '').ok[0]);
   assert.equal(widthOf('{x + 3|x}'), 5); assert.equal(widthOf('x^2 + 4x'), 7);
   assert.deepEqual(lintW(PRINTED_ONE), []); assert.ok(PRINTED_ONE.endsWith(ONE_X));
+});
+test('batch 7: mulMsgs with another numerator, kLin / boxLin never write 1(x + 3)', () => {
+  assert.match(mulMsgs({ a: 4, b: 6, L: 12, c: 1, top: 'x + 1' }, [2, 3, 12])[0], /השבר הראשון הוא \[\[\{x \+ 1\|4\}\]\]/);
+  assert.equal(kLin(1, 3), '(x + 3)'); assert.equal(kLin(1, 3, true), 'x + 3'); assert.equal(kLin(4, -2, true), '4(x - 2)'); assert.equal(boxLin(-2), '(x-2)'); assert.equal(boxLin(5), '(x+5)');
+  assert.deepEqual(lintW(ONE_X_SIGNED), []);
 });

@@ -189,12 +189,13 @@ export function sumQ(list) {
 export const ONE_X = 'כשנשאר רק [[x]], המספר בתיבה הוא [[1]]';
 /** the hint under {x|a} ± {x|b} = c times L: the signs are printed, and 1 is typed for a lone x */
 export const PRINTED_ONE = `${PRINTED}. ${ONE_X}`;
-/** wrong boxes of {x|a} ± {x|b} (+ or =) c, times L: אx ± בx … ג. Right: L/a, L/b, c·L. No right value is printed. */
-export function mulMsgs({ a, b, L, c }, [va, vb, vc]) {
+/** wrong boxes of {x|a} ± {x|b} (+ or =) c, times L: אx ± בx … ג. Right: L/a, L/b, c·L. No right value is printed.
+    top = the first fraction's numerator (batch 7: 'x + 1' for {x + 1|a} ± {x + q|b}) */
+export function mulMsgs({ a, b, L, c, top = 'x' }, [va, vb, vc]) {
   const A = L / a, B = L / b, C = c * L, out = [];
   const add = (t) => { if (!out.includes(t)) out.push(t); };
   if ((va !== A && va < 0) || (vb !== B && vb < 0) || (vc !== C && vc < 0)) add('הסימנים כבר כתובים: כל המספרים בתיבות חיוביים');
-  if (va === B && vb === A && va !== A) add(`השבר הראשון הוא [[{x|${a}}]], ולכן מחלקים את [[${L}]] ב-[[${a}]]`);
+  if (va === B && vb === A && va !== A) add(`השבר הראשון הוא [[{${top}|${a}}]], ולכן מחלקים את [[${L}]] ב-[[${a}]]`);
   else if ((va !== A && va >= 0) || (vb !== B && vb >= 0)) {
     add((va === L && va !== A) || (vb === L && vb !== B) ? `כופלים ב-[[${L}]] וגם מצמצמים במכנה` : `כל מונה כופלים ב-[[${L}]], ומצמצמים במכנה שלו`);
   }
@@ -252,3 +253,12 @@ export function fitBoxes(fit, out, vals, swapped, valueMsg) {
   });
   return { ok: res.ok, msgs };
 }
+
+/* ── batch 7 (qtypes ea-4-2-d, ea-4-1-a, ea-4-2-b, ea-4-3-c, ea-5-3-b, ea-5-2-c; chapters 4 and 5) ── */
+export const ONE_X_SIGNED = `${ONE_X}, ומספר שלילי כותבים עם מינוס`;
+/** x + p in the string EqBox reads: "(x+3)", "(x-2)" */
+export const boxLin = (p) => `(x${p < 0 ? '-' : '+'}${Math.abs(p)})`;
+/** k(x + p) as math text, never "1(x + 3)": 1 → "(x + 3)"; bare = the brackets may go when k = 1 (alone on a side) */
+export const kLin = (k, p, bare = false) => (k === 1 ? (bare ? lin(p) : factor(p)) : `${num(k)}${factor(p)}`);
+/** draw again when the answer is the common denominator the student has on the screen (kept on ~a third of such draws) */
+export const tooPlain = (r, x, L) => x === L && r() < 0.7;

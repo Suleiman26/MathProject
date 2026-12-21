@@ -5,7 +5,7 @@
      also  it works but is longer: a yellow note (feedback-warn, never counted), that button goes grey, tap another one
      no    it does not work: the button turns red + ONE fb err (one bad row), the best way(s) outlined; onEnd('shown')
    Looks and guards of ChoiceStep (../statistics/more-run.jsx, qt-st-run.css): a tapped button is disabled at once, so a
-   double tap is one answer. Props: label, ask, ways [{ key, text }], verdict, onEnd. */
+   double tap is one answer. Props: label, ask, ways [{ key, text }] (text may hold [[math]]), verdict, onEnd. */
 import React, { useEffect, useRef, useState } from 'react';
 import { Glued, bringUp } from '../statistics/more-ui';
 
@@ -33,7 +33,7 @@ export default function MethodStep({ label, ask, ways, verdict, onEnd }) {
       <p className="srn-ask"><Glued text={ask} /></p>
       <div className="srn-opts is-many" role="group" aria-label={label}>
         {ways.map((w) => (
-          <button key={w.key} type="button" className={`choice-btn srn-opt${cls(w.key)}`} disabled={!!end || tried.includes(w.key)} onClick={() => tap(w.key)}>{w.text}</button>
+          <button key={w.key} type="button" className={`choice-btn srn-opt${cls(w.key)}`} disabled={!!end || tried.includes(w.key)} onClick={() => tap(w.key)}><Glued text={w.text} /></button>
         ))}
       </div>
       {!end && last && <div key={last} ref={note} className="feedback-warn stn-warn"><Glued text={verdict(last).also} /></div>}
