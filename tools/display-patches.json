@@ -6263,6 +6263,18 @@
       "old": "          <div className=\"eq-row\"><span className=\"circ-ifrac\"><span className=\"circ-ifrac-n\"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מונה\"/></span><span className=\"circ-ifrac-d\"><input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מכנה\" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></span></span> · 180</div></div>}\n",
       "new": "          <p className=\"hint circ-cancel\">ה-π במונה וה-π במכנה מצטמצמים: <bdi dir=\"ltr\">{ex.den===1?<>{ex.num>1?ex.num:''}<s>π</s></>:<Frac n={<>{ex.num>1?ex.num:''}<s>π</s></>} d={ex.den}/>} · <Frac n={180} d={<s>π</s>}/></bdi></p>\n          <div className=\"eq-row\"><span className=\"circ-ifrac\"><span className=\"circ-ifrac-n\"><input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מונה\"/></span><span className=\"circ-ifrac-d\"><input value={a2} onChange={e=>{setA2(e.target.value);setFb(null);}} style={{width:40}} aria-label=\"מכנה\" onKeyDown={e=>e.key==='Enter'&&checkStep()}/></span></span> · 180</div></div>}\n",
       "count": 1
+    },
+    {
+      "why": "qtypes \"תרגול נוסף\": GeoHost row above chapters 1, 3-6 and a 4th button in chapter 2's own row (src/topics/circle/more.jsx); his exercises unchanged",
+      "old": "      </div>\n    </div>\n    <RadPart key={part} part={part}/>\n",
+      "new": "        <MoreBtn list={CIRC_MORE.rad} on={part===3} pick={()=>setPart(3)}/>\n      </div>\n    </div>\n    {part===3?<MorePanel key=\"more\" list={CIRC_MORE.rad}/>:<RadPart key={part} part={part}/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes \"תרגול נוסף\": GeoHost row above chapters 1, 3-6 and a 4th button in chapter 2's own row (src/topics/circle/more.jsx); his exercises unchanged",
+      "old": "    <Comp key={ch}/>\n",
+      "new": "    <GeoHost key={ch} Base={Comp} list={CIRC_MORE[chs[ch].name]}/>\n",
+      "count": 1
     }
   ],
   "quadrilaterals": [

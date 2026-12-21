@@ -10,6 +10,8 @@ import { Root } from '@/components/Root';
 // Solving steps use the site's one equation tool (EqBox, Abed + Sulaiman 2026-12-07).
 import EqBox from '@/components/eqbox/EqBox';
 import * as EQ from '@/components/eqbox/eq-core';
+// qtypes "תרגול נוסף" (chapters 1, 3–6: GeoHost row; chapter 2: a 4th button in its own row): ./more.jsx
+import { GeoHost, MoreBtn, MorePanel } from '@/components/geo/GeoHost'; import { CIRC_MORE } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useCallback}=React;
@@ -851,9 +853,10 @@ function Ch6(){
     <div className="content" style={{marginBottom:0}}>
       <div className="sub-tabs">
         {['א. מעלות','ב. רדיאנים','ג. הקשר ביניהם'].map((l,i)=><button key={i} className={`sub-tab-btn ${part===i?'active':''}`} onClick={()=>setPart(i)}>{l}</button>)}
+        <MoreBtn list={CIRC_MORE.rad} on={part===3} pick={()=>setPart(3)}/>
       </div>
     </div>
-    <RadPart key={part} part={part}/>
+    {part===3?<MorePanel key="more" list={CIRC_MORE.rad}/>:<RadPart key={part} part={part}/>}
   </>;
 }
 
@@ -1027,11 +1030,13 @@ function App(){
         {chs.map((c,i)=><button key={i} className={`ch-btn ${ch===i?'active':''}`} onClick={()=>setCh(i)}>{c.name}</button>)}
       </div>
     </div>
-    <Comp key={ch}/>
+    <GeoHost key={ch} Base={Comp} list={CIRC_MORE[chs[ch].name]}/>
   </>;
 }
 
 // ===== END ORIGINAL =====
+// the "תרגול נוסף" types draw their picture with his circle (types/circ-ui.jsx; loaded lazily)
+export { CircleSVG };
 
 /* ═══ Two "see it" moments (improve pass 2026-12-11, Abed: "more creative and more understandable") ═══
    Plain SVG + one requestAnimationFrame loop, no library; with reduced motion the roll jumps to its end.
