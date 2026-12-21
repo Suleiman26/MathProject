@@ -3553,6 +3553,84 @@
       ],
       "level": "medium",
       "ref": "src/topics/linear-function/WalkToAxis.jsx, walk-to-axis.js"
+    },
+    {
+      "id": "pp-2-2-e",
+      "date": "2026-12-21",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › הזזה אופקית › לאן היא זזה?",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-2-e",
+      "type": "לאן היא זזה?",
+      "desc": "שש נוסחאות של פרבולה שזזה בכיוון אחד, וארבע קופסאות: ימינה, שמאלה, למעלה, למטה. ממיינים בלי לצייר, ובסוף רואים את הנקודה הנמוכה של כל אחת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/WhereMoved.jsx, where-moved.js"
+    },
+    {
+      "id": "pp-4-1-e",
+      "date": "2026-12-21",
+      "tab": "4. קודקוד מגרף › תרגול נוסף › איזה ערך יש לה?",
+      "href": "/topics/parabola-practice?ch=4.%20%D7%A7%D7%95%D7%93%D7%A7%D7%95%D7%93%20%D7%9E%D7%92%D7%A8%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-4-1-e",
+      "type": "ערך קטן ביותר או גדול ביותר",
+      "desc": "שש נוסחאות, חלקן כתובות בסדר לא רגיל, ושתי קופסאות: ערך קטן ביותר, ערך גדול ביותר. ממיינים לפי הסימן של המקדם של x² בלבד.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "easy",
+      "ref": "src/topics/parabola-practice/types/MinOrMax.jsx, min-or-max.js"
+    },
+    {
+      "id": "lf-7-1-e",
+      "date": "2026-12-21",
+      "tab": "7. סידור וזיהוי › תרגול נוסף › ממיינים לפי שיפוע",
+      "href": "/topics/linear-function?ch=7.%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%95%D7%96%D7%99%D7%94%D7%95%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-7-1-e",
+      "type": "מיינו לפי שיפוע",
+      "desc": "שש משוואות לא מסודרות ושלוש קופסאות של שיפועים, למשל 2, 2- ו-1/2. מסדרים בראש כל משוואה וממיינים.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/BySlope.jsx, by-slope.js"
+    },
+    {
+      "id": "lf-9-1-f",
+      "date": "2026-12-21",
+      "tab": "9. ישר מ-2 נקודות › תרגול נוסף › זוג אחר",
+      "href": "/topics/linear-function?ch=9.%20%D7%99%D7%A9%D7%A8%20%D7%9E-2%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-9-1-f",
+      "type": "אותו ישר, זוג אחר",
+      "desc": "ישר שנקבע משתי נקודות, וארבעה זוגות אחרים. ממיינים: אותו ישר, אותו שיפוע אבל ישר אחר, או שיפוע אחר.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/OtherPair.jsx, other-pair.js"
+    },
+    {
+      "id": "ix-3-2-e",
+      "date": "2026-12-21",
+      "tab": "3. פרבולה–פרבולה › תרגול נוסף › אפס, אחת או שתיים",
+      "href": "/topics/intersection?ch=3.%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-3-2-e",
+      "type": "אפס, אחת או שתיים",
+      "desc": "ארבעה זוגות של פרבולות ושלוש קופסאות: אין נקודות משותפות, נקודה אחת, שתי נקודות. ממיינים בלי לחשב את הנקודות עצמן.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/ZeroOneTwo.jsx, zero-one-two.js"
+    },
+    {
+      "id": "lf-5-1-e",
+      "date": "2026-12-21",
+      "tab": "5. חישוב שיפוע › תרגול נוסף › מהקטן לגדול",
+      "href": "/topics/linear-function?ch=5.%20%D7%97%D7%99%D7%A9%D7%95%D7%91%20%D7%A9%D7%99%D7%A4%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-5-1-e",
+      "type": "מהשיפוע הקטן לגדול",
+      "desc": "ארבעה קטעים על רשת. מסדרים אותם מהשיפוע הקטן ביותר לגדול ביותר, ומבחינים בין תלילות לבין גודל השיפוע.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/SlopeOrder.jsx, slope-order.js, Segments.jsx"
     }
   ]
 }
