@@ -26,3 +26,11 @@ export function lint(s) {
 }
 /** the math pieces of a text */
 export const pieces = (s) => [...String(s).matchAll(/\[\[(.*?)\]\]/g)].map((m) => m[1]);
+/** batch 5: the drawn width of a math piece in characters (a fraction = its longer part, a power = its digit) */
+export function widthOf(p) {
+  let t = String(p);
+  for (let k = 0; k < 5 && /\{[^{}|]*\|[^{}|]*\}/.test(t); k++) t = t.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (_, a, b) => '#'.repeat(Math.max(a.length, b.length)));
+  return t.replace(/\^/g, '').length;
+}
+/** lint + the piece width (18 in a message, more on a line of its own) */
+export const lintW = (s, max = 18) => [...lint(s), ...pieces(s).filter((p) => widthOf(p) > max).map((p) => `wide ${widthOf(p)}: ${p}`)];

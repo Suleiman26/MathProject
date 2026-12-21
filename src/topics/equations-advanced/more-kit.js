@@ -2,7 +2,7 @@
    bag: a balanced deck of kinds (each kind exactly its weight per round, shuffled); deckOf: a card deck that never
    deals the same card twice in a row; polynomial helpers (coefficients highest power first). Pure, no React.
    Tests: node --test src/topics/equations-advanced/more-kit.test.mjs (and every type's own test). */
-import { num, poly, factor, fracStr } from '../new/core.js';
+import { num, poly, factor, fracStr, reduce } from '../new/core.js';
 import { checkBoxes, readNum } from '../statistics/num-check.js';
 
 export const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
@@ -165,3 +165,56 @@ export function rootBoxes(roots, vals, valueAt, want, names, extra = null) {
     return subMsg(v, valueAt(v), want);
   }, names));
 }
+
+/* ── batch 5 (qtypes ea-4-1-b, ea-4-1-c, ea-4-3-a, ea-5-1-a, ea-5-2-g, ea-5-2-b, ea-5-3-c; chapters 4 and 5) ── */
+export const lcm = (a, b) => (a * b) / gcd(a, b);
+export const LCD_TYPES = ['DIV', 'COP', 'SHARE'];
+/** pairs of denominators a < b (2..12) with L = lcm ≤ maxL and their type: DIV (a divides b, L = b), COP (L = a·b),
+    SHARE (the rest). A deck draws the TYPE first (1 : 1 : 1), so "take the product" / "take the bigger one" are rare. */
+export function lcdPairs(maxL = 40) {
+  const out = [];
+  for (let a = 2; a <= 12; a++) for (let b = a + 1; b <= 12; b++) {
+    const L = lcm(a, b);
+    if (L <= maxL) out.push({ a, b, L, type: b % a === 0 ? 'DIV' : L === a * b ? 'COP' : 'SHARE' });
+  }
+  return out;
+}
+/** "10 is not divisible by 4": the first denominator that fails; null when v is a common multiple */
+export function notMult(v, dens) { const d = dens.find((k) => v % k !== 0); return d ? `[[${num(v)}]] לא מתחלק ב-[[${d}]]` : null; }
+/** exact sum of fractions [[n, d], …] (d ≠ 0) → [n, d] reduced, d > 0; valStr / subMsg draw it as a number or {5|3} */
+export function sumQ(list) {
+  const [n, d] = list.reduce(([p, q], [r, s]) => [p * s + r * q, q * s], [0, 1]);
+  return reduce(n, d);
+}
+export const ONE_X = 'כשנשאר רק [[x]], המספר בתיבה הוא [[1]]';
+/** the hint under {x|a} ± {x|b} = c times L: the signs are printed, and 1 is typed for a lone x */
+export const PRINTED_ONE = `${PRINTED}. ${ONE_X}`;
+/** wrong boxes of {x|a} ± {x|b} (+ or =) c, times L: אx ± בx … ג. Right: L/a, L/b, c·L. No right value is printed. */
+export function mulMsgs({ a, b, L, c }, [va, vb, vc]) {
+  const A = L / a, B = L / b, C = c * L, out = [];
+  const add = (t) => { if (!out.includes(t)) out.push(t); };
+  if ((va !== A && va < 0) || (vb !== B && vb < 0) || (vc !== C && vc < 0)) add('הסימנים כבר כתובים: כל המספרים בתיבות חיוביים');
+  if (va === B && vb === A && va !== A) add(`השבר הראשון הוא [[{x|${a}}]], ולכן מחלקים את [[${L}]] ב-[[${a}]]`);
+  else if ((va !== A && va >= 0) || (vb !== B && vb >= 0)) {
+    add((va === L && va !== A) || (vb === L && vb !== B) ? `כופלים ב-[[${L}]] וגם מצמצמים במכנה` : `כל מונה כופלים ב-[[${L}]], ומצמצמים במכנה שלו`);
+  }
+  if (vc !== C && vc >= 0) add(vc === c ? `גם את [[${c}]] כופלים ב-[[${L}]]` : `בתיבה ג מחשבים [[${c} * ${L}]]`);
+  return out;
+}
+/** lettered boxes: right numbers, typed texts, msgs(nums) → texts (never empty for a wrong box). names: without ה */
+export function slotBoxes(answers, vals, msgs, names = ['תיבה א', 'תיבה ב', 'תיבה ג']) {
+  const vs = plus(vals);
+  const res = checkBoxes(answers, vs, () => '', names.slice(0, answers.length));
+  if (!res.ok) return noStop(res);
+  if (res.ok.every(Boolean)) return res;
+  return { ok: res.ok, msgs: msgs(vs.map(readNum)) };
+}
+/** one "x =" row; msg(v) → the text for a wrong v */
+export function oneX(answer, vals, msg, name = 'פתרון') {
+  return noStop(checkBoxes([answer], plus(vals), (i, v) => msg(v), [name]));
+}
+/** a fraction whose numerator may be negative, first in a line: "{6|x}" / "-{6|x}"; later: "+ {6|x}" / "- {6|x}" */
+export const fracTerm = (n, den, first = false) => `${first ? (n < 0 ? '-' : '') : n < 0 ? '- ' : '+ '}{${Math.abs(n)}|${den}}`;
+/** x + p as a denominator (no brackets): "x + 3", "x - 2" */
+export const lin = (p) => poly([1, p]);
+export const NOT_ZERO_DEN = 'ואף אחד מהם לא מאפס את המכנה';

@@ -1,0 +1,17 @@
+/* The "תרגול נוסף" types of chapters 4 and 5 (qtypes ea-4-1-b, 4-1-c, 4-3-a, 5-1-a, 5-2-g, 5-2-b, 5-3-c):
+   src/topics/equations-advanced/{HandyLcd,StoryEq,ZeroFrac,NoRoot,EachTerm,OnlyRejected,IsRoot}.jsx, one look for all.
+   Prefix qeb-. Equations-advanced page only. Equations have fractions: drawn a little larger; "x =" rows read left to right. */
+@layer page {
+  html[data-page="equations-advanced"] #root .qeb .qeb-eq { font-size: 1.3rem; }
+  html[data-page="equations-advanced"] #root .qeb .qeb-intro { margin-top: 14px; }
+  html[data-page="equations-advanced"] #root .qeb .qeb-intro :is(.qea-line, .qea-hint) { text-align: center; }
+  html[data-page="equations-advanced"] #root .qeb .srn-ask { text-align: center; }
+  html[data-page="equations-advanced"] #root .qeb .stn-row { grid-template-columns: 2.6em 112px 0; }
+  html[data-page="equations-advanced"] #root .qeb .stn-name { direction: ltr; text-align: end; font-weight: 700; }
+  /* options that are equations or numbers: centred, left to right */
+  html[data-page="equations-advanced"] #root .qeb.qeb-math .srn-opts.is-many .srn-opt { text-align: center; direction: ltr; }
+  /* three short options (numbers; solution / not / forbidden): one row */
+  html[data-page="equations-advanced"] #root .qeb.qeb-three .srn-opts.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 440px; }
+  html[data-page="equations-advanced"] #root .qeb.qeb-three .srn-opts.is-many .srn-opt { text-align: center; padding-inline: 6px; font-weight: 700; }
+  html[data-page="equations-advanced"] #root .qeb .qeb-story .qea-line { margin: 0 0 8px; }
+}
