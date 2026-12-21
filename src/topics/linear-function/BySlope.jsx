@@ -14,7 +14,7 @@ export default function BySlope() {
   return (
     <StepRun
       makeDeck={deal}
-      cls="qs2"
+      cls="qs2 qs2-tall"
       view={(it) => ({ title: TEXT.title, steps: [sortStep({ label: TEXT.label, ask: TEXT.ask, ...spec(it) })], lesson: TEXT.lesson })}
     />
   );
