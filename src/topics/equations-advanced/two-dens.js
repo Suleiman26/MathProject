@@ -65,4 +65,5 @@ export const shown2 = (it) => `[[${it.quad} = 0]]`;
 export const leftAt = (it, x) => sumQ([[(x + it.a) ** 2, it.d1], [it.s * (x * x - it.q), it.d2]]);
 export const check3 = (it, vals) => rootBoxes(it.roots, vals, null, 0, ['פתרון הראשון', 'פתרון השני'], (i, v) => subMsg(v, leftAt(it, v), it.c, TEXT.left));
 export const solved3 = (it) => it.roots.map((v) => `[[x = ${num(v)}]]`).join(' או ');
-export const lesson = (it) => `כופלים ב-[[${it.L}]], פותחים סוגריים ומגיעים ל-[[${it.quad} = 0]], ולכן ${solved3(it)}`;
+/* the line after × L has x^2 coefficient A: when it is not 1, the division is said too */
+export const lesson = (it) => `כופלים ב-[[${it.L}]], פותחים סוגריים${it.A > 1 ? `, מחלקים ב-[[${it.A}]]` : ''} ומגיעים ל-[[${it.quad} = 0]], ולכן ${solved3(it)}`;

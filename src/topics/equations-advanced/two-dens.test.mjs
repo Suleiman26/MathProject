@@ -41,6 +41,9 @@ test('3000 cards from the shown text: solutions, step 1, messages', () => {
       const p = pieces(q); assert.ok(Math.abs(fx(p[1].replace(/,/g, ''))(0) - L(v)) < 1e-9, q); assert.equal(Number(p[2]), R(v)); assert.ok(q.includes(TEXT.left));
     }
     assert.ok(check3(it, [...sols].reverse().map(String)).ok.every(Boolean));
+    // the closing line: × L, then ÷ the named number, is exactly the equation it ends with
+    const ps = pieces(lesson(it)), by = /מחלקים/.test(lesson(it)) ? Number(ps[1]) : 1, end = fx(ps.find((t) => t.includes('x^2')).replace(' = 0', ''));
+    for (const v of [-3, 0, 1, 4]) assert.ok(Math.abs((Number(ps[0]) * f(v)) / by - end(v)) < 1e-9, lesson(it));
     assert.deepEqual(lintW(`[[${it.eq}]]`, 26), []); for (const t of [solved1(it), shown2(it), solved3(it), lesson(it)]) assert.deepEqual(lintW(t), [], t);
   }
   const pc = (v) => Math.round((100 * v) / n);
