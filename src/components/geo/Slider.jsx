@@ -5,14 +5,19 @@
    Props: label (Hebrew), value, min, max, step, onChange(v, info), fmt(v) → text (LTR, tabular), unit (said once),
    magnets [values] + snap (value units: a neutral snap, never green), onCheck() (Enter = בדיקה), locked,
    result ('ok' | 'bad': colour + ✓ / ✕), look (the dev sheet forces: idle · focus · dragging · snapped · locked · ok · bad),
-   ends (show min / max under the track). A vertical swipe on the track scrolls the page (touch-action: pan-y). */
-import React, { useId, useRef, useState } from 'react';
+   ends (show min / max under the track). A vertical swipe on the track scrolls the page (touch-action: pan-y).
+   Added for the shared slider step (src/components/slide; without them nothing changes): ticks [{ v, text }] = marks on the
+   track with their value under them (instead of ends) · zero = the fill starts at this value, not at the left edge ·
+   hold = − / + repeat while they are held. */
+import React, { useEffect, useId, useRef, useState } from 'react';
 import '@/styles/qt-geo-kit.css';
 import { quantize, nudge } from './interact-core';
 
+const HOLD_MS = 420, HOLD_EVERY = 90;
+
 export default function Slider({
   label, value, min = 0, max = 100, step = 1, onChange, fmt = String, unit, magnets = [], snap = 0, onCheck, locked,
-  result, look, ends = true,
+  result, look, ends = true, ticks, zero, hold,
 }) {
   const id = useId();
   const [drag, setDrag] = useState(false);
@@ -28,6 +33,22 @@ export default function Slider({
   };
   const state = look || (locked ? 'locked' : result || (drag ? 'dragging' : snapped ? 'snapped' : 'idle'));
   const f = (v) => (v - min) / (max - min);
+  // hold: a press longer than HOLD_MS steps again and again; the click that ends such a press is not one more step
+  const press = useRef({ timer: null, ran: false });
+  const live = useRef(null);
+  live.current = (dir) => { const v = nudge(value, dir, o); if (v !== value) set(v, { button: true }); return v !== value; };
+  const release = () => { clearTimeout(press.current.timer); press.current.timer = null; };
+  useEffect(() => release, []);
+  const holdOn = (dir) => (hold ? {
+    onPointerDown: (e) => {
+      if (e.button) return;
+      release(); press.current.ran = false;
+      const again = () => { press.current.ran = true; if (live.current(dir)) press.current.timer = setTimeout(again, HOLD_EVERY); };
+      press.current.timer = setTimeout(again, HOLD_MS);
+    },
+    onPointerUp: release, onPointerCancel: release, onPointerLeave: release, onContextMenu: (e) => e.preventDefault(),
+  } : null);
+  const tap = (dir) => { if (hold && press.current.ran) { press.current.ran = false; return; } set(nudge(value, dir, o), { button: true }); };
   const dis = !!locked || !!look;
   return (
     <div className={`gk-sl is-${state}`} data-look={state}>
@@ -39,9 +60,10 @@ export default function Slider({
         </output>
       </div>
       <div className="gk-sl-row" dir="ltr">
-        <button type="button" className="gk-sl-btn" aria-label={`${label}: פחות`} disabled={dis || value <= min} onClick={() => set(nudge(value, -1, o), { button: true })}>−</button>
+        <button type="button" className="gk-sl-btn" aria-label={`${label}: פחות`} disabled={dis || value <= min} onClick={() => tap(-1)} {...holdOn(-1)}>−</button>
         <div className="gk-sl-track" style={{ '--gk-sl-f': f(value) }}>
-          <span className="gk-sl-rail" aria-hidden="true"><span className="gk-sl-fill" /></span>
+          <span className="gk-sl-rail" aria-hidden="true"><span className="gk-sl-fill" style={zero == null ? undefined : { left: `${f(Math.min(zero, value)) * 100}%`, width: `${Math.abs(f(value) - f(zero)) * 100}%` }} /></span>
+          {ticks && ticks.map((t) => <span key={t.v} className="gk-sl-tick" style={{ '--gk-sl-f': f(t.v) }} aria-hidden="true" />)}
           {magnets.map((m) => <span key={m} className="gk-sl-mag" style={{ '--gk-sl-f': f(m) }} aria-hidden="true" />)}
           <span className="gk-sl-thumb" aria-hidden="true" />
           <input
@@ -53,9 +75,14 @@ export default function Slider({
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat && onCheck) onCheck(); } }}
           />
         </div>
-        <button type="button" className="gk-sl-btn" aria-label={`${label}: יותר`} disabled={dis || value >= max} onClick={() => set(nudge(value, 1, o), { button: true })}>+</button>
+        <button type="button" className="gk-sl-btn" aria-label={`${label}: יותר`} disabled={dis || value >= max} onClick={() => tap(1)} {...holdOn(1)}>+</button>
       </div>
-      {ends && <div className="gk-sl-ends" dir="ltr" aria-hidden="true"><span>{fmt(min)}</span><span>{fmt(max)}</span></div>}
+      {ticks && (
+        <div className="gk-sl-ticks" dir="ltr" aria-hidden="true">
+          {ticks.map((t) => <span key={t.v} className={t.v === value ? 'is-here' : undefined} style={{ '--gk-sl-f': f(t.v) }}>{t.text}</span>)}
+        </div>
+      )}
+      {ends && !ticks && <div className="gk-sl-ends" dir="ltr" aria-hidden="true"><span>{fmt(min)}</span><span>{fmt(max)}</span></div>}
     </div>
   );
 }

@@ -14,6 +14,10 @@
      FigStep    a figure task in a step card (TF / SL / DR / GR / PC from K0b on)
                 props: label, ask, init, stage(state) → the figure, render(state) → the controls, check(value) →
                 { ok, msg, empty? }, answer; state = { value, set, locked, shown, bad, ok }.
+                For the shared slider step (src/components/slide), optional: state.tested = the last value checked and
+                found wrong (null until then), state.check = the same as "בדיקה" (Enter on a slider); solved = the line
+                under a finished step; sameNote(value) = a value already marked wrong is not a new try: it gets this
+                yellow note (nothing when its message is still on the screen, only the ✕ comes back)
                 The figure is drawn ABOVE the step card, never inside it: a 288 stage cannot fit inside a card AND a
                 step card on a 320px phone (it would cover the step card's border); at card level it bleeds into the
                 card's padding and stays 1:1.
@@ -251,33 +255,43 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
 }
 
 /* ── FigStep ─────────────────────────────────────────────────────────────── */
-export function FigStep({ label, ask, init = null, stage, render, check, answer, onEnd }) {
+export function FigStep({ label, ask, init = null, stage, render, check, answer, solved, sameNote, onEnd }) {
   const [value, setValue] = useState(init);
   const [tries, setTries] = useState(0);
   const [msg, setMsg] = useState(null);
   const [status, setStatus] = useState('open');
   const [bad, setBad] = useState(false);
+  const [tested, setTested] = useState(null);
+  const wrongs = useRef([]);                      // sameNote: the values already marked wrong, the last one last
   const seq = useRef(0);
   const { wrap, same, wrongAt, showBlocked } = useCheck(JSON.stringify(value));
   const open = status === 'open';
   const set = (v) => { if (!open) return; setValue(v); setBad(false); };
   function verify() {
     if (!open || same()) return;
+    const key = JSON.stringify(value);
+    if (sameNote && wrongs.current.includes(key)) {
+      const here = wrongs.current[wrongs.current.length - 1] === key && msg && !msg.warn;
+      setBad(true); setTested(value);
+      if (!here) setMsg({ seq: ++seq.current, text: sameNote(value), warn: true });
+      return;
+    }
     const r = check(value);
     if (r.empty) { setMsg(r.note ? { seq: ++seq.current, text: r.note, warn: true } : null); return; }
-    if (r.ok) { setMsg(null); setBad(false); setStatus('done'); onEnd('done'); return; }
-    wrongAt(tries); setTries((n) => n + 1); setBad(true);
+    if (r.ok) { setMsg(null); setBad(false); setTested(null); setStatus('done'); onEnd('done'); return; }
+    wrongAt(tries); setTries((n) => n + 1); setBad(true); setTested(value); wrongs.current.push(key);
     setMsg({ seq: ++seq.current, text: r.msg || 'לא נכון, נסו שוב' });
   }
-  function show() { if (!open || showBlocked()) return; setMsg(null); setValue(answer); setBad(false); setStatus('shown'); onEnd('shown'); }
-  const state = { value, set, locked: !open, shown: status === 'shown', bad, ok: status === 'done' };
+  function show() { if (!open || showBlocked()) return; setMsg(null); setValue(answer); setBad(false); setTested(null); setStatus('shown'); onEnd('shown'); }
+  const state = { value, set, locked: !open, shown: status === 'shown', bad, ok: status === 'done', tested, check: verify };
   return (
     <>
     {stage && <div className="gk-figstep-stage">{stage(state)}</div>}
     <Shell label={label} ask={ask} status={status} wrap={wrap} cls="gk-figstep">
       {render && render(state)}
       <Go tries={tries} open={open} onCheck={verify} onShow={show} kpOk={false} />
-      {open && msg && (msg.warn ? <div key={msg.seq} className="feedback-warn gk-warn">{msg.text}</div> : <Fb msg={msg} />)}
+      {open && msg && (msg.warn ? <div key={msg.seq} className="feedback-warn gk-warn"><Glued text={msg.text} /></div> : <Fb msg={msg} />)}
+      {!open && solved && <p className="gk-solved" dir="rtl">{status === 'done' && <span className="gk-tick" aria-hidden="true">✓</span>}<span><Glued text={solved} /></span></p>}
     </Shell>
     </>
   );

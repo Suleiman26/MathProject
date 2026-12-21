@@ -232,6 +232,10 @@
   .gk-sl.is-ok .gk-sl-fill { background: var(--ok-500); }
   .gk-sl.is-bad .gk-sl-thumb { box-shadow: 0 0 0 3px var(--bad-600), 0 2px 6px rgb(15 23 42 / .18); }
   .gk-sl.is-bad .gk-sl-fill { background: var(--bad-500); }
+  .gk-sl-tick { position: absolute; top: 29px; left: calc(var(--gk-sl-thumb) / 2 + (100% - var(--gk-sl-thumb)) * var(--gk-sl-f)); width: 2px; height: 7px; margin-left: -1px; border-radius: 1px; background: var(--ink-3); pointer-events: none; }
+  .gk-sl-ticks { position: relative; height: 20px; margin: -8px 52px 0; direction: ltr; color: var(--ink-2); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .gk-sl-ticks > span { position: absolute; top: 0; left: calc(var(--gk-sl-thumb) / 2 + (100% - var(--gk-sl-thumb)) * var(--gk-sl-f)); transform: translateX(-50%); white-space: nowrap; }
+  .gk-sl-ticks > .is-here { color: var(--ink); font-weight: 800; }
   .gk-sl-ends { display: flex; justify-content: space-between; padding: 0 58px; margin-top: -6px; direction: ltr; color: var(--ink-3); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
   /* TapLayer */
