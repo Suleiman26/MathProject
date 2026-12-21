@@ -1,0 +1,91 @@
+/* The shared sorting step (src/components/sort/SortStep.jsx; prefix qso-) and the compact look of the kit's Bins inside it
+   (.gk-bn.is-compact). Scoped to .qso: /dev/geokit and every other user of Bins look exactly as before.
+   The whole box is the target: its head button lies under the cards and fills it. Cards ≥ 44px. Accent = the topic's --a-*. */
+@layer page {
+  .srn:has(.qso) { max-width: 760px; margin-inline: auto; }
+  .qso .gk-bn { max-width: none; gap: 12px; margin-top: 4px; }
+  .qso :is(.nw-m, .nw-v) { color: inherit !important; }
+  .qso-say { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .qso .gk-fb { white-space: pre-line; line-height: 1.65; }
+
+  /* the cards still to place */
+  .qso .gk-bn-tray { padding: 0; }
+  .qso .gk-bn-tray .gk-bn-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qso.is-long .gk-bn-tray .gk-bn-cards { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .qso.is-tiny .gk-bn-tray .gk-bn-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .qso .gk-bn-traynote { grid-column: 1 / -1; display: grid; place-items: center; min-height: 44px; color: var(--ink-3); font-size: .92rem; font-weight: 600; }
+
+  .qso .gk-bn-card { min-width: 0; min-height: 44px; padding: 5px 10px; border-radius: 12px; font-size: 1.04rem; line-height: 1.3; }
+  .qso .gk-bn-card.is-locked { opacity: 1; }
+  .qso .gk-bn-card.is-fixed { pointer-events: none; }
+  .qso .gk-bn-note { display: block; margin-top: 1px; font-size: .82rem; font-weight: 600; color: var(--ink-2); pointer-events: none; }
+  .qso .is-ok .gk-bn-note { color: var(--ok-800); }
+  .qso-txt { display: block; direction: rtl; font-size: .95rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+
+  /* a box */
+  .qso .gk-bn-zone:not(.gk-bn-tray) { position: relative; min-height: 60px; padding: 8px; gap: 0; border-radius: 16px; }
+  .qso .gk-bn-zone.is-armed:not(.gk-bn-tray) { box-shadow: inset 0 0 0 1.5px var(--a-300); }
+  .qso .gk-bn-head { position: absolute; inset: 0; width: auto; min-height: 0; padding: 0 12px; border-radius: 16px; font-size: 1rem; font-weight: 700; color: var(--ink); }
+  .qso .gk-bn-head:disabled { opacity: 1; color: var(--ink); }
+  .qso .gk-bn-drop { display: none; }                /* the dashed landing place says it */
+  .qso .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { position: relative; pointer-events: none; gap: 8px; }
+  .qso .gk-bn-zone:not(.gk-bn-tray) .gk-bn-card:not(.is-fixed) { pointer-events: auto; }
+  .qso .gk-bn-slot { box-sizing: border-box; min-height: 44px; border-radius: 12px; border: 1.5px dashed transparent; transition: border-color 160ms ease, background-color 160ms ease; }
+  .qso .is-armed .gk-bn-slot { border-color: var(--a-300); background: rgb(255 255 255 / .7); }
+  .qso .is-over .gk-bn-slot { border-color: var(--a-600); }
+
+  /* 3 boxes, one under the other: the title at the side */
+  .qso .is-rows .gk-bn-bins { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { display: flex; flex-wrap: wrap; justify-content: flex-start; margin-inline-start: 64px; }
+  .qso .is-rows .gk-bn-slot { flex: 1 1 44px; }
+
+  /* 2 boxes side by side, 4 boxes two by two: the title on top */
+  .qso :is(.is-cols, .is-grid) .gk-bn-bins { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .qso :is(.is-cols, .is-grid) .gk-bn-head { align-items: flex-start; justify-content: center; padding-top: 7px; text-align: center; }
+  .qso :is(.is-cols, .is-grid) .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .qso.is-ltr .gk-bn-bins { direction: ltr; }
+  .qso.is-ltr .gk-bn-zone { direction: rtl; }
+
+  /* an order: numbered places, the two ends named */
+  .qso-no { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink-2); font-size: .82rem; font-weight: 700; }
+  .qso-end { max-width: 62px; font-size: .84rem; font-weight: 600; line-height: 1.25; color: var(--ink-2); text-align: center; }
+  .qso .is-list .gk-bn-bins { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .qso .is-list .gk-bn-zone:not(.gk-bn-tray) { min-height: 56px; padding: 6px; }
+  .qso .is-list .gk-bn-head > span { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+  .qso .is-list .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { display: grid; grid-template-columns: minmax(0, 1fr); margin-inline: 34px 68px; }
+  .qso .is-row .gk-bn-bins { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; direction: ltr; }
+  .qso .is-row .gk-bn-zone:not(.gk-bn-tray) { min-height: 86px; padding: 6px; }
+  .qso .is-row .gk-bn-head { align-items: flex-start; justify-content: center; padding-top: 6px; }
+  .qso .is-row .qso-end { display: none; }
+  .qso .is-row .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .qso-ends { display: flex; justify-content: space-between; direction: ltr; margin-top: 4px; font-size: .88rem; font-weight: 600; color: var(--ink-2); }
+
+  /* ✕ between two places the wrong way round */
+  .qso .gk-bn-seam { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--bad-600); box-shadow: 0 0 0 3px #fff; color: #fff; font-size: .78rem; font-weight: 800; z-index: 2; }
+  .qso .is-list .gk-bn-seam { margin: -15px auto; }
+  .qso .is-list .gk-bn-zone:has(+ .gk-bn-seam), .qso .gk-bn-seam + .gk-bn-zone { box-shadow: inset 0 0 0 2px var(--bad-500); background: var(--bad-50); }
+
+  /* the card in the hand, repeated under the top bar while its own place in the tray is off screen */
+  .qso .gk-bn-pin { position: sticky; top: 62px; z-index: 5; height: 0; margin-bottom: -12px; display: flex; justify-content: center; align-items: flex-start; pointer-events: none; }
+  .qso .gk-bn-pin-in { display: grid; place-items: center; min-height: 44px; padding: 4px 18px; border-radius: 12px; background: var(--a-50); box-shadow: inset 0 0 0 2px var(--a-600), 0 8px 20px rgb(15 23 42 / .18); font-size: 1.04rem; font-weight: 700; color: var(--ink); }
+
+  @media (min-width: 560px) {
+    .qso .gk-bn { gap: 16px; }
+    .qso .gk-bn-tray .gk-bn-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .qso.is-long .gk-bn-tray .gk-bn-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .qso .gk-bn-card { min-height: 48px; }
+    .qso .is-rows .gk-bn-bins { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .qso .is-rows .gk-bn-head { align-items: flex-start; justify-content: center; padding-top: 9px; text-align: center; }
+    .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { display: grid; grid-template-columns: minmax(0, 1fr); margin: 32px 0 0; }
+    .qso :is(.is-cols, .is-grid) .gk-bn-bins { gap: 10px; }
+    .qso .is-list .gk-bn-bins { max-width: 440px; width: 100%; margin-inline: auto; }
+    .qso-end { max-width: 90px; }
+    .qso .is-list .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline: 40px 96px; }
+  }
+  /* small phones: the frames give their side padding to the cards */
+  @media (max-width: 359.98px) {
+    .content:has(.qso) { padding-inline: 10px; }
+    html[data-page] #root .srn-card:has(.qso) { padding-inline: 10px; }
+    html[data-page] #root .step-card.qso { padding-inline: 8px; }
+  }
+}

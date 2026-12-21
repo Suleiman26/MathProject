@@ -21,7 +21,8 @@
    wrong parts turn bad (never colour alone: ✕); after 3 wrong checks "הצגת התשובה" (nothing counted); right = the card
    turns .done (one ok row). Double taps: a window capture-phase listener (mp-runtime listens on the document in the
    capture phase, so stopPropagation in onClick is too late) drops "בדיקה" again within 400ms with the same answer, and
-   "הצגת התשובה" for 400ms after it appears; held Enter (e.repeat) = one check. Styles: src/styles/qt-geo-kit.css. */
+   "הצגת התשובה" for 400ms after it appears; held Enter (e.repeat) = one check. Styles: src/styles/qt-geo-kit.css.
+   Shell, Go and Fb are exported for the shared sorting step (src/components/sort/SortStep.jsx). */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-geo-kit.css';
 import EqBox from '@/components/eqbox/EqBox';
@@ -55,7 +56,7 @@ function useCheck(snapshot) {
   return { wrap, same, wrongAt, showBlocked };
 }
 
-function Shell({ label, ask, status, wrap, children, cls = '' }) {
+export function Shell({ label, ask, status, wrap, children, cls = '' }) {
   return (
     <div className={`step-card gk-step${status === 'done' ? ' done' : ''}${status === 'shown' ? ' gk-was-shown' : ''} ${cls}`} ref={wrap}>
       <div className="step-label gk-step-label">{label}</div>
@@ -65,7 +66,7 @@ function Shell({ label, ask, status, wrap, children, cls = '' }) {
   );
 }
 
-function Go({ tries, open, onCheck, onShow, kpOk = true }) {
+export function Go({ tries, open, onCheck, onShow, kpOk = true }) {
   if (!open) return null;
   return (
     <div className={`gk-go${tries >= 3 ? ' has-show' : ''}`}>
@@ -75,7 +76,7 @@ function Go({ tries, open, onCheck, onShow, kpOk = true }) {
   );
 }
 
-function Fb({ msg }) {
+export function Fb({ msg }) {
   const ref = useRef(null);
   useEffect(() => { if (msg) { const t = setTimeout(() => bringUp(ref.current), 160); return () => clearTimeout(t); } return undefined; }, [msg]);
   if (!msg) return null;
