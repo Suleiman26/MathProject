@@ -7,7 +7,7 @@ export function lint(text, { fb = false } = {}) {
   assert.ok(!/undefined|NaN|null/.test(s), at);
   assert.ok(!/(^|[^\d.])1π/.test(s), `1π ${at}`);
   assert.ok(!/(^|[^\d.])-?1[xrd](?![a-z])/.test(s), `1x ${at}`);
-  assert.ok(!/\]\]\.(?!\d)/.test(s) || /\]\]\. \S/.test(s), `full stop after maths at the end ${at}`);
+  assert.ok(!/\]\]\./.test(s), `full stop after maths ${at}`);
   assert.ok(!/\]\]\s*\[\[/.test(s), `two maths pieces side by side ${at}`);
   assert.ok(!/\d\.\d{3,}/.test(s), `raw float ${at}`);
   assert.ok(!/[\^*]/.test(s.replace(/\[\[.*?\]\]/g, '')), `^ or * outside maths ${at}`);

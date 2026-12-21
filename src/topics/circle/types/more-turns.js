@@ -31,10 +31,10 @@ export const FIXED = [(key) => card(key, 'TURN', 6, 'SKATE'), (key) => card(key,
 const KINDS = ['TURN', 'DEG'].flatMap((k) => QS.map((q) => `${k}|${q}`));
 export const makeDeck = (r = Math.random) => withFixed(r, deckOf(r, bag(r, KINDS), make, 'mt'), FIXED);
 
-const WHO = { WHEEL: 'גלגל ענק הסתובב', CHAIR: 'כיסא משרדי הסתובב' };
+const WHO = { WHEEL: 'גלגל ענק', CHAIR: 'כיסא משרדי' };
 export function head(it) {
-  if (it.kind === 'TURN') return it.story === 'SKATE' ? `קפיצה בסקייטבורד היא סיבוב של [[${it.deg}°]] באוויר. כמה סיבובים אלה?` : `${WHO[it.story]} [[${it.deg}°]]. כמה סיבובים אלה?`;
-  return it.story === 'SKATE' ? `בקפיצה בסקייטבורד עשו ${it.words} באוויר. כמה מעלות אלה?` : `${WHO[it.story]} ${it.words}. כמה מעלות אלה?`;
+  if (it.kind === 'TURN') return it.story === 'SKATE' ? `קפיצה בסקייטבורד היא סיבוב של [[${it.deg}°]] באוויר. כמה סיבובים אלה?` : `כמה סיבובים עשה ${WHO[it.story]} שהסתובב [[${it.deg}°]]?`;
+  return it.story === 'SKATE' ? `בקפיצה בסקייטבורד עשו ${it.words} באוויר. כמה מעלות אלה?` : `${WHO[it.story]} הסתובב ${it.words}. כמה מעלות אלה?`;
 }
 
 export function msg1(it, i, v) {

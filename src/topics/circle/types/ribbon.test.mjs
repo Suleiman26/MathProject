@@ -49,7 +49,8 @@ test('texts', () => {
   }
 });
 test('rates', () => {
-  about(share(cards, (it) => it.kind === 'CAKE'), 0.5); about(share(cards, (it) => it.kind === 'CLOTH'), 1 / 3); about(share(cards, (it) => it.kind === 'BED'), 1 / 6);
+  about(share(cards, (it) => it.kind === 'CAKE'), 0.5); about(share(cards, (it) => it.kind === 'CLOTH'), 1 / 6); about(share(cards, (it) => it.kind === 'BED'), 1 / 3);
+  assert.ok(cards.every((it) => it.kind !== 'BED' || it.d !== 8));
   const asIs = share(cards, (it) => passes(check1(it, [String(3.14 * Number(maths(head(it))[0]))])));
   const add = share(cards, (it) => passes(check2(it, [String(3.14 * it.d + it.e)])));
   console.log(`cir-3-1-g: π × the given number ${asIs.toFixed(3)}, always add ${add.toFixed(3)} (the reading)`);

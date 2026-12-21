@@ -1,9 +1,9 @@
 /* "סרט סביב עוגה" (qtypes cir-3-1-g), chapter "3. היקף" (plan-circle-1.md + Fable review).
-   Stories (bag 3 : 2 : 1): CAKE (d 16…34 even, a tie of 4…12 cm), CLOTH (lace round a tablecloth, d 80…150 by 10, an
-   overlap of 2…6 cm), BED (a fence round a flower bed, r 3…6 m, an opening of 1 or 2 m WITHOUT a fence: minus).
+   Stories (bag 3 : 1 : 2): CAKE (d 16…34 even, a tie of 4…12 cm), CLOTH (lace round a tablecloth, d 80…150 by 10, an
+   overlap of 2…6 cm), BED (a fence round a flower bed, r 3, 5 or 6 m: on r = 4 "doubled twice" equals the area; an opening of 1 or 2 m WITHOUT a fence: minus).
    The diameter or the radius is given 1 : 1 (BED: always the radius). Step 1: the circumference (π ≈ 3.14); step 2: the
    whole length. Fixed card (his example): d = 26, tie 5. Pure logic, no React. Tests: ./ribbon.test.mjs */
-import { bag, deckOf, withFixed, ri, boxes, near, dec } from './circ-kit.js';
+import { bag, deckOf, withFixed, pick, ri, boxes, near, dec } from './circ-kit.js';
 
 export const TEXT = {
   title: 'סרט סביב עוגה',
@@ -23,12 +23,12 @@ export function card(key, kind, by, d, e) {
   return { key, kind, by, d, e, sign, k: sign * e, sig: `${kind}${by}${d}|${e}` };
 }
 export function make(r, kind, key) {
-  if (kind === 'BED') return card(key, kind, 'R', 2 * ri(r, 3, 6), ri(r, 1, 2));
+  if (kind === 'BED') return card(key, kind, 'R', 2 * pick(r, [3, 5, 6]), ri(r, 1, 2));
   const by = r() < 0.5 ? 'D' : 'R';
   return kind === 'CAKE' ? card(key, kind, by, 2 * ri(r, 8, 17), ri(r, 4, 12)) : card(key, kind, by, 10 * ri(r, 8, 15), ri(r, 2, 6));
 }
 export const FIXED = [(key) => card(key, 'CAKE', 'D', 26, 5)];
-export const makeDeck = (r = Math.random) => withFixed(r, deckOf(r, bag(r, ['CAKE', 'CLOTH', 'BED'], [3, 2, 1]), make, 'rb'), FIXED);
+export const makeDeck = (r = Math.random) => withFixed(r, deckOf(r, bag(r, ['CAKE', 'CLOTH', 'BED'], [3, 1, 2]), make, 'rb'), FIXED);
 
 const size = (it) => `${it.by === 'D' ? 'בקוטר' : 'ברדיוס'} [[${it.by === 'D' ? it.d : it.d / 2}]]`;
 export function head(it) {

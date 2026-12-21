@@ -31,7 +31,7 @@ test('wrong ideas get true messages', () => {
   }
   for (const it of cards) {
     const m = (v) => wrong3(it, String(v));
-    assert.match(m(it.k3), new RegExp(`הקוטר גדל ב-\\[\\[${2 * it.k3}\\]\\]`)); if (it.opts.includes(4 * it.k3) && 4 * it.k3 !== 2 * it.k) assert.match(m(4 * it.k3), /לכפול שוב/); else assert.match(m(2 * it.k), new RegExp(`כשהרדיוס גדל ב-\\[\\[${it.k}\\]\\]`)); assert.match(m(2 * (it.r3 + it.k3)), /אחרי ההגדלה/);
+    if (it.opts.includes(2 * it.r3)) assert.match(m(2 * it.r3), /לפני ההגדלה/); else assert.match(m(it.k3), new RegExp(`הקוטר גדל ב-\\[\\[${2 * it.k3}\\]\\]`)); if (it.opts.includes(4 * it.k3) && 4 * it.k3 !== 2 * it.k) assert.match(m(4 * it.k3), /לכפול שוב/); else assert.match(m(2 * it.k), new RegExp(`כשהרדיוס גדל ב-\\[\\[${it.k}\\]\\]`)); assert.match(m(2 * (it.r3 + it.k3)), /אחרי ההגדלה/);
   }
 });
 test('texts', () => {
