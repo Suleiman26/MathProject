@@ -1,16 +1,19 @@
 'use client';
-/* Tab "תרגול נוסף" of chapters "1 — חוק הפילוג המורחב", "2 — פירוק לגורמים", "3 — שברים אלגבריים" and "6 — הכל יחד" (qtypes ea-*):
+/* Tab "תרגול נוסף" of chapters "1 — חוק הפילוג המורחב", "2 — פירוק לגורמים", "3 — שברים אלגבריים", "4 — לינארית עם מכנה",
+   "5 — ריבועית עם מכנה" and "6 — הכל יחד" (qtypes ea-*):
    each chapter's extra question types, one chip each (shared chip row: src/components/MoreTab.jsx). Mounted from
    Topic.jsx through the chapters' `extra` lists (CH1_EXTRA / CH2_EXTRA after END ORIGINAL: no display patch; CH3_EXTRA
    needs the 1-line display patch `extra={CH3_EXTRA}` at ch. 3's NewChapter, tools/display-patches.json; ch. 6 has no
-   `extra`: its tab is a SOLVE_TABS entry after END ORIGINAL, no display patch). A new type =
-   one more entry in MORE1, MORE2, MORE3 or MORE6. MORE1 and MORE3: no `group` (Fable 2026-12-19: a group row repeated the
+   `extra`: its tab is a SOLVE_TABS entry after END ORIGINAL, no display patch; ch. 4 and 5 have no tab row at all: the
+   shared GeoHost (src/components/geo/GeoHost.jsx) puts "תרגול · תרגול נוסף" above them, 2 display patches in App).
+   A new type = one more entry in MORE1 … MORE6. MORE1 and MORE3: no `group` (Fable 2026-12-19: a group row repeated the
    chapter's own tabs). MORE2 has 12 types (batches 2–3), so 4 groups of 3, named by what the student does and checked against the chapter's own buttons
    (הוצאת גורם משותף, פירוק טרינום, פירוק בעזרת כפל מקוצר, איזו שיטה מתאימה?, מעורב: פירוק לגורמים): no group name repeats
    or nearly repeats one ("מוציאים גורם" would echo "הוצאת גורם משותף", so the first group is "לפני הסוגריים"). Every type runs in the statistics StepRun frame (../statistics/more-run.jsx).
    Link to one type: ?ch=<chapter button>&sub=תרגול נוסף&type=<id>. */
 import React, { useState } from 'react';
 import MoreTab from '@/components/MoreTab';
+import { lazyType } from '@/components/geo/GeoHost';
 import CheckSub from './CheckSub';
 import MentalSq from './MentalSq';
 import AlwaysSome from './AlwaysSome';
@@ -62,6 +65,20 @@ export const ADD_FRAC = { id: 'ea-3-1-a', label: 'חיבור וחיסור', Comp
 export const MORE3 = [
   { id: 'ea-3-1-c', label: 'מתי לא מוגדר', Comp: UndefinedAt },
   { id: 'ea-3-1-b', label: 'מותר או אסור', Comp: ReduceCheck },
+];
+
+/* chapters 4 and 5 (batch 5): drawn by GeoHost in Topic.jsx, loaded only when opened. Order = the chapter's own levels
+   (4: שבר פשוט, נעלם במכנה; 5: מכנה x, מכנה עם x ומספר, שני שברים). No `group`. */
+export const MORE4 = [
+  { id: 'ea-4-1-b', label: 'המכנה הנוח', Comp: lazyType(() => import('./HandyLcd')) },
+  { id: 'ea-4-1-c', label: 'סיפור ומשוואה', Comp: lazyType(() => import('./StoryEq')) },
+  { id: 'ea-4-3-a', label: 'מתי יוצא אפס?', Comp: lazyType(() => import('./ZeroFrac')) },
+];
+export const MORE5 = [
+  { id: 'ea-5-1-a', label: 'לפעמים אין', Comp: lazyType(() => import('./NoRoot')) },
+  { id: 'ea-5-2-g', label: 'כופלים כל איבר', Comp: lazyType(() => import('./EachTerm')) },
+  { id: 'ea-5-2-b', label: 'פתרון שנפסל', Comp: lazyType(() => import('./OnlyRejected')) },
+  { id: 'ea-5-3-c', label: 'פתרון או לא?', Comp: lazyType(() => import('./IsRoot')) },
 ];
 
 /* chapter 6 "הכל יחד" (batch 4): its tab is a SOLVE_TABS entry after END ORIGINAL (Topic.jsx: SolveSM draws <Ch6More/>

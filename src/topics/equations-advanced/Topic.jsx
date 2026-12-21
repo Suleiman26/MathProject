@@ -19,7 +19,9 @@ import DistributeArrows from '../../components/DistributeArrows';
 // Board #177: ch. 2's mixed practice = factoring only (common factor, trinomial, formula).
 import MixFactor from './MixFactor';
 // qtypes (2026-12-19): the "תרגול נוסף" tab of ch. 1, 2, 3 and 6 (an `extra` entry after END ORIGINAL; ch. 3 by a 1-line display patch; ch. 6 through SOLVE_TABS after END ORIGINAL).
-import { Ch1More, Ch2More, Ch3More, Ch6More } from './more';
+import { Ch1More, Ch2More, Ch3More, Ch6More, MORE4, MORE5 } from './more';
+// ch. 4 and 5 have no tab row: the shared row "תרגול · תרגול נוסף" above them (2 one-line display patches in App); his chapter names in the stats stay as they were.
+import { GeoHost } from '../../components/geo/GeoHost';
 import { parseEquation as eqbParse } from '../../components/eqbox/eq-core';
 // ===== BEGIN ORIGINAL =====
 
@@ -2475,8 +2477,8 @@ function App() {
             {t.label}
           </button>))}
       </div>
-      {tab===1&&<Section1/>}
-      {tab===2&&<Section2/>}
+      {tab===1&&<GeoHost Base={Section1} list={MORE4}/>}
+      {tab===2&&<GeoHost Base={Section2} list={MORE5}/>}
       {tab===4&&<Section4/>}
       {tab===5&&<Section5/>}
       {tab===6&&<NewChapter ch={shortMult} extra={CH1_EXTRA}/>}

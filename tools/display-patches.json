@@ -3949,6 +3949,12 @@
       "old": "      {tab===8&&<NewChapter ch={algFractions}/>}\n",
       "new": "      {tab===8&&<NewChapter ch={algFractions} extra={CH3_EXTRA}/>}\n",
       "count": 1
+    },
+    {
+      "why": "qtypes batch 5: chapters 4 and 5 get the tab row \"תרגול · תרגול נוסף\" above them (shared GeoHost); his section is drawn unchanged inside it, and his stored chapter names stay the same",
+      "old": "      {tab===1&&<Section1/>}\n      {tab===2&&<Section2/>}\n",
+      "new": "      {tab===1&&<GeoHost Base={Section1} list={MORE4}/>}\n      {tab===2&&<GeoHost Base={Section2} list={MORE5}/>}\n",
+      "count": 1
     }
   ],
   "quadratic-solver": [
