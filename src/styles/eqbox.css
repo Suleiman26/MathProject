@@ -114,7 +114,7 @@
 .eqb-chip.eqb-den .eqb-par { color: inherit; font-weight: 400; }
 .eqb-chip.eqb-den .eqb-s { color: inherit; padding: 0 .12em; }
 .eqb-chip.eqb-den.is-lcd { border-style: dashed; }
-.eqb-chip.eqb-den.is-on .eqb-s, .eqb-chip.eqb-den.is-on .eqb-par { color: #fff; }
+.eqb-chip.eqb-den.is-on, .eqb-chip.eqb-den.is-on .eqb-s, .eqb-chip.eqb-den.is-on .eqb-par { color: #fff; }
 
 /* two thin links: the op box reaches BOTH sides */
 .eqb-links { position: absolute; left: 0; pointer-events: none; overflow: visible; }
