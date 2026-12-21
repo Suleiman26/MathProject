@@ -220,3 +220,35 @@ export const lin = (p) => poly([1, p]);
 /** the value message for the arranged quadratic: says WHICH left side (the original equation has another one) */
 export const quadMsg = (v, got) => subMsg(v, got, 0, 'אגף שמאל של המשוואה הריבועית');
 export const NOT_ZERO_DEN = 'ואף אחד מהם לא מאפס את המכנה';
+
+/* ── batch 6 (qtypes ea-7-1-c, ea-7-3-b, ea-6-4-c, ea-6-5-b, ea-7-1-a; chapter 6 "הכל יחד") ── */
+export const WHOLES = 'מחפשים מספרים שלמים';
+/** the smallest common multiple of `dens` is L; v ≠ L typed */
+export function lcdMsg(v, dens) {
+  if (!Number.isInteger(v) || v < 1) return POS_WHOLE;
+  return notMult(v, dens) || `[[${v}]] מתחלק בשני המכנים, אבל יש מספר קטן יותר שמתאים`;
+}
+/** "x = 4: left 1, right 5" for an equation with x on both sides (the caller makes sure they differ) */
+export const sidesMsg = (v, l, r) => `בהצבה של [[x = ${num(v)}]] אגף שמאל שווה [[${valStr(l)}]] ואגף ימין שווה [[${valStr(r)}]]`;
+/** a story whose equation has two solutions, one fits and one is rejected: two NAMED rows, in this order */
+export const FIT_ROWS = [{ name: 'מתאים לסיפור' }, { name: 'נפסל' }];
+export const SIDE_POS = 'אורך של צלע גדול מ-[[0]]';
+export const NOT_OUT = 'הפתרון הזה לא נפסל. בדקו אותו בסיפור';
+/** fit, out = the two solutions; swapped = why `out` does not fit the story; valueMsg(v) for a number that is no solution */
+export function fitBoxes(fit, out, vals, swapped, valueMsg) {
+  const vs = plus(vals);
+  const res = checkBoxes([fit, out], vs, () => '', ['פתרון שמתאים לסיפור', 'פתרון שנפסל']);
+  if (!res.ok) return noStop(res);
+  if (res.ok.every(Boolean)) return res;
+  const nums = vs.map(readNum), msgs = [];
+  const add = (t) => { if (!msgs.includes(t)) msgs.push(t); };
+  nums.forEach((v, i) => {
+    if (res.ok[i]) return;
+    if (!Number.isInteger(v)) add(WHOLES);
+    else if (i === 0 && v === out) add(swapped);
+    else if (i === 0 && v <= 0) add(SIDE_POS);
+    else if (i === 1 && v === fit) { if (nums[0] !== out) add(NOT_OUT); } // both swapped: the line of the first box says it all
+    else add(valueMsg(v));
+  });
+  return { ok: res.ok, msgs };
+}
