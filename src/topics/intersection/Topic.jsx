@@ -12,6 +12,10 @@ import twoParabolas from '../new/chapters/equations/two-parabolas.js';
 import { Learn } from './lessons';
 // Step 2 of chapters 1–2 (solving / arranging the equation) is the shared EqBox tool (EqBox phase 2).
 import EqBox from '@/components/eqbox/EqBox';
+// Tab "תרגול נוסף" of every chapter (qtypes ix-*, 2026-12-21): ./more.jsx. Chapters 1–2 get it through GeoHost (a row
+// "תרגול · תרגול נוסף" above the chapter), chapter 3 as one more tab of the engine: one display patch in App.
+import { GeoHost } from '@/components/geo/GeoHost';
+import { IX_MORE, IX_EXTRA3 } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useRef,useEffect,useCallback}=React;
@@ -608,7 +612,7 @@ function App(){
         {labels.map((l,i)=><button key={i} className={`ch-btn ${ch===i+1?'active':''}`} onClick={()=>setCh(i+1)}>{i+1}. {l}</button>)}
       </div>
     </div>
-    {ch===1?<Ch1 key="c1"/>:ch===2?<Ch2 key="c2"/>:<NewChapter ch={twoParabolas}/>}
+    {ch===1?<GeoHost key="c1" Base={Ch1} list={IX_MORE[1]}/>:ch===2?<GeoHost key="c2" Base={Ch2} list={IX_MORE[2]}/>:<NewChapter ch={twoParabolas} extra={IX_EXTRA3}/>}
   </div>;
 }
 

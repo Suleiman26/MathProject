@@ -5505,6 +5505,12 @@
       "old": "          bare tone=\"topic\" showGoal={false} showDone={false} onSolved={onDragSolved2}/>\n",
       "new": "          bare tone=\"topic\" whole showGoal={false} showDone={false} onSolved={onDragSolved2}/>\n",
       "count": 1
+    },
+    {
+      "why": "qtypes: תרגול נוסף tab in ch.1, ch.2 (GeoHost) and ch.3 (engine extra tab)",
+      "old": "    {ch===1?<Ch1 key=\"c1\"/>:ch===2?<Ch2 key=\"c2\"/>:<NewChapter ch={twoParabolas}/>}\n",
+      "new": "    {ch===1?<GeoHost key=\"c1\" Base={Ch1} list={IX_MORE[1]}/>:ch===2?<GeoHost key=\"c2\" Base={Ch2} list={IX_MORE[2]}/>:<NewChapter ch={twoParabolas} extra={IX_EXTRA3}/>}\n",
+      "count": 1
     }
   ],
   "circle": [
