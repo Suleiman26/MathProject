@@ -965,6 +965,12 @@
       "old": "  {label:'9. ישר מ-2 נקודות',comp:Chapter6},\n",
       "new": "  {label:'9. ישר מ-2 נקודות',comp:()=><GeoHost Base={Chapter6} list={LF_MORE[9]}/>},\n",
       "count": 1
+    },
+    {
+      "why": "qtypes lf-3: chapters 7 and 8 get the tab 'תרגול נוסף' (GeoHost row above the chapter, as ch. 1, 5, 9)",
+      "old": "  {label:'7. סידור וזיהוי',comp:ChapterRearrangeIdEq},\n  {label:'8. ישר מ-m ונקודה',comp:Chapter5},\n",
+      "new": "  {label:'7. סידור וזיהוי',comp:()=><GeoHost Base={ChapterRearrangeIdEq} list={LF_MORE[7]}/>},\n  {label:'8. ישר מ-m ונקודה',comp:()=><GeoHost Base={Chapter5} list={LF_MORE[8]}/>},\n",
+      "count": 1
     }
   ],
   "equation-solver": [
