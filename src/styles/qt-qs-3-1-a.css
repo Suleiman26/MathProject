@@ -1,0 +1,5 @@
+/* "המקרים המיוחדים" (qtypes qs-3-1-a): src/topics/quadratic-solver/types/SpecialCases.jsx. Prefix q31a-. The equation tool's
+   step (EqStep) wears the label size of the other steps of this topic. Quadratic-solver page only. */
+@layer page {
+  html[data-page="quadratic-solver"] #root .q31a .gk-ask { margin-bottom: 4px; }
+}

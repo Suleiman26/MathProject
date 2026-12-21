@@ -1,0 +1,8 @@
+/* "פתרון בנוסחה" (qtypes qs-4-1-a): src/topics/quadratic-solver/types/FullFormula.jsx. Prefix q41a-. The formula with three
+   empty places, and the rows' names in words ("מתחת לשורש"). Quadratic-solver page only. */
+@layer page {
+  html[data-page="quadratic-solver"] #root .q41a .q41a-f { margin: 0 0 14px; text-align: center; font-size: 1.3rem; font-weight: 700; line-height: 1.7; }
+  html[data-page="quadratic-solver"] #root .q41a .stn-solved .q41a-f { margin: 0; }
+  html[data-page="quadratic-solver"] #root .q41a .q41a-f .nw-fr { font-size: .92em; }
+  html[data-page="quadratic-solver"] #root .q41a .srn-card > .srn-numwrap:not(.srn-step ~ .srn-numwrap) .stn-row { grid-template-columns: 6.2em 112px 0; }
+}
