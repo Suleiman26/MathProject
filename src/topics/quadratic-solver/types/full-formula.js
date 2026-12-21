@@ -3,7 +3,7 @@
    solutions (no step 3 when there are none). Kinds (bag 7):
      TWO 3   a ∈ {2, 4, 5}, Δ a square, at least one solution with one or two decimals. 2x^2 - 5x - 3 = 0
      ONE 2   a = 1 (x^2 - 6x + 9 = 0) or a = 4 (4x^2 - 4x + 1 = 0)
-     NONE 2  a ∈ 1..5, Δ < 0. x^2 + 2x + 5 = 0
+     NONE 2  a ∈ {1, 2, 4, 5}, Δ < 0 (no 3: TWO and ONE never have it). x^2 + 2x + 5 = 0
    Sulaiman's own three cards are dealt once among the first 8. Differs from qs-4-1-b (./how-many.js: only Δ and the
    count), whose Δ messages are reused here.
    Shortcuts: step 2 blind 3/7 = 43%. "Divided by 2 instead of 2a" fires when the typed number = a × a real solution and is
@@ -34,7 +34,7 @@ export function make(r = Math.random, kind = 'TWO', key = 'f1') {
       return build(4, 4 * k, k * k, key);
     }
     if (kind === 'NONE') {
-      const it = build(pick(r, [1, 2, 3, 4, 5]), nz(r, -9, 9), nz(r, -9, 9), key);
+      const it = build(pick(r, [1, 2, 4, 5]), nz(r, -9, 9), nz(r, -9, 9), key);
       if (it.count === 0 && gcd(gcd(it.a, it.b), it.c) === 1) return it;
       continue;
     }

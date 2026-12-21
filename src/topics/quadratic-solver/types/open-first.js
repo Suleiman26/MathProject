@@ -2,7 +2,8 @@
    A product or a square that does not equal 0: step 1 open the brackets and arrange, x^2 + אx + ב = 0, step 2 the two
    solutions. Kinds (bag 5):
      PROD 3    (x - 3)(x + 2) = 6      p ≠ ±q, |p|, |q| ≤ 9, N ∈ 2..30
-     SQUARE 2  (x + 1)^2 = x + 7       p ∈ ±1..6, k ∈ ±1..3, 0 < |m| ≤ 40
+     SQUARE 2  (x + 1)^2 = x + 7       p ∈ ±1..6, k ∈ ±1..3, 0 < |m| ≤ 40, never k(x + p) on the right
+                                      (there taking out the bracket is the short way: ea-6-5-b)
    Two different whole solutions, |r| ≤ 9; א and ב are never 0. Sulaiman's own card (x - 3)(x + 2) = 6 is dealt once
    among the first 8.
    Shortcuts: nothing blind. Solutions read straight from the brackets are never right (N ≠ 0).
@@ -33,7 +34,7 @@ export function make(r = Math.random, kind = 'PROD', key = 'o1') {
       return product(p, q, N, rs, key);
     }
     const p = pm(r, 1, 6), k = 2 * p + S, m = p * p - P;
-    if (k === 0 || Math.abs(k) > 3 || m === 0 || Math.abs(m) > 40) continue;
+    if (k === 0 || Math.abs(k) > 3 || m === 0 || Math.abs(m) > 40 || m === k * p) continue;
     return square(p, k, m, rs, key);
   }
   return product(-3, 2, 6, [4, -3], key);

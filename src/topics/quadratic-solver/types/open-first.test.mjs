@@ -11,6 +11,7 @@ test('both shown equations are the same one; whole roots by scan; never 0 in a b
     for (const x of [-3, 0, 1, 2.5, 7]) assert.ok(Math.abs(L(x) - R(x) - g(x)) < 1e-9 && Math.abs(g(x) - (x * x + it.A * x + it.B)) < 1e-9, it.eq);
     assert.deepEqual(scan(it.eq), srt(it.roots)); assert.equal(new Set(it.roots).size, 2); assert.ok(it.A !== 0 && it.B !== 0 && it.roots.every((x) => x && Math.abs(x) <= 9));
     if (it.kind === 'PROD') assert.ok(it.N >= 2 && it.N <= 30 && it.p !== it.q && !it.roots.includes(-it.p) && !it.roots.includes(-it.q));
+    if (it.kind === 'SQUARE') { const at = -it.p; assert.equal(L(at), 0); assert.notEqual(R(at), 0, `the right side is a multiple of the bracket: ${it.eq}`); }
     assert.ok(check1(it, [String(it.A), String(it.B)]).ok.every(Boolean)); assert.ok(check2(it, [...it.roots].reverse().map(String)).ok.every(Boolean));
     for (const t of [`[[${it.eq}]]`, `[[${it.eq2}]]`, solved2(it), lesson(it), TEXT.line1]) okText(t); okText(lesson(it), true);
   }

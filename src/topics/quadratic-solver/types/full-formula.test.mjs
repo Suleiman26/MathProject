@@ -19,6 +19,7 @@ test('coefficients, Δ and roots from the SHOWN equation and formula; kinds; fix
   }
   near(share(cs, (c) => c.count === 2), 3 / 7); near(share(cs, (c) => c.count === 1), 2 / 7); noRepeat(cs); keysUnique(cs);
   for (const e of ['x^2 - 6x + 9 = 0', 'x^2 + 2x + 5 = 0', '2x^2 - 5x - 3 = 0']) fixedDealt(makeDeck, (c) => c.eq === e);
+  for (const a of new Set(cs.map((c) => c.a))) assert.ok(a === 1 || cs.some((c) => c.a === a && c.count === 2), `a = ${a} gives the count away`);
   const n = (k) => new Set(cs.filter((c) => c.count === k).map((c) => c.sig)).size, sg = share(cs, (it) => it.count === (it.c < 0 ? 2 : 0)), as = [...new Set(cs.map((it) => it.a))],
     a1 = as.reduce((s, a) => s + Math.max(...[0, 1, 2].map((k) => share(cs, (it) => it.a === a && it.count === k))), 0);
   console.log(`  qs-4-1-a: cards none ${n(0)}, one ${n(1)}, two ${n(2)}; step 2 blind ${pct(3 / 7)}, "c < 0 → two, else none" ${pct(sg)}, the best guess from a alone ${pct(a1)}`); assert.ok(sg < 0.55);

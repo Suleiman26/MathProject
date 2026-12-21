@@ -40,7 +40,7 @@ export const solved1 = (it) => `[[x^2 = ${num(it.n)}]]`;
 export function why2(it) {
   if (it.count === 0) return `${SQ_NEVER_NEG}, ולכן אין פתרון`;
   if (it.count === 1) return 'רק הריבוע של [[0]] שווה [[0]], ולכן יש פתרון אחד';
-  return 'למספר חיובי ולמספר הנגדי לו יש אותו ריבוע, ולכן יש שני פתרונות';
+  return 'למספר ולמינוס שלו יש אותו ריבוע, ולכן יש שני פתרונות';
 }
 
 /* step 3, TWO: type them */
