@@ -4655,6 +4655,24 @@
       "old": "          color=\"#16a34a\" staticSegments={[seg1,seg2]} onCorrect={()=>setBoundaryOk(true)}/>}\n        {(data.result.type==='empty' || boundaryOk) && <div>\n          <NumberLineStatic segments={[seg1,seg2,...(data.result.type==='point'?[{type:'point',value:data.result.value,color:'#16a34a'}]:data.result.type==='interval'?[{type:'interval',a:data.result.lo,b:data.result.hi,closedA:data.result.closedLo,closedB:data.result.closedHi,color:'#16a34a'}]:[])]}/>\n          <div className=\"hint\">{data.result.type==='empty'?'האם יש תחום משותף לשני האי-שוויונות? כתבו את הפתרון של המערכת.':'בירוק: התחום המשותף. כתבו אותו.'}</div>\n          <RangeBuilder result={data.result} onCorrect={()=>setPhase(data.result.type==='empty'?6:5)}/>\n        </div>}\n      </div>}\n\n      {phase===5 && <div className=\"step-card\">\n        <div className=\"hint\">שלב 4: רשמו את כל הערכים השלמים המקיימים את שני האי-שוויונות</div>\n        <div className=\"ans-row\">\n          <input value={listTxt} onChange={e=>{setListTxt(e.target.value);setListFb(null);}} placeholder={'לדוגמה: \\u20661, 2, 3\\u2069'} style={{minWidth:160}}/>\n          <button className=\"btn bp\" onClick={checkList}>✓ בדוק</button>\n        </div>\n        {listFb==='err' && <Fb ok={false}/>}\n",
       "new": "          color=\"#16a34a\" pointY={50} top={NL_TOP} staticSegments={[seg1,seg2]} onCorrect={()=>setBoundaryOk(true)}/>}\n        {(data.result.type==='empty' || boundaryOk) && <div>\n          <NumberLineStatic top={NL_TOP} segments={[seg1,seg2,...(data.result.type==='point'?[{type:'point',value:data.result.value,color:'#16a34a',y:50}]:data.result.type==='interval'?[{type:'band',a:data.result.lo,b:data.result.hi,closedA:data.result.closedLo,closedB:data.result.closedHi,color:'#16a34a'}]:[])]}/>\n          <div className=\"hint\">{data.result.type==='empty'?'האם יש תחום משותף לשני האי-שוויונות? כתבו את הפתרון של המערכת.':'בירוק: התחום המשותף. כתבו אותו.'}</div>\n          <RangeBuilder result={data.result} onCorrect={()=>setPhase(6)}/>\n        </div>}\n",
       "count": 1
+    },
+    {
+      "why": "qtypes: תרגול נוסף tab in ch. 1, 2, 4",
+      "old": "      </div>\n      {sub==='a' && <Ch2A key=\"a\"/>}\n",
+      "new": "        <MoreBtn cls=\"sub-tab\" list={IQ_MORE[2]} on={sub==='more'} pick={()=>setSub('more')}/>\n      </div>\n      {sub==='a' && <Ch2A key=\"a\"/>}\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes: תרגול נוסף tab in ch. 1, 2, 4",
+      "old": "    </div>\n  </div>;\n}\n\n/* ================= Chapter 3 ================= */\n",
+      "new": "      {sub==='more' && <MorePanel key=\"more\" list={IQ_MORE[2]}/>}\n    </div>\n  </div>;\n}\n\n/* ================= Chapter 3 ================= */\n",
+      "count": 1
+    },
+    {
+      "why": "qtypes: תרגול נוסף tab in ch. 1, 2, 4",
+      "old": "    {chapter===1 && <Ch1/>}\n    {chapter===2 && <Ch2/>}\n    {chapter===3 && <Ch3/>}\n    {chapter===4 && <NewChapter ch={quadInequality}/>}\n",
+      "new": "    {chapter===1 && <GeoHost Base={Ch1} list={IQ_MORE[1]}/>}\n    {chapter===2 && <Ch2/>}\n    {chapter===3 && <Ch3/>}\n    {chapter===4 && <NewChapter ch={quadInequality} extra={CH4_EXTRA}/>}\n",
+      "count": 1
     }
   ],
   "parabola-practice": [

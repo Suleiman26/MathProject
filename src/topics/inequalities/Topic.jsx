@@ -8,6 +8,9 @@ import ReactDOM from 'react-dom';
 // Chapter 4 (fixes board #84, Sulaiman 2026-11-21) comes from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/).
 import NewChapter from '../new/Mount';
 import quadInequality from '../new/chapters/equations/quad-inequality.js';
+// "תרגול נוסף" in chapters 1, 2, 4 (qtypes ineq-*): ./more.jsx
+import { GeoHost, MoreBtn, MorePanel } from '@/components/geo/GeoHost';
+import { IQ_MORE, CH4_EXTRA } from './more';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useRef} = React;
@@ -743,10 +746,12 @@ function Ch2(){
         <button className={`sub-tab ${sub==='a'?'active':''}`} onClick={()=>setSub('a')}>מציר לכתיב</button>
         <button className={`sub-tab ${sub==='b'?'active':''}`} onClick={()=>setSub('b')}>מכתיב לציר</button>
         <button className={`sub-tab ${sub==='c'?'active':''}`} onClick={()=>setSub('c')}>קריאת תחום</button>
+        <MoreBtn cls="sub-tab" list={IQ_MORE[2]} on={sub==='more'} pick={()=>setSub('more')}/>
       </div>
       {sub==='a' && <Ch2A key="a"/>}
       {sub==='b' && <Ch2B key="b"/>}
       {sub==='c' && <Ch2C key="c"/>}
+      {sub==='more' && <MorePanel key="more" list={IQ_MORE[2]}/>}
     </div>
   </div>;
 }
@@ -932,13 +937,14 @@ function App(){
         <button className={`ch-btn ${chapter===4?'active':''}`} onClick={()=>setChapter(4)}>4. אי-שוויון ריבועי</button>
       </div>
     </div>
-    {chapter===1 && <Ch1/>}
+    {chapter===1 && <GeoHost Base={Ch1} list={IQ_MORE[1]}/>}
     {chapter===2 && <Ch2/>}
     {chapter===3 && <Ch3/>}
-    {chapter===4 && <NewChapter ch={quadInequality}/>}
+    {chapter===4 && <NewChapter ch={quadInequality} extra={CH4_EXTRA}/>}
   </div>;
 }
 
 
 // ===== END ORIGINAL =====
+export { IqMiniLine };   // his small ray drawing, reused by WhatsWrong.jsx (qtypes ineq-2-1-c)
 export default App;
