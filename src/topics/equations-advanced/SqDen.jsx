@@ -15,7 +15,7 @@ export default function SqDen() {
   return (
     <StepRun
       makeDeck={makeDeck}
-      cls="qea qeb"
+      cls="qea qeb qeb-math"
       view={(it, st) => ({
         title: TEXT.title,
         head: <><TapGuard on={!!st[1]} /><Eq line={TEXT.head} eq={it.eq} /></>,

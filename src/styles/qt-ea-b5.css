@@ -19,4 +19,7 @@
   html[data-page="equations-advanced"] #root .qeb.qeb-three .srn-opts.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 440px; }
   html[data-page="equations-advanced"] #root .qeb.qeb-three .srn-opts.is-many .srn-opt { text-align: center; padding-inline: 6px; font-weight: 700; }
   html[data-page="equations-advanced"] #root .qeb .qeb-story .qea-line { margin: 0 0 8px; }
+  /* the solved line of the EqBox step: two equations wrap on a phone (ea-5-2-c), the ✓ keeps its size */
+  html[data-page="equations-advanced"] #root .qeb .gk-solved { flex-wrap: wrap; row-gap: 4px; }
+  html[data-page="equations-advanced"] #root .qeb .gk-solved > svg { flex: none; }
 }

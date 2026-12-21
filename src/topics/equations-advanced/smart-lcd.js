@@ -76,7 +76,7 @@ export const solved2 = (it) => ({ parts: [it.left], tail: [`= ${it.right}`] });
 export const BOX = { goal: 'zero', chips: ['x²', 'x'], cross: false };
 export const accept3 = (r) => r.kind === 'zero';
 export const shown3 = (it) => `[[${it.quad} = 0]]`;
-export const end3 = (it) => (r) => (r.a === 1 ? shown3(it) : `[[${r.text}]], כלומר ${shown3(it)}`);
+export const end3 = (it) => (r) => (r.a === 1 ? shown3(it) : `[[${r.text.replace(/²/g, '^2')}]], כלומר ${shown3(it)}`);
 /* step 4 */
 export const Q = (it, x) => valAt([1, -it.s, it.P], x);
 export const check4 = (it, vals) => rootBoxes(it.roots, vals, null, 0, ['פתרון הראשון', 'פתרון השני'], (i, v) => subMsg(v, Q(it, v), 0, `אגף שמאל של ${shown3(it)}`));
