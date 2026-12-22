@@ -9,6 +9,7 @@
    Link: ?ch=<chapter button>&sub=תרגול נוסף&type=<id>. */
 import React, { useState } from 'react';
 import MoreTab from '@/components/MoreTab';
+import { lazyType } from '@/components/geo/GeoHost';
 import LostRoot from './types/LostRoot';
 import ZeroProduct from './types/ZeroProduct';
 import SquareBracket from './types/SquareBracket';
@@ -33,6 +34,7 @@ export const MORE = {
     { id: 'qs-3-1-b', label: 'סוגריים בריבוע', Comp: SquareBracket },
     { id: 'qs-3-1-c', label: 'סיפור קצר', Comp: ShortStory },
     { id: 'qs-3-1-a', label: 'המקרים המיוחדים', Comp: SpecialCases },
+    { id: 'qs-3-1-e', label: 'בלי לפתור', Comp: lazyType(() => import('./types/NoSolving')) },
   ],
   4: [
     { id: 'qs-4-1-b', label: 'כמה פתרונות?', Comp: HowMany },
