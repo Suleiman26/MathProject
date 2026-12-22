@@ -51,6 +51,7 @@ export const IQ_MORE = {
     { id: 'ineq-4-1-b', label: 'כל מספר או אף מספר', Comp: lazyType(() => import('./AllNone')) },
     { id: 'ineq-4-1-a', label: 'קודם לסדר', Comp: lazyType(() => import('./TidyFirst')) },
     { id: 'ineq-4-1-f', label: 'איזו תשובה תצא?', Comp: lazyType(() => import('./AnswerShape')) },
+    { id: 'ineq-4-1-d', label: 'בנו את הפרבולה', Comp: lazyType(() => import('./BuildParabola')) },
   ],
 };
 export const CH4_EXTRA = IQ_MORE[4].length ? [{ id: 'more', name: MORE_LABEL, render: () => <MorePanel list={IQ_MORE[4]} /> }] : [];

@@ -41,6 +41,7 @@ export const PP_MORE = {
   // batch 5 (plan-parabola-practice-5.md): chapters 6 and 8 get their row by their key alone
   'שרטוט חופשי': [
     { id: 'pp-6-1-a', label: 'איזו סקיצה?', Comp: lazyType(() => import('./types/WhichSketch.jsx')) },
+    { id: 'pp-6-1-b', label: 'טבלה ואז ציור', Comp: lazyType(() => import('./types/TableDraw.jsx')) },
   ],
   // batch 3 (plan-parabola-practice-3.md): chapters 7, 9, 10, keys = SECTION_NAMES letter for letter (Latin y, slashes)
   'חיתוך ציר y': [
@@ -70,17 +71,20 @@ export const FULL_MORE = [
   { id: 'pp-11-1-b', label: 'מהסיכום לפונקציה', Comp: lazyType(() => import('./types/FromSummary.jsx')) },
   { id: 'pp-11-1-c', label: 'גשר בצורת קשת', Comp: lazyType(() => import('./types/ArchBridge.jsx')) },
   { id: 'pp-11-1-a', label: 'לא תמיד יש שורשים', Comp: lazyType(() => import('./types/NotAlwaysRoots.jsx')) },
+  { id: 'pp-11-1-f', label: 'הפרבולה הנסתרת', Comp: lazyType(() => import('./types/HiddenParabola.jsx')) },
 ];
 
 export const SHIFTS_MORE = [
   { id: 'pp-2-1-b', label: 'כמה פעמים פוגשת?', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/MeetAxis.jsx')) },
   { id: 'pp-2-1-c', label: 'טבלה שזזה', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/ShiftTable.jsx')) },
   { id: 'pp-2-1-d', label: 'הרימו עד הנקודה', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/LiftToPoint.jsx')) },
+  { id: 'pp-2-1-f', label: 'חמש נקודות, פרבולה אחת', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/FivePoints.jsx')) },
   { id: 'pp-2-2-a', label: 'מינוס זה שמאלה?', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/MinusLeft.jsx')) },
   { id: 'pp-2-2-b', label: 'הנקודה הנמוכה', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/LowPoint.jsx')) },
   // batch 4 (plan-parabola-practice-4.md): groups stay in the order אנכית → אופקית → משולבת
   { id: 'pp-2-2-c', label: 'שתי תשובות', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/TwoAnswers.jsx')) },
   { id: 'pp-2-2-e', label: 'לאן היא זזה?', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/WhereMoved.jsx')) },
+  { id: 'pp-2-2-d', label: 'שתי נקודות באותו גובה', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/SameHeight.jsx')) },
   { id: 'pp-2-3-a', label: 'פותחים את הסוגריים', group: 'הזזה משולבת', Comp: lazyType(() => import('./types/OpenBrackets.jsx')) },
   { id: 'pp-2-3-g', label: 'מנהרה ומזרקה', group: 'הזזה משולבת', Comp: lazyType(() => import('./types/HighPoint.jsx')) },
 ];
