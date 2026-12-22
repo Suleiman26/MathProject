@@ -110,7 +110,7 @@ function LineStep(p) {
     <div className="qln" ref={wrap} style={{ '--qln-c': color }}>
       <FigStep
         label={label} ask={ask} solved={solved} init={blank()} answer={answer} onEnd={onEnd}
-        check={(v) => grade(p, v)} sameNote={(v) => `${LINE_TEXT.seen}: ${grade(p, v).msg}`}
+        check={(v) => grade(p, v)} sameNote={(v) => `${LINE_TEXT.seen}. ${grade(p, v).msg}`}
         stage={(s) => { now.current = s; return s.locked && done ? done(s.value) : (
           <MarkLine
             c={c} value={s.value} sel={sel} mark={result(s)} locked={s.locked} above={p.above} links={s.locked ? p.to : null} hint={s.locked ? null : LINE_TEXT.hint[c.parts]}

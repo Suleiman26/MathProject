@@ -74,8 +74,7 @@ export function check2(it, marked) {
     const k = `[[${off.k}]]`;
     return { bad: off.key, msg: { '+': `אחרי חיבור ${k} שתי הנקודות זזות יחד ימינה, והסדר נשאר`, '-': `אחרי חיסור ${k} שתי הנקודות זזות יחד שמאלה, והסדר נשאר`, '×': `אחרי כפל ב-${k} הגדול מבין השניים נשאר הגדול`, '÷': `אחרי חילוק ב-${k} הגדול מבין השניים נשאר הגדול` }[off.op] };
   }
-  const miss = it.five.find((q) => turns(q) && !marked.includes(q.key));
-  if (!miss) return { ok: true };
-  return { bad: null, msg: `חסר עוד סימון. בדקו את [[${opText(miss)}]]: במקום [[${it.a}, ${it.b}]] מקבלים [[${num(run(miss, it.a))}, ${num(run(miss, it.b))}]]` };
+  if (it.five.every((q) => !turns(q) || marked.includes(q.key))) return { ok: true };
+  return { bad: null, msg: 'חסר עוד סימון: יש כאן עוד פעולה שהופכת את הסימן' };   // never which one: that would hand over a right answer
 }
 export const solved2 = (it) => `הופכות את הסימן: ${it.five.filter(turns).map((q) => q.text).join(', ')}`;

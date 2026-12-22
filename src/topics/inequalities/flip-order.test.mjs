@@ -55,7 +55,7 @@ test('step 2: all the marks, true messages, the operation of step 1 never comes,
       if (same(marked)) { assert.ok(r.ok); continue; }
       assert.ok(!r.ok); if (n < 600) { lint(r.msg, { fb: true }); assert.doesNotMatch(r.msg, /-\[\[-/); }
       if (r.bad !== null) { assert.ok(marked.includes(r.bad) && !flip.includes(r.bad)); assert.match(r.msg, /נשאר/); }
-      else { assert.ok(marked.every((k) => flip.includes(k))); const [op, was, now] = inner(r.msg), g = read(op); assert.equal(was, `${it.a}, ${it.b}`); now.split(', ').forEach((v, i) => assert.ok(Math.abs(Number(v) - g([it.a, it.b][i])) < 1e-9)); assert.ok(flip.some((k) => it.five[k].text === `[[${op}]]` && !marked.includes(k))); }
+      else { assert.ok(marked.every((k) => flip.includes(k))); assert.ok(flip.some((k) => !marked.includes(k))); assert.equal(r.msg, 'חסר עוד סימון: יש כאן עוד פעולה שהופכת את הסימן'); }
     }
   }
   console.log(`  ineq-1-1-d: turn ${pct(turned)}; step 2: "every minus" ${pct(minus / n)}, "every × ÷" ${pct(neg / n)}, blind 1 in 31, right ones ${JSON.stringify(count)}`);

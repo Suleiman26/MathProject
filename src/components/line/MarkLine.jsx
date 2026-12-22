@@ -18,7 +18,7 @@ const wide = (v) => sayNum(v).length * 7.2;
 function Axis({ c, s, y, hot = [], x0 = X0, x1 = X1 }) {
   const vs = Array.from({ length: Math.round(c.max - c.min) + 1 }, (_, i) => c.min + i);
   const unit = s.toX(1) - s.toX(0), every = unit > 19 ? 1 : 2;
-  const near = (v) => hot.some((h) => h !== v && Math.abs(s.toX(h) - s.toX(v)) < (wide(h) + wide(v)) / 2 + 3);
+  const near = (v) => hot.some((h) => h !== v && Math.abs(s.toX(h) - s.toX(v)) < (wide(h) + wide(v)) / 2 + 5);
   return (
     <g className="qln-axis">
       <line x1={x0 - 16} y1={y} x2={x1 + 16} y2={y} />
