@@ -29,6 +29,8 @@ test('messages: clean, true, no answer in them', () => {
     const { s } = c;
     for (const [, v, t] of wrongTexts(c.check1, [s], [2 * s, (2 * s) / 3, 3 * s, (5 * s) / 4, (5 * s) / 7, (5 * s) / 3, (5 * s) / 9, 1, 60])) {
       if (/זה כל הבסיס הארוך/.test(t)) assert.ok(c.kind[0] === 'B' && v === 2 * s);
+      if (/יותר משלוש/.test(t)) assert.ok(c.kind[0] === 'P' && Math.abs(3 * v - 5 * s) < 1e-6);
+      if (/סכום ההיקפים/.test(t)) assert.ok(c.kind[0] === 'P' && Math.abs(9 * v - 5 * s) < 1e-6);
       if (/לא מאחת/.test(t)) assert.ok(c.kind[0] === 'P' && Math.abs(4 * v - 5 * s) < 1e-6);
     }
     for (const [, v, t] of wrongTexts(c.check2, [c.ans2], [s, 3 * s, 4 * s, 7 * s, 9 * s, 2 * s, 5 * s, 1])) {

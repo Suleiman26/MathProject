@@ -34,7 +34,7 @@ test('messages: clean, true, no answer in them', () => {
     }
     for (const [, v, t] of wrongTexts(c.check2, [all], [2 * all, Math.abs(S[0] - S[1]), S[0], S[1], 1])) {
       if (/פעמיים/.test(t)) assert.equal(v, 2 * all);
-      if (/לא מחסרים/.test(t)) assert.equal(v, Math.abs(S[0] - S[1]));
+      if (/לא מחסרים/.test(t)) assert.ok(v === Math.abs(S[0] - S[1]) && !S.includes(v));
       if (/משולש אחד/.test(t)) assert.ok(S.includes(v));
     }
   }

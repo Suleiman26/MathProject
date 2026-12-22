@@ -81,11 +81,11 @@ export function makeCard(r, kind, key) {
   c.h0 = fitH(fig, H);
   c.poses = list.map(() => (r() < 0.5 ? 1 : 0));
   c.right = list.filter((k) => SHAPES[k].fit !== no);
-  c.ask = no ? 'לאילו מרובעים הנוסחה הזאת לא מתאימה? סמנו את כולם' : 'לאילו מרובעים הנוסחה הזאת מתאימה? סמנו את כולם';
+  c.ask = no ? 'לאילו מהמרובעים שבציור הנוסחה לא מתאימה? סמנו את כולם' : 'לאילו מהמרובעים שבציור הנוסחה מתאימה? סמנו את כולם';
   const mean = no ? 'לא ניצבים זה לזה' : 'ניצבים זה לזה';
   c.msg = (picked) => {
     const q = checkMulti(picked, c.right);
-    if (q.wrong.length) { const w = list.find((k) => q.wrong.includes(k)); return `${SHAPES[w].of} האלכסונים ${no ? 'כן ניצבים זה לזה, והנוסחה מתאימה' : 'לא ניצבים זה לזה, והנוסחה לא מתאימה'}`; }
+    if (q.wrong.length) { const w = list.find((k) => q.wrong.includes(k)); /* the drawn one: a square is a rectangle too */ return `${SHAPES[w].of}${no ? '' : ' שבציור'} האלכסונים ${no ? 'כן ניצבים זה לזה, והנוסחה מתאימה' : 'לא ניצבים זה לזה, והנוסחה לא מתאימה'}`; }
     return q.missed === 1 ? `חסר עוד מרובע שהאלכסונים שלו ${mean}` : `חסרים עוד מרובעים שהאלכסונים שלהם ${mean}`;
   };
   c.why = 'הנוסחה מתאימה כשהאלכסונים ניצבים זה לזה, כמו שמסומן עכשיו בציורים';
@@ -97,7 +97,7 @@ export function makeCard(r, kind, key) {
     msg: (i, v) => {
       if (i) {
         if (near(v, d * d)) return 'חסרה החלוקה ב-[[2]]';
-        if (near(v, S / 2) || near(v, S)) return 'בנוסחה כופלים את האלכסונים, לא את הצלעות';
+        if (near(v, S / 2) || near(v, S)) return rect ? 'בנוסחה כופלים את האלכסונים, לא את הצלעות' : 'בנוסחה כופלים את האלכסונים, לא את הבסיסים והגובה';
         if (near(v, d) || near(v, 2 * d)) return 'כופלים את שני האלכסונים זה בזה, ואחר כך מחלקים ב-[[2]]';
         return 'כופלים אלכסון באלכסון, ומחלקים ב-[[2]]';
       }

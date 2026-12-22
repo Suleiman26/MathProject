@@ -16,11 +16,11 @@ export const OPTS = [['yL', 'כן: השוק ארוכה מחצי ההפרש'], ['
 export const YES = [], NO = [];
 for (let a = 3; a <= 12; a++) for (let d = 3; d <= 10; d++) {
   const b = a + 2 * d; if (b > 26 || d < 0.16 * b) continue;
-  for (let g = d + 1; g < 2 * d; g++) { const q = Math.sqrt(g * g - d * d) / b; if (q >= 0.2 && q <= 0.46) YES.push({ a, b, d, g, q }); }
+  for (let g = d + 1; g < 2 * d; g++) { const q = Math.sqrt(g * g - d * d) / b; if (q >= 0.15 && q <= 0.46) YES.push({ a, b, d, g, q }); }
   for (let g = Math.max(2, Math.ceil(d * 0.6)); g < d; g++) NO.push({ a, b, d, g });
 }
 /** half of the cards take the leg first, evenly, then the bases; the others any card of the list. With only the first way a long base says
-    "no" (77%), with only the second a long leg says "yes" (82%); together each stays under two thirds */
+    "no", with only the second a long leg says "yes"; together each stays under two thirds */
 export const LEGS = [...new Set(YES.map((x) => x.g))].filter((g) => NO.some((x) => x.g === g));
 const of = (list) => LEGS.map((g) => list.filter((x) => x.g === g));
 const POOL = { yes: of(YES), no: of(NO) }, deal = (r, yes) => (r() < 0.5 ? pick(r, pick(r, yes ? POOL.yes : POOL.no)) : pick(r, yes ? YES : NO));

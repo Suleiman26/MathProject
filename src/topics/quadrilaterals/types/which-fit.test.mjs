@@ -32,7 +32,7 @@ test('step 1: five of the six, the right set, every message true', () => {
     const p = c.list.filter((_, i) => m & (1 << i)), bad = p.filter((k) => !c.right.includes(k)), miss = c.right.filter((k) => !p.includes(k)).length;
     if (!bad.length && !miss) continue;
     const t = c.msg(p); textOk(t);
-    if (bad.length) { const k = bad.find((x) => t.startsWith(SHAPES[x].of)); assert.ok(k); assert.equal(/לא ניצבים/.test(t), !SHAPES[k].fit); assert.equal(/לא מתאימה/.test(t), !SHAPES[k].fit); }
+    if (bad.length) { const k = bad.find((x) => t.startsWith(SHAPES[x].of)); assert.ok(k); assert.equal(/ שבציור /.test(t), !SHAPES[k].fit); assert.equal(/לא ניצבים/.test(t), !SHAPES[k].fit); assert.equal(/לא מתאימה/.test(t), !SHAPES[k].fit); }
     else { assert.equal(/^חסר /.test(t), miss === 1); assert.equal(/לא ניצבים/.test(t), c.no); }
   }
 });
@@ -48,7 +48,7 @@ test('step 2: the truth from the text and from the drawing; messages', () => {
     for (const [i, v, t] of wrongTexts(c.check2, [S, F], [S / 2, 2 * S, S, F, d * d, d, 2 * d, 2 * (n[0] + n[1]), 1])) {
       if (/ההיקף/.test(t)) assert.ok(!i && rect && v === 2 * (n[0] + n[1]));
       if (/^חסרה/.test(t)) assert.equal(v, i ? d * d : 2 * S);
-      if (/לא את הצלעות/.test(t)) assert.ok(i && [S, S / 2].includes(v));
+      if (/לא את הצלעות|לא את הבסיסים/.test(t)) assert.ok(i && /הצלעות/.test(t) === rect && [S, S / 2].includes(v));
     }
   }
 });

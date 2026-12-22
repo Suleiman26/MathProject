@@ -50,8 +50,8 @@ export function makeCard(r, kind, key) {
     answers: [all], names: [{ t: 'שטח', m: true }],
     msg: (i, v) => {
       if (near(v, 2 * all)) return 'זה פעמיים השטח. בכל משולש כבר חילקתם ב-[[2]], ועכשיו רק מחברים';
-      if (near(v, Math.abs(S[0] - S[1]))) return 'הטרפז בנוי משני המשולשים יחד: מחברים, לא מחסרים';
       if (S.some((s) => near(v, s))) return 'זה השטח של משולש אחד בלבד';
+      if (near(v, Math.abs(S[0] - S[1]))) return 'הטרפז בנוי משני המשולשים יחד: מחברים, לא מחסרים';
       return 'הטרפז בנוי משני המשולשים יחד';
     },
   });
