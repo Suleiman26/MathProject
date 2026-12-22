@@ -13,4 +13,4 @@ const view = (it, st) => ({
     { kind: 'num', label: TEXT.label2, rows: [{ name: 'זווית הבסיס', unit: '°' }, { name: 'זווית הראש', unit: '°' }], check: (v) => onceCheck(it, 'angles', v, it.check), solved: <Done text={it.solved} line={it.line} /> },
   ],
 });
-export default function SumNinety() { return <Run makeDeck={makeDeck} view={view} cls="te-deg" />; }
+export default function SumNinety() { return <Run makeDeck={makeDeck} view={view} cls="te-deg te-long" />; }

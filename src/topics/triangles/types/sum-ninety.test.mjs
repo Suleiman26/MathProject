@@ -27,6 +27,6 @@ test('3-8-g: wrong equations: the text is true for that equation', () => {
 });
 test('3-8-g: every drawing is clean, also with the numbers in it', () => { for (const c of cards.slice(0, 1200)) figOk(c.fig); });
 test('3-8-g: different cards, kinds, blind', () => {
-  console.log('3-8-g different:', deckRules(cards, 40, (c) => c.kind)); blindPick('3-8-g', cards);
+  console.log('3-8-g different:', deckRules(cards, 36, (c) => c.kind)); blindPick('3-8-g', cards);
   const word = share(cards, (c) => /גדולה/.test(c.text) === c.pick.right.includes('+')); console.log('3-8-g "bigger = plus":', word.toFixed(2)); about(word, 0.5, 0.06);
 });

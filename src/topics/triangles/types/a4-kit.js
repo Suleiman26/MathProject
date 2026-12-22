@@ -21,7 +21,10 @@ export function grid(r, [L, L2], [R, R2], sayL, sayR) {
   return pickOf(r, `${L} = ${R}`, { [`${L2} = ${R}`]: sayL, [`${L} = ${R2}`]: sayR, [`${L2} = ${R2}`]: sayR });
 }
 /** typed lengths; names without ה ('צלע [[AB]]'); msg(i, v) → text of a wrong box */
-export const boxes = (answers, vals, msg, names) => noStop(checkBoxes(answers, vals, msg, names));
+export function boxes(answers, vals, msg, names) {
+  const r = noStop(checkBoxes(answers, vals, msg, names));
+  return r.msgs ? { ...r, msgs: [...new Set(r.msgs)] } : r;      // the same text for two boxes is said once
+}
 export const POSITIVE = 'אורך הוא מספר גדול מ-[[0]]';
 /** a wrong length v that comes from the expression kx + c itself (x is known): the text, or null */
 export function fromExpr(v, x, k, c) {

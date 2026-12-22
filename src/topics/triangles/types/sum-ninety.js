@@ -12,8 +12,8 @@ export const TEXT = {
 const BASE = 'זווית הבסיס', HALF = 'הזווית שבין הגובה לשוק';
 /** kind: which angle is x · which of the two wrong left sides. By turns, so a sign or a length of an equation tells nothing */
 export const KINDS = ['half-sign', 'half-miss', 'base-sign', 'base-miss'];
-/** "x - 48" does not fit between the altitude and the leg of a narrow triangle */
-export const WIDE = BASES.filter((b) => b <= 64);
+/** "x - 16" between the altitude and the leg: far from the equal mark of the leg (beside it the mark reads as a minus), and it fits */
+export const WIDE = BASES.filter((b) => b <= 51 || b === 63 || b === 64);
 export function makeCard(r, kind, key) {
   const [is, slip] = kind.split('-'), base = pick(r, is === 'half' ? BASES : WIDE), half = 90 - base, d = Math.abs(base - half);
   const x = is === 'half' ? half : base, other = 90 - x, k = other > x ? d : -d, big = other > x;

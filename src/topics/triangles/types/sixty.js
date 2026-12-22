@@ -31,18 +31,19 @@ export function makeCard(r, kind, key) {
   const figFor = (b) => { const angs = angsOf(b); return triFig({ names, angs, turn: pick(r, turnsOf(names, angs)), equal: all ? sidesOf(names) : legs, show: names }); };
   const list = (b) => names.map((n) => deg(angsOf(b)[n])).join(', ');
   const rule = `[[${legs.join(' = ')}]], ומול צלעות שוות נמצאות זוויות שוות: [[${ang(p)} = ${ang(q)}]]`;
+  const sum = `[[${ang(p)} = ${ang(q)}]], ושלוש הזוויות יחד הן [[180°]]`;
   // a wrong size v of corner n, when corner `giv` has g
   const say = (n, giv, v) => {
     const no = notAngle(v);
     if (no) return no;
     if (giv === top) {                                 // n is one of the two equal angles
       if (v === 180 - g) return `[[${deg(v)}]] הוא הסכום של שתי הזוויות [[${ang(p)}]] ו-[[${ang(q)}]] יחד`;
-      return rule;
+      return sum;
     }
     if (n !== top) return rule;
     if (v === 180 - g) return 'הורדתם זווית אחת, ובמשולש יש עוד זווית באותו גודל';
     if (v === 2 * g) return `זה הסכום של [[${ang(p)}]] ו-[[${ang(q)}]], והזווית השלישית משלימה אותו ל-[[180°]]`;
-    return rule;
+    return sum;
   };
   const cell = (n, d, how) => (d == null ? { d: null, text: `[[${ang(n)}]]` } : { d, how, text: `[[${ang(n)} = ${deg(d)}]]` });
   const c = { key, kind, names, top, p, q, legs, g, from, sixty, either, all, sig: `${names.join('')}${top}${kind}${from || ''}${g}` };

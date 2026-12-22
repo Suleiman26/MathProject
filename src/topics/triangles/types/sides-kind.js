@@ -73,7 +73,7 @@ export function makeCard(r, kind, key) {
     ask: 'איזו משוואה מתאימה להיקף?',
     pick: pickOf(r, right, { [`${lin(K2, C2)} = ${P}`]: PART[way], [`${lin(K2, C)} = ${P}`]: COUNT.x, [`${lin(K, C2)} = ${P}`]: COUNT.c }),
     rows: S.map((n, j) => ({ s: `[[${n} = ${lin(...E[j])}]]`, say: `אורך הצלע ${n}` })),
-    check: (vals) => boxes(s, vals, (j, v) => fromExpr(v, x, ...E[j]) || `עם [[x = ${x}]] הביטוי [[${lin(...E[j])}]] לא שווה [[${Math.round(v * 100) / 100}]]`, S.map((n) => `צלע [[${n}]]`)),
+    check: (vals) => boxes(s, vals, (j, v) => fromExpr(v, x, ...E[j]) || `בביטוי [[${lin(...E[j])}]] לא יוצא [[${Math.round(v * 100) / 100}]]`, S.map((n) => `צלע [[${n}]]`)),
     solved: `אורכי הצלעות: [[${s.join(', ')}]]`, line: `${three} = ${P}`,
     three: {
       label: TEXT.label3, ask: TEXT.ask3, right: kind, opts: KINDS.map((k) => ({ key: k, text: NAMES[k] })), why: say,
