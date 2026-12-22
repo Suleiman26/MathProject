@@ -24,7 +24,7 @@
     html[data-page="equations-advanced"] #root .ear-run .stn-unit { display: none; }
     html[data-page="equations-advanced"] #root .ear-run .stn-in { width: 100%; padding: 0 4px; }
   }
-  @media (max-width: 639px) and (max-height: 700px) { html.kp-open[data-page="equations-advanced"] #root .ear-again { display: block; } html.kp-open[data-page="equations-advanced"] #root .ear-again ~ * .qea-line, html.kp-open[data-page="equations-advanced"] #root .ear-again ~ .qea-line { display: none; } }
+  @media (max-width: 639px) and (max-height: 760px) { html.kp-open[data-page="equations-advanced"] #root .ear-again { display: block; } html.kp-open[data-page="equations-advanced"] #root .ear-again ~ * .qea-line, html.kp-open[data-page="equations-advanced"] #root .ear-again ~ .qea-line { display: none; } }
   @keyframes ear-in { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { html[data-page="equations-advanced"] #root .ear-tile { transition: none; } html[data-page="equations-advanced"] #root :is(.ear-hole, .ear-box, .ear-side text) { animation: none; } }
 }
