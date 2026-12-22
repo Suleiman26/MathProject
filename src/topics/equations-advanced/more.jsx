@@ -102,6 +102,7 @@ export const MORE6 = [
   { id: 'ea-7-2-a', label: 'אפס נפסל', Comp: ZeroOut, group: S2 },
   { id: 'ea-7-2-b', label: 'המספר החסר', Comp: MissingC, group: S2 },
   { id: 'ea-6-4-b', label: 'כמה פתרונות?', Comp: OneRoot, group: S2 },
+  { id: 'ea-6-4-e', label: 'משוואה ופתרונות', Comp: lazyType(() => import('./MatchRoots')), group: S2 },
   { id: 'ea-6-4-a', label: 'תשובה בשבר', Comp: FracRoots, group: S3 },
   { id: 'ea-6-5-g', label: 'סכום ריבועים', Comp: SumSquares, group: S3 },
   { id: 'ea-6-5-b', label: 'הדרך הקצרה', Comp: lazyType(() => import('./ShortWay')), group: S3 },
