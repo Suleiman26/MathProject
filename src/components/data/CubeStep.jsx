@@ -11,12 +11,12 @@ import '@/styles/qt-data.css';
 import { Glued } from '../../topics/statistics/more-ui';
 import { tapCube, isLevel, canGive } from './data-core';
 
-const W = 288, S = 19, G = 1, TOP = 24, ROWS = 9, BASE = TOP + ROWS * (S + G), H = BASE + 8;
+const W = 288, S = 20, G = 1.5, TOP = 24, ROWS = 9, BASE = TOP + ROWS * (S + G), H = BASE + 8;
 const stacksOf = (list) => list.map((h, c) => Array.from({ length: h }, (_, k) => ({ id: `${c}-${k}`, moved: false })));
 
 export function CubesPic({ list, stacks = stacksOf(list), from = -1, shake, level, onTap }) {
   const n = stacks.length, slot = (W - 8) / n, cx = (i) => 4 + slot * (i + 0.5), hs = stacks.map((s) => s.length), y = (k) => BASE - (k + 1) * (S + G);
-  const bw = Math.min(slot - 14, 50);
+  const bw = 23;
   const all = stacks.flatMap((s, c) => s.map((q, k) => ({ ...q, c, k, up: c === from && k === s.length - 1 }))).sort((a, b) => (a.id < b.id ? -1 : 1));   // a fixed order: a cube that moves is the same node
   const word = (i) => `עמודה ${i + 1}, ${hs[i]} קוביות`;
   return (
@@ -24,7 +24,7 @@ export function CubesPic({ list, stacks = stacksOf(list), from = -1, shake, leve
       <svg className="qd-svg" viewBox={`0 0 ${W} ${H}`} direction="ltr" role="group" aria-label="עמודות של קוביות">
         <g className="qd-axis"><line x1="4" x2={W - 4} y1={BASE + 1} y2={BASE + 1} /></g>
         {from >= 0 && hs.map((h, i) => canGive(hs, from, i) && <rect key={i} className="qd-ghost" x={cx(i) - bw / 2} y={y(h)} width={bw} height={S} rx="4" />)}
-        {all.map((q) => <rect key={q.id} className={`qd-cube${q.moved ? ' is-moved' : ''}${q.up ? ' is-up' : ''}${shake && shake.cols.includes(q.c) ? ` is-shake${shake.n % 2}` : ''}`} width={bw} height={S} rx="4" style={{ transform: `translate(${cx(q.c) - bw / 2}px, ${y(q.k) - (q.up ? 5 : 0)}px)` }} />)}
+        {all.map((q) => <rect key={q.id} className={`qd-cube${q.moved ? ' is-moved' : ''}${q.up ? ' is-up' : ''}${shake && shake.cols.includes(q.c) ? ` is-shake${shake.n % 2}` : ''}`} width={bw} height={S} rx="4.5" style={{ transform: `translate(${cx(q.c) - bw / 2}px, ${y(q.k) - (q.up ? 5 : 0)}px)` }} />)}
         {level && <line className="qd-mean" x1="4" x2={W - 4} y1={y(hs[0] - 1)} y2={y(hs[0] - 1)} />}
         {hs.map((h, i) => <text key={i} className="qd-h" x={cx(i)} y={y(h - 1) - (i === from ? 11 : from >= 0 && canGive(hs, from, i) ? S + 6 : 6)}>{h}</text>)}
         {onTap && hs.map((h, i) => (

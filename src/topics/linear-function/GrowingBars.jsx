@@ -22,7 +22,7 @@ export default function GrowingBars() {
         steps: [
           dataStep(step1(it)),
           { kind: 'num', label: TEXT.labels[1], intro: <P t={TEXT.ask2} />, rows: rows2, check: (v) => check2(it, v), solved: <P cls="srn-solved-ln" t={solved2(it)} /> },
-          { kind: 'num', label: TEXT.labels[2], intro: <P t={ask3(it)} />, rows: [{ name: 'y =' }], check: (v) => check3(it, v), solved: <P cls="srn-solved-ln" t={solved3(it)} /> },
+          { kind: 'num', label: TEXT.labels[2], intro: <P t={ask3(it)} />, rows: [{ name: 'הערך' }], check: (v) => check3(it, v), solved: <P cls="srn-solved-ln" t={solved3(it)} /> },
         ],
         lesson: TEXT.lesson,
       })}

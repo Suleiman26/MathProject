@@ -38,7 +38,8 @@ export default function DotsPic({ list, from, sel, locked, tone, min, max, facts
         {facts && (
           <g className="qd-facts">
             <path d={`M${a} 34V26H${b}V34`} /><text x={(a + b) / 2} y="18">{facts.range}</text>
-            <path className="is-tip" d={`M${x(facts.at)} ${AX + 23}l6 9h-12z`} /><text x={x(facts.at) + (facts.at > (min + max) / 2 ? -10 : 10)} y={AX + 33} style={{ textAnchor: facts.at > (min + max) / 2 ? 'end' : 'start' }}>{facts.mean}</text>
+            {/* right-to-left text: its start is on the right */}
+            <path className="is-tip" d={`M${x(facts.at)} ${AX + 23}l6 9h-12z`} /><text x={x(facts.at) + (facts.at > (min + max) / 2 ? -11 : 11)} y={AX + 33} style={{ textAnchor: facts.at > (min + max) / 2 ? 'start' : 'end' }}>{facts.mean}</text>
           </g>
         )}
         {list.map((v, i) => (

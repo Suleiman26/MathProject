@@ -46,8 +46,8 @@ export const step1 = (it) => ({
   facts: (l) => facts(it, l), solved: (l, shown) => solved1(it, l, shown),
 });
 
-export const ask2 = (it) => `בחמישה נתונים אחרים הגדול ביותר עולה ב-[[${it.u}]]${it.v ? `, והשני בגודלו עולה ב-[[${it.v}]]` : ''}, ומכל האחרים רק הקטן ביותר יורד, כדי שהממוצע לא ישתנה`;
-export const rows2 = [{ name: 'הקטן יורד ב' }, { name: 'הטווח גדל ב' }];
+export const ask2 = (it) => `בחמישה נתונים אחרים הגדול ביותר עולה ב-[[${it.u}]]${it.v ? `, והשני בגודלו עולה ב-[[${it.v}]]` : ''}, ומכל האחרים רק הקטן ביותר יורד. הממוצע לא משתנה. בכמה הקטן יורד, ובכמה הטווח גדל?`;
+export const rows2 = [{ name: 'הקטן' }, { name: 'הטווח' }];
 export const answers2 = (it) => [it.u + it.v, 2 * it.u + it.v];
 export function msg2(it, i, w) {
   if (i === 0) {

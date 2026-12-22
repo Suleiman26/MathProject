@@ -7,16 +7,18 @@
 import React, { useRef } from 'react';
 import { useDrag, svgPoint } from '../geo/Handle';
 
-const W = 288, L = 26, R = 4, TOP = 24, PH = 168, BASE = TOP + PH, H = BASE + 24;
+const W = 288, L = 26, R = 4, TOP = 24, PH = 168, BASE = TOP + PH, H = BASE + 27;
 
 export default function BarsPic({ cols, list, sel = -1, marks = [], locked = true, tone, max, xName, yName, stairs, onPick, onSet, onTap, onCheck, label = 'דיאגרמת עמודות' }) {
   const n = cols.length, slot = (W - L - R - (xName ? 14 : 0)) / n, bw = Math.min(42, slot * 0.62), u = PH / max;
   const cx = (i) => L + slot * (i + 0.5), y = (v) => BASE - v * u, live = !locked && !!onPick;
-  const g = useRef(null), grab = useRef(0);
+  const g = useRef(null), grab = useRef(null);
   const dragging = useDrag(g, {
     enabled: live && sel >= 0,
-    onStart: (q) => { if (q) grab.current = q[1] - y(list[sel]); },
-    onMove: (q) => onSet(sel, (BASE - (q[1] - grab.current)) / u),
+    onStart: (q) => { grab.current = q && { y: q[1], off: q[1] - y(list[sel]), far: 0 }; },
+    onMove: (q) => { const h = grab.current; if (!h) return; h.far = Math.max(h.far, Math.abs(q[1] - h.y)); onSet(sel, (BASE - (q[1] - h.off)) / u); },
+    // the grip's 44px cover a few heights: a tap beside its face is a tap on the column, not a held grip
+    onEnd: () => { const h = grab.current; grab.current = null; if (h && h.far < 4 && Math.abs(h.off) > 6.5 && h.y < BASE + 3) onTap(sel, (BASE - h.y) / u); },
   });
   const keys = (e, i) => {
     const v = list[i], go = { ArrowUp: v + 1, ArrowRight: v + 1, ArrowDown: v - 1, ArrowLeft: v - 1, PageUp: v + 5, PageDown: v - 5, Home: 0, End: max }[e.key];
@@ -33,7 +35,7 @@ export default function BarsPic({ cols, list, sel = -1, marks = [], locked = tru
           {ticks.map((v) => <text key={`t${v}`} x={L - 5} y={y(v) + 3.6}>{v}</text>)}
           <line x1={L} x2={W - R} y1={BASE} y2={BASE} /><line x1={L} x2={L} y1={TOP - 6} y2={BASE} />
           {yName && <text className={`qd-ax${yName.length === 1 ? ' is-math' : ''}`} x={yName.length === 1 ? L : 2} y="12" style={{ textAnchor: yName.length === 1 ? 'middle' : 'start' }}>{yName}</text>}
-          {xName && <text className="qd-ax is-math" x={W - R - 4} y={BASE + 16}>{xName}</text>}
+          {xName && <text className="qd-ax is-math" x={W - R - 4} y={BASE + 20}>{xName}</text>}
         </g>
         {cols.map((c, i) => {
           const v = list[i], mine = c.free, on = live && i === sel;
@@ -41,14 +43,15 @@ export default function BarsPic({ cols, list, sel = -1, marks = [], locked = tru
             <g key={i} className={`qd-col${mine ? ' is-mine' : ''}`}>
               {v > 0 && <path className="qd-bar" d={`M${cx(i) - bw / 2} ${BASE}V${y(v) + 4}q0 -4 4 -4h${bw - 8}q4 0 4 4V${BASE}z`} />}
               {(v > 0 || on) && <text className="qd-h" x={cx(i)} y={y(v) - (on ? 11 : 5)}>{v}</text>}
-              <text className={`qd-name${c.tex ? ' is-num' : ''}${on ? ' is-sel' : ''}`} x={cx(i)} y={BASE + 16}>{c.short || c.name}</text>
+              <text className={`qd-name${c.tex ? ' is-num' : ''}${on ? ' is-sel' : ''}`} x={cx(i)} y={BASE + 20}>{c.short ?? c.name}</text>
               {marks.includes(i) && <g className="qd-mark" transform={`translate(${cx(i)} ${Math.min(BASE - 13, y(v) + 17)})`}><circle r="8.5" /><path d="M-3 -3l6 6M3 -3l-6 6" /></g>}
             </g>
           );
         })}
         {stairs && list.slice(1).map((v, i) => {
-          const a = cx(i) + bw / 2, b = cx(i + 1), from = y(list[i]), to = y(v), d = to < from ? 1 : -1;
-          return from === to ? null : <g key={i} className="qd-stair"><path d={`M${a} ${from}H${b}V${to + d * 7}`} /><path className="is-tip" d={`M${b - 4} ${to + d * 8}h8l-4 ${-d * 7}z`} /></g>;
+          // the arrow stands inside the taller column of the two, so it never crosses a number
+          const from = y(list[i]), to = y(v), up = to < from, at = cx(up ? i + 1 : i), side = up ? cx(i) + bw / 2 : cx(i + 1) - bw / 2, s = up ? 1 : -1, t = Math.min(7, Math.abs(to - from) - 0.5);
+          return from === to ? null : <g key={i} className="qd-stair"><path d={up ? `M${side} ${from}H${at}V${to + t}` : `M${side} ${to}H${at}M${at} ${from}V${to - t}`} /><path className="is-tip" d={`M${at - 4} ${to + s * t}h8l-4 ${-s * t}z`} /></g>;
         })}
         {live && cols.map((c, i) => c.free && (
           <rect

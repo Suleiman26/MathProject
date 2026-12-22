@@ -8,7 +8,7 @@ import { checkNums, lineStr } from './more-kit.js';
 
 export const TEXT = {
   title: 'עמודות שגדלות', labels: ['1. בונים שתי עמודות', '2. הכלל', '3. רחוק מהעמודות'],
-  story: 'הגובה של כל עמודה הוא הערך של [[y]]. קצב השינוי אחיד',
+  story: 'הגובה של כל עמודה הוא הערך של [[y]], וקצב השינוי אחיד',
   ask1: 'בנו את העמודות של [[x = 4]] ושל [[x = 0]]',
   ask2: 'כתבו את הכלל של הפונקציה: [[y = ?x + ?]]',
   lesson: 'קצב השינוי הוא המדרגה בין עמודה לעמודה, והמספר החופשי הוא הגובה של העמודה [[x = 0]]',
@@ -28,7 +28,7 @@ export function check1(it, l) {
   if (!marks.length) return { ok: true };
   const from = marks[0] === 4 ? 3 : 0, d = l[from + 1] - l[from];
   const how = d === 0 ? 'לא משתנה' : `${d > 0 ? 'גדל' : 'קטן'} ב-[[${Math.abs(d)}]]`;
-  return { marks, msg: `מ-[[x = ${from}]] ל-[[x = ${from + 1}]] הגובה אצלכם ${how}, בדקו כמה הוא משתנה בין העמודות הנתונות` };
+  return { marks, msg: `מ-[[x = ${from}]] ל-[[x = ${from + 1}]] הגובה אצלכם ${how}, השוו לעמודות הנתונות` };
 }
 export const solved1 = 'אותה מדרגה בין כל שתי עמודות';
 /** the props of the data step */
