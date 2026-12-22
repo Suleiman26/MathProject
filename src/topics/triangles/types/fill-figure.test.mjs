@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { lintW } from '../../equations-advanced/more-testkit.mjs';
-import { layout, honestyIssues, angleDeg } from '../../../components/geo/geo-core.js';
+import { layout, honestyIssues, angleDeg, snugH } from '../../../components/geo/geo-core.js';
 import { makeDeck, TEXT, IDS } from './fill-figure.js';
 
 const cards = []; { const d = makeDeck(seeded(11)); for (let i = 0; i < 4000; i++) cards.push(d()); }
@@ -23,7 +23,7 @@ test('every answer is the angle that is really drawn; the given one too', () => 
 test('the drawing: honest, every text clear', () => {
   for (const c of new Map(cards.map((x) => [x.base, x])).values()) {
     assert.deepEqual(honestyIssues(c.fig), [], `base ${c.base}`);
-    const L = layout(c.fig, { H: 200 }), T = L.texts;
+    const L = layout(c.fig, { H: snugH(c.fig) }), T = L.texts;
     assert.deepEqual(L.errors, [], `base ${c.base}`);
     for (let i = 0; i < T.length; i++) for (let j = 0; j < i; j++) assert.ok(Math.hypot(T[i].x - T[j].x, T[i].y - T[j].y) >= 20, `base ${c.base}: ${T[i].text} and ${T[j].text} are ${Math.hypot(T[i].x - T[j].x, T[i].y - T[j].y).toFixed(1)} apart`);
   }
