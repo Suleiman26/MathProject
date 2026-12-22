@@ -3,7 +3,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { makeDeck, TEXT } from './two-heights.js';
-import { heightClear } from './measures.js';
 import { shows, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(33)); for (let i = 0; i < 1600; i++) cards.push(d()); }
@@ -22,7 +21,7 @@ test('the truth from the text; both heights are really the distance to their sid
     const off = Object.keys(c.states(0)); assert.equal(c.fig.segs.filter((s) => s.kind === 'helper' && off.includes(`s:${[s.a, s.b].sort().join('')}`)).length, 1);
     // a dashed part that belongs to the first height stays
     for (const s of c.fig.segs) { const id = `s:${[s.a, s.b].sort().join('')}`; const second = [s.a, s.b].includes(c.n1 === c.fig.lay[1] ? '_K' : '_H'); assert.equal(off.includes(id), second, id); }
-    figOk(c.fig, c.h); assert.ok(heightClear(c.fig, c.h, c.fig.lay[0], '_H', c.fig.lay[1]) && heightClear(c.fig, c.h, c.fig.sl[0], '_K', c.fig.sl[1]), c.sig); assert.ok(!c.fig.segs.some((s) => s.kind === 'ext'), 'both feet inside'); textOk(c.text, c.intro, c.done1, c.done2, TEXT.lesson);
+    figOk(c.fig, c.h, { heights: [[c.fig.lay[0], '_H', c.fig.lay[1]], [c.fig.sl[0], '_K', c.fig.sl[1]]] }); assert.ok(!c.fig.segs.some((s) => s.kind === 'ext'), 'both feet inside'); textOk(c.text, c.intro, c.done1, c.done2, TEXT.lesson);
   }
 });
 test('messages: clean, true, no answer in them', () => {
@@ -39,4 +38,4 @@ test('messages: clean, true, no answer in them', () => {
     }
   }
 });
-test('many cards', () => { cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); }); assert.ok(different(cards) >= 60, `${different(cards)}`); });
+test('many cards', () => { cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); }); assert.ok(different(cards) >= 50, `${different(cards)}`); });

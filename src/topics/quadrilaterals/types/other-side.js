@@ -16,7 +16,7 @@ export function figOf({ a, b, h, lean, up }) {
 const LIST = [];
 for (let a = 4; a <= 14; a++) for (let b = 5; b <= 16; b++) for (let h = 2; h < a; h++) if (b !== a && b >= 0.75 * a && b <= 2.5 * a && h >= 0.4 * a && h <= 0.95 * a) LIST.push({ a, b, h });
 export { LIST };
-export const clean = (x) => { const f = figOf(x); return !f.segs.some((s) => s.kind === 'ext') && !issues(f, H).length && heightClear(f, H, x.lean > 0 ? 'D' : 'A', '_H', 'BC'); };   // the foot inside BC
+export const clean = (x) => { const f = figOf(x); return !f.segs.some((s) => s.kind === 'ext') && !issues(f, H).length && heightClear(f, fitH(f, H), x.lean > 0 ? 'D' : 'A', '_H', 'BC'); };   // the foot inside BC
 export function makeCard(r, kind, key) {
   const his = kind === 'his', lean = his || kind[0] === 'R' ? 1 : -1, up = his || kind[1] === '1';
   const x = his ? { a: 9, b: 14, h: 5, lean, up } : { ...draw(r, LIST, (y) => clean({ ...y, lean, up })), lean, up };
