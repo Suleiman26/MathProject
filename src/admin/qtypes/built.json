@@ -4370,6 +4370,77 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/FactorVsFactor.jsx, factor-vs-factor.js, src/components/tiles/MoveStep.jsx, move-core.js"
+    },
+    {
+      "id": "ea-6-5-e",
+      "date": "2026-12-22",
+      "tab": "6 — הכל יחד › תרגול נוסף › הפרש שגדל",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-5-e",
+      "type": "ההפרש שגדל בקצב קבוע",
+      "desc": "שני ריבועים גדלים עם x, והמחוון ממלא טבלה של ההפרש בין השטחים. מגלים בכמה ההפרש גדל בכל צעד, ומחשבים באיזה x הוא יגיע למספר רחוק.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/GrowingGap.jsx, growing-gap.js; src/components/slide/"
+    },
+    {
+      "id": "ea-2-2-f",
+      "date": "2026-12-22",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › איפה מתאפס?",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-2-2-f",
+      "type": "איפה הטרינום מתאפס?",
+      "desc": "המחוון מראה את ערך הטרינום בעמודות ומגלה x אחד שמאפס אותו. את השני מחשבים לבד, ואחר כך כותבים את הפירוק עם הסימנים הנכונים.",
+      "answer": [
+        "slider",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/ZeroBars.jsx, zero-bars.js; src/components/slide/"
+    },
+    {
+      "id": "ea-4-3-e",
+      "date": "2026-12-22",
+      "tab": "4 — לינארית עם מכנה › תרגול נוסף › ליד האסור",
+      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-3-e",
+      "type": "מה קורה ליד האסור?",
+      "desc": "המחוון מתקרב למספר האסור משני הצדדים ועמודות מראות את ערך השבר. ממשיכים לחשב קרוב יותר ורחוק יותר, ואומרים מה קורה במספר עצמו.",
+      "answer": [
+        "slider",
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/NearForbidden.jsx, near-forbidden.js; src/components/slide/"
+    },
+    {
+      "id": "ea-6-2-d",
+      "date": "2026-12-22",
+      "tab": "1 — חוק הפילוג המורחב › תרגול נוסף › הפער בין הריבועים",
+      "href": "/topics/equations-advanced?ch=1%20%E2%80%94%20%D7%97%D7%95%D7%A7%20%D7%94%D7%A4%D7%99%D7%9C%D7%95%D7%92%20%D7%94%D7%9E%D7%95%D7%A8%D7%97%D7%91&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-2-d",
+      "type": "הפער בין הריבועים",
+      "desc": "ריבוע חולק לשני ריבועים ולשני מלבנים. מחשבים את הפער, ואחר כך מזיזים את נקודת החלוקה עד שהפער שווה למספר נתון. השטחים מופיעים רק בסוף.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SquareGap.jsx, square-gap.js; src/components/slide/"
+    },
+    {
+      "id": "ea-7-3-d",
+      "date": "2026-12-22",
+      "tab": "6 — הכל יחד › תרגול נוסף › בלי מספר חופשי",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-7-3-d",
+      "type": "העלימו את המספר החופשי",
+      "desc": "המחוון משנה את c באגף ימין, והמספר החופשי במשוואה המסודרת משתנה איתו. מחשבים איזה c מעלים אותו, ופותרים את המשוואה שנשארה.",
+      "answer": [
+        "slider",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/NoFree.jsx, no-free.js; src/components/slide/"
     }
   ]
 }
