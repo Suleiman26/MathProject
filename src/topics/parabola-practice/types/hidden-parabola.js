@@ -17,7 +17,7 @@ export const TEXT = {
   more: 'הפרבולה שלכם מתאימה לכל מה שנחשף, אבל יש עוד כאלה. חשפו עוד ממצא',
   lesson: 'כל ממצא מצמצם את האפשרויות. קודקוד ועוד נקודה אחת כבר קובעים פרבולה אחת',
 };
-export const KEYS = ['dir', 'axis', 'cut', 'root', 'top'];
+export const KEYS = ['dir', 'axis', 'root', 'cut', 'top'];
 export const NAMES = { dir: 'לאן פתוחה', axis: 'ציר הסימטריה', cut: `חיתוך עם ציר ${ltr('y')}`, root: 'שורש אחד', top: 'גובה הקודקוד' };
 
 /** e: which root is the finding, −1 the left one, 1 the right one · w: from the axis to a root · s: free rows beyond the vertex */
