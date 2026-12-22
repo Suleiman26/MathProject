@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { makeDeck, TEXT } from './side-exprs.js';
 import { shows, long, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
-import { valueOf, optionsOk, blindOk } from './eq-testkit.mjs';
+import { valueOf, optionsOk, blindOk, knownOk } from './eq-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(6)); for (let i = 0; i < 3000; i++) cards.push(d()); }
 const uniq = [...new Map(cards.map((c) => [c.sig, c])).values()];
@@ -15,7 +15,7 @@ test('the truth from the drawing and the perimeter in the text', () => {
     const x = (P - f(0)) / (f(1) - f(0)), a = valueOf(s['s:AB'], x), b = valueOf(s['s:BC'], x); assert.ok(Number.isInteger(x) && x > 0);
     assert.ok(b > a); assert.equal(2 * (a + b), P); assert.ok(Math.abs(long(c.fig, 'BC') / long(c.fig, 'AB') - b / a) < 1e-9);
     assert.equal(e['s:AB'], String(a)); assert.equal(e['s:BC'], String(b)); assert.deepEqual(c.check([String(b), String(a * b)]).ok, [true, true]);
-    assert.ok(c.text.includes(`[[${s['s:BC'].replace('−', '-')}]]`)); optionsOk(c, x); figOk(c.fig, c.h);
+    assert.ok(c.text.includes(`[[${s['s:BC'].replace('−', '-')}]]`)); optionsOk(c, x); knownOk(c, s, (n) => `s:${n}`); figOk(c.fig, c.h);
   }
 });
 test('the messages', () => {

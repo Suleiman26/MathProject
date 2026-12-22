@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { makeDeck, TEXT } from './angle-exprs.js';
 import { shows, measure, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
-import { valueOf, optionsOk, blindOk } from './eq-testkit.mjs';
+import { valueOf, optionsOk, blindOk, knownOk } from './eq-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(6)); for (let i = 0; i < 3000; i++) cards.push(d()); }
 const uniq = [...new Map(cards.map((c) => [c.sig, c])).values()], Q = ['A', 'B', 'C', 'D'];
@@ -17,7 +17,7 @@ test('the truth from the drawing: the four expressions make 360, and every angle
     const a = Q.map((n) => valueOf(s[`a:${n}`], x));
     Q.forEach((n, i) => { assert.ok(/x/.test(s[`a:${n}`])); assert.equal(e[`a:${n}`], `${a[i]}°`); assert.ok(Math.abs(measure(c.fig, n) - a[i]) < 1e-6); });
     assert.equal(new Set(a).size, 4); assert.deepEqual(c.check([String(Math.max(...a)), String(Math.min(...a))]).ok, [true, true]);
-    assert.equal(c.line, `${a.join(' + ')} = 360`); optionsOk(c, x); figOk(c.fig, c.h);
+    assert.equal(c.line, `${a.join(' + ')} = 360`); optionsOk(c, x); knownOk(c, s, (n) => `a:${n}`); figOk(c.fig, c.h);
   }
 });
 test('the messages', () => {

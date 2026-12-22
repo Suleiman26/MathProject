@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { makeDeck, TEXT } from './leg-exprs.js';
 import { shows, measure, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
-import { valueOf, optionsOk, blindOk } from './eq-testkit.mjs';
+import { valueOf, optionsOk, blindOk, knownOk } from './eq-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(6)); for (let i = 0; i < 3000; i++) cards.push(d()); }
 const uniq = [...new Map(cards.map((c) => [c.sig, c])).values()];
@@ -18,7 +18,7 @@ test('the truth from the drawing: AD is parallel to BC, the two expressions stan
     assert.ok(Math.abs(P.A[1] - P.D[1]) < 1e-9 && Math.abs(P.B[1] - P.C[1]) < 1e-9);
     [p, q].forEach((n, i) => { assert.ok(a[i] > 0); assert.ok(Math.abs(measure(c.fig, n) - a[i]) < 1e-6); assert.equal(e[`a:${n}`], `${a[i]}°`); });
     assert.ok(Math.abs(measure(c.fig, 'A') + measure(c.fig, 'D') - 180) > 1, 'a parallelogram');
-    assert.deepEqual(c.check(a.map(String)).ok, [true, true]); optionsOk(c, x); figOk(c.fig, c.h);
+    assert.deepEqual(c.check(a.map(String)).ok, [true, true]); optionsOk(c, x); knownOk(c, s, (n) => `a:${n}`); figOk(c.fig, c.h);
   }
 });
 test('the messages', () => {

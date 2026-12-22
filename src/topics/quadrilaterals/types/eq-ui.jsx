@@ -2,6 +2,7 @@
 /* Screen parts of the quadrilaterals "equation" types (qtypes batch E1). Logic: ./eq-kit.js, ./qd-kit.js.
      eqStep(it, label)   step 1: the kit's EqStep with the card's own options; the options are drawn as maths (italic x, a real minus, fractions).
                          When the right equation is picked the tool comes up whole (EqStep itself does not scroll)
+     known(it)           the line over step 2 (its intro): it.known, the expressions or the numbers of the drawing
      EqHead              the exercise head; over = the expressions gave way to the numbers that were found (green)
      degBox(name, say)   a row with a Hebrew name and ° on the right of its box */
 import React, { useEffect, useRef } from 'react';
@@ -44,7 +45,9 @@ export const eqStep = (it, label) => ({
     box: { hint: it.hint ? <Glued text={it.hint} /> : false, showGoal: false },
   },
 });
-export const EqHead = ({ over, ...p }) => <div className={over ? 'qde-over' : 'qde-x'}><Head {...p} /></div>;
+/** over the boxes of step 2: what stands in the drawing, for a phone where the drawing is out of sight (it goes when the step is solved) */
+export const known = (it) => <p className="qde-known" dir="ltr">{it.known.map((s) => <span key={s}><M s={s} /></span>)}</p>;
+export const EqHead = ({ over, ...p }) => <div className={over ? 'qde-over' : undefined}><Head {...p} /></div>;
 export function degBox(name, say) {
   const el = [<span key="n" className="qdk-nm" dir="rtl">{name}</span>];
   el.toString = () => say || name;

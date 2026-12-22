@@ -49,6 +49,7 @@ export function makeCard(r, kind, key) {
   c.text = `בטרפז [[ABCD]] הבסיסים הם [[AD]] ו-[[BC]], והזוויות [[∢${two[0]}]] ו-[[∢${two[1]}]] ליד השוק [[${leg}]] נתונות בציור כביטויים (במעלות). מצאו את שתיהן`;
   const cells = cellsOf(leg, E, up);
   c.veil = (n) => veilOf(cells, angId, n < 2 ? 'start' : 'end');
+  c.known = two.map((m, k) => `∢${m} = ${lin(...E[k])}`);
   c.figLabel = `טרפז ABCD, הבסיסים AD ו-BC. ${two.map((m) => `זווית ${m}: ${cells[m].say}`).join(', ')}`;
   c.check = checkNums(c, 2, {
     answers: ang, names: two.map((n) => `זווית [[${n}]]`),

@@ -4,7 +4,7 @@ import React from 'react';
 import { QdRun, Done } from './qd-ui';
 import { heb } from './measures-ui';
 import { CM, CM2 } from './measures';
-import { EqHead, eqStep } from './eq-ui';
+import { EqHead, known, eqStep } from './eq-ui';
 import { TEXT, makeDeck } from './side-exprs';
 
 const view = (it, st) => {
@@ -14,7 +14,7 @@ const view = (it, st) => {
     head: <EqHead over={n === 2} text={it.text} fig={it.fig} h={it.h} veil={it.veil(n)} label={it.figLabel} />,
     steps: [
       eqStep(it, TEXT.label1),
-      { kind: 'num', label: TEXT.label2, rows: [heb('הצלע הארוכה', CM), heb('השטח', CM2)], check: it.check, solved: <Done text={it.done} /> },
+      { kind: 'num', label: TEXT.label2, intro: known(it), rows: [heb('הצלע הארוכה', CM), heb('השטח', CM2)], check: it.check, solved: <Done text={it.done} /> },
     ],
   };
 };

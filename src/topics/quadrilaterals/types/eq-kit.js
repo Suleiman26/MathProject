@@ -15,8 +15,8 @@ export const lin = (k, c = 0) => `${k === 1 ? '' : k}x${c > 0 ? ` + ${c}` : c < 
     two (the kit's "x" is much narrower than "120°"), and the veil shows the other one in the same place.
     → { say: the expression with a real minus, spec for withAngles / withSides, start and end for the veil (null = nothing to say) } */
 export function cell(expr, end) {
-  const say = expr.replace(/-/g, '−'), wide = textBox(end, SIZE.value).w > textBox(say, SIZE.expr).w;
-  return { say, spec: wide ? { value: end } : { expr: say }, start: wide ? { show: say } : null, end: wide ? 'found' : { show: end } };
+  const say = expr.replace(/-/g, '−'), wide = textBox(end, SIZE.expr).w > textBox(say, SIZE.expr).w;
+  return { say, spec: { expr: wide ? end : say }, start: wide ? { show: say } : null, end: wide ? 'found' : { show: end } };
 }
 /** cells by the name of the kit → the map for withAngles / withSides */
 export const specs = (cells) => Object.fromEntries(Object.entries(cells).map(([n, c]) => [n, c.spec]));

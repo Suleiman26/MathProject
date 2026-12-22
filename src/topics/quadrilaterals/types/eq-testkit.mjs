@@ -21,6 +21,11 @@ export function optionsOk(c, x) {
   const q = parseEquation(c.equation); assert.ok(q.ok, c.equation); assert.ok(!checkGoal(q.eq), `solved from the start: ${c.equation}`);
   textOk(c.solved, ...(c.hint ? [c.hint] : []), ...(c.ask ? [c.ask] : []));
 }
+/** the line over the boxes of step 2 says exactly what the drawing says: "∢A = 2x + 30" for each written angle (or side) */
+export function knownOk(c, shown, idOf) {
+  textOk(c.known.map((s) => `[[${s}]]`));
+  assert.deepEqual(c.known.map((s) => s.split(' = ')).map(([n, e]) => [idOf(n.replace('∢', '')), e.replace('-', '−')]).sort(), Object.entries(shown).filter(([, v]) => v !== '?').sort());
+}
 const nums = (e) => (e.match(/\d+/g) || []).map(Number), parts = (e) => e.match(/\d+|x|[+\-=(){|]/g) || [];
 /** what a student gets who never looks at the drawing: { strategy: share right } (a tie = a throw) */
 export function blind(cards) {

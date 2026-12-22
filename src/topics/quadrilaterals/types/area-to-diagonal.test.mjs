@@ -16,6 +16,7 @@ test('the truth from the text and the drawing: S = AC · BD / 2, the side by Pyt
     assert.equal(s[id[given]], String(d)); assert.equal(s[id[miss]], 'x'); assert.equal(e[id[miss]], String(x));
     assert.ok(Math.abs(long(c.fig, given) / long(c.fig, miss) - d / x) < 1e-9);
     optionsOk(c, x); assert.ok(c.solved[0].includes(String(x)) && c.solved[0].includes(miss)); figOk(c.fig, c.h);
+    assert.deepEqual(c.known, [`AC = ${e[AC]}`, `BD = ${e[BD]}`]);
     if (c.his) { assert.ok(!c.check && S === 40 && d === 10); continue; }
     const side = Math.hypot(d / 2, x / 2); assert.ok(Number.isInteger(side)); assert.equal(s['s:AB'], '?'); assert.equal(e['s:AB'], String(side));
     assert.ok(Math.abs(long(c.fig, 'AB') / long(c.fig, given) - side / d) < 1e-9); assert.deepEqual(c.check([String(side), String(4 * side)]).ok, [true, true]);

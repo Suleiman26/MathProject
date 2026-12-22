@@ -67,6 +67,7 @@ export function makeCard(r, kind, key) {
   c.text = 'זוויות המרובע [[ABCD]] נתונות בציור כביטויים (במעלות). מצאו את הזווית הגדולה ביותר ואת הקטנה ביותר';
   const cells = cellsOf(E, x);
   c.veil = (n) => veilOf(cells, angId, n < 2 ? 'start' : 'end');
+  c.known = QUAD.map((m, k) => `∢${m} = ${lin(...E[k])}`);
   c.figLabel = `מרובע ABCD. ${QUAD.map((m) => `זווית ${m}: ${cells[m].say}`).join(', ')}`;
   c.check = checkNums(c, 2, {
     answers: [max, min], names: ['זווית הגדולה', 'זווית הקטנה'],

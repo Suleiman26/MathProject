@@ -2,7 +2,7 @@
 /* qtype qd-6-1-g "זוויות הדלתון כביטויים" (chapter "דלתון", angles). Logic: ./kite-exprs.js */
 import React from 'react';
 import { QdRun, Done, box } from './qd-ui';
-import { EqHead, eqStep } from './eq-ui';
+import { EqHead, known, eqStep } from './eq-ui';
 import { TEXT, makeDeck } from './kite-exprs';
 
 const view = (it, st) => {
@@ -12,7 +12,7 @@ const view = (it, st) => {
     head: <EqHead over={n === 2} text={it.text} fig={it.fig} h={it.h} veil={it.veil(n)} label={it.figLabel} />,
     steps: [
       eqStep(it, TEXT.label1),
-      { kind: 'num', label: TEXT.label2, rows: [box('∢T', '°'), box('∢L', '°')], check: it.check, solved: <Done text={it.done} line={it.line} /> },
+      { kind: 'num', label: TEXT.label2, intro: known(it), rows: [box('∢T', '°'), box('∢L', '°')], check: it.check, solved: <Done text={it.done} line={it.line} /> },
     ],
   };
 };

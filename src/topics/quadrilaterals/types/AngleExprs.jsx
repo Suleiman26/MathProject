@@ -2,7 +2,7 @@
 /* qtype qd-0-1-a "זוויות כביטויים" (chapter "מהו מרובע"). Logic: ./angle-exprs.js */
 import React from 'react';
 import { QdRun, Done } from './qd-ui';
-import { EqHead, eqStep, degBox } from './eq-ui';
+import { EqHead, known, eqStep, degBox } from './eq-ui';
 import { TEXT, makeDeck } from './angle-exprs';
 
 const view = (it, st) => {
@@ -12,7 +12,7 @@ const view = (it, st) => {
     head: <EqHead over={n === 2} text={it.text} fig={it.fig} h={it.h} veil={it.veil(n)} label={it.figLabel} />,
     steps: [
       eqStep(it, TEXT.label1),
-      { kind: 'num', label: TEXT.label2, rows: [degBox('הגדולה ביותר'), degBox('הקטנה ביותר')], check: it.check, solved: <Done text={it.done} line={it.line} /> },
+      { kind: 'num', label: TEXT.label2, intro: known(it), rows: [degBox('הגדולה ביותר'), degBox('הקטנה ביותר')], check: it.check, solved: <Done text={it.done} line={it.line} /> },
     ],
   };
 };

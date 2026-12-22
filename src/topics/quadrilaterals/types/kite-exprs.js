@@ -11,7 +11,7 @@ export const TEXT = {
 };
 /** the three places: the expression, then the angle */
 export const cellsOf = ({ a, p, b, c, q, x }) => ({ T: cell(lin(a, p), `${a * x + p}°`), B: cell(lin(b), `${b * x}°`), R: cell(lin(c, q), `${c * x + q}°`) });
-export const figOf = (y) => withAngles(kite({ T: y.a * y.x + y.p, B: y.b * y.x }), { ...specs(cellsOf(y)), L: { value: `${y.c * y.x + y.q}°` } });
+export const figOf = (y) => withAngles(kite({ T: y.a * y.x + y.p, B: y.b * y.x }), { ...specs(cellsOf(y)), L: { expr: `${y.c * y.x + y.q}°` } });
 /** every kite: ∢T = ax + p, ∢B = bx, ∢R = cx + q. up = with ∢T counted twice the numbers are bigger than in the right sum */
 export const LIST = [];
 for (const a of [1, 2, 3]) for (const b of [1, 2]) for (const c of [1, 2, 3]) for (let p = -30; p <= 40; p += 5) for (let q = -30; q <= 40; q += 5) {
@@ -19,12 +19,15 @@ for (const a of [1, 2, 3]) for (const b of [1, 2]) for (const c of [1, 2, 3]) fo
   if (!Number.isInteger(x) || !calm(T, 40, 130) || !calm(B, 30, 110) || !calm(R, 70, 140) || Math.abs(T - B) < 20 || T === R || B === R || !readable(T, B)) continue;
   LIST.push({ a, p, b, c, q, x, up: a + Math.abs(2 * p + q) > c + Math.abs(p + 2 * q) });
 }
-/** the numbers of the two side angles stand level with each other */
-const level = (fig, H) => { const L = layout(fig, { H }), y = (n) => L.texts.find((t) => t.for === angId(n)).y; return Math.abs(y('R') - y('L')) < 16; };
+/** the numbers of the two side angles stand level with each other, and never so near that they read as one */
+function apart(fig, H) {
+  const L = layout(fig, { H }), [r, l] = ['R', 'L'].map((n) => L.texts.find((t) => t.for === angId(n)));
+  return Math.abs(r.y - l.y) < 16 && r.x - l.x - (r.w + l.w) / 2 >= 7;
+}
 const heights = new Map();
 /** 0 = this kite has no clean drawing (kept: the same kite is asked for again and again) */
 export function heightOf(y) {
-  if (!heights.has(y)) { const f = figOf(y); heights.set(y, [240, 288].map((max) => heightFor(f, max)).find((h) => h && level(f, h)) || 0); }
+  if (!heights.has(y)) { const f = figOf(y); heights.set(y, [240, 288].map((max) => heightFor(f, max)).find((h) => h && apart(f, h)) || 0); }
   return heights.get(y);
 }
 export const HIS = { a: 2, p: 0, b: 1, c: 3, q: 0, x: 40 };
@@ -42,6 +45,7 @@ export function makeCard(r, kind, key) {
   c.text = 'בציור שלוש מזוויות הדלתון [[TRBL]] נתונות כביטויים (במעלות). מצאו את [[∢T]] ואת [[∢L]]';
   const cells = cellsOf(y);
   c.veil = (n) => (n < 2 ? { ...veilOf(cells, angId, 'start'), [angId('L')]: n ? 'ask' : 'wait' } : { ...veilOf(cells, angId, 'end'), [angId('L')]: 'found' });
+  c.known = [`∢T = ${lin(a, p)}`, `∢B = ${lin(b)}`, `∢R = ${lin(k, q)}`];
   c.figLabel = `דלתון TRBL. זווית T: ${cells.T.say}, זווית B: ${cells.B.say}, זווית R: ${cells.R.say}. הצלעות TR ו-TL שוות, והצלעות RB ו-BL שוות`;
   c.check = checkNums(c, 2, {
     answers: [T, R], names: ['זווית [[T]]', 'זווית [[L]]'],

@@ -36,6 +36,7 @@ export function makeCard(r, kind, key) {
   c.text = `הצלעות של המלבן [[ABCD]] הן [[x]] ו-[[${e}]] (בס"מ), וההיקף שלו הוא [[${P}]]\u00a0${CM}. מצאו את הצלע הארוכה ואת השטח`;
   const cells = cellsOf(q);
   c.veil = (n) => veilOf(cells, sideId, n < 2 ? 'start' : 'end');
+  c.known = ['AB = x', `BC = ${e}`];
   c.figLabel = `מלבן ABCD. הצלע AB היא x והצלע BC היא ${e}`;
   c.check = checkNums(c, 2, {
     answers: [long, S], names: ['צלע הארוכה', { t: 'שטח', m: true }],
