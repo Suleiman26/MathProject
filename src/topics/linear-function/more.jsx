@@ -55,6 +55,7 @@ export const LF_MORE = {
     { id: 'lf-5-1-c', label: 'מצאו את השיעור החסר', Comp: inNw(lazyType(() => import('./MissingCoord'))) },
     { id: 'lf-5-1-g', label: 'איזו רמפה תלולה יותר?', Comp: inNw(lazyType(() => import('./Ramps'))) },
     { id: 'lf-5-1-e', label: 'מהקטן לגדול', Comp: inNw(lazyType(() => import('./SlopeOrder'))) },
+    { id: 'lf-5-1-f', label: 'מדרגות שוות', Comp: inNw(lazyType(() => import('./EqualStairs'))) },
   ],
   6: [
     { id: 'lf-6-2-b', label: 'הנקודה על הישר?', Comp: inNw(lazyType(() => import('./PointOnLine'))) },

@@ -30,10 +30,12 @@ export const IX_MORE = {
   2: [
     { id: 'ix-2-1-a', label: 'כמה נקודות משותפות?', Comp: inNw(lazyType(() => import('./HowManyCommon'))) },
     { id: 'ix-2-1-c', label: 'נקודה שנעלמה', Comp: inNw(lazyType(() => import('./VanishedPoint'))) },
+    { id: 'ix-2-1-e', label: 'ישר אופקי', Comp: inNw(lazyType(() => import('./HorizontalLine'))) },
   ],
   3: [
     { id: 'ix-3-2-a', label: 'מי מעל מי?', Comp: lazyType(() => import('./WhoAbove')) },
     { id: 'ix-3-2-e', label: 'אפס, אחת או שתיים', Comp: lazyType(() => import('./ZeroOneTwo')) },
+    { id: 'ix-3-2-d', label: 'פרבולה שזזה', Comp: lazyType(() => import('./MeetingParabolas')) },
   ],
 };
 
