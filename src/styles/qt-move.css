@@ -41,6 +41,7 @@
   html[data-page] #root .mvs-fb { margin: 12px 0 0; font-weight: 600; line-height: 1.8; text-wrap: pretty; }
   html[data-page] #root .mvs-intro { margin: 14px 0 0; text-align: center; }
   @media (min-width: 640px) { html[data-page] #root .mvs-line { font-size: 2rem; } }
+  @media (max-width: 480px) { html[data-page] #root .mvs-line.is-long { font-size: 1.25rem; } }
   @media (max-width: 345px) {
     html[data-page] #root .mvs-line { font-size: 1.45rem; }
     html[data-page] #root .mvs-line.is-long { font-size: 1.2rem; }
