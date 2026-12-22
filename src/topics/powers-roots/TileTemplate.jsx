@@ -7,6 +7,9 @@
    Keyboard = the same buttons. A tile in a slot leaves a dashed socket in the tray, so nothing jumps.
    state: '' | 'ok' (green, locked) | 'bad' (red until the student moves a tile) | 'shown' (the answer, grey).
    lead = a fixed piece before the template ("64x⁶ ="): same line when it fits, its own line above on a phone.
+   A tile is a number / string, or (added 2026-12-22 for src/components/tiles/TileStep.jsx) an object { v, math, say, w }:
+   math = its face in M syntax, say = its spoken name, w = 1 | 2 | 3 (width). Object tiles draw the template "flat"
+   (signs centred on the slots); number tiles look exactly as before.
    No feedback classes here (fb/correct/wrong): the type owns the counted message.
    Styles: src/styles/qt-pr-tiles.css (prefix ptt-). */
 import React, { useRef, useState } from 'react';
@@ -15,6 +18,11 @@ import { M } from '../new/rich';
 import { Root } from '@/components/Root';
 import { useDragPlace } from './drag-place';
 import { moveTile } from './tile-template-core.js';
+
+const isObj = (t) => t !== null && typeof t === 'object';
+const face = (t) => (isObj(t) ? <M s={t.math} /> : t);
+const name = (t) => (isObj(t) ? t.say : t);
+const wide = (t) => (isObj(t) ? (t.w > 1 ? ` is-w${t.w}` : '') : String(t).length > 1 ? ' is-wide' : '');
 
 export default function TileTemplate({ tokens, tiles, at, onChange, open = true, state = '', label, trayLabel, lead = null }) {
   const wrap = useRef(null);
@@ -48,19 +56,22 @@ export default function TileTemplate({ tokens, tiles, at, onChange, open = true,
   const tile = (i, inSlot) => (
     <button
       type="button" key={`t${i}`}
-      className={`ptt-tile${inSlot ? ' in-slot' : ''}${sel === i ? ' is-sel' : ''}${ghost && ghost.item === i ? ' is-lifted' : ''}${String(tiles[i]).length > 1 ? ' is-wide' : ''}`}
+      className={`ptt-tile${inSlot ? ' in-slot' : ''}${sel === i ? ' is-sel' : ''}${ghost && ghost.item === i ? ' is-lifted' : ''}${wide(tiles[i])}`}
       disabled={!live} aria-pressed={live && !inSlot ? sel === i : undefined}
-      aria-label={inSlot ? `${tiles[i]}, להחזרה` : `אריח ${tiles[i]}`}
+      aria-label={inSlot ? `${name(tiles[i])}, להחזרה` : `אריח ${name(tiles[i])}`}
       onClick={() => tapTile(i)} {...drag.props(i)}
     >
-      {tiles[i]}
+      {face(tiles[i])}
     </button>
   );
+  const flat = isObj(tiles[0]);
+  const base2 = flat && tiles.every((t) => t.w > 1);
+  const cols = flat && tiles.every((t) => t.w === tiles[0].w) ? ` is-c${tiles.length > 6 ? 4 : 3}${base2 ? ' is-tw2' : ''}` : ''; // one width: even rows on a phone
   const slot = (x, key) => {
     const i = at.indexOf(x.k);
     const over = ghost && ghost.over === String(x.k);
     return (
-      <span key={key} className={`ptt-slot${x.up ? ' is-up' : ''}${i >= 0 ? ' is-full' : ''}${over ? ' is-over' : ''}`} data-drop={x.k}>
+      <span key={key} className={`ptt-slot${x.up ? ' is-up' : ''}${i >= 0 ? ' is-full' : ''}${over ? ' is-over' : ''}${base2 ? ' is-base2' : ''}`} data-drop={x.k}>
         {i >= 0 ? tile(i, true) : (
           <button type="button" className="ptt-hole" disabled={!live} onClick={() => tapHole(x.k)} aria-label={`מקום ריק: ${x.name}`}>
             <span className="ptt-dot" aria-hidden="true" />
@@ -76,6 +87,7 @@ export default function TileTemplate({ tokens, tiles, at, onChange, open = true,
       case 'v': return <i key={key} className="ptt-v">{x.v}</i>;
       case 'up': return <sup key={key} className="ptt-up">{x.v}</sup>;
       case 'm': return <span key={key} className="ptt-m"><M s={x.s} /></span>;
+      case 'cap': return <span key={key} className="ptt-cap" dir="rtl">{x.v}</span>;
       case 'slot': return slot(x, key);
       case 'root': return <Root row key={key} className="ptt-root">{draw(x.b, `${key}.`)}</Root>;
       default: return null;
@@ -83,7 +95,7 @@ export default function TileTemplate({ tokens, tiles, at, onChange, open = true,
   });
 
   return (
-    <div className={`ptt${state ? ` is-${state}` : ''}${ghost ? ' is-dragging' : ''}${live && sel !== null ? ' is-placing' : ''}`} ref={wrap}>
+    <div className={`ptt${flat ? ' is-flat' : ''}${state ? ` is-${state}` : ''}${ghost ? ' is-dragging' : ''}${live && sel !== null ? ' is-placing' : ''}`} ref={wrap}>
       <div className="ptt-line" dir="ltr">
         {lead && <span className="ptt-lead">{lead}</span>}
         <div className="ptt-expr" role="group" aria-label={label}>
@@ -95,14 +107,14 @@ export default function TileTemplate({ tokens, tiles, at, onChange, open = true,
       {live && (
         <div
           key={`n${nudge}`}
-          className={`ptt-tray${nudge ? ' is-nudge' : ''}${ghost && ghost.over === 'tray' ? ' is-over' : ''}`}
+          className={`ptt-tray${cols}${nudge ? ' is-nudge' : ''}${ghost && ghost.over === 'tray' ? ' is-over' : ''}`}
           data-drop="tray" dir="ltr" role="group" aria-label={trayLabel}
           onClick={(e) => { if (e.target === e.currentTarget && sel !== null) setSel(null); }}
         >
-          {tiles.map((_, i) => (at[i] === null ? tile(i, false) : <span key={`e${i}`} className={`ptt-socket${String(tiles[i]).length > 1 ? ' is-wide' : ''}`} aria-hidden="true" />))}
+          {tiles.map((_, i) => (at[i] === null ? tile(i, false) : <span key={`e${i}`} className={`ptt-socket${wide(tiles[i])}`} aria-hidden="true" />))}
         </div>
       )}
-      {ghost && <div className="ptt-ghost" style={{ left: ghost.x, top: ghost.y }} aria-hidden="true">{tiles[ghost.item]}</div>}
+      {ghost && <div className="ptt-ghost" style={{ left: ghost.x, top: ghost.y }} aria-hidden="true">{face(tiles[ghost.item])}</div>}
     </div>
   );
 }

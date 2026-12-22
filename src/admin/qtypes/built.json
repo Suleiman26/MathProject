@@ -2818,6 +2818,19 @@
       "ref": "src/topics/quadratic-solver/types/RightTriangle.jsx, right-triangle.js"
     },
     {
+      "id": "qs-6-1-g",
+      "date": "2026-12-22",
+      "tab": "6. שאלות מילוליות › תרגול נוסף › מסגרת ושביל",
+      "href": "/topics/quadratic-solver?ch=6.%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9E%D7%99%D7%9C%D7%95%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-6-1-g",
+      "type": "מסגרת לתמונה",
+      "desc": "מסגרת לתמונה או שביל ליד מלבן, עם ציור: משלימים את המידות החדשות, מסדרים את משוואת השטח, ומקלידים את הרוחב.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/FramePath.jsx, frame-path.js"
+    },
+    {
       "id": "ea-4-1-b",
       "date": "2026-12-21",
       "tab": "4 — לינארית עם מכנה › תרגול נוסף › המכנה הנוח",
@@ -3408,8 +3421,213 @@
       "ref": "src/topics/equations-advanced/SqDen.jsx, sq-den.js"
     },
     {
+      "id": "cir-5-1-b",
+      "date": "2026-12-22",
+      "tab": "5. קשת › תרגול נוסף › מסגרת עם קשת",
+      "href": "/topics/circle?ch=5.%20%D7%A7%D7%A9%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-5-1-b",
+      "type": "מסגרת עם קשת",
+      "desc": "מלבן שבמקום אחת או שתיים מהצלעות שלו יש חצי עיגול: מקלידים את סכום הצלעות הישרות, את אורך הקשת עם π ואת ההיקף.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/ArchFrame.jsx, arch-frame.js"
+    },
+    {
+      "id": "cir-6-1-b",
+      "date": "2026-12-22",
+      "tab": "6. הכל יחד › תרגול נוסף › ריבוע ומעגל",
+      "href": "/topics/circle?ch=6.%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-6-1-b",
+      "type": "ריבוע ומעגל",
+      "desc": "מעגל בתוך ריבוע או שני מעגלים בתוך מלבן: מקלידים את שטח הצורה הגדולה, את שטח המעגל עם π ואת השטח שנשאר.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/CornerArea.jsx, corner-area.js"
+    },
+    {
+      "id": "ineq-1-1-a",
+      "date": "2026-12-22",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › צעד אחר צעד",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-a",
+      "type": "צעד אחר צעד",
+      "desc": "הנעלם בשני האגפים או בתוך סוגריים: מקלידים את האי-שוויון המסודר, מחלקים, ובוחרים את הפתרון עם הסימן הנכון.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/AllSteps.jsx, all-steps.js"
+    },
+    {
+      "id": "ineq-3-1-d",
+      "date": "2026-12-22",
+      "tab": "3. מערכת אי-שוויונות › תרגול נוסף › שלושה חלקים",
+      "href": "/topics/inequalities?ch=3.%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-3-1-d",
+      "type": "שלושה חלקים",
+      "desc": "אי-שוויון כפול: עושים אותה פעולה על שלושת החלקים, מקלידים את הקצוות ובוחרים את הסימנים.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/ThreeParts.jsx, three-parts.js"
+    },
+    {
+      "id": "ineq-3-1-a",
+      "date": "2026-12-22",
+      "tab": "3. מערכת אי-שוויונות › תרגול נוסף › התחום המשותף",
+      "href": "/topics/inequalities?ch=3.%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-3-1-a",
+      "type": "התחום המשותף",
+      "desc": "מערכת של שני אי-שוויונות: מקלידים את הקצוות, בוחרים את הפתרון של כל אחד ואת התחום המשותף, גם כשהוא קרן אחת.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/TwoTogether.jsx, two-together.js"
+    },
+    {
+      "id": "pr-3-7-e",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › ז. ביטוי מעורב › שתי דרכים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-7-e",
+      "type": "שתי דרכים, אותה תשובה",
+      "desc": "ביטוי מעורב: מוצאים איזה צעד ראשון שגוי, ואז פותרים בשתי דרכים ומגיעים לאותה תשובה.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/TwoWays.jsx, two-ways.js"
+    },
+    {
+      "id": "qs-4-1-c",
+      "date": "2026-12-22",
+      "tab": "4. נוסחת השורשים › תרגול נוסף › טעות בנוסחה",
+      "href": "/topics/quadratic-solver?ch=4.%20%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%94%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-4-1-c",
+      "type": "מצאו את הטעות בנוסחה",
+      "desc": "פתרון של תלמיד בנוסחת השורשים, ארבע שורות, ובדיוק באחת מהן טעות. לוחצים על השורה, ואחר כך מקלידים את שני הפתרונות הנכונים.",
+      "answer": [
+        "tap-line",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/FormulaSlip.jsx, formula-slip.js"
+    },
+    {
+      "id": "pp-5-1-b",
+      "date": "2026-12-22",
+      "tab": "5. קודקוד ממשוואה › תרגול נוסף › איפה הטעות?",
+      "href": "/topics/parabola-practice?ch=5.%20%D7%A7%D7%95%D7%93%D7%A7%D7%95%D7%93%20%D7%9E%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-5-1-b",
+      "type": "שכח את המינוס",
+      "desc": "הדרך של תלמיד אל הקודקוד, ארבע שורות, ובדיוק באחת מהן טעות (למשל מינוס שנשכח). לוחצים על השורה, ואחר כך מקלידים את הקודקוד הנכון.",
+      "answer": [
+        "tap-line",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/VertexSlip.jsx, vertex-slip.js"
+    },
+    {
+      "id": "ix-2-1-c",
+      "date": "2026-12-22",
+      "tab": "2. ישר–פרבולה › תרגול נוסף › נקודה שנעלמה",
+      "href": "/topics/intersection?ch=2.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-2-1-c",
+      "type": "נקודת החיתוך שנעלמה",
+      "desc": "פתרון של תלמיד לחיתוך של ישר ופרבולה, למשל חילוק ב-x שמאבד נקודה. לוחצים על השורה עם הטעות, מקלידים את שתי נקודות החיתוך, ובסוף רואים את הגרף.",
+      "answer": [
+        "tap-line",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/VanishedPoint.jsx, vanished-point.js"
+    },
+    {
+      "id": "ea-4-2-a",
+      "date": "2026-12-22",
+      "tab": "4 — לינארית עם מכנה › תרגול נוסף › איפה השתבש?",
+      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-2-a",
+      "type": "המינוס שלפני השבר",
+      "desc": "פתרון של תלמיד למשוואה עם מינוס לפני שבר, ארבע שורות, ובדיוק באחת מהן טעות. לוחצים על השורה, ואחר כך מקלידים את הפתרון הנכון.",
+      "answer": [
+        "tap-line",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/FracSlip.jsx, frac-slip.js"
+    },
+    {
+      "id": "ea-5-1-g",
+      "date": "2026-12-22",
+      "tab": "5 — ריבועית עם מכנה › תרגול נוסף › מספר ו-1 חלקיו",
+      "href": "/topics/equations-advanced?ch=5%20%E2%80%94%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-5-1-g",
+      "type": "מספר וההופכי שלו",
+      "desc": "חידה במילים על מספר ועל 1 חלקי המספר: בוחרים את המשוואה המתאימה, משלימים את המשוואה הריבועית, ומקלידים את שני הפתרונות כשברים.",
+      "answer": [
+        "choice",
+        "type-numbers",
+        "type-fraction"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/NumAndOver.jsx, num-and-over.js"
+    },
+    {
+      "id": "pr-3-1-d",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › א. כפל פשוט › שלושה אריחים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-1-d",
+      "type": "שלושה אריחים",
+      "desc": "נתונה חזקה (למשל x¹²) ושישה אריחים. בוחרים שלושה אריחים שמכפלתם שווה למטרה ומוצאים את כל הדרכים: 3 דרכים בחזקות רגילות, 2 כשיש גם מקדמים. על טעות מוצגת המכפלה של מה שנבנה.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/ThreeTiles.jsx, three-tiles.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
+    },
+    {
+      "id": "pr-4-3-f",
+      "date": "2026-12-22",
+      "tab": "4. שורשים › תרגול נוסף › ג. פעולות עם שורשים › מכפלות שלמות",
+      "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-3-f",
+      "type": "מכפלות שלמות",
+      "desc": "שבעה אריחי שורשים. בוחרים שניים שהמכפלה שלהם מספר שלם ומוצאים 4 מתוך 6 הזוגות. בסוף רואים את שתי המשפחות, למשל √2, √8, √18.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/WholeProducts.jsx, whole-products.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
+    },
+    {
+      "id": "st-2-4-f",
+      "date": "2026-12-22",
+      "tab": "2. מדדים סטטיסטיים › תרגול נוסף › חציון › מוסיפים שניים",
+      "href": "/topics/statistics?ch=2.%20%D7%9E%D7%93%D7%93%D7%99%D7%9D%20%D7%A1%D7%98%D7%98%D7%99%D7%A1%D7%98%D7%99%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=st-2-4-f",
+      "type": "מוסיפים שניים",
+      "desc": "רשימה של 3 מספרים ואריחי מספרים. מוסיפים שני מספרים כך שהחציון יהיה מספר המטרה, בשתי דרכים. על טעות מוצגת הרשימה המסודרת והאמצע שלה מסומן.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/statistics/AddTwo.jsx, add-two.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
+    },
+    {
+      "id": "pr-3-7-f",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › ז. ביטוי מעורב › ממציאים תרגיל",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-7-f",
+      "type": "ממציאים תרגיל",
+      "desc": "נתונה תוצאה (למשל x⁵) ותבנית □ · □ ÷ □. בונים מאריחים שני תרגילים שונים שיוצא מהם המטרה, ובכל אחד חזקה של חזקה. תרגיל נכון בלי סוגריים מקבל הערה ולא נספר.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/MakeExercise.jsx, make-exercise.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
+    },
+    {
       "id": "cir-4-1-f",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "4. שטח › תרגול נוסף › מה מחשבים?",
       "href": "/topics/circle?ch=4.%20%D7%A9%D7%98%D7%97&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-4-1-f",
       "type": "היקף או שטח?",
@@ -3423,7 +3641,7 @@
     },
     {
       "id": "lf-6-2-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "6. משוואת y=mx+b › תרגול נוסף › עולה, יורד או אופקי",
       "href": "/topics/linear-function?ch=6.%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20y%3Dmx%2Bb&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-6-2-e",
       "type": "עולה, יורד או אופקי",
@@ -3436,7 +3654,7 @@
     },
     {
       "id": "lf-1-1-d",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "1. קריאת נקודות › תרגול נוסף › באיזה רביע?",
       "href": "/topics/linear-function?ch=1.%20%D7%A7%D7%A8%D7%99%D7%90%D7%AA%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-1-1-d",
       "type": "באיזה רביע?",
@@ -3449,7 +3667,7 @@
     },
     {
       "id": "pp-1-1-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "1. השפעת מקדמים › תרגול נוסף › מהצרה לרחבה",
       "href": "/topics/parabola-practice?ch=1.%20%D7%94%D7%A9%D7%A4%D7%A2%D7%AA%20%D7%9E%D7%A7%D7%93%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-1-1-e",
       "type": "מהצרה לרחבה",
@@ -3462,7 +3680,7 @@
     },
     {
       "id": "ineq-2-3-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "2. ציר מספרים › תרגול נוסף › ליד הקצה",
       "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-3-e",
       "type": "לא רק שלמים",
@@ -3475,7 +3693,7 @@
     },
     {
       "id": "ineq-2-1-f",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "2. ציר מספרים › תרגול נוסף › ליד הקצה",
       "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-3-e",
       "type": "בפנים או בחוץ?",
@@ -3488,7 +3706,7 @@
     },
     {
       "id": "ineq-3-1-f",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "3. מערכת אי-שוויונות › תרגול נוסף › שני תנאים",
       "href": "/topics/inequalities?ch=3.%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-3-1-f",
       "type": "מי מקיים את שניהם?",
@@ -3501,7 +3719,7 @@
     },
     {
       "id": "ineq-4-1-f",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "4. אי-שוויון ריבועי › תרגול נוסף › איזו תשובה תצא?",
       "href": "/topics/inequalities?ch=4.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-4-1-f",
       "type": "איזו צורה תהיה לתשובה?",
@@ -3514,7 +3732,7 @@
     },
     {
       "id": "pp-2-1-d",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "2. הזזות של פרבולה › תרגול נוסף › הרימו עד הנקודה",
       "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-1-d",
       "type": "הרימו עד הנקודה",
@@ -3528,7 +3746,7 @@
     },
     {
       "id": "cir-2-1-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "2. רדיאנים › תרגול נוסף › מחלקים את המעגל",
       "href": "/topics/circle?ch=2.%20%D7%A8%D7%93%D7%99%D7%90%D7%A0%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-2-1-e",
       "type": "מחלקים את המעגל",
@@ -3542,7 +3760,7 @@
     },
     {
       "id": "lf-8-1-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "8. ישר מ-m ונקודה › תרגול נוסף › צועדים אל הציר",
       "href": "/topics/linear-function?ch=8.%20%D7%99%D7%A9%D7%A8%20%D7%9E-m%20%D7%95%D7%A0%D7%A7%D7%95%D7%93%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-8-1-e",
       "type": "צועדים אל ציר y",
@@ -3556,7 +3774,7 @@
     },
     {
       "id": "pp-2-2-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "2. הזזות של פרבולה › תרגול נוסף › הזזה אופקית › לאן היא זזה?",
       "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-2-e",
       "type": "לאן היא זזה?",
@@ -3569,7 +3787,7 @@
     },
     {
       "id": "pp-4-1-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "4. קודקוד מגרף › תרגול נוסף › איזה ערך יש לה?",
       "href": "/topics/parabola-practice?ch=4.%20%D7%A7%D7%95%D7%93%D7%A7%D7%95%D7%93%20%D7%9E%D7%92%D7%A8%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-4-1-e",
       "type": "ערך קטן ביותר או גדול ביותר",
@@ -3582,7 +3800,7 @@
     },
     {
       "id": "lf-7-1-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "7. סידור וזיהוי › תרגול נוסף › ממיינים לפי שיפוע",
       "href": "/topics/linear-function?ch=7.%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%95%D7%96%D7%99%D7%94%D7%95%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-7-1-e",
       "type": "מיינו לפי שיפוע",
@@ -3595,7 +3813,7 @@
     },
     {
       "id": "lf-9-1-f",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "9. ישר מ-2 נקודות › תרגול נוסף › זוג אחר",
       "href": "/topics/linear-function?ch=9.%20%D7%99%D7%A9%D7%A8%20%D7%9E-2%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-9-1-f",
       "type": "אותו ישר, זוג אחר",
@@ -3608,7 +3826,7 @@
     },
     {
       "id": "ix-3-2-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "3. פרבולה–פרבולה › תרגול נוסף › אפס, אחת או שתיים",
       "href": "/topics/intersection?ch=3.%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-3-2-e",
       "type": "אפס, אחת או שתיים",
@@ -3621,7 +3839,7 @@
     },
     {
       "id": "lf-5-1-e",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "5. חישוב שיפוע › תרגול נוסף › מהקטן לגדול",
       "href": "/topics/linear-function?ch=5.%20%D7%97%D7%99%D7%A9%D7%95%D7%91%20%D7%A9%D7%99%D7%A4%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-5-1-e",
       "type": "מהשיפוע הקטן לגדול",
@@ -3634,7 +3852,7 @@
     },
     {
       "id": "ineq-2-2-d",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "2. ציר מספרים › תרגול נוסף › משפט על הציר",
       "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-2-d",
       "type": "שלוש שפות בבת אחת",
@@ -3648,7 +3866,7 @@
     },
     {
       "id": "ineq-1-1-d",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "tab": "1. אי-שוויון פשוט › תרגול נוסף › מתי הסימן מתהפך?",
       "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-d",
       "type": "למה הסימן מתהפך?",
@@ -3661,72 +3879,30 @@
       "ref": "src/topics/inequalities/FlipOrder.jsx, flip-order.js; src/components/line/"
     },
     {
-      "id": "lf-1-1-f",
+      "id": "pr-3-4-e",
       "date": "2026-12-22",
-      "tab": "1. קריאת נקודות › תרגול נוסף › לאן תגיע הנקודה?",
-      "href": "/topics/linear-function?ch=1.%20%D7%A7%D7%A8%D7%99%D7%90%D7%AA%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-1-1-f",
-      "type": "לאן תגיע הנקודה?",
-      "desc": "נקודת התחלה ושלוש תנועות. מקלידים לאן הנקודה מגיעה, ורק אז המסלול מצויר על הגרף. אחר כך אותן תנועות לאחור: מאיפה התחלנו.",
+      "tab": "3. פרמטרי › תרגול נוסף › ד. חילוק › מאזניים של שני צדדים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-4-e",
+      "type": "מאזניים של שני צדדים",
+      "desc": "בכל כף ביטוי אחר עם אותו בסיס, ומעריך אחד חסר. בוחרים אותו (1–12); המאזניים נעולים עד הבדיקה, ואז נוטים לפי ההפרש האמיתי.",
       "answer": [
-        "type-numbers"
+        "build"
       ],
       "level": "medium",
-      "ref": "src/topics/linear-function/WhereLands.jsx, where-lands.js; src/components/graph/"
+      "ref": "src/topics/powers-roots/TwoPans.jsx, two-pans.js, ExpBalance.jsx, exp-balance-core.js"
     },
     {
-      "id": "lf-2-1-f",
+      "id": "pr-3-6-d",
       "date": "2026-12-22",
-      "tab": "2. סימון נקודות › תרגול נוסף › סימנים אחרים",
-      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-f",
-      "type": "אותם מספרים, סימנים אחרים",
-      "desc": "נקודה אחת מסומנת, ומסמנים את שלוש הנקודות עם אותם מספרים וסימנים אחרים. הארבע מתחברות למלבן, ומקלידים את הרוחב והגובה שלו.",
+      "tab": "3. פרמטרי › תרגול נוסף › ו. חזקה שלילית › משקולות ובלונים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-6-d",
+      "type": "משקולות ובלונים",
+      "desc": "משקולת היא x ובלון הוא x⁻¹. מוסיפים משקולות או בלונים לכף השמאלית עד שהמעריך שווה לזה שבכף הימנית (כל שילוב נכון מתקבל); המאזניים נעולים עד הבדיקה.",
       "answer": [
-        "tap-figure",
-        "type-numbers"
+        "build"
       ],
       "level": "medium",
-      "ref": "src/topics/linear-function/OtherSigns.jsx, other-signs.js; src/components/graph/"
-    },
-    {
-      "id": "lf-2-1-c",
-      "date": "2026-12-22",
-      "tab": "2. סימון נקודות › תרגול נוסף › מצאו את הקודקוד החסר",
-      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-c",
-      "type": "השלימו למלבן",
-      "desc": "נתונים שלושה קודקודים של מלבן, או שני קודקודים נגדיים, ומסמנים את החסרים על הגרף. אחר כך מלבן אחר בלי ציור ועם מספרים גדולים: מקלידים את הקודקוד הרביעי.",
-      "answer": [
-        "tap-figure",
-        "type-numbers"
-      ],
-      "level": "medium",
-      "ref": "src/topics/linear-function/MissingCorner.jsx, missing-corner.js; src/components/graph/"
-    },
-    {
-      "id": "lf-2-1-b",
-      "date": "2026-12-22",
-      "tab": "2. סימון נקודות › תרגול נוסף › נקודה לפי תנאי",
-      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-b",
-      "type": "נקודה לפי תנאי",
-      "desc": "תנאי במילים על x ועל y, ומסמנים נקודה שמקיימת אותו. אחר כך נקודה אחרת עם תנאי נוסף. כל נקודה מתאימה מתקבלת.",
-      "answer": [
-        "tap-figure"
-      ],
-      "level": "medium",
-      "ref": "src/topics/linear-function/ByCondition.jsx, by-condition.js; src/components/graph/"
-    },
-    {
-      "id": "lf-2-1-e",
-      "date": "2026-12-22",
-      "tab": "2. סימון נקודות › תרגול נוסף › ציור בנקודות",
-      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-e",
-      "type": "ציור בנקודות",
-      "desc": "רשימה של 4 או 5 נקודות לפי הסדר. כל נקודה שמסמנים מתחברת בקו לקודמת עד שנסגרת צורה. אחר כך הרוחב והגובה של הציור, או לאן מגיעה נקודה כשהציור זז.",
-      "answer": [
-        "tap-figure",
-        "type-numbers"
-      ],
-      "level": "medium",
-      "ref": "src/topics/linear-function/PointDrawing.jsx, point-drawing.js; src/components/graph/"
+      "ref": "src/topics/powers-roots/WeightsBalloons.jsx, weights-balloons.js, ExpBalance.jsx, exp-balance-core.js"
     }
   ]
 }

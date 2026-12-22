@@ -30,6 +30,8 @@ export const PP_MORE = {
     // batch 4 (plan-parabola-practice-4.md)
     { id: 'pp-5-1-a', label: 'קודקוד שאינו שלם', Comp: lazyType(() => import('./types/HalfVertex.jsx')) },
     { id: 'pp-5-1-c', label: 'מצאו את b', Comp: lazyType(() => import('./types/FindB.jsx')) },
+    // batch T1 (plan-tapline.md): tap the wrong line
+    { id: 'pp-5-1-b', label: 'איפה הטעות?', Comp: lazyType(() => import('./types/VertexSlip.jsx')) },
   ],
   // batch 5 (plan-parabola-practice-5.md): chapters 6 and 8 get their row by their key alone
   'שרטוט חופשי': [

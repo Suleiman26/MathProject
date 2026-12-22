@@ -7,7 +7,7 @@
 
 /* tokens: tx = plain text ("(", "·", "="), v = a letter (italic), up = a fixed raised exponent, m = a fixed math piece
    (M syntax), slot = an empty place (k = its index, up = raised like an exponent, name = what it is, for screen
-   readers), root = a square root over tokens */
+   readers), root = a square root over tokens, cap = a short Hebrew caption next to the slots */
 export const T = {
   tx: (v) => ({ t: 'tx', v }),
   v: (v) => ({ t: 'v', v }),
@@ -15,6 +15,7 @@ export const T = {
   m: (s) => ({ t: 'm', s }),
   slot: (k, up, name) => ({ t: 'slot', k, up: !!up, name }),
   root: (b) => ({ t: 'root', b }),
+  cap: (v) => ({ t: 'cap', v }),
 };
 
 /** how many slots the tokens hold (slot k counts as k + 1, so the indices must be 0 … n−1) */
