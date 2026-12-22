@@ -34,6 +34,8 @@
   }
   /* four lengths, two in a row */
   html[data-page="triangles"] #root .tr-np .gk-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-page="triangles"] #root .tr-np .gk-go.has-show { grid-template-columns: minmax(0, 1fr) auto; }
+  html[data-page="triangles"] #root .tr-np .gk-show { padding-inline: 12px; white-space: nowrap; }
   html[data-page="triangles"] #root .tr-np .gk-opt { font-size: 1.12rem; font-weight: 700; }
   html[data-page="triangles"] #root .tr-np .srn-numwrap + .srn-numwrap { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line, #e7e5e0); }
   /* the count beside the title on one line on every phone, so nothing moves when an exercise is solved */
