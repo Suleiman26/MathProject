@@ -43,15 +43,15 @@ export function msg1(it, v) {
   if (v === 2 * r) return `${V(v)} הוא הקוטר, וההיקף גדול ממנו פי [[3]] ועוד קצת`;
   if (v === r) return `${V(v)} הוא הרדיוס. כמה רדיוסים יש בהיקף?`;
   if (v === 6 * r) return `${V(v)} הם בדיוק שלושה קטרים, וההיקף הוא שלושה קטרים ועוד קצת`;
-  if (Math.abs(v - 3.14 * r * r) < 0.5 && Math.abs(r - 2) > 0.1) return 'זה שייך לשטח. בהיקף אין ריבוע';
-  if (Math.abs(v - 3.14 * r) < 0.5) return `ב-${V(v)} הגלגל עשה רק בערך חצי סיבוב`;
+  if (it.kind !== 'HALF' && Math.abs(v - 3.14 * r) < 0.5) return `ב-${V(v)} הגלגל עשה רק בערך חצי סיבוב`;   // on a HALF card this is the answer of step 2
+  if (r !== 1 && Math.abs(v - 3.14 * r * r) < 0.5 && Math.abs(r - 2) > 0.1) return 'זה שייך לשטח. בהיקף אין ריבוע';
   return v < it.one.at ? `ב-${V(v)} הגלגל עוד לא סיים סיבוב שלם` : `לפני ${V(v)} הגלגל כבר סיים סיבוב שלם`;
 }
 export function msg2(it, v) {
   const one = Math.abs(v - it.one.at) < 0.5;
   if (it.kind === 'HALF') return one ? `ב-${V(v)} הגלגל כבר עשה סיבוב שלם` : v < it.two.at ? `ב-${V(v)} הגלגל עוד לא השלים חצי סיבוב` : `ב-${V(v)} הגלגל עשה יותר מחצי סיבוב`;
   if (it.kind === 'TWO') return one ? `ב-${V(v)} הגלגל סיים רק סיבוב אחד` : v < it.two.at ? `ב-${V(v)} הגלגל עוד לא סיים שני סיבובים` : `לפני ${V(v)} הגלגל כבר סיים שני סיבובים`;
-  if (one) return `${V(v)} מתאים לגלגל הקטן. כשהרדיוס גדול פי [[2]], גם ההיקף גדול פי [[2]]`;
+  if (one) return `${V(v)} מתאים לגלגל הקטן. ההיקף של הגלגל הגדול ארוך יותר`;
   return v < it.two.at ? `ב-${V(v)} הגלגל הגדול עוד לא סיים סיבוב` : `לפני ${V(v)} הגלגל הגדול כבר סיים סיבוב`;
 }
 const check = (g, msg) => (val) => { const v = val.ends[0].v; return right(g, v) ? { ok: true } : { msg: msg(v), mark: { x: v } }; };

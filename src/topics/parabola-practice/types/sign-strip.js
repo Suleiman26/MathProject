@@ -70,7 +70,7 @@ const LINE = { min: MIN, max: MAX, dots: 'full', name: 'ציר המספרים ש
 export const spec1 = (it) => ({ ...LINE, label: TEXT.labels[0], ask: TEXT.ask1, ends: 2, parts: 'none', nudge: true, answer: points(...it.roots), check: (v) => check1(it, v), solved: `${it.roots.length === 1 ? 'השורש' : 'השורשים'}: ${where(it)}` });
 export const spec2 = (it) => ({
   ...LINE, label: TEXT.labels[1], ask: TEXT.ask2, ends: it.roots.length, parts: 'sign', given: it.roots, answer: { ...points(...it.roots), sg: it.signs }, check: (v) => check2(it, v),
-  solved: it.roots.length === 1 ? (it.a > 0 ? 'משני הצדדים פלוס' : 'משני הצדדים מינוס') : it.a > 0 ? 'פלוס בחוץ, מינוס בין השורשים' : 'מינוס בחוץ, פלוס בין השורשים',
+  solved: it.roots.length === 1 ? (it.a > 0 ? 'משני הצדדים חיובי' : 'משני הצדדים שלילי') : it.a > 0 ? 'חיובי בחוץ, שלילי בין השורשים' : 'שלילי בחוץ, חיובי בין השורשים',
 });
 /** his graph with his green (above) and red (below) ranges */
 export function graph(it) {

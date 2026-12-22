@@ -25,7 +25,7 @@ test('every place of the flag: true messages', () => {
     for (let v = MIN; v <= MAX; v += 0.5) {
       const r = p.check(points(v)); assert.equal(!!r.ok, right(g, v)); if (r.ok) continue; const m = said(r.msg); seen.add(m);
       if (/עוד לא|רק סיבוב אחד|רק בערך חצי/.test(m)) assert.ok(v < g.at, m); if (/כבר סיים/.test(m)) assert.ok(v > g.at, m);
-      if (/הוא הקוטר/.test(m)) assert.equal(v, 2 * it.r); if (/הוא הרדיוס/.test(m)) assert.equal(v, it.r); if (/שלושה קטרים/.test(m)) assert.equal(v, 6 * it.r);
+      if (/רק בערך חצי/.test(m)) assert.notEqual(it.kind, 'HALF'); if (/הוא הקוטר/.test(m)) assert.equal(v, 2 * it.r); if (/הוא הרדיוס/.test(m)) assert.equal(v, it.r); if (/שלושה קטרים/.test(m)) assert.equal(v, 6 * it.r);
       if (/לשטח/.test(m)) assert.ok(Math.abs(v - 3.14 * it.r ** 2) < 0.5); if (/כבר עשה סיבוב שלם/.test(m)) assert.ok(Math.abs(v - it.one.at) < 0.5);
       if (/יותר מחצי/.test(m)) assert.ok(v > it.two.at);
     }

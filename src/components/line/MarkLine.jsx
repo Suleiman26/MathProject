@@ -19,16 +19,18 @@ export const scaleOf = (c, x0 = c.x0 ?? X0, x1 = c.x1 ?? X1) => ({ toX: (v) => x
 const wide = (v) => sayNum(v).length * 7.2;
 
 /** the axis, a tick on every whole number, as many numbers as fit; `hot` numbers always stand, in colour */
-export function Axis({ c, s, y, hot = [], x0 = c.x0 ?? X0, x1 = c.x1 ?? X1 }) {
+/** clear = [left, right]: a type's own sign stands there, the numbers it would touch are left out */
+export function Axis({ c, s, y, hot = [], x0 = c.x0 ?? X0, x1 = c.x1 ?? X1, clear }) {
   const vs = Array.from({ length: Math.round(c.max - c.min) + 1 }, (_, i) => c.min + i);
   const unit = s.toX(1) - s.toX(0), every = unit > 19 ? 1 : 2;
   const near = (v) => hot.some((h) => h !== v && Math.abs(s.toX(h) - s.toX(v)) < (wide(h) + wide(v)) / 2 + 5);
+  const off = (v) => clear && s.toX(v) + wide(v) / 2 + 3 > clear[0] && s.toX(v) - wide(v) / 2 - 3 < clear[1];
   return (
     <g className="qln-axis">
       <line x1={c.shut ? x0 : x0 - 16} y1={y} x2={c.shut ? x1 : x1 + 16} y2={y} />
       {!c.shut && <path d={`M${x1 + 11} ${y - 5}L${x1 + 17} ${y}L${x1 + 11} ${y + 5}`} />}
       {vs.map((v) => <line key={v} className="qln-tick" x1={s.toX(v)} y1={y - 4} x2={s.toX(v)} y2={y + 4} />)}
-      {vs.filter((v) => v % every === 0 && !hot.includes(v) && !near(v)).map((v) => <text key={`t${v}`} x={s.toX(v)} y={y + 21}>{sayNum(v)}</text>)}
+      {vs.filter((v) => v % every === 0 && !hot.includes(v) && !near(v) && !off(v)).map((v) => <text key={`t${v}`} x={s.toX(v)} y={y + 21}>{sayNum(v)}</text>)}
       {hot.map((v) => <text key={`h${v}`} className="is-hot" x={s.toX(v)} y={y + 21}>{sayNum(v)}</text>)}
     </g>
   );

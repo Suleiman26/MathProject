@@ -43,6 +43,7 @@ test('step 2: every number', () => {
   }
 });
 test('shares and shortcuts', () => {
-  near(share(all, (it) => it.out), 0.5, 0.02, 'OUT'); near(share(all, (it) => it.kind === 'BIRD'), 0.25, 0.02, 'BIRD'); fresh(all); assert.equal(all[0].text, 'y = x^2 - 6x + 5');
-  const dist = share(all, (it) => it.long === it.q - it.p); console.log(`  pp-10-1-f: ${list.length} cards ${JSON.stringify(Object.fromEntries(Object.entries(PAIRS).map(([k, v]) => [k, v.length])))}; "always the distance between the zeros" ${pct(dist)}`); assert.ok(dist < 0.55); lint(TEXT.lesson.IN); lint(TEXT.lesson.OUT);
+  near(share(all, (it) => it.out), 3 / 7, 0.02, 'OUT'); near(share(all, (it) => it.kind === 'BIRD'), 1 / 7, 0.02, 'BIRD'); fresh(all); assert.equal(all[0].text, 'y = x^2 - 6x + 5');
+  const dist = share(all, (it) => it.long === it.q - it.p); console.log(`  pp-10-1-f: ${list.length} cards ${JSON.stringify(Object.fromEntries(Object.entries(PAIRS).map(([k, v]) => [k, v.length])))}; "always the distance between the zeros" ${pct(dist)}`); assert.ok(dist < 0.6);
+  const story = share(all, (it) => it.out === (it.story === 'LAB')); console.log(`  pp-10-1-f: by the story alone ${pct(story)}`); assert.ok(story < 0.6); lint(TEXT.lesson.IN); lint(TEXT.lesson.OUT);
 });

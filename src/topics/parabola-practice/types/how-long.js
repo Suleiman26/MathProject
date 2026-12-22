@@ -1,10 +1,11 @@
 /* "כמה זמן?" (qtypes pp-10-1-f "כמה זמן מתחת למים?"), chapter "10. חיוביות/שליליות" (plan-numline.md NL2 + Fable review).
    A story in which y < 0 means below the water / below 0°. Step 1: the two moments with y = 0 and the coloured times with y < 0, on a
    time axis. Step 2: how long together. The time axis is fixed for each story (10 seconds, 12 hours): never "roots + something".
-     IN  (50%)  y = x^2 − 6x + 5: below 0 between the roots. BIRD (a kingfisher, 2–4 seconds) or LAB (3–7 hours).
-     OUT (50%)  y = −x^2 + …, LAB: below 0 at the start AND at the end, so "the time between the roots" is the time above 0.
+     IN  (57%)  y = x^2 − 6x + 5: below 0 between the roots. BIRD (a kingfisher, 2–4 seconds) or LAB (3–7 hours).
+     OUT (43%)  y = −x^2 + …, LAB: below 0 at the start AND at the end, so "the time between the roots" is the time above 0.
    Changed from the plan: LAB = a substance in a lab instead of "a cold night": over 12 hours such a formula gives −20° or 30°, which
    no night has. The two LAB kinds have the same sentence: only the formula tells them apart.
+   Bag BIRD 1 : LAB 3 : OUT 3: inside the lab story both kinds are equal, so the story does not tell the answer.
    First card: his y = x^2 − 6x + 5. Pure logic, no React. Tests: ./how-long.test.mjs */
 import { fq, pick, readRows } from './pp-kit.js';
 import { bag, deckOf } from '../../equations-advanced/more-kit.js';
@@ -36,7 +37,7 @@ export const FIRST = build('first', 'BIRD', 1, 5);
 /** the first card is his own numbers; it does not come back */
 export function makeDeck(r = Math.random) {
   const again = (q, kind, key) => { let it = make(q, kind, key); while (it.sig === FIRST.sig) it = make(q, kind, key); return it; };
-  const deck = deckOf(r, bag(r, ['BIRD', 'LAB', 'OUT'], [1, 1, 2]), again, 't');
+  const deck = deckOf(r, bag(r, ['BIRD', 'LAB', 'OUT'], [1, 3, 3]), again, 't');
   let n = 0;
   return () => { n += 1; return n === 1 ? FIRST : deck(); };
 }
@@ -46,7 +47,7 @@ export function when(it, x) {
   const s = STORY[it.story];
   return x === 0 ? 'בהתחלה' : x === 1 ? `אחרי ${s.one}` : `אחרי [[${num(x)}]] ${s.many}`;
 }
-const metres = (v) => (v === 1 ? 'מטר אחד' : `[[${num(v)}]] מטרים`);
+const metres = (v) => (v === 1 ? 'מטר אחד' : v === -1 ? '[[-1]] מטר' : `[[${num(v)}]] מטרים`);
 export const value = (it, x) => (it.story === 'BIRD' ? `הגובה הוא ${metres(at(it, x))}` : `הטמפרטורה היא [[${num(at(it, x))}°]]`);
 /** a time on which the drawing and the truth disagree: first a coloured one that is not below 0, then one left out (whole numbers),
     then a point of the student that is no root, then a half */
@@ -85,7 +86,7 @@ export function msg2(it, v) {
     return 'חברו את האורך של שני החלקים הצבועים';
   }
   const first = it.p === 1 ? (bird ? 'בשנייה הראשונה' : 'בשעה הראשונה') : `ב-[[${it.p}]] ה${s.many} הראשונות`;
-  if (same(v, it.q)) return bird ? `[[${it.q}]] הוא רגע היציאה מהמים. ${first} הוא עוד לא במים` : `[[${it.q}]] הוא רגע הסיום. ${first} הטמפרטורה עוד מעל [[0°]]`;
+  if (same(v, it.q)) return bird ? `[[${it.q}]] הוא רגע היציאה מהמים. ${first} הוא עוד לא במים` : `[[${it.q}]] הוא הרגע שבו הטמפרטורה חוזרת ל-[[0°]], אבל ${first} היא עוד מעל [[0°]]`;
   if (same(v, it.p)) return bird ? `[[${it.p}]] הוא רגע הכניסה למים` : `[[${it.p}]] הוא הרגע שבו הטמפרטורה יורדת ל-[[0°]]`;
   if (same(v, T(it) - d)) return bird ? 'זה הזמן שבו השלדג מעל המים' : 'זה הזמן שבו הטמפרטורה מעל [[0°]]';
   if (same(v, d + 1)) return 'ספרו את הצעדים בין שתי הנקודות, לא את המספרים';
