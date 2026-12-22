@@ -16,13 +16,21 @@ export const QD_MORE = {
   'מהו מרובע': [
     { id: 'qd-0-1-g', label: 'מרובע משני משולשים', Comp: lazyType(() => import('./types/TwoTriangles.jsx')) },
   ],
-  'ריבוע': [],
-  'מלבן': [],
+  'ריבוע': [
+    { id: 'qd-1-3-g', label: 'מהיקף לשטח ובחזרה', Comp: lazyType(() => import('./types/PerimeterArea.jsx')) },
+    { id: 'qd-1-2-b', label: 'ריבועים בשורה', Comp: lazyType(() => import('./types/SquaresRow.jsx')) },
+  ],
+  'מלבן': [
+    { id: 'qd-2-2-b', label: 'אותו שטח, היקף אחר', Comp: lazyType(() => import('./types/SameArea.jsx')) },
+  ],
   'מעוין': [
     { id: 'qd-3-1-c', label: 'המשולש שבתוך המעוין', Comp: lazyType(() => import('./types/RhombInside.jsx')) },
+    { id: 'qd-3-2-a', label: 'שטח בשתי דרכים', Comp: lazyType(() => import('./types/TwoWays.jsx')) },
   ],
   'מקבילית': [
     { id: 'qd-4-1-g', label: 'מהמשך הצלע', Comp: lazyType(() => import('./types/PastSide.jsx')) },
+    { id: 'qd-4-3-a', label: 'צלע מתוך ההיקף', Comp: lazyType(() => import('./types/OtherSide.jsx')) },
+    { id: 'qd-4-2-a', label: 'שני גבהים', Comp: lazyType(() => import('./types/TwoHeights.jsx')) },
   ],
   'טרפז': [
     { id: 'qd-5-1-a', label: 'רק שתי זוויות', Comp: lazyType(() => import('./types/TwoAngles.jsx')) },
