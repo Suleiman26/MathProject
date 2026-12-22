@@ -5,7 +5,7 @@ import { seeded } from '../../equations-advanced/more-kit.js';
 import { layout, snugH, toScreen } from '../../../components/geo/geo-core.js';
 import { angle, about, deckRules, distinct, figOk, len, lint, nums, passes, places, printed, refused, sample, share } from './tri-testkit.mjs';
 import { points } from './three-segments.js';
-import { KINDS, NAMES } from './cev.js';
+import { KINDS, NAMES, inside } from './cev.js';
 import * as OG from './one-gives-three.js';
 import * as NM from './name-to-mark.js';
 import * as NN from './name-to-number.js';
@@ -39,6 +39,8 @@ function trueFig(fig, given = {}) {
   const L = fig.sides.filter((s) => s.value ?? s.ask).map((s) => [(s.a[0] === '_' ? Math.hypot(...[0, 1].map((i) => fig.points[s.a][i] - fig.points[s.b][i])) : len(fig, s.a + s.b)) / Number(s.value ?? s.ask), s]);
   if (!given.free) L.forEach(([q]) => near(q, L[0][0], 1e-6));
 }
+/** no angle's number stands outside its triangle */
+const figIn = (fig, o) => { const L = figOk(fig, o); assert.ok(inside(L, fig), JSON.stringify(fig.points)); return L; };
 const lintAll = (o, max) => o.forEach((x) => lint(x, max));
 const byKey = (o) => Object.fromEntries(o.map((x) => [x.key, x.text]));
 /** how often a rule that sees only the options picks the right one */
@@ -49,7 +51,7 @@ const wrongs = [0, -3, 1, 2.5, 7, 45, 90, 100, 179, 180, 400];
 test('tri-3-7-a: one property gives three', () => {
   const cards = sample(OG.makeDeck, seeded(1), 700); const n = deckRules(cards, 650, (c) => c.kind);
   for (const { one, two } of cards) {
-    const [v, b, c, f] = one.l; figOk(one.fig); trueFig(one.fig); assert.deepEqual(measured(one.fig, one.l).sort(), ['alt', 'bis', 'med']);
+    const [v, b, c, f] = one.l; figIn(one.fig); trueFig(one.fig); assert.deepEqual(measured(one.fig, one.l).sort(), ['alt', 'bis', 'med']);
     lint(one.text); const [BC, apex] = nums(one.text); near(angle(one.fig, v, b, c), apex); assert.ok(one.text.endsWith(OG.ISO_NAME[one.given]));
     assert.ok(!one.parts.some((p) => p.k === one.given));
     for (const p of one.parts) {
@@ -57,7 +59,7 @@ test('tri-3-7-a: one property gives three', () => {
       const L = layout(one.fig, { H: snugH(one.fig) }); assert.ok(L.texts.some((t) => t.for === p.id), p.id);
       for (const x of [...wrongs, apex, BC, 2 * BC, one.base]) if (x !== p.answer) { const m = p.msg(x, []); lint(m); if (p.answer !== 90) assert.ok(!nums(m).includes(p.answer) || p.answer === x, `says the answer: ${m}`); }
     }
-    const k = OG.ISO_NAME; figOk(two.fig); trueFig(two.fig); lintAll([two.text, two.ask, two.why, ...two.opts.map((o) => o.text), ...two.opts.filter((o) => o.key !== two.right).map((o) => two.wrong(o.key))]);
+    const k = OG.ISO_NAME; figIn(two.fig); trueFig(two.fig); lintAll([two.text, two.ask, two.why, ...two.opts.map((o) => o.text), ...two.opts.filter((o) => o.key !== two.right).map((o) => two.wrong(o.key))]);
     assert.notEqual(two.l[0], one.l[0]); const is = measured(two.fig, two.l); assert.ok(k);
     if (two.iso) { assert.equal(is.length, 3); assert.equal(two.right, OG.ALL); } else { assert.deepEqual(is, [two.given]); assert.equal(two.right, two.given); assert.ok(two.text.includes(NAMES[two.given])); clearFoot(two.fig, two.l, two.given, PX[two.given]); }
     // each option says what it says in the drawing
@@ -70,7 +72,7 @@ test('tri-3-7-a: one property gives three', () => {
 test('tri-3-7-g: name to equality and back', () => {
   const cards = sample(NM.makeDeck, seeded(2), 3000); const n = deckRules(cards, 150);
   for (const { one, two } of cards) for (const s of [one, two]) {
-    figOk(s.fig); trueFig(s.fig); lintAll([s.title, s.sub, s.ask, s.why, ...s.opts.map((o) => o.text), ...s.opts.filter((o) => o.key !== s.right).map((o) => s.wrong(o.key))]);
+    figIn(s.fig); trueFig(s.fig); lintAll([s.title, s.sub, s.ask, s.why, ...s.opts.map((o) => o.text), ...s.opts.filter((o) => o.key !== s.right).map((o) => s.wrong(o.key))]);
     const is = measured(s.fig, s.l); assert.deepEqual(is, s.k === NM.NONE ? [] : [s.k]); if (s.k !== NM.NONE) clearFoot(s.fig, s.l, s.k, PX[s.k]);
   }
   for (const { one, two } of cards) {
@@ -87,7 +89,7 @@ test('tri-3-7-h: the name gives a number', () => {
   const cards = sample(NN.makeDeck, seeded(3), 300); const n = deckRules(cards, 280); assert.equal(cards[0].kind, 'med-bis-alt');
   const used = {};
   for (const c of cards) { assert.equal(new Set(c.parts.map((p) => p.l[0])).size, 3); for (const p of c.parts) {
-    figOk(p.fig, { shown: [] }); trueFig(p.fig); assert.deepEqual(measured(p.fig, p.l), [p.kind]); clearFoot(p.fig, p.l, p.kind, PX[p.kind]);
+    figIn(p.fig, { shown: [] }); trueFig(p.fig); assert.deepEqual(measured(p.fig, p.l), [p.kind]); clearFoot(p.fig, p.l, p.kind, PX[p.kind]);
     lintAll([p.text, p.ask, p.solved], 32); assert.ok(p.kind === 'bis' ? p.text.includes('חוצה') : p.text.includes(NAMES[p.kind]));
     const g = nums(p.text).filter((x) => x === p.given); assert.ok(g.length); assert.equal(p.ans, p.kind === 'alt' ? 90 - p.given : p.given / 2);
     (used[p.kind] = used[p.kind] || new Set()).add(p.ans);
@@ -101,7 +103,7 @@ test('tri-3-9-c: a bisector that is not an altitude', () => {
   const cards = sample(BA.makeDeck, seeded(4), 3000); const n = deckRules(cards, 120, (c) => c.kind), drawn = new Set();
   for (const c of cards) {
     const seenFig = drawn.has(c.sig); drawn.add(c.sig); trueFig(c.fig);
-    if (!seenFig) { const t = figOk(c.fig, { shown: c.kind === 'iso' ? [c.l[0] + c.l[1], c.l[0] + c.l[2]] : [] }).texts.filter((x) => Object.values(c.id).includes(x.for) || ['gb', 'gc'].includes(x.for)); t.forEach((p, i) => t.forEach((q, j) => assert.ok(j <= i || Math.hypot(p.x - q.x, p.y - q.y) >= (Object.values(c.id).includes(p.for) && Object.values(c.id).includes(q.for) ? 29.9 : 26.9), `${c.sig}: two texts in one place`))); } lintAll([c.text, c.two.ask, c.two.why, c.two.wrong]); const [B, C] = nums(c.text), A = 180 - B - C, D = 180 - B - A / 2;
+    if (!seenFig) { const t = figIn(c.fig, { shown: c.kind === 'iso' ? [c.l[0] + c.l[1], c.l[0] + c.l[2]] : [] }).texts.filter((x) => Object.values(c.id).includes(x.for) || ['gb', 'gc'].includes(x.for)); t.forEach((p, i) => t.forEach((q, j) => assert.ok(j <= i || Math.hypot(p.x - q.x, p.y - q.y) >= (Object.values(c.id).includes(p.for) && Object.values(c.id).includes(q.for) ? 29.9 : 26.9), `${c.sig}: two texts in one place`))); } lintAll([c.text, c.two.ask, c.two.why, c.two.wrong]); const [B, C] = nums(c.text), A = 180 - B - C, D = 180 - B - A / 2;
     assert.deepEqual(c.parts.map((p) => p.answer), [A, A / 2, D]); const is = measured(c.fig, c.l); assert.equal(c.two.right, is.includes('alt') ? 'yes' : 'no'); assert.ok(is.includes('bis')); assert.ok(!c.fig.angles.some((a) => a.right || a.arcs === 2));
     if (c.kind === 'sc') { assert.ok(Math.abs(D - 90) >= 7); if (!seenFig) clearFoot(c.fig, c.l, 'bis', PX.bis); }
     if (cards.indexOf(c) >= 120) continue;                            // every message, with every set of parts already found
@@ -113,7 +115,7 @@ test('tri-3-9-c: a bisector that is not an altitude', () => {
 test('tri-3-10-g: perimeter from half the base', () => {
   const cards = sample(HB.makeDeck, seeded(5), 3000); const n = deckRules(cards, 90, (c) => c.kind);
   for (const c of cards) {
-    figOk(c.fig, { shown: ['AB', 'AC', 'BC'] }); trueFig(c.fig); assert.equal(measured(c.fig, c.l).length, 3); lintAll([c.text, c.solved1, ...c.solved2], 24);
+    figIn(c.fig, { shown: ['AB', 'AC', 'BC'] }); trueFig(c.fig); assert.equal(measured(c.fig, c.l).length, 3); lintAll([c.text, c.solved1, ...c.solved2], 24);
     const [h, z] = nums(c.text), L = c.kind === 'per' ? z : (z - 2 * h) / 2; assert.equal(c.base, 2 * h); assert.equal(c.L, L); assert.equal(c.P, 2 * L + 2 * h); assert.ok(L > h);
     const [a1, a2] = [2 * h, c.kind === 'per' ? c.P : L]; assert.ok(passes(c.check1([String(a1)]))); assert.ok(passes(c.check2([String(a2)])));
     const W = [...wrongs, h, h / 2, 2 * L, L, L + h, L + 2 * h, 2 * L + h, c.P, c.P / 2, c.P - h, (c.P - h) / 2, c.P + 4];
@@ -124,7 +126,7 @@ test('tri-3-10-g: perimeter from half the base', () => {
 test('tri-3-10-h: the area from two halves', () => {
   const cards = sample(TH.makeDeck, seeded(6), 3000); const n = deckRules(cards, 150, (c) => c.kind);
   for (const c of cards) {
-    figOk(c.fig, { shown: ['AB', 'AC', 'BC'] }); trueFig(c.fig); lintAll([c.text, ...c.steps.flatMap((s) => s.solved)], 26); const [p, q] = nums(c.text);
+    figIn(c.fig, { shown: ['AB', 'AC', 'BC'] }); trueFig(c.fig); lintAll([c.text, ...c.steps.flatMap((s) => s.solved)], 26); const [p, q] = nums(c.text);
     const want = { len: [(p * q) / 2, p * q], whole: [2 * q, (2 * q) / p], half: [q / 2, q / p] }[c.kind]; const got = c.steps.map((s) => s.rows[0].name);
     assert.ok(got[0].includes(c.kind === 'whole' ? c.name : c.tri));
     c.steps.forEach((s, i) => { assert.ok(Number.isInteger(want[i])); assert.ok(passes(s.check([String(want[i])]))); for (const x of [...wrongs, c.B, c.H, c.S, c.W, 2 * c.W, c.B * 2, c.H * 2, c.B / 2, c.H / 2, c.B + c.H]) if (x !== want[i]) for (const m of refused(s.check([String(x)]))) assert.ok(!nums(m).includes(want[i]) || x === want[i], `${m} | ${want[i]}`); });

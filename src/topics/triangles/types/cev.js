@@ -48,6 +48,12 @@ export function markOf(kind, [v, b, c, f], ticks = 1) {
   return { angles: [{ id: aid(b, v, f), v, a: b, b: f, arcs: 2 }, { id: aid(f, v, c), v, a: f, b: c, arcs: 2 }] };
 }
 
+/** every angle's number stands inside the triangle: outside, beside a side, it would read as the side's length */
+export function inside(L, fig) {
+  const T = fig.polys[0].pts.map((n) => L.pts[n]), side = (p, a, b) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]), ids = new Set(fig.angles.map((a) => a.id));
+  return L.texts.filter((x) => ids.has(x.for)).every((x) => { const s = [0, 1, 2].map((i) => Math.sign(side([x.x, x.y], T[i], T[(i + 1) % 3]))); return s[0] === s[1] && s[1] === s[2]; });
+}
+
 /* ── scalene ── */
 export const TURNS = [0, 0, 180, 20, 340, 160, 200];
 /** the points of the scalene triangle with whole angles B, C, turned; the foot is that of `kind` */
@@ -73,7 +79,7 @@ export function pickScalene(r, kind, letters, make, also = () => true, ok = () =
     const fig = make(tri, P), H = snugH(fig);
     if (!apart(tri, kind, fig, H) || honestyIssues(fig).length) continue;
     const L = layout(fig, { H });
-    if (L.errors.length || !ok(L)) continue;
+    if (L.errors.length || !inside(L, fig) || !ok(L)) continue;
     return { tri, fig };
   }
   throw new Error(`no scalene triangle for ${kind}`);
@@ -91,6 +97,6 @@ export function honestRatio(ratio) {
   return base >= 37 && base <= 70.5 && (apex < 84 || apex > 96) && Math.abs(1 - q) / Math.max(1, q) >= 0.08;
 }
 /** a drawing whose texts all have a place at the height the page draws it */
-export const clean = (fig) => !honestyIssues(fig).length && !layout(fig, { H: snugH(fig) }).errors.length;
+export const clean = (fig) => { if (honestyIssues(fig).length) return false; const L = layout(fig, { H: snugH(fig) }); return !L.errors.length && inside(L, fig); };
 export const POSITIVE = 'אורך ושטח הם מספרים גדולים מ-[[0]]';
 export const eq = (a, b) => Math.abs(a - b) < 1e-6;
