@@ -24,7 +24,8 @@ export function figOf([r, p, q, f], [a, b], turn, numbers) {
   const c = Math.hypot(a, b), k = (a * a) / c, h = (a * b) / c, V = (x, y, v) => ({ a: x, b: y, value: String(v) });
   return {
     points: turned({ [p]: [0, 0], [q]: [c, 0], [r]: [k, h], [f]: [k, 0] }, turn),
-    polys: [{ id: 't', pts: [r, p, q] }], segs: [{ a: r, b: f, kind: 'helper' }],
+    // lines, not a polygon: the ✓ of the height stays beside it, inside the triangle
+    segs: [...[[r, p], [r, q], [p, q]].map(([x, y]) => ({ a: x, b: y, kind: 'main' })), { a: r, b: f, kind: 'helper' }],
     sides: numbers ? [V(r, p, a), V(r, q, b), V(p, q, c), V(r, f, tenth(h))] : [],
     angles: [{ v: r, a: p, b: q, right: true }, { v: f, a: r, b: q, right: true }],
   };
@@ -50,7 +51,7 @@ export function makeCard(rnd, kind, key) {
     return `[[${x}]] ו-[[${y}]] לא מאונכים זה לזה, ולכן אף אחד מהם לא גובה לשני`;
   };
   const mS = (v) => (v > 0 && [a * h, b * h].some((x) => eq(v, x) || eq(v, x / 2)) ? `[[${eq(v, a * h) || eq(v, a * h / 2) ? a : b}]] ו-[[${h}]] הם אורכים של קטעים לא מאונכים` : areaMsg(v, [a, b, c]));
-  const areaOf = [`לפי הניצבים: [[{${a} * ${b}|2} = ${S}]] ${CM2}`, `לפי היתר והגובה שלו: [[{${c} * ${h}|2} = ${S}]] ${CM2}`];
+  const areaOf = [`לפי הניצבים: [[{${a} * ${b}|2} = ${S}]] ${CM2}`, `לפי היתר: [[{${c} * ${h}|2} = ${S}]] ${CM2}`];
   return {
     key, kind, l, legs, c, alt: h, S, turn, h: H, pairs: [legsPair, hypPair],
     fig: figOf(l, legs, turn), numbered: figOf(l, legs, turn, true), targets: byName([AB, AC, BC, AD].map((s) => target(s))),

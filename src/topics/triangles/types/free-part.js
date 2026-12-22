@@ -64,11 +64,11 @@ export function makeCard(r, kind, key) {
   const more = { kite: ['a012', 'a032'], para: ['a012', 'a230'], bow: ['a041', 'a243', 'a142', 'a340'], over: ['a102'] }[C.fig];
   for (let t = 0; t < 80 && !h; t++) {
     shape = pick(r, pick(r, HALVES[C.fig])); turn = pick(r, TURNS); F = FIGS[C.fig](shape);
-    const angs = [...new Set([...gParts.filter((s) => s[0] === 'a'), ...more])].map((s) => { const g = C.given.findIndex((x) => x.includes(s)), { a, v } = bare(s); return { id: id(s), v, a: a[0], b: a[1], ...(g >= 0 ? { arcs: g + 1 } : {}) }; });
+    const angs = [...new Set([...gParts.filter((s) => s[0] === 'a'), ...more])].map((s) => { const g = C.given.findIndex((x) => x.includes(s)), { a, v } = bare(s); return { id: id(s), v, a: a[0], b: a[1], ...(g >= 0 ? { arcs: g + 1 } : { wide: true }) }; });
     fig = {
       points: turned(Object.fromEntries(F.pts.map((p, i) => [l[i], p])), turn),
-      polys: C.fig === 'kite' || C.fig === 'para' ? [{ id: 'q', pts: [0, 1, 2, 3].map((i) => l[i]) }] : [], body: false,
-      segs: (C.fig === 'kite' || C.fig === 'para' ? ['02'] : F.lines).map((s) => ({ a: l[+s[0]], b: l[+s[1]], kind: 'main' })),
+      // lines, not polygons: a ✓ stays beside its line, also inside the figure
+      segs: F.lines.map((s) => ({ a: l[+s[0]], b: l[+s[1]], kind: 'main' })),
       // the overlapping figure: the given sides lie on one another, so they are written, not marked
       sides: C.fig === 'over' ? [] : C.given.flatMap((g, i) => g.filter((s) => s[0] === 's').map((s) => ({ a: l[+s[1]], b: l[+s[2]], ticks: i + 1 }))),
       angles: angs,

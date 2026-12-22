@@ -6,10 +6,15 @@
   html[data-page="triangles"] #root .tb3-given { display: grid; gap: 2px; margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface-2, #f7f6f3); font-weight: 600; line-height: 1.6; }
   html[data-page="triangles"] #root .tb3-given p { margin: 0; }
   html[data-page="triangles"] #root .tb3-figure { margin-top: 14px; }
-  html[data-page="triangles"] #root .tb3-ask { margin: 0 0 6px; font-weight: 600; line-height: 1.5; text-align: center; }
+  html[data-page="triangles"] #root .tb3-ask { margin: 0 0 6px; font-weight: 600; line-height: 1.5; text-align: center; text-wrap: balance; }
   /* what the step starts from (the coloured triangle, the side or the angle in focus) is easy to see, in the kit's own colour */
-  html[data-page="triangles"] #root .tb3 .gk-hd-halo.is-focus { stroke-opacity: 1; }
+  html[data-page="triangles"] #root .tb3 .gk-halo { stroke-opacity: .36; }
   html[data-page="triangles"] #root .tb3-roles .gk-region.is-focus { fill: var(--a-100); }
+  /* a tappable angle without a mark of its own (geo-core `wide`, r 30+): its big arc shows only while it is chosen, right or wrong, never
+     beside others at the end (equal arcs would say "equal angles") */
+  html[data-page="triangles"] #root .tb3 .gk-arc.is-plain[d*="A3"] { display: none; }
+  /* the tiling: the 12 sides to tap are dark, the rest of it is quiet */
+  html[data-page="triangles"] #root .tb3-tiling .gk-ln--helper { stroke: var(--line-strong, #d6d3cc); }
   /* fractions {a|b} (rich.jsx): their engine CSS is not on this page */
   html[data-page="triangles"] #root .tb3 .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .88em; line-height: 1.2; margin: 0 .14em; }
   html[data-page="triangles"] #root .tb3 .nw-fr > span { padding: 0 .3em; align-self: stretch; text-align: center; }
@@ -27,5 +32,6 @@
     html[data-page="triangles"] #root .tb3 .srn-tag { font-size: .9rem; } html[data-page="triangles"] #root .tb3 .srn-count { padding-inline: 6px; font-size: .7rem; }
     html[data-page="triangles"] #root .tb3 .stn-row { grid-template-columns: auto 92px auto; gap: 8px; }
     html[data-page="triangles"] #root .tb3 .stn-in { width: 92px; }
+    html[data-page="triangles"] #root .tb3-area .stn-solved p { font-size: .9rem; white-space: nowrap; }
   }
 }

@@ -23,8 +23,9 @@ export function figOf([b, c], turn, flip, of) {
   return {
     points: turned({ A, B, C, D: [A[0] - reach, A[1]], E: [A[0] + reach, A[1]] }, turn, flip),
     polys: [{ id: 't', pts: ['A', 'B', 'C'] }], segs: [{ a: 'D', b: 'E', kind: 'main' }],
-    sides: [{ a: 'D', b: 'E', par: 1 }, { a: 'B', b: 'C', par: 1 }],
-    angles: [{ v: 'A', a: 'D', b: 'B' }, { v: 'A', a: 'B', b: 'C' }, { v: 'A', a: 'C', b: 'E' }, { id: `a:${of}`, v: of, a: 'A', b: of === 'B' ? 'C' : 'B', arcs: 1 }],
+    sides: [{ a: 'A', b: 'E', par: 1 }, { a: 'B', b: 'C', par: 1 }],
+    // wide: a big arc that shows only while the angle is chosen, right or wrong
+    angles: [{ v: 'A', a: 'D', b: 'B', wide: true }, { v: 'A', a: 'B', b: 'C', wide: true }, { v: 'A', a: 'C', b: 'E', wide: true }, { id: `a:${of}`, v: of, a: 'A', b: of === 'B' ? 'C' : 'B', arcs: 1 }],
   };
 }
 function part(r, of, but) {
@@ -32,7 +33,7 @@ function part(r, of, but) {
   for (let t = 0; t < 60 && !h; t++) { ang = pick(r, PAIRS); turn = pick(r, TURNS.filter((x) => x !== but)); flip = r() < 0.5; fig = figOf(ang, turn, flip, of); h = heightFor([fig], { hs: [200, 240], parts: ['AB', 'AC', 'BC'], min: 64 }); }
   const other = of === 'B' ? 'C' : 'B';
   return {
-    of, ang, turn, flip, fig, h, ask: `לחצו על הזווית ליד [[A]] ששווה ל-[[∢${of}]], הזווית המסומנת`,
+    of, ang, turn, flip, fig, h, ask: `לחצו על הזווית ליד [[A]] ששווה לזווית המסומנת, [[∢${of}]]`,
     targets: ['B', 'A', 'C'].map((k) => ({ id: AT[k], name: NAMES[AT[k]] })), states: { [`a:${of}`]: 'focus' }, right: AT[of],
     msg: ([id]) => (id === AT.A ? 'הזווית הזאת היא [[∢BAC]] של המשולש עצמו' : `הזווית הזאת נמצאת בצד של [[${other}]], ליד הצלע [[A${other}]]`),
     solved: `[[${NAMES[AT[of]]} = ∢${of}]] כי אלה זוויות מתחלפות בין ישרים מקבילים`,

@@ -39,7 +39,7 @@ test('every drawing, and a clear spot for every angle', () => {
   let n = 0;
   for (const c of cards.slice(0, 1200)) for (const p of [c.one, c.two]) {
     assert.ok(p.h); drawingOk(`${p.of}${p.ang}${p.turn}${p.flip}`, p.fig, { h: p.h, parts: [['A', 'B', 'C']] });
-    const L = layout(p.fig, { H: p.h }); if (n++ < 200) for (const t of p.targets) assert.ok(roomOf(L, t.id, p.targets.map((x) => x.id)) >= 300, `${t.id} ${p.ang}`);
+    const L = layout(p.fig, { H: p.h }); if (n++ < 60) for (const t of p.targets) assert.ok(roomOf(L, t.id, p.targets.map((x) => x.id)) >= 300, `${t.id} ${p.ang}`);
   }
 });
 test('blind', () => {

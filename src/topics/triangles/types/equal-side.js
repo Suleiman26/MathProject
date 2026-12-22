@@ -74,7 +74,7 @@ export function makeCard(r, kind, key) {
     key, kind, one, two,
     steps: [
       { label: TEXT.labels[0], ask: ask(one), check: checkOf(one, (s) => sayArcs(one, s)), solved: one.right ? `[[${eq1.join(' = ')}]], ולכן [[${one.focus} = ${one.right}]]` : `[[${one.focus}]] נמצאת בין הזוויות השוות: היא הבסיס, והשוות הן שתי האחרות`, figLabel: `${lab(one)}. שתי זוויות שוות: ליד ${i1.eq.join(' וליד ')}` },
-      { label: TEXT.labels[1], ask: ask(two), check: checkOf(two, (s) => sayNumbers(two, s)), solved: two.right ? `${a3}, ולכן [[${two.focus} = ${two.right}]]` : two.top ? `${a3}, והשוות הן שתי הצלעות האחרות` : `${a3}: אין זוויות שוות, ולכן אין צלעות שוות`, figLabel: `${lab(two)}. ${two.show.map((v) => `זווית ${v} היא ${two.angs[v]} מעלות`).join(', ')}` },
+      { label: TEXT.labels[1], ask: ask(two), check: checkOf(two, (s) => sayNumbers(two, s)), solved: two.right ? `${a3}, ולכן [[${two.focus} = ${two.right}]]` : two.top ? `${a3}, והצלעות השוות הן שתי האחרות` : `${a3}: אין זוויות שוות, ולכן אין צלעות שוות`, figLabel: `${lab(two)}. ${two.show.map((v) => `זווית ${v} היא ${two.angs[v]} מעלות`).join(', ')}` },
     ].map((s, i) => { const p = i ? two : one; return { ...s, fig: p.fig, h: p.h, targets: p.targets, states: p.states, answer: p.answer, none: TEXT.none, hint: TEXT.hint, empty: TEXT.empty }; }),
     sig: `${kind}${la.join('')}${Object.values(one.angs)}${one.turn}|${lb.join('')}${Object.values(two.angs)}${two.turn}`,
   };
