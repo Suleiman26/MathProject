@@ -34,3 +34,18 @@ export function widthOf(p) {
 }
 /** lint + the piece width (18 in a message, more on a line of its own) */
 export const lintW = (s, max = 18) => [...lint(s), ...pieces(s).filter((p) => widthOf(p) > max).map((p) => `wide ${widthOf(p)}: ${p}`)];
+
+/** batch T1: a student's solution. follows(i) → is line i + 1 right, taken from the line before it (line 1: from the
+    exercise)? Exactly the line `bad` (from 1) must not be. → true, or a text that names the first problem */
+export function chainOk(lines, follows, bad) {
+  for (let i = 0; i < lines.length; i++) if (!!follows(i) === (i + 1 === bad)) return `line ${i + 1} (${lines[i]}): ${i + 1 === bad ? 'should be wrong' : 'does not follow'}`;
+  return true;
+}
+/** the characters of a line as drawn ("^" and the marks [[ ]] are not drawn, a fraction = its longer part) */
+export const lineLen = (t) => widthOf(String(t).replace(/\[\[|\]\]/g, ''));
+/** shares of the wrong line, [line 1, line 2, …] */
+export function lineShares(cards) {
+  const out = cards[0].lines.map(() => 0);
+  for (const c of cards) out[c.bad - 1] += 1 / cards.length;
+  return out;
+}
