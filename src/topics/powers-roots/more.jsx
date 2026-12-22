@@ -72,6 +72,7 @@ import ZeroBreak from './ZeroBreak';
 import GrowShrink from './GrowShrink';
 import RootLine from './RootLine';
 import MatchExpr from './MatchExpr';
+import TwoWays from './TwoWays';
 import SortRoots from './SortRoots';
 import ExpRule from './ExpRule';
 import OneOrNot from './OneOrNot';
@@ -160,6 +161,7 @@ const MORE3 = [
   { id: 'pr-3-7-g', label: 'שלוש אותיות', Comp: ThreeLetters, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-b', label: 'איפה השתבש?', Comp: WhereWrong, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-d', label: 'התאמת ביטויים', Comp: MatchExpr, group: 'ז. ביטוי מעורב' },
+  { id: 'pr-3-7-e', label: 'שתי דרכים', Comp: TwoWays, group: 'ז. ביטוי מעורב' },
 ];
 
 let lastType3 = null; // chapter 3: the chip chosen last, kept while the page is open

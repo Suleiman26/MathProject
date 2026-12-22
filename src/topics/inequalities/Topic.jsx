@@ -8,7 +8,7 @@ import ReactDOM from 'react-dom';
 // Chapter 4 (fixes board #84, Sulaiman 2026-11-21) comes from the "חדש" module: src/topics/new/ (Mount.jsx, chapters/).
 import NewChapter from '../new/Mount';
 import quadInequality from '../new/chapters/equations/quad-inequality.js';
-// "תרגול נוסף" in chapters 1, 2, 4 (qtypes ineq-*): ./more.jsx
+// "תרגול נוסף" in chapters 1, 2, 3, 4 (qtypes ineq-*): ./more.jsx
 import { GeoHost, MoreBtn, MorePanel } from '@/components/geo/GeoHost';
 import { IQ_MORE, CH4_EXTRA } from './more';
 // ===== BEGIN ORIGINAL =====
@@ -939,7 +939,7 @@ function App(){
     </div>
     {chapter===1 && <GeoHost Base={Ch1} list={IQ_MORE[1]}/>}
     {chapter===2 && <Ch2/>}
-    {chapter===3 && <Ch3/>}
+    {chapter===3 && <GeoHost Base={Ch3} list={IQ_MORE[3]}/>}
     {chapter===4 && <NewChapter ch={quadInequality} extra={CH4_EXTRA}/>}
   </div>;
 }

@@ -4697,6 +4697,12 @@
       "old": "    {chapter===1 && <Ch1/>}\n    {chapter===2 && <Ch2/>}\n    {chapter===3 && <Ch3/>}\n    {chapter===4 && <NewChapter ch={quadInequality}/>}\n",
       "new": "    {chapter===1 && <GeoHost Base={Ch1} list={IQ_MORE[1]}/>}\n    {chapter===2 && <Ch2/>}\n    {chapter===3 && <Ch3/>}\n    {chapter===4 && <NewChapter ch={quadInequality} extra={CH4_EXTRA}/>}\n",
       "count": 1
+    },
+    {
+      "why": "qtypes: תרגול נוסף tab in ch. 3",
+      "old": "    {chapter===3 && <Ch3/>}\n",
+      "new": "    {chapter===3 && <GeoHost Base={Ch3} list={IQ_MORE[3]}/>}\n",
+      "count": 1
     }
   ],
   "parabola-practice": [
