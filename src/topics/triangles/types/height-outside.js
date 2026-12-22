@@ -21,7 +21,7 @@ export function okTriangle(A, B, C) {
   const T = { A, B, C }, at = obtuse(T); if (!at) return null;
   const h = foot(A, B, C), k = foot(C, A, B), s = [sq(A, B), sq(B, C), sq(A, C)].map(Math.sqrt);
   if (!whole(h.at) || !within(h.at, 1) || !within(k.at, 0.3)) return null;
-  if (Math.min(...s) < 2.2 || sq(A, h.at) < 4 || sq(C, k.at) < 1.6) return null;                    // nothing too short to see
+  if (Math.min(...s) < 2.8 || sq(A, h.at) < 4 || sq(C, k.at) < 2.2 || Math.abs(cross(vec(A, B), vec(A, C))) < 8) return null;   // nothing too small to see
   if (Math.min(sq(k.at, A), sq(k.at, B)) < 0.8) return null;                                      // the second foot is clearly beyond the end, or clearly inside
   return { at, H: h.at, K: k.at, flat: B[1] === C[1] ? 'flat' : B[0] === C[0] ? 'up' : 'tilt' };
 }
@@ -50,7 +50,7 @@ export const step1 = (it, second) => ({
 });
 export function card(r, key, T, l) {
   const { at, H, K, flat } = okTriangle(...T), [A, B, C] = T, [a, b, c] = l, ab = N(a + b), L = { A: a, B: b, C: c }, right = whereK(A, B, C);
-  const opts = [{ key: 'in', text: `על הצלע ${ab} עצמה` }, { key: 'A', text: `על ההמשך של ${ab}, מעבר ל-${N(a)}` }, { key: 'B', text: `על ההמשך של ${ab}, מעבר ל-${N(b)}` }];
+  const opts = [{ key: 'in', text: 'על הצלע עצמה' }, { key: 'A', text: `מעבר ל-${N(a)}` }, { key: 'B', text: `מעבר ל-${N(b)}` }];
   const why = right === 'in' ? `הזוויות ליד ${N(a)} וליד ${N(b)} חדות, ולכן הגובה נופל על הצלע` : `הזווית ליד ${N(L[right])} קהה, ולכן הגובה נופל מעבר ל-${N(L[right])}`;
   return {
     key, at, A, B, C, H, K, l, flat, sig: `${A}-${B}-${C}`,
@@ -59,7 +59,7 @@ export function card(r, key, T, l) {
     two: { ask: `ואיפה הגובה מ-${N(c)} פוגש את הישר ${ab}?`, opts: shuffle(r, opts), right, wrong: () => why, why },
   };
 }
-/** a triangle with the obtuse angle where it is wanted: drawn by lot until one fits (about 1 in 150, and its letters have a clear place) */
+/** a triangle with the obtuse angle where it is wanted: drawn by lot until one fits (368 triangles or more of every kind; its letters have a clear place) */
 export function make(r, kind, key) {
   const [at, lie] = kind.split('-');
   for (;;) {

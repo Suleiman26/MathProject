@@ -5,8 +5,8 @@ import React from 'react';
 import '@/styles/qt-tri-b2.css';
 import StepRun from '../../statistics/more-run';
 import { graphStep } from '@/components/graph/GraphStep';
-import { laterPlane } from './b2-kit';
+import { lastChoice, laterPlane } from './b2-kit';
 import { TEXT, makeDeck, step1, step2 } from './around-segment';
 
-const view = (it) => ({ title: TEXT.title, lesson: TEXT.lesson, steps: [graphStep(step1(it)), laterPlane(step2(it)), { kind: 'choice', ...it.three }] });
+const view = (it, st) => ({ title: TEXT.title, lesson: TEXT.lesson, steps: [graphStep(step1(it)), laterPlane(step2(it)), lastChoice(it.three, st, 2)] });
 export default function AroundSegment() { return <StepRun makeDeck={makeDeck} view={view} cls="tb2 tb2-dots" />; }

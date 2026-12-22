@@ -8,7 +8,23 @@
   html[data-page="triangles"] #root .tb2-old { stroke: var(--ink-3); stroke-width: 1.6; stroke-dasharray: 4 5; }
   html[data-page="triangles"] #root .tb2-mark { stroke: var(--a-700); stroke-width: 2; }
   html[data-page="triangles"] #root .tb2-over.is-ok .tb2-ad { stroke: var(--ok-600); }
+  /* five live numbers between ‹ and ›: two angles in a row stay clear of the buttons on a 320 phone */
+  html[data-page="triangles"] #root .tb2-op .gk-gd-row { gap: 10px; }
+  html[data-page="triangles"] #root .tb2-op .gk-gd-num { gap: 3px; font-size: .86rem; line-height: 1.7; }
+  html[data-page="triangles"] #root .tb2-op .gk-gd-num b { min-width: 3.4ch; }
+  /* a finished round is one short line (it names its role itself), so the drawing, the next round and "בדיקה" fit on one phone screen */
+  html[data-page="triangles"] #root .tb2-op .gk-gt-rounds > .gk-step:is(.done, .gk-was-shown):not(:last-child) { padding-block: 9px; }
+  html[data-page="triangles"] #root .tb2-op .gk-gt-rounds > .gk-step:is(.done, .gk-was-shown):not(:last-child) .gk-step-label { display: none; }
+  html[data-page="triangles"] #root .tb2-op .gk-gt-rounds > .gk-step:is(.done, .gk-was-shown):not(:last-child) .gk-solved { margin: 0; }
   /* the dot paper in the topic's own colour (its look is violet): the student's points and triangles, neutral until "בדיקה" */
+  html[data-page="triangles"] #root .tb2-dots .gk-step:is(.done, .gk-was-shown) { padding-block: 9px; }
+  html[data-page="triangles"] #root .tb2-dots .gk-step:is(.done, .gk-was-shown) .gk-step-label { display: none; }
+  html[data-page="triangles"] #root .tb2-dots .gk-step:is(.done, .gk-was-shown) .gk-solved { margin: 0; }
+  /* the last question stands under the drawing it asks about: its answers side by side, so both fit on one phone screen */
+  html[data-page="triangles"] #root .tb2-three .srn-opts.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 440px; }
+  html[data-page="triangles"] #root .tb2-three .srn-opts .srn-opt { padding-inline: 4px; text-align: center; }
+  html[data-page="triangles"] #root .tb2-four .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; }
+  html[data-page="triangles"] #root .tb2-four .srn-opts .srn-opt { padding: 8px 10px; font-size: .92rem; line-height: 1.45; text-align: center; text-wrap: balance; }
   html[data-page="triangles"] #root .tb2-dots .qgp-svg { --qgp-bg: #fff !important; --qgp-grid: #eef1f4 !important; --qgp-dot: var(--a-600) !important; --qgp-given: var(--ink) !important; }
   html[data-page="triangles"] #root .tb2-dots .qgp-pegs circle { fill: #b6bfca; }
   html[data-page="triangles"] #root .tb2-dots .is-base path { stroke: var(--ink); stroke-width: 3; }
