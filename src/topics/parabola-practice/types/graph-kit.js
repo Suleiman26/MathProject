@@ -2,10 +2,11 @@
    src/components/graph). No React. Screen parts: ./graph-parts.jsx. Tests: node --test src/topics/parabola-practice/types/graph-kit.test.mjs
      given shapes   axisLine(h) the dashed axis of symmetry · arc(f, a, b, tone) a piece of a graph · half / curve: one side of the parabola
                     { a, h, k }, or all of it, as far as the window goes (short lists of points: a phone redraws them at once)
-     windows        around(must, size, up): 0 and every point of `must` at least 1 unit inside, never wider than `size` · roomy(): every axis
-                    number has a free place in this picture (cards without one are not dealt)
+     windows        around(must, size, up): 0 and every point of `must` at least 1 unit inside, never wider than `size` · roomy(): no axis
+                    number under a point of `dots` (such cards are not dealt) · side()
      messages       twinMsg (the twin of a point across the axis) and cutMsg (the cut with the y axis): true for the student's own point p */
-import { frame, texts, xy } from '../../../components/graph/graph-core.js';
+import { segBoxDist } from '../../../components/geo/geo-core.js';
+import { frame, pieces, texts, xy } from '../../../components/graph/graph-core.js';
 import { dist, ltr } from './pp-kit.js';
 
 export const axisLine = (h) => ({ kind: 'up', x: h, tone: 'mirror', dash: true });
@@ -14,8 +15,10 @@ export const arc = (f, a, b, tone, n = 60) => ({ kind: 'poly', tone, pts: Array.
 /** y = a(x − h)² + k */
 export const para = ({ a, h, k }) => (x) => a * (x - h) ** 2 + k;
 
-const TIP = 0.25;                                               // a branch ends a little before the edge: clear of the letter y beside the arrow
-const reach = ({ a, h, k }, [[x0, x1], [y0, y1]], side) => h + side * Math.min(Math.sqrt(((a > 0 ? y1 - TIP : y0 + TIP) - k) / a), side > 0 ? x1 - h : h - x0);
+/* a branch ends a little before the edge, clear of the letter y beside the arrow; with one unit left below the x axis it ends just past the axis
+   (else the row of numbers there leaves only a crumb of it) */
+const tip = (a, [y0, y1]) => (a > 0 ? y1 - 0.25 : y0 === -1 ? -0.3 : y0 + 0.25);
+const reach = ({ a, h, k }, [[x0, x1], y], e) => h + e * Math.min(Math.sqrt((tip(a, y) - k) / a), e > 0 ? x1 - h : h - x0);
 export const half = (p, win, side, tone) => arc(para(p), p.h, reach(p, win, side), tone, 40);
 export const curve = (p, win, tone) => ({ kind: 'poly', tone, pts: [...half(p, win, -1).pts.reverse(), ...half(p, win, 1).pts.slice(1)] });
 
@@ -26,10 +29,14 @@ export function around(must, size, up) {
 }
 /** the x window: `must` inside, 10 wide at most, more room on the side of 0: its middle is never the axis of the parabola */
 export const xWindow = (h, must) => around(must, 10, h < 0);
-export function roomy(win, items, pts = []) {
-  const dots = items.filter((s) => s.kind === 'point').map((s) => s.at);
-  const T = texts(frame(win), { shapes: items.filter((s) => s.kind !== 'point'), dots: [...dots, ...pts] });
-  return !T.lost.length && !T.nums.some((n) => n.over);
+export const roomy = (win, dots, still) => !texts(frame(win), { dots, still }).hidden.length;
+/** the side of the y axis its numbers stand on, one for every picture of a card ("still" in graph-core.js): the side where the finished drawing covers
+    no number with a point and crosses the fewest; when both are the same, the side away from the axis of symmetry x = h */
+export function side(win, shapes, dots, h) {
+  const f = frame(win), segs = shapes.flatMap((s) => pieces(s, win).flatMap((r) => r.slice(1).map((q, i) => [r[i], q].map(([x, y]) => [f.X(x), f.Y(y)]))));
+  const cost = (still) => { const T = texts(f, { dots, still }); return T.hidden.length * 100 + T.nums.filter((n) => n.axis === 'y' && segs.some(([p, q]) => segBoxDist(p, q, n.box) < 2)).length; };
+  const l = cost('left'), r = cost('right');
+  return l === r ? (h < 0 ? 'right' : 'left') : l < r ? 'left' : 'right';
 }
 
 const at = (p) => `[[${xy(p)}]]`;
@@ -51,7 +58,7 @@ export function cutMsg({ b }, p) {
 export const CUT = { label: `חיתוך עם ציר ${ltr('y')}`, ask: 'סמנו את הנקודה שבה הפרבולה חותכת את ציר [[y]]' };
 /** graphStep props: mark (0, c) */
 export const cutStep = (it, win, given = []) => ({
-  label: CUT.label, ask: CUT.ask, look: 'mini', win, n: 1, given, answer: [[0, it.c]],
+  label: CUT.label, ask: CUT.ask, look: 'mini', still: it.still, win, n: 1, given, answer: [[0, it.c]],
   check: ([p]) => (p[0] === 0 && p[1] === it.c ? { ok: true } : { msg: cutMsg(it, p), bad: { p, i: 0 } }),
   solved: `כאשר [[x = 0]] יוצא [[y = ${it.c}]]`,
 });

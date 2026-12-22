@@ -6,14 +6,14 @@ import { same as eq } from '../../statistics/num-check.js';
 import { withFixed } from '../../equations-advanced/more-kit.js';
 import { xy } from '../../../components/graph/graph-core.js';
 import { deckOf, pick, readRows } from './pp-kit.js';
-import { curve, para, roomy, XY_NAMES } from './graph-kit.js';
+import { curve, para, roomy, side, XY_NAMES } from './graph-kit.js';
 
 export const TEXT = {
-  title: 'איפה הקודקוד?', label1: 'סימון הקודקוד', label2: 'שיעורי הקודקוד',
-  ask1: 'הקודקוד לא מסומן. סמנו אותו על הפרבולה', ask2: 'מהם שיעורי הקודקוד?',
+  title: 'איפה הקודקוד?', label1: 'סימון הקודקוד', label2: 'הקודקוד במספרים',
+  ask1: 'הקודקוד לא מסומן. סמנו אותו על הפרבולה', ask2: 'מהם ה-[[x]] וה-[[y]] של הקודקוד?',
   lesson: 'בקודקוד הפרבולה מפסיקה לרדת ומתחילה לעלות, או להפך. קוראים קודם את ה-[[x]] ואחר כך את ה-[[y]]',
 };
-export const card = (a, h, k, win, key) => ({ key, a, h, k, win, up: a > 0, sig: `${a}|${h}|${k}|${win}` });
+export const card = (a, h, k, win, key) => ({ key, a, h, k, win, up: a > 0, still: side(win, [curve({ a, h, k }, win)], [[h, k]], h), sig: `${a}|${h}|${k}|${win}` });
 export const given = (it) => [curve(it, it.win, 'given')];
 const ints = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
 export function make(r = Math.random, key = 'g1') {
@@ -23,7 +23,7 @@ export function make(r = Math.random, key = 'g1') {
     const x0 = pick(r, ints(Math.max(h - 7, -9), Math.min(h - 3, -1)).filter((x) => x + 5 !== h));
     const low = pick(r, ints(Math.max(Math.abs(k) * Math.sign(a * k) - 5, -9), Math.min(Math.abs(k) * Math.sign(a * k) - 1, -1)));   // as if it opened upwards
     const win = [[x0, x0 + 10], a > 0 ? [low, low + 10] : [-low - 10, -low]], it = card(a, h, k, win, key);
-    if (roomy(win, given(it)) && roomy(win, given(it), [[h, k]])) return it;
+    if (roomy(win, [[h, k]], it.still)) return it;
   }
 }
 export const FIXED = [(key) => card(1, 2, -1, [[-2, 8], [-3, 7]], key)];
@@ -36,7 +36,7 @@ export function msg1(it, p) {
   return `הפרבולה ממשיכה ${it.up ? 'לרדת' : 'לעלות'} גם ${p[0] < it.h ? 'מימין' : 'משמאל'} ל-${at}`;
 }
 export const step1 = (it) => ({
-  label: TEXT.label1, ask: TEXT.ask1, look: 'mini', win: it.win, n: 1, given: given(it), answer: [[it.h, it.k]],
+  label: TEXT.label1, ask: TEXT.ask1, look: 'mini', still: it.still, win: it.win, n: 1, given: given(it), answer: [[it.h, it.k]],
   check: ([p]) => (p[0] === it.h && p[1] === it.k ? { ok: true } : { msg: msg1(it, p), bad: { p, i: 0 } }),
   solved: `זו הנקודה ${it.up ? 'הנמוכה' : 'הגבוהה'} ביותר בפרבולה`,
 });

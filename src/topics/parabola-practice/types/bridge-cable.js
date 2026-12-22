@@ -35,7 +35,7 @@ export function make(r = Math.random, key = 'c1') {
     const d = pick(r, [4, 6, 8]), p = pick(r, Array.from({ length: 10 - d }, (_, i) => i)), low = pick(r, [1, 2, 3, 4]), drop = pick(r, [2, 3, 4, 5]);
     const it = card(p, p + d, low, drop, drop > 2 ? pick(r, [1, 2]) : 1, key);
     if (it.H > 8 || new Set([low, drop, it.m]).size < 3) continue;
-    if (roomy(it.win, given(it)) && roomy(it.win, [...given(it), ...cable(it)], [[it.m, low]])) return it;
+    if (roomy(it.win, [[p, it.H], [it.q, it.H], [it.m, low]], 'left')) return it;
   }
 }
 export const FIXED = [(key) => card(0, 8, 2, 4, 1, key)];
@@ -51,7 +51,7 @@ export function msg1(it, [x, y]) {
   return y < 0 ? `${at} נמצאת מתחת לכביש` : `${at} באמצע בין העמודים, אבל לא בגובה ${metres(it.low)}`;
 }
 export const step1 = (it) => ({
-  label: TEXT.label1, ask: ask1(it), look: 'mini', win: it.win, n: 1, given: given(it), answer: [[it.m, it.low]],
+  label: TEXT.label1, ask: ask1(it), look: 'mini', still: 'left', win: it.win, n: 1, given: given(it), answer: [[it.m, it.low]],
   check: ([p]) => (p[0] === it.m && p[1] === it.low ? { ok: true } : { msg: msg1(it, p), bad: { p, i: 0 } }),
   after: () => cable(it), solved: 'הקודקוד של הכבל נמצא באמצע בין שני העמודים',
 });
@@ -78,7 +78,7 @@ export function msg3(it, i, v) {
   if (eq(v, it.low)) return `[[${it.low}]] הוא הגובה לפני המתיחה`;
   if (v < it.low) return 'הנקודה עולה, ולכן ה-[[y]] שלה גדל';
   if (eq(v, it.drop - it.lift)) return `[[${it.drop - it.lift}]] הוא המרחק מהקצוות, וה-[[y]] הוא הגובה מעל הכביש`;
-  return `לפני המתיחה הגובה היה [[${it.low}]], והנקודה עלתה רק ${it.lift === 1 ? 'במטר אחד' : `ב-${metres(it.lift)}`}`;
+  return `לפני המתיחה הגובה היה [[${it.low}]], והנקודה עלתה ${it.lift === 1 ? 'במטר אחד' : `ב-${metres(it.lift)}`}`;
 }
 export function check3(it, vals) {
   const rd = readRows(vals, XY_NAMES);

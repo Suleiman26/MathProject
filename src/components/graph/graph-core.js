@@ -98,9 +98,27 @@ const AROUND = [0, 1].flatMap((k) => [0, 4, 7, 10, -4, -7, -10].flatMap((a) => [
 const step = (n, d) => Array.from({ length: 2 * n + 1 }, (_, i) => (i - n) * d);
 const WIDER = [0, 1].flatMap((k) => step(12, 2).flatMap((a) => step(12, 2).map((b) => [k, a, b]))).sort((p, q) => Math.hypot(p[1], p[2]) + p[0] * 5 - Math.hypot(q[1], q[2]) - q[0] * 5);
 
+/** `still` ('left' | 'right': the side of the y axis its numbers stand on): every axis number has ONE place, whatever is drawn. It stands on a soft
+    halo of the background (GraphPad), so a curve passes behind it. The place is clear of a point on the axis and of one a unit beside it; where
+    a point would still cover a number (a narrow unit), the number is left out: `hidden`. No letters in this mode */
+export const NUM_STILL = 10.5;
+export function stillTexts(f, dots, side) {
+  const [[x0, x1], [y0, y1]] = f.win, ox = f.X(0), oy = f.Y(0), e = side === 'right' ? 1 : -1, nums = [], hidden = [];
+  const row = Math.min(13, f.u / 2), h = 8, px = dots.map((p) => [f.X(p[0]), f.Y(p[1])]);
+  const put = (axis, v, cx, cy, w) => {
+    const b = box(cx, cy, w, h);
+    if (px.some((d) => gap(b, d) < DOT + 0.9)) hidden.push(`${axis}=${v}`); else nums.push({ axis, v, x: cx, y: cy + h / 2, box: b });
+  };
+  const wide = (v) => (digits(v) * NUM_STILL) / NUM - 1;         // the ink: without the air at both ends
+  for (let v = x0; v <= x1; v++) if (v) put('x', v, f.X(v), oy + row, wide(v));
+  for (let v = y0; v <= y1; v++) if (v) put('y', v, ox + e * Math.max(row, DOT + 1 + wide(v) / 2), f.Y(v), wide(v));
+  return { nums, letters: [], lost: [], hidden };
+}
+
 /** where every number and letter stands → { nums: [{ axis, v, x, y, box, over }], letters: [{ name, x, y, box }], lost: [what had no free place] }
     shapes = everything drawn, dots = every point drawn ([x, y]), named = [{ at: [x, y], name }] */
-export function texts(f, { shapes = [], dots = [], named = [] }) {
+export function texts(f, { shapes = [], dots = [], named = [], still }) {
+  if (still) return stillTexts(f, dots, still);
   const [[x0, x1], [y0, y1]] = f.win, segs = segsOf(f, shapes), O = [f.X(0), f.Y(0)];
   const axes = [[[f.X(x0), O[1]], [f.X(x1) + 12, O[1]]], [[O[0], f.Y(y0)], [O[0], f.Y(y1) - 12]]];
   const px = dots.map((p) => [f.X(p[0]), f.Y(p[1])]);

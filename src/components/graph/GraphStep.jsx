@@ -1,7 +1,7 @@
 'use client';
 /* The shared graph step: the student marks points on a plane (qtypes graph plan 2026-12-21, plan-graph.md + fable-plan-graph.md).
    A StepRun "own" step on the geometry kit's FigStep (../geo/steps.jsx): question, plane and one line of help above, "בדיקה" in the card.
-     graphStep({ label, ask, look: 'lf' | 'mini', win: [[x0, x1], [y0, y1]],
+     graphStep({ label, ask, look: 'lf' | 'mini', still: 'left' | 'right' (optional: axis numbers never move, graph-core.js stillTexts), win: [[x0, x1], [y0, y1]],
        n, order             how many points · order: the points have numbers and are checked one by one against a list
        given                printed things that never move (./GraphPad.jsx items); a given point cannot be tapped
        own(pts) → [shape]   drawn from the student's own points ONLY (tone 'own'); pts may hold null (order mode)
@@ -32,7 +32,7 @@ export function grade(p, pts) {
 }
 
 function GraphStep(p) {
-  const { label, ask, look, win, n = 1, order, given = [], own, answer, after, solved, onValue, onEnd } = p;
+  const { label, ask, look, win, n = 1, order, given = [], own, answer, after, solved, onValue, onEnd, still } = p;
   const blocked = given.filter((g) => g.kind === 'point').map((g) => g.at);
   const how = { n, order, blocked };
   const [tip, setTip] = useState(null);                         // 'full' | 'given': why a tap did nothing
@@ -61,7 +61,7 @@ function GraphStep(p) {
         {ask && <p className="qgp-ask"><Glued text={ask} /></p>}
         <div className="qgp-box">
           <GraphPad
-            win={win} look={look} label={label} items={[...given, ...over]} value={s.value} order={order}
+            win={win} look={look} still={still} label={label} items={[...given, ...over]} value={s.value} order={order}
             bad={wrong} state={s.ok ? 'ok' : s.locked ? 'shown' : 'open'}
             hands={{
               onTap: (q) => { const r = tap(s.value, q, how); if (r.val === s.value) setTip(r.did); else put(s, r.val); return r.did; },

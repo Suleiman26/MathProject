@@ -14,19 +14,22 @@ import { DOT, frame, inside, pieces, placed, same, texts, missing, checkOrder } 
 export { lint };
 
 const away = ([l, t, r, b], [x, y]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
-export function picture(win, items, pts = [], name = '', any = false) {
+export function picture(win, items, pts = [], name = '', any = false, still) {
   const f = frame(win), shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
-  const all = [...dots.map((d) => d.at), ...pts], T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name) });
+  const all = [...dots.map((d) => d.at), ...pts], T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name), still });
+  if (still) {                                                  // one place for every number: none moved, none under a point; curves pass behind their halo
+    const T0 = texts(f, { still }); assert.deepEqual(T.nums, T0.nums, `a number moved or hides: ${name}`); assert.deepEqual(T.hidden, []);
+  }
   assert.deepEqual(T.lost, [], `no free place: ${name}`);
   assert.ok(any || !T.nums.some((t) => t.over), `a number across a line: ${name}`);
   const boxes = [...T.nums, ...T.letters].map((t) => t.box), clear = [...T.nums, ...T.letters].filter((t) => !t.over).map((t) => t.box);
   for (const s of shapes) for (const run of pieces(s, win)) for (let i = 1; i < run.length; i++) for (let k = 0; k <= 24; k++) {
     const q = [0, 1].map((a) => run[i - 1][a] + ((run[i][a] - run[i - 1][a]) * k) / 24);
     assert.ok(inside(win, q, -1e-9), `outside the window: ${name}`);
-    for (const b of clear) assert.ok(away(b, [f.X(q[0]), f.Y(q[1])]) >= 2.5, `a text on a line: ${name}`);
+    if (!still) for (const b of clear) assert.ok(away(b, [f.X(q[0]), f.Y(q[1])]) >= 2.5, `a text on a line: ${name}`);
   }
   for (const b of boxes) {
-    for (const d of all) assert.ok(away(b, [f.X(d[0]), f.Y(d[1])]) >= DOT + 1, `a text on a point: ${name}`);
+    for (const d of all) assert.ok(away(b, [f.X(d[0]), f.Y(d[1])]) >= DOT + (still ? 0.9 : 1), `a text on a point: ${name}`);
     for (const c of boxes) assert.ok(b === c || b[0] >= c[2] || c[0] >= b[2] || b[1] >= c[3] || c[1] >= b[3], `two texts touch: ${name}`);
     assert.ok(b[0] > 0 && b[1] > 0 && b[2] < 288 && b[3] < f.H, `a text outside: ${name}`);
   }
@@ -50,7 +53,7 @@ export function checkGraph({ makeDeck, spec, n = 3000 }) {
     assert.ok(missing([], need) && (need === 1 || missing(answer.slice(1), need)));
     lint(p.ask); lint(p.label);
     const end = typeof p.solved === 'function' ? [p.solved(answer, false), p.solved(answer, true)] : [p.solved]; end.forEach((s) => s && lint(s));
-    picture(win, given, [], it.sig); picture(win, [...given, ...(p.own ? p.own(answer) : [])], answer, it.sig); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig);
+    picture(win, given, [], it.sig, false, p.still); picture(win, [...given, ...(p.own ? p.own(answer) : [])], answer, it.sig, false, p.still); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig, false, p.still);
     const free = spots.filter((q) => !fixed.some((g) => same(g, q))), tries = [];
     if (need === 1) free.forEach((q) => tries.push([q]));
     else {
