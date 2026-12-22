@@ -49,8 +49,8 @@ export function makeCard(r, kind, key) {
   c.check1 = checkNums(c, 1, {
     answers: [S], names: [{ t: 'שטח', m: true }],
     msg: (i, v) => {
-      if (near(v, a * b)) return 'כפלתם צלע בצלע. צריך צלע ואת הגובה שמאונך לה';
-      if (near(v, s2 * h1)) return `הגובה [[${h1}]] מאונך לצלע [[${n1}]], לא לצלע [[${n2}]]`;
+      if (near(v, a * b)) return 'כפלתם צלע בצלע. צריך צלע ואת הגובה אליה';
+      if (near(v, s2 * h1)) return `הגובה [[${h1}]] הוא הגובה לצלע [[${n1}]], לא לצלע [[${n2}]]`;
       if (near(v, S / 2)) return 'זה חצי מהשטח. במקבילית כופלים צלע בגובה אליה, בלי לחלק ב-[[2]]';
       if (near(v, 2 * (a + b))) return 'זה ההיקף. מחפשים את השטח';
       return 'שטח המקבילית הוא צלע כפול הגובה אליה';
@@ -60,7 +60,7 @@ export function makeCard(r, kind, key) {
     answers: [h2], names: [{ t: 'גובה', m: true }],
     msg: (i, v) => {
       if (near(v, h1)) return `זה הגובה לצלע [[${n1}]], ולצלע אחרת יש גובה אחר`;
-      if (near(v, s1) || near(v, s2)) return `זה אורך של צלע. הגובה מאונך לצלע [[${n2}]]`;
+      if (near(v, s1) || near(v, s2)) return `זה אורך של צלע. מחפשים את הגובה לצלע [[${n2}]]`;
       if (near(v, S / s2 / 2)) return 'במקבילית השטח הוא צלע כפול הגובה אליה, בלי לחלק לשניים';
       if (near(v, S)) return `זה השטח. עכשיו מחלקים אותו בצלע [[${n2}]]`;
       return `השטח שמצאתם הוא גם [[${s2}]] כפול הגובה לצלע [[${n2}]]`;
