@@ -14,7 +14,8 @@ export const arc = (f, a, b, tone, n = 60) => ({ kind: 'poly', tone, pts: Array.
 /** y = a(x − h)² + k */
 export const para = ({ a, h, k }) => (x) => a * (x - h) ** 2 + k;
 
-const reach = ({ a, h, k }, [[x0, x1], y], side) => h + side * Math.min(Math.sqrt((y[a > 0 ? 1 : 0] - k) / a), side > 0 ? x1 - h : h - x0);
+const TIP = 0.25;                                               // a branch ends a little before the edge: clear of the letter y beside the arrow
+const reach = ({ a, h, k }, [[x0, x1], [y0, y1]], side) => h + side * Math.min(Math.sqrt(((a > 0 ? y1 - TIP : y0 + TIP) - k) / a), side > 0 ? x1 - h : h - x0);
 export const half = (p, win, side, tone) => arc(para(p), p.h, reach(p, win, side), tone, 40);
 export const curve = (p, win, tone) => ({ kind: 'poly', tone, pts: [...half(p, win, -1).pts.reverse(), ...half(p, win, 1).pts.slice(1)] });
 

@@ -7,8 +7,11 @@
   html[data-page="parabola-practice"] #root .srn-numwrap:has(> .ppg-xy) .stn-name { text-align: end; }
   html[data-page="parabola-practice"] #root .srn-numwrap:has(> .ppg-xy) .stn-unit { display: none; }
   html[data-page="parabola-practice"] #root .ppk .stn-warn .stn-fb-ln { white-space: pre-line; }
-  /* the axis of symmetry: the lesson's own colour (MiniGraph mirror) */
-  .qgp-shape.is-mirror path { stroke: #6366f1; }
+  /* the colours of the lesson's graphs: the parabola in the topic's colour, the student's points orange */
+  html[data-page="parabola-practice"] .qgp-shape.is-given path { stroke: var(--a-600); stroke-width: 2.8; }
+  html[data-page="parabola-practice"] .qgp-hover { fill: #fed7aa; }
+  /* the axis of symmetry: grey: a helping line, not part of the parabola */
+  .qgp-shape.is-mirror path { stroke: #64748b; }
   /* the bridge: poles thicker than the cable */
-  .qgp-shape.is-pole path { stroke: #64748b; stroke-width: 5; stroke-linecap: butt; }
+  .qgp-shape.is-pole path { stroke: #94a3b8; stroke-width: 6; stroke-linecap: butt; }
 }

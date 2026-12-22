@@ -15,7 +15,7 @@ test('steps 1 and 3: the cut and the vertex, from the equation as shown', () => 
       p, right: ([q]) => f(q[0]) === q[1] && [1, -1].every((e) => (up ? f(q[0] + e) > q[1] : f(q[0] + e) < q[1])), says: [`(${it.h}, ${it.k})`, ...(Math.abs(it.k) > 9 ? [`${it.k}`] : [])],
       truth: (m, q) => {
         const mid = (g1[0] + g2[0]) / 2;
-        if (/בדיוק מעל או מתחת/.test(m)) return q[0] === g1[0] || q[0] === g2[0];
+        if (/בדיוק/.test(m)) { const g = pts(m)[1]; return [g1, g2].some((x) => x.join() === g.join()) && q[0] === g[0] && (/מעל/.test(m) ? q[1] > g[1] : /מתחת/.test(m) && q[1] < g[1]); }
         if (/רחוקה/.test(m)) { const [u, v] = units(m); return u === Math.abs(q[0] - g1[0]) && v === Math.abs(q[0] - g2[0]) && u !== v; }
         if (/באותו גובה כמו/.test(m)) return q[0] === mid && q[1] === g1[1] && /נמוך/.test(m) === up;
         return /ה-\[\[x\]\] נכון/.test(m) && q[0] === mid && q[1] !== f(mid);

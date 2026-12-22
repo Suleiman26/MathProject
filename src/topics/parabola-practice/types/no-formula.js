@@ -16,14 +16,14 @@ export const TEXT = {
   lesson: 'שתי נקודות באותו גובה, ה-[[x]] של הקודקוד באמצע ביניהן, ואת ה-[[y]] מחשבים בהצבה במשוואה',
 };
 export function card(a, h, c, key) {
-  const k = c - a * h * h;
-  return { key, a, h, c, k, b: -2 * a * h, win: [xWindow(h, [2 * h]), around([c, k], 9, a > 0)], sig: `${a}|${h}|${c}` };
+  const k = c - a * h * h, win = [9, 10, 11].map((n) => around([c, k], n, a > 0)), shows = (y) => (a > 0 ? y[1] - k : k - y[0]) >= 5;   // enough of the parabola to see
+  return { key, a, h, c, k, b: -2 * a * h, win: [xWindow(h, [2 * h]), win.find(shows) || win[2]], sig: `${a}|${h}|${c}` };
 }
 export const given3 = (it) => [dot([0, it.c]), dot([2 * it.h, it.c])];
 export const after3 = (it) => [axisLine(it.h), curve(it, it.win, 'ok')];
 export function okCard(it) {
   const { b, c, h, k, win: [, [y0, y1]] } = it;
-  if (!c || !k || k === h || [b, h, 2 * h].includes(c) || y1 - y0 > 11) return false;
+  if (!c || !k || k === h || [b, h, 2 * h].includes(c) || y1 - y0 > 11 || (it.a > 0 ? y1 - k : k - y0) < 5) return false;
   return roomy(it.win, []) && roomy(it.win, given3(it)) && roomy(it.win, [...given3(it), ...after3(it)], [[h, k]]);
 }
 export function make(r = Math.random, key = 'n1') {
@@ -58,7 +58,7 @@ export const solved2 = (it) => `הנקודה השנייה היא [[${xy([2 * it.
 /* step 3 */
 export function msg3(it, p) {
   const [x, y] = p, at = `[[${xy(p)}]]`, t = 2 * it.h;
-  if (x === 0 || x === t) return `${at} בדיוק מעל או מתחת לאחת משתי הנקודות, והקודקוד נמצא באמצע ביניהן`;
+  if (x === 0 || x === t) return `${at} נמצאת בדיוק ${y > it.c ? 'מעל' : 'מתחת'} ל-[[${xy([x, it.c])}]], והקודקוד באמצע בין שתי הנקודות`;
   if (x !== it.h) return `הקודקוד באמצע בין שתי הנקודות, אבל ${at} רחוקה לרוחב ${dist(Math.abs(x))} מאחת ${andDist(Math.abs(x - t))} מהשנייה`;
   if (y === it.c) return `${at} באותו גובה כמו שתי הנקודות, והקודקוד ${it.a > 0 ? 'נמוך' : 'גבוה'} מהן`;
   return `ה-[[x]] נכון. הציבו [[x = ${x}]] במשוואה כדי למצוא את הגובה`;

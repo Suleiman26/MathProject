@@ -17,7 +17,7 @@ import { W, DOT, frame, texts, guides, pieces, same, placed } from './graph-core
 
 const LOOK = {
   lf: { bg: '#f0fdfa', grid: '#d5dde7', axis: '#134e4a', num: '#475569', dot: '#0d9488', given: '#134e4a' },
-  mini: { bg: '#f8fbfd', grid: '#dbe3ec', axis: '#134e4a', num: '#475569', dot: '#0d9488', given: '#134e4a' },
+  mini: { bg: '#fcfcff', grid: '#dfe3ee', axis: '#1e293b', num: '#475569', dot: '#ea580c', given: '#1e293b' },
 };
 const r1 = (n) => Math.round(n * 10) / 10;
 const say = (v) => String(v).replace('-', '−');

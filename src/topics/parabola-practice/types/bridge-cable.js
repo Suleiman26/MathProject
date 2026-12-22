@@ -24,7 +24,7 @@ export function card(p, q, low, drop, lift, key) {
   return { key, p, q, m, low, drop, H, lift, a: drop / (m - p) ** 2, h: m, k: low, win: [[-1, 10], [-1, H + 1]], sig: `${p}|${q}|${low}|${drop}|${lift}` };
 }
 const pole = (x, H) => ({ kind: 'poly', tone: 'pole', pts: [[x, 0], [x, H]] });
-const SEEN = 0.13;                                              // the part of the cable that is drawn at each pole
+const SEEN = 0.2;                                               // the part of the cable that is drawn at each pole
 export const given = (it) => {
   const f = para(it), s = SEEN * (it.q - it.p);
   return [pole(it.p, it.H), pole(it.q, it.H), arc(f, it.p, it.p + s, 'given', 20), arc(f, it.q - s, it.q, 'given', 20), dot([it.p, it.H]), dot([it.q, it.H])];
