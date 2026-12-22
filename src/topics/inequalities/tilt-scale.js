@@ -4,18 +4,19 @@
    largest (smallest) whole weight.
    a 2..4 bags, c 0..2, k = a − c ≥ 2 bags remain; b 1..5 weights; d = k·x + b ≤ 12; x 2..6, x ≠ b: 54 cards, "<" and ">"
    equally. The angle is fixed: the picture never says how much.
-   Step 2: four options = two numbers × two directions, written as Sulaiman writes a final answer (x < 3 / 3 < x). The
-   other number is k·x (both bags together) or k (how many bags), so "always the smaller number" is right only about half
-   of the time. Fixed card (his example): 2x + 1 < 7 → 2x < 6 → x < 3 → 2.
+   Step 2: six options = three numbers × two directions, written as Sulaiman writes a final answer (x < 3 / 3 < x). Beside
+   x: k·x (all the bags together) or k (how many bags), and x + 1 or x − 1 (never k). So neither "the smallest", "the middle",
+   "the largest" nor "the number that is not printed in 2x < 6" is right on more than about half of the cards. Fixed card (his example): 2x + 1 < 7 → 2x < 6 → x < 3 → 2.
    Pure logic. Tests: node --test src/topics/inequalities/tilt-scale.test.mjs */
 import { bag, deckOf, withFixed, pick, boxes, holdsOp } from './iq-kit.js';
 
+const KG = '\u00A0ק"ג';   // the unit never drops to a line of its own
 export const TEXT = {
   title: 'מאזניים נוטים',
   label1: '1. מורידים משתי הכפות', label2: '2. מה נכון על שקית אחת?', label3: '3. משקל שהוא מספר שלם',
-  story: 'כל השקיות באותו משקל, [[x]] ק"ג, וכל משקולת שוקלת [[1]] ק"ג. המאזניים נוטים לצד הכבד:',
+  story: `כל השקיות באותו משקל, [[x]]${KG}, וכל משקולת שוקלת [[1]]${KG}. המאזניים נוטים לצד הכבד:`,
   ask1: 'לחצו על מה שמורידים משתי הכפות, עד שיישארו רק שקיות בכף אחת ורק משקולות בכף השנייה',
-  ask2: 'מה נכון על המשקל של שקית אחת, [[x]] ק"ג?',
+  ask2: `מה נכון על המשקל של שקית אחת, [[x]]${KG}?`,
   row3: 'המשקל', undo: 'ביטול',
   none: 'סמנו מה מורידים: לחצו על השקיות או על המשקולות',
   more: 'אפשר להוריד עוד משתי הכפות',
@@ -27,13 +28,14 @@ for (let a = 2; a <= 4; a++) for (let c = 0; c <= 2 && a - c >= 2; c++) for (let
   const d = (a - c) * x + b;
   if (d <= 12 && x !== b) CARDS.push({ a, b, c, d, k: a - c, x });
 }
-export const card = (key, q, op, other) => ({ key, ...q, op, m: q.k * q.x, other, sig: `${q.a}|${q.b}|${q.c}|${q.d}` });
-/** kind = [bags on the right pan too?, "<" / ">", the other number is 'all' (k·x) or 'count' (k)] */
+export const card = (key, q, op, other, near) => ({ key, ...q, op, m: q.k * q.x, other, near, sig: `${q.a}|${q.b}|${q.c}|${q.d}` });
+/** kind = [bags on the right pan too?, "<" / ">", the other number is 'all' (k·x) or 'count' (k), the near one is x + 1?] */
 const KINDS = [];
-for (const both of [true, false]) for (const op of ['<', '>']) for (const o of ['all', 'count']) KINDS.push([both, op, o]);
-export const poolOf = (both, o) => CARDS.filter((q) => (q.c > 0) === both && (o === 'all' || q.k < q.x));
-export const make = (r, [both, op, o], key) => { const q = pick(r, poolOf(both, o)); return card(key, q, op, o === 'all' ? q.k * q.x : q.k); };
-export const FIXED = [(key) => card(key, { a: 2, b: 1, c: 0, d: 7, k: 2, x: 3 }, '<', 6)];
+for (const both of [true, false]) for (const op of ['<', '>']) for (const o of ['all', 'count']) for (const up of [true, false]) KINDS.push([both, op, o, up]);
+const nearOf = (q, up) => (up ? q.x + 1 : q.x - 1);
+export const poolOf = (both, o, up) => CARDS.filter((q) => (q.c > 0) === both && (o === 'all' || q.k < q.x) && nearOf(q, up) !== q.k);
+export const make = (r, [both, op, o, up], key) => { const q = pick(r, poolOf(both, o, up)); return card(key, q, op, o === 'all' ? q.k * q.x : q.k, nearOf(q, up)); };
+export const FIXED = [(key) => card(key, { a: 2, b: 1, c: 0, d: 7, k: 2, x: 3 }, '<', 6, 4)];
 export const makeDeck = (r = Math.random) => withFixed(r, deckOf(r, bag(r, KINDS), make, 'tilt'), FIXED);
 
 const bx = (n) => `${n === 1 ? '' : n}x`;
@@ -55,18 +57,19 @@ export const solved1 = (it) => `נשאר [[${left(it)}]], והמאזניים ע�
 
 /* ── step 2 ── */
 const opt = (n, lt) => ({ key: `${lt ? 'lt' : 'gt'}${n}`, n, lt, text: lt ? `[[x < ${n}]]` : `[[${n} < x]]` });
-export const opts = (it) => [it.x, it.other].sort((p, q) => p - q).flatMap((n) => [opt(n, true), opt(n, false)]);
+export const opts = (it) => [it.x, it.other, it.near].sort((p, q) => p - q).flatMap((n) => [opt(n, true), opt(n, false)]);
 export const right = (it) => opt(it.x, it.op === '<').key;
 export const final = (it) => (it.op === '<' ? `x < ${it.x}` : `${it.x} < x`);
 const side = (it) => `הכף עם השקיות היא ה${it.op === '<' ? 'קלה' : 'כבדה'}`;
 export const why2 = (it) => `[[{${it.m}|${it.k}} = ${it.x}]], ו${side(it)}`;
 export function wrong2(it, said) {
   const o = opts(it).find((q) => q.key === said), out = [];
-  if (o.n !== it.x) {
+  if (o.n === it.near) out.push(`[[${it.k} * ${o.n} = ${it.k * o.n}]], ולא [[${it.m}]], לכן מחלקים את [[${it.m}]] ב-[[${it.k}]]`);
+  else if (o.n !== it.x) {
     out.push(it.other === it.m ? `[[${it.m}]] שייך ${it.k === 2 ? 'לשתי השקיות' : `ל-[[${it.k}]] השקיות`} יחד, לא לשקית אחת`
       : `[[${it.k}]] הוא מספר השקיות. כדי למצוא שקית אחת מחלקים את [[${it.m}]] ב-[[${it.k}]]`);
   }
-  if (o.lt !== (it.op === '<')) out.push(`${side(it)}, ולכן שקית אחת שוקלת ${it.op === '<' ? 'פחות' : 'יותר'} מ-[[${it.x}]] ק"ג`);
+  if (o.lt !== (it.op === '<')) out.push(`${side(it)}, ולכן שקית אחת שוקלת ${it.op === '<' ? 'פחות' : 'יותר'} מ-[[${it.x}]]${KG}`);
   return out.join('\n');
 }
 
@@ -82,5 +85,5 @@ export function msg3(it, v) {
   return `זה משקל אפשרי, אבל יש משקל שלם ${it.op === '<' ? 'גדול' : 'קטן'} ממנו שמתאים`;
 }
 export const check3 = (it, vals) => boxes([ans3(it)], vals, (i, v) => msg3(it, v), ['משקל']);
-export const solved3 = (it) => `המשקל ${big(it)} ביותר: [[${ans3(it)}]] ק"ג`;
+export const solved3 = (it) => `המשקל ${big(it)} ביותר: [[${ans3(it)}]]${KG}`;
 export const lesson = 'כשמורידים אותו דבר משתי הכפות, המאזניים נוטים לאותו צד. כך גם באי-שוויון';

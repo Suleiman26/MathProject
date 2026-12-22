@@ -64,7 +64,7 @@ export function check(it, counts, n, vals) {
   if (!v[0]) return { missing: [0], note: 'השלימו גם את המונה' };
   if (!v[1]) {
     const x = readNum(v[0]);
-    if (x === null || x < 0 || x > 1) return { missing: [0], note: 'השלימו גם את המכנה' };
+    if (x === null || x < 0 || x > 1 || (x === 1 && k !== n)) return { missing: [0], note: 'השלימו גם את המכנה' };
     return same(x, k / n) ? { ok: [true], msgs: [] } : { ok: [false], msgs: ['סופרים את כל ההטלות שמתאימות, ומחלקים במספר כל ההטלות'] };
   }
   const f = readFrac(v);

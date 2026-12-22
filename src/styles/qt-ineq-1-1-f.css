@@ -10,6 +10,8 @@
   html[data-page="inequalities"] #root .iqt-it.is-marked > svg { opacity: .3; }
   html[data-page="inequalities"] #root .iqt-line { margin: 8px 0 4px; }
   html[data-page="inequalities"] #root .iqt-said { margin: 0 0 4px; text-align: center; font-size: 1rem; font-weight: 600; line-height: 1.7; color: var(--ok-800, #166534); }
+  /* step 2: six answers, one number a row: "x < 3" on the left, "3 < x" on the right */
+  html[data-page="inequalities"] #root .iqt .srn-opts.is-many { direction: ltr; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 380px; }
   html[data-page="inequalities"] #root .iqt-row { display: flex; justify-content: center; margin: 0 0 4px; }
   html[data-page="inequalities"] #root .iqt-undo { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
   html[data-page="inequalities"] #root .iqt-undo > span { font-size: 1.15rem; line-height: 1; }

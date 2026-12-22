@@ -60,4 +60,6 @@ test('notes, not tries', () => {
   assert.ok(check(it, c, 10, [['', '']]).empty); assert.match(check(it, c, 10, [['', '10']]).note, /המונה/); assert.match(check(it, c, 10, [['4', '']]).note, /המכנה/);
   assert.match(check(it, c, 10, [['4.5', '10']]).note, /שלמים/); assert.ok(ok(check(it, c, 10, [['0.4', '']]))); assert.ok(ok(check(it, c, 10, [['2', '5']])));
   assert.equal(check(it, c, 10, [['0.5', '']]).ok[0], false);
+  // a lone "1" = the denominator was forgotten, unless every roll fits
+  assert.match(check(card('b', 'six'), c, 10, [['1', '']]).note, /המכנה/); assert.ok(ok(check(it, [0, 10, 0, 0, 0, 0], 10, [['1', '']])));
 });

@@ -26,7 +26,7 @@ export default function TapStep({ text, onTap, done, after = null, onEnd }) {
     window.addEventListener('click', guard, true);
     return () => window.removeEventListener('click', guard, true);
   }, []);
-  if (done) return after;
+  if (done) return after || <i className="tps-gone" hidden />;
   const go = () => {
     if (now() - tapped.current < AGAIN_MS) return;
     tapped.current = now();
