@@ -4218,6 +4218,76 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/WhichLcd.jsx, which-lcd.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "st-1-1-d",
+      "date": "2026-12-22",
+      "tab": "1. שכיחות ושכיחות יחסית › תרגול נוסף › מרימים עמודות",
+      "href": "/topics/statistics?ch=1.%20%D7%A9%D7%9B%D7%99%D7%97%D7%95%D7%AA%20%D7%95%D7%A9%D7%9B%D7%99%D7%97%D7%95%D7%AA%20%D7%99%D7%97%D7%A1%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=st-1-1-d",
+      "type": "מרימים עמודות",
+      "desc": "סופרים רשימה של תשובות לסקר, או מחשבים מתוך אחוזים, ומרימים כל עמודה לגובה הנכון. אחר כך מקלידים את השכיחות היחסית של תשובה אחת, או כמה לא בחרו בה.",
+      "answer": [
+        "build",
+        "type-number"
+      ],
+      "level": "easy",
+      "ref": "src/topics/statistics/RaiseBars.jsx, raise-bars.js; src/components/data"
+    },
+    {
+      "id": "st-1-1-e",
+      "date": "2026-12-22",
+      "tab": "1. שכיחות ושכיחות יחסית › תרגול נוסף › האחוזים זזים",
+      "href": "/topics/statistics?ch=1.%20%D7%A9%D7%9B%D7%99%D7%97%D7%95%D7%AA%20%D7%95%D7%A9%D7%9B%D7%99%D7%97%D7%95%D7%AA%20%D7%99%D7%97%D7%A1%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=st-1-1-e",
+      "type": "האחוזים זזים",
+      "desc": "מוסיפים משתתפים לעמודה אחת בלבד, עד שהיא בדיוק האחוז המבוקש מכולם. אחר כך מקלידים את האחוז החדש של עמודה שלא נגעו בה.",
+      "answer": [
+        "build",
+        "type-number"
+      ],
+      "level": "hard",
+      "ref": "src/topics/statistics/MovingPercents.jsx, moving-percents.js; src/components/data"
+    },
+    {
+      "id": "lf-3-1-e",
+      "date": "2026-12-22",
+      "tab": "3. מבוא לפונקציות › תרגול נוסף › עמודות שגדלות",
+      "href": "/topics/linear-function?ch=3.%20%D7%9E%D7%91%D7%95%D7%90%20%D7%9C%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-3-1-e",
+      "type": "עמודות שגדלות",
+      "desc": "הערכים של הפונקציה הם עמודות: בונים את העמודות של x = 4 ושל x = 0, מקלידים את הכלל, ומחשבים בעזרתו ערך רחוק.",
+      "answer": [
+        "build",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/GrowingBars.jsx, growing-bars.js; src/components/data"
+    },
+    {
+      "id": "st-2-3-e",
+      "date": "2026-12-22",
+      "tab": "2. מדדים סטטיסטיים › תרגול נוסף › מיישרים עמודות",
+      "href": "/topics/statistics?ch=2.%20%D7%9E%D7%93%D7%93%D7%99%D7%9D%20%D7%A1%D7%98%D7%98%D7%99%D7%A1%D7%98%D7%99%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=st-2-3-e",
+      "type": "מיישרים עמודות",
+      "desc": "ארבע עמודות של קוביות: מקלידים מה יהיה הגובה המשותף וכמה קוביות יעברו, מיישרים בלחיצות, ואז מחשבים את הגובה החדש כשמצטרפת עמודה חמישית.",
+      "answer": [
+        "type-numbers",
+        "build"
+      ],
+      "level": "medium",
+      "ref": "src/topics/statistics/LevelBars.jsx, level-bars.js; src/components/data/CubeStep.jsx"
+    },
+    {
+      "id": "st-2-5-d",
+      "date": "2026-12-22",
+      "tab": "2. מדדים סטטיסטיים › תרגול נוסף › מותחים נתונים",
+      "href": "/topics/statistics?ch=2.%20%D7%9E%D7%93%D7%93%D7%99%D7%9D%20%D7%A1%D7%98%D7%98%D7%99%D7%A1%D7%98%D7%99%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=st-2-5-d",
+      "type": "מותחים נתונים",
+      "desc": "מזיזים נקודות על ציר עד שהטווח גדל למספר המבוקש והממוצע נשאר, ויש הרבה תשובות נכונות. אחר כך מחשבים בלי ציור בכמה הקטן יורד ובכמה הטווח גדל.",
+      "answer": [
+        "drag-point",
+        "type-numbers"
+      ],
+      "level": "hard",
+      "ref": "src/topics/statistics/StretchDots.jsx, stretch-dots.js; src/components/data"
     }
   ]
 }
