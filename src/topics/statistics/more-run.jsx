@@ -4,7 +4,8 @@
    table, picture) and its STEPS, one after the other (a step shows once the one before it is over):
      { kind: 'num', label, rows, check, solved, intro? } → NumStep (./more-ui.jsx): number / fraction boxes, one
        "בדיקה"; `intro` (optional) is drawn just above its card (e.g. the table of sums that comes with step 2).
-     { kind: 'choice', label, ask, opts: [{ key, text }], right, why, wrong } → ChoiceStep below: one tap answers it.
+     { kind: 'choice', label, ask, opts: [{ key, text }], right, why, wrong, intro? } → ChoiceStep below: one tap answers it;
+       `intro` (optional) is a node above the question, inside the card (e.g. the two equations it asks about).
      { kind: 'own', Comp, props } → the type's own step (qtypes st-2-3-f: a slider): it renders its own .step-card with
        a fixed .step-label and calls onEnd('done' | 'shown') once, like a num step.
    A choice step with `lines: true` (qtypes "tap the wrong line": qs-4-1-c, pp-5-1-b, ix-2-1-c, ea-4-2-a; made by lineStep of
@@ -44,6 +45,7 @@ export function ChoiceStep({ step, res, onEnd, last, allGood, stepRef }) {
   return (
     <div className={`step-card srn-step${done ? ' done' : ''}`} ref={stepRef}>
       <div className="step-label srn-label">{step.label}</div>
+      {step.intro}
       {step.ask && <p className="srn-ask"><Glued text={step.ask} /></p>}
       <div className={`srn-opts${step.lines ? ' srn-lines' : step.opts.length > 2 ? ' is-many' : ''}${step.wide ? ' is-wide' : ''}`} role="group" aria-label={step.label}>
         {step.opts.map((o) => (

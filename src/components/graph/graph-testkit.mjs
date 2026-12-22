@@ -10,13 +10,14 @@
        only there a number with no free place may stand across a line (`over` in ./graph-core.js texts()) */
 import assert from 'node:assert/strict';
 import { lint } from '../sort/sort-testkit.mjs';
-import { DOT, frame, inside, pieces, placed, same, texts, missing, checkOrder } from './graph-core.js';
+import { DOT, frame, inside, pieces, placed, same, texts, missing, checkOrder, lineFrom, markOn, need as needOf, onLine, ownOf, sameLine, lineOf } from './graph-core.js';
 export { lint };
 
 const away = ([l, t, r, b], [x, y]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
 export function picture(win, items, pts = [], name = '', any = false, still) {
   const f = frame(win), shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
-  const all = [...dots.map((d) => d.at), ...pts], T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name), still });
+  const all = [...dots.map((d) => d.at), ...pts], marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, all, still)).filter(Boolean);
+  const T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name), marks, still });
   if (still) {                                                  // one place for every number: none moved, none under a point; curves pass behind their halo
     const T0 = texts(f, { still }); assert.deepEqual(T.nums, T0.nums, `a number moved or hides: ${name}`); assert.deepEqual(T.hidden, []);
   }
@@ -28,6 +29,7 @@ export function picture(win, items, pts = [], name = '', any = false, still) {
     assert.ok(inside(win, q, -1e-9), `outside the window: ${name}`);
     if (!still) for (const b of clear) assert.ok(away(b, [f.X(q[0]), f.Y(q[1])]) >= 2.5, `a text on a line: ${name}`);
   }
+  for (const q of marks) for (const b of boxes) assert.ok(away(b, q) >= DOT + 1, `a text under the ✕ of the line: ${name}`);
   for (const b of boxes) {
     for (const d of all) assert.ok(away(b, [f.X(d[0]), f.Y(d[1])]) >= DOT + (still ? 0.9 : 1), `a text on a point: ${name}`);
     for (const c of boxes) assert.ok(b === c || b[0] >= c[2] || c[0] >= b[2] || b[1] >= c[3] || c[1] >= b[3], `two texts touch: ${name}`);
@@ -39,7 +41,7 @@ export function checkGraph({ makeDeck, spec, n = 3000 }) {
   const deal = makeDeck(), seen = new Set(), hits = new Map();
   let middle = 0, msgs = 0, seed = 7; const rnd = (k) => { seed = (seed * 1664525 + 1013904223) >>> 0; return Math.floor((seed / 4294967296) * k); };
   for (let t = 0; t < n; t++) {
-    const it = deal(), { p, right, truth, says = [] } = spec(it), { win, n: need = 1, order, given = [], answer } = p, [[x0, x1], [y0, y1]] = win;
+    const it = deal(), { p, right, truth, says = [] } = spec(it), { win, order, given = [], answer } = p, need = needOf(p), [[x0, x1], [y0, y1]] = win;
     const single = (q) => (need === 1 ? !!p.check([q]).ok : answer.some((a) => same(a, q)));
     const spots = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) spots.push([x, y]);
     const fits = spots.filter(single); fits.forEach((q) => hits.set(q.join(), (hits.get(q.join()) || 0) + 1));
@@ -53,7 +55,7 @@ export function checkGraph({ makeDeck, spec, n = 3000 }) {
     assert.ok(missing([], need) && (need === 1 || missing(answer.slice(1), need)));
     lint(p.ask); lint(p.label);
     const end = typeof p.solved === 'function' ? [p.solved(answer, false), p.solved(answer, true)] : [p.solved]; end.forEach((s) => s && lint(s));
-    picture(win, given, [], it.sig, false, p.still); picture(win, [...given, ...(p.own ? p.own(answer) : [])], answer, it.sig, false, p.still); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig, false, p.still);
+    picture(win, given, [], it.sig, false, p.still); picture(win, [...given, ...ownOf(p, answer)], answer, it.sig, false, p.still); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig, false, p.still);
     const free = spots.filter((q) => !fixed.some((g) => same(g, q))), tries = [];
     if (need === 1) free.forEach((q) => tries.push([q]));
     else {
@@ -72,9 +74,47 @@ export function checkGraph({ makeDeck, spec, n = 3000 }) {
       assert.ok(truth(r.msg, r.bad.p, r.bad.i), `not true for ${r.bad.p} in ${it.sig}: ${r.msg}`);
       for (const w of says) assert.ok(!r.msg.includes(w), `the message holds the answer: ${r.msg}`);
     }
-    for (let r = 0; r < 12; r++) { const s = []; while (s.length < need) { const q = free[rnd(free.length)]; if (!s.some((x) => same(x, q))) s.push(q); } if (p.own) { picture(win, [...given, ...p.own(s)], s, `own line of ${s.join(' ')} in ${it.sig}`, true); p.own([s[0], null, ...s.slice(2)]); } }
+    for (let r = 0; r < 12; r++) { const s = []; while (s.length < need) { const q = free[rnd(free.length)]; if (!s.some((x) => same(x, q))) s.push(q); } if (p.own || p.line) { picture(win, [...given, ...ownOf(p, s)], s, `own line of ${s.join(' ')} in ${it.sig}`, true, p.still); ownOf(p, [s[0], null, ...s.slice(2)]); } }
   }
   const best = Math.max(...hits.values()) / n;
   assert.ok(middle / n < 0.1, 'the middle of the picture is right too often');
   return { cards: seen.size, messages: msgs, bestConstant: +(best * 100).toFixed(1) };
+}
+
+/* `line` mode judged as a whole (badLine).   checkLine({ makeDeck, spec, n })   spec(it) → { p, right(line), truth(msg, line), says }
+     right / truth are RECOMPUTED from the text the student reads; line = lineOf his points. For every different card: every pair of crossings
+     that gives the right line passes, all other lines (every pair for 40 cards, 400 random pairs for the rest; with `pin` every crossing) fail
+     with a true message that holds none of `says`; at least 2 crossings of the right line are ≥ 1 unit inside besides the pin's; pictures as in checkGraph,
+     the red line with its ✕ too. → { cards, messages, bestLine: how often the most common right line is right, % } */
+export function checkLine({ makeDeck, spec, n = 3000, all = 40 }) {
+  const deal = makeDeck(), seen = new Set(), hits = new Map();
+  let msgs = 0, over = 0, drawn = 0, seed = 5; const rnd = (k) => { seed = (seed * 1664525 + 1013904223) >>> 0; return Math.floor((seed / 4294967296) * k); };
+  for (let t = 0; t < n; t++) {
+    const it = deal(), { p, right, truth, says = [] } = spec(it), { win, pin, given = [], answer } = p, [[x0, x1], [y0, y1]] = win, k = needOf(p);
+    const L = lineFrom(answer, pin), id = `${L.dy / L.dx} ${L.b}`; hits.set(id, (hits.get(id) || 0) + 1);
+    if (seen.has(it.sig)) continue;
+    seen.add(it.sig);
+    assert.ok(Math.max(x1 - x0, y1 - y0) <= 11 && Math.min(x1 - x0, y1 - y0) <= 10, 'the window');
+    const fixed = given.filter((g) => g.kind === 'point').map((g) => g.at), free = [];
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) if (!fixed.some((g) => same(g, [x, y]))) free.push([x, y]);
+    assert.equal(answer.length, k); assert.ok(answer.every((a) => inside(win, a, 1) && free.some((q) => same(q, a))), `the answer: ${it.sig}`);
+    if (pin) assert.ok(fixed.some((g) => same(g, pin)) && inside(win, pin, 1), 'the given point');
+    const good = free.filter((q) => onLine(L, q)); assert.ok(good.filter((q) => inside(win, q, 1)).length >= k, `too few crossings on ${it.sig}`);
+    lint(p.ask); lint(p.label); [false, true].forEach((s) => p.solved && lint(typeof p.solved === 'function' ? p.solved(answer, s) : p.solved));
+    picture(win, given, [], it.sig, false, p.still); picture(win, [...given, ...ownOf(p, answer)], answer, it.sig, false, p.still); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig, false, p.still);
+    let tries = [];
+    if (pin) tries = free.map((q) => [q]);
+    else if (seen.size <= all) free.forEach((a, i) => free.slice(i + 1).forEach((b) => tries.push([a, b])));
+    else for (let i = 0; i < 400; i++) { const a = free[rnd(free.length)], b = free[rnd(free.length)]; if (!same(a, b)) tries.push([a, b]); }
+    if (!pin) good.forEach((a) => good.forEach((b) => same(a, b) || tries.push([a, b])));
+    tries.forEach((v, i) => {
+      const l = pin ? lineOf(pin, v[0]) : lineOf(...v), r = p.check(v, l), ok = sameLine(l, L);
+      assert.equal(!!right(l), ok, `the text does not fix one line: ${it.sig}`); assert.equal(!!r.ok, ok, `${it.sig}: ${JSON.stringify(v)}`);
+      if (ok) return;
+      msgs++; assert.ok(r.bad.line); lint(r.msg, { fb: true }); assert.ok(truth(r.msg, l), `not true for ${v.join(' ')} in ${it.sig}: ${r.msg}`);
+      for (const w of says) assert.ok(!r.msg.includes(w), `the message holds the answer: ${r.msg}`);
+      if (i % 29 === 0) { const red = [...given, { ...l, tone: 'bad' }], name = `red ${v.join(' ')} in ${it.sig}`; picture(win, red, v, name, true, p.still); drawn++; if (texts(frame(win), { still: p.still, shapes: red.filter((s) => s.kind !== 'point'), dots: [...fixed, ...v] }).nums.some((q) => q.over)) over++; }
+    });
+  }
+  return { cards: seen.size, messages: msgs, bestLine: +((100 * Math.max(...hits.values())) / n).toFixed(1), over: `${over} of ${drawn}` };
 }

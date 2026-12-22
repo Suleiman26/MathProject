@@ -1,6 +1,6 @@
 'use client';
 /* /dev/graph: the shared graph step (src/components/graph) as a student sees it, one kind at a time, inside the page frame of
-   a topic (top bar, StepRun card, stats runtime). ?t=three | corner | free | draw | path. Local and preview links only. */
+   a topic (top bar, StepRun card, stats runtime). ?t=three | corner | free | draw | path | line | pin. Local and preview links only. */
 import React, { useEffect, useState } from 'react';
 import { initRuntime } from '@/lib/mp-runtime';
 import TopBar from '@/components/TopBar';
@@ -15,6 +15,8 @@ const KINDS = [
   { id: 'free', name: 'לפי תנאי', Comp: lazyType(() => import('@/topics/linear-function/ByCondition')) },
   { id: 'draw', name: 'ציור', Comp: lazyType(() => import('@/topics/linear-function/PointDrawing')) },
   { id: 'path', name: 'מסלול', Comp: lazyType(() => import('@/topics/linear-function/WhereLands')) },
+  { id: 'line', name: 'ישר', Comp: lazyType(() => import('@/topics/linear-function/TwoConditions')) },
+  { id: 'pin', name: 'ישר דרך נקודה', Comp: lazyType(() => import('@/topics/linear-function/PinSlope')) },
 ];
 
 export default function GraphLab() {

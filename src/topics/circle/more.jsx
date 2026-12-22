@@ -35,6 +35,7 @@ export const CIRC_MORE = {
   '5. קשת': [
     { id: 'cir-5-1-g', label: 'איזה חלק?', Comp: lazyType(() => import('./types/ArcPart.jsx')) },
     { id: 'cir-5-1-a', label: 'מטוטלת', Comp: lazyType(() => import('./types/Pendulum.jsx')) },
+    { id: 'cir-5-1-d', label: 'קשת במידה מדויקת', Comp: lazyType(() => import('./types/ArcExact.jsx')) },
     { id: 'cir-5-1-e', label: 'מה שייך להיקף?', Comp: lazyType(() => import('./types/BorderLines.jsx')) },
     { id: 'cir-5-1-b', label: 'מסגרת עם קשת', Comp: lazyType(() => import('./types/ArchFrame.jsx')) },
   ],
