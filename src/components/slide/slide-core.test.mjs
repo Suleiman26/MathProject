@@ -12,7 +12,7 @@ test('values, the native control, ticks', () => {
   assert.deepEqual([controlOf(K).min, controlOf(K).to(-3), controlOf(K).from(-3)], [-6, -3, -3]);
   const c = controlOf(S); assert.deepEqual([c.min, c.max, c.to(1.9), c.from(3)], [0, 5, 3, 1.9]);
   assert.deepEqual(ticksOf(K), [{ v: -6, text: '−6' }, { v: 0, text: '0' }, { v: 6, text: '6' }]);
-  assert.equal(ticksOf(S).length, 6); assert.equal(ticksOf({ min: 2, max: 36 }).length, 2);
+  assert.equal(ticksOf(S).length, 6); assert.equal(ticksOf({ min: 2, max: 36 }).length, 2); assert.equal(ticksOf({ ...K, every: true }).length, 13);
   assert.ok(crossesZero(K) && !crossesZero(S) && !crossesZero({ min: 0, max: 5 }));
   assert.equal(show(0.1 + 0.2), '0.3'); assert.equal(show(-2), '−2');
 });
