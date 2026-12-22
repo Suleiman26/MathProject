@@ -18,7 +18,13 @@ export const TRI_MORE = {
   ],
   '2. סוגי משולשים': [],
   '4. חפיפה': [],
-  'ישר זווית': [],
+  'ישר זווית': [
+    { id: 'tri-3-1-a', label: 'איפה הזווית הישרה?', Comp: lazyType(() => import('./types/WhereRight.jsx')) },
+    { id: 'tri-3-1-g', label: 'איזה אורך לא ייתכן?', Comp: lazyType(() => import('./types/NotPossible.jsx')) },
+    { id: 'tri-3-2-a', label: 'הגובה ליתר', Comp: lazyType(() => import('./types/HypHeight.jsx')) },
+    { id: 'tri-3-3-g', label: 'המשפט באותיות אחרות', Comp: lazyType(() => import('./types/OtherLetters.jsx')) },
+    { id: 'tri-3-3-i', label: 'צלע, היקף ושטח', Comp: lazyType(() => import('./types/SidePerArea.jsx')) },
+  ],
   'הגדרות ותכונות': [
     { id: 'tri-3-5-b', label: 'שוק מתוך היקף', Comp: lazyType(() => import('./types/LegPerimeter.jsx')) },
     { id: 'tri-3-6-c', label: 'זווית הבסיס שנשכחה', Comp: lazyType(() => import('./types/ForgotBase.jsx')) },
