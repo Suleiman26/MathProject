@@ -4,7 +4,20 @@
 @layer page {
   html[data-page="parabola-practice"] #root .content:is(.gk-host, .gk-host-panel) { max-width: 900px; padding-inline: 16px; }
   html[data-page="parabola-practice"] #root .content.gk-host { margin-top: 24px; }
-  html[data-page="parabola-practice"] #root .gk-host-btn { min-width: 72px; }
+  /* the "תרגול · תרגול נוסף" row: same look as in linear-function (qt-lf-host.css). This page has no .sub-tabs / .sub-tab-btn rules,
+     so the two buttons touched, had no padding and stood on the right of the chips under them. */
+  html[data-page="parabola-practice"] #root .gk-host-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 728px; margin: 0 0 16px; }
+  html[data-page="parabola-practice"] #root .gk-host-row .gk-host-btn {
+    min-width: 72px; min-height: 44px; margin: 0; padding: 8px 18px; border-radius: var(--r-pill);
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-size: .9rem; font-weight: 500; line-height: 1.2; box-shadow: none;
+  }
+  html[data-page="parabola-practice"] #root .gk-host-row .gk-host-btn:is(.active, .gk-on) {
+    background: var(--a-50); border-color: var(--a-300); color: var(--a-800); font-weight: 600;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="parabola-practice"] #root .gk-host-row .gk-host-btn:not(.active):not(.gk-on):hover { border-color: var(--line-strong); color: var(--ink); }
+  }
   html[data-page="parabola-practice"] #root .gk-host-panel > .gk-more { max-width: 728px; margin-inline-start: 0; }
 
   html[data-page="parabola-practice"] #root .ppk-graph { margin: 4px 0 12px; padding: 6px 4px; border-radius: 14px; background: #fff; border: 1px solid var(--line, #e7e5e0); }
