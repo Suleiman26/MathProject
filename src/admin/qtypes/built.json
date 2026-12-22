@@ -4512,56 +4512,131 @@
       "ref": "src/topics/parabola-practice/types/NoFormula.jsx, no-formula.js; src/components/graph/"
     },
     {
-      "id": "qs-3-1-e",
+      "id": "cir-5-1-d",
       "date": "2026-12-22",
-      "tab": "3. בידוד x² › תרגול נוסף › בלי לפתור",
-      "href": "/topics/quadratic-solver?ch=3.%20%D7%91%D7%99%D7%93%D7%95%D7%93%20x%C2%B2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-3-1-e",
-      "type": "כמה פתרונות יש?",
-      "desc": "שש משוואות ושלוש קופסאות: שני פתרונות, פתרון אחד, אין פתרון. ממיינים בלי לפתור עד הסוף, לפי המספר ש-x² שווה לו אחרי הבידוד (קופסה יכולה להישאר ריקה). הודעת הטעות מבודדת את x² ושואלת על הריבוע.",
+      "tab": "5. קשת › תרגול נוסף › קשת במידה מדויקת",
+      "href": "/topics/circle?ch=5.%20%D7%A7%D7%A9%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-5-1-d",
+      "type": "קשת במידה מדויקת",
+      "desc": "מחשבים איזו זווית נותנת קשת באורך מבוקש, ומזיזים אליה מחוון: הגזרה והקשת זזות יחד איתו. אחר כך איזו זווית נותנת את אותה קשת במעגל אחר, גדול או קטן פי 2 או 3.",
       "answer": [
-        "drag-sort"
+        "slider",
+        "type-number"
       ],
       "level": "medium",
-      "ref": "src/topics/quadratic-solver/types/NoSolving.jsx, no-solving.js; src/components/sort/"
+      "ref": "src/topics/circle/types/ArcExact.jsx, arc-exact.js; src/components/slide/OnceSlide.jsx"
     },
     {
-      "id": "ea-4-2-e",
+      "id": "ineq-2-2-e",
       "date": "2026-12-22",
-      "tab": "4 — לינארית עם מכנה › תרגול נוסף › אותו פתרון?",
-      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-2-e",
-      "type": "אותו פתרון או פתרון אחר?",
-      "desc": "משוואה עם שבר למעלה ושש משוואות שדומות לה. ממיינים לאילו יש אותו פתרון ולאילו פתרון אחר. הודעת הטעות אומרת מה עשו למשוואה, ובסוף רואים את הפתרון של כל כרטיס.",
+      "tab": "2. ציר מספרים › תרגול נוסף › הקצה שנוסע",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-2-e",
+      "type": "הקצה שנוסע",
+      "desc": "אי-שוויון עם מספר a שנשלט במחוון: מחשבים איזה a מביא את הקצה של הקו הצבוע למקום המסומן, ומזיזים. אחר כך לאן יזוז הקצה, ובכמה, כש-a יגדל או יקטן.",
       "answer": [
-        "drag-sort"
+        "slider",
+        "choice"
       ],
       "level": "medium",
-      "ref": "src/topics/equations-advanced/SameSolution.jsx, same-solution.js, match-kit.js; src/components/sort/"
+      "ref": "src/topics/inequalities/MovingRay.jsx, moving-ray.js; src/components/slide/OnceSlide.jsx"
     },
     {
-      "id": "ea-6-5-f",
+      "id": "ineq-1-1-e",
       "date": "2026-12-22",
-      "tab": "6 — הכל יחד › תרגול נוסף › מה יישאר?",
-      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-5-f",
-      "type": "לינארית או ריבועית?",
-      "desc": "חמש משוואות עם סוגריים ושתי קופסאות. לפני שפותחים סוגריים מחליטים אם האיברים עם x² מתבטלים ונשארת משוואה לינארית, או שנשארת ריבועית. בסוף רואים מה יצא מכל משוואה.",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › איפה הנורה נדלקת?",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-e",
+      "type": "איפה הנורה נדלקת?",
+      "desc": "מזיזים מחוון של x מעל ציר מספרים, ונורה דולקת רק כשאי-השוויון נכון. מקלידים את הגבול המדויק, שאינו מספר שלם, ובוחרים את הפתרון.",
       "answer": [
-        "drag-sort"
+        "slider",
+        "type-number",
+        "choice"
       ],
       "level": "medium",
-      "ref": "src/topics/equations-advanced/WhatRemains.jsx, what-remains.js, match-kit.js; src/components/sort/"
+      "ref": "src/topics/inequalities/LampSwitch.jsx, lamp-switch.js"
     },
     {
-      "id": "ea-7-3-e",
+      "id": "qs-6-1-d",
       "date": "2026-12-22",
-      "tab": "6 — הכל יחד › תרגול נוסף › איך זה מתפרק?",
-      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-7-3-e",
-      "type": "ארבע שיטות, ארבע קופסאות",
-      "desc": "חמש משוואות ריבועיות לא מסודרות וארבע קופסאות: גורם משותף, הפרש ריבועים, סוגריים בריבוע, טרינום עם שני סוגריים שונים. מעבירים הכול לאגף אחד ומחליטים איך הביטוי מתפרק (קופסה יכולה להישאר ריקה). בסוף רואים את הפירוק של כל משוואה.",
+      "tab": "6. שאלות מילוליות › תרגול נוסף › המלבן שמשתנה",
+      "href": "/topics/quadratic-solver?ch=6.%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9E%D7%99%D7%9C%D7%95%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-6-1-d",
+      "type": "המלבן שמשתנה",
+      "desc": "מלבן שהאורך שלו תלוי ברוחב לפי הסיפור: מחשבים איזה רוחב נותן את השטח, ומזיזים אליו מחוון. אחר כך בוחרים משוואה מארבע.",
       "answer": [
-        "drag-sort"
+        "slider",
+        "choice"
       ],
       "level": "medium",
-      "ref": "src/topics/equations-advanced/HowFactors.jsx, how-factors.js, match-kit.js; src/components/sort/"
+      "ref": "src/topics/quadratic-solver/types/LiveRect.jsx, live-rect.js; src/components/slide/OnceSlide.jsx"
+    },
+    {
+      "id": "lf-2-1-a",
+      "date": "2026-12-22",
+      "tab": "2. סימון נקודות › תרגול נוסף › נקודות מטבלה",
+      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-a",
+      "type": "נקודות מטבלה",
+      "desc": "טבלה קצרה של x ו-y: מסמנים את שלוש הנקודות, מחליטים אם הן על קו ישר אחד, ואז מסמנים את הנקודה הבאה או מתקנים את הנקודה שלא במקום.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/TablePoints.jsx, table-points.js; src/components/graph/"
+    },
+    {
+      "id": "lf-6-3-d",
+      "date": "2026-12-22",
+      "tab": "6. משוואת y=mx+b › תרגול נוסף › ישר לפי שני תנאים",
+      "href": "/topics/linear-function?ch=6.%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20y%3Dmx%2Bb&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-6-3-d",
+      "type": "ישר לפי שני תנאים",
+      "desc": "שני תנאים במילים: נקודה וחיתוך עם ציר y, או חיתוך עם שני הצירים. מציירים את הישר בשתי נקודות, מקלידים את השיפוע, ומחשבים את y בנקודה רחוקה.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/TwoConditions.jsx, two-conditions.js; src/components/graph/"
+    },
+    {
+      "id": "lf-8-1-d",
+      "date": "2026-12-22",
+      "tab": "8. ישר מ-m ונקודה › תרגול נוסף › נקודה ושיפוע",
+      "href": "/topics/linear-function?ch=8.%20%D7%99%D7%A9%D7%A8%20%D7%9E-m%20%D7%95%D7%A0%D7%A7%D7%95%D7%93%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-8-1-d",
+      "type": "ציר וסיבוב",
+      "desc": "נקודה אחת נתונה, ומסמנים עוד נקודה כדי שהישר יקבל את השיפוע המבוקש. קוראים את b מהציור, ואז מוצאים את b של ישר אחר דרך אותה נקודה, בלי ציור.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/PinSlope.jsx, pin-slope.js; src/components/graph/"
+    },
+    {
+      "id": "ix-1-1-d",
+      "date": "2026-12-22",
+      "tab": "1. ישר–ישר › תרגול נוסף › מנחשים ובודקים",
+      "href": "/topics/intersection?ch=1.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%99%D7%A9%D7%A8&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-1-1-d",
+      "type": "קודם מנחשים, אחר כך בודקים",
+      "desc": "שני ישרים מצוירים בלי משוואות: מסמנים את נקודת החיתוך, ואז המשוואות מופיעות עם ההצבה. אחר כך, בלי ציור, מחליטים על איזה משני ישרים נמצאת נקודה.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/GuessCheck.jsx, guess-check.js; src/components/graph/"
+    },
+    {
+      "id": "ix-2-1-d",
+      "date": "2026-12-22",
+      "tab": "2. ישר–פרבולה › תרגול נוסף › ישר דרך שתי נקודות",
+      "href": "/topics/intersection?ch=2.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-2-1-d",
+      "type": "ישר דרך שתי נקודות על הפרבולה",
+      "desc": "מסמנים על פרבולה מצוירת שתי נקודות לפי ה-x שלהן, והישר עובר דרכן. מקלידים את m ואת b, ורואים שהמשוואה המשותפת מחזירה את אותם ערכי x.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/LineOnCurve.jsx, line-on-curve.js; src/components/graph/"
     }
   ]
 }

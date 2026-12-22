@@ -1,4 +1,4 @@
-/* What stands around the shared graph step (qt-graph.css) in the linear-function types lf-1-1-f and lf-2-1-e. Prefix lfgt-. */
+/* What stands around the shared graph step (qt-graph.css) in the linear-function types lf-1-1-f, lf-2-1-e and lf-6-3-d. Prefix lfgt-. */
 @layer page {
   html[data-page="linear-function"] #root .lfgt-go .srn-q { margin-bottom: 4px; }
   html[data-page="linear-function"] #root .lfgt-go .lfgt-moves { margin-bottom: 12px; font-size: 1.15rem; }
@@ -8,6 +8,10 @@
   html[data-page="linear-function"] #root .lfgt-list li { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 3px 11px; border-radius: 999px; background: #f0fdfa; box-shadow: inset 0 0 0 1px #99f6e4; font-weight: 700; color: var(--ink); }
   html[data-page="linear-function"] #root .lfgt-list.is-order li { padding-inline-start: 5px; }
   html[data-page="linear-function"] #root .lfgt-list b { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #0d9488; color: #fff; font-size: .74rem; }
+  /* lf-6-3-d: the two conditions, numbered */
+  html[data-page="linear-function"] #root .lfgt-conds { display: grid; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+  html[data-page="linear-function"] #root .lfgt-conds li { display: flex; align-items: center; gap: 9px; margin: 0; padding: 7px 10px; border-radius: 12px; background: #f0fdfa; box-shadow: inset 0 0 0 1px #99f6e4; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  html[data-page="linear-function"] #root .lfgt-conds b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #0d9488; color: #fff; font-size: .8rem; }
   /* width and height: the unit is a whole word ("יחידות"), so it needs a column of its own size; on 320 phones the box gives it the room */
   html[data-page="linear-function"] #root .srn-numwrap:has(> .lfgt-size) .stn-row { grid-template-columns: 3.4em 108px auto; }
   @media (max-width: 359.98px) {
