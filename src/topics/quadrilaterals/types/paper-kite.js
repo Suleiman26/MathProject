@@ -8,7 +8,7 @@ import { CM, CM2, NB, trap, withDiags } from './story-kit.js';
 
 export const TEXT = {
   title: 'עפיפון מנייר', label1: '1. עפיפון אחד', many: '2. כל העפיפונים', count: '2. כמה עפיפונים?',
-  lesson: 'המקלות הם האלכסונים, ולכן הנייר לעפיפון אחד הוא מכפלת המקלות חלקי [[2]]',
+  lesson: 'המקלות הם האלכסונים, ולכן הנייר לעפיפון אחד הוא מכפלת המקלות חלקי\u00a0[[2]]',
 };
 export const MAX = 200;
 /* the kite flies to the right, its tail behind it (a standing one was half as big and did not share a phone's screen with the keypad):
@@ -43,7 +43,7 @@ export function drawing(p, q) {
   return { under, ...withDiags(`k${key}`, fig, under, [[['T', 'B'], p, LONG], [['L', 'R'], q, SHORT, 'in']], MAX) };
 }
 export function makeCard(r, kind, key) {
-  const his = kind === 'his', k = his ? 'many' : kind, [p, q] = his ? [60, 40] : pick(r, STICKS), n = his ? 5 : ri(r, 3, 8), one = (p * q) / 2;
+  const his = kind === 'his', k = his ? 'many' : kind, [p, q] = his ? [60, 40] : pick(r, STICKS), n = his ? 5 : ri(r, 3, k === 'many' ? 8 : 12), one = (p * q) / 2;
   const rest = k === 'rest' ? pick(r, [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8].map((x) => Math.round((x * one) / 100) * 100).filter((x) => x >= 100 && x <= 0.85 * one)) : 0;
   const paper = n * one + rest, it = { key, kind: k, p, q, n, one, rest, paper, ...drawing(p, q), sig: `${k[0]}${p},${q},${n}` };
   const sticks = `עפיפון בנוי משני מקלות מאונכים, [[${p}]]${NB}${CM} ו-[[${q}]]${NB}${CM}, ומכוסה בנייר`;
@@ -54,7 +54,7 @@ export function makeCard(r, kind, key) {
   it.check1 = checkNums(it, 1, { answers: [one], names: [{ t: 'שטח', m: true }], msg: (i, v) => {
     if (v <= 0) return 'שטח גדול מ-[[0]]';
     return trap(v, [[p * q, 'זה השטח של המלבן שמסביב לעפיפון'], [one / 2, 'זה הנייר לחצי עפיפון'], [p + q, 'חיברתם את המקלות. לשטח צריך לכפול אותם'], [(p + q) / 2, 'חיברתם את המקלות. לשטח צריך לכפול אותם'],
-      [k === 'many' ? n * one : paper, k === 'many' ? 'כאן שואלים רק על עפיפון אחד' : 'זה כל הנייר שיש. כמה נייר צריך לעפיפון אחד?']], 'שטח הדלתון הוא מכפלת האלכסונים חלקי [[2]], והמקלות הם האלכסונים');
+      [k === 'many' ? n * one : paper, k === 'many' ? 'כאן שואלים רק על עפיפון אחד' : 'זה כל הנייר שיש. כמה נייר צריך לעפיפון אחד?']], 'שטח הדלתון הוא מכפלת האלכסונים חלקי\u00a0[[2]], והמקלות הם האלכסונים');
   } });
   const each = `לכל עפיפון צריך [[${one}]]${NB}${CM2}`;
   it.check2 = checkNums(it, 2, { answers: [k === 'many' ? paper : n], names: [{ t: k === 'many' ? 'שטח' : 'מספר', m: true }], msg: k === 'many' ? (i, v) => {
