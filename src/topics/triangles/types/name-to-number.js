@@ -2,7 +2,7 @@
    bisector half of the angle, the altitude 90° minus the angle beside it. The order changes; the marks show after the answer. */
 import { bag, deckOf, pick, ri, shuffle } from '../../equations-advanced/more-kit.js';
 import { checkBoxes } from '../../statistics/num-check.js';
-import { NAMES, LETTERS, POSITIVE, DIM, deg, sid, aid, drawCev, markOf, pickScalene, eq } from './cev.js';
+import { NAMES, halvesOut, LETTERS, POSITIVE, DIM, deg, sid, aid, drawCev, markOf, pickScalene, eq } from './cev.js';
 import { notAngle } from './iso.js';
 
 export const TEXT = {
@@ -16,7 +16,7 @@ function part(r, kind, l) {
   const near = `∢${x}${v}${f}`, tri3 = `${v}${b === x ? b + f : f + c}`;
   if (kind === 'med') {
     const BC = 2 * ri(r, 4, 15), ans = BC / 2, half = x === b ? `${b}${f}` : `${f}${c}`, m = markOf('med', l);
-    const { tri, fig } = pickScalene(r, kind, l, (t, P) => drawCev(P, l, { sides: m.sides.map((s) => ({ ...s, ...([s.a, s.b].includes(x) ? { ask: String(ans) } : { value: String(ans) }) })), dim: { value: String(BC) } }));
+    const { tri, fig } = pickScalene(r, kind, l, (t, P) => drawCev(P, l, { sides: m.sides.map((s) => ({ ...s, ...([s.a, s.b].includes(x) ? { ask: String(ans) } : { value: String(ans) }) })), dim: { value: String(BC), off: 36 } }), undefined, (L, fig) => halvesOut(L, fig, l));
     return {
       kind, l, tri, fig, ans, half, given: BC, unit: 'ס"מ', row: 'האורך', noun: 'אורך', other: sid(y, f), part: sid(x, f), hide: [sid(y, f)],
       text: `${seg} הוא תיכון במשולש [[${name}]], ו-[[${b}${c} = ${BC}]] ס"מ`, ask: `מה האורך של [[${half}]]?`,
@@ -36,7 +36,7 @@ function part(r, kind, l) {
   }
   let g, ans; const mine = aid(x, v, f), at = `∢${x}`;
   const { tri, fig } = pickScalene(r, kind, l, (t, P) => { g = x === b ? t.B : t.C; ans = 90 - g; return drawCev(P, l, { angles: [...markOf('alt', l).angles.map((a) => ({ ...a, b: x })), { id: mine, v, a: x, b: f, value: deg(ans) }, { id: 'given', v: x, a: v, b: f, value: deg(g) }] }); },
-    (t) => { const q = x === b ? t.B : t.C; return q !== 45 && q >= 28 && q <= 70; });
+    (t) => { const q = x === b ? t.B : t.C; return Math.abs(q - 45) >= 3 && q >= 28 && q <= 70; });
   return {
     kind, l, tri, fig, ans, given: g, unit: '°', row: 'הזווית', noun: 'זווית', part: mine, hide: ['sq'],
     text: `${seg} הוא גובה במשולש [[${name}]], ו-[[${at} = ${deg(g)}]]`, ask: `מה הגודל של [[${near}]]?`,

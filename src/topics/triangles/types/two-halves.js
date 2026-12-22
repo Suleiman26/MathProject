@@ -4,6 +4,7 @@
    'half'  the area of ABC, BM → the area of ABM → AM */
 import { bag, deckOf, pick } from '../../equations-advanced/more-kit.js';
 import { checkBoxes } from '../../statistics/num-check.js';
+import { layout, snugH } from '../../../components/geo/geo-core.js';
 import { ISO_LETTERS, POSITIVE, sid, drawCev, isoPoints, legTicks, honestRatio, clean, eq } from './cev.js';
 
 export const TEXT = {
@@ -14,23 +15,29 @@ const CM = 'ס"מ', CM2 = 'סמ"ר';
 /** [half of the base, altitude]: whole areas, never two equal numbers on the card */
 export const PAIRS = []; for (let b = 3; b <= 14; b++) for (let h = 4; h <= 24; h++) if (b !== h && (b * h) % 2 === 0 && honestRatio(h / b)) PAIRS.push([b, h]);
 
+/** does the altitude's number stand in the half of y? */
+export function numberIn(fig, [v, , , f], y) {
+  const L = layout(fig, { H: snugH(fig) }), t = L.texts.find((x) => x.for === sid(v, f));
+  return !!t && Math.sign(t.x - L.pts[f][0]) === Math.sign(L.pts[y][0] - L.pts[f][0]);
+}
 export function makeCard(r, kind, key) {
   const l = pick(r, ISO_LETTERS), [v, b, c, f] = l, left = r() < 0.5, x = left ? b : c, y = left ? c : b; let B, H, fig;
   const half = left ? `${b}${f}` : `${f}${c}`, tri = left ? `${v}${b}${f}` : `${v}${f}${c}`, name = `${v}${b}${c}`, alt = `${v}${f}`;
   do {
     [B, H] = pick(r, PAIRS);
     const P = isoPoints({ ratio: H / B }, l), mid = (p) => [0.4 * P[p][0], 0.3 * (H / B)], S = String((B * H) / 2);
-    fig = drawCev({ ...P, _x: mid(x), _y: mid(y) }, l, {
-      sides: [...legTicks(l), { a: x, b: f, ...(kind === 'whole' ? { ask: String(B) } : { value: String(B) }) }, { a: v, b: f, ...(kind === 'half' ? { ask: String(H) } : { value: String(H) }) }],
+    // the altitude's number stands in the other half, not in the one whose area is asked (which side of its line: by the order of its ends)
+    fig = [[v, f], [f, v]].map(([p, q]) => drawCev({ ...P, _x: mid(x), _y: mid(y) }, l, {
+      sides: [...legTicks(l), { a: x, b: f, ...(kind === 'whole' ? { ask: String(B) } : { value: String(B) }) }, { a: p, b: q, ...(kind === 'half' ? { ask: String(H) } : { value: String(H) }) }],
       angles: [{ id: 'sq', v: f, a: v, b: y, right: true }], regions: [{ id: 'rx', pts: [v, x, f] }, { id: 'ry', pts: [v, y, f] }],
       notes: [{ at: '_x', text: `S=${S}`, dir: [0, -1] }, { at: '_y', text: `S=${S}`, dir: [0, -1] }],
-    });
-  } while (!clean(fig));
+    })).find((g) => numberIn(g, l, y) && clean(g));
+  } while (!fig);
   const S = (B * H) / 2, W = B * H;
   const mHalfLen = (n) => (n <= 0 ? POSITIVE : eq(n, W) ? `זה שטח של מלבן שצלעותיו [[${B}]] ו-[[${H}]], והמשולש [[${tri}]] הוא חצי ממנו` : eq(n, B + H) ? 'חיברתם את האורכים. בשטח כופלים אותם'
     : `המשולש [[${tri}]] ישר זווית: שטחו הוא מכפלת הניצבים [[${half}]] ו-[[${alt}]] חלקי [[2]]`);
   const mWhole = (n) => (n <= 0 ? POSITIVE : eq(n, S) ? 'זה השטח של אחד משני המשולשים הזהים' : n < S ? `המשולש [[${name}]] גדול מ-[[${tri}]], ולכן שטחו גדול מ-[[${S}]]`
-    : kind === 'len' && eq(n, 2 * W) ? `זו מכפלת הבסיס [[${b}${c}]] בגובה, והשטח הוא חצי ממנה` : `המשולש [[${name}]] מורכב משני משולשים זהים, והשטח של כל אחד הוא [[${S}]]`);
+    : kind === 'len' && eq(n, 2 * W) ? `זה פי [[4]] מהשטח של [[${tri}]], ובמשולש [[${name}]] יש רק שני משולשים כאלה` : `המשולש [[${name}]] מורכב משני משולשים זהים, והשטח של כל אחד הוא [[${S}]]`);
   const mHalf = (n) => (n <= 0 ? POSITIVE : eq(n, W) ? `[[${W}]] הוא השטח של כל המשולש [[${name}]]` : n > W ? `המשולש [[${tri}]] הוא חלק מהמשולש [[${name}]], ולכן שטחו קטן מ-[[${W}]]` : 'הגובה לבסיס מחלק את המשולש לשני משולשים זהים');
   const mLen = (n) => {
     const want = kind === 'whole' ? half : alt, given = kind === 'whole' ? H : B, ans = kind === 'whole' ? B : H;

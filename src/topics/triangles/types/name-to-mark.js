@@ -1,7 +1,7 @@
 /* qtype tri-3-7-g "מהשם אל הסימון": the name of a segment → the equality that follows from it; then the way back in another triangle: an
    equality → the name, or "cannot know". No drawing before the answer (it would give it away); the marked drawing comes after it. */
 import { bag, deckOf, pick, ri, shuffle } from '../../equations-advanced/more-kit.js';
-import { KINDS, NAMES, LETTERS, drawCev, markOf, pickScalene, isoPoints, clean } from './cev.js';
+import { KINDS, NAMES, LETTERS, drawCev, markOf, pickScalene, isoPoints, clean, lookAlike } from './cev.js';
 import { claimOf, saysOf } from './one-gives-three.js';
 
 export const TEXT = {
@@ -36,11 +36,12 @@ function unknown(r, l) {
       const B = ri(r, 24, 66), C = ri(r, 24, 80), Q = Math.PI / 180, vb = Math.sin(C * Q) / Math.sin((B + C) * Q), x = vb / 2 / Math.cos(B * Q);
       if (180 - B - C < 40 || Math.abs(B - (180 - B - C) / 2) < 8) continue;               // the bisector's foot is somewhere else
       const swap = r() < 0.5, m = ([a, y]) => (swap ? [1 - a, y] : [a, y]), [p, q] = swap ? [c, b] : [b, c];
-      if (Math.min(Math.abs(x - 0.5), Math.abs(x - vb * Math.cos(B * Q))) < 0.07 || Math.abs(180 - 2 * B - 90) < 6) continue;
+      if (Math.min(Math.abs(x - 0.5), Math.abs(x - vb * Math.cos(B * Q))) < 0.07 || Math.abs(180 - 2 * B - 90) < 8) continue;
       if (x > 0.86 || x < 0.14) continue;
       P = { [v]: m([vb * Math.cos(B * Q), vb * Math.sin(B * Q)]), [p]: m([0, 0]), [q]: m([1, 0]), [f]: m([x, 0]) };
       sides = [{ a: v, b: f, ticks: 1 }, { a: f, b: p, ticks: 1 }]; given = p === b ? `${v}${f} = ${b}${f}` : `${v}${f} = ${f}${c}`;
     }
+    if (lookAlike(P, l)) continue;
     const fig = drawCev(P, l, { sides });
     if (clean(fig)) return { fig, given, legs };
   }

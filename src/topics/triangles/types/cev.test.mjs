@@ -5,7 +5,7 @@ import { seeded } from '../../equations-advanced/more-kit.js';
 import { layout, snugH, toScreen } from '../../../components/geo/geo-core.js';
 import { angle, about, deckRules, distinct, figOk, len, lint, nums, passes, places, printed, refused, sample, share } from './tri-testkit.mjs';
 import { points } from './three-segments.js';
-import { KINDS, NAMES, inside } from './cev.js';
+import { KINDS, NAMES, inside, halvesOut } from './cev.js';
 import * as OG from './one-gives-three.js';
 import * as NM from './name-to-mark.js';
 import * as NN from './name-to-number.js';
@@ -41,6 +41,16 @@ function trueFig(fig, given = {}) {
 }
 /** no angle's number stands outside its triangle */
 const figIn = (fig, o) => { const L = figOk(fig, o); assert.ok(inside(L, fig), JSON.stringify(fig.points)); return L; };
+/** every two sides / angles of one part of the figure (whole, two small triangles, halves, foot against 90°) are equal, or differ enough to be seen */
+function noLookAlike(fig, [v, b, c, f], what) {
+  const two = (n, x, y, least) => { const d = Math.abs(x - y); assert.ok(d < 1e-6 || d >= least, `${what}: ${n} look equal, ${x.toFixed(2)} and ${y.toFixed(2)}`); };
+  for (const [x, y, z] of [[v, b, c], [v, b, f], [v, f, c]]) {
+    const S = [x + y, y + z, x + z].map((n) => len(fig, n)), A = [angle(fig, x, y, z), angle(fig, y, x, z), angle(fig, z, x, y)];
+    for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) { two(`sides of ${x}${y}${z}`, S[i], S[j], 0.05 * Math.max(S[i], S[j])); two(`angles of ${x}${y}${z}`, A[i], A[j], 3.01); }
+  }
+  const h = [len(fig, b + f), len(fig, f + c)]; two('halves of the side', ...h, 0.05 * Math.max(...h));
+  two('halves of the angle', angle(fig, v, b, f), angle(fig, v, f, c), 3.01); two('the foot and 90', angle(fig, f, v, b), 90, 3.01);
+}
 const lintAll = (o, max) => o.forEach((x) => lint(x, max));
 const byKey = (o) => Object.fromEntries(o.map((x) => [x.key, x.text]));
 /** how often a rule that sees only the options picks the right one */
@@ -96,15 +106,16 @@ test('tri-3-7-h: the name gives a number', () => {
     assert.ok(passes(p.check([String(p.ans)])));
     for (const x of [...wrongs, p.given, 180 - p.given, p.given + 1]) if (x !== p.ans) for (const m of refused(p.check([String(x)]))) assert.ok(!nums(m).includes(p.ans) || p.ans === x || (p.ans === 90), m);
     const L = layout(p.fig, { H: snugH(p.fig) }); assert.ok(L.texts.some((t) => t.for === p.part), p.part);
+    if (p.kind === 'med') assert.ok(halvesOut(L, p.fig, p.l), 'a half has its number inside the triangle');
   } }
   console.log('3-7-h different', n, 'answers', Object.fromEntries(Object.entries(used).map(([k, s]) => [k, s.size]))); assert.ok(Object.values(used).every((s) => s.size >= 8));
 });
 test('tri-3-9-c: a bisector that is not an altitude', () => {
-  const cards = sample(BA.makeDeck, seeded(4), 3000); const n = deckRules(cards, 120, (c) => c.kind), drawn = new Set();
+  const cards = sample(BA.makeDeck, seeded(4), 3000); const n = deckRules(cards, BA.SCALENE.length + BA.ISO.length, (c) => c.kind), drawn = new Set();
   for (const c of cards) {
     const seenFig = drawn.has(c.sig); drawn.add(c.sig); trueFig(c.fig);
     if (!seenFig) { const t = figIn(c.fig, { shown: c.kind === 'iso' ? [c.l[0] + c.l[1], c.l[0] + c.l[2]] : [] }).texts.filter((x) => Object.values(c.id).includes(x.for) || ['gb', 'gc'].includes(x.for)); t.forEach((p, i) => t.forEach((q, j) => assert.ok(j <= i || Math.hypot(p.x - q.x, p.y - q.y) >= (Object.values(c.id).includes(p.for) && Object.values(c.id).includes(q.for) ? 29.9 : 26.9), `${c.sig}: two texts in one place`))); } lintAll([c.text, c.two.ask, c.two.why, c.two.wrong]); const [B, C] = nums(c.text), A = 180 - B - C, D = 180 - B - A / 2;
-    assert.deepEqual(c.parts.map((p) => p.answer), [A, A / 2, D]); const is = measured(c.fig, c.l); assert.equal(c.two.right, is.includes('alt') ? 'yes' : 'no'); assert.ok(is.includes('bis')); assert.ok(!c.fig.angles.some((a) => a.right || a.arcs === 2));
+    assert.deepEqual(c.parts.map((p) => p.answer), [A, A / 2, D]); const is = measured(c.fig, c.l); assert.equal(c.two.right, is.includes('alt') ? 'yes' : 'no'); assert.ok(is.includes('bis')); assert.ok(!c.fig.angles.some((a) => a.arcs === 2)); assert.equal(c.fig.angles.filter((a) => a.right).length, D === 90 ? 1 : 0);
     if (c.kind === 'sc') { assert.ok(Math.abs(D - 90) >= 7); if (!seenFig) clearFoot(c.fig, c.l, 'bis', PX.bis); }
     if (cards.indexOf(c) >= 120) continue;                            // every message, with every set of parts already found
     const ids = c.parts.map((p) => p.id);
@@ -130,9 +141,19 @@ test('tri-3-10-h: the area from two halves', () => {
     const want = { len: [(p * q) / 2, p * q], whole: [2 * q, (2 * q) / p], half: [q / 2, q / p] }[c.kind]; const got = c.steps.map((s) => s.rows[0].name);
     assert.ok(got[0].includes(c.kind === 'whole' ? c.name : c.tri));
     c.steps.forEach((s, i) => { assert.ok(Number.isInteger(want[i])); assert.ok(passes(s.check([String(want[i])]))); for (const x of [...wrongs, c.B, c.H, c.S, c.W, 2 * c.W, c.B * 2, c.H * 2, c.B / 2, c.H / 2, c.B + c.H]) if (x !== want[i]) for (const m of refused(s.check([String(x)]))) assert.ok(!nums(m).includes(want[i]) || x === want[i], `${m} | ${want[i]}`); });
+    if (c.kind !== 'whole') assert.ok(TH.numberIn(c.fig, c.l, c.x === c.l[1] ? c.l[2] : c.l[1]), 'the altitude has its number in the asked half');
     // the notes are the area of a half
     for (const o of c.fig.notes) assert.equal(o.text, `S=${c.S}`);
     const s = printed(c.fig, [c.l[0], c.l[3]].sort().join('')); assert.equal(Number(s), c.H);
   }
   console.log('3-10-h different', n, 'pairs', TH.PAIRS.length); assert.ok(distinct(cards) >= 150); assert.ok(toScreen);
+});
+test('no part of any drawing looks isosceles, halved or upright when it is not', () => {
+  const figs = {
+    '3-7-a': sample(OG.makeDeck, seeded(11), 400).flatMap((c) => [c.one, c.two]), '3-7-g': sample(NM.makeDeck, seeded(12), 1200).flatMap((c) => [c.one, c.two]),
+    '3-7-h': sample(NN.makeDeck, seeded(13), 150).flatMap((c) => c.parts), '3-9-c': sample(BA.makeDeck, seeded(14), 1500),
+    '3-10-g': sample(HB.makeDeck, seeded(15), 800), '3-10-h': sample(TH.makeDeck, seeded(16), 800),
+  };
+  for (const [id, L] of Object.entries(figs)) for (const x of L) noLookAlike(x.fig, x.l, id);
+  for (const p of figs['3-7-h']) if (p.kind === 'alt') assert.ok(Math.abs(p.given - 45) >= 3, `the altitude card has ${p.given}°`);
 });
