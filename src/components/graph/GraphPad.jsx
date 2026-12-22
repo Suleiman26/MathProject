@@ -106,7 +106,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
   return (
     <>
       <svg
-        ref={svg} className={`qgp-svg is-${state}${open ? ' is-open' : ''}${still ? ` is-still is-${look}` : ''}${hollow ? ' is-hollow' : ''}${rail ? ' is-rail' : ''}`} viewBox={`0 0 ${W} ${r1(f.H)}`} direction="ltr" role={hands ? 'group' : 'img'} aria-label={label || 'מערכת צירים'}
+        ref={svg} className={`qgp-svg is-${state}${open ? ' is-open' : ''}${still ? ` is-still is-${look}` : ''}${hollow ? ' is-hollow' : ''}`} viewBox={`0 0 ${W} ${r1(f.H)}`} direction="ltr" role={hands ? 'group' : 'img'} aria-label={label || 'מערכת צירים'}
         style={{ '--qgp-bg': L.bg, '--qgp-grid': L.grid, '--qgp-axis': L.axis, '--qgp-num': L.num, '--qgp-dot': L.dot, '--qgp-given': L.given }}
       >
         <rect

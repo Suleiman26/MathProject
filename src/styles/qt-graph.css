@@ -76,7 +76,6 @@
   .qgp-shape.is-miss path { stroke: var(--bad-600); stroke-width: 2; stroke-dasharray: 6 5; opacity: .85; }
   .qgp-shape:is(.is-part, .is-part-bad) path { stroke: var(--ok-600); stroke-width: 5; }
   .qgp-shape.is-part-bad path { stroke: var(--bad-600); }
-  .is-rail .qgp-num { stroke-width: 7px; }                                    /* a thick graph goes right past the numbers of the roots */
   .is-hollow .qgp-pt { fill: #fff; stroke: var(--qgp-dot); stroke-width: 2.6; }
   .qgp-svg.is-ok.is-hollow .qgp-pt { fill: #fff; stroke: var(--ok-600); }
 
