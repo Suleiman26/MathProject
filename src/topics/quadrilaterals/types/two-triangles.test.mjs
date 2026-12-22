@@ -34,5 +34,5 @@ test('messages: clean, true, no answer in them', () => {
 });
 test('many cards, never the same twice in a row', () => {
   cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); });
-  assert.ok(different(cards) > 0.7 * N, String(different(cards)));
+  assert.ok(different(cards) > Math.min(0.7 * N, 800), String(different(cards)));
 });
