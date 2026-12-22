@@ -718,14 +718,21 @@ export function bestH(fig, W = STAGE_W) {
   const sc = (H) => Math.min((W - 72) / bw, (H - 72) / bh);
   return STAGE_H.find((H) => sc(H) >= 0.97 * sc(288)) || 288;
 }
-/** h = 'snug' (a figure in a card's head or a FillStep): the lowest of 136 / 168 / 200 that draws it as big as 200 does and
-    places every text. From the figure alone, so it never moves inside an exercise; two figures side by side: the larger one. */
 export const SNUG_H = [136, 168, 200];
-export function snugH(fig, W = STAGE_W, opts = {}) {
+/** THE ONE DOOR for a stage's height: the lowest of 136 / 168 / 200 / 240 / 288 under `max` that passes good(H), else `max`
+    (the highest of them that is not over it). snugH, the qd kit's fitH and ctx.js fit() all choose through it. */
+export function lowestH(max, good) {
+  const hs = [...new Set([...SNUG_H, ...STAGE_H])].filter((H) => H <= max), top = hs[hs.length - 1];
+  return hs.find((H) => H < top && good(H, top)) || top;
+}
+/** h = 'snug' (a figure in a card's head or a FillStep): the lowest height that draws it as big as `max` does (200; a tall figure:
+    240 or 288) and places every text; `also(H)` = one more condition. From the figure alone, so it never moves inside an exercise;
+    two figures side by side: the larger one. A figure with a story under it: ctx.js fit(), never this. */
+export function snugH(fig, W = STAGE_W, { max = 200, also, ...opts } = {}) {
   const pts = Object.values(fig.points), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   const bw = Math.max(...xs) - Math.min(...xs) || 1e-9, bh = Math.max(...ys) - Math.min(...ys) || 1e-9;
   const sc = (H) => Math.min((W - 72) / bw, (H - 72) / bh);
-  return SNUG_H.find((H) => sc(H) >= 0.97 * sc(200) && !layout(fig, { ...opts, W, H }).errors.length) || 200;
+  return lowestH(max, (H, top) => sc(H) >= 0.97 * sc(top) && !layout(fig, { ...opts, W, H }).errors.length && (!also || also(H)));
 }
 
 /* ── seeded random (tests, the dev sheet, generators) ─────────────────────── */

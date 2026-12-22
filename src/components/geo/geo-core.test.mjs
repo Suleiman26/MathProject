@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   layout, textErrors, textBox, honestyIssues, interiorAngles, polyAngles, roundToSum, sqLen, shoelace2, gcd,
-  reflectPt, turnPt, transformPt, partsNear, circlePath, arcPath, rng, STAGE_W, STAGE_H, SIZE, badgeSpot, badgeErrors, inPoly, bestH, snugH, SNUG_H, WIDE_R,
+  reflectPt, turnPt, transformPt, partsNear, circlePath, arcPath, rng, STAGE_W, STAGE_H, SIZE, badgeSpot, badgeErrors, inPoly, bestH, snugH, lowestH, SNUG_H, WIDE_R,
   plateTexts, haloEnds, segBoxDist, ASK_FAR, BADGE_OFF, HALO_W,
 } from './geo-core.js';
 import { FAMILIES, EQ_LONGEST, exprFig, evalExpr } from './geo-samples.js';
@@ -219,6 +219,11 @@ test('snugH: the lowest of 136 / 168 / 200 that draws it as big as 200 and place
   assert.deepEqual([...seen].sort(), SNUG_H, 'all three heights are used');
   assert.equal(snugH({ points: { A: [0, 0], B: [8, 0], C: [4, 1.5] } }), 136);
   assert.equal(snugH({ points: { A: [0, 0], B: [3, 0], C: [1.5, 6] } }), 200);
+  // one door: max lets a tall figure go higher, a low one stays low; `also` is one more condition
+  const tall = { points: { A: [0, 0], B: [3, 0], C: [1.5, 6] } }, low = { points: { A: [0, 0], B: [8, 0], C: [4, 1.5] } };
+  assert.deepEqual([240, 288].map((max) => snugH(tall, STAGE_W, { max })), [240, 288]); assert.deepEqual([168, 200, 240, 288].map((max) => snugH(low, STAGE_W, { max })), [136, 136, 136, 136]);
+  assert.equal(snugH(low, STAGE_W, { max: 240, also: (H) => H >= 168 }), 168); assert.equal(snugH(low, STAGE_W, { also: () => false }), 200);
+  assert.equal(lowestH(250, () => false), 240); assert.equal(lowestH(288, (H) => H > 150), 168);
 });
 
 test('the layout centres the shape itself, and the stage opts out of mp-runtime\'s sliding (data-mp-keep)', () => {

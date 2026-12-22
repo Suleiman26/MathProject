@@ -11,7 +11,7 @@
    Numbers win (P0): a text that touches a halo, a hatch or a tint gets a solid white plate behind it (geo-core plateTexts;
    the plates lie over the tints and UNDER the lines). The outer shape has a light neutral body fill (fig.body, geo-core).
    Props: fig, h ('snug' = the lowest of 136 / 168 / 200 that draws it as big as 200: the choice for a card's head and a
-   FillStep; 'auto' = the same over 200 / 240 / 288; or a number of these), states {id: state}, label (aria-label,
+   FillStep; max = 240 or 288 lets a tall figure go higher; 'auto' = the same over 200 / 240 / 288; or a number of these), states {id: state}, label (aria-label,
    Hebrew), paper ('plain' | 'dots'), children (more SVG on top; a function gets the layout L: K0b handles, taps),
    under (a function L → shapes, geo-core layout: a layer UNDER the figure, e.g. a story's wall and ground; its shapes are
    obstacles for every text and badge; pass a stable function), pad (a live figure: a FIXED padding + fig.frame, so a drag never rescales the drawing). A story prop lives in the figure: fig.props =
@@ -34,8 +34,8 @@ export function stateOf(states, ...ids) {
   return '';
 }
 
-export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse, children, className = '', pad, under, veil = NONE }) {
-  const H = useMemo(() => (h === 'auto' ? bestH(fig) : h === 'snug' ? snugH(fig, STAGE_W, { pad, under }) : [136, 168, 200, 240, 288].includes(h) ? h : 240), [fig, h, pad, under]);
+export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse, children, className = '', pad, under, veil = NONE, max = 200 }) {
+  const H = useMemo(() => (h === 'auto' ? bestH(fig) : h === 'snug' ? snugH(fig, STAGE_W, { pad, under, max }) : [136, 168, 200, 240, 288].includes(h) ? h : 240), [fig, h, pad, under, max]);
   const hatch = `gkh${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const hfill = (s) => (s === 'selected' ? { fill: `url(#${hatch})` } : undefined);
   const L = useMemo(() => layout(fig, { W: STAGE_W, H, pad, under }), [fig, H, pad, under]);
@@ -44,6 +44,9 @@ export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse,
     if (process.env.NODE_ENV === 'production') return;
     for (const t of L.texts) if (t.kind === 'ask' && /\d/.test(t.text) && !veil[t.for]) console.warn(`GeoFig: "${t.text}" of ${t.for} is asked but has no veil, so the answer shows`);
   }, [L, veil]);
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'production' && under && typeof h === 'string') console.warn('GeoFig: a story figure takes fig and h from fit() (ctx.js)');
+  }, [under, h]);
   const polyOf = (lineId) => (fig.polys || []).find((p) => p.pts.some((q, i) => `s:${[q, p.pts[(i + 1) % p.pts.length]].sort().join('')}` === lineId));
   const st = (id, extra) => stateOf(states, id, extra);
   const veiled = (id) => { const x = veil[id]; return x && typeof x === 'object' ? 'show' : x || ''; };

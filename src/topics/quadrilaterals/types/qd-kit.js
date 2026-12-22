@@ -44,7 +44,7 @@
 import { bag, deckOf, noStop, pick } from '../../equations-advanced/more-kit.js';
 import { checkBoxes } from '../../statistics/num-check.js';
 import { onceCheck } from '../../statistics/once-check.js';
-import { honestyIssues, layout, interiorAngles, STAGE_W } from '../../../components/geo/geo-core.js';
+import { honestyIssues, layout, interiorAngles, snugH, STAGE_W } from '../../../components/geo/geo-core.js';
 
 const R = Math.PI / 180, cos = (d) => Math.cos(d * R), sin = (d) => Math.sin(d * R), cot = (d) => 1 / Math.tan(d * R);
 export const QUAD = ['A', 'B', 'C', 'D'];
@@ -183,11 +183,7 @@ export function issues(fig, h = 240, { shown, under } = {}) {
   const L = layout(fig, { H: h, under });
   return [...honestyIssues(fig, { allow: fig.allow, shown }), ...L.errors, ...strays(fig, L)];
 }
-export function fitH(fig, max = 200) {
-  const pts = Object.values(fig.points), span = (k) => Math.max(...pts.map((p) => p[k])) - Math.min(...pts.map((p) => p[k]));
-  const w = span(0), y = span(1), scale = (H) => Math.min((STAGE_W - 72) / w, (H - 72) / y);
-  return [136, 168, 200, 240].find((H) => H < max && scale(H) >= 0.97 * scale(max) && !issues(fig, H).length) || max;
-}
+export const fitH = (fig, max = 200) => snugH(fig, STAGE_W, { max, also: (H) => !issues(fig, H).length });
 export function draw(r, list, ok) {
   for (let i = 0; i < 200; i++) { const x = pick(r, list); if (ok(x)) return x; }
   return list.find(ok);
