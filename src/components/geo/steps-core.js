@@ -42,3 +42,11 @@ export function eqSolved(result, answer) {
   const v = result.exact && Number.isFinite(result.exact.n) ? result.exact : (Number.isFinite(result.value) ? readValue(String(result.value)) : null);
   return !!v && eqQ(v, typeof answer === 'number' ? q(answer, 1) : answer);
 }
+
+/** a yellow note: this answer was already marked wrong */
+export const SEEN = 'כבר בדקתם את התשובה הזאת';
+/** MultiStep's message for a wrong set of ticks: the type's own msg(picked keys), or the general line when it has nothing to say */
+export function multiText(picked, right, say) {
+  const own = say && say(picked), { wrong } = checkMulti(picked, right);
+  return own || (wrong.length ? (wrong.length === 1 ? 'אחד הסימונים לא נכון' : 'יש סימונים לא נכונים') : 'חסר עוד סימון');
+}
