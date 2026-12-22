@@ -7,6 +7,7 @@
    (focus = the part's halo), Enter / Space picks, Esc closes the chooser. Taps never block the page's scroll.
    Props: fig, h, pad, targets [{ id, name }] (name: what the chooser and a screen reader say: 'AB', '∢ABC', 'B'),
    picked (id | [ids]), onPick(id), states (the exercise's own ok / bad per part), locked, label, paper,
+   ambig (px: below it a tap between two parts asks "איזה?"; the kit's AMBIG_PX when not given),
    look ({ focus: id } | { choose: [ids], at: [x, y] }: the dev sheet forces a state), children(L) (more SVG).
    Uses GeoFig's states for sides / angles / regions; draws its own ring for points and a chip for numbers. */
 import React, { useMemo, useRef, useState } from 'react';
@@ -72,7 +73,7 @@ function Mark({ L, id, s }) {
 }
 
 export default function TapLayer({
-  fig, h = 240, pad, paper, targets, picked, onPick, states = {}, locked, label, look, children,
+  fig, h = 240, pad, paper, targets, picked, onPick, states = {}, locked, label, look, ambig, children,
 }) {
   const ids = useMemo(() => targets.map((t) => t.id), [targets]);
   const nameOf = (id) => (targets.find((t) => t.id === id) || {}).name || id;
@@ -95,7 +96,7 @@ export default function TapLayer({
     if (locked || look) return;
     const q = svgPoint(e.currentTarget, e.clientX, e.clientY);
     if (!q) return;
-    const m = tapMeaning(L, q, ids);
+    const m = tapMeaning(L, q, ids, undefined, ambig);
     if (m.pick) pick(m.pick);
     else if (m.choose) setAsk({ ids: m.choose, at: q });
     else setAsk(null);
@@ -103,7 +104,7 @@ export default function TapLayer({
   const hoverAt = (e, L) => {
     if (e.pointerType !== 'mouse' || locked || look) return;
     const q = svgPoint(e.currentTarget, e.clientX, e.clientY);
-    const m = q && tapMeaning(L, q, ids);
+    const m = q && tapMeaning(L, q, ids, undefined, ambig);
     setHover(m && m.pick ? m.pick : null);
   };
 
