@@ -5,11 +5,20 @@
      MultiStep  tick several, one "בדיקה" (tri-4-1-c, qd-6-2-c, tri-3-8-e, tri-3-10-f)
                 props: label, ask, opts [{ key, text, fig? }], right [keys], why?
      SetStep    type ALL the values, in any order, one chip each (tri-2-1-c)   props: label, ask, right [numbers], unit
+     FillStep   fill a figure: several values, each checked by itself, in any order (tri-3-9-a)
+                props: label, fig, h, figLabel, parts [{ id (the figure's part), name ('∢BAM'), answer, unit, msg(v, found) → text }]
+                Order: figure, answer row, message (a place of fixed height), the list: on a phone the figure, the box and the
+                message stay in sight above the keypad. hint = the quiet line before a message.
+                The figure is laid out once with the final values (GeoFig veil), so nothing moves; the part asked now has the
+                accent "?", the others a quiet one; a tap on a "?" or on the list goes to that part. found = the ids already
+                on the screen (a message may use only those). One stats row per check; the same wrong value again on the same
+                part is not a new try (yellow note); 3 wrong on one part → "הצגת התשובה" for that part only.
      EqStep     pick the equation, then solve it in the shared EqBox (the EQ ideas)
                 props: label, ask, pick? { opts [equations], right }, equation, answer, letter, solvedText
+                pick.msg(equation) → the message of a wrong equation; with it, the same wrong one again is not a new try
                 Not only geometry (2026-12-21): box {} = more EqBox props (goal, chips, cross, domain, whole, hint,
                 onStep…); accept(result) = what counts as solved (refused = a message, counted, the tool starts over);
-                solvedText = text or (result) => text, default the line the student reached; shownText = the line for
+                solvedText = text or (result) => text, default the line the student reached; a list = one line each; shownText = the line for
                 "הצגת התשובה", which appears after SHOW_AFTER steps in the tool (no shownText = no such button)
      FigStep    a figure task in a step card (TF / SL / DR / GR / PC from K0b on)
                 props: label, ask, init, stage(state) → the figure, render(state) → the controls, check(value) →
@@ -32,6 +41,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-geo-kit.css';
 import EqBox from '@/components/eqbox/EqBox';
+import GeoFig from './GeoFig';
+import { svgPoint } from './Handle';
 import { Glued, fine, now, AGAIN_MS, bringUp } from '../../topics/statistics/more-ui';
 import { checkMulti, checkSet, readValue, eqSolved } from './steps-core';
 
@@ -88,6 +99,10 @@ export function Fb({ msg }) {
   if (!msg) return null;
   return <div key={msg.seq} ref={ref} className="fb err gk-fb"><Glued text={msg.text} /></div>;
 }
+
+/* a yellow line: not a new try, nothing counted */
+export const SEEN = 'כבר בדקתם את התשובה הזאת';
+export function Note({ msg }) { return <div key={msg.seq} className="feedback-warn gk-warn"><Glued text={msg.text} /></div>; }
 
 /* ── MultiStep ───────────────────────────────────────────────────────────── */
 export function MultiStep({ label, ask, opts, right, why, onEnd }) {
@@ -205,13 +220,16 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
   const [moves, setMoves] = useState(0);
   const firstTry = useRef(true);
   const seq = useRef(0);
+  const picked = useRef([]);                       // pick.msg: the wrong equations already checked
   const { wrap, same, wrongAt, showBlocked } = useCheck(`${phase}:${said}`);
   function verify() {
     if (phase !== 'pick' || !said || same()) return;
     if (said === pick.right) { setMsg(null); setPhase('solve'); return; }
+    if (pick.msg && picked.current.includes(said)) { setMsg({ seq: ++seq.current, text: `${SEEN}. ${pick.msg(said)}`, warn: true }); return; }
+    picked.current.push(said);
     firstTry.current = false;
     wrongAt(tries); setTries((n) => n + 1);
-    setMsg({ seq: ++seq.current, text: 'המשוואה הזאת לא מתאימה לנתונים' });
+    setMsg({ seq: ++seq.current, text: pick.msg ? pick.msg(said) : 'המשוואה הזאת לא מתאימה לנתונים' });
   }
   function show() { if (phase !== 'pick' || showBlocked()) return; firstTry.current = false; setSaid(pick.right); setMsg(null); setPhase('solve'); }
   function solved(r) {
@@ -243,7 +261,7 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
         </div>
       )}
       {phase === 'pick' && <Go tries={tries} open onCheck={verify} onShow={show} kpOk={false} />}
-      {phase === 'pick' && <Fb msg={msg} />}
+      {phase === 'pick' && (msg && msg.warn ? <Note msg={msg} /> : <Fb msg={msg} />)}
       {phase === 'solve' && status === 'open' && (
         <div className="gk-eqbox"><EqBox key={`${equation}:${round}`} equation={equation} bare tone="topic" showDone={false} chips={[letter]} {...box} onStep={step} onSolved={solved} /></div>
       )}
@@ -251,8 +269,97 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
       {phase === 'solve' && status === 'open' && shownText && moves >= SHOW_AFTER && (
         <div className="gk-go has-show"><button type="button" className="btn gk-show" onClick={giveUp}>{STEP_TEXT.show}</button></div>
       )}
-      {status !== 'open' && <p className="gk-solved" dir="rtl"><span className="gk-tick" aria-hidden="true">✓</span><Glued text={text} /></p>}
+      {status !== 'open' && <p className="gk-solved" dir="rtl"><span className="gk-tick" aria-hidden="true">✓</span>{Array.isArray(text) ? <span className="gk-solved-t">{text.map((ln) => <span key={ln}><Glued text={ln} /></span>)}</span> : <Glued text={text} />}</p>}
     </Shell>
+  );
+}
+
+/* ── FillStep ────────────────────────────────────────────────────────────── */
+export const FILL_HINT = 'אפשר ללחוץ על סימן שאלה אחר בציור ולהתחיל ממנו';
+export function FillStep({ label, fig, h = 200, figLabel, parts, hint = FILL_HINT, onEnd }) {
+  const [vals, setVals] = useState({});             // id → 'done' | 'shown'
+  const [now1, setNow] = useState(parts[0].id);
+  const [box, setBox] = useState('');
+  const [bad, setBad] = useState(false);
+  const [tries, setTries] = useState({});
+  const [msg, setMsg] = useState(null);
+  const seq = useRef(0);
+  const seen = useRef({});                         // id → the wrong values already checked
+  const inp = useRef(null);
+  const { wrap, same, wrongAt, showBlocked } = useCheck(`${now1}:${box}`);
+  const p = parts.find((x) => x.id === now1);
+  const open = parts.some((x) => !vals[x.id]);
+  const status = open ? 'open' : parts.every((x) => vals[x.id] === 'done') ? 'done' : 'shown';
+  const n = tries[now1] || 0;
+  const focus = () => { if (fine()) setTimeout(() => { if (inp.current) inp.current.focus({ preventScroll: true }); }, 0); };
+  function go(id) { if (!open || vals[id] || id === now1) return; setNow(id); setBox(''); setBad(false); setMsg(null); focus(); }
+  function put(how) {
+    const v2 = { ...vals, [now1]: how }, i = parts.indexOf(p);
+    const next = [...parts.slice(i + 1), ...parts.slice(0, i)].find((x) => !v2[x.id]);
+    setVals(v2); setBox(''); setBad(false); setMsg(null);
+    if (next) { setNow(next.id); focus(); } else onEnd(parts.every((x) => v2[x.id] === 'done') ? 'done' : 'shown');
+  }
+  function verify() {
+    if (!open || same()) return;
+    const v = readValue(box);
+    if (!v) { setMsg(box.trim() ? { seq: ++seq.current, text: 'כתבו מספר', warn: true } : null); return; }
+    if (eqSolved({ kind: 'value', exact: v }, p.answer)) { put('done'); return; }
+    const num = v.n / v.d, old = (seen.current[now1] = seen.current[now1] || []);
+    const text = p.msg(num, parts.filter((x) => vals[x.id]).map((x) => x.id));
+    setBad(true);
+    if (old.includes(num)) { setMsg({ seq: ++seq.current, text: `${SEEN}. ${text}`, warn: true }); return; }
+    old.push(num);
+    wrongAt(n); setTries((t) => ({ ...t, [now1]: n + 1 }));
+    setMsg({ seq: ++seq.current, text });
+    if (fine() && inp.current) inp.current.select();
+  }
+  function show() { if (!open || showBlocked()) return; put('shown'); }
+  const veil = {}, states = {};
+  for (const x of parts) veil[x.id] = vals[x.id] ? 'found' : x.id === now1 ? 'ask' : 'wait';
+  if (open && bad) states[now1] = 'bad';
+  // a tap on a "?" of the figure: the nearest one that is still open
+  const tap = (e, L) => {
+    const q = svgPoint(e.currentTarget, e.clientX, e.clientY);
+    if (!q) return;
+    const near = L.texts.filter((t) => veil[t.for] === 'wait').map((t) => [t.for, Math.hypot(t.x - q[0], t.y - q[1])]).sort((a, b) => a[1] - b[1])[0];
+    if (near && near[1] <= 30) go(near[0]);
+  };
+  return (
+    <>
+      <div className="gk-figstep-stage">
+        <GeoFig fig={fig} h={h} veil={veil} states={states} label={figLabel}>
+          {(L) => open && <rect className="gk-fill-catch" x="0" y="0" width={L.W} height={L.H} onClick={(e) => tap(e, L)} />}
+        </GeoFig>
+      </div>
+      <Shell label={label} status={status} wrap={wrap} cls="gk-fillstep">
+        {open && (
+          <>
+            <div className="gk-fill-ask" data-kp-scope="">
+              <span className="gk-fill-name"><Glued text={`[[${p.name} =]]`} /></span>
+              <input
+                key={now1} ref={inp} type="text" dir="ltr" inputMode="decimal" autoComplete="off" className={`gk-in${bad ? ' bad' : ''}`} value={box} maxLength={6}
+                aria-label={p.name.replace('∢', 'זווית ')} data-kp-mode="num"
+                onChange={(e) => { setBox(e.target.value); setBad(false); if (msg && msg.warn) setMsg(null); }}
+                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) verify(); } }}
+              />
+              {p.unit && <span className="gk-unit">{p.unit}</span>}
+              <button type="button" className="btn bp gk-check" data-kp-ok="" onClick={verify}>{STEP_TEXT.check}</button>
+            </div>
+            {/* a fixed place for the message (a quiet hint until there is one): nothing under it moves */}
+            <div className="gk-fill-slot">{msg ? (msg.warn ? <Note msg={msg} /> : <Fb msg={msg} />) : <p className="gk-fill-hint"><Glued text={hint} /></p>}</div>
+          </>
+        )}
+        <div className="gk-fill-list" role="group" aria-label={label}>
+          {parts.map((x) => (
+            <button
+              key={x.id} type="button" disabled={!!vals[x.id]} aria-pressed={open && x.id === now1} onClick={() => go(x.id)}
+              className={`gk-fill-it${vals[x.id] ? ` step-done${vals[x.id] === 'shown' ? ' is-shown' : ''}` : x.id === now1 ? ' is-now' : ''}`}
+            ><Glued text={`[[${x.name}]]`} />{vals[x.id] ? <b>{x.answer}{x.unit}</b> : <i>?</i>}</button>
+          ))}
+        </div>
+        {open && n >= 3 && <button type="button" className="btn gk-show" onClick={show}>{STEP_TEXT.show}</button>}
+      </Shell>
+    </>
   );
 }
 

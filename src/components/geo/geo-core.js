@@ -14,6 +14,8 @@
      angles:  [{ v, a, b, arcs, right, reflex, value, expr, ask, sector }]   the angle a-v-b; the small one unless
                                                       reflex (or use polyAngles() to get the interior one, reflex
                                                       when it is); right = the 9px square
+              wide: true = the WHOLE angle over a line that splits it: no text of its own, a bigger arc (r 30) that GeoFig draws
+              only while it is asked (veil) or has a state; right + value: the square, and "90°" beside it
      regions: [{ id, pts:[...3+ names] }]            tintable / tappable areas (tint by state)
      circles: [{ c:'O', r }]  arcs: [{ c:'O', r, from, to }]   (degrees, counter-clockwise, maths)
      grid:    true                                   dot paper: the lattice of whole points (one unit ≥ 22px)
@@ -36,6 +38,7 @@ export const SIZE = { letter: 15, value: 14, ask: 16, expr: 13, note: 13 };
 const ORDER = { letter: 0, value: 1, ask: 2, expr: 3, note: 4 };
 export const ARC_R = 18, ARC_STEP = 4, SQUARE = 9, TICK_HALF = 6, TICK_GAP = 4.6, CHEV = 7;
 const ARC_TIER = 2 * ARC_STEP + 3;
+export const WIDE_R = 30;        // a whole angle over the line that splits it: its arc runs outside the arcs of the parts
 const HIT_W = 22, PULL_BUSY = 28, PULL = 12, WEDGE = 30;
 export const CLEAR = 2.5;        // air between a text's box and any line
 const TEXT_AIR = 2;              // air between two texts
@@ -295,14 +298,16 @@ function build(fig, W, H, pad, under) {
     const id = a.id || `a:${a.a}${a.v}${a.b}`;
     return { id, spec: a, vn: a.v, v, u1, u2, big, bis, r: ARC_R, wide: big ? 2 * Math.PI - angleBetween(u1, u2) : angleBetween(u1, u2), i };
   });
-  const touch = (a, b) => a !== b && a.vn === b.vn && (sameRay(a.u1, b.u1) || sameRay(a.u1, b.u2) || sameRay(a.u2, b.u1) || sameRay(a.u2, b.u2));
+  // two angles beside each other keep the same radius (equal halves look equal); one INSIDE the other gets its own tier
+  const apart = (a, b) => angleBetween(a.bis, b.bis) > Math.max(a.wide, b.wide) / 2 - 1e-6 && !a.big && !b.big;
+  const touch = (a, b) => a !== b && !a.spec.wide && !b.spec.wide && !apart(a, b) && a.vn === b.vn && (sameRay(a.u1, b.u1) || sameRay(a.u1, b.u2) || sameRay(a.u2, b.u1) || sameRay(a.u2, b.u2));
   const tier = new Map();
   for (const a of [...angles].sort((x, y) => y.wide - x.wide)) {
     const taken = new Set(angles.filter((b) => touch(a, b) && tier.has(b.id)).map((b) => tier.get(b.id)));
     tier.set(a.id, taken.has(0) ? (taken.has(1) ? 2 : 1) : 0);
   }
   for (const a of angles) {
-    const sp = a.spec, r0 = ARC_R + (tier.get(a.id) || 0) * ARC_TIER;
+    const sp = a.spec, r0 = sp.wide ? WIDE_R : ARC_R + (tier.get(a.id) || 0) * ARC_TIER;
     a.r = r0;
     const n = sp.right ? 0 : Math.max(sp.arcs || 0, (sp.value || sp.expr || sp.ask) && !sp.right ? 1 : 0);
     a.arcD = [];
@@ -321,6 +326,11 @@ function build(fig, W, H, pad, under) {
       const poly = arcPoly(a.v, a.u1, a.u2, r, a.big, 12);
       for (let j = 0; j < poly.length - 1; j++) L.obs.push({ id: `${a.id}:arc`, a: poly[j], b: poly[j + 1] });
       a.outer = r;
+    }
+    if (sp.wide || (sp.right && (sp.value || sp.ask))) {      // an arc that is drawn only sometimes: the texts keep clear of it always
+      const poly = arcPoly(a.v, a.u1, a.u2, r0, a.big, 12);
+      for (let j = 0; j < poly.length - 1; j++) L.obs.push({ id: `${a.id}:arc`, a: poly[j], b: poly[j + 1] });
+      if (!sp.wide) a.outer = Math.max(a.outer, r0);
     }
     a.sector = sectorPath(a.v, a.u1, a.u2, Math.max(r0, a.outer), a.big);
     a.d = arcPath(a.v, a.u1, a.u2, r0, a.big);
@@ -687,7 +697,7 @@ export function plateTexts(L, states = {}) {
     const s = states[a.id];
     if (s === 'focus') { const q = arcPoly(a.v, a.u1, a.u2, a.r, a.big, 12); bands.push(q.slice(1).map((p, i) => [q[i], p])); }
     else if (s === 'selected') areas.push(wedge(a, SEL_R));
-    else if (s === 'ok' || s === 'bad' || (a.spec.ask && !s)) areas.push(wedge(a, Math.max(a.r, a.outer)));
+    else if (s === 'ok' || s === 'bad' || s === 'ask' || (a.spec.ask && !s)) areas.push(wedge(a, Math.max(a.r, a.outer)));
   }
   for (const g of [...L.polys, ...L.regions]) if (['ok', 'bad', 'selected'].includes(states[g.id])) areas.push(g.pts);
   const out = [];

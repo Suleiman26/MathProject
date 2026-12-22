@@ -44,6 +44,8 @@
   .gk-t--value { font-size: 14px; font-weight: 700; fill: var(--ink-2); }
   .gk-t--expr { font-size: 13px; font-weight: 700; fill: var(--ink-2); }
   .gk-t--ask { font-size: 16px; font-weight: 800; fill: var(--a-700); }
+  .gk-t--wait { font-size: 15px; font-weight: 700; fill: var(--ink-3); }
+  .gk-t.is-found { fill: var(--ok-700); }
   .gk-t--note { font-size: 13px; font-weight: 600; fill: var(--ink-3); }
 
   /* states: focus · selected · ok · bad · dim (never colour alone: ok / bad carry a badge) */
@@ -129,6 +131,37 @@
   .gk-unit { color: var(--ink-3); font-weight: 700; margin-inline-start: -4px; }
   .gk-add { min-height: 48px; padding-inline: 16px; margin: 0; }
 
+  /* FillStep: the list of what to find (tap one to go to it), then ONE answer row */
+  .gk-fill-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 2px; }
+  .gk-fill-it { display: flex; align-items: center; justify-content: center; gap: 4px; flex: 0 1 calc((100% - 12px) / 3); direction: ltr; min-width: 0; min-height: 44px; margin: 0; padding: 4px; border: 0; border-radius: 12px; background: #fff;
+    box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink-2); font: inherit; font-size: .9rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 160ms ease, box-shadow 160ms ease; }
+  .gk-fill-it i { font-style: normal; color: var(--ink-3); }
+  .gk-fill-it.is-now { background: var(--a-50); box-shadow: inset 0 0 0 2px var(--a-600); color: var(--a-800); }
+  .gk-fill-it.is-now i { color: var(--a-700); font-weight: 800; }
+  .gk-fill-it.step-done { background: var(--ok-50); box-shadow: inset 0 0 0 1px var(--ok-500); color: var(--ok-800); cursor: default; text-align: center; }
+  .gk-fill-it.step-done::before { content: none; }
+  .gk-fill-it.step-done.is-shown { background: var(--surface-3, #f2f1ee); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+  .gk-fill-it:focus-visible { outline: 2px solid var(--a-600); outline-offset: 2px; }
+  .gk-fill-ask { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; direction: ltr; }
+  .gk-fill-slot { min-height: 72px; margin: 10px 0; }
+  .gk-fill-slot > * { margin: 0; }
+  .gk-fill-hint { padding: 4px 0; color: var(--ink-3); font-size: .92rem; text-align: center; }
+  .gk-fill-name { font-size: 1.12rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .gk-fill-ask .gk-in { width: 72px; margin: 0; }
+  .gk-fill-ask .gk-unit { margin-inline-start: -5px; font-size: 1.15rem; }
+  .gk-fill-ask .gk-check { width: auto; flex: 0 1 132px; min-width: 84px; }
+  .gk-fill-list + .gk-show { width: 100%; margin-top: 10px; }
+  .gk-fill-catch { fill: transparent; cursor: pointer; }
+  @media (max-width: 419.98px) { .gk-fill-it { font-size: .86rem; gap: 3px; } }
+  @media (max-width: 359.98px) {
+    .gk-fill-it { flex-basis: calc((100% - 6px) / 2); font-size: .92rem; }
+    .gk-fill-ask { gap: 6px; margin-inline: -8px; }
+    .gk-fill-name { font-size: 1rem; }
+    .gk-fill-ask .gk-in { width: 58px; padding-inline: 4px; }
+    .gk-fill-ask .gk-check { min-width: 72px; padding-inline: 8px; }
+  }
+
   .gk-eqpick { display: grid; gap: 8px; margin-top: 6px; }
   .gk-eq { min-height: 48px; padding: 8px 14px; border: 0; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line-strong);
     font: inherit; font-size: 1.12rem; font-weight: 700; color: var(--ink); direction: ltr; unicode-bidi: isolate; cursor: pointer; }
@@ -138,15 +171,18 @@
   .gk-eq:disabled:not(.is-ok) { opacity: .45; }
   .gk-eqbox { margin-top: 10px; }
   .gk-solved { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 0; font-size: 1.08rem; font-weight: 700; color: var(--ink); }
+  .gk-solved-t > span { display: block; line-height: 1.7; }
+  .gk-solved:has(> .gk-solved-t) > .gk-tick { flex: none; }
   .gk-tick { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ok-600); color: #fff; font-size: .8rem; }
   .gk-step :is(.nw-m, .nw-v) { color: inherit !important; }
 
   /* ── the tab host: "תרגול · תרגול נוסף" ─────────────────────────────── */
   .content.gk-host { margin-bottom: -6px; padding-bottom: 0; }
   .gk-host-row { margin-bottom: 4px; }
-  .gk-host-btn { min-height: 44px; }
+  .gk-host-btn, .sub-tab-btn.gk-more-btn { min-height: 44px; }
   .sub-tab-btn.gk-on { background: var(--a-600); border-color: var(--a-600); color: #fff; font-weight: 600; box-shadow: var(--sh-accent); }
-  .content.gk-host-panel { margin-top: 0; }
+  .content.gk-host-panel { margin-top: 0; padding-top: 16px; }
+  .content.gk-more { padding-top: 8px; }              /* the same air under the row as above his own first card */
   /* a tab inside a card (quadrilaterals SubChapters): the type's cards lie flat in it, no card in a card */
   .card .gk-more :is(.card, .banner) { padding-inline: 0; border: 0; box-shadow: none; background: transparent; }
 

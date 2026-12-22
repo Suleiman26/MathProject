@@ -321,3 +321,16 @@ test('fork rule: the kit never imports the hidden proofs section', () => {
     assert.ok(!/from ['"][^'"]*proofs/.test(src), `${f} imports proofs`);
   }
 });
+
+test('a whole angle over the line that splits it (wide): no text, its arc outside the parts, the halves keep one radius', () => {
+  const h = Math.tan(50 * Math.PI / 180);
+  const fig = { points: { A: [0, h], B: [-1, 0], C: [1, 0], M: [0, 0] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], segs: [{ a: 'A', b: 'M', kind: 'helper' }],
+    sides: [{ a: 'A', b: 'B', ticks: 1 }, { a: 'A', b: 'C', ticks: 1 }],
+    angles: [{ v: 'A', a: 'B', b: 'M', id: 'p', value: '40°' }, { v: 'A', a: 'M', b: 'C', id: 'q', value: '40°' }, { v: 'A', a: 'B', b: 'C', id: 'w', wide: true }, { v: 'M', a: 'A', b: 'B', id: 'm', right: true, value: '90°' }] };
+  assert.deepEqual(honestyIssues(fig), []);
+  const L = layout(fig, { H: 200 }), by = Object.fromEntries(L.angles.map((a) => [a.id, a]));
+  assert.deepEqual(L.errors, []);
+  assert.equal(by.p.r, by.q.r); assert.ok(by.w.r > by.p.outer);
+  assert.ok(!L.texts.some((t) => t.for === 'w')); assert.ok(L.texts.some((t) => t.for === 'm' && t.text === '90°'));
+  assert.equal(by.w.arcD.length, 0, 'it is drawn only while it is asked');
+});
