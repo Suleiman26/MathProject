@@ -118,3 +118,15 @@ test('batch 4: subMsg, rootBoxes (order-free, twice, whole, extra), constants wi
   assert.ok(rootBoxes([0, 1], ['', ''], f, 0, ['א', 'ב']).empty);
   for (const t of [MOVE_SIGN, SQ_NEVER_NEG]) assert.doesNotMatch(t, /\.|\[\[/);
 });
+
+import { LINE_TEXT, lineOpts, lineWrong, lineStep } from './more-kit.js';
+import { chainOk, lineLen, lineShares, lintW } from './more-testkit.mjs';
+test('batch T1: the tap-a-line step: options in solution order, early / late messages, chainOk names the first problem', () => {
+  assert.deepEqual(lineOpts(['2x = 10', '[[x = 0]] או [[x = 3]]']), [{ key: '1', text: '[[2x = 10]]' }, { key: '2', text: '[[x = 0]] או [[x = 3]]' }]);
+  const w = lineWrong(3); assert.deepEqual(['1', '2', '4'].map(w), [LINE_TEXT.early, LINE_TEXT.early, LINE_TEXT.late]);
+  const s = lineStep({ lines: ['a', 'b'], bad: 2, why: 'ככה' }); assert.deepEqual([s.kind, s.lines, s.right, s.why, s.opts.length], ['choice', true, '2', 'ככה', 2]);
+  assert.equal(chainOk(['a', 'b', 'c'], (i) => i !== 1, 2), true); assert.match(chainOk(['a', 'b'], () => true, 2), /should be wrong/); assert.match(chainOk(['a', 'b'], () => false, 2), /line 1/);
+  assert.equal(lineLen('x = {-3 ± 5|4}'), 10); assert.equal(lineLen('[[x = 0]] או [[x = 3]]'), 14);
+  assert.deepEqual(lineShares([{ lines: [1, 2], bad: 1 }, { lines: [1, 2], bad: 2 }]), [0.5, 0.5]);
+  for (const t of Object.values(LINE_TEXT)) assert.deepEqual(lintW(t), []);
+});

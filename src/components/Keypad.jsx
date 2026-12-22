@@ -392,8 +392,10 @@ export default function Keypad({ page, calc }) {
 
     const onFocus = (e) => openFor(e.target);
     const start = { x: 0, y: 0, t: 0, el: null };
+    let finger = null; // the box under the finger of this tap
     const onDown = (e) => {
       const t = e.target;
+      finger = null;
       // iPhone Safari sometimes sends the first touch on the keypad to the page behind it.
       // If the touch is inside the keypad's area, act on the key under the finger ourselves.
       const kp = ref.current;
@@ -414,6 +416,7 @@ export default function Keypad({ page, calc }) {
         stopTimers();
         // "abc" lasts while the student stays in that box; a fresh tap later brings our keypad back
         if (t.dataset.kpNative && document.activeElement !== t) delete t.dataset.kpNative;
+        if (e.pointerType !== "mouse") finger = t;
         openFor(t); return;
       }
       start.x = e.clientX; start.y = e.clientY; start.t = performance.now(); start.el = t;
@@ -439,6 +442,14 @@ export default function Keypad({ page, calc }) {
     document.addEventListener("pointerup", onUp, true);
     const eat = (e) => { if (e.isTrusted && performance.now() - swallow.current < 600 && !(e.target.closest && e.target.closest(".kp"))) { e.preventDefault(); e.stopPropagation(); } };
     ["touchstart", "touchend", "mousedown", "click"].forEach((t) => document.addEventListener(t, eat, { capture: true, passive: false }));
+    // Opening the keypad scrolls the page under the finger, so the click of that same tap can land on what came there instead
+    // ("תרגיל אחר" → the exercise was gone; "abc" → the phone keyboard). It belongs to the box: stop it, and select the box.
+    const ghost = (e) => {
+      if (!finger || !e.isTrusted || (e.type === "click" && !e.detail) || finger.contains(e.target) || !finger.isConnected) return;
+      e.preventDefault(); e.stopPropagation();
+      if (e.type === "click") { const box = finger; finger = null; if (tgt.current === box) focusBox(box); }
+    };
+    ["mousedown", "click"].forEach((t) => window.addEventListener(t, ghost, true));
     return () => {
       stopTimers();
       if (mo) mo.disconnect();
@@ -448,6 +459,7 @@ export default function Keypad({ page, calc }) {
       document.removeEventListener("pointerdown", onDown, true);
       document.removeEventListener("pointerup", onUp, true);
       ["touchstart", "touchend", "mousedown", "click"].forEach((t) => document.removeEventListener(t, eat, { capture: true }));
+      ["mousedown", "click"].forEach((t) => window.removeEventListener(t, ghost, true));
     };
   }, [on, page]);
 

@@ -50,6 +50,18 @@
   html[data-page="circle"] #root .qcir-lines li + li { border-top: 1px solid var(--line, #e7e5e0); }
   html[data-page="circle"] #root .qcir-ln { flex: none; font-size: .92rem; font-weight: 700; color: var(--ink-2, #44423d); }
   html[data-page="circle"] #root .qcir-lm { flex: 1; text-align: center; font-size: 1.15rem; }
+
+  /* cir-2-1-e: a circle cut into equal parts (his CircleSVG colours), its caption under it */
+  .qcir-cut { margin: 0 auto; width: 100%; }
+  .qcir-cut svg { display: block; width: 100%; max-width: 230px; margin: 0 auto; height: auto; direction: ltr; }
+  .qcir-part { fill: rgba(3, 105, 161, .17); }
+  .qcir-ray { stroke: #0369a1; stroke-width: 1; opacity: .55; }
+  .qcir-ray.is-on { stroke-width: 2.2; opacity: 1; }
+  .qcir-rim { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .qcir-ang { fill: none; stroke: #ea580c; stroke-width: 3; stroke-linecap: round; }
+  .qcir-o { fill: #334155; }
+  .qcir-cut.is-ok .qcir-part { fill: rgba(22, 163, 74, .2); }
+  .qcir-cut figcaption { min-height: 1.7em; margin-top: 2px; text-align: center; font-weight: 700; color: var(--ink-2, #44423d); }
 }
 
 /* the open one of the two ("תרגול") filled like the page's own open tab. Outside the layer on purpose: the circle's

@@ -22,4 +22,8 @@
   /* the solved line of the EqBox step: two equations wrap on a phone (ea-5-2-c), the ✓ keeps its size */
   html[data-page="equations-advanced"] #root .qeb .gk-solved { flex-wrap: wrap; row-gap: 4px; }
   html[data-page="equations-advanced"] #root .qeb .gk-solved > svg { flex: none; }
+  /* ea-5-1-g: two fraction rows named by words */
+  html[data-page="equations-advanced"] #root .qeb.qeb-over .stn-row--fr { grid-template-columns: minmax(4.5em, 9.5em) auto; gap: 14px; }
+  html[data-page="equations-advanced"] #root .qeb.qeb-over .stn-row--fr .stn-name { direction: rtl; text-align: start; }
+  @media (min-width: 640px) { html[data-page="equations-advanced"] #root .qeb.qeb-over .stn-row--fr { grid-template-columns: auto auto; gap: 12px; } }
 }

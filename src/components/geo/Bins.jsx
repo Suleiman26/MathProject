@@ -7,14 +7,27 @@
    Props: cards [{ id, label (aria, Hebrew), body (node) }], bins [{ id, title, cap? }], place { card: bin | null },
    onPlace(place), per ({ card: 'ok' | 'bad' } after a check: ✓ / ✕ on the card), locked, look ({ card: state } the dev
    sheet forces: idle · focus · lifted · dragging · placed · locked · ok · bad), trayTitle.
-   Cards ≥ 64×56 (mini figures ≥ 56px, marks 2px); at most 2 bins in a row at 320. */
+   Cards ≥ 64×56 (mini figures ≥ 56px, marks 2px); at most 2 bins in a row at 320.
+   Added for the sorting step (src/components/sort, 2026-12-21; every default = exactly as before):
+     layout  'cols' | 'rows' | 'grid' | 'list' | 'row': the compact look of src/styles/qt-sort.css: no tray title, a landing
+             slot in every box, the card in the hand repeated in a slim line under the top bar while it is off screen,
+             and the page scrolls by itself when a dragged card is held near its top / bottom edge.
+     auto    the next tray card is always in the hand (one tap a card). A tap on a card takes it; a card taken BY HAND and
+             put on a full place (cap) swaps. Taps within TWICE_MS of a move are the same tap (else a double tap would
+             drop the next card too).
+     fixed   [ids] right cards that stay: ✓, never lifted (not together with cap).   notes  { id: a small line on the card }
+     seam    i = ✕ between bins i and i + 1.   trayNote  the tray's line once it is empty.
+     bins    also { name } (aria text when title is a node). */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-geo-kit.css';
 import { binsMove } from './interact-core';
 
-const HOLD_MS = 280, SLOP = 8;
+const HOLD_MS = 280, SLOP = 8, TWICE_MS = 350;
+const NONE = [];
+/** scroll speed (px a frame) for a card held near the top (under the top bar) or the bottom edge */
+const edge = (y) => (y < 96 ? -Math.min(16, 3 + (96 - y) / 4) : y > window.innerHeight - 72 ? Math.min(16, 3 + (y - window.innerHeight + 72) / 4) : 0);
 
-function Card({ c, state, onTap, onDragStart, disabled }) {
+function Card({ c, state, onTap, onDragStart, disabled, note, fixed }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
@@ -43,27 +56,36 @@ function Card({ c, state, onTap, onDragStart, disabled }) {
   const res = state === 'ok' || state === 'bad';
   return (
     <button
-      ref={ref} type="button" className={`gk-bn-card is-${state}`} data-card={c.id} aria-label={c.label} aria-pressed={state === 'lifted'}
+      ref={ref} type="button" className={`gk-bn-card is-${state}${fixed ? ' is-fixed' : ''}`} data-card={c.id} aria-label={c.label} aria-pressed={state === 'lifted'}
       disabled={disabled && !res} onClick={onTap}
     >
       <span className="gk-bn-body">{c.body}</span>
+      {note && <span className="gk-bn-note">{note}</span>}
       {res && <span className={`gk-bn-badge is-${state}`} aria-hidden="true">{state === 'ok' ? '✓' : '✕'}</span>}
     </button>
   );
 }
 
-export default function Bins({ cards, bins, place, onPlace, per = {}, locked, look, trayTitle = 'הכרטיסים' }) {
-  const [lift, setLift] = useState(null);
+export default function Bins({ cards, bins, place, onPlace, per = {}, locked, look, trayTitle = 'הכרטיסים', layout, auto, fixed = NONE, notes, seam, trayNote }) {
+  const [byHand, setLift] = useState(null);               // the card the student lifted
+  const [down, setDown] = useState(false);                // auto: Esc put the next card down
+  const [pinned, setPinned] = useState(false);
   const [drag, setDrag] = useState(null);                 // { id, x, y, over }
   const dragRef = useRef(null);
   const live = useRef({});
   live.current = { place, onPlace, bins };
+  const next = auto && !down && !locked && !drag ? cards.find((c) => (place[c.id] ?? null) === null) : null;
+  const lift = byHand ?? (next ? next.id : null);         // the card in the hand
+  const movedAt = useRef(-1e9);
+  const tapAt = useRef({ id: null, t: 0 });
+  const landed = useRef(null);
+  const twice = () => !!auto && Date.now() - movedAt.current < TWICE_MS;
 
-  const move = (card, bin) => { const { place: p, onPlace: op, bins: b } = live.current; setLift(null); if (op) op(binsMove(p, card, bin, b)); };
+  const move = (card, bin) => { movedAt.current = Date.now(); landed.current = bin; setDown(false); const { place: p, onPlace: op, bins: b } = live.current; setLift(null); if (op) op(binsMove(p, card, bin, b)); };
   const endAt = useRef(0);
   const onDragStart = useRef((id, pointerId, start, el, touch) => {
     const r = el.getBoundingClientRect();
-    const d = { id, x: start[0], y: start[1], dx: start[0] - r.left, dy: start[1] - r.top, w: r.width, h: r.height, over: null, touch: !!touch };
+    const d = { id, x: start[0], y: start[1], y0: start[1], dx: start[0] - r.left, dy: start[1] - r.top, w: r.width, h: r.height, over: null, touch: !!touch };
     dragRef.current = d;
     setDrag(d);
     setLift(null);
@@ -89,12 +111,21 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
     const up = (e) => { const d = dragRef.current; if (d && !d.touch) drop(e.clientX, e.clientY); };
     const cancel = () => { const d = dragRef.current; if (d && !d.touch) drop(null, null); };
     const tend = (e) => { const d = dragRef.current; if (!d || !d.touch) return; const t = e.changedTouches[0]; drop(t ? t.clientX : null, t ? t.clientY : null); };
+    let raf = 0;
+    const tick = () => {
+      const d = dragRef.current, e = d ? edge(d.y) : 0;
+      const v = e && Math.sign(d.y - d.y0) === Math.sign(e) && Math.abs(d.y - d.y0) > SLOP ? e : 0;   // only towards the edge: a card picked up near it stays put
+      if (v) { const y = window.scrollY; window.scrollBy({ top: v, behavior: 'instant' }); if (window.scrollY !== y) at(d.x, d.y); }
+      raf = requestAnimationFrame(tick);
+    };
+    if (layout) raf = requestAnimationFrame(tick);
     window.addEventListener('pointermove', mv);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', cancel);
     window.addEventListener('touchend', tend);
     window.addEventListener('touchcancel', tend);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel);
       window.removeEventListener('touchend', tend); window.removeEventListener('touchcancel', tend);
     };
@@ -117,36 +148,75 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
     return () => el.removeEventListener('touchmove', tmove);
   }, []);
 
+  // the card in the hand is off screen (a long tray on a small phone): repeat it in a line under the top bar
+  useEffect(() => {
+    const el = layout && lift && root.current && root.current.querySelector(`[data-card="${lift}"]`);
+    if (!el || typeof IntersectionObserver === 'undefined') { setPinned(false); return undefined; }
+    const io = new IntersectionObserver(([e]) => setPinned(e.intersectionRatio < 0.6 && e.boundingClientRect.top < 60), { rootMargin: '-60px 0px 0px 0px', threshold: [0, 0.6, 1] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [lift, layout, place]);
+  // keyboard: a moved card takes the focus with it; put it on the box where it landed
+  useEffect(() => {
+    const b = landed.current;
+    landed.current = null;
+    if (!auto || !b || !root.current || (document.activeElement && document.activeElement !== document.body)) return;
+    const h = root.current.querySelector(`[data-bin="${b}"] > .gk-bn-head:not(:disabled)`);
+    if (h) h.focus({ preventScroll: true });
+  }, [place, auto]);
+
   const stateOf = (id) => {
     if (look && look[id]) return look[id];
+    if (auto && !locked && (byHand === id || (drag && drag.id === id))) return drag ? 'dragging' : 'lifted';   // the ✕ card in the hand looks lifted
     if (per[id]) return per[id];
+    if (fixed.includes(id)) return 'ok';
     if (locked) return 'locked';
     if (drag && drag.id === id) return 'dragging';
     if (lift === id) return 'lifted';
     return place[id] ? 'placed' : 'idle';
   };
-  const tapCard = (id) => { if (locked || look || Date.now() - endAt.current < 350) return; setLift((l) => (l === id ? null : id)); };
-  const tapBin = (bin) => { if (locked || look || !lift) return; move(lift, bin); };
+  const tapCard = (id) => {
+    if (locked || look || fixed.includes(id) || twice() || Date.now() - endAt.current < 350) return;
+    if (auto) {
+      const t = tapAt.current;
+      tapAt.current = { id, t: Date.now() };
+      if (t.id === id && Date.now() - t.t < TWICE_MS) return;
+      setDown(false);
+      const b = bins.find((x) => x.id === place[id]);
+      if (byHand && byHand !== id && b && b.cap) { move(byHand, b.id); return; }
+    }
+    setLift((l) => (l === id ? null : id));
+  };
+  const tapBin = (bin) => { if (locked || look || !lift || twice()) return; move(lift, bin); };
   const dis = !!locked || !!look;
   const inBin = (b) => cards.filter((c) => (place[c.id] ?? null) === b);
-  const zone = (b, title, list, cls = '') => (
+  const slot = (b, list) => !!layout && !dis && b !== null && !(list.length && bins.find((x) => x.id === b).cap);
+  const zone = (b, title, list, cls = '', name = title) => (
     <div
       key={b || '_tray'} className={`gk-bn-zone${cls}${drag && drag.over === (b || '_tray') ? ' is-over' : ''}${lift ? ' is-armed' : ''}`}
       data-bin={b || '_tray'} onClick={(e) => { if (!e.target.closest('.gk-bn-card')) tapBin(b); }}   // anywhere in the bin but a card (the head's click bubbles here: once)
     >
-      <button type="button" className="gk-bn-head" disabled={dis || !lift} aria-label={lift ? `${title}: הניחו כאן` : title}>
+      {!(layout && b === null) && <button type="button" className="gk-bn-head" disabled={dis || !lift} aria-label={lift ? `${name}: הניחו כאן` : name}>
         <span>{title}</span>{lift && (place[lift] ?? null) !== b && <span className="gk-bn-drop" aria-hidden="true">הניחו כאן</span>}
-      </button>
+      </button>}
       <div className="gk-bn-cards">
-        {list.map((c) => <Card key={c.id} c={c} state={stateOf(c.id)} onTap={() => tapCard(c.id)} onDragStart={onDragStart} disabled={dis} />)}
+        {list.map((c) => <Card key={c.id} c={c} state={stateOf(c.id)} onTap={() => tapCard(c.id)} onDragStart={onDragStart} disabled={dis || fixed.includes(c.id)} fixed={fixed.includes(c.id)} note={notes && notes[c.id]} />)}
+        {slot(b, list) && <span className="gk-bn-slot" aria-hidden="true" />}
+        {b === null && !list.length && trayNote && !dis && <span className="gk-bn-traynote">{trayNote}</span>}
       </div>
     </div>
   );
   const dc = drag && cards.find((c) => c.id === drag.id);
   return (
-    <div ref={root} className={`gk-bn${drag ? ' is-dragging' : ''}`} onKeyDown={(e) => { if (e.key === 'Escape') setLift(null); }}>
-      {zone(null, trayTitle, inBin(null), ' gk-bn-tray')}
-      <div className="gk-bn-bins">{bins.map((b) => zone(b.id, b.title, inBin(b.id)))}</div>
+    <div ref={root} className={`gk-bn${layout ? ` is-compact is-${layout}` : ''}${drag ? ' is-dragging' : ''}`} onKeyDown={(e) => { if (e.key === 'Escape') { setLift(null); setDown(true); } }}>
+      {pinned && lift && !dis && <div className="gk-bn-pin" aria-hidden="true"><span className="gk-bn-pin-in"><span className="gk-bn-body">{(cards.find((c) => c.id === lift) || {}).body}</span></span></div>}
+      {!(layout && dis) && zone(null, trayTitle, inBin(null), ' gk-bn-tray')}
+      <div className="gk-bn-bins">{bins.map((b, i) => (
+        <React.Fragment key={b.id}>
+          {zone(b.id, b.title, inBin(b.id), '', b.name)}
+          {seam === i && <span className="gk-bn-seam" aria-hidden="true">✕</span>}
+        </React.Fragment>
+      ))}</div>
       {dc && (
         <div className="gk-bn-ghost" aria-hidden="true" style={{ width: drag.w, height: drag.h, transform: `translate(${drag.x - drag.dx}px, ${drag.y - drag.dy}px)` }}>
           <span className="gk-bn-body">{dc.body}</span>

@@ -1,0 +1,78 @@
+/* The shared number line step (src/components/line; qtypes numline plan 2026-12-21). Prefix qln-. --qln-c = the colour of the
+   student's marks (the same for right and wrong). Green / red only after a check: the ✕, and the green common part of a done picture. */
+@layer page {
+  .qln { --qln-c: var(--a-600); }
+  .qln-box { box-sizing: border-box; width: clamp(288px, 100%, 400px); margin: 10px calc((100% - clamp(288px, 100%, 400px)) / 2) 4px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  @media (max-width: 359.98px) { .content:has(.qln-box) { padding-inline: 10px; } }
+  .qln-svg { display: block; width: 100%; height: auto; direction: ltr; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .qln-svg text { font-family: inherit; font-size: 13px; font-weight: 600; text-anchor: middle; fill: #334155; font-variant-numeric: tabular-nums; }
+
+  .qln-catch { cursor: pointer; outline: none; touch-action: manipulation; }
+  .qln-catch rect { fill: transparent; rx: 16px; }
+  .qln-catch:focus-visible rect { stroke: var(--a-300); stroke-width: 3; }
+  .is-locked > .qln-svg .qln-catch { cursor: default; }
+  .qln-draw { pointer-events: none; }
+  .qln-axis line { stroke: #334155; stroke-width: 2; }
+  .qln-axis line.qln-tick { stroke: #64748b; stroke-width: 1.5; }
+  .qln-axis path { fill: none; stroke: #334155; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .qln-svg text.is-hot { font-weight: 800; fill: var(--ink); }
+
+  .qln-paint line { stroke: var(--qln-c); stroke-linecap: butt; }
+  .qln-paint polygon { fill: var(--qln-c); }
+  .qln-ring circle { fill: #fff; stroke: var(--qln-c); stroke-width: 3; }
+  .qln-ring.is-full circle { fill: var(--qln-c); }
+  .qln-ring.is-open circle { fill: #e2e8f0; stroke: #64748b; stroke-width: 2; stroke-dasharray: 3 2.6; }
+  .qln-ring.is-open text { font-size: 12px; font-weight: 800; fill: #475569; }
+  .qln-halo { fill: var(--qln-c); opacity: .16; }
+  .qln-halo.is-held { opacity: .3; }
+  .qln-svg text.qln-tag { font-size: 14px; font-weight: 800; fill: var(--qln-c); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  .qln-svg text.qln-btnword { font-size: 14px; font-weight: 800; fill: var(--qln-c); direction: rtl; }
+  .qln-hit { fill: transparent; cursor: grab; touch-action: none; outline: none; }
+  .qln-hit:active { cursor: grabbing; }
+  .qln-hit:focus-visible { stroke: var(--a-300); stroke-width: 3; }
+  .qln-mark circle { fill: var(--bad-600); stroke: #fff; stroke-width: 1.5; }
+  .qln-mark path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+
+  .qln-above line { stroke: var(--ink-3); stroke-width: 1.5; }
+  .qln-above circle { fill: var(--ink-2); }
+  .qln-svg text.qln-word { text-anchor: start; font-size: 12px; fill: var(--ink-2); direction: ltr; }
+  .qln-link { stroke: var(--qln-c); stroke-width: 1.8; opacity: .75; }
+  .qln-guide { stroke: var(--qln-c); stroke-width: 1.8; stroke-dasharray: 4 4; opacity: .8; }
+  .qln-svg text.qln-rowname { font-size: 15px; font-weight: 800; fill: var(--qln-c); }
+  .qln-common .qln-paint line { stroke-width: 7; }
+
+  .qln .gk-solved { line-height: 1.4; }
+  .qln .gk-tick { flex: none; }
+  .qln-ctl { display: grid; gap: 8px; }
+  .qln-hint { margin: -2px 0 0; padding: 0 4px 6px; font-size: .82rem; font-weight: 500; line-height: 1.3; color: var(--ink-2); text-align: center; white-space: nowrap; }
+  .qln-live { margin: 0; text-align: center; font-size: 1.2rem; font-weight: 700; line-height: 1.5; color: var(--qln-c); }
+  .qln-live :is(.nw-m, .nw-v) { color: inherit !important; }
+  .qln-wait { visibility: hidden; } /* empty line: keeps the height, shows nothing */
+  .qln-ends { display: flex; justify-content: center; gap: 8px; }
+  .qln-end { display: grid; grid-template-columns: 40px 48px 48px 44px; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; padding: 2px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); }
+  .qln-end.is-sel { border-color: var(--qln-c); }
+  .qln-end-n { min-width: 40px; text-align: center; font-size: 1.1rem; font-weight: 800; color: var(--qln-c); font-variant-numeric: tabular-nums; }
+  .qln-ends:has(> :nth-child(2)) .qln-end { flex: 1 1 0; min-width: 0; max-width: 150px; grid-template-columns: 1fr 1fr; gap: 0 4px; }
+  .qln-ends:has(> :nth-child(2)) .qln-end .qln-x { grid-area: 1 / 2; justify-self: end; margin-bottom: -6px; }
+  .qln-ends:has(> :nth-child(2)) .qln-end .qln-end-n { grid-area: 1 / 1; margin-bottom: -6px; }
+  @media (max-width: 359.98px) { .qln-ends:has(> :nth-child(2)) { gap: 4px; .qln-end { padding: 0; gap: 0 2px; } } }
+  :is(.qln-dot, .qln-x, .qln-b, .qln-part) { box-sizing: border-box; min-width: 0; min-height: 44px; margin: 0; padding: 0; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 140ms ease, border-color 140ms ease; }
+  :is(.qln-dot, .qln-x, .qln-b) { display: inline-grid; place-items: center; }
+  :is(.qln-dot, .qln-x, .qln-b, .qln-part):focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+  .qln-x { width: 44px; border-color: transparent; background: transparent; color: var(--ink-2); }
+  .qln-ico { fill: #fff; stroke: var(--ink-2); stroke-width: 2.6; }
+  .qln-ico.is-full { fill: var(--ink-2); }
+  :is(.qln-dot, .qln-part).is-on { border-color: var(--qln-c); background: color-mix(in srgb, var(--qln-c) 13%, #fff); }
+  .qln-dot.is-on .qln-ico { stroke: var(--qln-c); }
+  .qln-dot.is-on .qln-ico.is-full { fill: var(--qln-c); }
+  .qln-nudge { display: flex; justify-content: center; align-items: center; gap: 6px; }
+  .qln-b { width: 56px; font-size: 1.4rem; }
+  .qln-parts { display: flex; justify-content: center; gap: 8px; }
+  .qln-part { flex: 1 1 0; max-width: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 4px; font-size: .92rem; }
+  .qln-part.is-on { color: var(--qln-c); }
+  .qln-pic { max-width: 100%; }
+  .qln-pic-ax { stroke: var(--ink-3); stroke-width: 1.2; }
+  .qln-pic-on { stroke: var(--qln-c); stroke-width: 3.4; }
+  .qln-pic circle { fill: #fff; stroke: var(--ink-2); stroke-width: 1.4; }
+  @media (prefers-reduced-motion: reduce) { :is(.qln-dot, .qln-x, .qln-b, .qln-part) { transition: none; } }
+}

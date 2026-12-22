@@ -7,6 +7,10 @@
      { kind: 'choice', label, ask, opts: [{ key, text }], right, why, wrong } → ChoiceStep below: one tap answers it.
      { kind: 'own', Comp, props } → the type's own step (qtypes st-2-3-f: a slider): it renders its own .step-card with
        a fixed .step-label and calls onEnd('done' | 'shown') once, like a num step.
+   A choice step with `lines: true` (qtypes "tap the wrong line": qs-4-1-c, pp-5-1-b, ix-2-1-c, ea-4-2-a; made by lineStep of
+   ../equations-advanced/more-kit.js): the options are the lines of a solution, drawn as one notebook block, left to right.
+   After the tap no line fades (step 2 is worked from them), the line with the mistake gets the tag LINE_TAG, and `why`
+   shows after a wrong tap too (its own paragraph, never inside the "fb err"). Without `lines` nothing changes.
    view(it, st) → { title, head, steps, lesson }; st[i] = the state of step i (undefined while open; 'done' | 'shown'
    for a num step; { said, ok } for a choice step), so a head can change once a step is over (e.g. light the cells).
    Every step is a .step-card with a FIXED .step-label (it names every stats row: one row per check / tap).
@@ -22,6 +26,7 @@ import { Glued, NumStep, bringUp, toPanel, fine, now, AGAIN_MS } from './more-ui
 export const RUN_TEXT = {
   check: 'בדיקה', show: 'הצגת התשובה', next: 'תרגיל חדש', other: 'תרגיל אחר', win: 'כל הכבוד!',
 };
+export const LINE_TAG = 'כאן הטעות';
 export const countLine = (n) => (n === 1 ? 'פתרתם תרגיל אחד' : `פתרתם ${n} תרגילים`);
 const over1 = (x) => x !== undefined && x !== null;
 const good = (x) => x === 'done' || (!!x && typeof x === 'object' && x.ok);
@@ -32,7 +37,7 @@ export function ChoiceStep({ step, res, onEnd, last, allGood, stepRef }) {
     if (!res) return '';
     if (res.said === k) return res.ok ? ' correct' : ' wrong';
     if (!res.ok && k === step.right) return ' srn-reveal';
-    return ' srn-off';
+    return step.lines ? '' : ' srn-off';
   };
   const done = !!res && res.ok && (!last || allGood);
   const wrongText = res && !res.ok ? (typeof step.wrong === 'function' ? step.wrong(res.said) : step.wrong) : null;
@@ -40,14 +45,16 @@ export function ChoiceStep({ step, res, onEnd, last, allGood, stepRef }) {
     <div className={`step-card srn-step${done ? ' done' : ''}`} ref={stepRef}>
       <div className="step-label srn-label">{step.label}</div>
       {step.ask && <p className="srn-ask"><Glued text={step.ask} /></p>}
-      <div className={`srn-opts${step.opts.length > 2 ? ' is-many' : ''}${step.wide ? ' is-wide' : ''}`} role="group" aria-label={step.label}>
+      <div className={`srn-opts${step.lines ? ' srn-lines' : step.opts.length > 2 ? ' is-many' : ''}${step.wide ? ' is-wide' : ''}`} role="group" aria-label={step.label}>
         {step.opts.map((o) => (
           <button key={o.key} type="button" className={`choice-btn srn-opt${cls(o.key)}`} disabled={!!res} onClick={() => onEnd({ said: o.key, ok: o.key === step.right })}>
-            <Glued text={o.text} />
+            {step.lines ? <span className="srn-ln" dir="ltr"><Glued text={o.text} /></span> : <Glued text={o.text} />}
+            {step.lines && res && o.key === step.right && <span className="srn-here" dir="rtl">{LINE_TAG}</span>}
           </button>
         ))}
       </div>
       {wrongText && <div key="w" className="fb err srn-fb"><Glued text={wrongText} /></div>}
+      {res && !res.ok && step.lines && step.why && <p key="y" className="srn-why is-plain"><Glued text={step.why} /></p>}
       {res && res.ok && step.why && <p className="srn-why"><Glued text={step.why} /></p>}
     </div>
   );

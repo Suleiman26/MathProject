@@ -262,3 +262,23 @@ export const boxLin = (p) => `(x${p < 0 ? '-' : '+'}${Math.abs(p)})`;
 export const kLin = (k, p, bare = false) => (k === 1 ? (bare ? lin(p) : factor(p)) : `${num(k)}${factor(p)}`);
 /** draw again when the answer is the common denominator the student has on the screen (kept on ~a third of such draws) */
 export const tooPlain = (r, x, L) => x === L && r() < 0.7;
+
+/* ── batch T1 (2026-12-22): "tap the line with the mistake" (qtypes qs-4-1-c, pp-5-1-b, ix-2-1-c, ea-4-2-a) ──
+   A student's solution with ONE wrong line; every later line follows from the one before. The step is the StepRun choice
+   step with `lines: true` (../statistics/more-run.jsx). Tests: chainOk in ./more-testkit.mjs. */
+export const LINE_TEXT = {
+  head: 'לפניכם פתרון של תלמיד. בדיוק באחת השורות יש טעות, והשורות שאחריה ממשיכות ממנה',
+  label: '1. איפה הטעות?', ask: 'לחצו על השורה שבה הטעות', label2: '2. התשובה הנכונה',
+  early: 'השורה הזאת נכונה. הטעות מופיעה אחר כך',
+  late: 'השורה הזאת ממשיכה נכון מהשורה שלפניה. הטעות מופיעה קודם',
+  same: 'זו התוצאה של הפתרון עם הטעות',
+};
+/** the lines, in solution order, as options with keys '1', '2', … (a line without [[ ]] is one math piece) */
+export const lineOpts = (lines) => lines.map((t, i) => ({ key: String(i + 1), text: t.includes('[[') ? t : `[[${t}]]` }));
+/** bad = the number of the wrong line (from 1) → (tapped key) → the message */
+export const lineWrong = (bad) => (k) => (Number(k) < bad ? LINE_TEXT.early : LINE_TEXT.late);
+/** it = { lines, bad, why }: why = the one mistake in a sentence, without the corrected number (step 2 asks for it) */
+export const lineStep = (it) => ({
+  kind: 'choice', lines: true, label: LINE_TEXT.label, ask: LINE_TEXT.ask,
+  opts: lineOpts(it.lines), right: String(it.bad), why: it.why, wrong: lineWrong(it.bad),
+});

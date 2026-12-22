@@ -72,6 +72,7 @@ import ZeroBreak from './ZeroBreak';
 import GrowShrink from './GrowShrink';
 import RootLine from './RootLine';
 import MatchExpr from './MatchExpr';
+import TwoWays from './TwoWays';
 import SortRoots from './SortRoots';
 import ExpRule from './ExpRule';
 import OneOrNot from './OneOrNot';
@@ -79,6 +80,9 @@ import BracketWays from './BracketWays';
 import RootFill from './RootFill';
 import BaseDisguise from './BaseDisguise';
 import SplitBase from './SplitBase';
+import { lazyType } from '@/components/geo/GeoHost';
+import TwoPans from './TwoPans';
+import WeightsBalloons from './WeightsBalloons';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -139,6 +143,7 @@ const MORE3 = [
   { id: 'pr-3-1-a', label: 'כפל עם מקדמים', Comp: CoefMul, group: 'א. כפל פשוט' },
   { id: 'pr-3-1-b', label: 'כפל או חיבור?', Comp: MulOrAdd, group: 'א. כפל פשוט' },
   { id: 'pr-3-1-c', label: 'פירמידת כפל', Comp: MulPyramid, group: 'א. כפל פשוט' },
+  { id: 'pr-3-1-d', label: 'שלושה אריחים', Comp: lazyType(() => import('./ThreeTiles')), group: 'א. כפל פשוט' },
   { id: 'pr-3-2-g', label: 'שני סוגריים', Comp: TwoBrackets, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-2-b', label: 'המעריך הפנימי', Comp: InnerExp, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-2-e', label: 'כופלים, מחברים או מחסרים?', Comp: ExpRule, group: 'ב. חזקה של חזקה + כפל' },
@@ -148,6 +153,7 @@ const MORE3 = [
   { id: 'pr-3-4-g', label: 'בודקים בכפל', Comp: BackCheck, group: 'ד. חילוק' },
   { id: 'pr-3-4-b', label: 'מהשטח לצלע', Comp: AreaSide, group: 'ד. חילוק' },
   { id: 'pr-3-4-c', label: 'שתי אותיות ומעריך סמוי', Comp: TwoLetDiv, group: 'ד. חילוק' },
+  { id: 'pr-3-4-e', label: 'מאזניים של שני צדדים', Comp: TwoPans, group: 'ד. חילוק' },
   { id: 'pr-3-5-b', label: 'השלימו כך שייצא 1', Comp: MakeOne, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-c', label: 'פשטו ואז הציבו', Comp: ZeroSub, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-g', label: 'אפס שמתגלה בסוף', Comp: ZeroEnd, group: 'ה. חזקה אפס' },
@@ -157,9 +163,12 @@ const MORE3 = [
   { id: 'pr-3-6-a', label: 'איזו כתיבה נכונה?', Comp: WhichWrite, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-g', label: 'מציבים שלושה מספרים', Comp: ThreeSubs, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-e', label: 'ככל ש-x גדל', Comp: GrowShrink, group: 'ו. חזקה שלילית' },
+  { id: 'pr-3-6-d', label: 'משקולות ובלונים', Comp: WeightsBalloons, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-7-g', label: 'שלוש אותיות', Comp: ThreeLetters, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-b', label: 'איפה השתבש?', Comp: WhereWrong, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-d', label: 'התאמת ביטויים', Comp: MatchExpr, group: 'ז. ביטוי מעורב' },
+  { id: 'pr-3-7-e', label: 'שתי דרכים', Comp: TwoWays, group: 'ז. ביטוי מעורב' },
+  { id: 'pr-3-7-f', label: 'ממציאים תרגיל', Comp: lazyType(() => import('./MakeExercise')), group: 'ז. ביטוי מעורב' },
 ];
 
 let lastType3 = null; // chapter 3: the chip chosen last, kept while the page is open
@@ -181,6 +190,7 @@ const MORE4 = [
   { id: 'pr-4-3-a', label: 'שורש של סכום', Comp: RootSum, group: 'ג. פעולות עם שורשים' },
   { id: 'pr-4-3-b', label: 'מקדמים וריבוע', Comp: CoefRoots, group: 'ג. פעולות עם שורשים' },
   { id: 'pr-4-3-c', label: 'גדר לגינה ריבועית', Comp: GardenFence, group: 'ג. פעולות עם שורשים' },
+  { id: 'pr-4-3-f', label: 'מכפלות שלמות', Comp: lazyType(() => import('./WholeProducts')), group: 'ג. פעולות עם שורשים' },
 ];
 
 let lastType4 = null; // chapter 4: the chip chosen last, kept while the page is open
