@@ -26,9 +26,10 @@ test('cards: four places, both sides positive, the same growth everywhere, one a
   }
   lint(TEXT.ask1);
 });
-test('the table: fills with the walk; five places around the slider at the end', () => {
+test('the table: fills with the walk; step 2 ends with the asked difference, its place only when the exercise is over', () => {
   const show = (o) => trail(FIRST, o).map((c) => `${c.x}:${c.y ?? ''}`).join(' ');
-  assert.equal(show({ v: 2, far: 2 }), '2:24 3: 4: 5:'); assert.equal(show({ v: 3, far: 4 }), '2:24 3:32 4:40 5:'); assert.equal(show({ v: 12, far: 5, open: true }), '8:72 9:80 10:88 11:96 12:104');
+  assert.equal(show({ far: 2 }), '2:24 3: 4: 5:'); assert.equal(show({ far: 4, open: false }), '2:24 3:32 4:40 5:'); assert.equal(show({ far: 5, goal: true }), '2:24 3:32 4:40 5:48 undefined: ?:104'); assert.equal(show({ far: 5, goal: true, open: true }), '2:24 3:32 4:40 5:48 undefined: 12:104');
+  for (const it of all) { const f = truth(it), t = trail(it, { far: it.x0, goal: true }); assert.ok(!t.some((c) => c.x === it.target) && t[5].y === it.D); assert.equal(f(trail(it, { far: it.x0, goal: true, open: true })[5].x), it.D); }
 });
 test('messages: true for the card and for what is on the screen, never the answer', () => {
   for (const it of all) {

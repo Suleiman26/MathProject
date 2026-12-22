@@ -51,7 +51,7 @@ export const parts2 = ['(x + ', 'א', ')(x + ', 'ב', ')'];
 export const rows2 = [{ name: 'א' }, { name: 'ב' }];
 export function msg2(it, a, b) {
   if (!Number.isInteger(a) || !Number.isInteger(b)) return 'מחפשים מספרים שלמים';
-  const f = (v) => (v === 0 ? 'x' : `(x ${signed(v)})`), x = [it.r1, it.r2].find((v) => (v + a) * (v + b) !== 0);
+  const f = (v) => `(x ${signed(v)})`, x = [it.r1, it.r2].find((v) => (v + a) * (v + b) !== 0);
   if (Math.abs(a) > 99 || Math.abs(b) > 99) return 'כל אחד משני ה-[[x]] שמצאתם צריך לאפס סוגריים אחדים';
   return `${inX(x)} הביטוי [[${f(a)}${f(b)}]] שווה [[${num((x + a) * (x + b))}]], ולא [[0]]`;
 }

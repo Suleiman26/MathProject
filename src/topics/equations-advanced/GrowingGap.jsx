@@ -8,6 +8,7 @@ import '@/styles/qt-ea-sl2.css';
 import StepRun from '../statistics/more-run';
 import { Glued } from '../statistics/more-ui';
 import { SlideHead, Trail, useWalk } from '@/components/slide/SlideStep';
+import { valuesOf } from '@/components/slide/slide-core';
 import SizedRects from '@/components/slide/SizedRects';
 import { Solved } from './b5-ui';
 import { onceOnly, seenOf } from './sl2-kit';
@@ -30,22 +31,21 @@ export default function GrowingGap() {
       makeDeck={makeDeck}
       cls="qea sl2"
       view={(it, st) => {
-        const open = !!st[1], s = slider(it, open), { v, far } = walk.of(it.key, it.x0), got = seenOf(slider(it), Math.min(far, slider(it).max));
-        const table = <Trail cols={trail(it, { v, far, open })} here={v} label={TEXT.table} names={TEXT.names} />; // one table only: beside the box, under the slider once the exercise is over
+        const open = !!st[1], s = slider(it), { v, far } = walk.of(it.key, it.x0), got = seenOf(s, far);
+        const table = (goal) => <Trail cols={trail(it, { far, goal, open })} here={v} label={TEXT.table} names={TEXT.names} />; // beside the box; step 2's stays there, so nothing moves at the end
         return {
           title: TEXT.title,
           head: (
             <>
               <p className="srn-q"><Glued text={head(it)} /></p>
-              <SlideHead sliders={[s]} value={v} line={line(it, v)} onChange={(x) => walk.go(it.key, Array.from({ length: s.max - s.min + 1 }, (_, i) => s.min + i), it.x0, x)}>
+              <SlideHead sliders={[s]} value={v} line={line(it, v)} onChange={(x) => walk.go(it.key, valuesOf(s), it.x0, x)}>
                 <Pic it={it} x={v} max={s.max} />
               </SlideHead>
-              {open && table}
             </>
           ),
           steps: [
-            { kind: 'num', label: TEXT.label1, intro: !st[0] && <><p className="srn-ask"><Glued text={TEXT.ask1} /></p>{table}</>, rows: rows1, check: onceOnly(mem.current, `${it.key}-1`, (x) => check1(it, x, got)), solved: <Solved text={solved1(it)} /> },
-            { kind: 'num', label: TEXT.label2, intro: !open && <><p className="srn-ask sl2-ltr"><Glued text={ask2(it)} /></p>{table}</>, rows: rows2, check: onceOnly(mem.current, `${it.key}-2`, (x) => check2(it, x)), solved: solved2(it).map((t) => <Solved key={t} text={t} />) },
+            { kind: 'num', label: TEXT.label1, intro: !st[0] && <><p className="srn-ask"><Glued text={TEXT.ask1} /></p>{table(false)}</>, rows: rows1, check: onceOnly(mem.current, `${it.key}-1`, (x) => check1(it, x, got)), solved: <Solved text={solved1(it)} /> },
+            { kind: 'num', label: TEXT.label2, intro: <><p className="srn-ask sl2-ltr"><Glued text={ask2(it)} /></p>{table(true)}</>, rows: rows2, check: onceOnly(mem.current, `${it.key}-2`, (x) => check2(it, x)), solved: solved2(it).map((t) => <Solved key={t} text={t} />) },
           ],
           lesson: lesson(it),
         };

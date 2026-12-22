@@ -38,13 +38,13 @@ test('messages: true for the card and for what is on the screen, never the answe
       assert.ok(a || p || /באמת מתאפס|מספר שלם/.test(m), m);
     }
     const A = -it.r1, B = -it.r2; assert.deepEqual(check2(it, [`${A}`, `${B}`]).ok, [true, true]); assert.deepEqual(check2(it, [`${B}`, `${A}`]).ok, [true, true]);
-    for (const [a, b] of [[-A, -B], [A, -B], [-A, B], [A, A], [B, B], [0, B], [A, 0], [1, it.c], [2.5, B], [500, A], [it.s, it.c]]) {
+    for (const [a, b] of [[0, 0], [-A, -B], [A, -B], [-A, B], [A, A], [B, B], [0, B], [A, 0], [1, it.c], [2.5, B], [500, A], [it.s, it.c]]) {
       if ((a === A && b === B) || (a === B && b === A)) continue;
       const r = check2(it, [`${a}`, `${b}`]); assert.ok(r.ok.includes(false)); assert.equal(r.msgs.length, 1); const m = said(r.msgs[0]);
       const g = /^ב-\[\[x = (-?\d+)\]\] הביטוי \[\[(.*)\]\] שווה \[\[(-?\d+)\]\], ולא \[\[0\]\]$/.exec(m); if (g) { assert.equal(f(Number(g[1])), 0); assert.equal(ev(g[2], Number(g[1])), Number(g[3])); assert.notEqual(Number(g[3]), 0); assert.equal(ev(g[2], 1), (1 + a) * (1 + b)); }
     }
   }
-  assert.equal(check1(FIRST, ['24'], [0, 1, 2, 3]).msgs[0], '[[3 * 24 = 72]], והמספר החופשי הוא [[27]]'); assert.equal(check2(FIRST, ['3', '9']).msgs[0], 'ב-[[x = 3]] הביטוי [[(x + 3)(x + 9)]] שווה [[72]], ולא [[0]]');
+  assert.equal(check1(FIRST, ['24'], [0, 1, 2, 3]).msgs[0], '[[3 * 24 = 72]], והמספר החופשי הוא [[27]]'); assert.equal(check2(FIRST, ['3', '9']).msgs[0], 'ב-[[x = 3]] הביטוי [[(x + 3)(x + 9)]] שווה [[72]], ולא [[0]]'); assert.equal(check2(FIRST, ['0', '0']).msgs[0], 'ב-[[x = 3]] הביטוי [[(x + 0)(x + 0)]] שווה [[9]], ולא [[0]]');
 });
 test('shortcuts', () => {
   const sg = Math.sign, out = shortcuts(cards, { 'always 9': (c) => c.r2 === 9, '-(middle)': (c) => c.r2 === -c.s, 'mirror of r1': (c) => c.r2 === -c.r1, 'the same side as r1': (c) => sg(c.r2) === sg(c.r1), 'step 2: the zeros as they are': (c) => c.r1 === -c.r1 });

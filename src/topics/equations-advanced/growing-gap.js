@@ -3,11 +3,12 @@
    four places. Step 1 (typed): by how much the difference grows when x grows by 1. Step 2 (typed): at which x it is D, 6 to 12
    places past the end of the slider. Changed: his 40 stands on the slider (x = 4), so D is further away (first card: 104).
    Cards: p, q = ±1..±6, p - q = 3..10, p + q not 0 (else D : step is the answer at once); the small side starts at 1 or 2.
-   When the exercise is over the slider opens up to the answer. Pure logic. Tests: node --test …/growing-gap.test.mjs */
+   The slider and the picture stay the same all through (a longer slider would redraw the square smaller); step 2's table ends with
+   "? | 104", and the ? becomes the answer when the exercise is over. Pure logic. Tests: node --test …/growing-gap.test.mjs */
 import { poly } from '../new/core.js';
 import { ri, pick, plus, lin, noStop } from './more-kit.js';
 import { checkBoxes } from '../statistics/num-check.js';
-import { windowAt, valuesOf } from '../../components/slide/slide-core.js';
+import { valuesOf } from '../../components/slide/slide-core.js';
 import { firstDeck, seenOf, WHOLE } from './sl2-kit.js';
 
 export const TEXT = {
@@ -29,11 +30,12 @@ export function make(r = Math.random, key = 'g1') {
 export const FIRST = card(3, -1, 2, 12, 'first');
 export const makeDeck = (r = Math.random) => firstDeck(FIRST, make, r, 'g');
 
-export const slider = (it, open) => ({ label: TEXT.slider, min: it.x0, max: open ? it.target : it.x0 + PLACES - 1, start: it.x0 });
-export function trail(it, { v, far, open }) {
-  if (open) return windowAt(valuesOf(slider(it, true)), v).map((x) => ({ x, y: gapAt(it, x) }));
+export const slider = (it) => ({ label: TEXT.slider, min: it.x0, max: it.x0 + PLACES - 1, start: it.x0 });
+/** the places passed; goal = step 2: the asked difference at the end, over it "?" and, when open (exercise over), the answer */
+export function trail(it, { far, goal, open }) {
   const got = seenOf(slider(it), far);
-  return valuesOf(slider(it)).map((x) => (got.includes(x) ? { x, y: gapAt(it, x) } : { x }));
+  const cols = valuesOf(slider(it)).map((x) => (got.includes(x) ? { x, y: gapAt(it, x) } : { x }));
+  return goal ? [...cols, { gap: true }, { x: open ? it.target : '?', y: it.D, axis: true }] : cols;
 }
 /** the live line: 5^2 - 1^2 = 24 */
 export const line = (it, x) => ({ a: `${x + it.p}^2 - ${x + it.q}^2 =`, hot: `${gapAt(it, x)}` });

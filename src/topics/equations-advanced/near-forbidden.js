@@ -22,7 +22,7 @@ export const valueAt = (it, x) => { const d = r2(x - it.p); return d === 0 ? nul
 export function card(k, p, t, order, key) {
   return { key, k, p, t, order, frac: `{${k}|${lin(-p)}}`, ans: [100 * k, -100 * k], far: p + t * k, sig: `${k},${p},${t}` };
 }
-export const make = (r = Math.random, key = 'n1') => card(ri(r, 2, 9), nz(r, -9, 9), pick(r, [1, 1, -1]), shuffle(r, ['none', 'zero', 'big']), key);
+export const make = (r = Math.random, key = 'n1') => card(ri(r, 2, 9), nz(r, -9, 9), pick(r, [1, -1]), shuffle(r, ['none', 'zero', 'big']), key);
 export const FIRST = card(6, 2, 1, ['zero', 'none', 'big'], 'first');
 export const makeDeck = (r = Math.random) => firstDeck(FIRST, make, r, 'n');
 
@@ -48,7 +48,7 @@ export function msg1(it, i, v) {
   const x = points1(it)[i], den = i ? -STEP : STEP, at = `ב-[[x = ${num(x)}]]`, near = [1, 0.5, 0.2, 0.1].find((d) => valueOff(it, d) === Math.abs(v));
   if (v === 0) return `שבר שווה [[0]] רק כשהמונה שווה [[0]], וכאן המונה הוא [[${it.k}]]`;
   if (v === -it.ans[i]) return `${at} המכנה הוא [[${num(den)}]], מספר ${i ? 'שלילי' : 'חיובי'}. בדקו את הסימן`;
-  if (Math.abs(Math.abs(v) - it.k * STEP) < 1e-9) return `[[${num(v)}]] מתקבל כשכופלים ב-[[${STEP}]], אבל כאן מחלקים`;
+  if (Math.abs(v - it.k * den) < 1e-9) return `[[${num(v)}]] מתקבל כשכופלים ${i ? 'במספר ' : 'ב-'}[[${num(den)}]], אבל כאן מחלקים`;
   if (near) { const y = r2(it.p + Math.sign(v) * near); return `[[${num(v)}]] הוא הערך ב-[[x = ${num(y)}]], ושם המכנה הוא [[${num(r2(y - it.p))}]]`; }
   return `${at} המכנה הוא [[${num(den)}]], ובו מחלקים את [[${it.k}]]`;
 }
@@ -59,7 +59,7 @@ export const ask2 = (it) => `ועכשיו מתרחקים. באיזה [[x]] ער�
 export const rows2 = [{ name: 'x =' }];
 export function msg2(it, v) {
   const at = `ב-[[x = ${num(v)}]]`, d = +(v - it.p).toFixed(4);
-  if (d === 0) return `${at} המכנה הוא [[0]], ולשבר אין ערך`;
+  if (d === 0) return `${at} המכנה הוא [[0]]: זה המספר האסור`;
   if (Math.abs(v) > 9999 || r2(v) !== v) return `מחפשים מספר שלם שבו [[${it.frac} = ${it.t}]]`;
   return Number.isInteger(it.k / d) ? `${at} המכנה הוא [[${num(d)}]], והערך הוא [[${num(it.k / d)}]]` : `${at} המכנה הוא [[${num(d)}]], והשבר [[{${it.k}|${num(d)}}]] לא שווה [[${it.t}]]`;
 }
