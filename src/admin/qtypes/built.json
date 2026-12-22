@@ -3406,6 +3406,32 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/SqDen.jsx, sq-den.js"
+    },
+    {
+      "id": "pr-3-4-e",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › ד. חילוק › מאזניים של שני צדדים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-4-e",
+      "type": "מאזניים של שני צדדים",
+      "desc": "בכל כף ביטוי אחר עם אותו בסיס, ומעריך אחד חסר. בוחרים אותו (1–12); המאזניים נעולים עד הבדיקה, ואז נוטים לפי ההפרש האמיתי.",
+      "answer": [
+        "build"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/TwoPans.jsx, two-pans.js, ExpBalance.jsx, exp-balance-core.js"
+    },
+    {
+      "id": "pr-3-6-d",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › ו. חזקה שלילית › משקולות ובלונים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-6-d",
+      "type": "משקולות ובלונים",
+      "desc": "משקולת היא x ובלון הוא x⁻¹. מוסיפים משקולות או בלונים לכף השמאלית עד שהמעריך שווה לזה שבכף הימנית (כל שילוב נכון מתקבל); המאזניים נעולים עד הבדיקה.",
+      "answer": [
+        "build"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/WeightsBalloons.jsx, weights-balloons.js, ExpBalance.jsx, exp-balance-core.js"
     }
   ]
 }
