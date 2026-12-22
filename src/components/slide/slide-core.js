@@ -1,5 +1,5 @@
 /* The shared slider step, pure logic (qtypes slider plan 2026-12-21; UI: ./SlideStep.jsx; tests: ./slide-core.test.mjs).
-   A slider: { key?, label, min, max, step?, start, unit?, fmt?, stops?, lock? }. stops = an uneven list of values (small to
+   A slider: { key?, label, min, max, step?, start, unit?, fmt?, stops?, lock?, every? }. stops = an uneven list of values (small to
    large): the control then runs on the index 0, 1, 2 … and shows the value. One slider → the step's value is the number
    itself; two → { [key]: number }. The track always goes small → large from left to right, like the axes. */
 export const NOT_MOVED = 'הזיזו קודם את המחוון';
@@ -19,10 +19,11 @@ export function controlOf(s) {
   if (!s.stops) return { min: s.min, max: s.max, step: s.step || 1, to: (v) => v, from: (c) => c };
   return { min: 0, max: s.stops.length - 1, step: 1, to: (v) => Math.max(0, s.stops.findIndex((x) => Math.abs(x - v) < EPS)), from: (c) => s.stops[c] };
 }
-/** the marks under the track: up to 8 places = every place; else the two ends, and 0 when the range crosses it */
+/** the marks under the track: up to 8 places (or every: true, when the numbers are short enough) = every place; else the two
+    ends, and 0 when the range crosses it */
 export function ticksOf(s) {
   const c = controlOf(s), all = valuesOf(s), fmt = s.tick || s.fmt || show;
-  const vs = all.length <= 8 ? all : [all[0], ...(crossesZero(s) ? [0] : []), all[all.length - 1]];
+  const vs = all.length <= 8 || s.every ? all : [all[0], ...(crossesZero(s) ? [0] : []), all[all.length - 1]];
   return vs.map((v) => ({ v: c.to(v), text: fmt(v) }));
 }
 export const crossesZero = (s) => { const a = valuesOf(s); return a[0] < 0 && a[a.length - 1] > 0 && a.some((v) => Math.abs(v) < EPS); };

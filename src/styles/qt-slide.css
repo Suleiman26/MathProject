@@ -59,6 +59,8 @@
   .qsl-trail { width: 100%; max-width: 330px; table-layout: fixed; margin: 6px auto 4px; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; }
   .qsl-trail :is(th, td) { box-sizing: border-box; height: 34px; padding: 0; text-align: center; font-size: 1.02rem; font-weight: 700; color: var(--ink); }
   .qsl-trail th { width: 26px; background: var(--surface-2, #f7f6f3); color: var(--ink-2); font-size: 1.1rem; }
+  /* rows named by words (names): the word needs more room than x, y */
+  .qsl-trail.has-words th { width: 58px; padding: 0 3px; font-size: .86rem; line-height: 1.15; }
   .qsl-trail tr + tr > * { border-top: 1px solid var(--line); }
   .qsl-trail td { border-left: 1px solid var(--line); }
   .qsl-trail tr:first-child td { font-weight: 600; color: var(--ink-2); }
