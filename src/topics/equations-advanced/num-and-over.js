@@ -1,6 +1,7 @@
 /* "מספר ו-1 חלקיו" (qtypes ea-5-1-g), chapter "5 — ריבועית עם מכנה", unit "מכנה x"; UI ./NumAndOver.jsx.
    x + {1|x} = v (SUM) or x - {1|x} = v (DIFF): the solutions are p/q and q/p (DIFF: the second with the opposite sign),
-   1 ≤ q < p ≤ 5 coprime, without 5/4 (v = 2.05, 41 under a square), and all of it with the opposite sign: 32 cards.
+   1 ≤ q < p ≤ 5 coprime, without 5/4 (v = 2.05, 41 under a square), and all of it with the opposite sign; without x - {1|x} = 1.5
+   (there the wrong option {x + 1|x} = 1.5 is true for x = 2 too): 31 cards.
    v is written as a decimal when it ends within 2 places, else as a fraction. The words הופכי / נגדי are not words of this
    topic, so the riddle says what is done, in order (Fable 2026-12-22: "מספר ועוד 1 חלקי אותו מספר" had two readings).
    Step 1 the equation (4 options: x ± {1|x}, {x ± 1|x}), step 2 the quadratic pq*x^2 + אx + ב = 0 (pq printed: one right
@@ -34,7 +35,10 @@ function build(p, q, s, kind, order, key) {
     A: -n, B: e * d, parts2: [`${d}x^2 + `, 'א', 'x + ', 'ב', ' = 0'], quad: `${poly([d, -n, e * d])} = 0`,
   };
 }
-export const make = (r = Math.random, kind = 'SUM', key = 'o1') => build(...pick(r, PAIRS), r() < 0.5 ? 1 : -1, kind, shuffle(r, ['xp', 'xm', 'fp', 'fm']), key);
+export function make(r = Math.random, kind = 'SUM', key = 'o1') {
+  const it = build(...pick(r, PAIRS), r() < 0.5 ? 1 : -1, kind, shuffle(r, ['xp', 'xm', 'fp', 'fm']), key);
+  return it.eq === 'x - {1|x} = 1.5' ? make(r, kind, key) : it;
+}
 export const FIXED = [(key) => build(2, 1, 1, 'SUM', ['fp', 'xp', 'xm', 'fm'], key)];
 export function makeDeck(r = Math.random) { return withFixed(r, deckOf(r, bag(r, KINDS, [3, 2]), make, 'o'), FIXED); }
 
