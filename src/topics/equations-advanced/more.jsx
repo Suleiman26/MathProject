@@ -103,6 +103,7 @@ export const MORE6 = [
   { id: 'ea-6-4-a', label: 'תשובה בשבר', Comp: FracRoots, group: S3 },
   { id: 'ea-6-5-g', label: 'סכום ריבועים', Comp: SumSquares, group: S3 },
   { id: 'ea-6-5-b', label: 'הדרך הקצרה', Comp: lazyType(() => import('./ShortWay')), group: S3 },
+  { id: 'ea-6-4-f', label: 'אותו מרחק', Comp: lazyType(() => import('./SameDist')), group: S3 },
   { id: 'ea-6-5-h', label: 'מספרים עוקבים', Comp: Consecutive, group: S4 },
   { id: 'ea-7-3-b', label: 'שני מלבנים', Comp: lazyType(() => import('./TwoRects')), group: S4 },
   { id: 'ea-6-4-c', label: 'ריבוע חדש', Comp: lazyType(() => import('./NewSquare')), group: S4 },

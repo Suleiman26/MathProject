@@ -51,6 +51,8 @@ export const PP_MORE = {
   'חיוביות/שליליות': [
     { id: 'pp-10-1-c', label: 'חיובי או שלילי כאן?', Comp: lazyType(() => import('./types/SignHere.jsx')) },
     { id: 'pp-10-1-a', label: 'בלי שורשים', Comp: lazyType(() => import('./types/NoRoots.jsx')) },
+    { id: 'pp-10-1-d', label: 'פלוס ומינוס', Comp: lazyType(() => import('./types/SignStrip.jsx')) },
+    { id: 'pp-10-1-f', label: 'כמה זמן?', Comp: lazyType(() => import('./types/HowLong.jsx')) },
   ],
 };
 
