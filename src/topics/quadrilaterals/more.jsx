@@ -9,12 +9,26 @@
                                           (key = its poster name; groups e.g. "זוויות המעוין" / "מידות המעוין")
      'טרפז'                              → a 4th button after כללי / שווה שוקיים / ישר זווית (Ch5Trapezoid;
                                           groups "זוויות בטרפז" / "מידות הטרפז") */
+import '@/styles/qt-qd-host.css';
+import { lazyType } from '@/components/geo/GeoHost';
+
 export const QD_MORE = {
-  'מהו מרובע': [],
+  'מהו מרובע': [
+    { id: 'qd-0-1-g', label: 'מרובע משני משולשים', Comp: lazyType(() => import('./types/TwoTriangles.jsx')) },
+  ],
   'ריבוע': [],
   'מלבן': [],
-  'מעוין': [],
-  'מקבילית': [],
-  'טרפז': [],
-  'דלתון': [],
+  'מעוין': [
+    { id: 'qd-3-1-c', label: 'המשולש שבתוך המעוין', Comp: lazyType(() => import('./types/RhombInside.jsx')) },
+  ],
+  'מקבילית': [
+    { id: 'qd-4-1-g', label: 'מהמשך הצלע', Comp: lazyType(() => import('./types/PastSide.jsx')) },
+  ],
+  'טרפז': [
+    { id: 'qd-5-1-a', label: 'רק שתי זוויות', Comp: lazyType(() => import('./types/TwoAngles.jsx')) },
+  ],
+  'דלתון': [
+    { id: 'qd-6-1-a', label: 'זווית הראש והזווית שמולה', Comp: lazyType(() => import('./types/KiteHead.jsx')) },
+    { id: 'qd-6-1-h', label: 'דלתון משני משולשים', Comp: lazyType(() => import('./types/KiteTriangles.jsx')) },
+  ],
 };
