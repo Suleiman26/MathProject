@@ -1,6 +1,6 @@
 /* Test helpers for the types built on MoveStep (not shipped to the site). */
 import assert from 'node:assert/strict';
-import { movesOf, piecesOf, tapsOf, endOf } from './move-core.js';
+import { movesOf, piecesOf, tapsOf, endOf, tryKey } from './move-core.js';
 import { lintMath, lintText } from './tile-step-testkit.mjs';
 
 /** walks EVERY order of right moves of one card. Checks: always the same end; the finish is right only there; a wrong
@@ -37,19 +37,22 @@ export function walk(rules, it, seeErr = () => {}, seeView = () => {}) {
   assert.equal(JSON.stringify(rules.fin(endOf(rules, first, it), it)), [...ends][0]);
   return { states: seen.size, end: JSON.parse([...ends][0]), wrong };
 }
-/** a student who presses anything at random (finish button included): wrong tries before the end (a repeat is free) */
+/** a student who presses anything at random (finish button included), never the same wrong set of pieces twice on one
+    state: wrong tries before the end, counted with the tool's own tryKey */
 export function blindRun(rules, it, r, max = 400) {
-  let s = rules.start(it), bad = new Set(), n = 0;
+  let s = rules.start(it), off = new Set();
+  const seen = new Set();
+  const miss = (ids, msg) => { off.add(ids.join()); seen.add(tryKey(s, ids, msg)); };
   for (let k = 0; k < max; k++) {
-    const all = movesOf(rules, s, it).filter((m) => !bad.has(m.join()));
-    if (rules.early && !bad.has('finish')) all.push(['finish']);
+    const all = movesOf(rules, s, it).filter((m) => !off.has(m.join()));
+    if (rules.early && !off.has('')) all.push([]);           // [] = the finish button
     const m = all[Math.floor(r() * all.length)];
-    if (m[0] === 'finish') { if (rules.done(s, it)) return n; n += 1; bad.add('finish'); continue; }
+    if (!m.length) { if (rules.done(s, it)) return seen.size; miss(m, rules.early(s, it)); continue; }
     const x = rules.move(s, m, it);
-    if (x.err) { n += 1; bad.add(m.join()); continue; }
-    s = x.state; bad = new Set();
-    if (!rules.early && rules.done(s, it)) return n;
+    if (x.err) { miss(m, x.err); continue; }
+    s = x.state; off = new Set();
+    if (!rules.early && rules.done(s, it)) return seen.size;
   }
-  return n;
+  return seen.size;
 }
 export { tapsOf };

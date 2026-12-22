@@ -42,7 +42,7 @@ export default function MoveStep({ it, rules, text, onEnd }) {
   const msgRef = useRef(null);
   const open = status === 'open';
   const view = rules.view(state, it);
-  const long = view.line.length > 5;            // three things out and more: a smaller line on a narrow phone
+  const long = view.long ?? view.line.length > 5; // three things out and more: a smaller line on a narrow phone
 
   useEffect(() => { quiet.current = now(); }, []);
   useEffect(() => {
@@ -64,7 +64,7 @@ export default function MoveStep({ it, rules, text, onEnd }) {
     return false;
   };
   function wrong(tx, ids) {
-    const k = tryKey(state, tx);
+    const k = tryKey(state, ids, tx);           // one try per set of pieces
     seq.current += 1;
     setRed(ids);
     if (seen.current.has(k)) { setMsg({ kind: 'warn', text: tx, seq: seq.current }); return; }
@@ -112,6 +112,9 @@ export default function MoveStep({ it, rules, text, onEnd }) {
   );
   const draw = (p) => {
     if (p.root) return <Root row key={p.id} className="mvs-root">{p.root.map(draw)}</Root>;
+    if (p.frac) return (
+      <span key={p.id} className="mvs-frac">{p.frac.map((ps, i) => <span key={i} className="mvs-frow">{ps.map(draw)}</span>)}</span>
+    );
     if (p.tap) return press(p, 'mvs-piece');
     return <span key={p.id} className={`mvs-p${p.look ? ` is-${p.look}` : ''}`}><M s={p.math} /></span>;
   };

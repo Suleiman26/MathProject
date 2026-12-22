@@ -7,7 +7,7 @@
    `extra`: its tab is a SOLVE_TABS entry after END ORIGINAL, no display patch; ch. 4 and 5 have no tab row at all: the
    shared GeoHost (src/components/geo/GeoHost.jsx) puts "תרגול · תרגול נוסף" above them, 2 display patches in App).
    A new type = one more entry in MORE1 … MORE6. MORE1 and MORE3: no `group` (Fable 2026-12-19: a group row repeated the
-   chapter's own tabs). MORE2 has 12 types (batches 2–3), so 4 groups of 3, named by what the student does and checked against the chapter's own buttons
+   chapter's own tabs). MORE2 has 13 types (batches 2–3 and TL2a), so 4 groups of 3–4, named by what the student does and checked against the chapter's own buttons
    (הוצאת גורם משותף, פירוק טרינום, פירוק בעזרת כפל מקוצר, איזו שיטה מתאימה?, מעורב: פירוק לגורמים): no group name repeats
    or nearly repeats one ("מוציאים גורם" would echo "הוצאת גורם משותף", so the first group is "לפני הסוגריים"). Every type runs in the statistics StepRun frame (../statistics/more-run.jsx).
    Link to one type: ?ch=<chapter button>&sub=תרגול נוסף&type=<id>. */

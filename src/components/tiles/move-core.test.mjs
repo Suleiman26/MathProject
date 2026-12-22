@@ -32,8 +32,19 @@ test('the walk catches a wrong end, a wrong finish and a move that changes the o
   assert.throws(() => walk({ ...two, done: (s) => s.a.length < 4 }, { a: [2, 2, 3, 3, 5] }), /right moves/);
   assert.throws(() => walk({ ...one, move: (s, [id]) => { s.n -= id; return { state: s }; } }, { n: 9 }), /old state|right moves/);
 });
-test('the same wrong move is one try; blind students make mistakes', () => {
-  assert.equal(tryKey({ n: 1 }, 'a'), tryKey({ n: 1 }, 'a')); assert.notEqual(tryKey({ n: 1 }, 'a'), tryKey({ n: 2 }, 'a'));
+test('a fraction: its pieces are pressed and walked like any other', () => {
+  const frac = { ...two, start: (it) => ({ t: it.t, b: it.b }),
+    view: (s) => ({ line: [{ id: 'f', frac: ['t', 'b'].map((k) => joined(s[k].map((v, i) => p(`${k}${i}`, { math: String(v) })))) }] }),
+    move: (s, ids) => { const [x, y] = [...ids].sort(); if (x[0] === y[0]) return { err: 'שניהם באותה שורה' };
+      const j = +x.slice(1), i = +y.slice(1); return s.b[j] === s.t[i] ? { state: { t: s.t.filter((_, k) => k !== i), b: s.b.filter((_, k) => k !== j) } } : { err: 'שונים' }; },
+    done: (s) => !s.t.some((v) => s.b.includes(v)), early: () => 'עוד יש גורם משותף', fin: (s) => s };
+  assert.deepEqual(tapsOf(frac.view({ t: [2, 3], b: [3, 5] })), ['t0', 't1', 'b0', 'b1']);
+  assert.deepEqual(walk(frac, { t: [2, 3, 7], b: [3, 5, 7] }).end, { t: [2], b: [5] });
+});
+test('one try = one set of pieces on one state; blind students make mistakes', () => {
+  assert.equal(tryKey({ n: 1 }, ['f0', 'f3'], 'a'), tryKey({ n: 1 }, ['f3', 'f0'], 'a'));
+  assert.notEqual(tryKey({ n: 1 }, ['f0', 'f3'], 'a'), tryKey({ n: 1 }, ['f1', 'f3'], 'a')); // the other 2 with the 3: a new try
+  assert.notEqual(tryKey({ n: 1 }, ['f0'], 'a'), tryKey({ n: 2 }, ['f0'], 'a'));
   const r = rng(4); let n = 0; for (let i = 0; i < 200; i++) n += blindRun(two, { a: [2, 2, 3, 3, 5] }, r);
   assert.ok(n > 200);
 });
