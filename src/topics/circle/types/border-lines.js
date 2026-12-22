@@ -9,7 +9,7 @@ import { on, len, at, distLine, clearSpot, TAG } from './pick-core.js';
 
 export const TEXT = {
   title: 'מה שייך להיקף?',
-  labels: ['1. גזרה', '2. צורה מורכבת'],
+  labels: ['1. חלק של עיגול', '2. צורה מורכבת'],
   asks: ['סמנו רק את הקווים ששייכים להיקף של הצורה הצבועה', 'גם כאן: סמנו רק את הקווים ששייכים להיקף'],
   names: { quarter: 'רבע עיגול עם קווים ממוספרים', half: 'חצי עיגול עם קווים ממוספרים', three: 'שלושה רבעים של עיגול עם קווים ממוספרים', window: 'מלבן וחצי עיגול עם קווים ממוספרים', track: 'מלבן ושני חצאי עיגול עם קווים ממוספרים' },
   missing: 'לא סימנתם את כל ההיקף. הקיפו את כל הצורה, עד שחוזרים להתחלה',
@@ -96,6 +96,6 @@ export function makeDeck(r = Math.random) {
 export const wrong = (id) => `קו [[${id}]] נמצא בתוך הצורה. הוא לא חלק מההיקף`;
 export function solved(s) {
   const more = s.lines.length - s.right.length, no = more > 1 ? 'בלי הקווים הפנימיים' : 'בלי הקו הפנימי';
-  return `ההיקף הוא ${{ quarter: 'הקשת ושני הרדיוסים שבקצות שלה', half: 'הקשת והקוטר', three: 'הקשת ושני הרדיוסים שבקצות שלה', window: 'שלוש צלעות וקשת', track: 'שתי צלעות ישרות ושתי קשתות' }[s.kind]}, ${no}`;
+  return `ההיקף הוא ${{ quarter: 'הקשת ושני הרדיוסים שבקצותיה', half: 'הקשת והקוטר', three: 'הקשת ושני הרדיוסים שבקצותיה', window: 'שלוש צלעות וקשת', track: 'שתי צלעות ישרות ושתי קשתות' }[s.kind]}, ${no}`;
 }
 export const step = (it, i) => { const s = i ? it.b : it.a; return { label: TEXT.labels[i], ask: TEXT.asks[i], name: TEXT.names[s.kind], right: s.right, wrong, missing: TEXT.missing, solved: solved(s) }; };

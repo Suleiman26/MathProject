@@ -1,7 +1,7 @@
 // node --test src/topics/circle/types/build-angle.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeDeck, TARGETS, START, NEAR, TEXT, ask1, ask2, check1, again1, solved1, check2, msg2, solved2, hint } from './build-angle.js';
+import { makeDeck, TARGETS, STARTS, NEAR, TEXT, ask1, ask2, check1, again1, solved1, check2, msg2, solved2, hint } from './build-angle.js';
 import { angleAt, turnTo, clampA, nudge, MIN, MAX } from './turn-core.js';
 import { on } from './pick-core.js';
 import { seeded } from './circ-kit.js';
@@ -11,7 +11,7 @@ const N = 2500, cards = sample(makeDeck, seeded(9), N);
 test('step 1: ±5°, one target per place, true messages that never give the angle or the way to it', () => {
   let hits = 0, all = 0;
   for (const t of TARGETS) {
-    const it = { t, base: 0 }; assert.ok(!check1(it, START).ok, 'the start is right');
+    const it = { t, base: 0 };
     for (let a = MIN; a <= MAX; a++) {
       const r = check1(it, a); all++; assert.equal(!!r.ok, Math.abs(a - t) <= 5);
       if (r.ok) { hits++; const s = solved1(it, a); lint(s); assert.equal(/בניתם/.test(s), a !== t); assert.ok(s.includes(`[[${t}°]]`)); assert.ok(!maths(s).includes(`${360 - t}°`), `the solved line holds the next answer: ${s}`); continue; }
@@ -38,8 +38,19 @@ test('the turning radius: one direction only, 135° and 225° are two places, no
   let t = 350; for (const d of [355, 0, 5, 20]) t = turnTo(t, d); assert.equal(t, 380); assert.equal(clampA(t), MAX);          // a little past the end: it waits
   t = turnTo(t, 340); assert.equal(t, 340); t = 350; for (const d of [10, 25, 40]) t = turnTo(t, d); assert.equal(t, 40);           // well past it: a new turn
   t = 10; for (const d of [355, 345]) t = turnTo(t, d); assert.equal(clampA(t), MIN); t = turnTo(t, 320); assert.equal(t, 320);
-  let v = START; for (let i = 0; i < 100; i++) v = nudge(v, 1); assert.equal(v, MAX); for (let i = 0; i < 100; i++) v = nudge(v, -1); assert.equal(v, MIN);
+  let v = STARTS[0]; for (let i = 0; i < 100; i++) v = nudge(v, 1); assert.equal(v, MAX); for (let i = 0; i < 100; i++) v = nudge(v, -1); assert.equal(v, MIN);
   for (const s of [MIN, 20, 133, MAX]) for (const g of TARGETS) { let x = s; for (let i = 0; i < 80 && Math.abs(x - g) > NEAR; i++) x = nudge(x, x < g ? 1 : -1); assert.ok(Math.abs(x - g) <= NEAR); }
+});
+test('the start: dealt by chance, never near the target, so counting the presses of 5° does not build the angle', () => {
+  for (const c of cards) { assert.ok(c.start >= STARTS[0] && c.start <= STARTS[1] && Number.isInteger(c.start)); assert.ok(Math.abs(c.start - c.t) >= 10); assert.ok(!check1(c, c.start).ok, 'the start is right'); }
+  // "the radius stands at s, so (t - s) / 5 presses": the best s for all cards, and the best number of presses for each target
+  const hit = (c, k) => check1(c, clampA(c.start + 5 * k)).ok, rate = (s) => share(cards, (c) => hit(c, Math.round((c.t - s) / 5)));
+  const all = Array.from({ length: 60 }, (_, s) => [rate(s), s]).sort((a, b) => b[0] - a[0])[0];
+  const per = TARGETS.map((t) => { const l = cards.filter((c) => c.t === t); return [t, Math.max(...Array.from({ length: 80 }, (_, k) => share(l, (c) => hit(c, k - 10))))]; });
+  console.log('cir-2-1-d count the presses: from 20°', rate(20).toFixed(3), '· best start', all[1], all[0].toFixed(3), '· best per target', per.map(([t, v]) => `${t}:${v.toFixed(2)}`).join(' '));
+  assert.ok(all[0] < 0.35); for (const [t, v] of per) assert.ok(v < 0.55, `${t}: ${v}`);
+  for (let s = 1; s <= 40; s++) { const d = makeDeck(seeded(s)), a = [d(), d()]; a.forEach((c) => assert.ok(!check1(c, c.start).ok)); }
+  assert.ok(new Set(Array.from({ length: 40 }, (_, s) => makeDeck(seeded((s + 1) * 77003))().start)).size > 15, 'the first card always starts at the same place');
 });
 test('step 2: the rest of the turn; every message true', () => {
   const hit = {};

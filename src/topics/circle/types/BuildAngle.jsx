@@ -5,7 +5,7 @@
 import React from 'react';
 import { CircRun, Ask, Solved, DEG } from './circ-ui';
 import { turnStep } from './TurnStep';
-import { makeDeck, TEXT, START, ask1, check1, again1, solved1, ask2, check2, solved2 } from './build-angle';
+import { makeDeck, TEXT, ask1, check1, again1, solved1, ask2, check2, solved2 } from './build-angle';
 
 export default function BuildAngle() {
   return (
@@ -14,7 +14,7 @@ export default function BuildAngle() {
       view={(it) => ({
         title: TEXT.title,
         steps: [
-          turnStep({ label: TEXT.labels[0], ask: ask1(it), base: it.base, start: START, target: it.t, check: (a) => check1(it, a), again: (a) => again1(it, a), solved: (a) => solved1(it, a) }),
+          turnStep({ label: TEXT.labels[0], ask: ask1(it), base: it.base, start: it.start, target: it.t, check: (a) => check1(it, a), again: (a) => again1(it, a), solved: (a) => solved1(it, a) }),
           { kind: 'num', label: TEXT.labels[1], intro: <Ask text={ask2(it)} />, rows: [{ name: TEXT.row, unit: DEG }], check: (v) => check2(it, v), solved: <Solved text={solved2(it)} /> },
         ],
         lesson: TEXT.lesson,
