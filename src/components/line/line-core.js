@@ -5,7 +5,8 @@
        on    one more than the ends, left to right: is that part coloured
        btn   'none' = אין פתרון, 'all' = כל מספר (then there are no ends)
    ray = 1 end + 1 part · segment = 2 ends + the middle · two rays = 2 ends + both sides · plain points = ends only.
-   cfg (the props of a step) = { min, max, step, ends (the most), dots 'pick' | 'full', parts 'none' | 'paint', gap (steps) }
+   cfg (the props of a step) = { min, max, step, ends (the most), dots 'pick' | 'full', parts 'none' | 'paint' | 'sign', gap (steps) }
+   parts 'sign' (batch 2): the ends are given and locked, value.sg = one of null | 1 | -1 for every part (+ / −), on stays false.
    witness(said, truth) = one number on which the drawing and the truth disagree: every message is built from it, so it is always
    true. Tests: node --test src/components/line/line-core.test.mjs */
 export const blank = () => ({ ends: [], on: [false], btn: null });
@@ -16,8 +17,15 @@ const tidy = (x) => Number(x.toFixed(6)) + 0;                     // no 0.300000
 export function cfgOf(p) {
   const { min, max, step = 1, ends = 1, dots = 'pick', parts = 'paint', gap = 2 } = p;
   const room = parts === 'none' ? 0 : 1;
-  return { min, max, step, ends, dots, parts, gap: gap * step, lo: min + room, hi: max - room };
+  const c = { min, max, step, ends, dots, parts, gap: gap * step, lo: min + room, hi: max - room };
+  // only a step that asks for it gets more keys: x0, x1 = where min and max stand in the drawing; shut = no line past them (a time axis)
+  for (const k of ['x0', 'x1', 'shut', 'lift']) if (p[k] !== undefined) c[k] = p[k];
+  return c;
 }
+/** the value a step opens with: an empty line, or its given ends with an open sign for every part */
+export const startOf = (p) => (p.given ? { ...points(...p.given), sg: Array(p.given.length + 1).fill(null) } : p.init || blank());
+export const partAt = (val, x) => val.ends.filter((e) => e.v < x).length;
+export const flipSign = (val, k) => ({ ...val, sg: val.sg.map((s, j) => (j === k ? (s === 1 ? -1 : 1) : s)) });   // open → + → − → +
 export const quant = (x, c) => tidy(Math.min(c.hi, Math.max(c.lo, Math.round(x / c.step) * c.step)));
 
 /* ── the student's hands: each returns a new value (or the same one when nothing may change) ── */
@@ -120,12 +128,17 @@ export function join(a, b, op) {
 }
 
 /* ── a check without a full drawing: the yellow note (by the kind of step and what is still missing, never by the card) ── */
-export const NOTE = {
+const DEFAULTS = {
   end: 'לחצו על הציר כדי לשים עיגול בקצה', dot: 'בחרו לכל קצה: עיגול ריק או עיגול מלא', part: 'צבעו חלק מהציר',
   btn: ', או בחרו ״אין פתרון״ או ״כל מספר״', point: 'סמנו נקודה על הציר', points: (n) => `סמנו ${n === 2 ? 'שתי' : n} נקודות על הציר`,
+  sign: 'בחרו פלוס או מינוס לכל חלק',
 };
-export function missing(val, c, { extra, need } = {}) {
+export const NOTE = DEFAULTS;
+/** notes: a type's own words for some of them (a flag, moments) */
+export function missing(val, c, { extra, need, notes } = {}) {
+  const NOTE = { ...DEFAULTS, ...notes };
   if (val.btn) return null;
+  if (c.parts === 'sign') return val.sg.includes(null) ? NOTE.sign : null;
   if (c.parts === 'none') return need && val.ends.length < need ? (need === 1 ? NOTE.point : NOTE.points(need)) : val.ends.length ? null : NOTE.point;
   const or = extra && extra.length ? NOTE.btn : '';
   if (!val.ends.length) return NOTE.end + or;

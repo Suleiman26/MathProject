@@ -7,7 +7,7 @@
    `extra`: its tab is a SOLVE_TABS entry after END ORIGINAL, no display patch; ch. 4 and 5 have no tab row at all: the
    shared GeoHost (src/components/geo/GeoHost.jsx) puts "תרגול · תרגול נוסף" above them, 2 display patches in App).
    A new type = one more entry in MORE1 … MORE6. MORE1 and MORE3: no `group` (Fable 2026-12-19: a group row repeated the
-   chapter's own tabs). MORE2 has 12 types (batches 2–3), so 4 groups of 3, named by what the student does and checked against the chapter's own buttons
+   chapter's own tabs). MORE2 has 13 types (batches 2–3 and TL2a), so 4 groups of 3–4, named by what the student does and checked against the chapter's own buttons
    (הוצאת גורם משותף, פירוק טרינום, פירוק בעזרת כפל מקוצר, איזו שיטה מתאימה?, מעורב: פירוק לגורמים): no group name repeats
    or nearly repeats one ("מוציאים גורם" would echo "הוצאת גורם משותף", so the first group is "לפני הסוגריים"). Every type runs in the statistics StepRun frame (../statistics/more-run.jsx).
    Link to one type: ?ch=<chapter button>&sub=תרגול נוסף&type=<id>. */
@@ -49,6 +49,7 @@ const G1 = 'לפני הסוגריים', G2 = 'משלימים מספרים', G3 =
 export const MORE2 = [
   { id: 'ea-2-1-a', label: 'גורם שלילי', Comp: NegFactor, group: G1 },
   { id: 'ea-2-1-g', label: 'נשאר 1', Comp: OneLeft, group: G1 },
+  { id: 'ea-2-1-f', label: 'גורם אחרי גורם', Comp: lazyType(() => import('./FactorByFactor')), group: G1 },
   { id: 'ea-2-1-c', label: 'הגורם הגדול', Comp: BiggestFactor, group: G1 },
   { id: 'ea-2-2-a', label: 'מכפלה וסכום', Comp: ProductSum, group: G2 },
   { id: 'ea-2-2-c', label: 'פותרים משוואה', Comp: SolveEq, group: G2 },
@@ -107,6 +108,7 @@ export const MORE6 = [
   { id: 'ea-6-4-a', label: 'תשובה בשבר', Comp: FracRoots, group: S3 },
   { id: 'ea-6-5-g', label: 'סכום ריבועים', Comp: SumSquares, group: S3 },
   { id: 'ea-6-5-b', label: 'הדרך הקצרה', Comp: lazyType(() => import('./ShortWay')), group: S3 },
+  { id: 'ea-6-4-f', label: 'אותו מרחק', Comp: lazyType(() => import('./SameDist')), group: S3 },
   { id: 'ea-6-5-h', label: 'מספרים עוקבים', Comp: Consecutive, group: S4 },
   { id: 'ea-7-3-b', label: 'שני מלבנים', Comp: lazyType(() => import('./TwoRects')), group: S4 },
   { id: 'ea-6-4-c', label: 'ריבוע חדש', Comp: lazyType(() => import('./NewSquare')), group: S4 },
