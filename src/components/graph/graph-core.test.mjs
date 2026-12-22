@@ -105,3 +105,7 @@ test('still with a least unit of 26: no number is ever left out, under any two p
   }
   console.log(`still: the ✕ nearer than 2px to a number in ${tight} of ${sum}`); assert.ok(tight / sum < 0.01);
 });
+test("the dot grid (still 'off'): no numbers at all, the other two sides as before", () => {
+  const f = frame([[0, 7], [0, 6]]), T = texts(f, { dots: [[2, 1]], still: 'off' });
+  assert.deepEqual([T.nums, T.hidden], [[], []]); assert.ok(texts(f, { dots: [[2, 1]], still: 'left' }).nums.length > 8 && f.u > 35);
+});
