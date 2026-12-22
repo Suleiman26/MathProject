@@ -16,10 +16,15 @@ export const QD_MORE = {
   'מהו מרובע': [
     { id: 'qd-0-1-g', label: 'מרובע משני משולשים', Comp: lazyType(() => import('./types/TwoTriangles.jsx')) },
   ],
-  'ריבוע': [],
-  'מלבן': [],
+  'ריבוע': [
+    { id: 'qd-1-1-b', label: 'ריצוף חדר', Comp: lazyType(() => import('./types/RoomTiles.jsx')) },
+  ],
+  'מלבן': [
+    { id: 'qd-2-1-a', label: 'חדר בצורת ר׳', Comp: lazyType(() => import('./types/LRoom.jsx')) },
+  ],
   'מעוין': [
     { id: 'qd-3-1-c', label: 'המשולש שבתוך המעוין', Comp: lazyType(() => import('./types/RhombInside.jsx')) },
+    { id: 'qd-3-2-b', label: 'חלון בצורת מעוין', Comp: lazyType(() => import('./types/RhombWindow.jsx')) },
   ],
   'מקבילית': [
     { id: 'qd-4-1-g', label: 'מהמשך הצלע', Comp: lazyType(() => import('./types/PastSide.jsx')) },
@@ -30,5 +35,6 @@ export const QD_MORE = {
   'דלתון': [
     { id: 'qd-6-1-a', label: 'זווית הראש והזווית שמולה', Comp: lazyType(() => import('./types/KiteHead.jsx')) },
     { id: 'qd-6-1-h', label: 'דלתון משני משולשים', Comp: lazyType(() => import('./types/KiteTriangles.jsx')) },
+    { id: 'qd-6-2-a', label: 'עפיפון מנייר', Comp: lazyType(() => import('./types/PaperKite.jsx')) },
   ],
 };
