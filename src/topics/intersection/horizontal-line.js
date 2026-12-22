@@ -61,7 +61,7 @@ export function pic(it, { v, tested, over }) {
   if (over) { items.push({ kind: 'para', a: it.a, h: it.h, k: it.H, tone: 'given' }); keys.push({ tone: 'given', text: `[[${parabola(it)}]]` }); }
   add(v, tone);
   if (over) items.push(...meets(it, v).filter(([x]) => Math.abs(x) <= 7).map((at) => ({ kind: 'point', at, tone })));
-  return { win: WIN, items, keys, alt: `מערכת צירים וישר אופקי${over ? ' והפרבולה' : ''}` };
+  return { win: WIN, look: 'ix', items, keys, alt: `מערכת צירים וישר אופקי${over ? ' והפרבולה' : ''}` };
 }
 export const spec = (it) => ({ sliders: sliders(it), line: line(it), check: (k) => check1(it, k), answer: it.H, solved: solved1(it), pic: (view) => pic(it, view) });
 

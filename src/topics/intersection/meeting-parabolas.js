@@ -62,7 +62,7 @@ export function pic(it, { v, tested, over }) {
   if (tested !== null) two(tested, 'tested');
   const tone = over && v === it.C ? 'ok' : 'live';
   if (over) { two(v, tone); items.push(...meets(it, v).map((at) => ({ kind: 'point', at, tone }))); } else items.push({ kind: 'point', at: [0, v], tone });
-  return { win: win(it), items, keys, alt: `מערכת צירים ועליה הפרבולה הקבועה${over ? ' והפרבולה שזזה' : ''}` };
+  return { win: win(it), look: 'ix', items, keys, alt: `מערכת צירים ועליה הפרבולה הקבועה${over ? ' והפרבולה שזזה' : ''}` };
 }
 export const spec = (it) => ({ sliders: sliders(it), line: line(it), check: (c) => check1(it, c), answer: it.C, solved: solved1(it), pic: (view) => pic(it, view) });
 
