@@ -22,6 +22,8 @@ import OpenFirst from './types/OpenFirst';
 import FirstEquation from './types/FirstEquation';
 import RightTriangle from './types/RightTriangle';
 import FramePath from './types/FramePath';
+import WhoCoefs from './types/WhoCoefs';
+import SameNumbers from './types/SameNumbers';
 
 export const MORE = {
   2: [
@@ -38,6 +40,7 @@ export const MORE = {
     { id: 'qs-4-1-b', label: 'כמה פתרונות?', Comp: HowMany },
     { id: 'qs-4-1-a', label: 'פתרון בנוסחה', Comp: FullFormula },
     { id: 'qs-4-1-c', label: 'טעות בנוסחה', Comp: FormulaSlip },
+    { id: 'qs-4-1-d', label: 'מי המקדמים?', Comp: WhoCoefs },
   ],
   5: [
     { id: 'qs-5-1-a', label: 'קודם פותחים', Comp: OpenFirst },
@@ -46,6 +49,7 @@ export const MORE = {
     { id: 'qs-6-1-b', label: 'קודם המשוואה', Comp: FirstEquation },
     { id: 'qs-6-1-a', label: 'משולש ויתר', Comp: RightTriangle },
     { id: 'qs-6-1-g', label: 'מסגרת ושביל', Comp: FramePath },
+    { id: 'qs-6-1-f', label: 'אותם מספרים', Comp: SameNumbers },
   ],
 };
 /** chapters 2–5 whose tab row gets the button (chapter 6 is drawn by the "חדש" engine: CH6_EXTRA) */

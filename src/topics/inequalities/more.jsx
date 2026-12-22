@@ -31,6 +31,7 @@ export const IQ_MORE = {
     { id: 'ineq-2-1-a', group: LOOK, label: 'שני קצוות', Comp: lazyType(() => import('./TwoEnds')) },
     { id: 'ineq-2-1-e', group: LOOK, label: 'התחום הנסתר', Comp: lazyType(() => import('./HiddenRange')) },
     { id: 'ineq-2-1-c', group: LOOK, label: 'מה לא נכון כאן?', Comp: lazyType(() => import('./WhatsWrong')) },
+    { id: 'ineq-2-1-d', group: LOOK, label: 'ארבע קרניים', Comp: lazyType(() => import('./FourRays')) },
     { id: 'ineq-2-2-d', group: MARK, label: 'משפט על הציר', Comp: lazyType(() => import('./SayOnLine')) },
     ...(OR_TYPES_ON ? [{ id: 'ineq-2-2-b', group: MARK, label: 'צובעים תחום', Comp: lazyType(() => import('./TwoParts')) }] : []),
     { id: 'ineq-2-1-b', group: WORDS, label: 'ממילים לסימן', Comp: lazyType(() => import('./WordsSign')) },
