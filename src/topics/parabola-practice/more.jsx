@@ -70,6 +70,7 @@ export const FULL_MORE = [
   { id: 'pp-11-1-b', label: 'מהסיכום לפונקציה', Comp: lazyType(() => import('./types/FromSummary.jsx')) },
   { id: 'pp-11-1-c', label: 'גשר בצורת קשת', Comp: lazyType(() => import('./types/ArchBridge.jsx')) },
   { id: 'pp-11-1-a', label: 'לא תמיד יש שורשים', Comp: lazyType(() => import('./types/NotAlwaysRoots.jsx')) },
+  { id: 'pp-11-1-d', label: 'שתי פרבולות', Comp: lazyType(() => import('./types/TwoParabolas.jsx')) },
 ];
 
 export const SHIFTS_MORE = [
