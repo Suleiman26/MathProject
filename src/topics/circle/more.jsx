@@ -27,6 +27,7 @@ export const CIRC_MORE = {
     { id: 'cir-4-1-a', label: 'פיצה או שתיים?', Comp: lazyType(() => import('./types/Pizza.jsx')) },
     { id: 'cir-4-1-b', label: 'איפה הטעות?', Comp: lazyType(() => import('./types/AreaError.jsx')) },
     { id: 'cir-4-1-f', label: 'מה מחשבים?', Comp: lazyType(() => import('./types/PerimeterArea.jsx')) },
+    { id: 'cir-4-1-c', label: 'ריבועי רדיוס', Comp: lazyType(() => import('./types/RadiusSq.jsx')) },
   ],
   '5. קשת': [
     { id: 'cir-5-1-g', label: 'איזה חלק?', Comp: lazyType(() => import('./types/ArcPart.jsx')) },

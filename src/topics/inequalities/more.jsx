@@ -25,6 +25,7 @@ export const IQ_MORE = {
     { id: 'ineq-1-1-c', label: 'סיפורים', Comp: lazyType(() => import('./Stories')) },
     { id: 'ineq-1-1-d', label: 'מתי הסימן מתהפך?', Comp: lazyType(() => import('./FlipOrder')) },
     { id: 'ineq-1-1-a', label: 'צעד אחר צעד', Comp: lazyType(() => import('./AllSteps')) },
+    { id: 'ineq-1-1-f', label: 'מאזניים נוטים', Comp: lazyType(() => import('./TiltScale')) },
   ],
   2: [
     { id: 'ineq-2-1-a', group: LOOK, label: 'שני קצוות', Comp: lazyType(() => import('./TwoEnds')) },
