@@ -53,7 +53,7 @@ import EqBox from '@/components/eqbox/EqBox';
 import GeoFig from './GeoFig';
 import { svgPoint } from './Handle';
 import { Glued, fine, now, AGAIN_MS, bringUp } from '../../topics/statistics/more-ui';
-import { checkMulti, checkSet, readValue, eqSolved, multiText, SEEN } from './steps-core';
+import { checkMulti, checkSet, readValue, eqSolved, multiText, fillItemClass, SEEN } from './steps-core';
 
 export const STEP_TEXT = { check: 'בדיקה', show: 'הצגת התשובה', add: 'הוספה' };
 
@@ -372,7 +372,7 @@ export function FillStep({ label, fig, h = 'snug', figLabel, parts, hint = FILL_
           {parts.map((x) => (
             <button
               key={x.id} type="button" disabled={!!vals[x.id]} aria-pressed={open && x.id === now1} onClick={() => go(x.id)}
-              className={`gk-fill-it${vals[x.id] ? ` step-done${vals[x.id] === 'shown' ? ' is-shown' : ''}` : x.id === now1 ? ' is-now' : ''}`}
+              className={fillItemClass(vals[x.id], x.id === now1)}
             ><Glued text={`[[${x.name} =]]`} />{vals[x.id] ? <b>{x.answer}{x.unit}</b> : <i>?</i>}</button>
           ))}
         </div>
