@@ -15,7 +15,7 @@ import { firstThen } from '../../../components/sort/sort-core.js';
 
 export const STOPS = [-4, -2, 0, 2, 4];
 export const TEXT = {
-  title: 'השביל של הקודקוד',
+  title: 'שביל הקודקוד',
   slider: `המקדם ${ltr('b')}`,
   table: 'ה-x של הקודקוד לכל b',
   label1: '1. ממשיכים את השביל',

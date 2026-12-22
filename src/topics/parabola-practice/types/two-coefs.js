@@ -15,7 +15,7 @@ export const AS = [-3, -2, -1, -0.5, 0.5, 1, 2, 3];
 export const CMAX = 5;
 export const WIN = [[-7, 7], [-7, 7]];
 export const TEXT = {
-  title: 'דרך שתי נקודות',
+  title: 'שתי נקודות',
   label1: '1. שתי הנקודות',
   label2: '2. מחוץ לשרטוט',
   a: `המקדם ${ltr('a')}`,
