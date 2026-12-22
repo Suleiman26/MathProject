@@ -1,0 +1,168 @@
+/* The exponent balance (qtypes pr-3-4-e, pr-3-6-d): src/topics/powers-roots/ExpBalance.jsx. Prefix peb-.
+   Powers-roots page only. A post on a foot, a beam on a pivot with a needle over a small dial, two pans on strings.
+   The beam angle comes in --peb-deg; each pan moves by --peb-dy (a share of the half-beam = 30cqw).
+   Iron weights carry their power; a divided one is a dashed ghost lifted off the pan; the missing one is dashed in
+   the accent colour with an empty exponent box; unit weights (= x) lie on the dish and balloons (= x⁻¹) float above it on strings. */
+@layer page {
+  html[data-page="powers-roots"] #root :is(.peb, .pwb-key, .pwb-ctl) {
+    --peb-iron-1: #6b768a; --peb-iron-2: #3d4657; --peb-iron-3: #262d39;
+    --peb-metal-1: #b4bcc8; --peb-metal-2: #6a7486;
+    --peb-balloon: #fb7f96; --peb-balloon-2: #e5556f;
+    --peb-ease: cubic-bezier(.3, 1.4, .45, 1);
+  }
+  /* math reads left to right everywhere in both types: the drawing, the messages, the step text and the banner */
+  html[data-page="powers-roots"] #root :is(.peb, .ptp, .pwb) .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root :is(.peb, .ptp, .pwb) .nw-m sup { font-size: .66em; line-height: 0; vertical-align: .78em; margin-inline-start: 1px; }
+  html[data-page="powers-roots"] #root .peb :is(.nw-m, .nw-v) { color: inherit !important; }
+  /* the missing exponent: a small dashed box, as in the chapter's typed types */
+  html[data-page="powers-roots"] #root .peb sup .nw-slot { display: inline-block; box-sizing: border-box; width: 1.05em; height: 1.05em; margin: 0 .1em; vertical-align: -.1em; border: 1.5px dashed var(--a-500); border-radius: 4px; background: var(--surface); }
+
+  html[data-page="powers-roots"] #root .peb-scale {
+    position: relative; height: 232px; max-width: 520px; margin: 4px auto 0; container-type: inline-size;
+    border-radius: 18px; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--a-50) 85%, #fff) 0%, var(--surface) 72%);
+    transition: background-color 400ms ease;
+  }
+  /* the table */
+  html[data-page="powers-roots"] #root .peb-scale::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px;
+    background: linear-gradient(90deg, transparent, var(--line-strong) 12%, var(--line-strong) 88%, transparent);
+  }
+  html[data-page="powers-roots"] #root .peb-post {
+    position: absolute; left: 50%; top: 30px; bottom: 12px; width: 8px; transform: translateX(-50%); border-radius: 4px;
+    background: linear-gradient(90deg, var(--peb-metal-2), var(--peb-metal-1) 45%, var(--peb-metal-2));
+  }
+  html[data-page="powers-roots"] #root .peb-foot {
+    position: absolute; left: 50%; bottom: 3px; width: 86px; height: 12px; transform: translateX(-50%);
+    border-radius: 12px 12px 4px 4px; background: linear-gradient(180deg, var(--peb-metal-1), var(--peb-metal-2));
+    box-shadow: 0 6px 10px -6px rgba(15, 23, 42, .45);
+  }
+  /* the dial plate on the post and the needle that swings over it */
+  html[data-page="powers-roots"] #root .peb-dial { position: absolute; left: 50%; top: 60px; width: 40px; height: 16px; margin-left: -20px; overflow: visible; z-index: 1; }
+  html[data-page="powers-roots"] #root .peb-dial .peb-arc { fill: none; stroke: var(--line-strong); stroke-width: 1.4; stroke-linecap: round; }
+  html[data-page="powers-roots"] #root .peb-dial .peb-ticks { fill: none; stroke: var(--ink-3); stroke-width: 1.1; stroke-linecap: round; }
+  html[data-page="powers-roots"] #root .peb-dial .peb-zero { fill: none; stroke: var(--ink-2); stroke-width: 1.8; stroke-linecap: round; transition: stroke 300ms ease; }
+  html[data-page="powers-roots"] #root .peb-dial .peb-plate { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+  html[data-page="powers-roots"] #root .peb-needle {
+    position: absolute; left: 50%; top: 30px; width: 3px; height: 41px; margin-left: -1.5px; border-radius: 0 0 2px 2px; z-index: 2;
+    background: var(--ink-2); transform-origin: 50% 0; transform: rotate(var(--peb-deg, 0deg));
+    transition: transform 900ms var(--peb-ease), background-color 300ms ease;
+  }
+  html[data-page="powers-roots"] #root .peb-beam {
+    position: absolute; left: 50%; top: 26px; width: 60%; height: 8px; border-radius: 6px; transform-origin: 50% 50%; z-index: 3;
+    transform: translateX(-50%) rotate(var(--peb-deg, 0deg));
+    background: linear-gradient(180deg, var(--peb-metal-1), var(--peb-metal-2));
+    box-shadow: 0 3px 6px -2px rgba(15, 23, 42, .35); transition: transform 900ms var(--peb-ease);
+  }
+  html[data-page="powers-roots"] #root .peb-pivot {
+    position: absolute; left: 50%; top: 22px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; z-index: 4;
+    background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--peb-metal-1) 30%, var(--peb-metal-2) 100%);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .35);
+  }
+
+  html[data-page="powers-roots"] #root .peb-lock { position: absolute; left: 50%; top: 15px; width: 26px; height: 28px; margin-left: -13px; z-index: 6; overflow: visible; }
+  html[data-page="powers-roots"] #root .peb-lock-u { fill: none; stroke: var(--peb-metal-2); stroke-width: 2.6; stroke-linecap: round; }
+  html[data-page="powers-roots"] #root .peb-lock-b { fill: var(--a-600); stroke: var(--surface); stroke-width: 1.5; }
+  html[data-page="powers-roots"] #root .peb-lock-k { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+
+  /* a pan: hook, strings, its load, the dish */
+  html[data-page="powers-roots"] #root .peb-pan {
+    position: absolute; top: 30px; width: 40%; height: 156px; z-index: 5;
+    transform: translateY(calc(var(--peb-dy, 0) * 30cqw)); transition: transform 900ms var(--peb-ease);
+  }
+  html[data-page="powers-roots"] #root .peb-pan-L { left: 0; }
+  html[data-page="powers-roots"] #root .peb-pan-R { right: 0; }
+  html[data-page="powers-roots"] #root .peb-hook {
+    position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
+    background: var(--peb-metal-2); box-shadow: 0 0 0 2px var(--surface);
+  }
+  html[data-page="powers-roots"] #root .peb-strings { position: absolute; left: 3%; top: 0; width: 94%; height: calc(100% - 6px); overflow: visible; pointer-events: none; }
+  html[data-page="powers-roots"] #root .peb-strings path { fill: none; stroke: var(--peb-metal-1); stroke-width: 1.4; }
+  html[data-page="powers-roots"] #root .peb-dish {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 12px; border-radius: 3px 3px 50% 50% / 3px 3px 100% 100%;
+    background: linear-gradient(180deg, #d0d6df 0 22%, var(--peb-metal-1) 23%, var(--peb-metal-2));
+    box-shadow: 0 8px 12px -8px rgba(15, 23, 42, .5); transition: background 300ms ease, box-shadow 300ms ease;
+  }
+  html[data-page="powers-roots"] #root .peb-load {
+    position: absolute; left: 4%; right: 4%; top: 14px; bottom: 11px;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 2px;
+  }
+
+  /* an iron weight with its power */
+  html[data-page="powers-roots"] #root .peb-wt {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+    min-width: 40px; height: 32px; margin-top: 7px; padding: 0 6px; border-radius: 6px 6px 9px 9px;
+    font-size: 1rem; line-height: 1; color: #fff;
+    background: linear-gradient(180deg, var(--peb-iron-1) 0%, var(--peb-iron-2) 58%, var(--peb-iron-3) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), inset 0 -2px 0 rgba(0, 0, 0, .22), 0 3px 4px -2px rgba(15, 23, 42, .5);
+  }
+  html[data-page="powers-roots"] #root .peb-wt::before {
+    content: ""; position: absolute; top: -6px; left: 50%; width: 16px; height: 8px; margin-left: -8px; box-sizing: border-box;
+    border-radius: 8px 8px 2px 2px; background: var(--peb-iron-2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+  }
+  html[data-page="powers-roots"] #root .peb-wl { position: relative; }
+  /* divided: a dashed ghost, lifted off the pan, with a ÷ badge */
+  html[data-page="powers-roots"] #root .peb-wt.is-out {
+    color: var(--ink-2); background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1.5px dashed var(--ink-3);
+    box-shadow: none; margin-bottom: 14px;
+  }
+  html[data-page="powers-roots"] #root .peb-wt.is-out::before { background: transparent; border: 1.5px dashed var(--ink-3); border-bottom: 0; box-shadow: none; top: -7.5px; }
+  html[data-page="powers-roots"] #root .peb-op {
+    position: absolute; top: -9px; left: -8px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+    font-size: .8rem; font-weight: 800; line-height: 1; color: var(--ink-2); background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong);
+  }
+  /* the missing weight: dashed accent until an exponent is picked */
+  html[data-page="powers-roots"] #root .peb-wt.is-q { color: var(--a-800); background: var(--a-50); border: 2px dashed var(--a-500); box-shadow: none; }
+  html[data-page="powers-roots"] #root .peb-wt.is-q::before { background: var(--a-50); border: 2px dashed var(--a-500); border-bottom: 0; box-shadow: none; top: -8px; }
+  html[data-page="powers-roots"] #root .peb-wt.is-q.is-pick {
+    color: #fff; border: 0; background: linear-gradient(180deg, var(--a-500) 0%, var(--a-600) 55%, var(--a-800) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 3px 5px -2px color-mix(in srgb, var(--a-800) 60%, transparent);
+    animation: peb-pop 300ms cubic-bezier(.34, 1.56, .64, 1) both;
+  }
+  html[data-page="powers-roots"] #root .peb-wt.is-q.is-pick::before { border: 0; background: var(--a-600); top: -6px; }
+  /* a picked divisor is still taken off the pan: it stays a dashed ghost, in the accent colour */
+  html[data-page="powers-roots"] #root .peb-wt.is-q.is-out.is-pick { margin-bottom: 14px; color: var(--a-800); background: color-mix(in srgb, var(--a-100) 70%, transparent); border: 2px dashed var(--a-600); box-shadow: none; }
+  html[data-page="powers-roots"] #root .peb-wt.is-q.is-out.is-pick::before { background: var(--a-50); border: 2px dashed var(--a-600); border-bottom: 0; top: -8px; }
+
+  /* unit weights (= x) on the dish, balloons (= x⁻¹) above it */
+  html[data-page="powers-roots"] #root .peb-sink,
+  html[data-page="powers-roots"] #root .peb-lift { display: flex; flex-wrap: wrap; justify-content: center; }
+  html[data-page="powers-roots"] #root .peb-sink { align-content: flex-end; align-items: flex-end; gap: 1px 2px; }
+  html[data-page="powers-roots"] #root .peb-lift { align-content: flex-start; gap: 0 1px; margin-bottom: auto; }
+  html[data-page="powers-roots"] #root .peb-u {
+    position: relative; display: block; box-sizing: border-box; width: clamp(12px, 5.4cqw, 19px); height: clamp(11px, 4.6cqw, 16px);
+    margin-top: 4px; border-radius: 3px 3px 4px 4px;
+    background: linear-gradient(180deg, var(--peb-iron-1), var(--peb-iron-3));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 1.5px 2px -1px rgba(15, 23, 42, .5);
+  }
+  html[data-page="powers-roots"] #root .peb-u::before {
+    content: ""; position: absolute; top: -3px; left: 50%; width: 46%; height: 4px; transform: translateX(-50%);
+    border-radius: 3px 3px 1px 1px; background: var(--peb-iron-2);
+  }
+  html[data-page="powers-roots"] #root .peb-bl { display: block; width: clamp(12px, 5.2cqw, 18px); height: auto; overflow: visible; margin-top: -3px; }
+  html[data-page="powers-roots"] #root .peb-bl-body { fill: var(--peb-balloon); }
+  html[data-page="powers-roots"] #root .peb-bl-knot { fill: var(--peb-balloon-2); }
+  html[data-page="powers-roots"] #root .peb-bl-shine { fill: none; stroke: rgba(255, 255, 255, .75); stroke-width: 1.6; stroke-linecap: round; }
+  html[data-page="powers-roots"] #root .peb-bl-str { fill: none; stroke: var(--ink-3); stroke-width: .9; }
+  html[data-page="powers-roots"] #root .peb-u.is-new { animation: peb-drop 380ms cubic-bezier(.3, 1.4, .5, 1) both; }
+  html[data-page="powers-roots"] #root .peb-bl.is-new { animation: peb-rise 420ms cubic-bezier(.3, 1.4, .5, 1) both; }
+
+  /* the line under each pan */
+  html[data-page="powers-roots"] #root .peb-feet { display: grid; grid-template-columns: 46% 46%; justify-content: space-between; max-width: 520px; margin: 6px auto 0; }
+  html[data-page="powers-roots"] #root .peb-ft { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; font-size: clamp(1rem, 4.4vw, 1.2rem); color: var(--ink); }
+
+  /* balanced and checked */
+  html[data-page="powers-roots"] #root .peb-good .peb-scale { background: radial-gradient(120% 90% at 50% 0%, var(--ok-50) 0%, var(--surface) 72%); }
+  html[data-page="powers-roots"] #root .peb-good .peb-dish { background: linear-gradient(180deg, var(--ok-100) 0 22%, var(--ok-500) 23%, var(--ok-700)); box-shadow: 0 8px 14px -8px color-mix(in srgb, var(--ok-700) 70%, transparent); }
+  html[data-page="powers-roots"] #root .peb-good .peb-needle { background: var(--ok-600); }
+  html[data-page="powers-roots"] #root .peb-good .peb-dial .peb-zero { stroke: var(--ok-600); }
+  html[data-page="powers-roots"] #root .peb-tip .peb-needle { background: var(--bad-600); }
+  html[data-page="powers-roots"] #root .peb-locked .peb-needle { background: var(--ink-3); }
+
+  @keyframes peb-pop { from { transform: scale(.6); opacity: .2; } to { transform: none; opacity: 1; } }
+  @keyframes peb-drop { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes peb-rise { from { transform: translateY(12px) scale(.7); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="powers-roots"] #root :is(.peb-beam, .peb-pan, .peb-needle) { transition: none; }
+    html[data-page="powers-roots"] #root :is(.peb-wt.is-q.is-pick, .peb-u.is-new, .peb-bl.is-new) { animation: none; }
+  }
+}
