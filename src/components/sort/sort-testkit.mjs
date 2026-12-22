@@ -25,11 +25,13 @@ export function lint(text, { fb = false, piece = 18 } = {}) {
   for (const m of s.matchAll(/\[\[(.*?)\]\]/g)) assert.ok(drawnLen(m[1]) <= piece, `long maths piece ${m[1]} ${at}`);
   if (fb) assert.ok(elCount(s, 1) + 1 <= 40, `too many elements for the stats: ${elCount(s, 1) + 1} ${at}`);
 }
-export const shownOf = (c) => c.math || c.text;
+/** what stands on a card; a drawing (card.art) is known by its spoken name, and boxOf / rules get the card itself as the third argument */
+export const shownOf = (c) => c.math || c.text || c.say;
 const lintCards = (cards, o) => {
+  cards.forEach((c) => { if (c.art) { assert.ok(!c.math && !c.text, 'a drawing with a text'); assert.ok(typeof c.say === 'string' && c.say.trim().length > 5 && !/\[\[/.test(c.say), 'a drawing says in words what it shows (say)'); } });
   assert.equal(new Set(cards.map(shownOf)).size, cards.length, `the same card twice: ${cards.map(shownOf)}`);
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
-  cards.forEach((c) => { lint(c.math ? `[[${c.math}]]` : c.text, o); if (c.note) lint(c.note, o); });
+  cards.forEach((c) => { lint(c.math ? `[[${c.math}]]` : shownOf(c), o); if (c.note) lint(c.note, o); });
 };
 const share = (x) => Number(x.toFixed(3));
 
@@ -44,13 +46,13 @@ export function checkDeck({ makeDeck, spec, boxOf, rules = {}, n = 3000, max = 0
     assert.ok(s.boxes.length >= 2 && s.boxes.length <= 4);
     s.boxes.forEach((b) => { lint(b.title); if (b.art) assert.ok(b.title.trim(), 'a drawing without a name'); });
     if (s.boxes.length === 4 && s.layout !== 'stack' && !grid) {
-      const long = [...s.boxes.filter((b) => !b.art).map((b) => b.title), ...s.cards.map(shownOf)].find((x) => drawnLen(x.replace(/\[\[|\]\]/g, '')) > 9);
+      const long = [...s.boxes.filter((b) => !b.art).map((b) => b.title), ...s.cards.filter((c) => !c.art).map(shownOf)].find((x) => drawnLen(x.replace(/\[\[|\]\]/g, '')) > 9);
       assert.ok(!long, `«${long}» is too wide for boxes two by two: layout 'stack'`);
     }
     const ids = s.boxes.map((b) => b.id), counts = Object.fromEntries(ids.map((b) => [b, 0]));
     for (const c of s.cards) {
       assert.ok(ids.includes(c.box), `no such box ${c.box}`);
-      assert.equal(boxOf(shownOf(c), it), c.box, `wrong box for ${shownOf(c)}`);
+      assert.equal(boxOf(shownOf(c), it, c), c.box, `wrong box for ${shownOf(c)}`);
       counts[c.box]++; cards++; inBox[c.box] = (inBox[c.box] || 0) + 1;
       const own = s.boxes.find((b) => b.id === c.box).title;
       for (const b of ids) {
@@ -68,7 +70,7 @@ export function checkDeck({ makeDeck, spec, boxOf, rules = {}, n = 3000, max = 0
     assert.deepEqual(checkBoxes(s.cards, emptyPlace(s.cards)), { left: s.cards.length });
     for (const [k, f] of Object.entries(rules)) {
       let all = true;
-      for (const c of s.cards) { const g = f(shownOf(c), it); if (g !== null) hit[k].said++; if (g === c.box) hit[k].card++; else all = false; }
+      for (const c of s.cards) { const g = f(shownOf(c), it, c); if (g !== null) hit[k].said++; if (g === c.box) hit[k].card++; else all = false; }
       if (all) hit[k].round++;
     }
   }

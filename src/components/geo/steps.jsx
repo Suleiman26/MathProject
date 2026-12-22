@@ -4,6 +4,8 @@
    .step-label (it names every stats row) and calls onEnd('done' | 'shown') once.
      MultiStep  tick several, one "בדיקה" (tri-4-1-c, qd-6-2-c, tri-3-8-e, tri-3-10-f)
                 props: label, ask, opts [{ key, text, fig? }], right [keys], why?
+                msg(picked keys) → text (batch B1): the message of a wrong set, instead of the general line; with it, the same
+                wrong set again is not a new try (yellow note)
      SetStep    type ALL the values, in any order, one chip each (tri-2-1-c)   props: label, ask, right [numbers], unit
      FillStep   fill a figure: several values, each checked by itself, in any order (tri-3-9-a)
                 props: label, fig, h, figLabel, parts [{ id (the figure's part), name ('∢BAM'), answer, unit, msg(v, found) → text }]
@@ -28,7 +30,14 @@
                 under a finished step; sameNote(value) = a value already marked wrong is not a new try: it gets this
                 yellow note (nothing when its message is still on the screen, only the ✕ comes back);
                 keyOf(value) → string = when two values are the same try (default: the same JSON);
-                clearNote = a yellow note goes as soon as the value changes
+                clearNote = a yellow note goes as soon as the value changes; clearNote 'all' = the red message too (it spoke of
+                what is no longer on the screen)
+                Batch B1, all optional (without them a step draws and counts exactly as before):
+                onValue(value, shown) = the finished value, called just before onEnd (shown: true after "הצגת התשובה")
+                once = "בדיקה" with a value already marked wrong never reaches the page's stats (dropped at the window like a
+                double tap): only the ✕ comes back, with sameNote(value) or, without it, SEEN + the same message as a yellow note
+                slot(state) → text = the message has a place of its own ABOVE "בדיקה" (72px, kept while the step is open; this quiet
+                text until there is a message): nothing moves when a message comes
                 The figure is drawn ABOVE the step card, never inside it: a 288 stage cannot fit inside a card AND a
                 step card on a 320px phone (it would cover the step card's border); at card level it bleeds into the
                 card's padding and stays 1:1.
@@ -48,8 +57,9 @@ import { checkMulti, checkSet, readValue, eqSolved } from './steps-core';
 
 export const STEP_TEXT = { check: 'בדיקה', show: 'הצגת התשובה', add: 'הוספה' };
 
-/* the check / show machinery every kind shares */
-function useCheck(snapshot) {
+/* the check / show machinery every kind shares. repeat (optional): { is() → true when "בדיקה" would mark again what is
+   already marked wrong, run() = what to do instead } in a ref: the press is dropped before mp-runtime sees it, so nothing is counted */
+function useCheck(snapshot, repeat) {
   const wrap = useRef(null);
   const again = useRef(null);
   const showAt = useRef(-1e9);
@@ -62,11 +72,13 @@ function useCheck(snapshot) {
       const n = now();
       const g = again.current;
       const block = t.classList.contains('gk-check') ? !!g && n - g.at < AGAIN_MS && g.v === live.current : n - showAt.current < AGAIN_MS;
+      const rep = !block && repeat && repeat.current;
+      if (rep && t.classList.contains('gk-check') && rep.is()) { e.stopPropagation(); e.preventDefault(); rep.run(); return; }
       if (block) { e.stopPropagation(); e.preventDefault(); }
     };
     window.addEventListener('click', guard, true);
     return () => window.removeEventListener('click', guard, true);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const same = () => { const g = again.current; return !!g && now() - g.at < AGAIN_MS && g.v === live.current; };
   const wrongAt = (tries) => { again.current = { at: now(), v: live.current }; if (tries + 1 === 3) showAt.current = now(); };
   const showBlocked = () => now() - showAt.current < AGAIN_MS;
@@ -105,23 +117,32 @@ export const SEEN = 'כבר בדקתם את התשובה הזאת';
 export function Note({ msg }) { return <div key={msg.seq} className="feedback-warn gk-warn"><Glued text={msg.text} /></div>; }
 
 /* ── MultiStep ───────────────────────────────────────────────────────────── */
-export function MultiStep({ label, ask, opts, right, why, onEnd }) {
+export function MultiStep({ label, ask, opts, right, why, msg: say, onEnd }) {
   const [picked, setPicked] = useState([]);
   const [bad, setBad] = useState([]);
   const [tries, setTries] = useState(0);
   const [msg, setMsg] = useState(null);
   const [status, setStatus] = useState('open');
   const seq = useRef(0);
-  const { wrap, same, wrongAt, showBlocked } = useCheck(picked.slice().sort().join('|'));
+  const seen = useRef([]);                         // msg: the wrong sets already checked
+  const again = useRef(null);
+  const setKey = picked.slice().sort().join('|');
+  const { wrap, same, wrongAt, showBlocked } = useCheck(setKey, again);
   const open = status === 'open';
-  const toggle = (k) => { if (!open) return; setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k])); setBad((b) => b.filter((x) => x !== k)); };
+  const toggle = (k) => { if (!open) return; setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k])); setBad((b) => b.filter((x) => x !== k)); if (say) setMsg(null); };
+  again.current = { is: () => !!say && open && seen.current.includes(setKey), run: () => repeated() };
+  function repeated() {
+    setBad(checkMulti(picked, right).wrong);
+    if (!msg || msg.warn) setMsg({ seq: ++seq.current, text: `${SEEN}. ${say(picked)}`, warn: true });
+  }
   function verify() {
     if (!open || same()) return;
     if (!picked.length) { setMsg({ seq: ++seq.current, text: 'סמנו לפחות תשובה אחת' }); return; }
+    if (say && seen.current.includes(setKey)) { repeated(); return; }
     const r = checkMulti(picked, right);
     if (r.ok) { setMsg(null); setBad([]); setStatus('done'); onEnd('done'); return; }
-    wrongAt(tries); setTries((n) => n + 1); setBad(r.wrong);
-    setMsg({ seq: ++seq.current, text: r.wrong.length ? (r.wrong.length === 1 ? 'אחד הסימונים לא נכון' : 'יש סימונים לא נכונים') : 'חסר עוד סימון' });
+    wrongAt(tries); setTries((n) => n + 1); setBad(r.wrong); seen.current.push(setKey);
+    setMsg({ seq: ++seq.current, text: say ? say(picked) : r.wrong.length ? (r.wrong.length === 1 ? 'אחד הסימונים לא נכון' : 'יש סימונים לא נכונים') : 'חסר עוד סימון' });
   }
   function show() { if (!open || showBlocked()) return; setMsg(null); setStatus('shown'); onEnd('shown'); }
   return (
@@ -140,7 +161,7 @@ export function MultiStep({ label, ask, opts, right, why, onEnd }) {
         })}
       </div>
       <Go tries={tries} open={open} onCheck={verify} onShow={show} kpOk={false} />
-      {open && <Fb msg={msg} />}
+      {open && (msg && msg.warn ? <Note msg={msg} /> : <Fb msg={msg} />)}
       {status === 'done' && why && <p className="gk-why"><Glued text={why} /></p>}
     </Shell>
   );
@@ -364,7 +385,7 @@ export function FillStep({ label, fig, h = 200, figLabel, parts, hint = FILL_HIN
 }
 
 /* ── FigStep ─────────────────────────────────────────────────────────────── */
-export function FigStep({ label, ask, init = null, stage, render, check, answer, solved, sameNote, keyOf = JSON.stringify, clearNote, onEnd }) {
+export function FigStep({ label, ask, init = null, stage, render, check, answer, solved, sameNote, keyOf = JSON.stringify, clearNote, onValue, once, slot, onEnd }) {
   const [value, setValue] = useState(init);
   const [tries, setTries] = useState(0);
   const [msg, setMsg] = useState(null);
@@ -373,33 +394,39 @@ export function FigStep({ label, ask, init = null, stage, render, check, answer,
   const [tested, setTested] = useState(null);
   const wrongs = useRef([]);                      // sameNote: [{ key, value }] already marked wrong, the last one last
   const seq = useRef(0);
-  const { wrap, same, wrongAt, showBlocked } = useCheck(JSON.stringify(value));
+  const again = useRef(null);
+  const { wrap, same, wrongAt, showBlocked } = useCheck(JSON.stringify(value), again);
   const open = status === 'open';
-  const set = (v) => { if (!open) return; setValue(v); setBad(false); if (clearNote && msg && msg.warn) setMsg(null); };   // clearNote: a yellow note speaks only of the drawing it was given for
+  const set = (v) => { if (!open) return; setValue(v); setBad(false); if (clearNote && msg && (msg.warn || clearNote === 'all')) setMsg(null); };   // clearNote: a yellow note speaks only of the drawing it was given for
+  const isOld = () => wrongs.current.find((w) => w.key === keyOf(value));
+  again.current = { is: () => !!once && open && !!isOld(), run: () => verify() };
+  const noteOf = (v) => (sameNote ? sameNote(v) : `${SEEN}. ${check(v).msg || ''}`);
+  const end = (how, v) => { if (onValue) onValue(v, how === 'shown'); onEnd(how); };
   function verify() {
     if (!open || same()) return;
-    const key = keyOf(value), old = sameNote && wrongs.current.find((w) => w.key === key);
+    const key = keyOf(value), old = (sameNote || once) && wrongs.current.find((w) => w.key === key);
     if (old) {                                      // as it was marked then (the same thing in another order: the ✕ and the words agree)
       const here = wrongs.current[wrongs.current.length - 1] === old && msg && !msg.warn;
       setBad(true); setTested(old.value);
-      if (!here) setMsg({ seq: ++seq.current, text: sameNote(old.value), warn: true });
+      if (!here) setMsg({ seq: ++seq.current, text: noteOf(old.value), warn: true });
       return;
     }
     const r = check(value);
     if (r.empty) { setMsg(r.note ? { seq: ++seq.current, text: r.note, warn: true } : null); return; }
-    if (r.ok) { setMsg(null); setBad(false); setTested(null); setStatus('done'); onEnd('done'); return; }
+    if (r.ok) { setMsg(null); setBad(false); setTested(null); setStatus('done'); end('done', value); return; }
     wrongAt(tries); setTries((n) => n + 1); setBad(true); setTested(value); wrongs.current.push({ key, value });
     setMsg({ seq: ++seq.current, text: r.msg || 'לא נכון, נסו שוב' });
   }
-  function show() { if (!open || showBlocked()) return; setMsg(null); setValue(answer); setBad(false); setTested(null); setStatus('shown'); onEnd('shown'); }
+  function show() { if (!open || showBlocked()) return; setMsg(null); setValue(answer); setBad(false); setTested(null); setStatus('shown'); end('shown', answer); }
   const state = { value, set, locked: !open, shown: status === 'shown', bad, ok: status === 'done', tested, check: verify };
   return (
     <>
     {stage && <div className="gk-figstep-stage">{stage(state)}</div>}
     <Shell label={label} ask={ask} status={status} wrap={wrap} cls="gk-figstep">
       {render && render(state)}
+      {slot && open && <div className="gk-figstep-slot">{msg ? (msg.warn ? <Note msg={msg} /> : <Fb msg={msg} />) : <p className="gk-fill-hint"><Glued text={typeof slot === 'function' ? slot(state) : slot} /></p>}</div>}
       <Go tries={tries} open={open} onCheck={verify} onShow={show} kpOk={false} />
-      {open && msg && (msg.warn ? <div key={msg.seq} className="feedback-warn gk-warn"><Glued text={msg.text} /></div> : <Fb msg={msg} />)}
+      {!slot && open && msg && (msg.warn ? <div key={msg.seq} className="feedback-warn gk-warn"><Glued text={msg.text} /></div> : <Fb msg={msg} />)}
       {!open && solved && <p className="gk-solved" dir="rtl">{status === 'done' && <span className="gk-tick" aria-hidden="true">✓</span>}<span><Glued text={solved} /></span></p>}
     </Shell>
     </>
