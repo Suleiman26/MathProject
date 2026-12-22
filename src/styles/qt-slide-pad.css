@@ -14,6 +14,7 @@
   .qsp-key { display: inline-flex; align-items: center; gap: 7px; }
   .qsp-dash { flex: none; width: 24px; height: 0; border-top: 3px solid var(--ink-2); }
   .qsp-dash.is-base { border-top: 2.5px dashed #64748b; }
+  .qsp-dash.is-given { border-color: #134e4a; }                 /* the given line of the intersection look (GraphPad LOOK.ix) */
   .qsp-dash.is-tested { border-color: #94a3b8; }
   .qsp-dash.is-live { border-color: var(--a-600); }
   .qsp-dash.is-ok { border-color: var(--ok-600); }
