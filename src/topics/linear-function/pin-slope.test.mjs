@@ -18,7 +18,7 @@ test('step 1: one more point gives the slope; messages true for the student\'s l
         p: step1(it), right: (l) => l.dx !== 0 && Math.abs(l.m - m) < 1e-9,
         truth: (t, l) => {
           if (/אנכי/.test(t)) return !l.dx; if (/אופקי/.test(t)) return !l.dy;
-          if (/(עולה|יורד) משמאל/.test(t)) return /שלכם עולה/.test(t) === l.m > 0 && l.m * m < 0;
+          if (/(עולה|יורד) משמאל/.test(t)) return /שבדקתם עולה/.test(t) === l.m > 0 && l.m * m < 0;
           const own = val(/הוא \[\[(.+?)\]\]/.exec(t)[1]); return Math.abs(own - l.m) < 1e-9 && own !== m && (/הפכתם/.test(t) ? Math.abs(own * m - 1) < 1e-9 : Math.abs(own * m - 1) > 1e-9);
         },
       };

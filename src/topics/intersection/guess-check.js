@@ -12,7 +12,7 @@ import { makeDeckOf } from './more-kit.js';
 
 export const TEXT = {
   title: 'קודם מנחשים, אחר כך בודקים',
-  head: 'שני ישרים מצוירים, והמשוואות שלהם מוסתרות',
+  head: 'לפניכם שני ישרים, בלי המשוואות',
   label1: 'ניחוש מהציור', ask1: 'איפה הישרים נחתכים? סמנו את הנקודה',
   same: 'הנקודה מתאימה לשתי המשוואות, ולכן היא באמת על שני הישרים',
   label2: 'בדיקה בלי ציור',
@@ -73,11 +73,12 @@ export const put = (m, x, b) => `${m === 1 ? num(x) : m === -1 ? `-${br(x)}` : `
 export const proof = (it) => it.lines.map(([m, b], i) => ({ eq: lineStr(m, b), sub: `${put(m, it.at[0], b)} = ${it.at[1]}`, color: COLORS[i] }));
 export const proofHead = (it) => `עכשיו המשוואות גלויות, ומציבים בהן [[x = ${it.at[0]}]]`;
 
-/* step 2 */
-export const eqs2 = (it) => it.two.lines.map(([m, b]) => lineStr(m, b));
+/* step 2: the substitutions (sub) are shown only once it is answered */
+export const eqs2 = (it) => it.two.lines.map(([m, b]) => { const v = m * it.two.p[0] + b; return { eq: lineStr(m, b), sub: `${put(m, it.two.p[0], b)} = ${v}`, on: v === it.two.p[1] }; });
 export function why2(it) {
   const [x, y] = it.two.p, [a, b] = it.two.lines.map(([m, c]) => m * x + c);
-  return `מציבים [[x = ${x}]]: במשוואה הראשונה [[y = ${a}]], בשנייה [[y = ${b}]], ובנקודה [[y = ${y}]]`;
+  const where = { both: 'שתי המשוואות נותנות', first: 'רק המשוואה הראשונה נותנת', second: 'רק המשוואה השנייה נותנת', none: 'אף משוואה לא נותנת' }[a === y ? (b === y ? 'both' : 'first') : b === y ? 'second' : 'none'];
+  return `כאשר [[x = ${x}]] ${where} [[${y}]], ה-[[y]] של הנקודה`;
 }
 export const step2 = (it) => ({
   kind: 'choice', label: TEXT.label2, ask: `על איזה ישר נמצאת הנקודה [[${xy(it.two.p)}]]?`, opts: OPTS, right: it.kind, why: why2(it), wrong: why2(it),

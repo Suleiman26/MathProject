@@ -41,18 +41,18 @@ export const conds = (it) => [it.kind === 'pb' ? `עובר דרך הנקודה [
 const nice = ([n, d]) => (Number.isInteger((2 * n) / d) ? fracStr(n, d) : null);
 /** the first condition the student's line breaks */
 export function msg1(it, l) {
-  if (!l.dx) return l.x ? 'הישר שלכם אנכי, והוא לא חותך את ציר ה-[[y]]' : 'הישר שלכם הוא ציר ה-[[y]] עצמו';
+  if (!l.dx) return l.x ? 'הישר שבדקתם אנכי, והוא לא חותך את ציר ה-[[y]]' : 'הישר שבדקתם הוא ציר ה-[[y]] עצמו';
   const at = lineAt(l, it.A[0]), cut = nice(lineAt(l, 0)), okA = at[0] === it.A[1] * at[1];
-  if (it.kind === 'axes' && !l.dy) return l.b ? 'הישר שלכם אופקי, והוא לא חותך את ציר ה-[[x]]' : 'הישר שלכם הוא ציר ה-[[x]] עצמו';
+  if (it.kind === 'axes' && !l.dy) return l.b ? 'הישר שבדקתם אופקי, והוא לא חותך את ציר ה-[[x]]' : 'הישר שבדקתם הוא ציר ה-[[x]] עצמו';
   if (!okA && it.kind === 'pb') {
     const h = nice(at);
-    return h ? `ב-[[x = ${it.A[0]}]] הישר שלכם בגובה [[${h}]], ולא בגובה [[${it.A[1]}]]` : `ב-[[x = ${it.A[0]}]] הישר שלכם לא בגובה [[${it.A[1]}]]`;
+    return h ? `ב-[[x = ${it.A[0]}]] הישר שבדקתם בגובה [[${h}]], ולא בגובה [[${it.A[1]}]]` : `ב-[[x = ${it.A[0]}]] הישר שבדקתם לא בגובה [[${it.A[1]}]]`;
   }
   if (!okA) {
     const c = nice([-(l.p[1] * l.dx - l.dy * l.p[0]) * Math.sign(l.dy), Math.abs(l.dy)]);
-    return c ? `הישר שלכם ${cutX(c)}, ולא ב-[[x = ${it.A[0]}]]` : `הישר שלכם לא ${cutX(it.A[0])}`;
+    return c ? `הישר שבדקתם ${cutX(c)}, ולא ב-[[x = ${it.A[0]}]]` : `הישר שבדקתם לא ${cutX(it.A[0])}`;
   }
-  const first = it.kind === 'pb' ? `הישר שלכם עובר דרך [[${xy(it.A)}]]` : `הישר שלכם ${cutX(it.A[0])}`;
+  const first = it.kind === 'pb' ? `הישר שבדקתם עובר דרך [[${xy(it.A)}]]` : `הישר שבדקתם ${cutX(it.A[0])}`;
   return cut ? `${first}, אבל הוא ${cutY(cut)}, ולא ב-[[y = ${it.b}]]` : `${first}, אבל הוא לא ${cutY(it.b)}`;
 }
 export const step1 = (it) => ({
@@ -84,4 +84,4 @@ export function msg3(it, v) {
   return `הציבו [[x = ${it.X}]] במשוואה [[${it.line}]]`;
 }
 export const check3 = (it, vals) => checkNums([it.Y], vals, (i, v) => msg3(it, v), ['[[y]]']);
-export const solved3 = (it) => `[[y = ${it.ms} · ${br(it.X)} ${it.b < 0 ? '-' : '+'} ${Math.abs(it.b)} = ${it.Y}]]`;
+export const solved3 = (it) => `[[y = ${it.m === 1 ? it.X : it.m === -1 ? `-${br(it.X)}` : `${it.ms} · ${br(it.X)}`} ${it.b < 0 ? '-' : '+'} ${Math.abs(it.b)} = ${it.Y}]]`;

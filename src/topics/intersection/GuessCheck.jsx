@@ -18,18 +18,23 @@ const Proof = ({ it }) => (
     <P cls="ixm-proof-h" t={TEXT.same} />
   </div>
 );
-const Pair = ({ eqs }) => <ol className="ixm-pair">{eqs.map((e, i) => <li key={i}><b>{i + 1}</b><Glued text={`[[${e}]]`} /></li>)}</ol>;
+/* the two lines of step 2; once it is answered, each with the x of the point put in */
+const Pair = ({ eqs, open }) => (
+  <ol className="ixm-pair">
+    {eqs.map((e, i) => <li key={i}><b>{i + 1}</b><span><Glued text={`[[${e.eq}]]`} /></span>{!open && <em className={e.on ? 'is-on' : ''}><Glued text={`[[${e.sub}]]`} /></em>}</li>)}
+  </ol>
+);
 
 export default function GuessCheck() {
   return (
     <IxRun
       makeDeck={deck}
-      view={(it) => ({
+      view={(it, st) => ({
         title: TEXT.title,
         head: <P t={TEXT.head} />,
         steps: [
           graphStep({ ...step1(it), foot: () => <Proof it={it} /> }),
-          { ...step2(it), intro: <Pair eqs={eqs2(it)} /> },
+          { ...step2(it), intro: <Pair eqs={eqs2(it)} open={!st[1]} /> },
         ],
         lesson: TEXT.lesson,
       })}

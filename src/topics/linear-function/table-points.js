@@ -39,11 +39,11 @@ const steps = (pts) => pts.slice(1).map((p, i) => p[1] - pts[i][1]);
 
 export function msg1(it, p) {
   if (it.pts.some((q) => q[0] === p[1] && q[1] === p[0])) return `ב-[[${xy(p)}]] המספרים החליפו מקום: קודם [[x]], ואחר כך [[y]]`;
-  if (it.pts.some((q) => q[0] === p[0])) return `בטבלה, מתחת ל-[[x = ${p[0]}]] לא כתוב [[${p[1]}]]`;
+  if (it.pts.some((q) => q[0] === p[0])) return `בטבלה, כאשר [[x = ${p[0]}]] ה-[[y]] הוא לא [[${p[1]}]]`;
   return `אין בטבלה עמודה שבה [[x = ${p[0]}]]`;
 }
 export const step1 = (it) => ({
-  label: TEXT.label1, ask: TEXT.ask1, win: it.win, n: 3, check: (v) => checkSet(v, it.pts, (p) => msg1(it, p)), answer: it.pts, solved: TEXT.solved1,
+  label: TEXT.label1, ask: TEXT.ask1, win: it.win, n: 3, clearNote: true, check: (v) => checkSet(v, it.pts, (p) => msg1(it, p)), answer: it.pts, solved: TEXT.solved1,
 });
 export function why2(it) {
   const [a, b] = steps(it.pts);

@@ -36,18 +36,18 @@ export const deck = (r = Math.random) => withFixed(r, makeDeck(make, r), [(key) 
 const P = (it) => `[[${pt('P', ...it.P)}]]`;
 export const head = (it) => `ישר עובר דרך הנקודה ${P(it)}, והשיפוע שלו [[${it.ms}]]`;
 export function msg1(it, l) {
-  if (!l.dx) return 'הישר שלכם אנכי, ולישר אנכי אין שיפוע';
-  if (!l.dy) return 'הישר שלכם אופקי, והשיפוע שלו [[0]]';
+  if (!l.dx) return 'הישר שבדקתם אנכי, ולישר אנכי אין שיפוע';
+  if (!l.dy) return 'הישר שבדקתם אופקי, והשיפוע שלו [[0]]';
   const own = fracStr(l.dy, l.dx);
-  if (Math.sign(l.dy) !== Math.sign(it.n)) return `הישר שלכם ${l.dy > 0 ? 'עולה' : 'יורד'} משמאל לימין, וכשהשיפוע הוא [[${it.ms}]] הישר ${it.n > 0 ? 'עולה' : 'יורד'}`;
-  if (l.dy * it.n === l.dx * it.d) return `השיפוע של הישר שלכם הוא [[${own}]]: הפכתם בין הפרש ה-[[y]] להפרש ה-[[x]]`;
-  return `השיפוע של הישר שלכם הוא [[${own}]], ולא [[${it.ms}]]`;
+  if (Math.sign(l.dy) !== Math.sign(it.n)) return `הישר שבדקתם ${l.dy > 0 ? 'עולה' : 'יורד'} משמאל לימין, וכשהשיפוע הוא [[${it.ms}]] הישר ${it.n > 0 ? 'עולה' : 'יורד'}`;
+  if (l.dy * it.n === l.dx * it.d) return `השיפוע של הישר שבדקתם הוא [[${own}]]: הפכתם בין הפרש ה-[[y]] להפרש ה-[[x]]`;
+  return `השיפוע של הישר שבדקתם הוא [[${own}]], ולא [[${it.ms}]]`;
 }
 export const step1 = (it) => ({
-  label: TEXT.label1, ask: `סמנו עוד נקודה, כך שהשיפוע של הישר יהיה [[${it.ms}]]`, win: WIN, line: true, pin: it.P, given: given(it),
+  label: TEXT.label1, ask: 'סמנו עוד נקודה על הישר הזה', win: WIN, line: true, pin: it.P, given: given(it),
   answer: [near(it)], check: (v, l) => (l.dx && l.dy * it.d === it.n * l.dx ? { ok: true } : badLine(msg1(it, l))),
   after: () => [{ ...lineOf(it.P, [0, it.b]), tone: 'ok' }],
-  solved: `הישר עובר דרך [[P]], והשיפוע שלו [[${it.ms}]]`,
+  solved: `זה הישר דרך [[P]] בשיפוע [[${it.ms}]]`,
 });
 /** the point "הצגת התשובה" marks: one step from P when it is inside the picture, else where the line cuts the y axis */
 function near(it) {

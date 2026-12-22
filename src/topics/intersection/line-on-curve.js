@@ -45,7 +45,7 @@ export function msg1(it, p) {
 export const step1 = (it) => ({
   label: TEXT.label1, ask: ask1(it), win: it.win, look: 'mini', line: true, given: [curve(it)], answer: it.pts,
   check: (v) => checkSet(v, it.pts, (p) => msg1(it, p)), after: () => [{ ...lineOf(...it.pts), tone: 'ok' }],
-  solved: `הישר עובר דרך [[${xy(it.pts[0])}]] ודרך [[${xy(it.pts[1])}]]`,
+  solved: `הישר עובר דרך [[${xy(it.pts[0])}]] ו-[[${xy(it.pts[1])}]]`,
 });
 /* step 2 */
 export const INTRO2 = 'מצאו את [[m]] ואת [[b]] במשוואת הישר [[y = mx + b]]';

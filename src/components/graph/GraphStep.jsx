@@ -12,6 +12,7 @@
        check(pts) → { ok } | { msg, bad: { p, i } = the ✕, more }      see checkSet / checkOrder in ./graph-core.js
        answer               the points for "הצגת התשובה"
        after(pts) → [item]  what is drawn once the step is right or shown · solved: text, or (pts, shown) => text
+       clearNote            the yellow note goes as soon as the drawing changes (always so in `line` mode)
        foot(pts, shown)     optional: a node under the finished step (e.g. the equations that come only now)
        onValue(pts) })      the points the step ended with (a later step may need them)
    Rules: nothing is judged, coloured or fitted before "בדיקה" · not all points = a yellow note, no row · wrong = one `fb err` + one ✕ on
@@ -38,7 +39,7 @@ export function grade(p, pts) {
 }
 
 function GraphStep(p) {
-  const { label, ask, look, win, order, given = [], line, pin, answer, after, solved, foot, onValue, onEnd } = p, n = need(p);
+  const { label, ask, look, win, order, given = [], line, pin, answer, after, solved, foot, clearNote = !!line, onValue, onEnd } = p, n = need(p);
   const blocked = given.filter((g) => g.kind === 'point').map((g) => g.at);
   const how = { n, order, blocked };
   const [tip, setTip] = useState(null);                         // 'full' | 'given': why a tap did nothing
@@ -92,7 +93,7 @@ function GraphStep(p) {
   return (
     <div className="qgp" ref={wrap}>
       <FigStep
-        label={label} init={[]} answer={answer} stage={stage} check={(v) => grade(p, v)}
+        label={label} init={[]} answer={answer} stage={stage} clearNote={clearNote} check={(v) => grade(p, v)}
         keyOf={keyOf} sameNote={(v) => { const r = grade(p, v); return `${r.bad.line ? NOTE.seenLine : NOTE.seen}. ${r.msg}`; }}
         solved={typeof solved === 'function' ? end && solved(end.v, end.shown) : solved}
         onEnd={(st) => { const v = st === 'done' ? cur.current.value : answer; setEnd({ v, shown: st === 'shown' }); if (onValue) onValue(v); onEnd(st); }}

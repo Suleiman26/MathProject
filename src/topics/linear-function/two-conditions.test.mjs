@@ -49,7 +49,8 @@ test('steps 2 and 3: from the text; traps said true; no shortcut', () => {
     for (const v of [it.dx / it.dy, -it.m, it.dy, 0, 7, it.b]) if (Math.abs(v - it.m) > 1e-9) good(msg2(it, v));
     for (const v of [it.Y - it.b, it.Y - 2 * it.b, X]) if (v !== it.Y) good(msg3(it, v));
     good(conds(it), intro3(it), solved2(it), step1(it).solved);
-    good(solved3(it).replace(/\[\[(.*) = (.*?) = (.*?)\]\]/, '[[$1 = $2]] [x] [[$3]]').replace(/ \[x\] /, ' או '));
+const [, mid, end] = /^\[\[y = (.*) = (-?\d+)\]\]$/.exec(solved3(it)); assert.ok(!/(^|[^\d.])1 ·/.test(mid), mid); assert.equal(Number(end), it.Y);
+    eq(Function(`return ${mid.replace(/\{(\d+)\|(\d+)\}/, '($1/$2)').replace('·', '*').replace(/^-\(-/, '-1*(-')}`)(), it.Y); good(`[[y = ${mid}]]`);
   }
   console.log('lf-6-3-d slopes %', JSON.stringify(Object.fromEntries(Object.entries(ms).map(([k, v]) => [k, +pct(v, N).toFixed(1)]))), 'best y %', pct(Math.max(...Object.values(ys)), N).toFixed(1), JSON.stringify(hit));
   assert.ok(Math.max(...Object.values(ms)) / N < 0.25); assert.ok(Math.max(...Object.values(ys)) / N < 0.08);

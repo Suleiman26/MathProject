@@ -20,7 +20,7 @@ test('step 1: exactly the three columns; messages true', () => {
       const [xs, ys] = table(it), col = (p) => xs.some((x, i) => x === p[0] && ys[i] === p[1]);
       return {
         p: step1(it), right: (l) => l.length === 3 && l.every(col) && new Set(l.map(String)).size === 3,
-        truth: (m, p) => (/החליפו/.test(m) ? xs.some((x, i) => x === p[1] && ys[i] === p[0]) && m.includes(xy(p)) : /לא כתוב/.test(m) ? ys[xs.indexOf(p[0])] !== p[1] && xs.includes(p[0]) && m.includes(`[[x = ${p[0]}]]`) && nums(m)[0] === p[1] : !xs.includes(p[0]) && m.includes(`[[x = ${p[0]}]]`)),
+        truth: (m, p) => (/החליפו/.test(m) ? xs.some((x, i) => x === p[1] && ys[i] === p[0]) && m.includes(xy(p)) : /הוא לא/.test(m) ? ys[xs.indexOf(p[0])] !== p[1] && xs.includes(p[0]) && m.includes(`[[x = ${p[0]}]]`) && nums(m)[0] === p[1] : !xs.includes(p[0]) && m.includes(`[[x = ${p[0]}]]`)),
         says: [],
       };
     },
