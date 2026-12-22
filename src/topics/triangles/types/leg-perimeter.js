@@ -5,7 +5,7 @@ import { isoFig, looksHonest } from './iso.js';
 
 export const TEXT = {
   title: 'שוק מתוך היקף', label: 'בונים משוואה ופותרים',
-  lesson: 'ההיקף הוא סכום שלוש הצלעות, ושתי השוקיים שוות: לכן שוק אחת נכנסת לסכום פעמיים',
+  lesson: 'ההיקף הוא סכום שלוש הצלעות, ושתי השוקיים שוות: לכן אורך השוק נכנס לסכום פעמיים',
 };
 export const KINDS = ['leg', 'base'];   // what is missing
 const baseAngle = (leg, base) => Math.acos(base / (2 * leg)) * 180 / Math.PI;

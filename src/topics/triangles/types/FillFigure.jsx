@@ -10,6 +10,6 @@ import { TEXT, makeDeck } from './fill-figure';
 const view = (it) => ({
   title: TEXT.title, lesson: TEXT.lesson,
   head: <p className="srn-story tm-story"><Glued text={it.text} /></p>,
-  steps: [{ kind: 'own', Comp: FillStep, props: { label: TEXT.label, fig: it.fig, h: 200, figLabel: it.figLabel, parts: it.parts } }],
+  steps: [{ kind: 'own', Comp: FillStep, props: { label: TEXT.label, fig: it.fig, h: 'snug', figLabel: it.figLabel, parts: it.parts } }],
 });
 export default function FillFigure() { return <StepRun makeDeck={makeDeck} view={view} cls="tm" />; }
