@@ -1,0 +1,12 @@
+/* The five types of slider batch 3 (qtypes pp-1-1-d, pp-1-1-f, ix-2-1-e, ix-3-2-d, lf-5-1-f). Class sl3 on the frame. The slider: qt-slide.css,
+   the picture: qt-slide-pad.css, the plane: qt-graph.css. */
+@layer page {
+  /* the live line keeps its height, also when a stacked fraction comes into it */
+  .sl3 .qsl-line { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 .28em; min-height: 2.6rem; }
+  .sl3 p.qsl-line:not(.is-math) { display: block; line-height: 2.6rem; }
+  /* the four ranges, two by two, left to right */
+  .sl3-range .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+  .sl3-range .srn-opts.is-many .srn-opt { text-align: center; font-size: 1.1rem; }
+  /* "3 למעלה": the value keeps its width, so the buttons stay where they are */
+  .sl3-stairs .gk-sl-val { min-width: 5.2rem; }
+}
