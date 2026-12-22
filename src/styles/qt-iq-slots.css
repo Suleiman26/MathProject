@@ -15,4 +15,28 @@
   html[data-page="inequalities"] #root .iqs-name { font-size: .92rem; font-weight: 600; color: var(--ink-2); }
   html[data-page="inequalities"] #root .iqs-ineq { font-size: 1.25rem; font-weight: 700; text-align: center; color: var(--ink); }
   html[data-page="inequalities"] #root .iqs-and { grid-column: 2; text-align: center; font-weight: 700; color: var(--a-700); }
+  /* names of (almost) the same length: one column, so the boxes stand exactly one under the other */
+  @media (max-width: 639px) {
+    html[data-page="inequalities"] #root .iqs .srn-numwrap .stn-row { grid-template-columns: 6.4em 112px; }
+    html[data-page="inequalities"] #root .iqs .srn-numwrap .stn-name { width: auto; white-space: nowrap; }
+  }
+  /* boxes named by one letter: the name right next to its box */
+  html[data-page="inequalities"] #root .iqs .srn-numwrap:has(> .iqs-intro) .stn-row { grid-template-columns: 1.4em 112px; }
+  html[data-page="inequalities"] #root .iqs .srn-numwrap:has(> .iqs-intro) .stn-name { width: auto; font-size: 1.05rem; }
+  html[data-page="inequalities"] #root .iqs .srn-numwrap:has(> .iqs-intro) .stn-in { width: 112px; }
+  /* phones: the message right under the boxes, "בדיקה" after it (as on the circle page), so two lines of messages stay above
+     the open keypad at 320×568 */
+  @media (max-width: 480px) {
+    html[data-page="inequalities"] #root .iqs .stn-ask { display: flex; flex-direction: column; }
+    html[data-page="inequalities"] #root .iqs .stn-ask > :is(.stn-fb, .stn-warn) { order: 1; margin-top: 10px; }
+    html[data-page="inequalities"] #root .iqs .stn-ask > .stn-go { order: 2; }
+    html[data-page="inequalities"] #root .iqs .stn-ask > .stn-fb { padding-block: 8px; font-size: 15px; }
+    html[data-page="inequalities"] #root .iqs .stn-ask .stn-fb-ln { line-height: 1.5; }
+    html[data-page="inequalities"] #root .iqs .stn-ask .stn-fb-ln + .stn-fb-ln { margin-top: 3px; }
+    html[data-page="inequalities"] #root .iqs .stn-rows { gap: 6px; }
+    html[data-page="inequalities"] #root .iqs .srn-numwrap:not(:has(> .iqs-intro)) .stn-row { grid-template-columns: 5.6em 96px; gap: 8px; }
+    html[data-page="inequalities"] #root .iqs .srn-numwrap:not(:has(> .iqs-intro)) .stn-name { font-size: .92rem; }
+    html[data-page="inequalities"] #root .iqs .srn-numwrap:not(:has(> .iqs-intro)) .stn-in { width: 96px; }
+    html[data-page="inequalities"] #root .iqs .stn-in { height: 44px; }
+  }
 }

@@ -59,7 +59,7 @@ export function msg1(it, i, v) {
   return subMsg(v, p.a * v + p.b, p.c, `הביטוי [[${p.left}]]`);
 }
 export const check1 = (it, vals) => boxes(it.P.map((p) => p.n), vals, (i, v) => msg1(it, i, v), ['קצה של אי-שוויון 1', 'קצה של אי-שוויון 2']);
-export const solved1 = (it) => `הקצוות: [[${num(it.P[0].n)}]] באי-שוויון 1, [[${num(it.P[1].n)}]] באי-שוויון 2`;
+export const solved1 = (it) => `לפי הסדר, הקצוות הם [[${num(it.P[0].n)}]] ו-[[${num(it.P[1].n)}]]`;
 /* steps 2, 3 */
 export const askS = (it, i) => TEXT.askS.replace('%', it.P[i].text);
 export const optsS = (it, i) => relOpts(it.P[i].n);
