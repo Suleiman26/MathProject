@@ -18,13 +18,14 @@ function Len({ side, from, to, at, t }) {
   );
 }
 
-/** the square a with the square b cut from its corner; moved = the strip stands beside the long part */
-export function CutPic({ a, b, moved, label }) {
+/** the square a with the square b cut from its corner; moved = the strip stands beside the long part (the
+    picture then sits in the middle of its height); sides = the new rectangle's lengths are found, so they are written */
+export function CutPic({ a, b, moved, sides, label }) {
   const u = Math.min(240 / (a + b), 164 / a), W = 288, A = a * u, B = b * u, c = A - B;
-  const x0 = (W - A - B) / 2, shift = moved ? 0 : B / 2;
+  const x0 = (W - A - B) / 2, shift = moved ? 0 : B / 2, up = moved ? B / 2 : 0;
   return (
     <svg className="qar" viewBox={`0 0 ${W} ${A + 2 * G}`} role="img" aria-label={label}>
-      <g className="qar-move" style={{ transform: `translate(${x0 + shift}px, ${G}px)` }}>
+      <g className="qar-move" style={{ transform: `translate(${x0 + shift}px, ${G - up}px)` }}>
         <rect className={`qar-hole${moved ? ' is-off' : ''}`} x={c} y={0} width={B} height={B} />
         <rect className="qar-main" x={0} y={B} width={A} height={c} />
         <rect className="qar-strip qar-move" x={0} y={0} width={c} height={B}
@@ -33,6 +34,8 @@ export function CutPic({ a, b, moved, label }) {
         {!moved && <Len side="l" from={0} to={A} at={0} t={a} />}
         {!moved && <Len side="t" from={c} to={A} at={0} t={b} />}
         {!moved && <Len side="r" from={0} to={B} at={A} t={b} />}
+        {sides && <Len side="b" from={A} to={A + B} at={A} t={b} />}
+        {sides && <Len side="l" from={B} to={A} at={0} t={a - b} />}
       </g>
     </svg>
   );

@@ -8,10 +8,12 @@ import React from 'react';
 import '@/styles/qt-ineq-1-1-f.css';
 import { FigStep } from '@/components/geo/steps';
 import { Bag, Weight, Scale, Fell } from '@/components/balance/BalancePic';
-import { IQRun, Ask, Solved, Glued } from './iq-ui';
+import { IQRun, Ask, Glued } from './iq-ui';
 import { makeDeck, TEXT, given, left, pans, countOf, check1, answer1, solved1, opts, right, why2, wrong2, ask3, check3, solved3, lesson } from './tilt-scale';
 
 const DEG = 8;
+/** a number and its unit stay on one line (Safari breaks after a maths piece even at a no-break space) */
+const Txt = ({ text }) => text.split(/(\[\[[^\]]*\]\] ק"ג[.,]?)/).map((t, i) => (i % 2 ? <span className="stn-glue" key={i}><Glued text={t} /></span> : <Glued text={t} key={i} />));
 const SIDE = { L: 'השמאלית', R: 'הימנית' };
 const NONE = countOf([]);
 const many = (k, n) => (k === 'b' ? (n === 1 ? 'שקית אחת' : `${n} שקיות`) : n === 1 ? 'משקולת אחת' : `${n} משקולות`);
@@ -35,13 +37,13 @@ function Tilt({ it, value, set, locked, ok, shown }) {
         <Fell counts={off ? marks : NONE} />
       </Scale>
       <p className="iqk-given iqt-line"><Glued text={`[[${off ? left(it) : given(it)}]]`} /></p>
-      {off && <p className="iqt-said"><Glued text={solved1(it)} /></p>}
     </div>
   );
 }
 
+const BACK = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>;   // as in EqBox
 const undo = ({ value, set, locked }) => !locked && (
-  <div className="iqt-row"><button type="button" className="btn iqt-undo" disabled={!value.length} onClick={() => set(value.slice(0, -1))}><span aria-hidden="true">↶</span> {TEXT.undo}</button></div>
+  <div className="iqt-row"><button type="button" className="btn iqt-undo" disabled={!value.length} onClick={() => set(value.slice(0, -1))}>{BACK}{TEXT.undo}</button></div>
 );
 
 export default function TiltScale() {
@@ -51,11 +53,11 @@ export default function TiltScale() {
       cls="iqt iqk-mid"
       view={(it, st) => ({
         title: TEXT.title,
-        head: <p className="srn-story"><Glued text={TEXT.story} /></p>,
+        head: <p className="srn-story"><Txt text={TEXT.story} /></p>,
         steps: [
-          { kind: 'own', Comp: FigStep, props: { label: TEXT.label1, ask: TEXT.ask1, init: [], stage: (s) => <Tilt it={it} {...s} />, render: undo, check: (v) => check1(it, v), answer: answer1(it) } },
+          { kind: 'own', Comp: FigStep, props: { label: TEXT.label1, ask: st[0] ? null : TEXT.ask1, init: [], stage: (s) => <Tilt it={it} {...s} />, render: undo, check: (v) => check1(it, v), answer: answer1(it), solved: solved1(it) } },
           { kind: 'choice', label: TEXT.label2, ask: TEXT.ask2, opts: opts(it), right: right(it), why: why2(it), wrong: (said) => wrong2(it, said) },
-          { kind: 'num', label: TEXT.label3, rows: [{ name: TEXT.row3 }], check: (v) => check3(it, v), intro: !st[2] && <Ask text={ask3(it)} />, solved: <Solved text={solved3(it)} /> },
+          { kind: 'num', label: TEXT.label3, rows: [{ name: TEXT.row3 }], check: (v) => check3(it, v), intro: !st[2] && <Ask text={ask3(it)} />, solved: <p className="srn-solved-ln"><Txt text={solved3(it)} /></p> },
         ],
         lesson,
       })}

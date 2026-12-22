@@ -21,7 +21,7 @@ export default function CutMove() {
         head: (
           <>
             <p className="qea-line"><Glued text={head(it)} /></p>
-            <CutPic a={it.a} b={it.b} moved={!!st[1]} label={st[1] ? 'הרצועה הסתובבה ונצמדה לחלק הגדול: מלבן אחד' : `ריבוע שצלעו ${it.a}, ובפינה חסר ריבוע שצלעו ${it.b}. הרצועה שמעל החלק הגדול צבועה`} />
+            <CutPic a={it.a} b={it.b} moved={!!st[1]} sides={!!st[2]} label={st[1] ? `הרצועה הסתובבה ונצמדה לחלק הגדול: מלבן אחד${st[2] ? `, הצלעות ${it.a + it.b} ו-${it.a - it.b}` : ''}` : `ריבוע שצלעו ${it.a}, ובפינה חסר ריבוע שצלעו ${it.b}. הרצועה שמעל החלק הגדול צבועה`} />
           </>
         ),
         steps: [

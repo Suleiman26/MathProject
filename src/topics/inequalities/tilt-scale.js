@@ -10,13 +10,12 @@
    Pure logic. Tests: node --test src/topics/inequalities/tilt-scale.test.mjs */
 import { bag, deckOf, withFixed, pick, boxes, holdsOp } from './iq-kit.js';
 
-const KG = '\u00A0ק"ג';   // the unit never drops to a line of its own
 export const TEXT = {
   title: 'מאזניים נוטים',
   label1: '1. מורידים משתי הכפות', label2: '2. מה נכון על שקית אחת?', label3: '3. משקל שהוא מספר שלם',
-  story: `כל השקיות באותו משקל, [[x]]${KG}, וכל משקולת שוקלת [[1]]${KG}. המאזניים נוטים לצד הכבד:`,
+  story: `כל השקיות באותו משקל, [[x]] ק"ג, וכל משקולת שוקלת [[1]] ק"ג. המאזניים נוטים לצד הכבד:`,
   ask1: 'לחצו על מה שמורידים משתי הכפות, עד שיישארו רק שקיות בכף אחת ורק משקולות בכף השנייה',
-  ask2: `מה נכון על המשקל של שקית אחת, [[x]]${KG}?`,
+  ask2: 'שקית אחת שוקלת [[x]] ק"ג. מה נכון על [[x]]?',
   row3: 'המשקל', undo: 'ביטול',
   none: 'סמנו מה מורידים: לחצו על השקיות או על המשקולות',
   more: 'אפשר להוריד עוד משתי הכפות',
@@ -69,7 +68,7 @@ export function wrong2(it, said) {
     out.push(it.other === it.m ? `[[${it.m}]] שייך ${it.k === 2 ? 'לשתי השקיות' : `ל-[[${it.k}]] השקיות`} יחד, לא לשקית אחת`
       : `[[${it.k}]] הוא מספר השקיות. כדי למצוא שקית אחת מחלקים את [[${it.m}]] ב-[[${it.k}]]`);
   }
-  if (o.lt !== (it.op === '<')) out.push(`${side(it)}, ולכן שקית אחת שוקלת ${it.op === '<' ? 'פחות' : 'יותר'} מ-[[${it.x}]]${KG}`);
+  if (o.lt !== (it.op === '<')) out.push(`${side(it)}, ולכן המשקל של שקית אחת ${it.op === '<' ? 'קטן' : 'גדול'} מ-[[${it.x}]]`);
   return out.join('\n');
 }
 
@@ -85,5 +84,5 @@ export function msg3(it, v) {
   return `זה משקל אפשרי, אבל יש משקל שלם ${it.op === '<' ? 'גדול' : 'קטן'} ממנו שמתאים`;
 }
 export const check3 = (it, vals) => boxes([ans3(it)], vals, (i, v) => msg3(it, v), ['משקל']);
-export const solved3 = (it) => `המשקל ${big(it)} ביותר: [[${ans3(it)}]]${KG}`;
+export const solved3 = (it) => `המשקל ${big(it)} ביותר: [[${ans3(it)}]] ק"ג`;
 export const lesson = 'כשמורידים אותו דבר משתי הכפות, המאזניים נוטים לאותו צד. כך גם באי-שוויון';

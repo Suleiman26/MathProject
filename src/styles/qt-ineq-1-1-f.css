@@ -9,12 +9,14 @@
   html[data-page="inequalities"] #root .iqt-it.is-marked { outline-color: var(--a-700, #6d28d9); }
   html[data-page="inequalities"] #root .iqt-it.is-marked > svg { opacity: .3; }
   html[data-page="inequalities"] #root .iqt-line { margin: 8px 0 4px; }
-  html[data-page="inequalities"] #root .iqt-said { margin: 0 0 4px; text-align: center; font-size: 1rem; font-weight: 600; line-height: 1.7; color: var(--ok-800, #166534); }
+  /* step 1 when solved: its line looks like the solved line of step 3 */
+  html[data-page="inequalities"] #root .iqt .gk-solved { justify-content: flex-start; align-items: flex-start; font-size: 1rem; line-height: 1.7; }
+  html[data-page="inequalities"] #root .iqt .gk-solved > .gk-tick { flex: none; margin-top: 2px; }
   /* step 2: six answers, one number a row: "x < 3" on the left, "3 < x" on the right */
   html[data-page="inequalities"] #root .iqt .srn-opts.is-many { direction: ltr; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 380px; }
   html[data-page="inequalities"] #root .iqt-row { display: flex; justify-content: center; margin: 0 0 4px; }
   html[data-page="inequalities"] #root .iqt-undo { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-  html[data-page="inequalities"] #root .iqt-undo > span { font-size: 1.15rem; line-height: 1; }
+  html[data-page="inequalities"] #root .iqt-undo > svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   html[data-page="inequalities"] #root .iqt-undo:disabled { opacity: .45; }
   @media (prefers-reduced-motion: reduce) { html[data-page="inequalities"] #root :is(.iqt-it, .iqt-it > svg) { transition: none; } }
 }
