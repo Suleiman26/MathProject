@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { honestyIssues } from '../../../components/geo/geo-core.js';
 import { miniErrors } from '../../../components/geo/mini-core.js';
-import { makeDeck, SHAPES, mini, TEXT } from './which-fit.js';
+import { makeDeck, SHAPES, mini, TEXT, NUMS, diagClear } from './which-fit.js';
 import { shows, figOk, textOk, wrongTexts, different, long } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(75)); for (let i = 0; i < 1600; i++) cards.push(d()); }
@@ -40,7 +40,8 @@ test('step 2: the truth from the text and from the drawing; messages', () => {
   for (const c of uniq) {
     const n = [...c.intro.matchAll(/\[\[([\d.]+)\]\]/g)].map((m) => Number(m[1])), rect = /במלבן/.test(c.intro), d = n[n.length - 1];
     const S = rect ? n[0] * n[1] : ((n[0] + n[1]) * n[2]) / 2, F = (d * d) / 2, u = long(c.fig, 'BC') / (rect ? n[0] : n[1]);
-    assert.ok(Math.abs(area(c.fig) / u ** 2 - S) < 1e-6); for (const x of ['AC', 'BD']) assert.ok(Math.abs(long(c.fig, x) / u - d) < 1e-9);
+    assert.ok(Math.abs(area(c.fig) / u ** 2 - S) < 1e-6); assert.ok(diagClear(c.fig, c.h0), `the number of the diagonal: ${c.sig}`);
+    for (const x of ['AC', 'BD']) assert.ok(Math.abs(long(c.fig, x) / u - d) < 1e-9);
     assert.ok(F > S && crossing(c.fig) < 88); assert.deepEqual(c.check2([String(S), String(F)]).ok, [true, true]);
     assert.deepEqual(Object.values(shows(c.fig)).sort(), n.map(String).sort());
     figOk(c.fig, c.h0, rect ? {} : { heights: [[c.from, '_H', 'BC']] }); textOk(c.intro, c.done2, TEXT.lesson, TEXT.text);
@@ -52,6 +53,7 @@ test('step 2: the truth from the text and from the drawing; messages', () => {
   }
 });
 test('many cards; the answers rotate', () => {
+  for (const x of NUMS) assert.ok(cards.some((c) => c.x === x && x.m ** 2 + x.n ** 2 === x.d ** 2), JSON.stringify(x));
   cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); });
   const sets = {}; for (const c of cards) { const k = [...c.right].sort().join(); sets[k] = (sets[k] || 0) + 1 / cards.length; }
   console.log('different', different(cards), 'step 1 answers', Object.values(sets).map((x) => x.toFixed(2)).join(' ')); assert.ok(Math.max(...Object.values(sets)) < 0.3); assert.ok(different(cards) >= 120);
