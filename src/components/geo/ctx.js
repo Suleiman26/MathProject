@@ -88,7 +88,7 @@ export const wall = (s, opt = {}) => part('wall', opt, (L) => {
   const w = win ? WALL_WIN : WALL, over = win ? H + 10 : 12, end = add(b, mul(d, over)), box = [a, end, add(end, mul(n, w)), add(a, mul(n, w))];
   const k0 = (w - WINDOW[0]) / 2, k1 = k0 + WINDOW[0];
   const out = [{ id: 'wall-b', d: poly(box), cls: 'gcx-solid', segs: [] },
-    { id: 'wall', d: bricks(a, d, n, len + over, w, win ? [len, len + H, k0 - 1, k1 + 1] : null), cls: 'gcx-brick', segs: [...edges(box), [add(a, mul(n, w / 2)), add(end, mul(n, w / 2))]] },
+    { id: 'wall', d: bricks(a, d, n, len + over, w, win ? [len, len + H, k0 - 1, k1 + 1] : null), cls: 'gcx-brick', body: box, segs: [...edges(box), [add(a, mul(n, w / 2)), add(end, mul(n, w / 2))]] },
     { id: 'wall-e', d: line(b, end, box[2], box[3], a), cls: 'gcx-firm', segs: [] }];
   if (win) {                                               // the sill stands at the exact height, and reaches the ladder
     const at = (t, k) => add(add(b, mul(d, t)), mul(n, k));
@@ -136,10 +136,11 @@ export const pole = (s, opt = {}) => part('pole', opt, (L) => {
 });
 
 export const block = (s, opt = {}) => part('block', opt, (L) => {
-  const { a, b, n } = sideOf(L, s), w = opt.w || 26, p = add(b, mul(n, w)), q = add(a, mul(n, w));
+  const { a, b, n } = sideOf(L, s), w = opt.w || 18, p = add(b, mul(n, w)), q = add(a, mul(n, w));
   return [
-    { id: 'blk-b', d: poly([b, p, q, a]), cls: 'gcx-solid', segs: [] },
-    { id: 'blk', d: line(b, p, q, a), cls: 'gcx-firm', segs: [[b, p], [p, q], [q, a]] },
+    { id: 'blk-b', d: poly([b, p, q, a]), cls: 'gcx-solid', body: [b, p, q, a], segs: [] },
+    // its middle line is an obstacle too: the height's number stands beside the block, never on it
+    { id: 'blk', d: line(b, p, q, a), cls: 'gcx-firm', segs: [[b, p], [p, q], [q, a], [add(b, mul(n, w / 2)), add(a, mul(n, w / 2))]] },
   ];
 });
 
@@ -296,6 +297,7 @@ export function fit(fig, under) {
 export function ctxIssues(L, under) {
   const out = [], bodies = L.polys.map((g) => g.pts);
   for (const u of under(L)) {
+    if (u.body) for (const t of L.texts) for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) if (inside([t.x + (x * t.w) / 2, t.y + (y * t.h) / 2], u.body)) { out.push(`"${t.text}" stands on ${u.id}`); break; }
     for (const [a, b] of u.segs) {
       for (const p of [a, b]) if (p[0] < 1 || p[1] < 1 || p[0] > L.W - 1 || p[1] > L.H - 1) out.push(`${u.id} leaves the view (${P(p)})`);
       if (u.in) continue;
