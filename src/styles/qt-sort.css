@@ -70,8 +70,9 @@
   .qso .gk-bn-zone:not(.gk-bn-tray):has(.qso-art) .gk-bn-cards { margin-top: 52px; }
 
   /* a small figure on a card (batch B1): 96 × 64 at every width; the card gives it its side padding, so it fits a box of 112px */
-  .qso-cart { display: grid; place-items: center; width: 96px; height: 64px; }
+  .qso-cart { display: grid; place-items: center; width: 96px; max-width: 100%; height: 64px; }
   .qso .gk-bn-card:has(.qso-cart), .qso .is-stack .gk-bn-tray .gk-bn-card:has(.qso-cart) { justify-items: center; padding: 6px; }
+  .qso :is(.is-cols, .is-grid) .gk-bn-bins .gk-bn-card:has(.qso-cart) { padding-inline: 0; }   /* two boxes side by side at 320: 95px inside a box; the figure has its own margin */
 
   /* an order: numbered places, the two ends named */
   .qso-no { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink-2); font-size: .82rem; font-weight: 700; }

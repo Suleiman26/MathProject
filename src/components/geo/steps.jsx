@@ -4,8 +4,8 @@
    .step-label (it names every stats row) and calls onEnd('done' | 'shown') once.
      MultiStep  tick several, one "בדיקה" (tri-4-1-c, qd-6-2-c, tri-3-8-e, tri-3-10-f)
                 props: label, ask, opts [{ key, text, fig? }], right [keys], why?
-                msg(picked keys) → text (batch B1): the message of a wrong set, instead of the general line; with it, the same
-                wrong set again is not a new try (yellow note)
+                msg(picked keys) → text (batch B1): the message of a wrong set; nothing (or no msg) = the general line
+                "בדיקה" with nothing ticked and the same wrong ticks again (in any order) = a yellow note, never a try or a stats row
      SetStep    type ALL the values, in any order, one chip each (tri-2-1-c)   props: label, ask, right [numbers], unit
      FillStep   fill a figure: several values, each checked by itself, in any order (tri-3-9-a)
                 props: label, fig, h ('snug'), figLabel, parts [{ id (the figure's part), name ('∢BAM'), answer, unit, msg(v, found) → text }]
@@ -53,7 +53,7 @@ import EqBox from '@/components/eqbox/EqBox';
 import GeoFig from './GeoFig';
 import { svgPoint } from './Handle';
 import { Glued, fine, now, AGAIN_MS, bringUp } from '../../topics/statistics/more-ui';
-import { checkMulti, checkSet, readValue, eqSolved } from './steps-core';
+import { checkMulti, checkSet, readValue, eqSolved, multiText, SEEN } from './steps-core';
 
 export const STEP_TEXT = { check: 'בדיקה', show: 'הצגת התשובה', add: 'הוספה' };
 
@@ -113,7 +113,7 @@ export function Fb({ msg }) {
 }
 
 /* a yellow line: not a new try, nothing counted */
-export const SEEN = 'כבר בדקתם את התשובה הזאת';
+export { SEEN };
 export function Note({ msg }) { return <div key={msg.seq} className="feedback-warn gk-warn"><Glued text={msg.text} /></div>; }
 
 /* ── MultiStep ───────────────────────────────────────────────────────────── */
@@ -124,25 +124,22 @@ export function MultiStep({ label, ask, opts, right, why, msg: say, onEnd }) {
   const [msg, setMsg] = useState(null);
   const [status, setStatus] = useState('open');
   const seq = useRef(0);
-  const seen = useRef([]);                         // msg: the wrong sets already checked
+  const seen = useRef([]);                         // the wrong sets already checked
   const again = useRef(null);
   const setKey = picked.slice().sort().join('|');
   const { wrap, same, wrongAt, showBlocked } = useCheck(setKey, again);
   const open = status === 'open';
-  const toggle = (k) => { if (!open) return; setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k])); setBad((b) => b.filter((x) => x !== k)); if (say) setMsg(null); };
-  again.current = { is: () => !!say && open && seen.current.includes(setKey), run: () => repeated() };
-  function repeated() {
-    setBad(checkMulti(picked, right).wrong);
-    if (!msg || msg.warn) setMsg({ seq: ++seq.current, text: `${SEEN}. ${say(picked)}`, warn: true });
-  }
+  const toggle = (k) => { if (!open) return; setPicked((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k])); setBad((b) => b.filter((x) => x !== k)); setMsg((m) => (say || (m && m.warn) ? null : m)); };
+  again.current = { is: () => open && seen.current.includes(setKey), run: () => repeated() };
+  function repeated() { setBad(checkMulti(picked, right).wrong); setMsg({ seq: ++seq.current, text: `${SEEN}. ${multiText(picked, right, say)}`, warn: true }); }
   function verify() {
     if (!open || same()) return;
-    if (!picked.length) { setMsg({ seq: ++seq.current, text: 'סמנו לפחות תשובה אחת' }); return; }
-    if (say && seen.current.includes(setKey)) { repeated(); return; }
+    if (!picked.length) { setMsg({ seq: ++seq.current, text: 'סמנו לפחות תשובה אחת', warn: true }); return; }
+    if (seen.current.includes(setKey)) { repeated(); return; }
     const r = checkMulti(picked, right);
     if (r.ok) { setMsg(null); setBad([]); setStatus('done'); onEnd('done'); return; }
     wrongAt(tries); setTries((n) => n + 1); setBad(r.wrong); seen.current.push(setKey);
-    setMsg({ seq: ++seq.current, text: say ? say(picked) : r.wrong.length ? (r.wrong.length === 1 ? 'אחד הסימונים לא נכון' : 'יש סימונים לא נכונים') : 'חסר עוד סימון' });
+    setMsg({ seq: ++seq.current, text: multiText(picked, right, say) });
   }
   function show() { if (!open || showBlocked()) return; setMsg(null); setStatus('shown'); onEnd('shown'); }
   return (

@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { tapNext, tapCheck, rightSets, keyOfTap, NONE } from './geotap-core.js';
 import { miniLayout, miniErrors, MINI } from './mini-core.js';
+import { multiText } from './steps-core.js';
 import { MINI_QUADS } from './geotap-samples.js';
 import { honestyIssues } from './geo-core.js';
 
@@ -40,5 +41,14 @@ test('small figures: the widest cards of qd-6-2-f at every turn are readable at 
     const L = miniLayout(q.fig);
     assert.equal(L.texts.length, 0, q.say);
     for (const p of Object.values(L.pts)) assert.ok(p[0] >= MINI.pad - 0.1 && p[0] <= MINI.W - MINI.pad + 0.1 && p[1] >= MINI.pad - 0.1 && p[1] <= MINI.H - MINI.pad + 0.1, q.say);
+  }
+});
+test('MultiStep: its own message gets the ticked keys; nothing to say (or no msg) = the general line', () => {
+  const right = ['a', 'b'];
+  assert.equal(multiText(['a', 'c'], right, (p) => `סימנתם ${p.length}`), 'סימנתם 2');
+  for (const say of [undefined, () => null, () => '']) {
+    assert.equal(multiText(['a', 'c'], right, say), 'אחד הסימונים לא נכון');
+    assert.equal(multiText(['c', 'd'], right, say), 'יש סימונים לא נכונים');
+    assert.equal(multiText(['a'], right, say), 'חסר עוד סימון');
   }
 });
