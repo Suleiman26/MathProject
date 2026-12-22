@@ -6,6 +6,8 @@
              tone: 'given' (dark) · 'own' (what the student's points give: neutral grey) · 'ok' (green) · 'bad' (a line judged wrong: red, one ✕
              on it) · 'start' (a ring) · 'was' (a place left empty) · color: the topic's own colour of a given line or curve
              arrow + step = k: the shape draws itself as the k-th move of a path (at once with reduced motion)
+     rail    the points stand on the x axis only, the y axis has no numbers · roles: the first point is the turning point of a parabola (a diamond, no
+             numbers in the points) · hollow: the student's points are drawn as rings
      value   the student's points (order = with their numbers), bad = { p, i }: the ✕ (it goes when that point moves), state: 'open' | 'ok' | 'shown'
      hands   { onTap(p), onDrag(i, p), onCheck }: the crossing nearest to the finger. A finger that moved less than 8px on a point is a tap
              on the nearest crossing; only the 44px circles of the points stop the page from scrolling.
@@ -23,6 +25,7 @@ const LOOK = {
 };
 const r1 = (n) => Math.round(n * 10) / 10;
 const say = (v) => String(v).replace('-', '−');
+export const DIAMOND = (r) => `M0 ${-r}L${r} 0L0 ${r}L${-r} 0Z`;
 const now = () => performance.now();
 const TWICE = 350, SLIP = 8;                                    // a double tap; a finger that hardly moved
 
@@ -45,8 +48,8 @@ function Shape({ s, f }) {
   });
 }
 
-export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items = [], value = [], order, bad, state = 'open', hands, label, still }) {
-  const f = frame(win), L = LOOK[look], open = !!hands && state === 'open';
+export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items = [], value = [], order, bad, state = 'open', hands, label, still, rail, roles, hollow }) {
+  const f0 = frame(win), f = rail ? { ...f0, snap: (q) => [f0.snap(q)[0], 0], clamp: (q) => [f0.clamp(q)[0], 0] } : f0, L = LOOK[look], open = !!hands && state === 'open';
   const [[x0, x1], [y0, y1]] = win;
   const g = useRef(null), svg = useRef(null), grab = useRef(null), putAt = useRef(-1e9), cutAt = useRef(-1e9);
   const [last, setLast] = useState(null);                       // the point touched last (its guides show)
@@ -57,8 +60,8 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
   const shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
   const mine = placed(value);
   const drawn = [...dots.map((d) => d.at), ...mine];
-  const marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, drawn, still)).filter(Boolean);
-  const T = texts(f, { shapes, dots: drawn, named: dots.filter((d) => d.name), marks, still });
+  const marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, drawn, still, rail)).filter(Boolean);
+  const T = texts(f, { shapes, dots: drawn, named: dots.filter((d) => d.name), marks, still, rail });
 
   const wrong = (p, i) => !!bad && same(p, bad.p) && (!order || i === bad.i);
 
@@ -103,7 +106,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
   return (
     <>
       <svg
-        ref={svg} className={`qgp-svg is-${state}${open ? ' is-open' : ''}${still ? ` is-still is-${look}` : ''}`} viewBox={`0 0 ${W} ${r1(f.H)}`} direction="ltr" role={hands ? 'group' : 'img'} aria-label={label || 'מערכת צירים'}
+        ref={svg} className={`qgp-svg is-${state}${open ? ' is-open' : ''}${still ? ` is-still is-${look}` : ''}${hollow ? ' is-hollow' : ''}`} viewBox={`0 0 ${W} ${r1(f.H)}`} direction="ltr" role={hands ? 'group' : 'img'} aria-label={label || 'מערכת צירים'}
         style={{ '--qgp-bg': L.bg, '--qgp-grid': L.grid, '--qgp-axis': L.axis, '--qgp-num': L.num, '--qgp-dot': L.dot, '--qgp-given': L.given }}
       >
         <rect
@@ -134,8 +137,8 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
           {value.map((p, i) => p && (
             <g key={i} className={`qgp-mine${wrong(p, i) ? ' is-wrong' : ''}${held === i ? ' is-held' : ''}`} transform={`translate(${r1(f.X(p[0]))} ${r1(f.Y(p[1]))})`}>
               {open && !still && <circle className="qgp-halo" r="10" />}
-              <circle className="qgp-pt" r={!still && (order || wrong(p, i)) ? 8 : DOT} />
-              {wrong(p, i) ? <path className="qgp-x" d="M-3 -3l6 6M3 -3l-6 6" /> : order && <text className="qgp-k" stroke="none" y="3.7">{i + 1}</text>}
+              {roles && !i ? <path className="qgp-pt" d={DIAMOND(9)} /> : <circle className="qgp-pt" r={!still && (order || wrong(p, i)) ? 8 : DOT} />}
+              {wrong(p, i) ? <path className="qgp-x" d="M-3 -3l6 6M3 -3l-6 6" /> : order && !roles && <text className="qgp-k" stroke="none" y="3.7">{i + 1}</text>}
             </g>
           ))}
           {open && keys && <path className="qgp-cross" d="M-13 0h7M6 0h7M0 -13v7M0 6v7" transform={`translate(${r1(f.X(cross[0]))} ${r1(f.Y(cross[1]))})`} />}

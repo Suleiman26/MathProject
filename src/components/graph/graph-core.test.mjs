@@ -1,7 +1,7 @@
 /* the shared graph step: node --test src/components/graph/graph-core.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tap, drag, drop, full, placed, checkSet, checkOrder, frame, guides, texts, pieces, missing, same, inside, lineOf, lineAt, onLine, sameLine, lineFrom, markOn, need, ownOf, NOTE, W, DOT } from './graph-core.js';
+import { tap, drag, drop, full, placed, checkSet, checkOrder, frame, guides, texts, pieces, missing, same, inside, lineOf, lineAt, onLine, sameLine, lineFrom, markOn, need, ownOf, NOTE, W, DOT, paraOf, paraFrom, paraAt, samePara, noPara, badLine } from './graph-core.js';
 import { picture } from './graph-testkit.mjs';
 
 const S = { n: 3 }, O = { n: 3, order: true }, WIN = [[-5, 5], [-5, 5]];
@@ -104,4 +104,25 @@ test('still with a least unit of 26: no number is ever left out, under any two p
     }
   }
   console.log(`still: the ✕ nearer than 2px to a number in ${tight} of ${sum}`); assert.ok(tight / sum < 0.01);
+});
+test('`parabola`: whole numbers all the way, the same parabola through any of its points, notes for what is not one', () => {
+  const f = paraOf([1, 4], [3, 0]); assert.equal(f.a, -1); assert.deepEqual(paraAt(f, 0), [12, 4]); assert.ok(samePara(f, paraOf([1, 4], [0, 3])) && samePara(f, paraOf([1, 4], [-2, -5])) && !samePara(f, paraOf([1, 4], [3, 1])));
+  assert.equal(paraOf([1, 4], [1, 0]), null); assert.equal(paraOf([1, 4], [3, 4]), null); assert.equal(paraFrom([[1, 4]]), null); assert.equal(paraFrom([null, [1, 4]]), null);
+  assert.deepEqual([noPara([]), noPara([null, [1, 1]]), noPara([[1, 4]]), noPara([[1, 4], [3, 4]]), noPara([[1, 4], [1, 0]]), noPara([[1, 4], [3, 0]])], [NOTE.noTurn, NOTE.noTurn, NOTE.noOther, NOTE.level, NOTE.above, null]);
+  assert.equal(need({ parabola: true }), 2); assert.equal(ownOf({ parabola: true }, [[1, 4], [3, 0]])[0].tone, 'own'); assert.deepEqual(ownOf({ parabola: true }, [[1, 4], null]), []);
+  assert.equal(tap([[1, 4], [3, 0]], [1, 4], { n: 2, order: true }).val[0], null);          // the turning point deleted: the other point stays the second
+});
+test('kind para: its tip is on the path, both arms end at the frame, nothing outside; its ✕ is on it and off the points', () => {
+  for (let h = -5; h <= 5; h++) for (let k = -5; k <= 5; k++) for (const [x, y] of [[-4, 2], [0, -5], [3, 5], [5, 0], [h + 1, k + 1], [h - 2, k - 1]]) {
+    const s = paraOf([h, k], [x, y]); if (!s || !inside(WIN, [x, y])) continue;
+    const runs = pieces(s, WIN); assert.ok(runs.length === 1 && runs[0].some((q) => same(q, [h, k]) || Math.hypot(q[0] - h, q[1] - k) < 1e-9)); runs[0].forEach((q) => assert.ok(inside(WIN, q, -1e-9)));
+    for (const q of [runs[0][0], runs[0].at(-1)]) assert.ok(Math.min(5 - Math.abs(q[0]), 5 - Math.abs(q[1])) < 1e-6);
+    const f = frame(WIN), at = markOn(f, s, [[h, k], [x, y]], 'left'); if (at) for (const p of [[h, k], [x, y]]) assert.ok(Math.hypot(at[0] - f.X(p[0]), at[1] - f.Y(p[1])) > DOT);
+  }
+  const part = pieces({ kind: 'para', h: 0, k: -4, a: 1, from: -2, to: 2 }, WIN)[0]; assert.deepEqual([part[0], part.at(-1)], [[-2, 0], [2, 0]]); assert.equal(pieces({ kind: 'para', h: 0, k: -4, a: 1, from: 6, to: 9 }, WIN).length, 0);
+  assert.equal(pieces({ kind: 'para', h: 0, k: -7, a: 1 }, WIN).length, 2);
+});
+test('`rail`: only the x axis has numbers; `toggle`: the note names both words', () => {
+  const T = texts(frame(WIN), { still: 'left', rail: true, dots: [[2, 0]] }); assert.ok(T.nums.length === 10 && T.nums.every((n) => n.axis === 'x') && !T.hidden.length);
+  assert.equal(NOTE.way(['ישרה', 'הפוכה']), 'בחרו גם: ישרה או הפוכה'); assert.deepEqual(ownOf({ own: (p, up) => [up] }, [[1, 0]], true), [true]); assert.ok(badLine('x').bad.line);
 });

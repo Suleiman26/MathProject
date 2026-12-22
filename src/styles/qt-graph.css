@@ -70,6 +70,29 @@
   .qgp-undo:disabled { opacity: .4; cursor: default; }
   .qgp-undo:focus-visible { outline: 3px solid var(--a-300); outline-offset: -2px; }
 
+  /* `missed`: what the checked wrong drawing gives (the student's own curve: thin, dashed) · the part of a graph that answers a question: thick, with its
+     band on the x axis (as in the lesson of quadratic inequalities), green when right, red when it is the student's wrong one */
+  .qgp-shape.is-miss path { stroke: var(--bad-600); stroke-width: 2; stroke-dasharray: 6 5; opacity: .85; }
+  .qgp-shape:is(.is-part, .is-part-bad) path { stroke: var(--ok-600); stroke-width: 5; }
+  .qgp-shape.is-part-bad path { stroke: var(--bad-600); }
+  .is-hollow .qgp-pt { fill: #fff; stroke: var(--qgp-dot); stroke-width: 2.6; }
+  .qgp-svg.is-ok.is-hollow .qgp-pt { fill: #fff; stroke: var(--ok-600); }
+
+  /* `toggle`: which way the parabola opens */
+  .qgp-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: clamp(288px, 100%, 400px); margin: 0 calc((100% - clamp(288px, 100%, 400px)) / 2) 8px; }
+  .qgp-way { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; margin: 0; padding: 4px 10px; border: 2px solid var(--line-strong); border-radius: 14px; background: #fff; color: var(--ink-2); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 140ms ease, border-color 140ms ease; }
+  .qgp-way[aria-pressed="true"] { border-color: var(--a-600); background: var(--a-50); color: var(--a-800); }
+  .qgp-way:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+  .qgp-ways.is-locked .qgp-way { cursor: default; opacity: 1; }
+  .qgp-ways.is-locked .qgp-way[aria-pressed="false"] { opacity: .45; }
+  .qgp-ways.is-ok .qgp-way[aria-pressed="true"] { border-color: var(--ok-600); background: var(--ok-50, #f0fdf4); color: var(--ok-700, #15803d); }
+
+  /* `parabola`: which point is which */
+  .qgp-roles { display: inline-flex; gap: 10px; }
+  .qgp-roles > span { display: inline-flex; align-items: center; gap: 3px; }
+  .qgp-roles svg { flex: none; }
+  .qgp-roles :is(path, circle) { fill: #ea580c; }
+
   @media (prefers-reduced-motion: reduce) {
     .qgp-shape.is-move path { animation: none; stroke-dashoffset: 0; }
     .qgp-shape.is-move polygon, .qgp-dot.is-late { animation: none; opacity: 1; }
