@@ -77,4 +77,4 @@ export const stepText = () => ({
 const famLine = (f) => `כפולות של ${N(root(kernel(f[0])))}: ${f.map((n) => N(root(n))).join(', ')}`;
 /** the two families, a line each (shown in the step once it is over; too many roots for the counted banner) */
 export const families = (it) => it.fams.map(famLine);
-export const lesson = () => 'בכל משפחה השורשים הם כפולות של אותו שורש, ולכן כל זוג מאותה משפחה נותן מספר שלם.';
+export const lesson = () => 'בכל שורה השורשים הם כפולות של אותו שורש, ולכן כל שניים מאותה שורה נותנים מספר שלם.';

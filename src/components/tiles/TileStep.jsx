@@ -33,7 +33,7 @@ export default function TileStep({ it, rules, text, lead = null, aside = null, f
   const [tries, setTries] = useState(0);
   const [status, setStatus] = useState('open'); // open | done | shown
   const seq = useRef(0);
-  const lastBad = useRef(null);
+  const badSeen = useRef(new Set());            // every wrong filling of this exercise
   const checkAt = useRef(-1e9);
   const showAt = useRef(-1e9);
   const wrap = useRef(null);
@@ -70,7 +70,6 @@ export default function TileStep({ it, rules, text, lead = null, aside = null, f
     if (r.kind === 'dup' || r.kind === 'near') { say('warn', r.msg); return; }
     if (r.kind === 'new') {
       const nf = [...found, { key: r.key, ids }];
-      lastBad.current = null;
       setFound(nf);
       if (nf.length === it.need) { setMsg(null); setStatus('done'); onEnd('done'); return; } // the last way stays, green
       setAt(emptyAt(it.tiles));
@@ -78,8 +77,8 @@ export default function TileStep({ it, rules, text, lead = null, aside = null, f
       return;
     }
     setBad(true);
-    if (lastBad.current === r.key) { say('warn', r.msg); return; } // the same wrong filling: not a new try, not counted
-    lastBad.current = r.key;
+    if (badSeen.current.has(r.key)) { say('warn', r.msg); return; } // the same wrong filling: not a new try, not counted
+    badSeen.current.add(r.key);
     if (tries + 1 === 3) showAt.current = now();
     setTries((x) => x + 1);
     say('err', r.msg, pick(it, ids));
