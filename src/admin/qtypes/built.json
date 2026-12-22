@@ -5019,6 +5019,32 @@
       ],
       "level": "medium",
       "ref": "src/topics/triangles/types/Always.jsx, always.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-4-f",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › בטוח או לא בטוח?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-4-f",
+      "type": "בטוח או לא בטוח?",
+      "desc": "שישה כרטיסים, וכל אחד אומר משהו על משולש אחר (זוויות, צלעות, היקף או ציור). ממיינים: בטוח שווה שוקיים, בטוח שלא או אי אפשר לדעת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/SureOrNot.jsx, sure-or-not.js; src/components/sort/, src/components/geo/MiniFig.jsx"
+    },
+    {
+      "id": "tri-3-7-d",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › לחצו על הקטע הנכון",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-7-d",
+      "type": "לחצו על הקטע הנכון",
+      "desc": "שלושה קטעים יוצאים מקודקוד אחד של משולש. לוחצים על הגובה, על התיכון ועל חוצה הזווית לפי הסימונים, ואז במשולש אחר לפי מספרים.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/ThreeSegments.jsx, three-segments.js; src/components/geo/GeoTap.jsx"
     }
   ]
 }
