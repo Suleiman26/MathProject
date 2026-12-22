@@ -43,6 +43,7 @@ export const LF_MORE = {
     { id: 'lf-2-1-c', label: 'מצאו את הקודקוד החסר', Comp: inNw(lazyType(() => import('./MissingCorner'))) },
     { id: 'lf-2-1-b', label: 'נקודה לפי תנאי', Comp: inNw(lazyType(() => import('./ByCondition'))) },
     { id: 'lf-2-1-e', label: 'ציור בנקודות', Comp: inNw(lazyType(() => import('./PointDrawing'))) },
+    { id: 'lf-2-1-a', label: 'נקודות מטבלה', Comp: inNw(lazyType(() => import('./TablePoints'))) },
   ],
   'functions-intro': [
     { id: 'lf-3-1-b', label: 'פונקציה או לא?', Comp: lazyType(() => import('./FnOrNot')) },
@@ -62,6 +63,7 @@ export const LF_MORE = {
     { id: 'lf-6-3-g', label: 'קוראים בלי משוואה', Comp: inNw(lazyType(() => import('./ReadGraph'))) },
     { id: 'lf-6-3-a', label: 'איזו משוואה לישר?', Comp: inNw(lazyType(() => import('./GraphToEq'))) },
     { id: 'lf-6-2-e', label: 'עולה, יורד או אופקי', Comp: inNw(lazyType(() => import('./RiseFall'))) },
+    { id: 'lf-6-3-d', label: 'ישר לפי שני תנאים', Comp: inNw(lazyType(() => import('./TwoConditions'))) },
   ],
   7: [
     { id: 'lf-7-1-c', label: 'אותו ישר בתחפושת', Comp: inNw(lazyType(() => import('./SameLine'))) },
@@ -72,6 +74,7 @@ export const LF_MORE = {
   8: [
     { id: 'lf-8-1-b', label: 'מקביל דרך נקודה', Comp: inNw(lazyType(() => import('./Parallel'))) },
     { id: 'lf-8-1-e', label: 'צועדים אל הציר', Comp: inNw(lazyType(() => import('./WalkToAxis'))) },
+    { id: 'lf-8-1-d', label: 'נקודה ושיפוע', Comp: inNw(lazyType(() => import('./PinSlope'))) },
   ],
   9: [
     { id: 'lf-9-1-b', label: 'על ישר אחד?', Comp: inNw(lazyType(() => import('./Collinear'))) },

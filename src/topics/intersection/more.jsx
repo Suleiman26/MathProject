@@ -26,10 +26,12 @@ export const IX_MORE = {
     { id: 'ix-1-1-g', label: 'מתי הישרים לא נפגשים?', Comp: inNw(lazyType(() => import('./NoMeet'))) },
     { id: 'ix-1-1-b', label: 'שתי חבילות גלישה', Comp: inNw(lazyType(() => import('./TwoPlans'))) },
     { id: 'ix-1-1-c', label: 'נקודה עם שברים', Comp: inNw(lazyType(() => import('./FracPoint'))) },
+    { id: 'ix-1-1-d', label: 'מנחשים ובודקים', Comp: inNw(lazyType(() => import('./GuessCheck'))) },
   ],
   2: [
     { id: 'ix-2-1-a', label: 'כמה נקודות משותפות?', Comp: inNw(lazyType(() => import('./HowManyCommon'))) },
     { id: 'ix-2-1-c', label: 'נקודה שנעלמה', Comp: inNw(lazyType(() => import('./VanishedPoint'))) },
+    { id: 'ix-2-1-d', label: 'ישר דרך שתי נקודות', Comp: inNw(lazyType(() => import('./LineOnCurve'))) },
   ],
   3: [
     { id: 'ix-3-2-a', label: 'מי מעל מי?', Comp: lazyType(() => import('./WhoAbove')) },
