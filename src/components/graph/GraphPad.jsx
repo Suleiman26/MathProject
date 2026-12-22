@@ -3,7 +3,8 @@
    own colours (LOOK: lf = linear-function's Grid, mini = the small graphs of parabola / intersection), 288 wide = 1:1 on a 320 phone,
    always left to right. Where the numbers and letters stand: ./graph-core.js texts().
      items   given things, they never move: { kind: 'point', at, name?, tone? } · the shapes of graph-core pieces() + { tone, dash, arrow, step }
-             tone: 'given' (dark) · 'own' (what the student's points give: neutral grey) · 'ok' (green) · 'start' (a ring)
+             tone: 'given' (dark) · 'own' (what the student's points give: neutral grey) · 'ok' (green) · 'bad' (a line judged wrong: red, one ✕
+             on it) · 'start' (a ring) · 'was' (a place left empty) · color: the topic's own colour of a given line or curve
              arrow + step = k: the shape draws itself as the k-th move of a path (at once with reduced motion)
      value   the student's points (order = with their numbers), bad = { p, i }: the ✕ (it goes when that point moves), state: 'open' | 'ok' | 'shown'
      hands   { onTap(p), onDrag(i, p), onCheck }: the crossing nearest to the finger. A finger that moved less than 8px on a point is a tap
@@ -13,7 +14,7 @@
 import React, { useRef, useState } from 'react';
 import '@/styles/qt-graph.css';
 import { useDrag, svgPoint } from '../geo/Handle';
-import { W, DOT, frame, texts, guides, pieces, same, placed } from './graph-core';
+import { W, DOT, frame, texts, guides, pieces, same, placed, markOn } from './graph-core';
 
 const LOOK = {
   lf: { bg: '#f0fdfa', grid: '#d5dde7', axis: '#134e4a', num: '#475569', dot: '#0d9488', given: '#134e4a' },
@@ -35,7 +36,7 @@ function Shape({ s, f }) {
       pts = [...r.slice(0, -1), back(tip + 7)]; head = [back(tip), back(tip + 9, 5), back(tip + 9, -5)];
     }
     return (
-      <g key={i} className={cls} style={s.step !== undefined ? { '--qgp-k': s.step } : undefined}>
+      <g key={i} className={cls} style={s.step !== undefined ? { '--qgp-k': s.step } : s.color ? { '--qgp-given': s.color } : undefined}>
         <path d={pts.map((p, k) => `${k ? 'L' : 'M'}${r1(p[0])} ${r1(p[1])}`).join('')} pathLength={s.step !== undefined ? 1 : undefined} />
         {head && <polygon points={head.map((p) => p.map(r1).join(',')).join(' ')} />}
       </g>
@@ -54,7 +55,9 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
   const [keys, setKeys] = useState(false);
   const shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
   const mine = placed(value);
-  const T = texts(f, { shapes, dots: [...dots.map((d) => d.at), ...mine], named: dots.filter((d) => d.name) });
+  const drawn = [...dots.map((d) => d.at), ...mine];
+  const marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, drawn)).filter(Boolean);
+  const T = texts(f, { shapes, dots: drawn, named: dots.filter((d) => d.name), marks });
 
   const wrong = (p, i) => !!bad && same(p, bad.p) && (!order || i === bad.i);
 
@@ -124,6 +127,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
           {T.nums.map((n) => <text key={n.axis + n.v} className="qgp-num" x={r1(n.x)} y={r1(n.y)}>{say(n.v)}</text>)}
           {ring && <circle className="qgp-hover" cx={f.X(ring[0])} cy={f.Y(ring[1])} r="7" />}
           {dots.map((d) => <circle key={d.at.join()} className={`qgp-dot is-${d.tone || 'given'}`} cx={f.X(d.at[0])} cy={f.Y(d.at[1])} r={DOT} />)}
+          {marks.map((q) => <g key={q.join()} className="qgp-mark" transform={`translate(${r1(q[0])} ${r1(q[1])})`}><circle r="7.5" /><path className="qgp-x" d="M-3 -3l6 6M3 -3l-6 6" /></g>)}
           {T.letters.map((l) => <text key={l.name} className="qgp-letter" x={r1(l.x)} y={r1(l.y)}>{l.name}</text>)}
           {value.map((p, i) => p && (
             <g key={i} className={`qgp-mine${wrong(p, i) ? ' is-wrong' : ''}${held === i ? ' is-held' : ''}`} transform={`translate(${r1(f.X(p[0]))} ${r1(f.Y(p[1]))})`}>

@@ -1,7 +1,7 @@
 /* the shared graph step: node --test src/components/graph/graph-core.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tap, drag, drop, full, placed, checkSet, checkOrder, frame, guides, texts, pieces, missing, same, inside, NOTE, W } from './graph-core.js';
+import { tap, drag, drop, full, placed, checkSet, checkOrder, frame, guides, texts, pieces, missing, same, inside, lineOf, lineAt, onLine, sameLine, lineFrom, markOn, need, ownOf, NOTE, W, DOT } from './graph-core.js';
 import { picture } from './graph-testkit.mjs';
 
 const S = { n: 3 }, O = { n: 3, order: true }, WIN = [[-5, 5], [-5, 5]];
@@ -61,4 +61,20 @@ test('a line through any two points, any scribble of the student: no number vani
     if (n === 2) { const [run] = pieces(s, win); assert.equal(run.length, 2); for (const q of run) { assert.ok(inside(win, q, -1e-9)); assert.ok(q[0] === x0 || q[0] === x1 || Math.abs(q[1] - y0) < 1e-9 || Math.abs(q[1] - y1) < 1e-9); } }
   }
   console.log('numbers across a line in', over, 'of', all, 'random drawings'); assert.ok(over / all < 0.01);
+});
+test('line mode: a line from two points, kept in whole numbers', () => {
+  const l = lineOf([3, 4], [0, -2]); assert.deepEqual([l.m, l.b, l.dy, l.dx], [2, -2, 6, 3]); assert.deepEqual(lineAt(l, 1), [0, 3]);
+  assert.ok(onLine(l, [1, 0]) && !onLine(l, [1, 1])); assert.ok(sameLine(l, lineOf([2, 2], [1, 0]))); assert.ok(!sameLine(l, lineOf([2, 3], [1, 1])));
+  const u = lineOf([2, 5], [2, -1]); assert.equal(u.kind, 'up'); assert.equal(lineAt(u, 2), null); assert.ok(sameLine(u, lineOf([2, 0], [2, 1])) && !sameLine(u, lineOf([3, 0], [3, 1])) && !sameLine(u, l)); assert.ok(onLine(u, [2, 9]) && !onLine(u, [1, 9]));
+  assert.equal(lineFrom([[1, 1]]), null); assert.equal(lineFrom([[1, 1], [2, 2]]).m, 1); assert.equal(lineFrom([[2, 2]], [1, 1]).m, 1); assert.equal(lineFrom([], [1, 1]), null);
+  assert.deepEqual([need({}), need({ n: 3 }), need({ line: true }), need({ line: true, pin: [1, 1] })], [1, 3, 2, 1]);
+  assert.equal(ownOf({}, [[1, 1], [2, 2]]).length, 0); assert.equal(ownOf({ line: true }, [[1, 1]]).length, 0); assert.equal(ownOf({ line: true }, [[1, 1], [2, 2]])[0].tone, 'own');
+});
+test('the ✕ of a wrong line: on the line, inside the picture, clear of the points; every number still stands', () => {
+  const f = frame(WIN), all = []; for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) all.push([x, y]);
+  for (let i = 0; i < all.length; i += 2) for (let k = i + 1; k < all.length; k += 3) {
+    const v = [all[i], all[k]], l = lineOf(...v), q = markOn(f, l, v); assert.ok(q, String(v));
+    for (const p of v) assert.ok(Math.hypot(q[0] - f.X(p[0]), q[1] - f.Y(p[1])) > 2 * DOT + 3, `${v}`);
+    picture(WIN, [{ ...l, tone: 'bad' }], v, String(v), true);
+  }
 });
