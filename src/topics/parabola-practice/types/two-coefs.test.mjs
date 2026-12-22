@@ -57,4 +57,6 @@ test('step 2 and the shortcuts', () => {
   console.log('pp-1-1-d step 1', pc(one), 'step 2', pc(hit)); for (const [k, v] of Object.entries({ ...one, ...hit })) if (k !== '|p| > 1') assert.ok(v / N < 0.5, k);
   assert.equal(solved1(FIRST[0]), '[[a + 3 = 1]], ולכן [[a = -2]] והנוסחה היא [[y = -2x^2 + 3]]'); assert.equal(solved2(FIRST[0]), '[[4^2 = 16]], ולכן [[-2 * 16 + 3 = -29]]');
   assert.equal(check1(FIRST[0], { a: 2, c: 3 }).msg, 'עם [[a = 2]] ועם [[c = 3]] הגובה ב-[[x = 1]] הוא [[5]], ולא [[1]]'); assert.match(msg2(FIRST[0], -13), /16\]\], ולא \[\[8/);
+  assert.match(msg2(FIRST[0], 67), /כופלים במספר \[\[-2\]\]$/); assert.match(msg2({ ...FIRST[0], a: 2, Y: 35 }, 67), /כופלים ב-\[\[2\]\]$/);
+  for (const it of cards) for (const v of [2 * it.a * it.X + it.c, it.a * it.X ** 2, (it.a * it.X) ** 2 + it.c, -it.Y, 0.5]) assert.doesNotMatch(msg2(it, v), /-[א-ת]/);
 });

@@ -48,7 +48,7 @@ const coef = (a) => (Math.abs(a) === 0.5 ? `${a < 0 ? '-' : ''}{1|2}` : num(a));
 const fmtA = (a) => (Math.abs(a) === 0.5 ? `${a < 0 ? '−' : ''}½` : String(a).replace('-', '−'));
 
 /* step 1 */
-export const ask1 = (it) => `הפרבולה [[y = ax^2 + c]] עוברת דרך [[${pt(0, it.c)}]] ודרך [[${pt(it.p, it.q)}]], אבל היא לא מצוירת. חשבו את [[a]] ואת [[c]], ואז הזיזו`;
+export const ask1 = (it) => `הפרבולה [[y = ax^2 + c]] עוברת דרך [[${pt(0, it.c)}]] ודרך [[${pt(it.p, it.q)}]], אבל היא לא מצוירת. חשבו את [[a]] ואת [[c]], הזיזו ובדקו: הפרבולה שלכם תצויר אחרי הבדיקה`;
 export const sliders = (it) => [
   { key: 'a', label: TEXT.a, stops: AS, start: it.start.a, fmt: fmtA },
   { key: 'c', label: TEXT.c, min: -CMAX, max: CMAX, start: it.start.c },
@@ -80,7 +80,7 @@ export function msg2(it, v) {
   const S = it.X * it.X, aS = it.a * S;
   if (same(v, it.a * 2 * it.X + it.c)) return `[[${sq(it.X)}]] הוא [[${S}]], ולא [[${2 * it.X}]]`;
   if (same(v, aS)) return `[[${num(aS)}]] הוא רק [[${fq(it.a, 0, 0)}]] ב-[[x = ${it.X}]], ויש בנוסחה גם מספר חופשי`;
-  if (same(v, (it.a * it.X) ** 2 + it.c)) return `קודם מחשבים את [[${sq(it.X)}]], ורק אחר כך כופלים ב-${it.a < 0 ? 'מספר ' : ''}[[${coef(it.a)}]]`;
+  if (same(v, (it.a * it.X) ** 2 + it.c)) return `קודם מחשבים את [[${sq(it.X)}]], ורק אחר כך כופלים ${it.a < 0 ? 'במספר ' : 'ב-'}[[${coef(it.a)}]]`;
   if (same(v, -aS + it.c)) return `[[${sq(it.X)}]] הוא [[${S}]], והמקדם [[a]] הוא [[${coef(it.a)}]]: בדקו את הסימן`;
   return `קודם [[${sq(it.X)} = ${S}]], אחר כך כופלים במקדם [[a]], ובסוף מוסיפים את [[c]]`;
 }
