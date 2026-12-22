@@ -16,7 +16,7 @@ const twin = (base) => (it) => {
       if (/על הציר עצמו/.test(m)) return q[0] === h;
       if (/באותו צד/.test(m)) return (q[0] - h) * (b.at[0] - h) > 0;
       if (/באותו גובה/.test(m)) return q[1] !== b.at[1] && m.includes(`בגובה [[${q[1]}]]`) && m.includes(`בגובה [[${b.at[1]}]]`);
-      const [u, v] = units(m), [g, mine] = pts(m); return g.join() === b.at.join() && mine.join() === q.join() && g[1] === q[1] && u === Math.abs(g[0] - h) && v === Math.abs(q[0] - h) && u !== v;
+      const [v, u] = units(m), [mine, g] = pts(m); return g.join() === b.at.join() && mine.join() === q.join() && g[1] === q[1] && u === Math.abs(g[0] - h) && v === Math.abs(q[0] - h) && u !== v;
     },
   };
 };

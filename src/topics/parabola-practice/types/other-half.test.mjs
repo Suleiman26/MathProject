@@ -19,7 +19,7 @@ test('the three twins over the axis in the text, in any order; every message tru
           if (/על הציר עצמו/.test(m)) return q[0] === h;
           if (/באותו צד/.test(m)) return (q[0] - h) * (base[0][0] - h) > 0;
           if (/אין נקודה נתונה/.test(m)) return !base.some((b) => b[1] === q[1]) && m.includes(`בגובה [[${q[1]}]]`);
-          const [g, mine] = pts(m), [a, b] = units(m); return base.some((x) => x.join() === g.join()) && mine.join() === q.join() && g[1] === q[1] && a === Math.abs(g[0] - h) && b === Math.abs(q[0] - h) && a !== b;
+          const [mine, g] = pts(m), [b, a] = units(m); return base.some((x) => x.join() === g.join()) && mine.join() === q.join() && g[1] === q[1] && a === Math.abs(g[0] - h) && b === Math.abs(q[0] - h) && a !== b;
         },
       };
     },

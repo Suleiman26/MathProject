@@ -8,7 +8,7 @@ test('windows: 0 and every point inside by 1, the middle is never the axis', () 
   for (const h of [-3, -2, -1, 1, 2, 3]) { const [a, b] = xWindow(h, [2 * h]); assert.equal(b - a, 10); assert.notEqual((a + b) / 2, h); assert.ok(a <= Math.min(0, 2 * h) - 1 && b >= Math.max(0, 2 * h) + 1); }
 });
 test('messages: the plan\'s own examples', () => {
-  assert.equal(twinMsg([[2, -3]], 1, [-2, -3]), 'מ-[[(2, -3)]] עד הציר יש יחידה אחת, ומ-[[(-2, -3)]] עד הציר יש [[3]] יחידות');
+  assert.equal(twinMsg([[2, -3]], 1, [-2, -3]), '[[(-2, -3)]] במרחק [[3]] יחידות מהציר, ו-[[(2, -3)]] במרחק יחידה אחת');
   assert.match(twinMsg([[2, -3]], 1, [1, -3]), /על הציר עצמו/); assert.match(twinMsg([[2, -3]], 1, [5, -3]), /באותו צד/); assert.match(twinMsg([[2, -3]], 1, [0, 2]), /באותו גובה/);
   assert.match(cutMsg({ b: -4 }, [3, 0]), /ה-\[\[y\]\] הוא \[\[0\]\]/); assert.match(cutMsg({ b: -4 }, [0, -4]), /המקדם של/);
 });

@@ -32,7 +32,7 @@ export const makeDeck = (r = Math.random) => withFixed(r, deckOf(make, r, 'g'), 
 /* step 1 */
 export function msg1(it, p) {
   const at = `[[${xy(p)}]]`;
-  if (!eq(para(it)(p[0]), p[1])) return `${at} לא נמצאת על הפרבולה, והקודקוד הוא נקודה שלה`;
+  if (!eq(para(it)(p[0]), p[1])) return `${at} לא נמצאת על הפרבולה, והקודקוד נמצא עליה`;
   return `הפרבולה ממשיכה ${it.up ? 'לרדת' : 'לעלות'} גם ${p[0] < it.h ? 'מימין' : 'משמאל'} ל-${at}`;
 }
 export const step1 = (it) => ({

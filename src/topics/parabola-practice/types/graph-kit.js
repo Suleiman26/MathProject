@@ -39,7 +39,7 @@ export function twinMsg(bases, h, p) {
   if (Math.sign(p[0] - h) === Math.sign(bases[0][0] - h)) return `${at(p)} באותו צד של הציר כמו ${bases.length > 1 ? 'הנקודות הנתונות' : at(bases[0])}, והתאומה בצד השני`;
   const g = bases.find((b) => b[1] === p[1]);
   if (!g) return bases.length > 1 ? `תאומות נמצאות באותו גובה, ואין נקודה נתונה בגובה [[${p[1]}]]` : `תאומות נמצאות באותו גובה, אבל ${at(p)} בגובה [[${p[1]}]] ו-${at(bases[0])} בגובה [[${bases[0][1]}]]`;
-  return `מ-${at(g)} עד הציר יש ${dist(Math.abs(g[0] - h))}, ומ-${at(p)} עד הציר יש ${dist(Math.abs(p[0] - h))}`;
+  return `${at(p)} במרחק ${dist(Math.abs(p[0] - h))} מהציר, ו-${at(g)} במרחק ${dist(Math.abs(g[0] - h))}`;
 }
 /** p is not (0, c), the cut of y = ax² + bx + c with the y axis */
 export function cutMsg({ b }, p) {
