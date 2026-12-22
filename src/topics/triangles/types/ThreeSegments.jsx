@@ -11,7 +11,7 @@ import { TEXT, PAD, makeDeck, marksOn } from './three-segments';
 const xy = ([p, q]) => ({ x1: p[0], y1: p[1], x2: q[0], y2: q[1] });
 const Marks = ({ m }) => (
   <g className="tb1-marks" aria-hidden="true">
-    {m.caps.map((c, i) => <line key={`c${i}`} {...xy(c)} />)}
+    {m.halves.map((c, i) => <line key={`h${i}`} {...xy(c)} />)}
     {m.arcs.map((a, i) => <React.Fragment key={`a${i}`}><path d={a.d} /><line {...xy(a.tick)} /></React.Fragment>)}
   </g>
 );

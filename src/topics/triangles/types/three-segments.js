@@ -11,7 +11,7 @@ export const NAMES = { alt: 'גובה', med: 'תיכון', bis: 'חוצה זוו
 export const THE = { alt: 'הגובה', med: 'התיכון', bis: 'חוצה הזווית' };
 export const TEXT = {
   title: 'לחצו על הקטע הנכון',
-  lesson: 'כשצלעות המשולש שונות זו מזו, הגובה, התיכון וחוצה הזווית מאותו קודקוד הם שלושה קטעים שונים',
+  lesson: 'במשולש שונה צלעות הגובה, התיכון וחוצה הזווית מאותו קודקוד הם שלושה קטעים שונים',
   hint: 'לחצו על קטע בציור, ואחר כך על "בדיקה"',
   empty: 'קודם לחצו על אחד משלושת הקטעים בציור',
 };
@@ -24,6 +24,7 @@ const RAD = Math.PI / 180;
 export const FEET_PX = 30;
 export const PAD = 18;
 const OFF = 0.15;                  // the two equal halves of the side are marked on a line this far outside it, in sides (≈ 36 px)
+const HALF_GAP = 4;               // px off each end of a half: a clear gap under the median's foot
 const ARC_R = 56;                  // the two equal arcs of the bisector
 
 /** the triangle with whole angles B, C (side BC = 1, flat), then turned: { V, B, C, alt, bis, med } */
@@ -51,10 +52,10 @@ export function figOf(tri, letters, marks) {
   };
   return { fig, at };
 }
-/** what the kit has no mark for, in screen px from the finished layout: the ends of the two halves, two equal arcs with a tick each */
+/** what the kit has no mark for, in screen px from the finished layout: the two halves as two separate lines (one line with caps
+    and ticks read as a ruler of four parts; the kit's own line is hidden, its ticks stay), two equal arcs with a tick each */
 export function marksOn(L, { letters, at, tri }) {
-  const S = L.pts, d = unit(sub(S._v, S._u)), n = [-d[1], d[0]];
-  const cap = (p) => [sub(p, mul(n, 5)), add(p, mul(n, 5))];
+  const S = L.pts, d = mul(unit(sub(S._v, S._u)), HALF_GAP);
   const [v, b, c] = letters, A = S[v], a1 = unit(sub(S[b], A)), a2 = unit(sub(S[c], A)), mid = unit(sub(S[at.bis], A));
   const ray = (t) => [Math.cos(t), Math.sin(t)];
   const f = tickAt(tri);
@@ -65,7 +66,7 @@ export function marksOn(L, { letters, at, tri }) {
     const g = Math.sign(y - x) * (2.5 / ARC_R), h = ray(x + (y - x) * f[i]);
     return { d: arcPath(A, ray(x + g), ray(y - g), ARC_R), tick: [add(A, mul(h, ARC_R - 4)), add(A, mul(h, ARC_R + 4))] };
   });
-  return { caps: [cap(S._u), cap(S._m), cap(S._v)], arcs };
+  return { halves: [[S._u, S._m], [S._m, S._v]].map(([p, q]) => [add(p, d), sub(q, d)]), arcs };
 }
 /** px between neighbours along the side: B, the three feet, C */
 export function gaps(L, letters) {
