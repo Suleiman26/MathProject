@@ -34,4 +34,4 @@ const view = (it, st) => {
     ],
   };
 };
-export default function GridDistance() { return <StepRun makeDeck={makeDeck} view={view} cls="pst pst-park pyy pyy-two" />; }
+export default function GridDistance() { return <StepRun makeDeck={makeDeck} view={view} cls="pst pst-park pyy pyy-long pyy-two" />; }

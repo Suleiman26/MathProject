@@ -42,4 +42,4 @@ const view = (it, st) => ({
     { kind: 'choice', label: TEXT.labels[1], ask: TEXT.ask, opts: [{ key: 'yes', text: 'כן' }, { key: 'no', text: 'לא' }], right: it.right, why: it.why, wrong: it.why },
   ],
 });
-export default function IsRight() { return <StepRun makeDeck={makeDeck} view={view} cls="pst pst-park pyy pyy-two pyy-right" />; }
+export default function IsRight() { return <StepRun makeDeck={makeDeck} view={view} cls="pst pst-park pyy pyy-long pyy-two pyy-right" />; }

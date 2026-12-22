@@ -46,7 +46,7 @@ export function makeCard(r, kind, key) {
   const why = yes ? `שני המספרים שווים, [[${S}]], ולכן המשולש ${RIGHT}` : `[[${S}]] לא שווה ל-[[${C}]], ולכן המשולש לא ${RIGHT}. הזווית הגדולה שלו היא [[${deg}°]] בערך`;
   return {
     key, kind, s, order, S, C, deg, fig, h: snugH(fig), answers: [S, C], right: yes ? 'yes' : 'no', why, sig: `${kind}${s}`,
-    text: `אורכי הצלעות של משולש הם [[${order[0]}]] ${CM}, [[${order[1]}]] ${CM} ו-[[${order[2]}]] ${CM}. האם המשולש ${RIGHT}?`,
+    text: `אורכי הצלעות של משולש הם [[${order[0]}]]\u00A0${CM}, [[${order[1]}]]\u00A0${CM} ו-[[${order[2]}]]\u00A0${CM}. האם המשולש ${RIGHT}?`,
     sticksLabel: `שלוש צלעות, האורכים ${order.join(', ')}`,
     figLabel: `המשולש בקנה מידה: ${yes ? 'יש בו זווית ישרה' : `הזווית הגדולה בו היא ${deg} מעלות בערך, אין בו זווית ישרה`}`,
     solved: [`${a}^2 + ${b}^2 = ${S}`, `${c}^2 = ${C}`],

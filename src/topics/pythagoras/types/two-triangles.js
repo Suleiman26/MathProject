@@ -77,7 +77,7 @@ export function makeCard(r, id, key) {
     text: `הצלע [[${shared}]] משותפת לשני משולשים ${RIGHT.replace('ישר', 'ישרי')}. מה האורך של [[${asked}]] (בס"מ)?`,
     figLabel: `המשולשים ${one} ו-${two}, צלע משותפת ${shared}. ${known.map((n) => `${n} שווה ${len[n]}`).join(', ')}`,
     tapMsg: `במשולש [[${two}]] ידועה רק צלע אחת. במשפט פיתגורס צריך לדעת שתיים`,
-    tapOk: `במשולש [[${one}]] ידועות שתי צלעות`,
+    tapOk: `מתחילים במשולש [[${one}]]`,
     solved: back ? [[`${e}^2 - ${d}^2 = ${c * c}`, `√${c * c} = ${c}`], [`${c}^2 - ${a}^2 = ${b * b}`, `√${b * b} = ${b}`]] : [[`${a}^2 + ${b}^2 = ${c * c}`, `√${c * c} = ${c}`], hyp ? [`${c}^2 + ${d}^2 = ${e * e}`, `√${e * e} = ${e}`] : [`${e}^2 - ${c}^2 = ${d * d}`, `√${d * d} = ${d}`]],
   };
 }
@@ -106,7 +106,7 @@ export function wrongMsg(it, k, v) {
   if (same(v, g - c)) return SAY.minus;
   if (first) return `במשולש [[${it.two}]] הניצב הידוע הוא הצלע המשותפת, [[${it.shared}]]`;
   if (v >= g) return `[[${g}]] הוא היתר, ולכן הוא ארוך מהצלע המבוקשת`;
-  return 'הצלע המבוקשת היא ניצב: הריבוע שלה שווה לריבוע היתר פחות ריבוע הניצב הידוע';
+  return 'חסר ניצב: מחסרים מריבוע היתר את ריבוע הניצב הידוע';
 }
 /** the chain backwards: both times the hypotenuse is known (h) and a leg (n), and the other leg is asked */
 function wrongBack(it, k, v, [a, c, d, e]) {
@@ -117,7 +117,7 @@ function wrongBack(it, k, v, [a, c, d, e]) {
   if (same(v, h - n)) return SAY.minus;
   if (k && [d, e].some((x) => roughly(v, Math.sqrt(Math.abs(x * x - a * a))))) return `במשולש [[${it.two}]] היתר הוא הצלע המשותפת, [[${it.shared}]]`;
   if (v >= h) return `[[${h}]] הוא היתר, ולכן הוא ארוך מהצלע ${k ? 'המבוקשת' : 'המשותפת'}`;
-  return `הצלע ${k ? 'המבוקשת' : 'המשותפת'} היא ניצב: הריבוע שלה שווה לריבוע היתר פחות ריבוע הניצב הידוע`;
+  return 'חסר ניצב: מחסרים מריבוע היתר את ריבוע הניצב הידוע';
 }
 export const check = (it, k, vals) => onceCheck(it, `s${k}`, vals, (x) => checkBoxes([it.answers[k]], x, (i, v) => wrongMsg(it, k, v), [TEXT.row]));
 /** what the drawing shows from step 1 on: st = the states of the three steps */
@@ -127,6 +127,8 @@ export const light = (it, st) => {
 };
 /** the places of the two "?" while the drawing is only tapped: exactly where the numbers will stand */
 export const askSpots = (it) => layout(it.fig, { H: it.h }).texts.filter((t) => t.for === it.sharedId || t.for === it.askedId).map((t) => ({ id: t.for, x: t.x, y: t.y }));
+/** the tapped step, for geoTap (TwoTriangles.jsx) and for tapOk (the test) */
+export const tapStep = (it) => ({ label: TEXT.labels[0], ask: TEXT.ask, fig: it.open, h: it.h, figLabel: it.figLabel, targets: it.targets, right: 'one', msg: it.tapMsg, solved: it.tapOk, hint: TEXT.hint, empty: TEXT.empty });
 export function makeDeck(r = Math.random) {
   const next = bag(r, KINDS, KINDS.map((k) => (k.endsWith('bck') ? 2 : 1))); let last = '';
   const draw = () => { let k = next(); for (let t = 0; t < 9 && parseInt(k, 10) === parseInt(last, 10); t++) k = next(); last = k; return k; };   // never the same chain twice in a row

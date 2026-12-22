@@ -31,8 +31,17 @@
   @media (max-width: 359.98px) {
     html[data-page="pythagoras"] #root .pyy-two .stn-ask:has(.stn-row + .stn-row) { grid-template-columns: minmax(0, 1fr); }
   }
+  /* long titles: "פתרתם תרגיל אחד" comes beside them after the first win, and nothing below may move */
+  @media (max-width: 419.98px) { html[data-page="pythagoras"] #root .pyy-long .srn-tag { font-size: 1rem; line-height: 1.3; } html[data-page="pythagoras"] #root .pyy-long .srn-count { flex: none; } }
+  @media (max-width: 374.98px) { html[data-page="pythagoras"] #root .pyy-long .srn-tag { font-size: .95rem; } html[data-page="pythagoras"] #root .pyy-long .srn-top { min-height: 46px; } }
+  @media (max-width: 419.98px) { html[data-page="pythagoras"] #root .pyy-right .srn-tag { font-size: .93rem; } }
   /* yes / no: two short answers beside each other */
   html[data-page="pythagoras"] #root .pyy-right .srn-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* the tapped step, finished: its name and its result */
   html[data-page="pythagoras"] #root .pyy .gk-step:is(.done, .gk-was-shown) .gk-ask { display: none; }
+  @media (max-width: 639.98px) {   /* one short row, so the drawing stays on the screen with the box and the keypad */
+    html[data-page="pythagoras"] #root .pyy .gk-step:is(.done, .gk-was-shown) { padding-block: 8px; }
+    html[data-page="pythagoras"] #root .pyy .gk-step:is(.done, .gk-was-shown) .gk-step-label { display: none; }
+    html[data-page="pythagoras"] #root .pyy .gk-step:is(.done, .gk-was-shown) .gk-solved { margin: 0; font-size: 1rem; }
+  }
 }

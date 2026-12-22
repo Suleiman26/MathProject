@@ -8,14 +8,14 @@ import { layout } from '../../../components/geo/geo-core.js';
 import { CM, D2, SAY, onceMsgs, roughly, squareOf } from './y1-kit.js';
 
 export const TEXT = {
-  title: 'מרחק על רשת משבצות', labels: ['1. סופרים משבצות', '2. המרחק'], row2: 'המרחק',
+  title: 'מרחק על רשת משבצות', labels: ['1. סופרים', '2. המרחק'], row2: 'המרחק',
   text: `כל משבצת היא ${CM} על ${CM}. מה המרחק בין [[A]] ל-[[B]]? אם צריך, עגלו לשתי ספרות אחרי הנקודה`,
   lesson: 'המשבצות לצד ולמעלה הן הניצבים, והמרחק בין הנקודות הוא היתר',
 };
-/* the paper: 12 × 8 squares of 22px on a 288 × 200 stage, the same on every card */
-export const COLS = 12, ROWS = 8, H = 200, PAD = [12, 12];
+/* the paper: 12 × 7 squares of 22px on a 288 × 168 stage, the same on every card (low: the keypad is open while they count) */
+export const COLS = 12, ROWS = 7, H = 168, PAD = [12, 7];
 export const LEG_X = 's:A_C', LEG_Y = 's:B_C', DIST = 's:AB';
-export const WHOLE = [[3, 4], [4, 3], [6, 8], [8, 6], [12, 5]];
+export const WHOLE = [[3, 4], [4, 3], [8, 6], [12, 5]];
 export const LONG = (() => { const o = []; for (let x = 2; x <= 9; x++) for (let y = 2; y <= ROWS; y++) if (!Number.isInteger(Math.hypot(x, y))) o.push([x, y]); return o; })();
 export const KINDS = ['whole', 'long'];
 
@@ -27,7 +27,7 @@ export function gridFig({ dx, dy, sx, sy, at: [x, y] }) {
   return {
     points: { A, B, _C: [B[0], A[1]], _a, _b }, hide: ['A', 'B', '_C', '_a', '_b'], frame: [[0, 0], [COLS, ROWS]], handles: ['_a', '_b'],
     polys: [{ id: 't', pts: ['A', '_C', 'B'] }], angles: [{ v: '_C', a: 'A', b: 'B', right: true }],
-    sides: [{ a: 'A', b: '_C', value: String(dx) }, { a: '_C', b: 'B', value: String(dy) }, { a: 'A', b: 'B', value: String(D2(Math.hypot(dx, dy))) }],
+    sides: [{ a: 'A', b: '_C', value: String(dx) }, { a: '_C', b: 'B', value: String(dy) }, { a: 'A', b: 'B', value: Number.isInteger(Math.hypot(dx, dy)) ? String(Math.hypot(dx, dy)) : Math.hypot(dx, dy).toFixed(2) }],
   };
 }
 /** the squared paper as a layer under the figure. Its lines stop around every text that shows now, so no letter or number stands on a line */
@@ -59,14 +59,14 @@ export function makeCard(r, kind, key) {
     key, kind, ...v, fig, side, high, d, sq, whole, before: paper(fig, false), under: paper(fig, true),
     answers: [dx, dy], rows1: [`משבצות ${side}`, `משבצות ${high}`], text: TEXT.text, sig: `${dx}-${dy}`,
     figLabels: ['רשת משבצות, ועליה הנקודות A ו-B', `משולש ${'ישר-זווית'} על הרשת: ${dx} משבצות ${side} ו-${dy} משבצות ${high}, המרחק AB הוא היתר`],
-    solved1: `[[${dx}]] משבצות ${side} ו-[[${dy}]] משבצות ${high}`,
+    solved1: `[[${dx}]] ${side} ו-[[${dy}]] ${high}`,
     solved2: [`${dx}^2 + ${dy}^2 = ${sq}`, `√${sq} ${whole ? '=' : '≈'} ${whole ? d : d.toFixed(2)}`],
   };
 }
 export function wrongCount(it, i, v) {
   const want = it.answers[i];
   if (v <= 0) return 'מספר המשבצות גדול מ-[[0]]';
-  if (Math.abs(v - want) === 1) return 'סופרים את המשבצות שבין הנקודות, לא את הקווים';
+  if (Math.abs(v - want) === 1) return 'סופרים את המשבצות, לא את הקווים';
   return i ? `סופרים משבצות ${it.high}, מהגובה של [[A]] עד הגובה של [[B]]` : `מתחילים ב-[[A]] וסופרים משבצות ${it.side}, עד שנמצאים בדיוק ${it.sy > 0 ? 'מתחת ל-' : 'מעל '}[[B]]`;
 }
 export const check1 = (it, vals) => onceCheck(it, 'count', vals, (x) => {
