@@ -1,0 +1,39 @@
+/* The quadrilaterals trapezoid and formula types (qtypes batch Q3: qd-5-5-c, 5-2-c, 5-8-c, 5-2-b, 6-2-c). Prefix qdt-. On top of qt-qd-kit.css
+   and qt-qd-measures.css. */
+@layer page {
+  /* a title that takes two lines beside the count: its row is that high from the start, so nothing moves when an exercise is solved */
+  @media (max-width: 479.98px) { html[data-page="quadrilaterals"] #root .qdk.qdt-long .srn-top { min-height: 52px; } }
+
+  /* a fraction in a formula: numerator over denominator (the kit has no style for it) */
+  html[data-page="quadrilaterals"] #root .qdk .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .92em; line-height: 1.25; margin: 0 .14em; }
+  html[data-page="quadrilaterals"] #root .qdk .nw-fr > span { padding: 0 .3em; align-self: stretch; text-align: center; }
+  html[data-page="quadrilaterals"] #root .qdk .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+  html[data-page="quadrilaterals"] #root .qdk .nw-fr > span:last-child { padding-top: 1px; }
+
+  /* qd-5-2-c: the two triangles in two quiet tones, so they read as two shapes */
+  html[data-page="quadrilaterals"] #root .gk-region.is-qdt-1 { fill: var(--ink); fill-opacity: .03; }
+  html[data-page="quadrilaterals"] #root .gk-region.is-qdt-2 { fill: var(--ink); fill-opacity: .1; }
+
+  /* qd-5-8-c: the legs that come at the end */
+  html[data-page="quadrilaterals"] #root .gk-ln.is-qdt-leg { stroke: var(--a-600); stroke-width: 3; }
+
+  /* qd-5-2-b: two trapezoids; the one that is still a question is dashed */
+  html[data-page="quadrilaterals"] #root .qdt-body { fill: var(--ink); fill-opacity: .04; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+  html[data-page="quadrilaterals"] #root .qdt-two.is-ghost .qdt-body { fill: none; stroke: var(--ink-3); stroke-width: 1.8; stroke-dasharray: 6 5; }
+  html[data-page="quadrilaterals"] #root .qdt-two.is-next { opacity: .45; }
+
+  /* qd-6-2-c: the formula alone on its line; the figures in two columns, each over its name */
+  html[data-page="quadrilaterals"] #root .qdt-formula { margin: 6px 0 12px; text-align: center; font-size: 1.25rem; font-weight: 700; color: var(--ink); }
+  html[data-page="quadrilaterals"] #root .qdt-formula .nw-v { font-style: normal; }
+  html[data-page="quadrilaterals"] #root .qdt-fit .gk-opts { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  html[data-page="quadrilaterals"] #root .qdt-fit .gk-opt { grid-column: span 3; flex-wrap: wrap; align-content: center; justify-content: center; gap: 6px 8px; padding: 10px 6px 9px; }
+  html[data-page="quadrilaterals"] #root .qdt-fit .gk-opt:last-child:nth-child(odd) { grid-column: 2 / span 4; }
+  /* the figure on its own line, under it the tick box and the name */
+  html[data-page="quadrilaterals"] #root .qdt-fit .gk-opt-fig { order: -1; flex: 0 0 100%; width: 100%; }
+  html[data-page="quadrilaterals"] #root .qdt-fit .gk-opt-fig .gk-mf { margin-inline: auto; }
+  html[data-page="quadrilaterals"] #root .qdt-fit .gk-opt-t { flex: 0 1 auto; max-width: calc(100% - 32px); font-weight: 700; line-height: 1.3; }
+  @media (min-width: 640px) {
+    html[data-page="quadrilaterals"] #root .qdt-fit .gk-opts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    html[data-page="quadrilaterals"] #root .qdt-fit .gk-opt, html[data-page="quadrilaterals"] #root .qdt-fit .gk-opt:last-child:nth-child(odd) { grid-column: auto; }
+  }
+}
