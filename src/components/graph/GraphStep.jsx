@@ -1,7 +1,7 @@
 'use client';
 /* The shared graph step: the student marks points on a plane (qtypes graph plan 2026-12-21, plan-graph.md + fable-plan-graph.md).
    A StepRun "own" step on the geometry kit's FigStep (../geo/steps.jsx): question, plane and one line of help above, "בדיקה" in the card.
-     graphStep({ label, ask, look: 'lf' | 'mini' | 'ix', still: 'left' | 'right' (optional: axis numbers never move, graph-core.js stillTexts), win: [[x0, x1], [y0, y1]],
+     graphStep({ label, ask, look: 'lf' | 'mini' | 'ix' | 'dots', still: 'left' | 'right' (optional: axis numbers never move, graph-core.js stillTexts), win: [[x0, x1], [y0, y1]],
        n, order             how many points · order: the points have numbers and are checked one by one against a list
        given                printed things that never move (./GraphPad.jsx items); a given point cannot be tapped
        line: true, pin      `line` mode: the student's points give a straight line, drawn grey right across the window as soon as there are
@@ -46,7 +46,7 @@ const ptsOf = (p, v) => (p.toggle ? v.pts : v), upOf = (p, v) => (p.toggle ? v.u
 /** a whole check: → { empty, note } | { ok } | { msg, bad } */
 export function grade(p, v) {
   const pts = ptsOf(p, v), up = upOf(p, v), note = p.parabola ? noPara(pts) : missing(pts, need(p)) || (up === null ? NOTE.way(p.toggle) : null);
-  if (note) return { empty: true, note };
+  if (note) return { empty: true, note: p.look === 'dots' ? NOTE.peg : note };
   const r = p.check(pts, p.line ? lineFrom(pts, p.pin) : p.parabola ? paraFrom(pts) : up);
   return r.ok || r.empty || !r.more ? r : { ...r, msg: `${r.msg}\n${NOTE[p.clearNote || p.line ? 'moreThen' : 'more'](r.more)}` };
 }

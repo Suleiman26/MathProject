@@ -1,0 +1,20 @@
+/* "כמה פתרונות יש?" (qtypes ea-5-1-f): src/topics/equations-advanced/OneOnly.jsx. Prefix qoo-. The line of k above step 3. */
+@layer page {
+  html[data-page="equations-advanced"] #root .qoo .srn-opt { white-space: pre-line; }   /* one k on each line */
+  .qoo-line { display: block; width: 100%; max-width: 380px; height: auto; margin: 2px auto 10px; }
+  .qoo-line text { font-family: var(--font); text-anchor: middle; }
+  @media (max-width: 480px) { .qoo-line { width: calc(100% + 24px); margin-inline: -12px; } }
+  .qoo-axis { stroke: #94a3b8; stroke-width: 2; fill: none; }
+  .qoo-head { fill: #94a3b8; }
+  .qoo-two, .qoo-none { fill: none; stroke-width: 6; }
+  .qoo-two { stroke: #0d9488; }
+  .qoo-none { stroke: #cbd5e1; }
+  .qoo-line circle { fill: var(--a-600); stroke: #fff; stroke-width: 2; }
+  .qoo-line .qoo-n { font-size: 14px; font-weight: 800; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .qoo-line .qoo-one { font-size: 13.5px; font-weight: 700; fill: var(--a-700); }
+  .qoo-line .qoo-q { font-size: 18px; font-weight: 800; fill: var(--ink-3); }
+  .qoo-line .qoo-t { font-size: 13.5px; font-weight: 700; }
+  .qoo-line .qoo-t.is-two { fill: #0f766e; }
+  .qoo-line .qoo-t.is-none { fill: #475569; }
+  .qoo-line .qoo-k { font: italic 700 15px 'Times New Roman', Georgia, serif; fill: var(--ink-2); }
+}

@@ -126,3 +126,7 @@ test('`rail`: only the x axis has numbers; `toggle`: the note names both words',
   const T = texts(frame(WIN), { still: 'left', rail: true, dots: [[2, 0]] }); assert.ok(T.nums.length === 10 && T.nums.every((n) => n.axis === 'x') && !T.hidden.length);
   assert.equal(NOTE.way(['ישרה', 'הפוכה']), 'בחרו גם: ישרה או הפוכה'); assert.deepEqual(ownOf({ own: (p, up) => [up] }, [[1, 0]], true), [true]); assert.ok(badLine('x').bad.line);
 });
+test("the dot grid (still 'off'): no numbers at all, the other two sides as before", () => {
+  const f = frame([[0, 7], [0, 6]]), T = texts(f, { dots: [[2, 1]], still: 'off' });
+  assert.deepEqual([T.nums, T.hidden], [[], []]); assert.ok(texts(f, { dots: [[2, 1]], still: 'left' }).nums.length > 8 && f.u > 35);
+});

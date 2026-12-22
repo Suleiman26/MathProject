@@ -183,6 +183,7 @@ const MORE4 = [
   { id: 'pr-4-1-a', label: 'שורשים של שברים ועשרוניים', Comp: ExactRoots, group: 'א. שורשים מדויקים' },
   { id: 'pr-4-1-b', label: 'בין אילו מספרים?', Comp: BetweenRoots, group: 'א. שורשים מדויקים' },
   { id: 'pr-4-1-d', label: 'שורש על הציר', Comp: RootLine, group: 'א. שורשים מדויקים' },
+  { id: 'pr-4-1-e', label: 'ריבועים נטויים', Comp: lazyType(() => import('./TiltedSquare')), group: 'א. שורשים מדויקים' },
   { id: 'pr-4-2-b', label: 'מה יצא מהשורש?', Comp: RootOut, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-2-f', label: 'זוגות יוצאים', Comp: lazyType(() => import('./RootPairs')), group: 'ב. פישוט שורשים' },
   { id: 'pr-4-2-g', label: 'מכניסים לשורש', Comp: IntoRoot, group: 'ב. פישוט שורשים' },

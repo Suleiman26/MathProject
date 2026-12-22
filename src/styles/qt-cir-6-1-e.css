@@ -1,0 +1,14 @@
+/* "חוט אחד, שתי צורות" (qtypes cir-6-1-e): src/topics/circle/types/OneString.jsx. Prefix qos-. */
+@layer page {
+  .qos-pic { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto 6px; direction: ltr; }
+  .qos-shape :is(rect, circle) { fill: rgba(3, 105, 161, .09); stroke: #c2410c; stroke-width: 3.4; stroke-linejoin: round; }
+  .qos-shape { animation: qos-in 320ms ease both; }
+  .qos-pic text { font-family: var(--font); text-anchor: middle; }
+  .qos-t { font-size: 14.5px; font-weight: 600; fill: var(--ink-2, #44423d); }
+  .qos-n { font-size: 17px; font-weight: 800; fill: #0c4a6e; font-variant-numeric: tabular-nums; }
+  .qos-ask { font-size: 34px; font-weight: 800; fill: #94a3b8; }
+  .qos-arrow { fill: none; stroke: #94a3b8; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  html[data-page="circle"] #root .qos .srn-ask { margin-top: 12px; }
+  @keyframes qos-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .qos-shape { animation: none; } }
+}

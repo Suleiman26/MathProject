@@ -1,0 +1,15 @@
+/* "ריבועים נטויים" (qtypes pr-4-1-e): src/topics/powers-roots/TiltedSquare.jsx. Prefix qts-. The grid itself: qt-graph.css, look 'dots'. */
+@layer page {
+  html[data-page="powers-roots"] #root .qts .srn-q { margin-bottom: 4px; }
+  html[data-page="powers-roots"] #root .qts-how { margin: 0 0 14px; font-size: .98rem; font-weight: 500; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .qts .qts-ask3 { margin: 14px 0 10px; }
+  html[data-page="powers-roots"] #root .qts-ruler { margin: 4px 0 0; }
+  .qts-ruler > svg { display: block; width: 100%; max-width: 330px; margin: 0 auto; height: auto; }
+  .qts-ruler > svg circle { fill: #a5a1c4; }
+  .qts-ruler text { font: 700 13px var(--font); font-variant-numeric: tabular-nums; text-anchor: middle; fill: var(--ink-3); }
+  .qts-ruler > svg .is-near circle { fill: #1e1b4b; }
+  .qts-ruler .is-near text { fill: var(--ink); font-weight: 800; }
+  .qts-ruler .qts-side { stroke: var(--ok-600); stroke-width: 5; stroke-linecap: round; }
+  .qts-ruler .qts-end { stroke: var(--ok-600); stroke-width: 3; stroke-linecap: round; }
+  .qts-ruler figcaption { font-size: .92rem; font-weight: 600; text-align: center; color: var(--ink-2); }
+}

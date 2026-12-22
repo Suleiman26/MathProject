@@ -35,6 +35,13 @@
   @keyframes qgp-walk { to { stroke-dashoffset: 0; } }
   @keyframes qgp-show { to { opacity: 1; } }
 
+  /* the dot grid (look 'dots'): the student's own square, the dashed square around it and the triangles between them */
+  .qgp-pegs circle { fill: #a5a1c4; }
+  .qgp-shape.is-sq path { fill: rgba(124, 58, 237, .16); stroke: #7c3aed; }
+  .qgp-shape.is-sq-ok path { fill: rgba(22, 163, 74, .18); stroke: var(--ok-600); }
+  .qgp-shape.is-cut path { fill: rgba(245, 158, 11, .16); stroke: none; }
+  .qgp-shape.is-box path { stroke: #b45309; stroke-width: 1.8; stroke-dasharray: 5 4; }
+
   .qgp-dot { fill: var(--qgp-given); stroke: #fff; stroke-width: 2; }
   .qgp-dot.is-start { fill: #fff; stroke: var(--qgp-given); stroke-width: 2.6; }
   .qgp-dot.is-was { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 3 2.4; }

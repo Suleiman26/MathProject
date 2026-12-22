@@ -1,6 +1,7 @@
 'use client';
 /* The plane of the shared graph step (./GraphStep.jsx) and, without `hands`, a still picture (GraphPicture). Drawn from the topic's
-   own colours (LOOK: lf = linear-function's Grid, mini = the small graphs of parabola-practice, ix = those of intersection), 288 wide = 1:1 on a 320 phone,
+   own colours (LOOK: lf = linear-function's Grid, mini = the small graphs of parabola-practice, ix = those of intersection,
+   dots = a grid of dots without axes and numbers, with the tones sq / sq-ok / cut / box of qt-graph.css), 288 wide = 1:1 on a 320 phone,
    always left to right. Where the numbers and letters stand: ./graph-core.js texts().
      items   given things, they never move: { kind: 'point', at, name?, tone? } · the shapes of graph-core pieces() + { tone, dash, arrow, step }
              tone: 'given' (dark) · 'own' (what the student's points give: neutral grey) · 'ok' (green) · 'bad' (a line judged wrong: red, one ✕
@@ -22,6 +23,7 @@ const LOOK = {
   lf: { bg: '#f0fdfa', grid: '#d5dde7', axis: '#134e4a', num: '#475569', dot: '#0d9488', given: '#134e4a' },
   mini: { bg: '#fcfcff', grid: '#dfe3ee', axis: '#1e293b', num: '#475569', dot: '#ea580c', given: '#1e293b' },
   ix: { bg: '#f8fbfd', grid: '#dbe3ec', axis: '#134e4a', num: '#475569', dot: '#0d9488', given: '#134e4a' },
+  dots: { dots: true, bg: '#fdfcff', grid: '#ece9f8', axis: '#4c1d95', num: '#475569', dot: '#7c3aed', given: '#1e1b4b' },   // a grid of dots: no axes, no numbers
 };
 const r1 = (n) => Math.round(n * 10) / 10;
 const say = (v) => String(v).replace('-', '−');
@@ -50,6 +52,7 @@ function Shape({ s, f }) {
 
 export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items = [], value = [], order, bad, state = 'open', hands, label, still, rail, roles, hollow }) {
   const f0 = frame(win), f = rail ? { ...f0, snap: (q) => [f0.snap(q)[0], 0], clamp: (q) => [f0.clamp(q)[0], 0] } : f0, L = LOOK[look], open = !!hands && state === 'open';
+  if (L.dots) still = 'off';
   const [[x0, x1], [y0, y1]] = win;
   const g = useRef(null), svg = useRef(null), grab = useRef(null), putAt = useRef(-1e9), cutAt = useRef(-1e9);
   const [last, setLast] = useState(null);                       // the point touched last (its guides show)
@@ -100,7 +103,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
   };
   const where = (e) => { const q = svgPoint(svg.current, e.clientX, e.clientY); return q ? f.snap(q) : null; };
   const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
-  const guide = open && last && mine.some((p) => same(p, last)) ? guides(f, last, T.nums) : [];
+  const guide = open && last && !L.dots && mine.some((p) => same(p, last)) ? guides(f, last, T.nums) : [];
   const crossOn = mine.some((p) => same(p, cross)) ? ', מסומנת' : dots.some((d) => same(d.at, cross)) ? ', נתונה' : '';
   const ring = open && hover && dragging === false && !mine.some((p) => same(p, hover)) && !dots.some((d) => same(d.at, hover)) ? hover : null;
   return (
@@ -121,11 +124,12 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
             {range(x0, x1).map((v) => <line key={`x${v}`} x1={r1(f.X(v))} x2={r1(f.X(v))} y1={f.Y(y1)} y2={f.Y(y0)} />)}
             {range(y0, y1).map((v) => <line key={`y${v}`} y1={r1(f.Y(v))} y2={r1(f.Y(v))} x1={f.X(x0)} x2={f.X(x1)} />)}
           </g>
-          <g className="qgp-axis">
+          {L.dots && <g className="qgp-pegs">{range(x0, x1).flatMap((x) => range(y0, y1).map((y) => <circle key={`${x},${y}`} cx={r1(f.X(x))} cy={r1(f.Y(y))} r="2.6" />))}</g>}
+          {!L.dots && <g className="qgp-axis">
             <path d={`M${r1(f.X(x0))} ${r1(f.Y(0))}H${r1(f.X(x1) + 5)}M${r1(f.X(0))} ${r1(f.Y(y0))}V${r1(f.Y(y1) - 5)}`} />
             <polygon points={`${f.X(x1) + 12},${f.Y(0)} ${f.X(x1) + 3},${f.Y(0) - 4.5} ${f.X(x1) + 3},${f.Y(0) + 4.5}`} /><polygon points={`${f.X(0)},${f.Y(y1) - 12} ${f.X(0) - 4.5},${f.Y(y1) - 3} ${f.X(0) + 4.5},${f.Y(y1) - 3}`} />
             <text className="qgp-name" x={f.X(x1) + 5} y={f.Y(0) - 8}>x</text><text className="qgp-name" x={f.X(0) + (still === 'right' ? -12 : 12)} y={f.Y(y1) - 2}>y</text>
-          </g>
+          </g>}
           {guide.map(([a, b], i) => <line key={i} className="qgp-guide" x1={r1(a[0])} y1={r1(a[1])} x2={r1(b[0])} y2={r1(b[1])} />)}
           {shapes.map((s, i) => <Shape key={s.key || i} s={s} f={f} />)}
           {still && open && value.map((p, i) => p && <g key={`u${i}`} className={`qgp-under${wrong(p, i) ? ' is-wrong' : ''}${held === i ? ' is-held' : ''}`}><circle className="qgp-halo" cx={r1(f.X(p[0]))} cy={r1(f.Y(p[1]))} r="10" /></g>)}

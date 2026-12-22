@@ -14,4 +14,7 @@
   @media (hover: hover) and (pointer: fine) {
     html[data-page="equations-advanced"] .gk-host-row .gk-host-btn:not(.active):not(.gk-on):hover { border-color: var(--line-strong); color: var(--ink); }
   }
+  /* outside an engine chapter this page has no rule for .center / .banner: "תרגיל אחר" and "תרגיל חדש" of the added types stood on the right.
+     Only the types' own frame (.srn, ../topics/statistics/more-run.jsx) */
+  html[data-page="equations-advanced"] #root .srn :is(.srn-skip, .srn-end .center, .srn-banner) { text-align: center; }
 }

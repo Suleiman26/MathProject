@@ -45,5 +45,6 @@ export const CIRC_MORE = {
     { id: 'cir-6-1-c', label: 'כמה סיבובים?', Comp: lazyType(() => import('./types/WheelTurns.jsx')) },
     { id: 'cir-6-1-a', label: 'מיתר ומרחק', Comp: lazyType(() => import('./types/ChordDist.jsx')) },
     { id: 'cir-6-1-b', label: 'ריבוע ומעגל', Comp: lazyType(() => import('./types/CornerArea.jsx')) },
+    { id: 'cir-6-1-e', label: 'חוט אחד, שתי צורות', Comp: lazyType(() => import('./types/OneString.jsx')) },
   ],
 };

@@ -66,6 +66,7 @@ export const ownOf = (p, pts, up) => { const l = p.line ? lineFrom(pts, p.pin) :
 export const badLine = (msg) => ({ msg, bad: { line: true } });
 
 export const NOTE = {
+  peg: 'סמנו קודם נקודה על הרשת',
   start: 'לחצו על הרשת כדי לסמן נקודה', count: (k, n) => `${k} מתוך ${n}`, tools: 'גרירה מזיזה, לחיצה מוחקת',
   full: 'כל הנקודות מסומנות. גררו נקודה או מחקו אחת', given: 'הנקודה הזאת כבר מסומנת', seen: 'כבר בדקתם את הסימון הזה', seenLine: 'כבר בדקתם את הישר הזה',
   first: (n) => (n === 1 ? 'סמנו קודם נקודה על הגרף' : `סמנו קודם ${n === 2 ? 'שתי' : n} נקודות על הגרף`), some: (k, n) => `סימנתם ${k} מתוך ${n}. סמנו את כל הנקודות`,
@@ -148,6 +149,7 @@ const ROUND = [13, 15, 17, 19, 21, 23, 25].flatMap((r) => Array.from({ length: 2
     a point would still cover a number (a narrow unit), the number is left out: `hidden` (a window with a least unit of 26, see frame(), never needs that). A letter still steps aside for a line */
 export const NUM_STILL = 10.5;
 export function stillTexts(f, dots, side, rail) {
+  if (side === 'off') return { nums: [], hidden: [] };           // the dot grid (look 'dots'): no axes, no numbers
   const [[x0, x1], [y0, y1]] = f.win, ox = f.X(0), oy = f.Y(0), e = side === 'right' ? 1 : -1, nums = [], hidden = [];
   const row = Math.min(13, f.u / 2), h = 8, px = dots.map((p) => [f.X(p[0]), f.Y(p[1])]);
   const put = (axis, v, cx, cy, w) => {

@@ -4923,6 +4923,50 @@
       "ref": "src/topics/parabola-practice/types/HiddenParabola.jsx, hidden-parabola.js; src/components/graph/"
     },
     {
+      "id": "pr-4-1-e",
+      "date": "2026-12-22",
+      "tab": "4. שורשים › תרגול נוסף › א. שורשים מדויקים › ריבועים נטויים",
+      "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-1-e",
+      "type": "ריבועים נטויים",
+      "desc": "על רשת נקודות מסמנים קודקוד אחד, והריבוע מצויר לבד עם הריבוע המקווקו וארבעת המשולשים שסביבו. בונים ריבוע בשטח הנתון, בוחרים את אורך הצלע (שורש) ומקלידים בין אילו מספרים שלמים הוא נמצא.",
+      "answer": [
+        "tap-figure",
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/TiltedSquare.jsx, tilted-square.js; src/components/graph (look dots)"
+    },
+    {
+      "id": "ea-5-1-f",
+      "date": "2026-12-22",
+      "tab": "5 — ריבועית עם מכנה › תרגול נוסף › פתרון אחד בלבד",
+      "href": "/topics/equations-advanced?ch=5%20%E2%80%94%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-5-1-f",
+      "type": "כמה פתרונות יש?",
+      "desc": "משוואה עם מכנה x ומספר k שלא נבחר. מקלידים מה יוצא מתחת לשורש, מוצאים את שני הערכים של k שנותנים פתרון אחד בלבד, ובוחרים כמה פתרונות יש לשני ערכים אחרים של k.",
+      "answer": [
+        "type-number",
+        "type-numbers",
+        "choice"
+      ],
+      "level": "hard",
+      "ref": "src/topics/equations-advanced/OneOnly.jsx, one-only.js"
+    },
+    {
+      "id": "cir-6-1-e",
+      "date": "2026-12-22",
+      "tab": "6. הכל יחד › תרגול נוסף › חוט אחד, שתי צורות",
+      "href": "/topics/circle?ch=6.%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-6-1-e",
+      "type": "חוט אחד, שתי צורות",
+      "desc": "אותו חוט פעם בצורת ריבוע ופעם בצורת מעגל. בוחרים מה קורה לשטח, ואז מקלידים את הצלע והשטח של הריבוע (בערך) ואת הרדיוס והשטח של המעגל.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/OneString.jsx, one-string.js"
+    },
+    {
       "id": "tri-3-9-a",
       "date": "2026-12-22",
       "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › ממלאים את כל הציור",
