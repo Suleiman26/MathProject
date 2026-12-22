@@ -57,15 +57,15 @@ test('the 45 numbers; every order of moves on each; every typed answer', () => {
 });
 test(`${CARDS} dealt cards: shares and rates`, () => {
   const r = rng(33), deal = makeDeck(r);
-  let two = 0, b1 = 0, b2 = 0, all0 = 0, p1 = 0, p2 = 0; const top = new Map();
+  let two = 0, b1 = 0, b2 = 0, all0 = 0, p1 = 0, p2 = 0, all3 = 0; const by = { 1: [0, 0], 2: [0, 0] }; const top = new Map();
   for (let i = 0; i < CARDS; i++) {
     const it = deal(); if (it.out.length === 2) two += 1;
     const x = blindRun(splitRules, it, r), y = blindRun(pairRules, it, r);
-    if (!x) b1 += 1; if (!y) b2 += 1; if (!x && !y) all0 += 1; if (x < 3) p1 += 1; if (y < 3) p2 += 1;
+    if (!x) b1 += 1; if (!y) b2 += 1; if (!x && !y) all0 += 1; if (x < 3) p1 += 1; if (y < 3) p2 += 1; if (x < 3 && y < 3) all3 += 1; const q = by[it.out.length]; q[0] += 1; if (y < 3) q[1] += 1;
     const k = `${it.c}√${it.r}`; top.set(k, (top.get(k) || 0) + 1);
   }
   assert.equal(two, CARDS / 2);
   const guess = Math.max(...top.values()) / CARDS;
   assert.ok(all0 / CARDS < 0.1 && guess < 0.1);
-  console.log('pr-4-2-f blind, no mistake: split', b1 / CARDS, '· pairs', b2 / CARDS, '· both', all0 / CARDS, '| under 3 mistakes: split', p1 / CARDS, '· pairs', p2 / CARDS, '| best fixed answer', guess);
+  console.log('pr-4-2-f blind, no mistake: split', b1 / CARDS, '· pairs', b2 / CARDS, '· both', all0 / CARDS, '| under 3 mistakes: split', p1 / CARDS, '· pairs', p2 / CARDS, '(one pair', by[1][1] / by[1][0], 'two', by[2][1] / by[2][0], ') · both', all3 / CARDS, '| best fixed answer', guess);
 });

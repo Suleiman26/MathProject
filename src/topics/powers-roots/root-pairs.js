@@ -109,4 +109,4 @@ export function check3(it, vals) {
   return { ok: base.ok, msgs: msgs3(it, c, r) };
 }
 export const solved = (it) => N(`√${it.n} = ${it.c}√${it.r}`);
-export const lesson = (it) => { const p = it.out[it.out.length - 1]; return `${N(`√(${p}·${p}) = ${p}`)}, ולכן מכל זוג יוצא מהשורש מספר אחד.`; };
+export const lesson = (it) => { const p = it.out[it.out.length - 1]; return `${N(`√(${p}·${p}) = ${p}`)}, ולכן מכל זוג יוצא מהשורש מספר אחד`; };
