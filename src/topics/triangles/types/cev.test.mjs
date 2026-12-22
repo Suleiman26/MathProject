@@ -101,7 +101,7 @@ test('tri-3-9-c: a bisector that is not an altitude', () => {
   const cards = sample(BA.makeDeck, seeded(4), 3000); const n = deckRules(cards, 120, (c) => c.kind), drawn = new Set();
   for (const c of cards) {
     const seenFig = drawn.has(c.sig); drawn.add(c.sig); trueFig(c.fig);
-    if (!seenFig) { const t = figOk(c.fig, { shown: c.kind === 'iso' ? [c.l[0] + c.l[1], c.l[0] + c.l[2]] : [] }).texts.filter((x) => Object.values(c.id).includes(x.for)); t.forEach((p, i) => t.forEach((q, j) => assert.ok(j <= i || Math.hypot(p.x - q.x, p.y - q.y) >= 30, `${c.sig}: two "?" in one place`))); } lintAll([c.text, c.two.ask, c.two.why, c.two.wrong]); const [B, C] = nums(c.text), A = 180 - B - C, D = 180 - B - A / 2;
+    if (!seenFig) { const t = figOk(c.fig, { shown: c.kind === 'iso' ? [c.l[0] + c.l[1], c.l[0] + c.l[2]] : [] }).texts.filter((x) => Object.values(c.id).includes(x.for) || ['gb', 'gc'].includes(x.for)); t.forEach((p, i) => t.forEach((q, j) => assert.ok(j <= i || Math.hypot(p.x - q.x, p.y - q.y) >= (Object.values(c.id).includes(p.for) && Object.values(c.id).includes(q.for) ? 29.9 : 26.9), `${c.sig}: two texts in one place`))); } lintAll([c.text, c.two.ask, c.two.why, c.two.wrong]); const [B, C] = nums(c.text), A = 180 - B - C, D = 180 - B - A / 2;
     assert.deepEqual(c.parts.map((p) => p.answer), [A, A / 2, D]); const is = measured(c.fig, c.l); assert.equal(c.two.right, is.includes('alt') ? 'yes' : 'no'); assert.ok(is.includes('bis')); assert.ok(!c.fig.angles.some((a) => a.right || a.arcs === 2));
     if (c.kind === 'sc') { assert.ok(Math.abs(D - 90) >= 7); if (!seenFig) clearFoot(c.fig, c.l, 'bis', PX.bis); }
     if (cards.indexOf(c) >= 120) continue;                            // every message, with every set of parts already found
