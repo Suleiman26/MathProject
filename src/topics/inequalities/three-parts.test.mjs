@@ -34,7 +34,7 @@ test('3000 cards: one right answer per step by the shown text, messages true, sh
       if (u === e[0] && v === e[1]) continue;
       const m = check2(it, [String(u), String(v)]); assert.ok(!m.ok.every(Boolean)); assert.equal(m.msgs.length, 1); clean(m.msgs); assert.ok(elCount(m.msgs[0]) + 1 <= 40);
       if (/התוצאות/.test(m.msgs[0])) assert.deepEqual(pieces(m.msgs[0]).map((p) => fx(p.replace('÷', '/'))(0)).sort((p, q) => p - q), e);
-      if (/, לא ב-/.test(m.msgs[0])) assert.ok(a < 0);
+      if (/, לא במספר /.test(m.msgs[0])) assert.ok(a < 0);
     }
   }
   near(neg / N, 1 / 3, 0.03, 'NEG'); for (const p of ['<<', '<<=', '<=<', '<=<=']) near(pairs[p] / (N - neg), 0.25, 0.03, p);

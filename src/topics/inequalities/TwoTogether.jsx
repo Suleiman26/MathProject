@@ -1,5 +1,5 @@
 'use client';
-/* "שני תנאים יחד" (qtypes ineq-3-1-a): a chip of tab "תרגול נוסף" in chapter "3. מערכת אי-שוויונות" (list ./more.jsx).
+/* "התחום המשותף" (qtypes ineq-3-1-a): a chip of tab "תרגול נוסף" in chapter "3. מערכת אי-שוויונות" (list ./more.jsx).
    Two inequalities with "וגם": the two boundary numbers, the sign of each, the common part. Frame: IQRun (./iq-ui.jsx).
    Logic: ./two-together.js */
 import React from 'react';

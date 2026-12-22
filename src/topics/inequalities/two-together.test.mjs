@@ -1,4 +1,4 @@
-// qtypes ineq-3-1-a "שני תנאים יחד": node --test src/topics/inequalities/two-together.test.mjs
+// qtypes ineq-3-1-a "התחום המשותף": node --test src/topics/inequalities/two-together.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeDeck, TEXT, check1, solved1, askS, optsS, wrongS, whyS, wrong4, why4 } from './two-together.js';

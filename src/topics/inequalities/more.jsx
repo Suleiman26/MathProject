@@ -27,7 +27,7 @@ export const IQ_MORE = {
   ],
   3: [
     { id: 'ineq-3-1-d', label: 'שלושה חלקים', Comp: lazyType(() => import('./ThreeParts')) },
-    { id: 'ineq-3-1-a', label: 'שני תנאים יחד', Comp: lazyType(() => import('./TwoTogether')) },
+    { id: 'ineq-3-1-a', label: 'התחום המשותף', Comp: lazyType(() => import('./TwoTogether')) },
   ],
   4: [
     { id: 'ineq-4-1-b', label: 'כל מספר או אף מספר', Comp: lazyType(() => import('./AllNone')) },

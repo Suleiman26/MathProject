@@ -41,7 +41,7 @@ export function msgs1(it, vs) {
     const e = i ? hi : lo;
     if (v === (i ? R : L)) return;
     if (v === e) add(TEXT.all);
-    else if (v === e + b) add(b > 0 ? `באמצע מוסיפים [[${b}]], ולכן מחסרים [[${b}]] מכל חלק` : `באמצע מחסרים [[${-b}]], ולכן מוסיפים [[${-b}]] לכל חלק`);
+    else if (v === e + b) add(it.kind === 'NEG' ? `באמצע יש גם [[${b}]], ולכן מחסרים [[${b}]] מכל חלק` : b > 0 ? `באמצע מוסיפים [[${b}]], ולכן מחסרים [[${b}]] מכל חלק` : `באמצע מחסרים [[${-b}]], ולכן מוסיפים [[${-b}]] לכל חלק`);
     else add(`בתיבה ${i ? 'ב' : 'א'} מחשבים [[${num(e)} ${b > 0 ? '-' : '+'} ${Math.abs(b)}]]`);
   });
   return out;
@@ -55,7 +55,7 @@ export const ask2 = (it) => `מחלקים ב-[[${par(it.a)}]] את שלושת ה
 export function msgs2(it, vs) {
   const { n1, n2, a, L, R } = it;
   if (vs[0] === n2 && vs[1] === n1) return [TEXT.order];
-  if (it.kind === 'NEG' && vs[0] === -n2 && vs[1] === -n1) return [`מחלקים ב-[[${num(a)}]], לא ב-[[${-a}]]`];
+  if (it.kind === 'NEG' && vs[0] === -n2 && vs[1] === -n1) return [`מחלקים במספר [[${num(a)}]], לא במספר [[${-a}]]`];
   return [`הקצוות הם התוצאות של [[${num(L)} ÷ ${par(a)}]] ושל [[${num(R)} ÷ ${par(a)}]]`];
 }
 export function check2(it, vals) {
@@ -64,7 +64,7 @@ export function check2(it, vals) {
   const vs = vals.map((v) => Number(String(v).trim().replace(/[−–]/g, '-').replace(',', '.')));
   return { ...r, msgs: msgs2(it, vs) };
 }
-export const solved2 = (it) => `[[x]] נמצא בין [[${num(it.n1)}]] ל-[[${num(it.n2)}]]`;
+export const solved2 = (it) => `[[x]] נמצא בין [[${num(it.n1)}]] לבין [[${num(it.n2)}]]`;
 /* step 3: the signs */
 export const opts3 = (it) => dblOpts(it.n1, it.n2);
 export const right3 = (it) => dblKey(it.cl, it.ch);

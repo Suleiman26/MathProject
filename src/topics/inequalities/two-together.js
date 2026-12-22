@@ -1,4 +1,4 @@
-/* "שני תנאים יחד" (qtypes ineq-3-1-a), chapter "3. מערכת אי-שוויונות" (plan-tapline.md T2 + Fable review). Two inequalities with
+/* "התחום המשותף" (qtypes ineq-3-1-a), chapter "3. מערכת אי-שוויונות" (plan-tapline.md T2 + Fable review). Two inequalities with
    "וגם", typed; one of them (either place) has a negative number before x. BOTHUP 2 : BOTHDOWN 2 : INTERVAL 1 : EMPTY 1, so every
    option of the last step is right on some cards. The boundaries are whole, −9…9 and at least 2 apart: there is always a whole
    number between them, the witness of the last step's messages. Steps: the two boundary numbers → the sign of each (relOpts)
@@ -10,7 +10,7 @@ import { poly, term } from '../new/core.js';
 import { relAfter, signWrong, signWhy } from './iq-sign.js';
 
 export const TEXT = {
-  title: 'שני תנאים יחד', names: ['אי-שוויון 1', 'אי-שוויון 2'], and: 'וגם',
+  title: 'התחום המשותף', names: ['אי-שוויון 1', 'אי-שוויון 2'], and: 'וגם',
   label1: '1. הקצוות', ask1: 'פתרו כל אי-שוויון לבד. איזה מספר נמצא בקצה של כל פתרון?',
   labels: ['2. הסימן באי-שוויון 1', '3. הסימן באי-שוויון 2'], askS: 'מה הפתרון של [[%]]?',
   label4: '4. התחום המשותף', ask4: 'אילו מספרים מקיימים את שני האי-שוויונות?', none: 'אין פתרון',
@@ -59,7 +59,7 @@ export function msg1(it, i, v) {
   return subMsg(v, p.a * v + p.b, p.c, `הביטוי [[${p.left}]]`);
 }
 export const check1 = (it, vals) => boxes(it.P.map((p) => p.n), vals, (i, v) => msg1(it, i, v), ['קצה של אי-שוויון 1', 'קצה של אי-שוויון 2']);
-export const solved1 = (it) => `לפי הסדר, הקצוות הם [[${num(it.P[0].n)}]] ו-[[${num(it.P[1].n)}]]`;
+export const solved1 = (it) => `הקצה הראשון [[${num(it.P[0].n)}]], והשני [[${num(it.P[1].n)}]]`;
 /* steps 2, 3 */
 export const askS = (it, i) => TEXT.askS.replace('%', it.P[i].text);
 export const optsS = (it, i) => relOpts(it.P[i].n);
@@ -83,7 +83,7 @@ export function wrong4(it, said) {
 export function why4(it) {
   const a = `[[${num(it.lo.n)}]]`, b = `[[${num(it.hi.n)}]]`;
   return {
-    BOTHUP: `כל מספר שגדול מ-${b} גדול גם מ-${a}`, BOTHDOWN: `כל מספר שקטן מ-${a} קטן גם מ-${b}`,
-    INTERVAL: `רק מספרים בין ${a} ל-${b} מקיימים את שני התנאים`, EMPTY: `אין מספר שגם קטן מ-${a} וגם גדול מ-${b}`,
+    BOTHUP: `כל מספר שגדול מהמספר ${b} גדול גם מהמספר ${a}`, BOTHDOWN: `כל מספר שקטן מהמספר ${a} קטן גם מהמספר ${b}`,
+    INTERVAL: `רק מספרים בין ${a} לבין ${b} מקיימים את שני האי-שוויונות`, EMPTY: `אין מספר שגם קטן מהמספר ${a} וגם גדול מהמספר ${b}`,
   }[it.kind];
 }
