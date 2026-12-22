@@ -1,6 +1,6 @@
 /* qtype tri-3-1-g "איזה אורך לא ייתכן?": the hypotenuse is given → tick every length that cannot be a leg; then a leg is given → tick every
    length that cannot be the hypotenuse. Any leg shorter than the hypotenuse is possible (and any hypotenuse longer than a leg).
-   msg(picked) = the message for a wrong set of ticks (MultiStep of the geometry kit uses it once it has that prop). */
+   msg(picked) = the message for a wrong set of ticks (MultiStep's msg). */
 import { bag, deckOf, pick, ri, shuffle } from '../../equations-advanced/more-kit.js';
 import { SETS, rightFig, turnsFor } from './right.js';
 
