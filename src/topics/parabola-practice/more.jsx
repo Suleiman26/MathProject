@@ -21,10 +21,14 @@ export const PP_MORE = {
     { id: 'pp-3-1-c', label: 'ציר מטבלה', Comp: lazyType(() => import('./types/TableAxis.jsx')) },
     { id: 'pp-3-1-a', label: 'ציר משתי נקודות', Comp: lazyType(() => import('./types/TwoPointAxis.jsx')) },
     { id: 'pp-3-1-b', label: 'הנקודה במראה', Comp: lazyType(() => import('./types/MirrorPoint.jsx')) },
+    // batch G2 (plan-graph.md): mark points on the graph, also in chapters 4, 5, 7
+    { id: 'pp-3-1-e', label: 'החצי השני', Comp: lazyType(() => import('./types/OtherHalf.jsx')) },
   ],
   'קודקוד מגרף': [
     { id: 'pp-4-1-b', label: 'הערך הקטן ביותר', Comp: lazyType(() => import('./types/MinValue.jsx')) },
     { id: 'pp-4-1-e', label: 'איזה ערך יש לה?', Comp: lazyType(() => import('./types/MinOrMax.jsx')) },
+    { id: 'pp-4-1-a', label: 'קודקוד לא מסומן', Comp: lazyType(() => import('./types/HiddenVertex.jsx')) },
+    { id: 'pp-4-1-f', label: 'הנקודה הנמוכה של הכבל', Comp: lazyType(() => import('./types/BridgeCable.jsx')) },
   ],
   'קודקוד ממשוואה': [
     // batch 4 (plan-parabola-practice-4.md)
@@ -32,6 +36,7 @@ export const PP_MORE = {
     { id: 'pp-5-1-c', label: 'מצאו את b', Comp: lazyType(() => import('./types/FindB.jsx')) },
     // batch T1 (plan-tapline.md): tap the wrong line
     { id: 'pp-5-1-b', label: 'איפה הטעות?', Comp: lazyType(() => import('./types/VertexSlip.jsx')) },
+    { id: 'pp-5-1-f', label: 'קודקוד בלי נוסחה', Comp: lazyType(() => import('./types/NoFormula.jsx')) },
   ],
   // batch 5 (plan-parabola-practice-5.md): chapters 6 and 8 get their row by their key alone
   'שרטוט חופשי': [
@@ -41,6 +46,7 @@ export const PP_MORE = {
   'חיתוך ציר y': [
     { id: 'pp-7-1-c', label: 'מה היה בהתחלה?', Comp: lazyType(() => import('./types/StartValue.jsx')) },
     { id: 'pp-7-1-b', label: 'מצאו את b ואת c', Comp: lazyType(() => import('./types/FindBC.jsx')) },
+    { id: 'pp-7-1-f', label: 'נקודה אחת נותנת שתיים', Comp: lazyType(() => import('./types/TwoForOne.jsx')) },
   ],
   'שורשים': [
     { id: 'pp-8-1-c', label: 'איזה זמן מתאים?', Comp: lazyType(() => import('./types/BallTime.jsx')) },

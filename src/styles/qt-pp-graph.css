@@ -1,0 +1,17 @@
+/* What stands around the shared graph step (qt-graph.css) in the quadratic-function types pp-4-1-a, pp-4-1-f, pp-3-1-e, pp-7-1-f, pp-5-1-f. Prefix ppg-. */
+@layer page {
+  html[data-page="parabola-practice"] #root .ppg-eq { margin: 0 0 10px; text-align: center; font-size: 1.3rem; font-weight: 700; color: var(--ink); }
+  /* "x =", "y =" and their boxes read left to right */
+  html[data-page="parabola-practice"] #root .srn-numwrap:has(> .ppg-xy) :is(.stn-rows, .stn-row) { direction: ltr; }
+  html[data-page="parabola-practice"] #root .srn-numwrap:has(> .ppg-xy) .stn-row { grid-template-columns: 2.6em 112px; }
+  html[data-page="parabola-practice"] #root .srn-numwrap:has(> .ppg-xy) .stn-name { text-align: end; }
+  html[data-page="parabola-practice"] #root .srn-numwrap:has(> .ppg-xy) .stn-unit { display: none; }
+  html[data-page="parabola-practice"] #root .ppk .stn-warn .stn-fb-ln { white-space: pre-line; }
+  /* the colours of the lesson's graphs: the parabola in the topic's colour, the student's points orange */
+  html[data-page="parabola-practice"] .qgp-shape.is-given path { stroke: var(--a-600); stroke-width: 2.8; }
+  html[data-page="parabola-practice"] .qgp-hover { fill: #fed7aa; }
+  /* the axis of symmetry: grey: a helping line, not part of the parabola */
+  .qgp-shape.is-mirror path { stroke: #64748b; }
+  /* the bridge: poles thicker than the cable */
+  .qgp-shape.is-pole path { stroke: #94a3b8; stroke-width: 6; stroke-linecap: butt; }
+}

@@ -20,7 +20,7 @@
    A check: "בדיקה" before any move = a yellow note · wrong = ONE new `fb err` (one stats row) and ✕ on the value; the first
    move takes only the ✕ away · a value already marked wrong is not a new try (the site itself counts a second press on
    "בדיקה" while the message still stands, in every topic) · after 3 wrong "הצגת התשובה" · right = done.
-   Pictures: ./SlideGraph.jsx. Styles: src/styles/qt-slide.css (prefix qsl-). */
+   Pictures: ./SlideGraph.jsx, ./SizedRects.jsx, ./ValueBars.jsx. Styles: src/styles/qt-slide.css (prefix qsl-). */
 import React, { useState } from 'react';
 import '@/styles/qt-slide.css';
 import Slider from '../geo/Slider';
@@ -99,17 +99,18 @@ export function SlideHead({ sliders, value, onChange, line, children }) {
   );
 }
 /** cols: [{ x, y } (a filled place) | { x } (not reached yet) | { x, y?, axis: true } (x = 0, "?" while y is missing) | { gap: true }], left to right;
-    here = the x the slider stands on. again = the copy beside the number boxes, only while the keypad is open */
-export function Trail({ cols, here, label, again }) {
+    here = the x the slider stands on. names = the words of the two rows (default x, y); a column's x may also be a text ("?"). again = the copy beside the number boxes, only while the keypad is open */
+const isWord = (n) => /[א-ת]/.test(n);
+export function Trail({ cols, here, label, again, names = ['x', 'y'] }) {
   const t = (
-    <table className="qsl-trail" dir="ltr" aria-label={label}>
+    <table className={`qsl-trail${names.some(isWord) ? ' has-words' : ''}`} dir="ltr" aria-label={label}>
       <tbody>
-        {['x', 'y'].map((r) => (
+        {['x', 'y'].map((r, k) => (
           <tr key={r}>
-            <th scope="row"><M s={r} /></th>
+            <th scope="row">{isWord(names[k]) ? <span dir="rtl">{names[k]}</span> : <M s={names[k]} />}</th>
             {cols.map((c, i) => (c.gap ? <td key={i} className="is-gap" aria-hidden="true">{r === 'x' ? '⋯' : ''}</td> : (
               <td key={i} className={`${c.axis ? 'is-axis' : ''}${c.x === here ? ' is-here' : ''}${r === 'y' && c.y === undefined ? ' is-empty' : ''}`}>
-                {r === 'x' ? show(c.x) : c.y === undefined ? (c.axis ? '?' : ' ') : <b key={c.y}>{show(c.y)}</b>}
+                {r === 'x' ? (typeof c.x === 'string' ? c.x : show(c.x)) : c.y === undefined ? (c.axis ? '?' : ' ') : <b key={c.y}>{show(c.y)}</b>}
               </td>
             )))}
           </tr>

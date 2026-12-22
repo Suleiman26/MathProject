@@ -26,6 +26,7 @@ export const IQ_MORE = {
     { id: 'ineq-1-1-d', label: 'מתי הסימן מתהפך?', Comp: lazyType(() => import('./FlipOrder')) },
     { id: 'ineq-1-1-a', label: 'צעד אחר צעד', Comp: lazyType(() => import('./AllSteps')) },
     { id: 'ineq-1-1-f', label: 'מאזניים נוטים', Comp: lazyType(() => import('./TiltScale')) },
+    { id: 'ineq-1-1-e', label: 'איפה הנורה נדלקת?', Comp: lazyType(() => import('./LampSwitch')) },
   ],
   2: [
     { id: 'ineq-2-1-a', group: LOOK, label: 'שני קצוות', Comp: lazyType(() => import('./TwoEnds')) },
@@ -33,6 +34,7 @@ export const IQ_MORE = {
     { id: 'ineq-2-1-c', group: LOOK, label: 'מה לא נכון כאן?', Comp: lazyType(() => import('./WhatsWrong')) },
     { id: 'ineq-2-1-d', group: LOOK, label: 'ארבעה ציורים', Comp: lazyType(() => import('./FourRays')) },
     { id: 'ineq-2-2-d', group: MARK, label: 'משפט על הציר', Comp: lazyType(() => import('./SayOnLine')) },
+    { id: 'ineq-2-2-e', group: MARK, label: 'הקצה שנוסע', Comp: lazyType(() => import('./MovingRay')) },
     ...(OR_TYPES_ON ? [{ id: 'ineq-2-2-b', group: MARK, label: 'צובעים תחום', Comp: lazyType(() => import('./TwoParts')) }] : []),
     { id: 'ineq-2-1-b', group: WORDS, label: 'ממילים לסימן', Comp: lazyType(() => import('./WordsSign')) },
     { id: 'ineq-2-2-a', group: WORDS, label: 'זה פתרון?', Comp: lazyType(() => import('./IsSolution')) },

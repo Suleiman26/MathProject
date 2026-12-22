@@ -1,0 +1,17 @@
+/* "הקרן שנוסעת" (qtypes ineq-2-2-e, src/topics/inequalities/MovingRay.jsx). Prefix q22e-. The axis and the rays: qt-line.css. */
+@layer page {
+  html[data-page="inequalities"] #root .q22e { padding: 4px 0 6px; }
+  html[data-page="inequalities"] .q22e-goal { fill: none; stroke: #ea580c; stroke-width: 2.4; stroke-dasharray: 5 3.6; }
+  html[data-page="inequalities"] .q22e-drop { stroke: #ea580c; stroke-width: 1.8; stroke-dasharray: 3 3; }
+  html[data-page="inequalities"] .q22e-was { --qln-c: #8a877f; }
+  html[data-page="inequalities"] .q22e-ok { --qln-c: var(--ok-600); }
+  html[data-page="inequalities"] .q22e-live { --qln-c: var(--a-600); }
+  /* which a the drawn ray belongs to; the line is always there, so nothing moves when it fills */
+  html[data-page="inequalities"] .q22e-key { display: flex; justify-content: center; align-items: center; gap: 8px; height: 24px; font-size: .98rem; font-weight: 700; color: var(--a-700); font-variant-numeric: tabular-nums; }
+  html[data-page="inequalities"] .q22e-key > i { width: 24px; height: 5px; border-radius: 3px; background: var(--a-600); }
+  html[data-page="inequalities"] .q22e-key.is-was { color: var(--ink-2); }
+  html[data-page="inequalities"] .q22e-key.is-was > i { background: #8a877f; }
+  html[data-page="inequalities"] .q22e-key.is-ok { color: var(--ok-700); }
+  html[data-page="inequalities"] .q22e-key.is-ok > i { background: var(--ok-600); }
+  html[data-page="inequalities"] .q22e-key :is(.nw-m, .nw-v) { color: inherit !important; }
+}

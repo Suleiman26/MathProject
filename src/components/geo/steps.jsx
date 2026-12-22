@@ -18,7 +18,8 @@
                 found wrong (null until then), state.check = the same as "בדיקה" (Enter on a slider); solved = the line
                 under a finished step; sameNote(value) = a value already marked wrong is not a new try: it gets this
                 yellow note (nothing when its message is still on the screen, only the ✕ comes back);
-                keyOf(value) → string = when two values are the same try (default: the same JSON)
+                keyOf(value) → string = when two values are the same try (default: the same JSON);
+                clearNote = a yellow note goes as soon as the value changes
                 The figure is drawn ABOVE the step card, never inside it: a 288 stage cannot fit inside a card AND a
                 step card on a 320px phone (it would cover the step card's border); at card level it bleeds into the
                 card's padding and stays 1:1.
@@ -256,7 +257,7 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
 }
 
 /* ── FigStep ─────────────────────────────────────────────────────────────── */
-export function FigStep({ label, ask, init = null, stage, render, check, answer, solved, sameNote, keyOf = JSON.stringify, onEnd }) {
+export function FigStep({ label, ask, init = null, stage, render, check, answer, solved, sameNote, keyOf = JSON.stringify, clearNote, onEnd }) {
   const [value, setValue] = useState(init);
   const [tries, setTries] = useState(0);
   const [msg, setMsg] = useState(null);
@@ -267,7 +268,7 @@ export function FigStep({ label, ask, init = null, stage, render, check, answer,
   const seq = useRef(0);
   const { wrap, same, wrongAt, showBlocked } = useCheck(JSON.stringify(value));
   const open = status === 'open';
-  const set = (v) => { if (!open) return; setValue(v); setBad(false); };
+  const set = (v) => { if (!open) return; setValue(v); setBad(false); if (clearNote && msg && msg.warn) setMsg(null); };   // clearNote: a yellow note speaks only of the drawing it was given for
   function verify() {
     if (!open || same()) return;
     const key = keyOf(value), old = sameNote && wrongs.current.find((w) => w.key === key);

@@ -24,6 +24,7 @@ import RightTriangle from './types/RightTriangle';
 import FramePath from './types/FramePath';
 import WhoCoefs from './types/WhoCoefs';
 import SameNumbers from './types/SameNumbers';
+import LiveRect from './types/LiveRect';
 
 export const MORE = {
   2: [
@@ -47,6 +48,7 @@ export const MORE = {
   ],
   6: [
     { id: 'qs-6-1-b', label: 'קודם המשוואה', Comp: FirstEquation },
+    { id: 'qs-6-1-d', label: 'המלבן שמשתנה', Comp: LiveRect },
     { id: 'qs-6-1-a', label: 'משולש ויתר', Comp: RightTriangle },
     { id: 'qs-6-1-g', label: 'מסגרת ושביל', Comp: FramePath },
     { id: 'qs-6-1-f', label: 'אותם מספרים', Comp: SameNumbers },

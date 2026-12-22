@@ -1,0 +1,33 @@
+/* Slider batch 2 (qtypes ea-6-5-e, ea-2-2-f, ea-4-3-e, ea-6-2-d, ea-7-3-d): src/topics/equations-advanced/{GrowingGap,ZeroBars,
+   NearForbidden,SquareGap,NoFree}.jsx. Prefix sl2-. Equations-advanced page only. The slider: qt-slide.css; its pictures: qt-slide-pics.css. */
+@layer page {
+  html[data-page="equations-advanced"] #root .sl2 .srn-q { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="equations-advanced"] #root .sl2 .srn-ask { font-weight: 700; line-height: 1.75; text-wrap: pretty; }
+  html[data-page="equations-advanced"] #root .sl2 .srn-numwrap > .srn-ask { margin-top: 16px; }
+  html[data-page="equations-advanced"] #root .sl2 .stn-row { grid-template-columns: auto 112px 0; }
+  html[data-page="equations-advanced"] #root .sl2 .stn-name { unicode-bidi: plaintext; font-weight: 700; white-space: nowrap; }
+  /* a step whose question has .sl2-ltr: its rows "x =", "c =" read left to right, the box after the "=" */
+  html[data-page="equations-advanced"] #root .sl2 .srn-numwrap:has(> .sl2-ltr) .stn-rows { direction: ltr; }
+  html[data-page="equations-advanced"] #root .sl2 .qsl-line .nw-fr { font-size: .92em; }
+  html[data-page="equations-advanced"] #root .sl2 .sl2-cap { margin: 2px 0 0; text-align: center; font-size: .92rem; font-weight: 600; color: var(--ink-2); }
+  html[data-page="equations-advanced"] #root .sl2 .sl2-dash { display: inline-block; width: 26px; height: 0; margin-inline-end: 8px; border-top: 2px dashed var(--ink-3); vertical-align: middle; }
+  html[data-page="equations-advanced"] #root .sl2 .qsr + .qsl-line { margin-top: 6px; }
+  html[data-page="equations-advanced"] #root .sl2 .qsl-trail { margin-bottom: 12px; }
+  html[data-page="equations-advanced"] #root .sl2-near .qsb + .qsl-line { margin-top: 10px; }
+  /* the line without a fraction (x on the forbidden number) is as high as the others: the slider stays where it is */
+  html[data-page="equations-advanced"] #root .sl2-near .qsl-line:not(.is-math) { line-height: 50px; }
+  html[data-page="equations-advanced"] #root .sl2-near .qsl-trail th { width: 38px; }
+  html[data-page="equations-advanced"] #root .sl2-near .qsl-trail td { font-size: .9rem; }
+  /* four places, the gap and the asked difference (up to three digits each) on a small phone */
+  @media (max-width: 399px) {
+    html[data-page="equations-advanced"] #root .sl2-gap .qsl-trail th { width: 46px; }
+    html[data-page="equations-advanced"] #root .sl2-gap .qsl-trail td { font-size: .92rem; }
+  }
+  /* eight or nine places with a minus and a tenth (-9.5 -9.2 -9.1 …) on a small phone */
+  @media (max-width: 399px) {
+    html[data-page="equations-advanced"] #root .sl2-near .gk-sl-ticks { font-size: .75rem; letter-spacing: -.02em; }
+    html[data-page="equations-advanced"] #root .sl2-near .gk-sl-val { font-size: 1.15rem; }
+  }
+  html[data-page="equations-advanced"] #root .sl2-fig { margin: 0; }
+  html[data-page="equations-advanced"] #root .sl2-fig figcaption { min-height: 1.7em; text-align: center; font-size: .98rem; font-weight: 700; line-height: 1.7; color: var(--ink-2); }
+}

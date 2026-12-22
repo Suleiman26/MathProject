@@ -15,6 +15,11 @@
   .qgp-axis polygon { fill: var(--qgp-axis); }
   .qgp-svg text.qgp-name { font: italic 700 14px 'Times New Roman', Georgia, serif; text-anchor: middle; fill: var(--qgp-axis); }
   .qgp-num { font-size: 11px; font-weight: 600; text-anchor: middle; fill: var(--qgp-num); }
+  /* `still`: a number keeps its place, a line passes behind its halo, and the soft ring of a point lies under the numbers */
+  .qgp-under.is-wrong .qgp-halo { fill: var(--bad-600); }
+  .qgp-under.is-held .qgp-halo { r: 20px; opacity: .28; }
+  .is-still .qgp-num { font-size: 10.5px; paint-order: stroke; stroke: var(--qgp-bg); stroke-width: 3px; stroke-linejoin: round; }
+  .is-still:is(.is-lf, .is-ix) .qgp-num { stroke-width: 5px; }                 /* straight lines in strong colours: more air around the number */
   .qgp-letter { font-size: 15px; font-weight: 800; text-anchor: middle; fill: var(--qgp-given); }
   .qgp-guide { stroke: var(--qgp-dot); stroke-width: 1.8; stroke-dasharray: 5 4; opacity: .75; }
 
@@ -22,6 +27,8 @@
   .qgp-shape polygon { fill: var(--qgp-given); }
   .qgp-shape.is-own path { stroke: #94a3b8; }
   .qgp-shape.is-ok path { stroke: var(--ok-600); }
+  .qgp-shape.is-bad path { stroke: var(--bad-600); }
+  .qgp-mark circle { fill: var(--bad-600); stroke: #fff; stroke-width: 2; }
   .qgp-shape.is-dash path { stroke-dasharray: 6 5; stroke-width: 2; }
   .qgp-shape.is-move path { stroke: var(--qgp-dot); stroke-dasharray: 1; stroke-dashoffset: 1; animation: qgp-walk 600ms cubic-bezier(.4, 0, .3, 1) calc(var(--qgp-k) * 750ms + 250ms) forwards; }
   .qgp-shape.is-move polygon { fill: var(--qgp-dot); opacity: 0; animation: qgp-show 120ms linear calc(var(--qgp-k) * 750ms + 800ms) forwards; }
@@ -30,6 +37,7 @@
 
   .qgp-dot { fill: var(--qgp-given); stroke: #fff; stroke-width: 2; }
   .qgp-dot.is-start { fill: #fff; stroke: var(--qgp-given); stroke-width: 2.6; }
+  .qgp-dot.is-was { fill: #fff; stroke: #94a3b8; stroke-width: 2; stroke-dasharray: 3 2.4; }
   .qgp-dot.is-ok { fill: var(--ok-600); }
   .qgp-dot.is-late { opacity: 0; animation: qgp-show 160ms linear 2350ms forwards; }
   .qgp-hover { fill: #99f6e4; stroke: var(--qgp-dot); stroke-width: 1.6; opacity: .7; }

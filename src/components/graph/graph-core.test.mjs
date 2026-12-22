@@ -1,7 +1,7 @@
 /* the shared graph step: node --test src/components/graph/graph-core.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tap, drag, drop, full, placed, checkSet, checkOrder, frame, guides, texts, pieces, missing, same, inside, NOTE, W } from './graph-core.js';
+import { tap, drag, drop, full, placed, checkSet, checkOrder, frame, guides, texts, pieces, missing, same, inside, lineOf, lineAt, onLine, sameLine, lineFrom, markOn, need, ownOf, NOTE, W, DOT } from './graph-core.js';
 import { picture } from './graph-testkit.mjs';
 
 const S = { n: 3 }, O = { n: 3, order: true }, WIN = [[-5, 5], [-5, 5]];
@@ -61,4 +61,47 @@ test('a line through any two points, any scribble of the student: no number vani
     if (n === 2) { const [run] = pieces(s, win); assert.equal(run.length, 2); for (const q of run) { assert.ok(inside(win, q, -1e-9)); assert.ok(q[0] === x0 || q[0] === x1 || Math.abs(q[1] - y0) < 1e-9 || Math.abs(q[1] - y1) < 1e-9); } }
   }
   console.log('numbers across a line in', over, 'of', all, 'random drawings'); assert.ok(over / all < 0.01);
+});
+test('line mode: a line from two points, kept in whole numbers', () => {
+  const l = lineOf([3, 4], [0, -2]); assert.deepEqual([l.m, l.b, l.dy, l.dx], [2, -2, 6, 3]); assert.deepEqual(lineAt(l, 1), [0, 3]);
+  assert.ok(onLine(l, [1, 0]) && !onLine(l, [1, 1])); assert.ok(sameLine(l, lineOf([2, 2], [1, 0]))); assert.ok(!sameLine(l, lineOf([2, 3], [1, 1])));
+  const u = lineOf([2, 5], [2, -1]); assert.equal(u.kind, 'up'); assert.equal(lineAt(u, 2), null); assert.ok(sameLine(u, lineOf([2, 0], [2, 1])) && !sameLine(u, lineOf([3, 0], [3, 1])) && !sameLine(u, l)); assert.ok(onLine(u, [2, 9]) && !onLine(u, [1, 9]));
+  assert.equal(lineFrom([[1, 1]]), null); assert.equal(lineFrom([[1, 1], [2, 2]]).m, 1); assert.equal(lineFrom([[2, 2]], [1, 1]).m, 1); assert.equal(lineFrom([], [1, 1]), null);
+  assert.deepEqual([need({}), need({ n: 3 }), need({ line: true }), need({ line: true, pin: [1, 1] })], [1, 3, 2, 1]);
+  assert.deepEqual([NOTE.moreThen(1), NOTE.moreThen(2)], ['בבדיקה הייתה עוד נקודה שלא במקום', 'בבדיקה היו עוד 2 נקודות שלא במקום']);
+  assert.equal(ownOf({}, [[1, 1], [2, 2]]).length, 0); assert.equal(ownOf({ line: true }, [[1, 1]]).length, 0); assert.equal(ownOf({ line: true }, [[1, 1], [2, 2]])[0].tone, 'own');
+});
+test('the ✕ of a wrong line: on the line, inside the picture, clear of the points; every number still stands', () => {
+  const f = frame(WIN), all = []; for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) all.push([x, y]);
+  for (let i = 0; i < all.length; i += 2) for (let k = i + 1; k < all.length; k += 3) {
+    const v = [all[i], all[k]], l = lineOf(...v), q = markOn(f, l, v); assert.ok(q, String(v));
+    for (const p of v) assert.ok(Math.hypot(q[0] - f.X(p[0]), q[1] - f.Y(p[1])) > 2 * DOT + 3, `${v}`);
+    picture(WIN, [{ ...l, tone: 'bad' }], v, String(v), true);
+  }
+});
+test('still: a number has one place whatever is drawn, never under a point, always on its side of the axis', () => {
+  let gone = 0, all = 0;
+  for (const win of [[[-7, 3], [-9, 2]], [[-3, 7], [-6, 4]], [[-1, 10], [-1, 7]]]) for (const still of ['left', 'right']) {
+    const f = frame(win), T0 = texts(f, { still }), ox = f.X(0), at = (n) => `${n.axis}${n.v}`, home = new Map(T0.nums.map((n) => [at(n), n]));
+    assert.equal(T0.nums.length, win[0][1] - win[0][0] + win[1][1] - win[1][0]); assert.ok(T0.nums.every((n) => n.axis === 'x' || (still === 'left' ? n.box[2] < ox : n.box[0] > ox)));
+    for (const [i, a] of T0.nums.entries()) for (const b of T0.nums.slice(i + 1)) assert.ok(a.box[0] >= b.box[2] + 1 || b.box[0] >= a.box[2] + 1 || a.box[1] >= b.box[3] + 1 || b.box[1] >= a.box[3] + 1, `${win} ${at(a)} ${at(b)}`);
+    for (let x = win[0][0]; x <= win[0][1]; x++) for (let y = win[1][0]; y <= win[1][1]; y++) {
+      const T = texts(f, { still, dots: [[x, y]], shapes: [{ kind: 'line', m: 2, b: 1 }] }); all++; gone += T.hidden.length;
+      assert.ok(T.hidden.length <= 1 && T.nums.length + T.hidden.length === T0.nums.length); T.nums.forEach((n) => assert.deepEqual(n, home.get(at(n))));
+    }
+  }
+  console.log(`still: a number left out for ${gone} of ${all} single points`);
+});
+test('still with a least unit of 26: no number is ever left out, under any two points; a letter and the ✕ keep clear of the numbers', () => {
+  let tight = 0, sum = 0;
+  for (const win of [[[-4, 4], [-9, 2], 26], [[-4, 4], [-1, 10], 26], [[-5, 5], [-5, 5]]]) for (const still of ['left', 'right']) {
+    const f = frame(win), full = texts(f, { still }).nums.length, all = []; assert.equal(f.u, 26); assert.equal(f.H, 26 * (win[1][1] - win[1][0]) + 28);
+    for (let x = win[0][0]; x <= win[0][1]; x++) for (let y = win[1][0]; y <= win[1][1]; y++) all.push([x, y]);
+    for (let i = 0; i < all.length; i++) for (let k = i + 1; k < all.length; k += 5) {
+      const v = [all[i], all[k]], l = { ...lineOf(...v), tone: 'bad' }, T = texts(f, { still, dots: v }), q = markOn(f, l, v, still);
+      assert.deepEqual(T.hidden, []); assert.equal(T.nums.length, full); assert.ok(q, `no ✕ for ${v}`);
+      const air = Math.min(...T.nums.map((n) => Math.hypot(Math.max(n.box[0] - q[0], 0, q[0] - n.box[2]), Math.max(n.box[1] - q[1], 0, q[1] - n.box[3])))); sum++; if (air < 9.5) tight++; assert.ok(air >= 7.5, `the ✕ on a number for ${v}: ${air}`);
+    }
+  }
+  console.log(`still: the ✕ nearer than 2px to a number in ${tight} of ${sum}`); assert.ok(tight / sum < 0.01);
 });

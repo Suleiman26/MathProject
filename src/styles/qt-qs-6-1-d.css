@@ -1,0 +1,16 @@
+/* "המלבן שמשתנה" (qtypes qs-6-1-d, src/topics/quadratic-solver/types/LiveRect.jsx). Prefix q61d-. */
+@layer page {
+  html[data-page="quadratic-solver"] #root .q61d-fig { max-width: 340px; margin: 0 auto; }
+  html[data-page="quadratic-solver"] #root .q61d-pic { display: block; width: 100%; height: auto; direction: ltr; overflow: visible; }
+  html[data-page="quadratic-solver"] .q61d-r { fill: var(--a-100); stroke: var(--a-600); stroke-width: 2.4; stroke-linejoin: round; }
+  html[data-page="quadratic-solver"] .q61d-r.is-ok { fill: var(--ok-100); stroke: var(--ok-600); }
+  html[data-page="quadratic-solver"] .q61d-was { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 6 4; }
+  html[data-page="quadratic-solver"] .q61d-pic text.q61d-n { font-family: inherit; font-size: 16px; font-weight: 800; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  html[data-page="quadratic-solver"] .q61d-pic text.q61d-n.is-w { fill: var(--a-700); }
+  /* air around the number and its unit in the marked box */
+  html[data-page="quadratic-solver"] .q61d .gk-sl-out { min-width: 78px; padding: 0 7px; }
+  @media (max-width: 359.98px) { html[data-page="quadratic-solver"] .q61d .gk-sl-out { min-width: 68px; padding: 0 3px; } }
+  /* always there, so nothing moves when it fills */
+  html[data-page="quadratic-solver"] .q61d-key { display: flex; justify-content: center; align-items: center; gap: 8px; height: 26px; font-size: .98rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  html[data-page="quadratic-solver"] .q61d-key > i { width: 24px; height: 0; border-top: 2.5px dashed var(--ink-3); }
+}
