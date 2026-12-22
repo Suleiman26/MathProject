@@ -221,6 +221,17 @@ test('snugH: the lowest of 136 / 168 / 200 that draws it as big as 200 and place
   assert.equal(snugH({ points: { A: [0, 0], B: [3, 0], C: [1.5, 6] } }), 200);
 });
 
+test('the layout centres the shape itself, and the stage opts out of mp-runtime\'s sliding (data-mp-keep)', () => {
+  for (const [name, gen] of Object.entries(FAMILIES)) for (let s = 1; s <= 20; s++) {
+    const fig = gen(rng(s * 7919 + name.length));
+    for (const H of [snugH(fig), 240]) {
+      const P = Object.values(layout(fig, { H }).pts), mid = (k) => (Math.min(...P.map((p) => p[k])) + Math.max(...P.map((p) => p[k]))) / 2;
+      assert.ok(Math.abs(mid(0) - STAGE_W / 2) < 0.01 && Math.abs(mid(1) - H / 2) < 0.01, `${name} ${s} H ${H}`);
+    }
+  }
+  for (const f of ['GeoFig.jsx', 'Pieces.jsx']) assert.match(readFileSync(new URL(`./${f}`, import.meta.url), 'utf8'), /className=\{`gk-stage[^\n]*data-mp-keep=""/, f);
+});
+
 test('text boxes: an expression is ≥ 3.5× as wide as a digit; sizes follow the locked tokens', () => {
   assert.ok(textBox('2x + 10°', SIZE.expr).w >= 3.5 * textBox('5', SIZE.value).w);
   assert.deepEqual(SIZE, { letter: 15, value: 14, ask: 16, expr: 13, note: 13 });
