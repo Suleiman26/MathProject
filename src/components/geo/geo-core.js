@@ -14,12 +14,18 @@
      angles:  [{ v, a, b, arcs, right, reflex, value, expr, ask, sector }]   the angle a-v-b; the small one unless
                                                       reflex (or use polyAngles() to get the interior one, reflex
                                                       when it is); right = the 9px square
+              wide: true = the WHOLE angle over a line that splits it: no text of its own, a bigger arc (r 30) that GeoFig draws
+              only while it is asked (veil) or has a state; right + value: the square, and "90°" beside it
      regions: [{ id, pts:[...3+ names] }]            tintable / tappable areas (tint by state)
      circles: [{ c:'O', r }]  arcs: [{ c:'O', r, from, to }]   (degrees, counter-clockwise, maths)
      grid:    true                                   dot paper: the lattice of whole points (one unit ≥ 22px)
      notes:   [{ at:'A', text:'קיר', dir:[0,1] }]    free texts (story drawings), placed like the others
      frame:   [[x0, y0], [x1, y1]]                   K0b live figures: a fixed frame (with a fixed pad: never rescales)
      handles: ['C']                                  K0b: points with a drag handle (their letters keep clear of it)
+     body:    false | ['t']                          the light body fill (P0): by default every OUTER polygon gets it, unless the
+                                                      figure has regions (they are the task) or a layer under it (a story)
+   layout option under(L) → [{ id?, d?, cls?, segs:[[[x,y],[x,y]], …] }]: drawings UNDER the figure, in screen pixels, made from the
+   finished lines (L.pts, L.lines). Their segs are obstacles of the placer like any line. They never carry a number or a state.
    layout(fig, { W:288, H:200|240|288 }) → L, everything in screen pixels of a `0 0 W H` viewBox.
    THE ONE TEXT PLACER: every text (letters → values → "?" → expressions → notes, in that order) goes through ONE
    search against every segment (sides, altitudes, diagonals, extensions), every arc / circle / mark and every text
@@ -32,10 +38,15 @@ export const SIZE = { letter: 15, value: 14, ask: 16, expr: 13, note: 13 };
 const ORDER = { letter: 0, value: 1, ask: 2, expr: 3, note: 4 };
 export const ARC_R = 18, ARC_STEP = 4, SQUARE = 9, TICK_HALF = 6, TICK_GAP = 4.6, CHEV = 7;
 const ARC_TIER = 2 * ARC_STEP + 3;
+export const WIDE_R = 30;        // a whole angle over the line that splits it: its arc runs outside the arcs of the parts
 const HIT_W = 22, PULL_BUSY = 28, PULL = 12, WEDGE = 30;
 export const CLEAR = 2.5;        // air between a text's box and any line
 const TEXT_AIR = 2;              // air between two texts
 const DOT_R = 2.6;
+export const ASK_FAR = 22;       // a side's "?": its middle is at most this far from the side
+export const SEL_R = 60;         // a selected angle's hatched wedge
+export const HALO_W = 10, HALO_TRIM = 12;  // focus: a halo 10 wide with round ends, over 7px before each corner
+export const BADGE_R = 9, BADGE_OFF = 14;  // ✓ / ✕: its radius, and its distance from a side
 
 /* ── small maths ─────────────────────────────────────────────────────────── */
 export const cross = (p, q) => p[0] * q[1] - p[1] * q[0];
@@ -184,7 +195,7 @@ export const toMath = (L, q) => [L.fit.x0 + (q[0] - L.fit.ox) / L.fit.s, L.fit.y
 export function layout(fig, opt = {}) {
   const W = opt.W || STAGE_W, H = opt.H || 240;
   for (const pad of opt.pad ? [opt.pad] : [30, 36, 42, 50]) {
-    const L = build(fig, W, H, pad);
+    const L = build(fig, W, H, pad, opt.under);
     if (!L.errors.length || opt.pad) return L;
     if (pad === 50) return L;
   }
@@ -209,7 +220,8 @@ function fitScale(fig, W, H, pad) {
   return { s, to, x0, y0, x1, y1, ox, oy };
 }
 
-function build(fig, W, H, pad) {
+const onEdge = (p, pts) => pts.some((q, i) => distPointSeg(p, q, pts[(i + 1) % pts.length]) < 0.5);
+function build(fig, W, H, pad, under) {
   const { s, to, x0, y1, ox, oy } = fitScale(fig, W, H, pad);
   const pts = {};
   for (const n of Object.keys(fig.points)) pts[n] = to(fig.points[n]);
@@ -286,14 +298,16 @@ function build(fig, W, H, pad) {
     const id = a.id || `a:${a.a}${a.v}${a.b}`;
     return { id, spec: a, vn: a.v, v, u1, u2, big, bis, r: ARC_R, wide: big ? 2 * Math.PI - angleBetween(u1, u2) : angleBetween(u1, u2), i };
   });
-  const touch = (a, b) => a !== b && a.vn === b.vn && (sameRay(a.u1, b.u1) || sameRay(a.u1, b.u2) || sameRay(a.u2, b.u1) || sameRay(a.u2, b.u2));
+  // two angles beside each other keep the same radius (equal halves look equal); one INSIDE the other gets its own tier
+  const apart = (a, b) => angleBetween(a.bis, b.bis) > Math.max(a.wide, b.wide) / 2 - 1e-6 && !a.big && !b.big;
+  const touch = (a, b) => a !== b && !a.spec.wide && !b.spec.wide && !apart(a, b) && a.vn === b.vn && (sameRay(a.u1, b.u1) || sameRay(a.u1, b.u2) || sameRay(a.u2, b.u1) || sameRay(a.u2, b.u2));
   const tier = new Map();
   for (const a of [...angles].sort((x, y) => y.wide - x.wide)) {
     const taken = new Set(angles.filter((b) => touch(a, b) && tier.has(b.id)).map((b) => tier.get(b.id)));
     tier.set(a.id, taken.has(0) ? (taken.has(1) ? 2 : 1) : 0);
   }
   for (const a of angles) {
-    const sp = a.spec, r0 = ARC_R + (tier.get(a.id) || 0) * ARC_TIER;
+    const sp = a.spec, r0 = sp.wide ? WIDE_R : ARC_R + (tier.get(a.id) || 0) * ARC_TIER;
     a.r = r0;
     const n = sp.right ? 0 : Math.max(sp.arcs || 0, (sp.value || sp.expr || sp.ask) && !sp.right ? 1 : 0);
     a.arcD = [];
@@ -312,6 +326,11 @@ function build(fig, W, H, pad) {
       const poly = arcPoly(a.v, a.u1, a.u2, r, a.big, 12);
       for (let j = 0; j < poly.length - 1; j++) L.obs.push({ id: `${a.id}:arc`, a: poly[j], b: poly[j + 1] });
       a.outer = r;
+    }
+    if (sp.wide || (sp.right && (sp.value || sp.ask))) {      // an arc that is drawn only sometimes: the texts keep clear of it always
+      const poly = arcPoly(a.v, a.u1, a.u2, r0, a.big, 12);
+      for (let j = 0; j < poly.length - 1; j++) L.obs.push({ id: `${a.id}:arc`, a: poly[j], b: poly[j + 1] });
+      if (!sp.wide) a.outer = Math.max(a.outer, r0);
     }
     a.sector = sectorPath(a.v, a.u1, a.u2, Math.max(r0, a.outer), a.big);
     a.d = arcPath(a.v, a.u1, a.u2, r0, a.big);
@@ -355,6 +374,12 @@ function build(fig, W, H, pad) {
   }
   for (const a of L.angles) L.hits.push({ id: a.id, kind: 'ang', shape: 'wedge', d: sectorPath(a.v, a.u1, a.u2, WEDGE, a.big), c: add(a.v, mul(a.bis, ARC_R)) });
   for (const r of L.regions) L.hits.push({ id: r.id, kind: 'region', shape: 'poly', pts: r.pts, c: r.c });
+
+  // the layer under the figure (story context): drawn first, and every text and badge keeps clear of it
+  L.under = under ? under(L).map((u, i) => ({ id: `u:${u.id || i}`, d: u.d || null, cls: u.cls || '', segs: u.segs || [] })) : [];
+  for (const u of L.under) for (const [a, b] of u.segs) L.obs.push({ id: u.id, a, b });
+  const outer = (pg) => !L.polys.some((o) => o !== pg && Math.abs(shoelace2(o.pts)) > Math.abs(shoelace2(pg.pts)) + 1e-6 && pg.pts.every((q) => inPoly(q, o.pts) || onEdge(q, o.pts)));
+  for (const pg of L.polys) pg.body = Array.isArray(fig.body) ? fig.body.includes(pg.id) : fig.body !== false && !L.regions.length && (fig.body === true || !L.under.length) && outer(pg);
 
   placeTexts(L, fig);
   L.errors = textErrors(L);
@@ -436,6 +461,7 @@ function placeTexts(L, fig) {
           for (const t of [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82]) {
             const at = add(a, mul(sub(b, a), t));
             const k = reach(w, h, n2) + gap;
+            if (kind === 'ask' && k > ASK_FAR) continue;     // a "?" stays by its side: it slides along it, never drifts off
             yield [at[0] + n2[0] * k, at[1] + n2[1] * k];
           }
         }
@@ -527,7 +553,7 @@ export function anchorOf(L, id) {
     · unmarked near-equal sides (< 8 % apart) and unmarked near-right angles (84°–96°) of every polygon. `allow` names
       the pairs that are equal BY DEFINITION and so need no tick, e.g. ['AB=CD', 'BC=DA'] in a parallelogram;
     · marks that lie: sides with the same tick count not equal (> 1 %), sides with the same chevron count not parallel,
-      angles with the same arc count (≥ 2) not equal (> 0.5°), a right-angle mark that is not 90°;
+      angles MARKED with the same arc count (`arcs`, 1 too) not equal (> 0.5°), a right-angle mark that is not 90°;
     · a value / expression / "?" of an angle that a drawn line from its vertex splits in two: wherever it sits, it would
       read as one of the halves (a whole angle with a diagonal through it is an authoring error: mark the half). */
 export function honestyIssues(fig, opt = {}) {
@@ -543,6 +569,9 @@ export function honestyIssues(fig, opt = {}) {
     const k1 = pairKey(a1, b1), k2 = pairKey(a2, b2), m1 = pairKey(p[0], p[1]), m2 = pairKey(q[0], q[1]);
     return (k1 === m1 && k2 === m2) || (k1 === m2 && k2 === m1);
   });
+  // three right-angle marks in a quadrilateral make it a rectangle: its opposite sides are equal by the marks, no tick needed
+  const rightAt = (v) => (fig.angles || []).some((a) => a.v === v && a.right);
+  const rectPair = (pg, i, j) => pg.pts.length === 4 && j - i === 2 && pg.pts.filter(rightAt).length >= 3;
   const ticksOf = (a, b) => { const s = (fig.sides || []).find((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a)); return s ? s.ticks || 0 : 0; };
   for (const pg of fig.polys || []) {
     const P = pg.pts.map((n) => P0[n]), k = P.length;
@@ -552,7 +581,7 @@ export function honestyIssues(fig, opt = {}) {
       const near = Math.abs(l1 - l2) / Math.max(l1, l2) < 0.08;
       const t1 = ticksOf(a1, b1), t2 = ticksOf(a2, b2);
       const printed = shown.has(pairKey(a1, b1)) && shown.has(pairKey(a2, b2));
-      if (near && !printed && !(t1 && t1 === t2) && !allowed(a1, b1, a2, b2)) out.push(`${pg.id}: ${a1}${b1} ≈ ${a2}${b2} unmarked`);
+      if (near && !printed && !(t1 && t1 === t2) && !allowed(a1, b1, a2, b2) && !rectPair(pg, i, j)) out.push(`${pg.id}: ${a1}${b1} ≈ ${a2}${b2} unmarked`);
     }
     const ang = interiorAngles(P);
     ang.forEach((d, i) => {
@@ -578,7 +607,7 @@ export function honestyIssues(fig, opt = {}) {
     return a.big || fig.reflexAt === a.v && !a.right ? 360 - d : d;
   };
   const arcG = {};
-  for (const a of fig.angles || []) if ((a.arcs || 0) >= 2) (arcG[a.arcs] = arcG[a.arcs] || []).push(a);
+  for (const a of fig.angles || []) if (a.arcs) (arcG[a.arcs] = arcG[a.arcs] || []).push(a);
   for (const g of Object.values(arcG)) {
     const ms = g.map(measure);
     if (Math.max(...ms) - Math.min(...ms) > 0.5) out.push(`arcs say ${g.map((a) => '∢' + a.v).join(' = ')} but they are ${ms.map((x) => x.toFixed(1)).join(' / ')}`);
@@ -606,9 +635,16 @@ export function honestyIssues(fig, opt = {}) {
 }
 
 /* ── where a ✓ / ✕ badge goes: beside its part, OFF the figure, by the same rules as every text ───────────── */
-export function badgeSpot(L, id, R = 9) {
-  const box = (p) => ({ kind: 'badge', text: '✓', x: p[0], y: p[1], w: 2 * R + 2, h: 2 * R + 2 });
-  const free = (p, outside) => !errorsOf(L, box(p), L.texts).length && (!outside || L.polys.every((pg) => !inPoly(p, pg.pts)));
+export function badgeErrors(L, p, R = BADGE_R) {
+  const out = [], e = R + 2;
+  if (p[0] < e || p[1] < e || p[0] > L.W - e || p[1] > L.H - e) out.push('badge leaves the view');
+  for (const o of L.obs) if (distPointSeg(p, o.a, o.b) < e) out.push(`badge on ${o.id}`);
+  for (const d of L.dots) if (dist(p, d.c) < e + DOT_R) out.push(`badge covers point ${d.id}`);
+  for (const t of L.texts) { const b = boxOf(t); if (Math.hypot(Math.max(b[0] - p[0], 0, p[0] - b[2]), Math.max(b[1] - p[1], 0, p[1] - b[3])) < e - 0.5) out.push(`badge meets "${t.text}"`); }
+  return out;
+}
+export function badgeSpot(L, id) {
+  const free = (p, outside) => !badgeErrors(L, p).length && (!outside || L.polys.every((pg) => !inPoly(p, pg.pts)));
   const all = Object.values(L.pts), cen = mul(all.reduce((s, p) => add(s, p), [0, 0]), 1 / Math.max(all.length, 1));
   const cands = [];
   const rot = (d, t) => [d[0] * Math.cos(t) - d[1] * Math.sin(t), d[0] * Math.sin(t) + d[1] * Math.cos(t)];
@@ -621,7 +657,7 @@ export function badgeSpot(L, id, R = 9) {
     let n = [-dir[1], dir[0]];
     if (dot(n, sub(m, cen)) < 0) n = mul(n, -1);
     const lg = dist(ln.a, ln.b);
-    for (const d of [15, 20, 26, 34]) for (const f of [0, 0.15, -0.15, 0.3, -0.3]) cands.push(add(add(m, mul(dir, f * lg)), mul(n, d)));
+    for (const d of [BADGE_OFF, 18, 23, 30]) for (const f of [0, 0.08, -0.08, 0.15, -0.15, 0.22, -0.22, 0.3, -0.3]) cands.push(add(add(m, mul(dir, f * lg)), mul(n, d)));
     for (const d of [15, 20, 26]) for (const f of [0, 0.15, -0.15, 0.3, -0.3, 0.42, -0.42]) cands.push(add(add(m, mul(dir, f * lg)), mul(n, -d)));
     for (const d of [15, 20]) for (const f of [0.42, -0.42]) cands.push(add(add(m, mul(dir, f * lg)), mul(n, d)));
   } else if (pg) {
@@ -642,6 +678,34 @@ export function badgeSpot(L, id, R = 9) {
   const at = anchorOf(L, id) || cen;                       // last resort: a ring around the part
   for (const d of [24, 32, 42, 54]) for (let i = 0; i < 16; i++) cands.push(add(at, [d * Math.cos(i * Math.PI / 8), d * Math.sin(i * Math.PI / 8)]));
   return cands.find((p) => free(p, true)) || cands.find((p) => free(p, false)) || cands[0];
+}
+
+/* ── numbers win: which texts stand on a halo, a hatch or a tint (they get a solid white plate behind them) ───── */
+/** a line's focus halo: [a, b] trimmed at both corners, so it never runs under a letter or a corner's arc */
+export function haloEnds(ln) {
+  const d = unit(sub(ln.b, ln.a)), t = Math.min(HALO_TRIM, dist(ln.a, ln.b) / 4);
+  return [add(ln.a, mul(d, t)), sub(ln.b, mul(d, t))];
+}
+const boxMeetsPoly = (b, pts) => pts.some((p) => inBox(p, b)) || inPoly([(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], pts)
+  || pts.some((p, i) => segBoxDist(p, pts[(i + 1) % pts.length], b) === 0);
+/** the indexes (in L.texts) of the texts that touch one of them; states as GeoFig gets them. The light body fill is not a tint */
+export function plateTexts(L, states = {}) {
+  const bands = [], areas = [];
+  const wedge = (a, r) => [a.v, ...arcPoly(a.v, a.u1, a.u2, r, a.big, 14)];
+  for (const g of L.lines) if (states[g.id] === 'focus') bands.push([haloEnds(g)]);
+  for (const a of L.angles) {
+    const s = states[a.id];
+    if (s === 'focus') { const q = arcPoly(a.v, a.u1, a.u2, a.r, a.big, 12); bands.push(q.slice(1).map((p, i) => [q[i], p])); }
+    else if (s === 'selected') areas.push(wedge(a, SEL_R));
+    else if (s === 'ok' || s === 'bad' || s === 'ask' || (a.spec.ask && !s)) areas.push(wedge(a, Math.max(a.r, a.outer)));
+  }
+  for (const g of [...L.polys, ...L.regions]) if (['ok', 'bad', 'selected'].includes(states[g.id])) areas.push(g.pts);
+  const out = [];
+  L.texts.forEach((t, i) => {
+    const b = boxOf(t);
+    if (bands.some((segs) => segs.some(([p, q]) => segBoxDist(p, q, b) < HALO_W / 2 + 0.5)) || areas.some((pts) => boxMeetsPoly(b, pts))) out.push(i);
+  });
+  return out;
 }
 
 /* ── the stage height that suits a figure: the smallest of 200 / 240 / 288 that draws it (almost) as big ──── */
