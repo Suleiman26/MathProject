@@ -1,0 +1,18 @@
+/* "מאזניים נוטים" (qtypes ineq-1-1-f): src/topics/inequalities/TiltScale.jsx. Prefix iqt-. Inequalities page only.
+   The balance itself: src/styles/qt-balance-pic.css. Here: marked things (a dashed ghost), the line under the balance. */
+@layer page {
+  html[data-page="inequalities"] #root .iqt-stage .bal-grp { cursor: pointer; touch-action: manipulation; }
+  html[data-page="inequalities"] #root .iqt-stage .bal-grp:disabled { cursor: default; opacity: 1; }
+  html[data-page="inequalities"] #root .iqt-stage .bal-foot { width: 56px; }
+  html[data-page="inequalities"] #root .iqt-it { display: block; border-radius: 7px; outline: 1.5px dashed transparent; outline-offset: 0; transition: outline-color 140ms ease; }
+  html[data-page="inequalities"] #root .iqt-it > svg { transition: opacity 140ms ease; }
+  html[data-page="inequalities"] #root .iqt-it.is-marked { outline-color: var(--a-700, #6d28d9); }
+  html[data-page="inequalities"] #root .iqt-it.is-marked > svg { opacity: .3; }
+  html[data-page="inequalities"] #root .iqt-line { margin: 8px 0 4px; }
+  html[data-page="inequalities"] #root .iqt-said { margin: 0 0 4px; text-align: center; font-size: 1rem; font-weight: 600; line-height: 1.7; color: var(--ok-800, #166534); }
+  html[data-page="inequalities"] #root .iqt-row { display: flex; justify-content: center; margin: 0 0 4px; }
+  html[data-page="inequalities"] #root .iqt-undo { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+  html[data-page="inequalities"] #root .iqt-undo > span { font-size: 1.15rem; line-height: 1; }
+  html[data-page="inequalities"] #root .iqt-undo:disabled { opacity: .45; }
+  @media (prefers-reduced-motion: reduce) { html[data-page="inequalities"] #root :is(.iqt-it, .iqt-it > svg) { transition: none; } }
+}
