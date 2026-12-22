@@ -4639,74 +4639,218 @@
       "ref": "src/topics/intersection/LineOnCurve.jsx, line-on-curve.js; src/components/graph/"
     },
     {
-      "id": "pp-2-1-f",
+      "id": "qs-4-1-d",
       "date": "2026-12-22",
-      "tab": "2. הזזות של פרבולה › תרגול נוסף › חמש נקודות, פרבולה אחת",
-      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-1-f",
-      "type": "חמש נקודות, פרבולה אחת",
-      "desc": "נוסחה של פרבולה מוזזת ורשת ריקה: מסמנים את חמש הנקודות שלה, ורק כשכולן נכונות הפרבולה עוברת דרכן. אחר כך מחשבים y של נקודה רחוקה, מחוץ לציור.",
+      "tab": "4. נוסחת השורשים › תרגול נוסף › מי המקדמים?",
+      "href": "/topics/quadratic-solver?ch=4.%20%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%94%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-4-1-d",
+      "type": "מי המקדמים?",
+      "desc": "משוואה שהאיברים שלה לא בסדר הרגיל, ואחריה משוואה עם איברים בשני האגפים. מקלידים את a, b ו-c עם הסימן.",
       "answer": [
-        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadratic-solver/types/WhoCoefs.jsx, who-coefs.js"
+    },
+    {
+      "id": "cir-4-1-e",
+      "date": "2026-12-22",
+      "tab": "4. שטח › תרגול נוסף › גזרות ושטחים",
+      "href": "/topics/circle?ch=4.%20%D7%A9%D7%98%D7%97&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-4-1-e",
+      "type": "גזרות ושטחים",
+      "desc": "כרטיסים עם רדיוס וזווית מרכזית, ושלושה שטחים. שמים כל גזרה אצל השטח שלה. הרדיוסים שונים, ולכן זווית גדולה יותר היא לא תמיד שטח גדול יותר.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/SectorMatch.jsx, sector-match.js; src/components/sort/"
+    },
+    {
+      "id": "qs-6-1-f",
+      "date": "2026-12-22",
+      "tab": "6. שאלות מילוליות › תרגול נוסף › אותם מספרים",
+      "href": "/topics/quadratic-solver?ch=6.%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9E%D7%99%D7%9C%D7%95%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-6-1-f",
+      "type": "אותם מספרים, סיפור אחר",
+      "desc": "חמישה סיפורים של משפט אחד עם אותם שני מספרים, וארבע משוואות: מכפלה, סכום, היקף וחצי מכפלה. שמים כל סיפור אצל המשוואה שלו, ובסוף רואים אילו מהן ריבועיות.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/SameNumbers.jsx, same-numbers.js; src/components/sort/"
+    },
+    {
+      "id": "pp-11-1-d",
+      "date": "2026-12-22",
+      "tab": "11. חקירה מלאה › תרגול נוסף › שתי פרבולות",
+      "href": "/topics/parabola-practice?ch=11.%20%D7%97%D7%A7%D7%99%D7%A8%D7%94%20%D7%9E%D7%9C%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-11-1-d",
+      "type": "תעודת זהות של פרבולה",
+      "desc": "שתי פונקציות שנבדלות רק בסימנים, ושישה כרטיסי עובדות: קודקוד, שורשים, חיתוך עם ציר y, ציר סימטריה וכיוון. ממיינים: רק לאחת, לשתיהן או לאף אחת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/TwoParabolas.jsx, two-parabolas.js; src/components/sort/"
+    },
+    {
+      "id": "ineq-2-1-d",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › ארבעה ציורים",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-1-d",
+      "type": "ארבע קרניים, מספר אחד",
+      "desc": "ארבעה ציורים קטנים של ציר מספרים עם אותו מספר, שנבדלים בכיוון של הקו הצבוע ובעיגול. שמים אצל כל ציור את אי-השוויונות ואת המשפטים במילים שמתאימים לו.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "easy",
+      "ref": "src/topics/inequalities/FourRays.jsx, four-rays.js; src/components/sort/"
+    },
+    {
+      "id": "ineq-2-2-f",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › ארבעה ציורים",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-1-d",
+      "type": "מילים, סימן וציר",
+      "desc": "אותו סוג כמו \"ארבעה ציורים\" (ineq-2-1-d): המילים, הסימנים והציורים נפגשים באותו מיון.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "easy",
+      "ref": "src/topics/inequalities/FourRays.jsx, four-rays.js; src/components/sort/"
+    },
+    {
+      "id": "cir-1-1-f",
+      "date": "2026-12-22",
+      "tab": "1. היכרות › תרגול נוסף › איזה חלק מתואר?",
+      "href": "/topics/circle?ch=1.%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-1-1-f",
+      "type": "הגדרה לכל חלק",
+      "desc": "ארבעה ציורים קטנים של חלקי המעגל בלי שמות, וחמישה תיאורים במילים. שמים כל תיאור אצל הציור שלו, ובסוף רואים את השם.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "easy",
+      "ref": "src/topics/circle/types/PartWords.jsx, part-words.js; src/components/sort/"
+    },
+    {
+      "id": "qs-3-1-e",
+      "date": "2026-12-22",
+      "tab": "3. בידוד x² › תרגול נוסף › בלי לפתור",
+      "href": "/topics/quadratic-solver?ch=3.%20%D7%91%D7%99%D7%93%D7%95%D7%93%20x%C2%B2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-3-1-e",
+      "type": "כמה פתרונות יש?",
+      "desc": "שש משוואות ושלוש קופסאות: שני פתרונות, פתרון אחד, אין פתרון. ממיינים בלי לפתור עד הסוף, לפי המספר ש-x² שווה לו אחרי הבידוד (קופסה יכולה להישאר ריקה). הודעת הטעות מבודדת את x² ושואלת על הריבוע.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/NoSolving.jsx, no-solving.js; src/components/sort/"
+    },
+    {
+      "id": "ea-4-2-e",
+      "date": "2026-12-22",
+      "tab": "4 — לינארית עם מכנה › תרגול נוסף › אותו פתרון?",
+      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-2-e",
+      "type": "אותו פתרון או פתרון אחר?",
+      "desc": "משוואה עם שבר למעלה ושש משוואות שדומות לה. ממיינים לאילו יש אותו פתרון ולאילו פתרון אחר. הודעת הטעות אומרת מה עשו למשוואה, ובסוף רואים את הפתרון של כל כרטיס.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SameSolution.jsx, same-solution.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "ea-6-5-f",
+      "date": "2026-12-22",
+      "tab": "6 — הכל יחד › תרגול נוסף › מה יישאר?",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-5-f",
+      "type": "לינארית או ריבועית?",
+      "desc": "חמש משוואות עם סוגריים ושתי קופסאות. לפני שפותחים סוגריים מחליטים אם האיברים עם x² מתבטלים ונשארת משוואה לינארית, או שנשארת ריבועית. בסוף רואים מה יצא מכל משוואה.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/WhatRemains.jsx, what-remains.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "ea-7-3-e",
+      "date": "2026-12-22",
+      "tab": "6 — הכל יחד › תרגול נוסף › איך זה מתפרק?",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-7-3-e",
+      "type": "ארבע שיטות, ארבע קופסאות",
+      "desc": "חמש משוואות ריבועיות לא מסודרות וארבע קופסאות: גורם משותף, הפרש ריבועים, סוגריים בריבוע, טרינום עם שני סוגריים שונים. מעבירים הכול לאגף אחד ומחליטים איך הביטוי מתפרק (קופסה יכולה להישאר ריקה). בסוף רואים את הפירוק של כל משוואה.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/HowFactors.jsx, how-factors.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "pp-1-1-d",
+      "date": "2026-12-22",
+      "tab": "1. השפעת מקדמים › תרגול נוסף › דרך שתי נקודות",
+      "href": "/topics/parabola-practice?ch=1.%20%D7%94%D7%A9%D7%A4%D7%A2%D7%AA%20%D7%9E%D7%A7%D7%93%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-1-1-d",
+      "type": "פרבולה דרך שתי נקודות",
+      "desc": "שתי נקודות מסומנות, ושני מחוונים קובעים את a ואת c. הפרבולה מצוירת רק אחרי בדיקה, אז מחשבים קודם. אחר כך הגובה ב-x שמחוץ לשרטוט, בהקלדה.",
+      "answer": [
+        "slider",
         "type-number"
       ],
       "level": "medium",
-      "ref": "src/topics/parabola-practice/types/FivePoints.jsx, five-points.js; src/components/graph/"
+      "ref": "src/topics/parabola-practice/types/TwoCoefs.jsx, two-coefs.js"
     },
     {
-      "id": "pp-6-1-b",
+      "id": "lf-5-1-f",
       "date": "2026-12-22",
-      "tab": "6. שרטוט חופשי › תרגול נוסף › טבלה ואז ציור",
-      "href": "/topics/parabola-practice?ch=6.%20%D7%A9%D7%A8%D7%98%D7%95%D7%98%20%D7%97%D7%95%D7%A4%D7%A9%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-6-1-b",
-      "type": "טבלה ואז ציור",
-      "desc": "משלימים טבלת ערכים, מסמנים את חמש הנקודות ברשת, ואז בלי לחשב מסמנים עוד נקודה על הפרבולה, לפי הסימטריה.",
+      "tab": "5. חישוב שיפוע › תרגול נוסף › מדרגות שוות",
+      "href": "/topics/linear-function?ch=5.%20%D7%97%D7%99%D7%A9%D7%95%D7%91%20%D7%A9%D7%99%D7%A4%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-5-1-f",
+      "type": "מדרגות שוות",
+      "desc": "שיפוע נתון ובונים לו שתי מדרגות בגדלים שונים במחוון: פעם כמה למעלה או למטה, ופעם כמה ימינה. בסוף מדרגה ארוכה שלא נכנסת לשרטוט, בהקלדה.",
       "answer": [
-        "type-numbers",
-        "tap-figure"
-      ],
-      "level": "medium",
-      "ref": "src/topics/parabola-practice/types/TableDraw.jsx, table-draw.js; src/components/graph/"
-    },
-    {
-      "id": "pp-2-2-d",
-      "date": "2026-12-22",
-      "tab": "2. הזזות של פרבולה › תרגול נוסף › שתי נקודות באותו גובה",
-      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-2-d",
-      "type": "שתי נקודות באותו גובה",
-      "desc": "פרבולה שזזה לצד עוברת דרך שתי נקודות באותו גובה. מסמנים איפה היא נוגעת בציר x (אחרי טעות רואים את הפרבולה שסימנו), בוחרים את הנוסחה, ומוצאים את p לשתי נקודות רחוקות.",
-      "answer": [
-        "tap-figure",
-        "choice",
+        "slider",
         "type-number"
       ],
       "level": "medium",
-      "ref": "src/topics/parabola-practice/types/SameHeight.jsx, same-height.js; src/components/graph/"
+      "ref": "src/topics/linear-function/EqualStairs.jsx, equal-stairs.js"
     },
     {
-      "id": "ineq-4-1-d",
+      "id": "ix-2-1-e",
       "date": "2026-12-22",
-      "tab": "4. אי-שוויון ריבועי › תרגול נוסף › בנו את הפרבולה",
-      "href": "/topics/inequalities?ch=4.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-4-1-d",
-      "type": "בנו את הפרבולה",
-      "desc": "נתון הפתרון של אי-שוויון ריבועי. מסמנים את שני השורשים, בוחרים ישרה או הפוכה, ואחרי טעות רואים את התחום של הפרבולה שבנו. אחר כך בוחרים נוסחה לפתרון אחר עם אותם שורשים.",
+      "tab": "2. ישר–פרבולה › תרגול נוסף › ישר אופקי",
+      "href": "/topics/intersection?ch=2.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-2-1-e",
+      "type": "ישר אופקי שעולה ויורד",
+      "desc": "משוואה של פרבולה, והמחוון קובע את הגובה של ישר אופקי שיש לו איתה נקודה משותפת אחת. הפרבולה מצוירת רק בסוף. אחר כך בוחרים לאילו k אין נקודות משותפות.",
       "answer": [
-        "tap-figure",
+        "slider",
         "choice"
       ],
       "level": "medium",
-      "ref": "src/topics/inequalities/BuildParabola.jsx, build-parabola.js; src/components/graph/"
+      "ref": "src/topics/intersection/HorizontalLine.jsx, horizontal-line.js, slide-kit.js"
     },
     {
-      "id": "pp-11-1-f",
+      "id": "ix-3-2-d",
       "date": "2026-12-22",
-      "tab": "11. חקירה מלאה › תרגול נוסף › הפרבולה הנסתרת",
-      "href": "/topics/parabola-practice?ch=11.%20%D7%97%D7%A7%D7%99%D7%A8%D7%94%20%D7%9E%D7%9C%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-11-1-f",
-      "type": "הפרבולה הנסתרת",
-      "desc": "פרבולה מוסתרת וחמישה ממצאים סגורים. חושפים כמה שפחות ממצאים, ובונים את הפרבולה מקודקוד ועוד נקודה. אם יש עוד פרבולות שמתאימות, חושפים עוד ממצא.",
+      "tab": "3. פרבולה–פרבולה › תרגול נוסף › פרבולה שזזה",
+      "href": "/topics/intersection?ch=3.%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-3-2-d",
+      "type": "פרבולה שזזה",
+      "desc": "פרבולה אחת קבועה, והמחוון קובע את c של פרבולה שפתוחה לכיוון ההפוך, כדי שייפגשו ב-x הנתון. אחר כך בוחרים לאילו c הן לא נפגשות, ובסוף מזיזים בחופשיות.",
       "answer": [
-        "tap-figure"
+        "slider",
+        "choice"
       ],
       "level": "medium",
-      "ref": "src/topics/parabola-practice/types/HiddenParabola.jsx, hidden-parabola.js; src/components/graph/"
+      "ref": "src/topics/intersection/MeetingParabolas.jsx, meeting-parabolas.js, slide-kit.js"
+    },
+    {
+      "id": "pp-1-1-f",
+      "date": "2026-12-22",
+      "tab": "1. השפעת מקדמים › תרגול נוסף › השביל של הקודקוד",
+      "href": "/topics/parabola-practice?ch=1.%20%D7%94%D7%A9%D7%A4%D7%A2%D7%AA%20%D7%9E%D7%A7%D7%93%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-1-1-f",
+      "type": "השביל של הקודקוד",
+      "desc": "מזיזים את b והקודקוד משאיר נקודות וטבלה. לפי הקשר מוצאים איפה הוא יהיה ב-b רחוק, ואחר כך בוחרים איזו נקודה של הפרבולה לא זזה.",
+      "answer": [
+        "slider",
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/VertexTrail.jsx, vertex-trail.js"
     }
   ]
 }

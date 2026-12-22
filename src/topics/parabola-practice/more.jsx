@@ -15,6 +15,8 @@ export const PP_MORE = {
     { id: 'pp-1-1-b', label: 'סימנים מהגרף', Comp: lazyType(() => import('./types/GraphSigns.jsx')) },
     { id: 'pp-1-1-c', label: 'תמיד, לפעמים, אף פעם', Comp: lazyType(() => import('./types/SometimesClaim.jsx')) },
     { id: 'pp-1-1-e', label: 'מהצרה לרחבה', Comp: lazyType(() => import('./types/NarrowWide.jsx')) },
+    { id: 'pp-1-1-d', label: 'דרך שתי נקודות', Comp: lazyType(() => import('./types/TwoCoefs.jsx')) },
+    { id: 'pp-1-1-f', label: 'השביל של הקודקוד', Comp: lazyType(() => import('./types/VertexTrail.jsx')) },
   ],
   // batch 2 (plan-parabola-practice-2.md): chapters 3, 4, 5 get their row by their key alone (no new patch)
   'ציר סימטריה': [
@@ -72,6 +74,7 @@ export const FULL_MORE = [
   { id: 'pp-11-1-c', label: 'גשר בצורת קשת', Comp: lazyType(() => import('./types/ArchBridge.jsx')) },
   { id: 'pp-11-1-a', label: 'לא תמיד יש שורשים', Comp: lazyType(() => import('./types/NotAlwaysRoots.jsx')) },
   { id: 'pp-11-1-f', label: 'הפרבולה הנסתרת', Comp: lazyType(() => import('./types/HiddenParabola.jsx')) },
+  { id: 'pp-11-1-d', label: 'שתי פרבולות', Comp: lazyType(() => import('./types/TwoParabolas.jsx')) },
 ];
 
 export const SHIFTS_MORE = [

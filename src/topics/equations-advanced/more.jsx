@@ -87,6 +87,7 @@ export const MORE4 = [
   { id: 'ea-4-2-d', label: 'שני צעדים', Comp: lazyType(() => import('./TwoSteps')) },
   { id: 'ea-4-2-b', label: 'מינוס לפני שבר', Comp: lazyType(() => import('./MinusFrac')) },
   { id: 'ea-4-2-a', label: 'איפה השתבש?', Comp: lazyType(() => import('./FracSlip')) }, // after 4-2-b: judging comes after doing (Fable 2026-12-22)
+  { id: 'ea-4-2-e', label: 'אותו פתרון?', Comp: lazyType(() => import('./SameSolution')) },
   { id: 'ea-4-3-a', label: 'מתי יוצא אפס?', Comp: lazyType(() => import('./ZeroFrac')) },
   { id: 'ea-4-3-e', label: 'ליד האסור', Comp: lazyType(() => import('./NearForbidden')) },
   { id: 'ea-4-3-c', label: 'שני ערכים אסורים', Comp: lazyType(() => import('./TwoForbidden')) },
@@ -104,10 +105,10 @@ export const MORE5 = [
 ];
 
 /* chapter 6 "הכל יחד" (batches 4 and 6): its tab is a SOLVE_TABS entry after END ORIGINAL (Topic.jsx: SolveSM draws
-   <Ch6More/> for 'more'), not an `extra` list. 11 types, so 4 groups named by what the student does; no group name repeats
+   <Ch6More/> for 'more'), not an `extra` list. 17 types, so 5 groups named by what the student does; no group name repeats
    one of the chapter's own tabs (משוואות עם מכנה, פתרון עם פירוק, פתרון עם פיתוח) or levels (מכנה מספרי, מכנה x, גורם משותף).
    ea-7-3-a ("נשאר רק ריבוע") is not built: waits for Sulaiman (Fable 2026-12-21). */
-const S1 = 'מבטלים שברים', S2 = 'בודקים פתרונות', S3 = 'ריבועים', S4 = 'סיפורים';
+const S1 = 'מבטלים שברים', S2 = 'בודקים פתרונות', S3 = 'ריבועים', S4 = 'סיפורים', S5 = 'לפני שפותרים';
 export const MORE6 = [
   { id: 'ea-7-1-c', label: 'איזו שורה?', Comp: lazyType(() => import('./NextLine')), group: S1 },
   { id: 'ea-7-1-a', label: 'שני מכנים', Comp: lazyType(() => import('./TwoDens')), group: S1 },
@@ -121,6 +122,8 @@ export const MORE6 = [
   { id: 'ea-6-4-f', label: 'אותו מרחק', Comp: lazyType(() => import('./SameDist')), group: S3 },
   { id: 'ea-7-3-d', label: 'בלי מספר חופשי', Comp: lazyType(() => import('./NoFree')), group: S3 },
   { id: 'ea-6-5-e', label: 'הפרש שגדל', Comp: lazyType(() => import('./GrowingGap')), group: S3 },
+  { id: 'ea-6-5-f', label: 'מה יישאר?', Comp: lazyType(() => import('./WhatRemains')), group: S5 }, // not "לינארית או ריבועית?": the chapter's own level buttons are לינארית, ריבועית
+  { id: 'ea-7-3-e', label: 'איך זה מתפרק?', Comp: lazyType(() => import('./HowFactors')), group: S5 },
   { id: 'ea-6-5-h', label: 'מספרים עוקבים', Comp: Consecutive, group: S4 },
   { id: 'ea-7-3-b', label: 'שני מלבנים', Comp: lazyType(() => import('./TwoRects')), group: S4 },
   { id: 'ea-6-4-c', label: 'ריבוע חדש', Comp: lazyType(() => import('./NewSquare')), group: S4 },

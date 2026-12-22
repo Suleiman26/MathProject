@@ -1,0 +1,21 @@
+/* A slider's picture on the shared graph plane (src/components/slide/SlidePad.jsx). Prefix qsp-; the plane itself: qt-graph.css (qgp-). */
+@layer page {
+  .qsp .qgp-shape.is-given path { stroke: var(--qgp-given); }
+  .qsp .qgp-shape.is-base path { stroke: #64748b; stroke-width: 2.2; stroke-dasharray: 6 5; }
+  .qsp .qgp-shape.is-help path { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 3 4; }
+  .qsp .qgp-shape.is-tested path { stroke: #94a3b8; }
+  .qsp .qgp-shape.is-live path { stroke: var(--a-600); stroke-width: 2.8; }
+  .qsp .qgp-shape.is-live polygon { fill: var(--a-600); }
+  .qsp .qgp-shape.is-ok path { stroke: var(--ok-600); stroke-width: 2.8; }
+  .qsp .qgp-shape.is-ok polygon { fill: var(--ok-600); }
+  .qsp .qgp-dot.is-live { fill: var(--a-600); }
+  .qsp .qgp-dot.is-past { fill: var(--a-300); }
+  .qsp-keys { align-items: center; gap: 2px 18px; min-height: 46px; box-sizing: border-box; font-weight: 700; direction: ltr; }
+  .qsp-key { display: inline-flex; align-items: center; gap: 7px; }
+  .qsp-dash { flex: none; width: 24px; height: 0; border-top: 3px solid var(--ink-2); }
+  .qsp-dash.is-base { border-top: 2.5px dashed #64748b; }
+  .qsp-dash.is-given { border-color: #134e4a; }                 /* the given line of the intersection look (GraphPad LOOK.ix) */
+  .qsp-dash.is-tested { border-color: #94a3b8; }
+  .qsp-dash.is-live { border-color: var(--a-600); }
+  .qsp-dash.is-ok { border-color: var(--ok-600); }
+}

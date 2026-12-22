@@ -22,6 +22,10 @@
   html[data-page="parabola-practice"] #root .ppk-bubble { position: relative; flex: 1; min-width: 0; margin: 2px 0 0; padding: 10px 14px; border-radius: 4px 16px 16px 16px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); font-size: 1.05rem; font-weight: 600; line-height: 1.7; color: var(--ink, #1c1b19); text-wrap: pretty; }
   html[data-page="parabola-practice"] #root .ppk-name { font-weight: 800; color: var(--a-600, #ea580c); }
 
+  /* the page has no rule for .center: "תרגיל חדש" and "תרגיל אחר" stood on the right (in the other topics they are centred). Only the
+     "תרגול נוסף" types: .ppk is their own frame (PPRun) */
+  html[data-page="parabola-practice"] #root .ppk :is(.center, .srn-banner) { text-align: center; }
+
   /* batch 2: table of values (pp-2-1-c, pp-3-1-c) and point chips (pp-3-1-a) */
   html[data-page="parabola-practice"] #root .ppk-tblw { margin: 4px 0 12px; }
   html[data-page="parabola-practice"] #root .ppk-tcap { margin: 0 0 6px; text-align: center; font-size: .95rem; font-weight: 700; color: var(--a-700, #0f766e); }

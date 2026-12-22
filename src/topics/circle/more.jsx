@@ -13,6 +13,7 @@ export const CIRC_MORE = {
   '1. היכרות': [
     { id: 'cir-1-1-a', label: 'נכון או לא נכון', Comp: lazyType(() => import('./types/PartsTF.jsx')) },
     { id: 'cir-1-1-e', label: 'מסמנים מיתרים', Comp: lazyType(() => import('./types/MarkChords.jsx')) },
+    { id: 'cir-1-1-f', label: 'איזה חלק מתואר?', Comp: lazyType(() => import('./types/PartWords.jsx')) },
   ],
   rad: [
     { id: 'cir-2-1-a', label: 'מחוגי השעון', Comp: lazyType(() => import('./types/Clock.jsx')) },
@@ -31,6 +32,7 @@ export const CIRC_MORE = {
     { id: 'cir-4-1-b', label: 'איפה הטעות?', Comp: lazyType(() => import('./types/AreaError.jsx')) },
     { id: 'cir-4-1-f', label: 'מה מחשבים?', Comp: lazyType(() => import('./types/PerimeterArea.jsx')) },
     { id: 'cir-4-1-c', label: 'ריבועי רדיוס', Comp: lazyType(() => import('./types/RadiusSq.jsx')) },
+    { id: 'cir-4-1-e', label: 'גזרות ושטחים', Comp: lazyType(() => import('./types/SectorMatch.jsx')) },
   ],
   '5. קשת': [
     { id: 'cir-5-1-g', label: 'איזה חלק?', Comp: lazyType(() => import('./types/ArcPart.jsx')) },

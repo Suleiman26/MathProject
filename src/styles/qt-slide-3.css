@@ -1,0 +1,18 @@
+/* The five types of slider batch 3 (qtypes pp-1-1-d, pp-1-1-f, ix-2-1-e, ix-3-2-d, lf-5-1-f). Class sl3 on the frame. The slider: qt-slide.css,
+   the picture: qt-slide-pad.css, the plane: qt-graph.css. */
+@layer page {
+  html[data-page] #root .sl3 .qsp { margin-bottom: 12px; }
+  /* the live line keeps its height, also when a stacked fraction comes into it */
+  html[data-page] #root .sl3 .qsl-line { min-height: 2.6rem; line-height: 2.6rem; }
+  html[data-page] #root .sl3 .qsl-line.is-math { display: flex; align-items: center; justify-content: center; gap: 0 .28em; line-height: 1.2; }
+  /* four short options, two by two */
+  html[data-page] #root :is(.sl3-range, .sl3-trail) .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+  html[data-page] #root :is(.sl3-range, .sl3-trail) .srn-opts.is-many .srn-opt { text-align: center; font-size: 1.1rem; }
+  /* "3 למעלה": the value keeps its width, so the buttons stay where they are */
+  html[data-page] #root .sl3-stairs .gk-sl-val { box-sizing: border-box; min-width: 5.4rem; padding-inline: 6px; font-size: 1.12rem; white-space: nowrap; }
+  /* a 320 phone: the card as wide as the 288 picture, and room for the label beside the value */
+  @media (max-width: 359.98px) {
+    html[data-page] #root .content:has(.sl3-stairs) { padding-inline: 0; }
+    html[data-page] #root .sl3-stairs .gk-sl-val { min-width: 4.3rem; padding-inline: 2px; font-size: 1rem; }
+  }
+}
