@@ -13,6 +13,7 @@ export const CIRC_MORE = {
   '1. היכרות': [
     { id: 'cir-1-1-a', label: 'נכון או לא נכון', Comp: lazyType(() => import('./types/PartsTF.jsx')) },
     { id: 'cir-1-1-e', label: 'מסמנים מיתרים', Comp: lazyType(() => import('./types/MarkChords.jsx')) },
+    { id: 'cir-1-1-f', label: 'איזה חלק מתואר?', Comp: lazyType(() => import('./types/PartWords.jsx')) },
   ],
   rad: [
     { id: 'cir-2-1-a', label: 'מחוגי השעון', Comp: lazyType(() => import('./types/Clock.jsx')) },
