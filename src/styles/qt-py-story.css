@@ -2,7 +2,7 @@
    number step qt-st-num.css, the drawing qt-geo-kit.css + qt-geo-ctx.css; here only what these two add. */
 @layer page {
   html[data-page="pythagoras"] #root .pst .pst-story { margin-bottom: 8px; }
-  html[data-page="pythagoras"] #root .pst .srn-card > .gk-stage { margin-bottom: 12px; }
+  html[data-page="pythagoras"] #root .pst .pst-fig { margin-bottom: 12px; }
   html[data-page="pythagoras"] #root .pst .gcx-legend { margin: -4px auto 10px; }
   html[data-page="pythagoras"] #root .pst .stn-row { grid-template-columns: auto 112px auto; }
   html[data-page="pythagoras"] #root .pst .stn-name { white-space: nowrap; }

@@ -3,7 +3,8 @@
 import { bag, deckOf } from '../../equations-advanced/more-kit.js';
 import { checkBoxes, same } from '../../statistics/num-check.js';
 import { onceCheck } from '../../statistics/once-check.js';
-import { ctx, trees, path, fit, diagText, diagId } from '../../../components/geo/ctx.js';
+import { layout } from '../../../components/geo/geo-core.js';
+import { ctx, trees, path, fit, diagText, diagId, diagIssues } from '../../../components/geo/ctx.js';
 
 export const TEXT = {
   title: 'קיצור דרך בפארק', labels: ['1. הדרך מסביב', '2. הדרך בשביל', '3. כמה חוסכים?'], rows: ['לאורך הצלעות', 'באלכסון', 'חוסכים'],
@@ -13,11 +14,23 @@ export const TRIPLES = [[45, 60, 75], [40, 75, 85], [60, 80, 100], [75, 100, 125
   [75, 180, 195], [120, 160, 200], [70, 240, 250], [150, 200, 250], [120, 225, 255], [100, 240, 260], [200, 210, 290]];
 export const KINDS = TRIPLES.flatMap((t, i) => [`${i}l`, `${i}s`]);        // lying / standing; the bag deals all 30 before one comes again
 
-/* a flat park gets the lower stage, so nothing floats in a high white card */
-/* the path's length stands by the path, where the triangle above it is roomy: in a flat park the middle is so near that side that "250" read as
-   the side's length. Laid out with the final number in its place; `light` puts a "?" there until it is found */
+/* the path's length stands by the path and away from the sides: in the middle of a flat park "250" read as the length of the lower
+   side. The first clear place along the path; a flat park also gets a lower stage. `light` puts a "?" there until it is found */
+const PLACES = [0.35, 0.4, 0.25, 0.6, 0.75];
 export const DIAG = diagId('A', 'C');
-function fitted(fig, under) { const f = fit(fig, under); return { fig: f.fig, stage: f.h }; }
+const FITS = new Map();                                     // one drawing per park, worked out once
+function fitted(kind, fig, diag, under) {
+  if (FITS.has(kind)) return FITS.get(kind);
+  let out = null;
+  for (const t of PLACES) {
+    const f = fit(diagText(fig, ['A', 'C'], diag, { at: [t - 0.1, t + 0.1] }), under), L = layout(f.fig, { H: f.h, under });
+    if (!out) out = f;
+    if (!L.errors.length && !diagIssues(L).length) { out = f; break; }
+  }
+  const res = { fig: out.fig, stage: out.h };
+  FITS.set(kind, res);
+  return res;
+}
 
 export function makeCard(r, kind, key) {
   const [s, l, diag] = TRIPLES[parseInt(kind, 10)], lying = kind.endsWith('l'), w = lying ? l : s, h = lying ? s : l;
@@ -29,7 +42,7 @@ export function makeCard(r, kind, key) {
   };
   const under = ctx(trees(['A', 'B', 'C', 'D'], ['B', 'D']), path(['A', 'C'], { word: TEXT.chip }));
   return {
-    key, kind, w, h, diag, around, save, under, ...fitted(diagText(fig, ['A', 'C'], diag, { at: lying ? [0.24, 0.44] : [0.6, 0.8] }), under), answers: [around, diag, save], sig: kind,
+    key, kind, w, h, diag, around, save, under, ...fitted(kind, fig, diag, under), answers: [around, diag, save], sig: kind,
     text: `פארק בצורת מלבן: צלע אחת [[${w}]] מטר, והצלע השנייה [[${h}]] מטר. הולכים מהפינה [[A]] לפינה שמולה, [[C]], לאורך שתי צלעות או ישר בשביל`,
     figLabel: `פארק מלבני, הצלעות ${w} ו-${h}, שביל באלכסון מ-A ל-C`,
     solved: [[`${w} + ${h} = ${around}`], [`${w}^2 + ${h}^2 = ${diag * diag}`, `√${diag * diag} = ${diag}`], [`${around} - ${diag} = ${save}`]],

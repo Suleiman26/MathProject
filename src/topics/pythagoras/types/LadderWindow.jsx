@@ -48,7 +48,8 @@ export default function LadderWindow() {
       head: (
         <>
           <p className="srn-story pst-story"><Glued text={it.text} /></p>
-          <Scene key={it.key} it={it} over={over} x={!over && stand.key === it.key ? stand.x : null} />
+          {/* data-mp-keep: mp-runtime centres every drawing of this topic again when a mark appears in it; here the wall must stand still */}
+          <div className="pst-fig" data-mp-keep=""><Scene key={it.key} it={it} over={over} x={!over && stand.key === it.key ? stand.x : null} /></div>
         </>
       ),
       steps: [{

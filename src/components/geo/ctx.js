@@ -8,7 +8,7 @@
    Rules: at most TWO parts; only what the story names; never tappable, never a state, never a number; on the OUTER side of the
    figure (inside: only tile, frame, tufts, path). Every part is an obstacle of the text placer. Under a story there is no body
    fill. Do not draw dashed extensions too.
-   Height and place: const { fig, h } = fit(figure, under) picks 200 / 240 / 288 and centres the picture with its context.
+   Height and place: const { fig, h } = fit(figure, under) picks the height (136 … 288) and centres the picture with its context.
    Lengths of DIAGONALS (kite, rhombus, screen, park): never as a plain side text, it lands on the crossing or by a side. Use
    diagText(fig, ['A', 'C'], '90', { at: [0.6, 0.95] }): the number stands by its own diagonal, away from the crossing and the sides;
    test it with diagIssues(layout). If it cannot stand clear, the length goes into the text under the drawing.
@@ -34,7 +34,7 @@
      mark(sample, word)                     draws nothing: a legend chip for a line of the figure itself ('line', 'helper')
    Every part takes { word }: with it the legend row gets a chip { sample, word }. */
 import { add, sub, mul, dot, unit, dist, distPointSeg } from '../../topics/new/chapters/geometry/geo.js';
-import { layout, STAGE_H } from './geo-core.js';
+import { layout, SNUG_H, STAGE_H } from './geo-core.js';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const P = (p) => `${r1(p[0])} ${r1(p[1])}`;
@@ -271,7 +271,7 @@ export function diagIssues(L) {
   }
   return out;
 }
-/** The stage that fits a story figure: { fig, h } with h = the lowest of 200 / 240 / 288 that draws it (almost) as big, and the
+/** The stage that fits a story figure: { fig, h } with h = the lowest of 136 / 168 / 200 / 240 / 288 that draws it (almost) as big, and the
     picture centred WITH its context and numbers. max = 240 where the card is long. Not for a live figure (that one needs its own fixed frame + pad). */
 export function fit(fig, under, { max = 288 } = {}) {
   const raw = Object.values(fig.points);
@@ -286,11 +286,13 @@ export function fit(fig, under, { max = 288 } = {}) {
       const all = [...raw, ...(f.frame || [])], X = all.map((p) => p[0]), Y = all.map((p) => p[1]), u = [off[0] / L.s, off[1] / L.s];
       f = { ...f, frame: [[Math.min(...X) - Math.max(0, -u[0]), Math.min(...Y) - Math.max(0, u[1])], [Math.max(...X) + Math.max(0, u[0]), Math.max(...Y) + Math.max(0, -u[1])]] };
     }
-    return { fig: f, h: H, s: layout(f, { H, under }).s };
+    return { fig: f, h: H, ...(({ s, errors, ...L }) => ({ s, ok: !errors.length && !ctxIssues({ s, errors, ...L }, under).length }))(layout(f, { H, under })) };
   };
-  const all = STAGE_H.filter((H) => H <= max).map(centred), best = all[all.length - 1].s;
-  const { s, ...out } = all.find((c) => c.s >= 0.97 * best) || all[all.length - 1];
-  return out;
+  const hs = [...new Set([...SNUG_H, ...STAGE_H])].filter((H) => H <= max), big = centred(hs[hs.length - 1]);
+  let out = big;
+  for (const H of hs.slice(0, -1)) { if (layout(fig, { H, under }).s < 0.9 * big.s) continue; const c = centred(H); if (c.ok && c.s >= 0.97 * big.s) { out = c; break; } }
+  const { fig: f, h } = out;
+  return { fig: f, h };
 }
 
 /** what is wrong with a story layer (tests, [] = fine): outside the view, or inside the figure though it is an outer part */
