@@ -3659,6 +3659,91 @@
       ],
       "level": "medium",
       "ref": "src/topics/inequalities/FlipOrder.jsx, flip-order.js; src/components/line/"
+    },
+    {
+      "id": "pp-10-1-d",
+      "date": "2026-12-22",
+      "tab": "10. חיוביות/שליליות › תרגול נוסף › פלוס ומינוס",
+      "href": "/topics/parabola-practice?ch=10.%20%D7%97%D7%99%D7%95%D7%91%D7%99%D7%95%D7%AA%2F%D7%A9%D7%9C%D7%99%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-10-1-d",
+      "type": "פס הסימנים",
+      "desc": "פונקציה בלי גרף. מסמנים על הציר איפה היא שווה 0, ובוחרים לכל חלק של הציר פלוס או מינוס. בסוף הגרף מופיע מעל הפס. יש גם פונקציות עם שורש אחד.",
+      "answer": [
+        "drag-point",
+        "tap-line"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/SignStrip.jsx, sign-strip.js; src/components/line/"
+    },
+    {
+      "id": "pp-10-1-f",
+      "date": "2026-12-22",
+      "tab": "10. חיוביות/שליליות › תרגול נוסף › כמה זמן?",
+      "href": "/topics/parabola-practice?ch=10.%20%D7%97%D7%99%D7%95%D7%91%D7%99%D7%95%D7%AA%2F%D7%A9%D7%9C%D7%99%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-10-1-f",
+      "type": "כמה זמן מתחת למים?",
+      "desc": "שלדג שצולל למים, או חומר במעבדה שהטמפרטורה שלו יורדת מתחת ל-0. צובעים על ציר הזמן מתי הפונקציה שלילית, ומקלידים כמה זמן ביחד. בחצי מהתרגילים הזמן השלילי הוא מחוץ לשורשים.",
+      "answer": [
+        "drag-point",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/HowLong.jsx, how-long.js; src/components/line/"
+    },
+    {
+      "id": "ea-6-4-f",
+      "date": "2026-12-22",
+      "tab": "6 — הכל יחד › תרגול נוסף › אותו מרחק",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-4-f",
+      "type": "אותו מרחק לשני הצדדים",
+      "desc": "משוואה כמו (x + 1)² − 9 = 0. מסמנים את שני הפתרונות על הציר, מקלידים את האמצע ואת המרחק ממנו, ואז בוחרים איזו משוואה מתאימה לשני פתרונות אחרים.",
+      "answer": [
+        "drag-point",
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SameDist.jsx, same-dist.js; src/components/line/"
+    },
+    {
+      "id": "cir-3-1-f",
+      "date": "2026-12-22",
+      "tab": "3. היקף › תרגול נוסף › איפה הגלגל נוחת?",
+      "href": "/topics/circle?ch=3.%20%D7%94%D7%99%D7%A7%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-3-1-f",
+      "type": "איפה הגלגל נוחת?",
+      "desc": "גלגל עומד על 0 ומתגלגל. שמים דגל במקום שבו הסימן נוגע שוב בציר, ואחר כך: חצי סיבוב, שני סיבובים או גלגל עם רדיוס כפול. אחרי הבדיקה הגלגל מתגלגל והמקום המדויק מופיע.",
+      "answer": [
+        "drag-point"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/WheelLands.jsx, wheel-lands.js; src/components/line/"
+    },
+    {
+      "id": "ineq-2-1-e",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › התחום הנסתר",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-1-e",
+      "type": "הקרן הנסתרת",
+      "desc": "תחום מסתתר על הציר. בודקים מספרים ורואים אם הם בפנים או בחוץ, מקלידים את הקצה ובוחרים את התחום מתוך ארבעה.",
+      "answer": [
+        "tap-line",
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/HiddenRange.jsx, hidden-range.js; src/components/line/"
+    },
+    {
+      "id": "ineq-3-1-e",
+      "date": "2026-12-22",
+      "tab": "3. מערכת אי-שוויונות › תרגול נוסף › בונים מערכת",
+      "href": "/topics/inequalities?ch=3.%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-3-1-e",
+      "type": "שתי קרניים שקופות",
+      "desc": "בונים שני תחומים בשתי שורות, כך שהחלק המשותף יהיה התחום המבוקש. אחר כך משנים אותם, כדי שיישאר רק מספר אחד או שלא יהיה פתרון.",
+      "answer": [
+        "drag-point",
+        "tap-line"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/BuildSystem.jsx, build-system.js; src/components/line/"
     }
   ]
 }
