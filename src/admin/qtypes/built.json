@@ -4448,6 +4448,19 @@
       ],
       "level": "easy",
       "ref": "src/topics/inequalities/FourRays.jsx, four-rays.js; src/components/sort/"
+    },
+    {
+      "id": "cir-1-1-f",
+      "date": "2026-12-22",
+      "tab": "1. היכרות › תרגול נוסף › איזה חלק מתואר?",
+      "href": "/topics/circle?ch=1.%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-1-1-f",
+      "type": "הגדרה לכל חלק",
+      "desc": "ארבעה ציורים קטנים של חלקי המעגל בלי שמות, וחמישה תיאורים במילים. שמים כל תיאור אצל הציור שלו, ובסוף רואים את השם.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "easy",
+      "ref": "src/topics/circle/types/PartWords.jsx, part-words.js; src/components/sort/"
     }
   ]
 }
