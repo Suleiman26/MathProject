@@ -28,9 +28,11 @@ export const TRI_MORE = {
   'הגדרות ותכונות': [
     { id: 'tri-3-5-b', label: 'שוק מתוך היקף', Comp: lazyType(() => import('./types/LegPerimeter.jsx')) },
     { id: 'tri-3-6-c', label: 'זווית הבסיס שנשכחה', Comp: lazyType(() => import('./types/ForgotBase.jsx')) },
+    { id: 'tri-3-4-f', label: 'בטוח או לא בטוח?', Comp: lazyType(() => import('./types/SureOrNot.jsx')) },
   ],
   'הגובה לבסיס': [
     { id: 'tri-3-9-a', label: 'ממלאים את כל הציור', Comp: lazyType(() => import('./types/FillFigure.jsx')) },
+    { id: 'tri-3-7-d', label: 'לחצו על הקטע הנכון', Comp: lazyType(() => import('./types/ThreeSegments.jsx')) },
   ],
   'שווה צלעות': [],
 };
