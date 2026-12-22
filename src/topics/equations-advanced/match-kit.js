@@ -17,6 +17,8 @@ export const spoken = (math) => math.replace(/\{([^|}]*)\|([^}]*)\}/g, (_, a, b)
 export const roundOf = (r, it, cards) => ({
   ...it, cards: (r ? shuffle(r, cards) : cards).map((c, i) => ({ ...c, id: `k${i}`, say: spoken(c.math) })), sig: cards.map((c) => c.math).sort().join('|'),
 });
+/** looks = [card text → true / false]: does one of them alone (either way round) sort a whole round of two boxes? Then it is dealt again */
+export const looksSolve = (looks, cards, first) => looks.some((f) => { const hit = cards.map((c) => f(c.math) === (c.box === first)); return hit.every(Boolean) || !hit.some(Boolean); });
 /** the deck of a type: its fixed first rounds, then make(r); never the same round twice in a row */
 export function matchDeck(first, make, r = Math.random) {
   let n = 0, last = '';
