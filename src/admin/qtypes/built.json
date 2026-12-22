@@ -4370,6 +4370,84 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/FactorVsFactor.jsx, factor-vs-factor.js, src/components/tiles/MoveStep.jsx, move-core.js"
+    },
+    {
+      "id": "qs-4-1-d",
+      "date": "2026-12-22",
+      "tab": "4. נוסחת השורשים › תרגול נוסף › מי המקדמים?",
+      "href": "/topics/quadratic-solver?ch=4.%20%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%94%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-4-1-d",
+      "type": "מי המקדמים?",
+      "desc": "משוואה שהאיברים שלה לא בסדר הרגיל, ואחריה משוואה עם איברים בשני האגפים. מקלידים את a, b ו-c עם הסימן.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadratic-solver/types/WhoCoefs.jsx, who-coefs.js"
+    },
+    {
+      "id": "cir-4-1-e",
+      "date": "2026-12-22",
+      "tab": "4. שטח › תרגול נוסף › גזרות ושטחים",
+      "href": "/topics/circle?ch=4.%20%D7%A9%D7%98%D7%97&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-4-1-e",
+      "type": "גזרות ושטחים",
+      "desc": "כרטיסים עם רדיוס וזווית מרכזית, ושלושה שטחים. שמים כל גזרה אצל השטח שלה. הרדיוסים שונים, ולכן זווית גדולה יותר היא לא תמיד שטח גדול יותר.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/SectorMatch.jsx, sector-match.js; src/components/sort/"
+    },
+    {
+      "id": "qs-6-1-f",
+      "date": "2026-12-22",
+      "tab": "6. שאלות מילוליות › תרגול נוסף › אותם מספרים",
+      "href": "/topics/quadratic-solver?ch=6.%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9E%D7%99%D7%9C%D7%95%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-6-1-f",
+      "type": "אותם מספרים, סיפור אחר",
+      "desc": "חמישה סיפורים של משפט אחד עם אותם שני מספרים, וארבע משוואות: מכפלה, סכום, היקף וחצי מכפלה. שמים כל סיפור אצל המשוואה שלו, ובסוף רואים אילו מהן ריבועיות.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/SameNumbers.jsx, same-numbers.js; src/components/sort/"
+    },
+    {
+      "id": "pp-11-1-d",
+      "date": "2026-12-22",
+      "tab": "11. חקירה מלאה › תרגול נוסף › שתי פרבולות",
+      "href": "/topics/parabola-practice?ch=11.%20%D7%97%D7%A7%D7%99%D7%A8%D7%94%20%D7%9E%D7%9C%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-11-1-d",
+      "type": "תעודת זהות של פרבולה",
+      "desc": "שתי פונקציות שנבדלות רק בסימנים, ושישה כרטיסי עובדות: קודקוד, שורשים, חיתוך עם ציר y, ציר סימטריה וכיוון. ממיינים: רק לאחת, לשתיהן או לאף אחת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/TwoParabolas.jsx, two-parabolas.js; src/components/sort/"
+    },
+    {
+      "id": "ineq-2-1-d",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › ארבע קרניים",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-1-d",
+      "type": "ארבע קרניים, מספר אחד",
+      "desc": "ארבע קרניים קטנות מאותו מספר, שנבדלות בכיוון ובעיגול. שמים אצל כל קרן את אי-השוויונות ואת המשפטים במילים שמתאימים לה.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "easy",
+      "ref": "src/topics/inequalities/FourRays.jsx, four-rays.js; src/components/sort/"
+    },
+    {
+      "id": "ineq-2-2-f",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › ארבע קרניים",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-1-d",
+      "type": "מילים, סימן וציר",
+      "desc": "אותו סוג כמו \"ארבע קרניים, מספר אחד\" (ineq-2-1-d): המילים, הסימנים והקרניים נפגשים באותו מיון.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "easy",
+      "ref": "src/topics/inequalities/FourRays.jsx, four-rays.js; src/components/sort/"
     }
   ]
 }
