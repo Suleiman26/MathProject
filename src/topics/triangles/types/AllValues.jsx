@@ -42,6 +42,8 @@ function Values({ s, it }) {
           <button type="button" className="btn gk-add" data-kp-ok="" onClick={add}>{STEP_TEXT.add}</button>
         </span>
       )}
+      {/* the page's stats skip a check while every box is empty, and here the box is empty once its value is a chip: this unseen copy says what is checked */}
+      {!s.locked && <input className="tt-copy" type="text" value={chips.join(' ')} readOnly tabIndex={-1} aria-hidden="true" />}
     </div>
   );
 }

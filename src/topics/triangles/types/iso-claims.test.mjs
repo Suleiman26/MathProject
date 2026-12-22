@@ -84,7 +84,7 @@ test('the example at the end is drawn exactly, and shows what its caption says',
     const P = f.points, d = (a, b) => Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1]), deg = (a) => { const [v, x, y] = [a.v, a.a, a.b].map((n) => P[n]), u = [x[0] - v[0], x[1] - v[1]], w = [y[0] - v[0], y[1] - v[1]]; return Math.atan2(Math.abs(u[0] * w[1] - u[1] * w[0]), u[0] * w[0] + u[1] * w[1]) / RAD; };
     for (const a of f.angles) assert.ok(Math.abs(deg(a) - parseFloat(a.value)) < 1e-6, c.id);
     const pr = f.sides.filter((s) => s.value); for (const s of pr) assert.ok(Math.abs(d(s.a, s.b) / +s.value - d(pr[0].a, pr[0].b) / +pr[0].value) < 1e-6, c.id);
-    if (c.id === 'f5') { assert.equal(f.polys.length, 2); continue; }
+    if (c.id === 'f5') { assert.equal(f.polys.length, 2); assert.deepEqual(honestyIssues(f), []); continue; }
     assert.deepEqual(honestyIssues(f), [], c.id); assert.ok(Math.abs(d('_A', '_B') - d('_A', '_C')) < 1e-6);
     if (c.id === 'f6') assert.ok(P._B[1] === P._C[1] && P._A[1] < P._B[1]);
     if (['t5', 'f3'].includes(c.id)) assert.ok(d('_B', '_C') > d('_A', '_B'));

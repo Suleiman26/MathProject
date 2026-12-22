@@ -80,8 +80,9 @@ export function demoFig({ a, s, two, legs, over }) {
   if (two) {
     const h = (two / 2) * Math.PI / 180, tri = (x0, L, k) => ({ [`_P${k}`]: [x0, 0], [`_Q${k}`]: [x0 + 2 * L * Math.sin(h), 0], [`_R${k}`]: [x0 + L * Math.sin(h), L * Math.cos(h)] });
     const [m, n] = legs, points = { ...tri(0, m, 1), ...tri(2 * m * Math.sin(h) + 2.4, n, 2) };
+    // one length a triangle, on its outer leg: inside, it would stand on the angle
     return { points, polys: [1, 2].map((k) => ({ id: `t${k}`, pts: [`_P${k}`, `_Q${k}`, `_R${k}`] })), segs: [],
-      sides: [1, 2].flatMap((k) => [{ a: `_P${k}`, b: `_R${k}`, value: String(legs[k - 1]) }, { a: `_Q${k}`, b: `_R${k}`, value: String(legs[k - 1]) }]),
+      sides: [1, 2].flatMap((k) => [{ a: `_P${k}`, b: `_R${k}`, ticks: k, ...(k === 1 ? { value: String(m) } : {}) }, { a: `_Q${k}`, b: `_R${k}`, ticks: k, ...(k === 2 ? { value: String(n) } : {}) }]),
       angles: [1, 2].map((k) => ({ v: `_R${k}`, a: `_P${k}`, b: `_Q${k}`, id: `r${k}`, value: deg(two) })) };
   }
   const base = s ? Math.acos(s[1] / (2 * s[0])) * 180 / Math.PI : (180 - a) / 2, angs = { A: 180 - 2 * base, B: base, C: base };
