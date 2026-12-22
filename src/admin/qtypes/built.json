@@ -4153,6 +4153,46 @@
       ],
       "level": "medium",
       "ref": "src/topics/linear-function/PointDrawing.jsx, point-drawing.js; src/components/graph/"
+    },
+    {
+      "id": "cir-1-1-e",
+      "date": "2026-12-22",
+      "tab": "1. היכרות › תרגול נוסף › מסמנים מיתרים",
+      "href": "/topics/circle?ch=1.%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-1-1-e",
+      "type": "מסמנים מיתרים",
+      "desc": "מעגל ובו 6 קווים ממוספרים: מיתרים, קוטר, רדיוסים וקווים שרק דומים להם. מסמנים בציור את כל המיתרים, ואחר כך באותו מעגל את כל הרדיוסים.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "easy",
+      "ref": "src/topics/circle/types/MarkChords.jsx, mark-chords.js; src/topics/circle/types/PickLines.jsx, pick-core.js"
+    },
+    {
+      "id": "cir-2-1-d",
+      "date": "2026-12-22",
+      "tab": "2. רדיאנים › תרגול נוסף › בונים זווית",
+      "href": "/topics/circle?ch=2.%20%D7%A8%D7%93%D7%99%D7%90%D7%A0%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-2-1-d",
+      "type": "בונים זווית",
+      "desc": "מסובבים רדיוס עד שהזווית הצבועה היא הזווית שביקשו, בדיוק של 5 מעלות. אחר כך כמה מעלות יש בחלק הלבן של העיגול.",
+      "answer": [
+        "drag-point",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/BuildAngle.jsx, build-angle.js; src/topics/circle/types/TurnStep.jsx, turn-core.js"
+    },
+    {
+      "id": "cir-5-1-e",
+      "date": "2026-12-22",
+      "tab": "5. קשת › תרגול נוסף › מה שייך להיקף?",
+      "href": "/topics/circle?ch=5.%20%D7%A7%D7%A9%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-5-1-e",
+      "type": "מה שייך להיקף?",
+      "desc": "גזרה, ואחריה צורה שמורכבת ממלבן ומחצאי מעגל. מסמנים בציור רק את הקווים ששייכים להיקף, בלי הקווים הפנימיים.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "easy",
+      "ref": "src/topics/circle/types/BorderLines.jsx, border-lines.js; src/topics/circle/types/PickLines.jsx, pick-core.js"
     }
   ]
 }
