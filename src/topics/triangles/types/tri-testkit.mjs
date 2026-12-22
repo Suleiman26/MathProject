@@ -2,7 +2,7 @@
    rules, deck samples, and measures read back from the drawing. Not shipped to the page. */
 import assert from 'node:assert/strict';
 import { lintW, pieces } from '../../equations-advanced/more-testkit.mjs';
-import { layout, honestyIssues, textErrors } from '../../../components/geo/geo-core.js';
+import { layout, snugH, honestyIssues, textErrors } from '../../../components/geo/geo-core.js';
 
 /** drawn elements of a text: the statistics ignore a message of more than 40 (src/lib/mp-runtime.js) */
 export const elements = (s) => pieces(s).reduce((n, p) => n + 2 + (p.match(/[a-z]|∢|\^/g) || []).length + 3 * (p.match(/\|/g) || []).length, 1);
@@ -37,15 +37,16 @@ export function deckRules(cards, min, kindOf) {
 export function places(cards, right, n, tol = 0.03) { for (let k = 0; k < n; k++) about(share(cards, (c) => right(c) === k), 1 / n, tol); }
 
 /** a drawing keeps every rule. A right angle that is marked says itself that the hypotenuse is the longest side, so a hypotenuse that looks
-    close to a leg (12-13, 24-25) is fine; two LEGS that look equal are not, unless both are `shown` (['AB', 'BC']: their numbers are printed). */
-export function figOk(fig, { H = 200, shown = [], at = '' } = {}) {
+    close to a leg (12-13, 24-25) is fine; two LEGS that look equal are not, unless both are `shown` (['AB', 'BC']: their numbers are printed).
+    Laid out at the height the page draws it (h="snug") unless H says another one. */
+export function figOk(fig, { H, shown = [], at = '' } = {}) {
   const allow = [];
   for (const g of fig.polys || []) if (g.pts.length === 3) for (const a of (fig.angles || []).filter((x) => x.right && g.pts.includes(x.v))) {
     const [p, q] = g.pts.filter((x) => x !== a.v);
     allow.push(`${p}${q}=${a.v}${p}`, `${p}${q}=${a.v}${q}`);
   }
   assert.deepEqual(honestyIssues(fig, { allow, shown }), [], at);
-  const L = layout(fig, { H });
+  const L = layout(fig, { H: H || snugH(fig) });
   assert.deepEqual(L.errors, [], at); assert.deepEqual(textErrors(L), [], at);
   return L;
 }
@@ -55,7 +56,7 @@ export function angle(fig, v, a, b) { const [V, A, B] = [v, a, b].map((n) => fig
 /** the letter whose angle is marked as right (the first mark: the triangle's own) */
 export const rightAt = (fig) => fig.angles.find((a) => a.right).v;
 /** the value printed on a side ('KM'), or undefined */
-export const printed = (fig, ab) => { const s = (fig.sides || []).find((x) => [x.a, x.b].sort().join('') === ab); return s && (s.value ?? s.ask); };
+export const printed = (fig, ab) => { const s = (fig.sides || []).find((x) => [x.a, x.b].sort().join('') === ab); return s && (s.value ?? s.ask ?? s.expr); };
 /** a NumStep check accepts / refuses with a text */
 export const passes = (r) => !!r.ok && r.ok.every(Boolean);
 export function refused(r, times = 1) { assert.ok(r.ok && !r.ok.every(Boolean), 'accepted'); assert.equal(r.msgs.length, times); r.msgs.forEach((m) => lint(m)); return r.msgs; }

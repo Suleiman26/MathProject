@@ -17,8 +17,7 @@
   html[data-page="triangles"] #root .tr .stn-solved p + p { margin-top: 6px; }
   /* the height that is asked (the only `expr` in these drawings): accent until it is found */
   html[data-page="triangles"] #root .tr-h-open .gk-ln--helper { stroke: var(--a-600); stroke-width: 3; }
-  html[data-page="triangles"] #root .tr .gk-t--expr { font-size: 14px; }
-  html[data-page="triangles"] #root .tr .gk-t--expr:not(.is-found) { font-size: 16px; font-weight: 800; fill: var(--a-700); }
+  html[data-page="triangles"] #root .tr-h-open .gk-t--expr { fill: var(--a-700); }   /* colour only: a kit text keeps its measured size */
   /* "בדיקה" and "הצגת התשובה" side by side: the drawing stays in sight above the keypad */
   html[data-page="triangles"] #root .tr .stn-go.has-show { flex-wrap: nowrap; }
   html[data-page="triangles"] #root .tr .stn-go.has-show .btn { flex: 1 1 0; min-width: 0; padding-inline: 6px; }
@@ -39,7 +38,7 @@
   html[data-page="triangles"] #root .tr-np .gk-opt { font-size: 1.12rem; font-weight: 700; }
   html[data-page="triangles"] #root .tr-np .srn-numwrap + .srn-numwrap { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line, #e7e5e0); }
   /* the count beside the title on one line on every phone, so nothing moves when an exercise is solved */
-  @media (max-width: 419.98px) { html[data-page="triangles"] #root .tr .srn-top { flex-wrap: nowrap; align-items: center; } html[data-page="triangles"] #root .tr .srn-tag { font-size: .98rem; line-height: 1.3; } html[data-page="triangles"] #root .tr .srn-count { flex: none; padding-inline: 7px; font-size: .74rem; } }
+  @media (max-width: 419.98px) { html[data-page="triangles"] #root .tr .srn-top { flex-wrap: nowrap; align-items: center; } html[data-page="triangles"] #root .tr .srn-tag { font-size: .98rem; line-height: 1.3; } html[data-page="triangles"] #root .tr .srn-count { flex: none; padding: 2px 7px; font-size: .74rem; } }
   @media (max-width: 359.98px) {
     html[data-page="triangles"] #root .tr .srn-tag { font-size: .9rem; } html[data-page="triangles"] #root .tr .srn-count { padding-inline: 6px; font-size: .7rem; }
     /* name, box and unit fit inside the step card */

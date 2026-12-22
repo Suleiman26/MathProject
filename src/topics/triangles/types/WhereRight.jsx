@@ -14,7 +14,7 @@ import { TEXT, makeDeck } from './where-right';
 function Sticks({ sticks, h }) {
   const unit = 172 / Math.max(...sticks.map((s) => s.len));
   return (
-    <div className="gk-stage" data-h={h}>
+    <div className="gk-stage" data-h={h} data-mp-keep="">
       <svg className="gk-fig" viewBox={`0 0 288 ${h}`} width="288" height={h} role="img" aria-label={`שלוש צלעות: ${sticks.map((s) => `${s.name} שווה ${s.len}`).join(', ')}`} direction="ltr">
         {sticks.map((s, i) => {
           const y = h / 2 + (i - 1) * Math.min(52, h * 0.29), x0 = 94, x1 = x0 + s.len * unit;

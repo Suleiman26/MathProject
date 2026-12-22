@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { makeDeck, TEXT } from './other-letters.js';
-import { sample, deckRules, lint, figOk, len, places, rightAt, printed, maths, distinct } from './tri-testkit.mjs';
+import { sample, deckRules, lint, figOk, len, places, rightAt, printed, maths, distinct, share, about } from './tri-testkit.mjs';
 
 const cards = sample(makeDeck, seeded(13), 4800);
 /** an equation in side names and numbers, with the lengths put in: does it hold? */
@@ -29,15 +29,23 @@ test('the messages are true', () => {
       if (!key.includes('^')) assert.match(t, /לא את האורכים/); else { assert.equal(maths(t)[1], claimed); assert.ok(claimed.includes(R)); }
     }
     const val = Object.fromEntries(maths(c.two.ask).map((m) => [m.slice(0, 2), +m.split(' = ')[1]]));
-    for (const { key } of c.two.opts) if (key !== c.two.right) {              // the asked side comes out longer than the hypotenuse
+    const given = Object.keys(val).find((n) => n !== hyp); let longs = 0, swaps = 0;
+    for (const { key } of c.two.opts) if (key !== c.two.right) {
+      if (!/= [A-Z]/.test(key)) {                                             // the given leg stands alone, as if it were the hypotenuse
+        swaps += 1; assert.equal(key.split(' = ')[1], `${val[given]}^2`); assert.deepEqual(maths(c.two.wrong(key)), [given, hyp]); assert.ok(given.includes(R) && !hyp.includes(R)); continue;
+      }
+      longs += 1;                                                             // the asked side comes out longer than the hypotenuse
       const x = maths(c.two.wrong(key))[0]; let hit = 0; assert.ok(!(x in val));
       for (let v = 0.5; v < 60; v += 0.001) if (Math.abs(v * v - (val[hyp] ** 2 + Object.entries(val).find(([n]) => n !== hyp)[1] ** 2)) < 0.06) hit = v;
       assert.ok(hit > val[hyp]); assert.ok(Math.abs(Function(`return ${key.replace(x, `(${hit})`).replace(/\^/g, '**').replace('=', '-(')})`)()) < 0.2, key);
     }
+    assert.deepEqual([longs, swaps], [1, 1]);                                 // two different mistakes
   }
 }, { timeout: 60000 });
 test('drawings, deck, places', () => {
   lint(TEXT.lesson); for (const c of cards.slice(0, 1500)) figOk(c.fig, { at: c.sig });
   places(cards, (c) => c.one.opts.findIndex((o) => o.key === c.one.right), 4); places(cards, (c) => c.two.opts.findIndex((o) => o.key === c.two.right), 3);
+  // the line without squares ends in the hypotenuse only by chance, so it does not point at the true line
+  about(share(cards, (c) => { const z = (k) => k.split(' = ')[1].slice(0, 2); return z(c.one.opts.find((o) => !o.key.includes('^')).key) === z(c.one.right); }), 1 / 3);
   console.log('different cards', deckRules(cards, 1500, (c) => c.kind), 'drawings without numbers', distinct(cards, (c) => c.sig.replace(/\d+,\d+/, '')));
 });
