@@ -9,10 +9,11 @@
                  segments must be ≥ 10px apart where a finger lands (tapsClear, ./geotap-testkit.mjs)
        need      how many parts make an answer. 1: another tap moves the choice. 2+: a tap marks / unmarks, and one tap too
                  many lets go of the oldest
-       right     'id' | ['id', 'id'] (need 2+: this set, in any order) | [['a','b'], ['c','d']] (any one of these sets)
+       right     'id' | ['id', 'id'] (need 1: either one; need 2+: this set, in any order) | [['a','b'], ['c','d']] (any one of these sets)
        check     instead of right: (ids) → true | false | { ok, msg } | { empty: true, note } (a yellow line, not counted)
        msg       text or (ids) → text: what the student marked IS (never where the right one is). Maths in [[ ]]
-       answer    the ids "הצגת התשובה" marks (default: the first right set)
+       answer    the ids "הצגת התשובה" marks (default: the first right set; with `check` it must be given: tapOk). They are marked,
+                 never green: a ✓ is only for what the student found
        none      'אין כזה' → a button under the ask for "there is no such part"; its answer is ['none'] in right / check / msg
        hint      the quiet line before anything is marked · empty: the yellow line for "בדיקה" with nothing marked
        found     ids found before (they keep their ✓ and can still be tapped) · states: more states per part
@@ -30,7 +31,7 @@ import '@/styles/qt-geo-tap.css';
 import { FigStep, SEEN } from './steps';
 import TapLayer from './TapLayer';
 import { Glued, bringUp } from '../../topics/statistics/more-ui';
-import { NONE, rightSets, tapCheck, tapNext, keyOfTap } from './geotap-core';
+import { NONE, rightSets, tapCheck, tapNext, keyOfTap, tapStates, foundBefore, ambigOf } from './geotap-core';
 
 const HINT = 'לחצו על חלק בציור, ואחר כך על "בדיקה"';
 const EMPTY = 'קודם לחצו על חלק בציור';
@@ -50,15 +51,13 @@ export function GeoTapStep({
   }, [bring]);
   const names = (ids) => ids.map((id) => (targets.find((t) => t.id === id) || {}).name).filter(Boolean).map((n) => `[[${n}]]`).join(' וגם ');
   const stage = (s) => {
-    const mine = s.value || [], st = { ...states };
-    for (const id of found) st[id] = 'ok';
-    for (const id of mine) if (id !== NONE) st[id] = s.ok || s.shown ? 'ok' : s.bad ? 'bad' : 'selected';
+    const mine = s.value || [], st = tapStates(mine, { ok: s.ok, bad: s.bad, found, states });
     // over: the drawing stays as clear as it was (TapLayer would fade everything else)
     if (s.locked) for (const t of targets) if (!st[t.id] && !/^[pt]:/.test(t.id)) st[t.id] = 'plain';
     return (
       <div className="gk-gt" ref={box}>
         <TapLayer
-          fig={fig} h={h} pad={pad} paper={paper} targets={targets} picked={mine.filter((x) => x !== NONE)} states={st} locked={s.locked} label={figLabel}
+          fig={fig} h={h} pad={pad} paper={paper} targets={targets} picked={mine.filter((x) => x !== NONE)} states={st} locked={s.locked} label={figLabel} ambig={ambigOf(need)}
           onPick={(id) => s.set(tapNext(mine, id, need))}
         >{draw}</TapLayer>
       </div>
@@ -79,7 +78,7 @@ export function GeoTapStep({
     <FigStep
       label={label} ask={ask} init={[]} stage={live ? stage : null} render={render} keyOf={keyOfTap} once sameNote={AGAIN} clearNote="all"
       check={(ids) => tapCheck(ids, { need, right, check, msg, empty })}
-      answer={answer || rightSets(right)[0]}
+      answer={answer || rightSets(right, need)[0]}
       slot={(s) => (s.value && s.value.length ? (s.value[0] === NONE ? `סימנתם: ${none}` : `סימנתם את ${names(s.value)}`) : hint)}
       solved={done && call(solved, done)}
       onValue={(ids, shown) => { setDone(ids); if (onValue) onValue(ids, shown); }}
@@ -103,11 +102,11 @@ export function GeoTapsStep({ rounds, onEnd, ...figure }) {
     setEnds(e2);
     if (i === rounds.length - 1) onEnd(e2.every((x) => x.how === 'done') ? 'done' : 'shown');
   }
-  return <div className="gk-gt-rounds" ref={wrap}>{rounds.slice(0, at + 1).map((r, i) => <Round key={r.label} r={r} figure={figure} live={i === at} found={ends.slice(0, i).flatMap((x) => x.ids)} onEnd={(how, ids) => end(i, how, ids)} />)}</div>;
+  return <div className="gk-gt-rounds" ref={wrap}>{rounds.slice(0, at + 1).map((r, i) => <Round key={r.label} r={r} figure={figure} live={i === at} found={foundBefore(ends, i)} onEnd={(how, ids) => end(i, how, ids)} />)}</div>;
 }
 function Round({ r, figure, live, found, onEnd }) {
   const ids = useRef([]);
-  return <GeoTapStep {...figure} {...r} live={live} found={live ? found : []} onValue={(v) => { ids.current = v.filter((x) => x !== NONE); }} onEnd={(how) => onEnd(how, ids.current)} />;
+  return <GeoTapStep {...figure} {...r} live={live} found={live ? found : []} onValue={(v, shown) => { ids.current = v.filter((x) => x !== NONE); if (r.onValue) r.onValue(v, shown); }} onEnd={(how) => onEnd(how, ids.current)} />;
 }
 
 export const geoTap = (props) => ({ kind: 'own', Comp: GeoTapStep, props });

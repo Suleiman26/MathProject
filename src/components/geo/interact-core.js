@@ -242,12 +242,13 @@ export function hitParts(L, q, targets, r = HIT_R) {
   if (parts.length) return parts;
   return out.filter((x) => x.region).map((x) => ({ id: x.id, d: 0 }));
 }
-/** a tap → { pick: id } (one clear part), { choose: [ids] } (the "איזה?" list, at most 4) or { none: true } */
-export function tapMeaning(L, q, targets, r = HIT_R) {
+/** a tap → { pick: id } (one clear part), { choose: [ids] } (the "איזה?" list, at most 4) or { none: true };
+    amb: parts whose distances from the tap differ by no more than this are too close to tell */
+export function tapMeaning(L, q, targets, r = HIT_R, amb = AMBIG_PX) {
   const c = hitParts(L, q, targets, r);
   if (!c.length) return { none: true };
-  if (c.length === 1 || c[1].d - c[0].d > AMBIG_PX) return { pick: c[0].id };
-  return { choose: c.filter((x) => x.d - c[0].d <= AMBIG_PX).slice(0, 4).map((x) => x.id) };
+  if (c.length === 1 || c[1].d - c[0].d > amb) return { pick: c[0].id };
+  return { choose: c.filter((x) => x.d - c[0].d <= amb).slice(0, 4).map((x) => x.id) };
 }
 /** a spot where a tap means this part alone (the sheet's tests prove every target has one) */
 export function clearSpot(L, id, targets, r = HIT_R) {

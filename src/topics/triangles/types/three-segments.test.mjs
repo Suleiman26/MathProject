@@ -6,7 +6,7 @@ import { lintW } from '../../equations-advanced/more-testkit.mjs';
 import { layout, honestyIssues, angleDeg } from '../../../components/geo/geo-core.js';
 import { distPointSeg } from '../../new/chapters/geometry/geo.js';
 import { tapCheck } from '../../../components/geo/geotap-core.js';
-import { tapsClear, blind } from '../../../components/geo/geotap-testkit.mjs';
+import { tapsClear, tapOk, blind } from '../../../components/geo/geotap-testkit.mjs';
 import { makeDeck, findTriangles, FLAT, TURNED, LETTERS, NAMES, THE, TEXT, KINDS, PAD, figOf, marksOn, heightOf } from './three-segments.js';
 
 const N = 6000, cards = []; { const d = makeDeck(seeded(7)); for (let i = 0; i < N; i++) cards.push(d()); }
@@ -53,10 +53,12 @@ test('every drawing: honest, texts clear, marks on nothing, a finger on the lowe
     assert.deepEqual(honestyIssues(fig), [], id); assert.deepEqual(L.errors, [], id);
     const targets = l.slice(3).map((f) => ({ id: `s:${[l[0], f].sort().join('')}`, name: `${l[0]}${f}` }));
     assert.deepEqual(tapsClear(fig, targets, { h, pad: PAD, off: 0 }), [], id);
-    assert.deepEqual(tapsClear(fig, targets, { h, pad: PAD, from: 0.7, off: 3 }), [], id);
+    assert.deepEqual(tapsClear(fig, targets, { h, pad: PAD, from: 0.6, off: 4 }), [], id);
     if (!marks) continue;
     const m = marksOn(L, { letters: l, at, tri }), boxes = L.texts;
-    for (const [p, q] of [...m.caps, ...m.arcs.map((a) => a.tick)]) for (const z of [p, q]) {
+    const [h1, h2] = m.halves, foot = L.pts[at.med], len = ([p, q]) => d2(p, q);
+    assert.ok(Math.abs(len(h1) - len(h2)) < 1e-6 && Math.abs(d2(h1[1], foot) - d2(h2[0], foot)) < 1e-6 && d2(h1[1], h2[0]) >= 6, `two equal halves, a gap under the median's foot ${id}`);
+    for (const [p, q] of [...m.halves, ...m.arcs.map((a) => a.tick)]) for (const z of [p, q]) {
       assert.ok(z[0] > 1 && z[0] < 287 && z[1] > 1 && z[1] < h - 1, `a mark leaves the drawing ${id}`);
       for (const t of boxes) assert.ok(Math.abs(z[0] - t.x) > t.w / 2 || Math.abs(z[1] - t.y) > t.h / 2, `a mark on ${t.text} ${id}`);
     }
@@ -83,6 +85,10 @@ test('messages: true for the tapped segment, clean, and the name asked next in t
     });
   }
   assert.ok(n >= N * 6);
+  for (const c of cards.slice(0, 1500)) {
+    assert.deepEqual(tapOk({ fig: c.one.fig, h: c.one.h, pad: PAD, targets: c.one.targets, rounds: c.rounds }), []);
+    assert.deepEqual(tapOk({ fig: c.two.fig, h: c.two.h, pad: PAD, targets: c.two.targets, ...c.third }), []);
+  }
   assert.deepEqual(lintW(TEXT.lesson), []);
 });
 test('the deck: every order equally often, the chapter\'s order first, never twice the same; nothing to guess from', () => {

@@ -5045,6 +5045,113 @@
       ],
       "level": "medium",
       "ref": "src/topics/pythagoras/types/ParkPath.jsx, park-path.js; src/components/geo/ctx.js"
+    },
+    {
+      "id": "qd-0-1-g",
+      "date": "2026-12-22",
+      "tab": "0. מהו מרובע › תרגול נוסף › מרובע משני משולשים",
+      "href": "/topics/quadrilaterals?ch=0.%20%D7%9E%D7%94%D7%95%20%D7%9E%D7%A8%D7%95%D7%91%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-0-1-g",
+      "type": "מרובע משני משולשים",
+      "desc": "אלכסון מחלק מרובע לשני משולשים ובכל אחד נתונות שתי זוויות. מוצאים את הזווית השלישית בכל משולש, ואז את שתי הזוויות שהאלכסון חילק.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TwoTriangles.jsx, two-triangles.js"
+    },
+    {
+      "id": "qd-3-1-c",
+      "date": "2026-12-22",
+      "tab": "3. מעוין › תרגול נוסף › המשולש שבתוך המעוין",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-1-c",
+      "type": "המשולש שבתוך המעוין",
+      "desc": "האלכסון BD יוצר משולש בתוך המעוין. בוחרים איזה משולש הוא (שווה-צלעות או רק שווה-שוקיים), ואז מקלידים את אורך האלכסון או את זווית הבסיס.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/RhombInside.jsx, rhomb-inside.js"
+    },
+    {
+      "id": "qd-4-1-g",
+      "date": "2026-12-22",
+      "tab": "4. מקבילית › תרגול נוסף › מהמשך הצלע",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-1-g",
+      "type": "מהמשך הצלע",
+      "desc": "צלע של המקבילית נמשכת מעבר לקודקוד ונתונה רק הזווית שבחוץ. מוצאים את הזווית שבפנים, ואז את שלוש הזוויות האחרות.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/PastSide.jsx, past-side.js"
+    },
+    {
+      "id": "qd-5-1-a",
+      "date": "2026-12-22",
+      "tab": "5. טרפז › תרגול נוסף › רק שתי זוויות",
+      "href": "/topics/quadrilaterals?ch=5.%20%D7%98%D7%A8%D7%A4%D7%96&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-5-1-a",
+      "type": "רק שתי זוויות",
+      "desc": "בטרפז נתונות רק שתי זוויות, אחת ליד כל שוק. בוחרים איזו זווית נמצאת ליד אותה שוק, ואז מקלידים את שתי הזוויות החסרות.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TwoAngles.jsx, two-angles.js"
+    },
+    {
+      "id": "qd-6-1-a",
+      "date": "2026-12-22",
+      "tab": "6. דלתון › תרגול נוסף › זווית הראש והזווית שמולה",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-1-a",
+      "type": "זווית הראש והזווית שמולה",
+      "desc": "בדלתון נתונות זווית הראש והזווית שמולה. בוחרים אילו זוויות שוות, ואז מקלידים כמה מעלות בכל אחת מזוויות הצד.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/KiteHead.jsx, kite-head.js"
+    },
+    {
+      "id": "qd-6-1-h",
+      "date": "2026-12-22",
+      "tab": "6. דלתון › תרגול נוסף › דלתון משני משולשים",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-1-h",
+      "type": "דלתון משני משולשים",
+      "desc": "האלכסון מחלק את הדלתון לשני משולשים שווי-שוקיים, ובכל אחד נתונה זווית בסיס אחת. מוצאים את זוויות הראש, ואז את זווית הצד השלמה.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/KiteTriangles.jsx, kite-triangles.js"
+    },
+    {
+      "id": "tri-3-4-f",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › בטוח או לא בטוח?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-4-f",
+      "type": "בטוח או לא בטוח?",
+      "desc": "שישה כרטיסים, וכל אחד אומר משהו על משולש אחר (זוויות, צלעות, היקף או ציור). ממיינים: בטוח שווה שוקיים, בטוח שלא או אי אפשר לדעת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/SureOrNot.jsx, sure-or-not.js; src/components/sort/, src/components/geo/MiniFig.jsx"
+    },
+    {
+      "id": "tri-3-7-d",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › לחצו על הקטע הנכון",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-7-d",
+      "type": "לחצו על הקטע הנכון",
+      "desc": "שלושה קטעים יוצאים מקודקוד אחד של משולש. לוחצים על הגובה, על התיכון ועל חוצה הזווית לפי הסימונים, ואז במשולש אחר לפי מספרים.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/ThreeSegments.jsx, three-segments.js; src/components/geo/GeoTap.jsx"
     }
   ]
 }

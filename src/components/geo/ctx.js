@@ -38,7 +38,7 @@
      mark(sample, word)                     draws nothing: a legend chip for a line of the figure itself ('line', 'helper')
    Every part takes { word }: with it the legend row gets a chip { sample, word }. */
 import { add, sub, mul, dot, unit, dist, distPointSeg } from '../../topics/new/chapters/geometry/geo.js';
-import { layout, SNUG_H, STAGE_H } from './geo-core.js';
+import { layout, lowestH } from './geo-core.js';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const P = (p) => `${r1(p[0])} ${r1(p[1])}`;
@@ -296,9 +296,9 @@ export function fit(fig, under, { max = 288 } = {}) {
     }
     return { fig: f, h: H, ...(({ s, errors, ...L }) => ({ s, ok: !errors.length && !ctxIssues({ s, errors, ...L }, under).length }))(layout(f, { H, under })) };
   };
-  const hs = [...new Set([...SNUG_H, ...STAGE_H])].filter((H) => H <= max), big = centred(hs[hs.length - 1]);
+  const big = centred(lowestH(max, () => false));             // the highest stage allowed; the choice itself is geo-core's (one door)
   let out = big;
-  for (const H of hs.slice(0, -1)) { if (layout(fig, { H, under }).s < 0.9 * big.s) continue; const c = centred(H); if (c.ok && c.s >= 0.97 * big.s) { out = c; break; } }
+  lowestH(max, (H) => { if (layout(fig, { H, under }).s < 0.9 * big.s) return false; const c = centred(H); if (!c.ok || c.s < 0.97 * big.s) return false; out = c; return true; });
   return { fig: out.fig, h: out.h, ok: out.ok };
 }
 
