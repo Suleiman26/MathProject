@@ -1,0 +1,22 @@
+/* What the matching types of batch M2 add to the shared sorting step (src/styles/qt-sort.css): cir-4-1-e, qs-6-1-f, pp-11-1-d,
+   ineq-2-1-d + ineq-2-2-f, cir-1-1-f. Prefix qm2-; everything sits under .qm2 (the class of their StepRun), so no other type changes. */
+@layer page {
+  /* cir-4-1-e: radius and angle on two lines of one card */
+  .qm2 .qso-txt:has(.qm2-line) { display: grid; gap: 1px; justify-items: center; direction: ltr; font-size: 1rem; }
+  .qm2 .qm2-line { display: block; white-space: nowrap; }
+
+  /* ineq-2-1-d: a ray on every box */
+  .qm2-rays .qso-art { width: 120px; height: 58px; max-width: 100%; }
+  .qm2-rays .qso .gk-bn-zone:not(.gk-bn-tray):has(.qso-art) .gk-bn-cards { margin-top: 66px; }
+
+  /* cir-1-1-f: the drawing at the side of its box, the descriptions beside it */
+  .qm2-parts .qso-art { width: 72px; height: 72px; }
+  .qm2-parts .qso .is-stack .gk-bn-zone:not(.gk-bn-tray) { min-height: 88px; }
+  .qm2-parts .qso .is-stack .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-top: 0; margin-inline-start: 84px; }
+  .qm2-circ { fill: none; stroke: #2563eb; stroke-width: 2; }
+  .qm2-part { fill: none; stroke: #0369a1; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .qm2-part.is-area { fill: rgba(3, 105, 161, .25); stroke-width: 2.2; }
+  .qm2-part.is-arc { stroke: #ea580c; stroke-width: 5; stroke-linecap: butt; }
+  .qm2-dot { fill: #334155; }
+  .qm2-dot.is-touch { fill: #0369a1; }
+}
