@@ -1,0 +1,84 @@
+/* The two circle-only figure steps (qtypes cir-1-1-e, cir-5-1-e: src/topics/circle/types/PickLines.jsx; cir-2-1-d: TurnStep.jsx).
+   Prefix qcl-. Circle page only. Colours = Sulaiman's CircleSVG: blue circle #2563eb, red radii #dc2626, light blue sector, orange
+   #ea580c = his highlight of an arc = a marked line. Green / red ✕ only after a check. */
+@layer page {
+  html[data-page="circle"] #root .qcl-ask { margin: 0 0 6px; font-size: 1.08rem; font-weight: 700; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
+  html[data-page="circle"] #root .qcl-ask :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="circle"] #root .qcl .gk-figstep-stage { margin-top: 4px; }
+  html[data-page="circle"] #root .srn-numwrap + .srn-numwrap .gk-figstep-stage { margin-top: 20px; }
+  html[data-page="circle"] #root .qcl-box { box-sizing: border-box; width: clamp(288px, 100%, 400px); margin: 0 calc((100% - clamp(288px, 100%, 400px)) / 2) 4px; }
+  @media (max-width: 359.98px) { html[data-page="circle"] #root .content:has(.qcl-box) { padding-inline: 10px; } }
+  html[data-page="circle"] #root .qcl-svg { display: block; width: 100%; height: auto; direction: ltr; overflow: visible; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .qcl-svg text { font-family: inherit; font-weight: 700; text-anchor: middle; font-variant-numeric: tabular-nums; }
+
+  .qcl-rim { fill: none; stroke: #2563eb; stroke-width: 2.5; }
+  .qcl-fill { fill: rgba(3, 105, 161, .13); stroke: none; }
+  .qcl-o { fill: #334155; }
+  .qcl-dots circle:not(.qcl-o) { fill: #334155; }
+  .qcl-dots, .qcl-tag, .qcl-ln, .qcl-halo, .qcl-way { pointer-events: none; }
+  .qcl-svg text.qcl-name { font-size: 13px; fill: #334155; }
+  .qcl-catch { fill: transparent; cursor: pointer; touch-action: manipulation; }
+
+  .qcl .gk-solved { align-items: flex-start; line-height: 1.5; }
+  .qcl .gk-solved > .gk-tick { flex: none; margin-top: 1px; }
+
+  /* the lines */
+  .qcl-ln { fill: none; stroke: #475569; stroke-width: 2.5; stroke-linecap: round; transition: stroke 140ms ease, stroke-width 140ms ease; }
+  .qcl-ln.is-over { stroke: #ea580c; }
+  .qcl-ln.is-on { stroke: #ea580c; stroke-width: 5; }
+  .qcl-halo { fill: none; stroke: rgba(234, 88, 12, .18); stroke-width: 13; stroke-linecap: butt; }
+  .qcl-ln.is-x { stroke: var(--bad-600); }
+  .qcl-halo.is-x { stroke: rgba(220, 38, 38, .2); }
+  .qcl-ln.is-right { stroke: var(--ok-600); stroke-width: 5; }
+  .qcl-ln.is-told { stroke: #ea580c; stroke-width: 5; }
+  .qcl-ln.is-off { stroke: #94a3b8; stroke-width: 2; }
+  .qcl-ln.is-under { stroke: transparent; }
+  .qcl-way { fill: none; stroke: var(--ok-600); stroke-width: 5; stroke-linejoin: round; stroke-dasharray: 1; animation: qcl-way 900ms cubic-bezier(.4, 0, .2, 1) 1 both; }
+  .qcl-way.is-told { stroke: #ea580c; }
+  @keyframes qcl-way { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  /* the numbers: on the drawing (beside or past the end of a line) and as buttons under it */
+  .qcl-tag circle { fill: #fff; stroke: #94a3b8; stroke-width: 1.5; }
+  .qcl-tag text { font-size: 13px; fill: #334155; }
+  .qcl-tag.is-over circle { stroke: #ea580c; }
+  .qcl-tag.is-on circle { fill: #ea580c; stroke: #ea580c; }
+  .qcl-tag.is-told circle { fill: #ea580c; stroke: #ea580c; }
+  .qcl-tag.is-x circle { fill: var(--bad-600); stroke: var(--bad-600); }
+  .qcl-tag.is-right circle { fill: var(--ok-600); stroke: var(--ok-600); }
+  .qcl-tag:is(.is-on, .is-x, .is-right, .is-told) text { fill: #fff; }
+  .qcl-tag.is-off { opacity: .6; }
+  html[data-page="circle"] #root .qcl-hint { margin: 0; padding: 2px 0 6px; font-size: .84rem; font-weight: 500; line-height: 1.4; color: var(--ink-2); text-align: center; white-space: nowrap; }
+  html[data-page="circle"] #root .qcl-hint.is-near { font-weight: 700; color: var(--a-800); }
+  .qcl-chips { display: flex; justify-content: center; gap: 4px; direction: ltr; }
+  :is(.qcl-chip, .qcl-b) { box-sizing: border-box; min-height: 44px; margin: 0; padding: 0; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--surface, #fff); color: var(--ink); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: background-color 140ms ease, border-color 140ms ease; }
+  .qcl-chip { display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex: 0 1 52px; min-width: 44px; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .qcl-chip.is-on { background: #ea580c; border-color: #ea580c; color: #fff; }
+  .qcl-chip.is-x { background: var(--bad-600); border-color: var(--bad-600); color: #fff; }
+  .qcl-chip i { font-style: normal; font-size: .8rem; }
+  .qcl-chip.is-near { border-color: var(--a-600); animation: qcl-near 700ms ease-out 2; }
+  .qcl-chip.is-near.is-again { animation-name: qcl-near2; }
+  @keyframes qcl-near { 0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); } 40% { box-shadow: 0 0 0 4px rgba(2, 132, 199, .4); } }
+  @keyframes qcl-near2 { 0%, 100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); } 40% { box-shadow: 0 0 0 4px rgba(2, 132, 199, .4); } }
+  :is(.qcl-chip, .qcl-b):focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+
+  /* TurnStep */
+  .qcl-wedge { fill: rgba(3, 105, 161, .15); }
+  .qcl-wedge.is-right { fill: rgba(22, 163, 74, .2); }
+  .qcl-wedge.is-told { fill: rgba(234, 88, 12, .18); }
+  .qcl-rad { fill: none; stroke: #dc2626; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .qcl-arc path { fill: none; stroke: #ea580c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .qcl-knob { fill: #fff; stroke: #dc2626; stroke-width: 3; filter: drop-shadow(0 1px 2px rgba(15, 23, 42, .25)); pointer-events: none; }
+  .qcl-knob.is-held { fill: #fee2e2; }
+  .qcl-hit { fill: transparent; cursor: grab; touch-action: none; outline: none; }
+  .qcl-hit:active { cursor: grabbing; }
+  .qcl-hit:focus-visible { stroke: var(--a-300); stroke-width: 3; }
+  .qcl-x { pointer-events: none; }
+  .qcl-x circle { fill: var(--bad-600); }
+  .qcl-x path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+  .qcl-svg text.qcl-deg { font-size: 16px; font-weight: 800; fill: var(--ink); }
+  .qcl-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 280px; margin: 4px auto 0; }
+  .qcl-b { min-height: 48px; font-size: 1.15rem; }
+
+  @media (hover: hover) and (pointer: fine) { .qcl-chip:not(.is-on):not(.is-x):hover, .qcl-b:hover { background: var(--a-50); border-color: var(--a-300); } }
+  @media (prefers-reduced-motion: reduce) { .qcl-way { animation: none; } .qcl-ln, .qcl-chip, .qcl-b { transition: none; } }
+}
