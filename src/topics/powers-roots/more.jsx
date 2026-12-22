@@ -80,6 +80,7 @@ import BracketWays from './BracketWays';
 import RootFill from './RootFill';
 import BaseDisguise from './BaseDisguise';
 import SplitBase from './SplitBase';
+import { lazyType } from '@/components/geo/GeoHost';
 
 const MORE = [
   { id: 'pr-1-1-b', label: 'מי הבסיס? סוגריים ומינוס', Comp: BaseSign },
@@ -140,6 +141,7 @@ const MORE3 = [
   { id: 'pr-3-1-a', label: 'כפל עם מקדמים', Comp: CoefMul, group: 'א. כפל פשוט' },
   { id: 'pr-3-1-b', label: 'כפל או חיבור?', Comp: MulOrAdd, group: 'א. כפל פשוט' },
   { id: 'pr-3-1-c', label: 'פירמידת כפל', Comp: MulPyramid, group: 'א. כפל פשוט' },
+  { id: 'pr-3-1-d', label: 'שלושה אריחים', Comp: lazyType(() => import('./ThreeTiles')), group: 'א. כפל פשוט' },
   { id: 'pr-3-2-g', label: 'שני סוגריים', Comp: TwoBrackets, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-2-b', label: 'המעריך הפנימי', Comp: InnerExp, group: 'ב. חזקה של חזקה + כפל' },
   { id: 'pr-3-2-e', label: 'כופלים, מחברים או מחסרים?', Comp: ExpRule, group: 'ב. חזקה של חזקה + כפל' },
@@ -162,6 +164,7 @@ const MORE3 = [
   { id: 'pr-3-7-b', label: 'איפה השתבש?', Comp: WhereWrong, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-d', label: 'התאמת ביטויים', Comp: MatchExpr, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-e', label: 'שתי דרכים', Comp: TwoWays, group: 'ז. ביטוי מעורב' },
+  { id: 'pr-3-7-f', label: 'ממציאים תרגיל', Comp: lazyType(() => import('./MakeExercise')), group: 'ז. ביטוי מעורב' },
 ];
 
 let lastType3 = null; // chapter 3: the chip chosen last, kept while the page is open
@@ -183,6 +186,7 @@ const MORE4 = [
   { id: 'pr-4-3-a', label: 'שורש של סכום', Comp: RootSum, group: 'ג. פעולות עם שורשים' },
   { id: 'pr-4-3-b', label: 'מקדמים וריבוע', Comp: CoefRoots, group: 'ג. פעולות עם שורשים' },
   { id: 'pr-4-3-c', label: 'גדר לגינה ריבועית', Comp: GardenFence, group: 'ג. פעולות עם שורשים' },
+  { id: 'pr-4-3-f', label: 'מכפלות שלמות', Comp: lazyType(() => import('./WholeProducts')), group: 'ג. פעולות עם שורשים' },
 ];
 
 let lastType4 = null; // chapter 4: the chip chosen last, kept while the page is open
