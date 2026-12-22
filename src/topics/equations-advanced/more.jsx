@@ -55,6 +55,7 @@ export const MORE2 = [
   { id: 'ea-6-1-g', label: 'גורם ואז נוסחה', Comp: CfFormula, group: G3 },
   { id: 'ea-2-3-c', label: 'פירוק בשני שלבים', Comp: CfTrinomial, group: G3 },
   { id: 'ea-2-3-a', label: 'מתפרק או לא?', Comp: WhichMethod, group: G3 }, // not "בוחרים שיטה": it read as the track button "איזו שיטה מתאימה?"
+  { id: 'ea-6-3-d', label: 'מי שווה למי?', Comp: lazyType(() => import('./SameExpr')), group: G3 }, // with ea-2-3-f
   { id: 'ea-6-3-c', label: 'שתי נוסחאות', Comp: TwoFormulas, group: G4 },
   { id: 'ea-6-3-g', label: 'שתי דרכים', Comp: TwoWays, group: G4 },
   { id: 'ea-6-3-b', label: 'הגינה', Comp: Garden, group: G4 }, // last: a story, not a "simplify" task
