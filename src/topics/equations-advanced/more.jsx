@@ -84,6 +84,7 @@ export const MORE4 = [
 export const MORE5 = [
   { id: 'ea-5-1-a', label: 'לפעמים אין', Comp: lazyType(() => import('./NoRoot')) },
   { id: 'ea-5-1-g', label: 'מספר ו-1 חלקיו', Comp: lazyType(() => import('./NumAndOver')) },
+  { id: 'ea-5-1-e', label: 'לאיזו ריבועית?', Comp: lazyType(() => import('./ToQuadratic')) },
   { id: 'ea-5-2-g', label: 'כופלים כל איבר', Comp: lazyType(() => import('./EachTerm')) },
   { id: 'ea-5-2-b', label: 'פתרון שנפסל', Comp: lazyType(() => import('./OnlyRejected')) },
   { id: 'ea-5-2-c', label: 'כפולה חכמה', Comp: lazyType(() => import('./SmartLcd')) },
