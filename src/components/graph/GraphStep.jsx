@@ -1,7 +1,7 @@
 'use client';
 /* The shared graph step: the student marks points on a plane (qtypes graph plan 2026-12-21, plan-graph.md + fable-plan-graph.md).
    A StepRun "own" step on the geometry kit's FigStep (../geo/steps.jsx): question, plane and one line of help above, "בדיקה" in the card.
-     graphStep({ label, ask, look: 'lf' | 'mini', win: [[x0, x1], [y0, y1]],
+     graphStep({ label, ask, look: 'lf' | 'mini' | 'ix', still: 'left' | 'right' (optional: axis numbers never move, graph-core.js stillTexts), win: [[x0, x1], [y0, y1]],
        n, order             how many points · order: the points have numbers and are checked one by one against a list
        given                printed things that never move (./GraphPad.jsx items); a given point cannot be tapped
        line: true, pin      `line` mode: the student's points give a straight line, drawn grey right across the window as soon as there are
@@ -35,11 +35,11 @@ export function grade(p, pts) {
   const note = missing(pts, need(p));
   if (note) return { empty: true, note };
   const r = p.check(pts, p.line ? lineFrom(pts, p.pin) : undefined);
-  return r.ok || !r.more ? r : { ...r, msg: `${r.msg}\n${NOTE.more(r.more)}` };
+  return r.ok || !r.more ? r : { ...r, msg: `${r.msg}\n${NOTE[p.clearNote || p.line ? 'moreThen' : 'more'](r.more)}` };
 }
 
 function GraphStep(p) {
-  const { label, ask, look, win, order, given = [], line, pin, answer, after, solved, foot, clearNote = !!line, onValue, onEnd } = p, n = need(p);
+  const { label, ask, look, win, order, given = [], line, pin, answer, after, solved, foot, clearNote = !!line, onValue, onEnd, still } = p, n = need(p);
   const blocked = given.filter((g) => g.kind === 'point').map((g) => g.at);
   const how = { n, order, blocked };
   const [tip, setTip] = useState(null);                         // 'full' | 'given': why a tap did nothing
@@ -74,7 +74,7 @@ function GraphStep(p) {
         {ask && <p className="qgp-ask"><Glued text={ask} /></p>}
         <div className="qgp-box">
           <GraphPad
-            win={win} look={look} label={label} items={[...given, ...over]} value={s.value} order={order}
+            win={win} look={look} still={still} label={label} items={[...given, ...over]} value={s.value} order={order}
             bad={wrong && !wrong.line ? wrong : null} state={s.ok ? 'ok' : s.locked ? 'shown' : 'open'}
             hands={{
               onTap: (q) => { const r = tap(s.value, q, how); if (r.val === s.value) setTip(r.did); else put(s, r.val); return r.did; },

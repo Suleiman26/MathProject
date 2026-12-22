@@ -14,21 +14,24 @@ import { DOT, frame, inside, pieces, placed, same, texts, missing, checkOrder, l
 export { lint };
 
 const away = ([l, t, r, b], [x, y]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
-export function picture(win, items, pts = [], name = '', any = false) {
+export function picture(win, items, pts = [], name = '', any = false, still) {
   const f = frame(win), shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
-  const all = [...dots.map((d) => d.at), ...pts], marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, all)).filter(Boolean);
-  const T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name), marks });
+  const all = [...dots.map((d) => d.at), ...pts], marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, all, still)).filter(Boolean);
+  const T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name), marks, still });
+  if (still) {                                                  // one place for every number: none moved, none under a point; curves pass behind their halo
+    const T0 = texts(f, { still }); assert.deepEqual(T.nums, T0.nums, `a number moved or hides: ${name}`); assert.deepEqual(T.hidden, []);
+  }
   assert.deepEqual(T.lost, [], `no free place: ${name}`);
   assert.ok(any || !T.nums.some((t) => t.over), `a number across a line: ${name}`);
   const boxes = [...T.nums, ...T.letters].map((t) => t.box), clear = [...T.nums, ...T.letters].filter((t) => !t.over).map((t) => t.box);
   for (const s of shapes) for (const run of pieces(s, win)) for (let i = 1; i < run.length; i++) for (let k = 0; k <= 24; k++) {
     const q = [0, 1].map((a) => run[i - 1][a] + ((run[i][a] - run[i - 1][a]) * k) / 24);
     assert.ok(inside(win, q, -1e-9), `outside the window: ${name}`);
-    for (const b of clear) assert.ok(away(b, [f.X(q[0]), f.Y(q[1])]) >= 2.5, `a text on a line: ${name}`);
+    if (!still) for (const b of clear) assert.ok(away(b, [f.X(q[0]), f.Y(q[1])]) >= 2.5, `a text on a line: ${name}`);
   }
   for (const q of marks) for (const b of boxes) assert.ok(away(b, q) >= DOT + 1, `a text under the ✕ of the line: ${name}`);
   for (const b of boxes) {
-    for (const d of all) assert.ok(away(b, [f.X(d[0]), f.Y(d[1])]) >= DOT + 1, `a text on a point: ${name}`);
+    for (const d of all) assert.ok(away(b, [f.X(d[0]), f.Y(d[1])]) >= DOT + (still ? 0.9 : 1), `a text on a point: ${name}`);
     for (const c of boxes) assert.ok(b === c || b[0] >= c[2] || c[0] >= b[2] || b[1] >= c[3] || c[1] >= b[3], `two texts touch: ${name}`);
     assert.ok(b[0] > 0 && b[1] > 0 && b[2] < 288 && b[3] < f.H, `a text outside: ${name}`);
   }
@@ -52,7 +55,7 @@ export function checkGraph({ makeDeck, spec, n = 3000 }) {
     assert.ok(missing([], need) && (need === 1 || missing(answer.slice(1), need)));
     lint(p.ask); lint(p.label);
     const end = typeof p.solved === 'function' ? [p.solved(answer, false), p.solved(answer, true)] : [p.solved]; end.forEach((s) => s && lint(s));
-    picture(win, given, [], it.sig); picture(win, [...given, ...ownOf(p, answer)], answer, it.sig); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig);
+    picture(win, given, [], it.sig, false, p.still); picture(win, [...given, ...ownOf(p, answer)], answer, it.sig, false, p.still); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig, false, p.still);
     const free = spots.filter((q) => !fixed.some((g) => same(g, q))), tries = [];
     if (need === 1) free.forEach((q) => tries.push([q]));
     else {
@@ -71,7 +74,7 @@ export function checkGraph({ makeDeck, spec, n = 3000 }) {
       assert.ok(truth(r.msg, r.bad.p, r.bad.i), `not true for ${r.bad.p} in ${it.sig}: ${r.msg}`);
       for (const w of says) assert.ok(!r.msg.includes(w), `the message holds the answer: ${r.msg}`);
     }
-    for (let r = 0; r < 12; r++) { const s = []; while (s.length < need) { const q = free[rnd(free.length)]; if (!s.some((x) => same(x, q))) s.push(q); } if (p.own || p.line) { picture(win, [...given, ...ownOf(p, s)], s, `own line of ${s.join(' ')} in ${it.sig}`, true); ownOf(p, [s[0], null, ...s.slice(2)]); } }
+    for (let r = 0; r < 12; r++) { const s = []; while (s.length < need) { const q = free[rnd(free.length)]; if (!s.some((x) => same(x, q))) s.push(q); } if (p.own || p.line) { picture(win, [...given, ...ownOf(p, s)], s, `own line of ${s.join(' ')} in ${it.sig}`, true, p.still); ownOf(p, [s[0], null, ...s.slice(2)]); } }
   }
   const best = Math.max(...hits.values()) / n;
   assert.ok(middle / n < 0.1, 'the middle of the picture is right too often');
@@ -98,7 +101,7 @@ export function checkLine({ makeDeck, spec, n = 3000, all = 40 }) {
     if (pin) assert.ok(fixed.some((g) => same(g, pin)) && inside(win, pin, 1), 'the given point');
     const good = free.filter((q) => onLine(L, q)); assert.ok(good.filter((q) => inside(win, q, 1)).length >= k, `too few crossings on ${it.sig}`);
     lint(p.ask); lint(p.label); [false, true].forEach((s) => p.solved && lint(typeof p.solved === 'function' ? p.solved(answer, s) : p.solved));
-    picture(win, given, [], it.sig); picture(win, [...given, ...ownOf(p, answer)], answer, it.sig); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig);
+    picture(win, given, [], it.sig, false, p.still); picture(win, [...given, ...ownOf(p, answer)], answer, it.sig, false, p.still); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig, false, p.still);
     let tries = [];
     if (pin) tries = free.map((q) => [q]);
     else if (seen.size <= all) free.forEach((a, i) => free.slice(i + 1).forEach((b) => tries.push([a, b])));
@@ -110,7 +113,7 @@ export function checkLine({ makeDeck, spec, n = 3000, all = 40 }) {
       if (ok) return;
       msgs++; assert.ok(r.bad.line); lint(r.msg, { fb: true }); assert.ok(truth(r.msg, l), `not true for ${v.join(' ')} in ${it.sig}: ${r.msg}`);
       for (const w of says) assert.ok(!r.msg.includes(w), `the message holds the answer: ${r.msg}`);
-      if (i % 29 === 0) { const red = [...given, { ...l, tone: 'bad' }], name = `red ${v.join(' ')} in ${it.sig}`; picture(win, red, v, name, true); drawn++; if (texts(frame(win), { shapes: red.filter((s) => s.kind !== 'point'), dots: [...fixed, ...v] }).nums.some((q) => q.over)) over++; }
+      if (i % 29 === 0) { const red = [...given, { ...l, tone: 'bad' }], name = `red ${v.join(' ')} in ${it.sig}`; picture(win, red, v, name, true, p.still); drawn++; if (texts(frame(win), { still: p.still, shapes: red.filter((s) => s.kind !== 'point'), dots: [...fixed, ...v] }).nums.some((q) => q.over)) over++; }
     });
   }
   return { cards: seen.size, messages: msgs, bestLine: +((100 * Math.max(...hits.values())) / n).toFixed(1), over: `${over} of ${drawn}` };

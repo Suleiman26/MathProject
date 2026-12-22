@@ -1,6 +1,6 @@
 'use client';
 /* The plane of the shared graph step (./GraphStep.jsx) and, without `hands`, a still picture (GraphPicture). Drawn from the topic's
-   own colours (LOOK: lf = linear-function's Grid, mini = the small graphs of parabola / intersection), 288 wide = 1:1 on a 320 phone,
+   own colours (LOOK: lf = linear-function's Grid, mini = the small graphs of parabola-practice, ix = those of intersection), 288 wide = 1:1 on a 320 phone,
    always left to right. Where the numbers and letters stand: ./graph-core.js texts().
      items   given things, they never move: { kind: 'point', at, name?, tone? } · the shapes of graph-core pieces() + { tone, dash, arrow, step }
              tone: 'given' (dark) · 'own' (what the student's points give: neutral grey) · 'ok' (green) · 'bad' (a line judged wrong: red, one ✕
@@ -18,7 +18,8 @@ import { W, DOT, frame, texts, guides, pieces, same, placed, markOn } from './gr
 
 const LOOK = {
   lf: { bg: '#f0fdfa', grid: '#d5dde7', axis: '#134e4a', num: '#475569', dot: '#0d9488', given: '#134e4a' },
-  mini: { bg: '#f8fbfd', grid: '#dbe3ec', axis: '#134e4a', num: '#475569', dot: '#0d9488', given: '#134e4a' },
+  mini: { bg: '#fcfcff', grid: '#dfe3ee', axis: '#1e293b', num: '#475569', dot: '#ea580c', given: '#1e293b' },
+  ix: { bg: '#f8fbfd', grid: '#dbe3ec', axis: '#134e4a', num: '#475569', dot: '#0d9488', given: '#134e4a' },
 };
 const r1 = (n) => Math.round(n * 10) / 10;
 const say = (v) => String(v).replace('-', '−');
@@ -44,7 +45,7 @@ function Shape({ s, f }) {
   });
 }
 
-export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items = [], value = [], order, bad, state = 'open', hands, label }) {
+export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items = [], value = [], order, bad, state = 'open', hands, label, still }) {
   const f = frame(win), L = LOOK[look], open = !!hands && state === 'open';
   const [[x0, x1], [y0, y1]] = win;
   const g = useRef(null), svg = useRef(null), grab = useRef(null), putAt = useRef(-1e9), cutAt = useRef(-1e9);
@@ -56,8 +57,8 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
   const shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
   const mine = placed(value);
   const drawn = [...dots.map((d) => d.at), ...mine];
-  const marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, drawn)).filter(Boolean);
-  const T = texts(f, { shapes, dots: drawn, named: dots.filter((d) => d.name), marks });
+  const marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, drawn, still)).filter(Boolean);
+  const T = texts(f, { shapes, dots: drawn, named: dots.filter((d) => d.name), marks, still });
 
   const wrong = (p, i) => !!bad && same(p, bad.p) && (!order || i === bad.i);
 
@@ -102,7 +103,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
   return (
     <>
       <svg
-        ref={svg} className={`qgp-svg is-${state}${open ? ' is-open' : ''}`} viewBox={`0 0 ${W} ${r1(f.H)}`} direction="ltr" role={hands ? 'group' : 'img'} aria-label={label || 'מערכת צירים'}
+        ref={svg} className={`qgp-svg is-${state}${open ? ' is-open' : ''}${still ? ` is-still is-${look}` : ''}`} viewBox={`0 0 ${W} ${r1(f.H)}`} direction="ltr" role={hands ? 'group' : 'img'} aria-label={label || 'מערכת צירים'}
         style={{ '--qgp-bg': L.bg, '--qgp-grid': L.grid, '--qgp-axis': L.axis, '--qgp-num': L.num, '--qgp-dot': L.dot, '--qgp-given': L.given }}
       >
         <rect
@@ -120,7 +121,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
           <g className="qgp-axis">
             <path d={`M${r1(f.X(x0))} ${r1(f.Y(0))}H${r1(f.X(x1) + 5)}M${r1(f.X(0))} ${r1(f.Y(y0))}V${r1(f.Y(y1) - 5)}`} />
             <polygon points={`${f.X(x1) + 12},${f.Y(0)} ${f.X(x1) + 3},${f.Y(0) - 4.5} ${f.X(x1) + 3},${f.Y(0) + 4.5}`} /><polygon points={`${f.X(0)},${f.Y(y1) - 12} ${f.X(0) - 4.5},${f.Y(y1) - 3} ${f.X(0) + 4.5},${f.Y(y1) - 3}`} />
-            <text className="qgp-name" x={f.X(x1) + 5} y={f.Y(0) - 8}>x</text><text className="qgp-name" x={f.X(0) + 12} y={f.Y(y1) - 2}>y</text>
+            <text className="qgp-name" x={f.X(x1) + 5} y={f.Y(0) - 8}>x</text><text className="qgp-name" x={f.X(0) + (still === 'right' ? -12 : 12)} y={f.Y(y1) - 2}>y</text>
           </g>
           {guide.map(([a, b], i) => <line key={i} className="qgp-guide" x1={r1(a[0])} y1={r1(a[1])} x2={r1(b[0])} y2={r1(b[1])} />)}
           {shapes.map((s, i) => <Shape key={s.key || i} s={s} f={f} />)}
@@ -132,7 +133,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
           {value.map((p, i) => p && (
             <g key={i} className={`qgp-mine${wrong(p, i) ? ' is-wrong' : ''}${held === i ? ' is-held' : ''}`} transform={`translate(${r1(f.X(p[0]))} ${r1(f.Y(p[1]))})`}>
               {open && <circle className="qgp-halo" r="10" />}
-              <circle className="qgp-pt" r={order || wrong(p, i) ? 8 : DOT} />
+              <circle className="qgp-pt" r={order || wrong(p, i) ? (still ? 7 : 8) : DOT} />
               {wrong(p, i) ? <path className="qgp-x" d="M-3 -3l6 6M3 -3l-6 6" /> : order && <text className="qgp-k" stroke="none" y="3.7">{i + 1}</text>}
             </g>
           ))}
