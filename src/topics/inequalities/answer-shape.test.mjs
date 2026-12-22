@@ -18,7 +18,7 @@ const roots = (t) => { const g = fx(t.split(/ [<>]/)[0]); return XS.filter((x) =
 const guess = (t, a) => { const own = (a > 0) === / >/.test(t); return roots(t).length ? (own ? 'sides' : 'in') : own ? 'all' : 'none'; };
 
 test('3000 rounds: the box by substitution, reasons, shortcuts', () => {
-  checkDeck({
+  checkDeck({ grid: true,
     makeDeck: () => makeDeck(seeded(21)), spec, boxOf: (t) => boxOf(t),
     rules: {
       '< → between': (t) => guess(t, 1),

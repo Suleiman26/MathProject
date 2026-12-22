@@ -9,6 +9,11 @@
    why / pair: a TRUE reason for that card in that box / for two neighbours the wrong way round. With 3–4 boxes why never
    names the right box (./sort-testkit.mjs checks it). ltr: boxes laid out left to right (the quadrants: II I / III IV).
    layout of an order: 'list' (one under the other) or 'row' (left to right, for numbers / letters by size).
+   Boxes as answers (batch M1, 2026-12-22; without these nothing changes):
+     layout: 'stack'   boxes one under the other, the title on its own line, the cards under it (4 boxes with a title or a card
+                       over 9 characters); a card wider than half a phone takes a whole row of the tray
+     boxes [{ art }]   a small drawing (about 96 × 44) instead of the title; `title` stays as the name for screen readers
+     text cards may hold maths in [[ ]].   hint: a quiet line under the ask (MATCH_NOTE). Rounds: splitBoxes (./sort-core.js)
    Checks: cards left = a yellow note (not counted) · wrong = ONE new `fb err` line (one stats row), ✕ on the first wrong card
    only; from the second wrong check the right ones lock with ✓ · the first move after a check clears marks and message ·
    the same placement again is not a new try · after 3 wrong "הצגת התשובה" (not counted) · right = the step card turns done.
@@ -19,24 +24,26 @@ import Bins from '../geo/Bins';
 import { Shell, Go, Fb } from '../geo/steps';
 import { Glued, now, AGAIN_MS } from '../../topics/statistics/more-ui';
 import { M } from '../../topics/new/rich';
-import { emptyPlace, rightPlace, samePlace, placeId, checkBoxes, checkOrder, marksOf, boxMessage, orderMessage, leftNote, SHOW_FROM } from './sort-core';
+import { emptyPlace, rightPlace, samePlace, placeId, checkBoxes, checkOrder, marksOf, boxMessage, orderMessage, leftNote, drawnLen, SHOW_FROM } from './sort-core';
 
 const LAYOUT = { 2: 'cols', 3: 'rows', 4: 'grid' };
 const plain = (s) => String(s).replace(/\[\[|\]\]/g, '').replace(/-/g, '−').replace(/\^2/g, '²');
-const chars = (c) => (c.math ? c.math.replace(/\^/g, '').length : c.text.length);
+const chars = (c) => (c.math ? c.math.replace(/\^/g, '').length : typeof c.text === 'string' ? c.text.replace(/\[\[|\]\]/g, '').length : c.text.length);   // text can be drawn lines (ix-3-2-e)
 const SHORT = 13;                                 // up to this many characters: two cards in a tray row on a phone
+const HALF = 14;                                  // 'stack': the same, measured with the narrower side padding of its cards
 
-function SortStep({ label, ask, cards, boxes, why, pair, ends = [], ltr, layout, onEnd }) {
+function SortStep({ label, ask, hint, cards, boxes, why, pair, ends = [], ltr, layout, onEnd }) {
   const order = !!pair;
   const n = cards.length;
+  const stack = layout === 'stack';
   const bins = useMemo(() => (order
     ? cards.map((_, i) => {
       const end = i === 0 ? ends[0] : i === n - 1 ? ends[1] : null;
       return { id: placeId(i), cap: 1, name: `מקום ${i + 1}${end ? `, ${end}` : ''}`, title: <><b className="qso-no">{i + 1}</b>{end && <span className="qso-end">{end}</span>}</> };
     })
-    : boxes.map((b) => ({ id: b.id, name: plain(b.title), title: <Glued text={b.title} /> }))), []); // eslint-disable-line react-hooks/exhaustive-deps
+    : boxes.map((b) => ({ id: b.id, name: plain(b.title), title: b.art ? <span className="qso-art">{b.art}</span> : <Glued text={b.title} /> }))), []); // eslint-disable-line react-hooks/exhaustive-deps
   const drawn = useMemo(() => cards.map((c) => ({
-    id: c.id, label: c.say || plain(c.math || c.text), body: c.math ? <M s={c.math} /> : <span className="qso-txt">{c.text}</span>,
+    id: c.id, label: c.say || plain(c.math || c.text), body: c.math ? (stack && drawnLen(c.math) > HALF ? <span className="qso-wide"><M s={c.math} /></span> : <M s={c.math} />) : <span className={`qso-txt${stack && typeof c.text === 'string' && chars(c) > HALF ? ' qso-wide' : ''}`}>{typeof c.text === 'string' ? <Glued text={c.text} /> : c.text}</span>,
   })), []); // eslint-disable-line react-hooks/exhaustive-deps
   const notes = useMemo(() => Object.fromEntries(cards.filter((c) => c.note).map((c) => [c.id, <Glued key={c.id} text={c.note} />])), []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -104,9 +111,10 @@ function SortStep({ label, ask, cards, boxes, why, pair, ends = [], ltr, layout,
   }
 
   const look = layout || (order ? 'list' : LAYOUT[boxes.length]);
-  const tray = Math.max(...cards.map(chars)) > SHORT ? ' is-long' : cards.every((c) => c.math && chars(c) <= 3) ? ' is-tiny' : '';
+  const tray = stack ? '' : Math.max(...cards.map(chars)) > SHORT ? ' is-long' : cards.every((c) => c.math && chars(c) <= 3) ? ' is-tiny' : '';
   return (
     <Shell label={label} ask={ask} status={status} wrap={wrap} cls={`qso${tray}${ltr ? ' is-ltr' : ''}`}>
+      {hint && <p className="qso-hint"><Glued text={hint} /></p>}
       <Bins
         cards={drawn} bins={bins} place={place} onPlace={onPlace} per={marks.per} seam={marks.seam} fixed={fixed} notes={open ? undefined : notes}
         locked={!open} layout={look} auto trayNote="כל הכרטיסים הונחו"
