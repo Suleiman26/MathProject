@@ -4085,6 +4085,48 @@
       ],
       "level": "medium",
       "ref": "src/topics/powers-roots/RootPairs.jsx, root-pairs.js, src/components/tiles/MoveStep.jsx, move-core.js"
+    },
+    {
+      "id": "ea-4-1-e",
+      "date": "2026-12-22",
+      "tab": "4 — לינארית עם מכנה › תרגול נוסף › פס שמחולק",
+      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-1-e",
+      "type": "פס שמחולק",
+      "desc": "משוואה כמו x/3 + 2 = 5 ופס שאורכו x. מקלידים לכמה חלקים שווים מחלקים את הפס, והפס מתחלק. אחר כך מקלידים את האורך של חלק אחד ואת x.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "easy",
+      "ref": "src/topics/equations-advanced/PartBar.jsx, part-bar.js"
+    },
+    {
+      "id": "ea-2-1-d",
+      "date": "2026-12-22",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › לפני הסוגריים › מלבן מאריחים",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-2-1-d",
+      "type": "מלבן מאריחים",
+      "desc": "ביטוי כמו 2x² + 6x מוצג כאריחי x² ואריחי x. בוחרים במחוון את מספר השורות השוות הגדול ביותר, האריחים מסתדרים במלבן, וכותבים את הצלעות שלו כמכפלה.",
+      "answer": [
+        "slider",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/TileRect.jsx, tile-rect.js, src/components/slide/SlideStep.jsx"
+    },
+    {
+      "id": "ea-3-1-d",
+      "date": "2026-12-22",
+      "tab": "3 — שברים אלגבריים › תרגול נוסף › גורם מול גורם",
+      "href": "/topics/equations-advanced?ch=3%20%E2%80%94%20%D7%A9%D7%91%D7%A8%D7%99%D7%9D%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-3-1-d",
+      "type": "גורם מול גורם",
+      "desc": "שבר שהגורמים שלו על אריחים. לוחצים על גורם במונה ועל גורם שווה לו במכנה ושניהם יוצאים, מחובר לא יוצא, ומחליטים לבד מתי אין עוד מה לצמצם. בסוף מציבים מספר בשבר, או בוחרים מה נשאר.",
+      "answer": [
+        "tap-tiles",
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/FactorVsFactor.jsx, factor-vs-factor.js, src/components/tiles/MoveStep.jsx, move-core.js"
     }
   ]
 }
