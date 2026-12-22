@@ -78,5 +78,5 @@ export function wrong2(it, said) {
   if (isClosed(said) !== isClosed(it.rel)) out.push(strict(it));
   return out.join('\n');
 }
-export const why2 = (it) => `הנורה דולקת ${isLeft(it.rel) ? 'משמאל לגבול' : 'מימין לגבול'}. ${strict(it)}`;
+export const why2 = (it) => `הנורה דולקת ${isLeft(it.rel) ? 'משמאל לגבול' : 'מימין לגבול'}. ${strict(it).replace(/^כש-/, 'עם ')}`;
 export const lesson = (it) => `הגבול הוא הפתרון של המשוואה [[${it.a}x ${sgn(it.b)} = ${it.c}]], והנורה מראה איזה צד מתאים`;
