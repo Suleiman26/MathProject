@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { angleDeg, interiorAngles } from '../../../components/geo/geo-core.js';
 import { lintW } from '../../equations-advanced/more-testkit.mjs';
-import { issues, angId, sideId } from './qd-kit.js';
+import { issues, fitH, angId, sideId } from './qd-kit.js';
 
 /** the angle that is really drawn: 'B' (inner) or 'BAC' */
 export function measure(fig, n) {
@@ -27,8 +27,13 @@ export function anglesTrue(fig) {
     assert.ok(Math.abs((a.reflex ? 360 - d : d) - parseFloat(a.value)) < 1e-6, `${a.id} says ${a.value}, drawn ${d}`);
   }
 }
-/** honest, every text free, and no two texts so near that they read as one (18px between their middles) */
-export function figOk(fig, h, opt) { assert.deepEqual(issues(fig, h, opt), []); anglesTrue(fig); }
+/** every number written at a side is its length in one scale (a side with no plain number is left out) */
+export function sidesTrue(fig) {
+  const l = fig.sides.filter((s) => /^\d+(\.\d+)?$/.test(s.value || '')).map((s) => long(fig, s.a + s.b) / Number(s.value));
+  assert.ok(l.every((k) => Math.abs(k - l[0]) < 1e-6 * l[0]), 'a printed length is not the drawn one');
+}
+/** at h, or at the height Head draws it by itself ("snug"): honest, every text free, and no two texts so near that they read as one (18px between their middles) */
+export function figOk(fig, h, opt) { assert.deepEqual(issues(fig, h ?? fitH(fig), opt), []); anglesTrue(fig); sidesTrue(fig); }
 export function textOk(...list) { for (const t of list.flat()) assert.deepEqual(lintW(t), [], t); }
 /** a step's check that forgets: a repeated wrong answer gives its message again (not the yellow note) */
 export const fresh = (check, answers) => (vals) => {

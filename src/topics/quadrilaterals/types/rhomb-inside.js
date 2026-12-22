@@ -10,7 +10,7 @@ export const TEXT = {
 /** the highest the drawing may be; a low figure gets less (fitH) */
 export const H = 200;
 export const CM = 'ס"מ';
-export const OTHER = [40, 50, 70, 80];                             // head angles that give no equilateral triangle
+export const OTHER = [50, 70, 50, 70, 40, 80];                      // head angles that give no equilateral triangle; 50 and 70 more often: the eye cannot tell them from 60
 export const SAY = { eq: 'שווה-צלעות', iso: 'שווה-שוקיים, אבל לא שווה-צלעות', right: 'ישר-זווית' };
 export function figOf(A, s) {
   const base = (180 - A) / 2;
@@ -56,5 +56,6 @@ export function makeCard(r, kind, key) {
     : 'האלכסון של מעוין יוצר תמיד משולש שווה-שוקיים. הוא שווה-צלעות רק כשזווית הראש היא [[60°]]';
   return c;
 }
-export const KINDS = { esA: 2, esB: 2, epA: 1, epB: 1, nsA: 2, nsB: 1, npA: 1, npB: 1 };
+/* half of the cards are 60°, and of those only one in six prints the side AND the angle A (both steps would be reading) */
+export const KINDS = { esA: 1, esB: 2, epA: 2, epB: 1, nsA: 2, nsB: 2, npA: 1, npB: 1 };
 export const makeDeck = (r = Math.random) => deck(r, { first: 'his', kinds: Object.keys(KINDS), weights: Object.values(KINDS), make: makeCard, prefix: 'ri' });

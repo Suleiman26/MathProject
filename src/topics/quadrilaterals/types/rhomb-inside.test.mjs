@@ -21,7 +21,7 @@ test('the truth from the text: the head angle, the side; the drawing agrees and 
 });
 test('step 1: no answer wins far above chance, and the givens do not tell', () => {
   const eq = (l) => l.filter((c) => c.eq).length / l.length;
-  assert.ok(Math.abs(eq(cards) - 6 / 11) < 0.01, String(eq(cards)));
+  assert.ok(Math.abs(eq(cards) - 1 / 2) < 0.01, String(eq(cards)));
   for (const k of ['s', 'p']) { const e = eq(cards.filter((c) => c.len === k)); assert.ok(e > 0.4 && e < 0.65, `${k} ${e}`); }
   for (const k of ['A', 'B']) { const e = eq(cards.filter((c) => c.given === k)); assert.ok(e > 0.4 && e < 0.65, `${k} ${e}`); }
   for (const c of uniq) textOk(c.text, c.ask1, c.why1, c.done, c.lesson, Object.keys({ eq: 1, iso: 1, right: 1 }).filter((k) => k !== c.right).map(c.wrong1));

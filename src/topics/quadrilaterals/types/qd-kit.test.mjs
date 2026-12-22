@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { seeded, ri, pick } from '../../equations-advanced/more-kit.js';
 import { layout } from '../../../components/geo/geo-core.js';
 import { fitH, quad, quadDiag, para, rhomb, trap, kite, extended, height, withAngles, withSides, issues, settle, veil, checkNums, deck, sumLine, noAngle, sideId, QUAD, KITE } from './qd-kit.js';
-import { measure, long, shows, anglesTrue } from './qd-testkit.mjs';
+import { measure, long, shows, anglesTrue, sidesTrue, figOk } from './qd-testkit.mjs';
 
 const near = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-6, `${m || ''} ${a} / ${b}`);
 const FREE = [50, 55, 60, 65, 70, 75, 80, 100, 105, 110, 115, 120, 125, 130];
@@ -74,6 +74,10 @@ test('withAngles, withSides, veil, sideId, settle', () => {
   assert.equal(settle([() => null, () => trap({ A: 90, C: 70 })], 200), null);
   assert.ok(settle([() => trap({ A: 90, C: 70 }), () => trap({ A: 105, C: 50 })], 200));
   assert.deepEqual(issues(null), ['no figure']);
+});
+test('testkit: a wrong printed length is caught; figOk without h = the height of the screen', () => {
+  const f = trap({ top: 6, bottom: 12, leg: 5 }, { marks: 'both' }); sidesTrue(withSides(f, { AD: 6, BC: 12, AB: 5 })); figOk(withSides(f, { BC: 12 }));
+  assert.throws(() => sidesTrue(withSides(f, { AD: 6, BC: 11 })), /printed length/);
 });
 test('issues: a number that slid past another line is found', () => {
   const f = (a, b) => withAngles(kite({ T: 180 - 2 * a, B: 180 - 2 * b }, { diag: ['RL'] }), { T: 180 - 2 * a, B: 180 - 2 * b, TRL: a, TLR: a, BRL: b, BLR: b });

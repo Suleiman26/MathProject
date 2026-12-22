@@ -31,7 +31,7 @@ export function Head({ text, fig, h = 'snug', veil, states, label, under, childr
 export function box(name, unit) {
   const el = [<M key="n" className="qdk-nm" s={`${name.replace(/ /g, ' ')} =`} />];
   el.toString = () => name.replace(/∢/g, 'זווית ').replace(/=/g, 'וגם');
-  return { name: el, unit };
+  return { name: el, unit: /[א-ת]/.test(unit || '') ? <span className="qdk-he">{unit}</span> : unit };   // ס"מ stands left of its number, ° right of it
 }
 export const Done = ({ text, line, cap = 'סכום ארבע הזוויות' }) => (
   <>

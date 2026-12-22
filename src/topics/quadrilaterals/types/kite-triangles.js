@@ -25,7 +25,6 @@ export function makeCard(r, kind, key) {
   const up = his ? 'R' : kind[0], low = his ? 'L' : kind[1], twin = { R: 'L', L: 'R' }, at = { R: 'TRL', L: 'TLR' }, bt = { R: 'BRL', L: 'BLR' };
   const c = { key, kind, a, b, T, B, R, up, low, ...look(a, b), sig: `${a},${b}${up}${low}` };
   c.text = 'האלכסון [[RL]] מחלק את הדלתון לשני משולשים שווי-שוקיים, ובכל אחד נתונה זווית בסיס אחת. מצאו את זוויות הדלתון';
-  c.ask2 = 'שימו לב לשני החלקים של [[∢R]], למעלה ולמטה';
   const rest = [at[twin[up]], bt[twin[low]]];
   c.veil = (n) => veil(n === 0 ? { ask: ['T', 'B'], hide: rest } : n === 1 ? { found: ['T', 'B'], ask: ['R'], hide: rest } : { found: ['T', 'B', ...rest] });
   c.figLabel = `דלתון TRBL עם האלכסון RL. במשולש העליון זווית הבסיס ליד ${up} היא ${a} מעלות, ובמשולש התחתון זווית הבסיס ליד ${low} היא ${b} מעלות`;

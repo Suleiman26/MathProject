@@ -22,7 +22,7 @@
                                                 three letters; a number n → "n°" (90 → the square + "90°"); ids: a:B, a:BAC
      withSides(fig, { AB: 7, BC: { value: 'x', ticks: 1 } })       ids: s:AB (letters sorted)
      extended(fig, 'AB', { out: 65, len })      the side AB goes on past B (dashed). out = the angle between it and the other side at
-                                                B, id a:out:AB. The end is the hidden point _AB
+                                                B, id a:out:AB, its arc on a wider radius than the inner one. The end is the hidden point _AB
      height(fig, 'A', 'BC', { value, name })    the height from A to the line BC, right-angle mark; its foot is _H (or name: 'E');
                                                 foot outside the side: the side goes on dashed. id s:A_H
    3 IS IT CLEAN?  issues(fig, h, { shown }) → [] when honest AND every text is free AND no angle's number slid past another line
@@ -151,7 +151,7 @@ export function extended(fig, side, { out, len = 0.5 } = {}) {
   return {
     ...fig, frame: [...(fig.frame || []), far], points: { ...fig.points, [end]: E }, hide: [...fig.hide, end],
     segs: [...fig.segs, { a: q, b: end, kind: 'ext' }],
-    angles: out == null ? fig.angles : [...fig.angles, { v: q, a: end, b: other, id: angId(`out:${side}`), ...spec(out) }],
+    angles: out == null ? fig.angles : [...fig.angles, { v: q, a: end, b: other, id: angId(`out:${side}`), ...spec(out), wide: true }],
   };
 }
 export function height(fig, from, side, { name = '_H', value, ask } = {}) {
