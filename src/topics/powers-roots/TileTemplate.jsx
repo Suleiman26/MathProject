@@ -66,6 +66,7 @@ export default function TileTemplate({ tokens, tiles, at, onChange, open = true,
   );
   const flat = isObj(tiles[0]);
   const base2 = flat && tiles.every((t) => t.w > 1);
+  const cols = flat && tiles.every((t) => t.w === tiles[0].w) ? ` is-c${tiles.length > 6 ? 4 : 3}${base2 ? ' is-tw2' : ''}` : ''; // one width: even rows on a phone
   const slot = (x, key) => {
     const i = at.indexOf(x.k);
     const over = ghost && ghost.over === String(x.k);
@@ -106,7 +107,7 @@ export default function TileTemplate({ tokens, tiles, at, onChange, open = true,
       {live && (
         <div
           key={`n${nudge}`}
-          className={`ptt-tray${nudge ? ' is-nudge' : ''}${ghost && ghost.over === 'tray' ? ' is-over' : ''}`}
+          className={`ptt-tray${cols}${nudge ? ' is-nudge' : ''}${ghost && ghost.over === 'tray' ? ' is-over' : ''}`}
           data-drop="tray" dir="ltr" role="group" aria-label={trayLabel}
           onClick={(e) => { if (e.target === e.currentTarget && sel !== null) setSel(null); }}
         >

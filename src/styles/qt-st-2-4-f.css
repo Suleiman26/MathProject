@@ -9,7 +9,14 @@
   html[data-page="statistics"] #root .sad .ptt-cap { justify-self: stretch; text-align: start; font-size: 1rem; line-height: 1.4; font-weight: 700; color: var(--ink-2); }
   html[data-page="statistics"] #root .sad .tls-aside .sls { flex-wrap: nowrap; }
   @media (max-width: 380px) {
-    html[data-page="statistics"] #root .sad .ptt-lead, html[data-page="statistics"] #root .sad .ptt-side { gap: 8px; }
+    html[data-page="statistics"] #root .sad .ptt-lead { grid-template-columns: 136px 4.2em; gap: 8px; }
+    html[data-page="statistics"] #root .sad .ptt-side { grid-template-columns: 64px 64px 4.2em; gap: 8px; }
+    html[data-page="statistics"] #root .sad .ptt-lead .sls { gap: 5px; }
+    html[data-page="statistics"] #root .sad .ptt-lead .sls-v { min-width: 42px; padding: 0 4px; }
     html[data-page="statistics"] #root .sad .tls-aside .sls { gap: 6px; }
+    html[data-page="statistics"] #root .sad .tls-aside .sls-v { min-width: 34px; padding: 0 4px; }
+  }
+  @media (max-width: 345px) {
+    html[data-page="statistics"] #root .sad .ptt-cap { font-size: .9rem; }
   }
 }

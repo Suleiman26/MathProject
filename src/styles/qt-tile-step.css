@@ -17,6 +17,8 @@
   html[data-page] #root .tls-restcap { font-size: .9rem; font-weight: 600; color: var(--ink-3); }
   html[data-page] #root .tls-rest ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
   html[data-page] #root .tls-rest li { padding: 4px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 1rem; font-weight: 600; }
+  html[data-page] #root .tls-foot { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); }
+  html[data-page] #root .tls-foot p { white-space: nowrap; margin: 0; font-weight: 600; line-height: 1.9; text-align: center; color: var(--ink-2); }
   html[data-page] #root .tls-lead { font-size: 1.7rem; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; }
   html[data-page] #root .tls-eq { margin-inline: .3em 0; color: var(--ink-3); }
   html[data-page] #root .tls-lead .nw-m sup { font-size: .62em; }
@@ -33,6 +35,10 @@
     html[data-page] #root .tls-way { font-size: 1rem; min-height: 42px; border-radius: 12px; }
     html[data-page] #root .tls-ways { gap: 6px; }
     html[data-page] #root .tls-lead { font-size: 1.5rem; }
+  }
+  @media (max-width: 345px) {
+    html[data-page] #root .tls-ways.is-4 .tls-way { font-size: .86rem; padding-inline: 0; }
+    html[data-page] #root .tls-foot { padding-inline: 4px; font-size: .88rem; }
   }
   @keyframes tls-pop { 0% { transform: scale(.9); opacity: .3; } 60% { transform: scale(1.04); } }
   @media (prefers-reduced-motion: reduce) { html[data-page] #root .tls-way.is-new { animation: none; } }

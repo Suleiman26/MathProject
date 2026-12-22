@@ -102,7 +102,7 @@ export const stepText = (it) => ({
     : `יש שתי דרכים לקבל ${N(target(it))} משלושה אריחים שונים. מצאו את שתיהן.`,
   wayN: (n) => `דרך ${n}`,
   show: 'הצגת הדרכים',
-  more: 'היו גם:',
+  more: 'אפשר גם:',
   tray: 'האריחים',
 });
 export const lesson = (it) => (it.kind === 'plain'

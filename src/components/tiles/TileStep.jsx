@@ -1,17 +1,19 @@
 'use client';
 /* Shared step "fill the template from a tray of tiles, find several ways" (qtypes TL1: pr-3-1-d, pr-4-3-f, st-2-4-f,
-   pr-3-7-f), a StepRun step { kind: 'own', Comp: TileStep, props: { it, rules, text, lead?, aside? } }.
+   pr-3-7-f), a StepRun step { kind: 'own', Comp: TileStep, props: { it, rules, text, lead?, aside?, foot? } }.
    Template + tray = the live tool src/topics/powers-roots/TileTemplate.jsx (tap tile → tap slot, drag, keyboard).
    Above it a row of `need` way-cards and "מצאתם 1 מתוך 3". Nothing moves before "בדיקה" (off until every place is
    full). A check = one stats row (the .step-label names it):
      a new way → a NEW fb ok, the template empties; the last one needed → the step-card turns "done" (StepRun's banner
        comes in the same render: one win) and the other ways of this tray are listed;
      wrong → a NEW fb err with the real result of the student's own filling; the tiles turn red until one moves.
-       The same wrong filling again = the same try.
+       "בדיקה" stays off until then (mp-runtime counts a repeated press over a visible fb err as one more wrong
+       answer); the same wrong filling built again = the same try (its message as a yellow note).
    A way found before, or the right value without the asked condition → a yellow note, NOT counted.
    3 wrong → "הצגת הדרכים" (onEnd('shown'), nothing sent).
    aside(ts, it) → an optional picture under the wrong message, outside the counted element (mp-runtime skips an added
-   node with more than 40 elements). Double taps: 400ms window capture guard on "בדיקה" and "הצגת הדרכים".
+   node with more than 40 elements, so a banner with many roots would lose its win too: long maths goes to foot).
+   foot → lines [text with [[maths]]] under the ways once the step is over. Double taps: 400ms window capture guard on "בדיקה" and "הצגת הדרכים".
    Logic + the shape of it / rules: ./tile-step-core.js. Styles: src/styles/qt-tile-step.css (tls-*). */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-tile-step.css';
@@ -23,7 +25,7 @@ import { emptyAt } from '@/topics/powers-roots/tile-template-core.js';
 import { full, judge, pick, slotIds, waysOf } from './tile-step-core.js';
 
 /** text: { label, ask, wayN(n), show, more, tray } */
-export default function TileStep({ it, rules, text, lead = null, aside = null, onEnd }) {
+export default function TileStep({ it, rules, text, lead = null, aside = null, foot = null, onEnd }) {
   const [at, setAt] = useState(() => emptyAt(it.tiles));
   const [found, setFound] = useState([]);       // [{ key, ids }] in the order found, as the student placed them
   const [bad, setBad] = useState(false);
@@ -76,10 +78,7 @@ export default function TileStep({ it, rules, text, lead = null, aside = null, o
       return;
     }
     setBad(true);
-    if (lastBad.current === r.key) { // the same wrong filling: red again, not a new try (its message back, uncounted)
-      if (!msg || msg.kind !== 'err') say('warn', r.msg);
-      return;
-    }
+    if (lastBad.current === r.key) { say('warn', r.msg); return; } // the same wrong filling: not a new try, not counted
     lastBad.current = r.key;
     if (tries + 1 === 3) showAt.current = now();
     setTries((x) => x + 1);
@@ -120,6 +119,7 @@ export default function TileStep({ it, rules, text, lead = null, aside = null, o
             <ul>{rest.map((w) => <li key={w.key}>{draw(w)}</li>)}</ul>
           </div>
         )}
+        {!open && foot && <div className="tls-foot">{foot.map((t) => <p key={t}><Glued text={t} /></p>)}</div>}
       </div>
       {status !== 'shown' && (
         <TileTemplate
@@ -129,7 +129,7 @@ export default function TileStep({ it, rules, text, lead = null, aside = null, o
       )}
       {open && (
         <div className="tls-go">
-          <button type="button" className="btn bp tls-check" onClick={verify} disabled={!ready}>{RUN_TEXT.check}</button>
+          <button type="button" className="btn bp tls-check" onClick={verify} disabled={!ready || bad}>{RUN_TEXT.check}</button>
           {tries >= 3 && <button type="button" className="btn tls-show" onClick={show}>{text.show}</button>}
         </div>
       )}

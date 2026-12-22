@@ -5,7 +5,7 @@
 import React from 'react';
 import StepRun from '@/topics/statistics/more-run';
 import TileStep from '@/components/tiles/TileStep';
-import { makeDeck, rules, stepText, lesson, TEXT } from './whole-products.js';
+import { makeDeck, rules, stepText, families, lesson, TEXT } from './whole-products.js';
 
 export default function WholeProducts() {
   return (
@@ -14,7 +14,7 @@ export default function WholeProducts() {
       view={(it) => ({
         title: TEXT.title,
         head: null,
-        steps: [{ kind: 'own', Comp: TileStep, props: { it, rules, text: stepText(it) } }],
+        steps: [{ kind: 'own', Comp: TileStep, props: { it, rules, text: stepText(it), foot: families(it) } }],
         lesson: lesson(it),
       })}
     />

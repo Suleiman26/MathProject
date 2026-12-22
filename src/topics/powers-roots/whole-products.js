@@ -71,8 +71,10 @@ export const stepText = () => ({
   ask: 'בחרו שני אריחים שהמכפלה שלהם היא מספר שלם. מצאו ארבעה זוגות (יש יותר).',
   wayN: (n) => `זוג ${n}`,
   show: 'הצגת הזוגות',
-  more: 'היו גם:',
+  more: 'אפשר גם:',
   tray: 'האריחים',
 });
-const famLine = (f) => `${N(root(f[0]))}, ${N(root(f[1]))} ו-${N(root(f[2]))} הם כפולות של ${N(root(kernel(f[0])))}`;
-export const lesson = (it) => `יש כאן שתי משפחות: ${famLine(it.fams[0])}, ואילו ${famLine(it.fams[1])}, ולכן כל זוג מאותה משפחה נותן מספר שלם.`;
+const famLine = (f) => `כפולות של ${N(root(kernel(f[0])))}: ${f.map((n) => N(root(n))).join(', ')}`;
+/** the two families, a line each (shown in the step once it is over; too many roots for the counted banner) */
+export const families = (it) => it.fams.map(famLine);
+export const lesson = () => 'בכל משפחה השורשים הם כפולות של אותו שורש, ולכן כל זוג מאותה משפחה נותן מספר שלם.';

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { allTrays, divides, kernel, isSquare, makeDeck, rules, stepText, lesson } from './whole-products.js';
+import { allTrays, divides, kernel, isSquare, makeDeck, rules, stepText, families, lesson } from './whole-products.js';
 import { rng, checkCard, lintText, blindPass } from '../../components/tiles/tile-step-testkit.mjs';
 
 const CARDS = 3000;
@@ -28,7 +28,7 @@ test(`${CARDS} cards: ways, messages, rates`, () => {
     assert.equal(c.ways, 6); assert.equal(c.sets, 21); assert.equal(it.need, 4);
     if (blindPass(it, rules, r)) blind += 1;
     if (blindPass(it, rules, r, ([a, b]) => { const x = it.tiles[a].n, y = it.tiles[b].n; return x % y === 0 || y % x === 0; })) div += 1;
-    lintText(stepText(it).ask); lintText(lesson(it));
+    lintText(stepText(it).ask); lintText(lesson(it)); families(it).forEach(lintText);
   }
   assert.ok(blind / CARDS < 0.1); assert.ok(div / CARDS < 0.35, String(div / CARDS));
   console.log('pr-4-3-f blind first try 29%; blind pass', blind / CARDS, '· "one divides the other" pass', div / CARDS);
