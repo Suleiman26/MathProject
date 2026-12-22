@@ -180,6 +180,7 @@ const MORE4 = [
   { id: 'pr-4-1-b', label: 'בין אילו מספרים?', Comp: BetweenRoots, group: 'א. שורשים מדויקים' },
   { id: 'pr-4-1-d', label: 'שורש על הציר', Comp: RootLine, group: 'א. שורשים מדויקים' },
   { id: 'pr-4-2-b', label: 'מה יצא מהשורש?', Comp: RootOut, group: 'ב. פישוט שורשים' },
+  { id: 'pr-4-2-f', label: 'זוגות יוצאים', Comp: lazyType(() => import('./RootPairs')), group: 'ב. פישוט שורשים' },
   { id: 'pr-4-2-g', label: 'מכניסים לשורש', Comp: IntoRoot, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-2-h', label: 'מפושט עד הסוף?', Comp: SimplestRoot, group: 'ב. פישוט שורשים' },
   { id: 'pr-4-2-d', label: 'סדרו שורשים בלי מחשבון', Comp: SortRoots, group: 'ב. פישוט שורשים' },
