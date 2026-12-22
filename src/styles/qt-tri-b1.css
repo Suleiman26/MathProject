@@ -3,7 +3,7 @@
 @layer page {
   /* tri-3-7-d: the marks the kit has no drawing for, in the kit's own mark colour */
   html[data-page="triangles"] #root .tb1-marks :is(line, path) { fill: none; stroke: var(--a-700); stroke-width: 2; stroke-linecap: round; }
-  html[data-page="triangles"] #root .tb1 .gk-ln--ext { stroke: var(--a-700); stroke-width: 1.4; stroke-dasharray: none; opacity: 1; }
+  html[data-page="triangles"] #root .tb1 .gk-ln--ext { display: none; }   /* drawn as two halves with a gap: marksOn */
   html[data-page="triangles"] #root .tb1-givens { display: grid; gap: 6px; margin: 0 0 4px; padding: 0; list-style: none; }
   html[data-page="triangles"] #root .tb1-givens li { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); direction: ltr; min-height: 34px; align-items: center; justify-items: center; border-radius: 10px; background: var(--surface-2, #f7f6f3); font-weight: 700; white-space: nowrap; }
   /* tri-3-4-f: a card of two lines */
