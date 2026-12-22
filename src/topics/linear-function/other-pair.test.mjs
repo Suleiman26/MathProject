@@ -22,6 +22,7 @@ test('4000 rounds: boxes from the shown points, messages, shortcuts', () => {
     },
   });
   assert.ok(out.empty > 0.1 && out.empty < 0.35);
+  assert.ok(1 - out.boxes.same < 0.73, '"equal slope → always another line" wins too often');
 });
 test('every OTHER pair has exactly one point on the line; no equal x; the messages are true', () => {
   const r = seeded(9);

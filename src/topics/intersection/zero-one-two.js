@@ -70,7 +70,7 @@ export const FIRST = [round([card('apart', [1, 0, 1], [-1, 0, -1]), card('lens',
 
 /** what comparing (or the picture) gives for this pair, never how many points that makes */
 export function why(c) {
-  const at = `[[${c.lines[0]}]] ו-[[${c.lines[1]}]]:\n`;
+  const at = `[[${c.lines[0]}]], [[${c.lines[1]}]]:\n`;
   if (c.gone) return `${at}${c.left ? `משווים, [[${c.gone}]] מתבטל ונשאר [[${c.left}]]` : `משווים, [[${c.gone}]] מתבטל ונשאר [[${c.lost}]]`}`;
   if (c.f[0] === -c.g[0]) {
     const [up, down] = c.f[0] > 0 ? [c.f, c.g] : [c.g, c.f];

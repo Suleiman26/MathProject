@@ -15,7 +15,7 @@ const free = (t) => { const m = /(^y = -?\d+(?= [+-]))|([+-] \d+$)/.exec(t); ret
 
 test('4000 rounds: boxes from the shown formula, reasons, shortcuts', () => {
   checkDeck({
-    makeDeck: () => makeDeck(rng(7)), spec, boxOf: (t) => (aOf(t) > 0 ? 'min' : 'max'), n: 4000,
+    makeDeck: () => makeDeck(rng(7)), spec, boxOf: (t) => (aOf(t) > 0 ? 'min' : 'max'), n: 4000, max: 0.57,
     rules: {
       'a minus → biggest': (t) => (/-/.test(t) ? 'max' : 'min'),
       'the first sign': (t) => (/^y = -/.test(t) ? 'max' : 'min'),

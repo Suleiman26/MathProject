@@ -43,7 +43,7 @@ export function make(r = Math.random, key = 'mm1') {
       const s = i < ups ? 1 : -1, vertex = form === 'sq' || form === 'sqFree';
       const a = s * (vertex ? 1 : pick(r, [1, 1, 2, 3, 0.5]));
       // the other number mostly has the other sign, so "its" sign misleads
-      const n = (r() < 0.72 ? -s : s) * (form === 'bx' || form === 'flip' ? 2 * ri(r, 1, 4) : ri(r, 1, 8));
+      const n = (r() < 0.9 ? -s : s) * (form === 'bx' || form === 'flip' ? 2 * ri(r, 1, 4) : ri(r, 1, 8));
       return card(form, a, n, vertex ? pick(r, [-1, 1]) * ri(r, 1, 5) : 0);
     });
     if (new Set(list.map((c) => c.math)).size < 6) continue;

@@ -33,8 +33,8 @@ test('4000 rounds: boxes from the shown equation, messages, shortcuts', () => {
 });
 test('his example comes first; at most 12 characters; the reasons lead to the right slope', () => {
   assert.deepEqual(FIRST[0].cards.map((c) => c.math).sort(), ['2y = 4x - 6', '2y = x + 4', '4x + 2y = 1', 'x - 2y = 3', 'y + 2x = 5', 'y - 2x = 1']);
-  assert.match(why(card('pos', 'neg', 2, 2, 5)), /לפני \[\[y\]\] יש מינוס: אחרי שמעבירים את \[\[2x\]\], מחלקים את כל האיברים ב-\[\[-1\]\]/);
-  assert.match(why(card('part', 'neg', 3, 2, 5)), /יש \[\[-3\]\]: אחרי שמעבירים את \[\[x\]\], .* ב-\[\[-3\]\]/);
+  assert.match(why(card('pos', 'neg', 2, 2, 5)), /לפני \[\[y\]\] יש מינוס: אחרי שמעבירים את \[\[2x\]\], מחלקים את כל האיברים במספר \[\[-1\]\]/);
+  assert.match(why(card('part', 'neg', 3, 2, 5)), /יש \[\[-3\]\]: אחרי שמעבירים את \[\[x\]\], .* במספר \[\[-3\]\]/);
   // doing exactly what the message says gives the slope, on every card of 2000 rounds
   const r = seeded(11);
   for (let t = 0; t < 2000; t++) {

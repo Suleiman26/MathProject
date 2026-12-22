@@ -33,7 +33,7 @@ const twoDigits = (pair) => pair.flat().filter((v) => Math.abs(v) > 9).length;
 const okCard = (c) => c.math.length <= 18 && twoDigits(c.pair) <= 1 && c.pair.flat().every((v) => Number.isInteger(v) && Math.abs(v) <= 14) && Math.abs(c.b) <= 12 && c.note.length <= 22;
 
 /** [same, shift, other] and how often */
-const MIX = [[[1, 2, 1], 0.24], [[2, 1, 1], 0.14], [[0, 2, 2], 0.17], [[1, 1, 2], 0.4], [[0, 3, 1], 0.05]];
+const MIX = [[[1, 2, 1], 0.16], [[2, 1, 1], 0.34], [[0, 2, 2], 0.15], [[1, 1, 2], 0.3], [[0, 3, 1], 0.05]];
 function mixOf(r) { let u = r(); for (const [m, w] of MIX) { u -= w; if (u < 0) return m; } return MIX[0][0]; }
 
 export function make(r = Math.random) {
