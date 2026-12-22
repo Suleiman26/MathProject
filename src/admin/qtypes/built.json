@@ -5406,6 +5406,88 @@
       "ref": "src/topics/quadrilaterals/types/TwoHeights.jsx, two-heights.js"
     },
     {
+      "id": "tri-3-4-a",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › זיהוי מהזוויות",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-4-a",
+      "type": "זיהוי מהזוויות",
+      "desc": "רואים שתי זוויות של משולש, מקלידים את השלישית ובוחרים אילו צלעות שוות, או שאין צלעות שוות. בסוף המשולש מצויר.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/triangles/types/FromAngles.jsx, from-angles.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-4-b",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › נכון או לא נכון",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-4-b",
+      "type": "נכון או לא נכון",
+      "desc": "טענה על משולש שווה שוקיים: בוחרים נכון או לא נכון, ואז את הנימוק מתוך שלושה. בסוף מצויר משולש לדוגמה.",
+      "answer": [
+        "true-false",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/IsoClaims.jsx, iso-claims.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-4-g",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › מי הבסיס ומי הראש?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-4-g",
+      "type": "מי הבסיס ומי הראש?",
+      "desc": "משולש שווה שוקיים נתון רק בשמות. בוחרים את הבסיס ואת זווית הראש, ואז במשולש מסובב עוברים מהבסיס אל השוויון.",
+      "answer": [
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/triangles/types/WhoIsBase.jsx, who-is-base.js; src/components/geo/"
+    },
+    {
+      "id": "tri-2-1-c",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › כל האפשרויות",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-2-1-c",
+      "type": "כל האפשרויות",
+      "desc": "נתונה זווית אחת של משולש שווה שוקיים, בלי לומר איזו. מקלידים את כל הערכים האפשריים לזווית אחרת, ובסוף רואים את שני המקרים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/AllValues.jsx, all-values.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-5-g",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › היקף מזוויות שוות",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-5-g",
+      "type": "היקף מזוויות שוות",
+      "desc": "במשולש מסומנות שתי זוויות שוות. בוחרים איזו צלע שווה לצלע הנתונה, או אף צלע אחרת, ואז מחשבים את ההיקף.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/ArcsPerimeter.jsx, arcs-perimeter.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-5-h",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › קודם מחשבים זווית",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-5-h",
+      "type": "קודם מחשבים זווית",
+      "desc": "נתונות צלע אחת ושתי זוויות. מחשבים את הזווית השלישית, מגלים אילו צלעות שוות ומוצאים את האורך.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/AngleToSide.jsx, angle-to-side.js; src/components/geo/"
+    },
+    {
       "id": "tri-3-7-e",
       "date": "2026-12-23",
       "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › נקודה אחת, שלושה תפקידים",
