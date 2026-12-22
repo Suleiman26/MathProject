@@ -9,7 +9,7 @@ export const TEXT = {
   title: 'ריבועים בשורה', label1: '1. היקף הצורה', label2: '2. למה הוא קטן יותר?',
   lesson: 'היקף הוא רק הקו שמסביב: צלעות שנשארו בתוך הצורה לא נספרות בו',
 };
-export const H = 200;
+export const H = 168;
 /** k squares, side a. The outline _p _q _r _s, the inner lines _t1 _u1 …; the length of the whole shape shows after step 1 */
 export function figOf(k, a) {
   const points = { _p: [0, 0], _q: [k * a, 0], _r: [k * a, a], _s: [0, a] }, segs = [], p = ['_p', '_q', '_r', '_s'], L = 'abcdefgh';
@@ -38,7 +38,7 @@ export function makeCard(r, kind, key) {
   const P = 2 * (k + 1) * a, all = 4 * k * a, n = COUNT(k), area = k * a * a;
   const c = { key, kind, k, a, P, all, n, area, fig: figOf(k, a), sig: `${k},${a}` };
   c.h = fitH(c.fig, H);
-  c.text = `מצמידים [[${k}]] ריבועים זהים בשורה. אורך הצלע של כל ריבוע הוא ${cm(a)}. מה ההיקף של הצורה שמתקבלת?`;
+  c.text = `מצמידים [[${k}]] ריבועים בשורה, והצלע של כל אחד היא ${cm(a)}. מה היקף הצורה שהתקבלה?`;
   c.veil = (i) => veil(i ? { found: ['|_p_q'] } : { hide: ['|_p_q'] });
   c.states = (i) => (i === 2 ? Object.fromEntries(c.fig.segs.map((s) => [`s:${s.a}${s.b}`, 'focus'])) : {});
   c.figLabel = `${k} ריבועים צמודים בשורה, אורך הצלע ${a} סנטימטרים`;

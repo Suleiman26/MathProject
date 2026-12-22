@@ -17,6 +17,7 @@ test('the truth from the text, both ways; the drawing is that rhombus', () => {
     const show = (v) => String(Number(v.toFixed(6)));
     assert.deepEqual(c.check1([show(S)]).ok, [true]); assert.deepEqual(c.check2([show(x)]).ok, [true]); assert.ok(show(S).length <= 5 && show(x).length <= 5);
     const f = c.fig, k = long(f, 'BC') / a; assert.ok(eq(long(f, 'AC'), c.AC * k) && eq(long(f, 'BD'), c.BD * k));
+    for (const [n, q] of [['_ma_na', 'AC'], ['_md_nd', 'BD']]) assert.ok(eq(Number(f.sides.find((s) => s.a + s.b === n).expr), c[q]), 'the number at a diagonal is its length');
     const s0 = Object.values(shows(f, c.veil(0))); assert.deepEqual(s0.map((v) => (v === '?' ? v : Number(v))).sort(), [...nums, '?'].sort()); 
     figOk(f, c.h); textOk(c.text, c.done1, c.done2, TEXT.lesson, TEXT.tip);
   }

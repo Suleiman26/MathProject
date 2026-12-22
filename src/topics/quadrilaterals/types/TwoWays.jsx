@@ -17,4 +17,4 @@ const view = (it, st) => {
     ],
   };
 };
-export default function TwoWays() { return <QdRun makeDeck={makeDeck} view={view} />; }
+export default function TwoWays() { return <QdRun cls="qdm-w" makeDeck={makeDeck} view={view} />; }

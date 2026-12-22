@@ -10,7 +10,7 @@ export const TEXT = {
 };
 /** the sides: 4 is out (there the area and the perimeter are the same number) */
 export const SIDES = [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
-export const okPair = ([a, b]) => a !== b && Math.max(a, b) / Math.min(a, b) <= 2;
+export const okPair = ([a, b]) => a !== b && Math.max(a, b) / Math.min(a, b) <= 1.5;   // the smaller square still holds its two lines
 export const PAIRS = SIDES.flatMap((a) => SIDES.map((b) => [a, b])).filter(okPair);
 /** the right square a (letter R), the left one b (letter L), standing on one line */
 export function figOf(a, b) {
@@ -26,12 +26,15 @@ export function figOf(a, b) {
 /** the two lines inside a square: [text, y from the middle] */
 export const inside = (L, k) => { const p = L.polys.find((x) => x.id === k).pts; return { x: (p[0][0] + p[1][0]) / 2, y: (p[0][1] + p[2][1]) / 2, w: Math.abs(p[1][0] - p[0][0]) }; };
 export const LINE = 10;
-export const fits = (fig, h, list) => list.every(([k, t]) => { const q = inside(layout(fig, { H: h }), k), b = textBox(t, 14); return b.w <= q.w - 6 && LINE + b.h / 2 <= q.w / 2 - 10; });
+export const fits = (fig, h, list) => list.every(([k, t]) => { const q = inside(layout(fig, { H: h }), k), b = textBox(t, 14); return b.w <= q.w - 18 && LINE + b.h / 2 <= q.w / 2 - 12; });
+
+// both boxes wrong: only the note on the side. The second number is made from it, and two notes push the squares off a phone screen.
+const sideFirst = (check) => (vals) => { const r = check(vals); return r.msgs && r.msgs.length > 1 ? { ...r, msgs: r.msgs.slice(0, 1) } : r; };
 
 export function makeCard(r, kind, key) {
   const [a, b] = kind === 'his' ? [9, 7] : draw(r, PAIRS, okPair), P = 4 * a, A = a * a, S = b * b, Q = 4 * b;
   const c = { key, kind, a, b, P, A, S, Q, fig: figOf(a, b), sig: `${a},${b}` };
-  c.h = fitH(c.fig, 200);
+  c.h = fitH(c.fig, 168);
   c.text = `בציור שני ריבועים. ההיקף של הימני הוא ${cm(P)}, והשטח של השמאלי הוא ${cm2(S)}`;
   c.figLabel = `שני ריבועים. לימני היקף ${P} סנטימטרים, לשמאלי שטח ${S} סנטימטרים רבועים`;
   // n = how many steps are over. In each square: the given, then what is asked
@@ -41,7 +44,7 @@ export function makeCard(r, kind, key) {
   ];
   const R = '|_Ra_Rb', Lf = '|_La_Lb';
   c.veil = (n) => veil(n === 0 ? { ask: [R], wait: [Lf] } : n === 1 ? { found: [R], ask: [Lf] } : { found: [R, Lf] });
-  c.check1 = checkNums(c, 1, {
+  c.check1 = sideFirst(checkNums(c, 1, {
     answers: [a, A], names: ['צלע', { t: 'שטח', m: true }],
     msg: (i, v) => {
       if (i === 0) {
@@ -57,8 +60,8 @@ export function makeCard(r, kind, key) {
       if (near(v, P * P / 4)) return 'זה הריבוע של חצי ההיקף. שטח הוא צלע אחת כפול עצמה';
       return 'שטח הריבוע הוא צלע כפול צלע';
     },
-  });
-  c.check2 = checkNums(c, 2, {
+  }));
+  c.check2 = sideFirst(checkNums(c, 2, {
     answers: [b, Q], names: ['צלע', { t: 'היקף', m: true }],
     msg: (i, v) => {
       if (i === 0) {
@@ -73,7 +76,7 @@ export function makeCard(r, kind, key) {
       if (near(v, 4 * S)) return 'כפלתם את השטח ב-[[4]], וצריך לכפול את הצלע';
       return 'ההיקף הוא סכום ארבע הצלעות השוות';
     },
-  });
+  }));
   c.done1 = `הצלע: [[${P} : 4 = ${a}]], והשטח: [[${a} · ${a} = ${A}]]`;
   c.done2 = `הצלע: [[${b}]], כי [[${b} · ${b} = ${S}]], וההיקף: [[4 · ${b} = ${Q}]]`;
   return c;

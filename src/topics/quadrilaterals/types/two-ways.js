@@ -10,25 +10,32 @@ export const TEXT = {
   tip: 'מעוין הוא גם מקבילית, ולכן השטח שלו הוא גם צלע כפול הגובה אליה',
   lesson: 'שטח המעוין יוצא אותו דבר בשתי הדרכים: מכפלת האלכסונים חלקי [[2]], או צלע כפול הגובה אליה',
 };
-export const H = 200;
+export const H = 168;
+export const NUM = { AC: '|_ma_na', BD: '|_md_nd' };
 export const T = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 10];
 /** sharp: the long diagonal is AC (A sharp) and the height falls from A past B; else BD, and it falls from D past C */
 export function figOf(t, sharp) {
   const d6 = n1(6 * t), d8 = n1(8 * t), [ac, bd] = sharp ? [d8, d6] : [d6, d8];
   const f = rhomb({ p: ac / 2, q: bd / 2, pose: 'flat' }, { diag: ['AC', 'BD'] });
-  return height(withSides(f, { AC: ac, BD: bd, BC: n1(5 * t) }), sharp ? 'A' : 'D', 'BC', { value: n1(4.8 * t) });
+  // the length of a diagonal stands beside its upper half, clear of the equal marks: at the crossing it could belong to either of the two (expr = no plain
+  // length of the short piece it stands on; the ids of the pieces: NUM)
+  // The hair (1e-4) by which a piece lies beside its diagonal says on which side the number goes: never both in one triangle.
+  const at = (p, q, k) => [0, 1].map((i) => f.points[p][i] + (f.points[q][i] - f.points[p][i]) * k + [1e-4, 0][i]), add = {};
+  for (const [s, p, q] of [['AC', '_ma', '_na'], ['DB', '_md', '_nd']]) { add[p] = at(s[0], s[1], 0.3); add[q] = at(s[0], s[1], 0.46); }
+  const g = { ...f, points: { ...f.points, ...add }, hide: [...f.hide, ...Object.keys(add)] };
+  return height(withSides(g, { _ma_na: { expr: String(ac) }, _md_nd: { expr: String(bd) }, BC: n1(5 * t) }), sharp ? 'A' : 'D', 'BC', { value: n1(4.8 * t) });
 }
 export function makeCard(r, kind, key) {
   const his = kind === 'his', k = his ? 'h' : kind.slice(0, -1), sharp = !his && kind.endsWith('s'), t = his ? 1 : pick(r, T);
   const d6 = n1(6 * t), d8 = n1(8 * t), a = n1(5 * t), h = n1(4.8 * t), S = n1(24 * t * t), byH = k === 'h';
   const AC = sharp ? d8 : d6, BD = sharp ? d6 : d8, dg = k === 'd6' ? d6 : d8, dq = k === 'd6' ? d8 : d6;
-  const gn = dg === AC ? 'AC' : 'BD', qn = gn === 'AC' ? 'BD' : 'AC', foot = `|${sharp ? 'A' : 'D'}_H`, ask = byH ? foot : `|${qn}`;
+  const gn = dg === AC ? 'AC' : 'BD', qn = gn === 'AC' ? 'BD' : 'AC', foot = `|${sharp ? 'A' : 'D'}_H`, ask = byH ? [foot] : [NUM[qn]], line = byH ? [] : [`|${qn}`];
   const c = { key, kind, byH, t, d6, d8, a, hh: h, S, AC, BD, dg, dq, gn, qn, fig: figOf(t, sharp), sig: `${k}${t}` };
   c.h = fitH(c.fig, H);
   c.text = byH
-    ? `במעוין [[ABCD]] אורכי האלכסונים הם [[${d6}]] ו-${cm(d8)}, ואורך הצלע הוא ${cm(a)}. מצאו את השטח, ואחר כך את הגובה לצלע`
-    : `במעוין [[ABCD]] אורך הצלע הוא ${cm(a)}, הגובה אליה ${cm(h)}, והאלכסון [[${gn}]] הוא ${cm(dg)}. מצאו את השטח, ואחר כך את האלכסון [[${qn}]]`;
-  c.veil = (n) => veil(n === 0 ? { wait: [ask] } : n === 1 ? { ask: [ask] } : { found: [ask] });
+    ? `במעוין [[ABCD]] האלכסון [[AC]] הוא ${cm(AC)}, האלכסון [[BD]] הוא ${cm(BD)} והצלע היא ${cm(a)}. מצאו את השטח ואת הגובה לצלע`
+    : `במעוין [[ABCD]] הצלע היא ${cm(a)}, הגובה אליה הוא ${cm(h)} והאלכסון [[${gn}]] הוא ${cm(dg)}. מצאו את השטח ואת האלכסון [[${qn}]]`;
+  c.veil = (n) => veil(n === 0 ? { wait: ask } : n === 1 ? { ask: [...ask, ...line] } : { found: ask });
   c.figLabel = byH ? `מעוין ABCD. האלכסונים ${d6} ו-${d8} סנטימטרים, הצלע ${a} סנטימטרים` : `מעוין ABCD. הצלע ${a} סנטימטרים, הגובה אליה ${h} סנטימטרים, האלכסון ${gn} ${dg} סנטימטרים`;
   const byDiag = (v) => {
     if (near(v, d6 * d8)) return 'זו מכפלת האלכסונים. השטח הוא חצי ממנה';

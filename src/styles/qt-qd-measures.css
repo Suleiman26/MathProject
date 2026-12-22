@@ -4,9 +4,14 @@
   /* a height that is in the layout from the start and comes with step 2 (measures.js offHeight) */
   html[data-page="quadrilaterals"] #root .qdk :is(.gk-ln, .gk-square).is-qdm-off { display: none; }
   html[data-page="quadrilaterals"] #root .qdm-rect { fill: var(--ink); fill-opacity: .04; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+  html[data-page="quadrilaterals"] #root .qdm-w .gk-t--expr { font-size: 14px; }   /* the length of a diagonal looks like every other length */
   /* boxes with ס"מ or סמ"ר: two of them side by side on a phone */
   html[data-page="quadrilaterals"] #root .qdk .stn-row:has(.qdk-he) .stn-unit { white-space: nowrap; font-size: 1rem; }
   html[data-page="quadrilaterals"] #root .qdk .stn-row:has(.qdk-he) .stn-name { justify-self: start; }
+  /* one box with a Hebrew name: all on one line, "השטח [ ] סמ"ר", so the drawing has more of the screen */
+  html[data-page="quadrilaterals"] #root .qdk .stn-rows > .stn-row:only-child:has(.qdm-nm) { grid-template-columns: auto 96px auto; gap: 4px 9px; }
+  html[data-page="quadrilaterals"] #root .qdk .stn-rows > .stn-row:only-child:has(.qdm-nm) .stn-name { grid-column: auto; width: auto; min-width: 0; }
+  html[data-page="quadrilaterals"] #root .qdk .stn-rows > .stn-row:only-child:has(.qdm-nm) .stn-in { width: 96px; }
   @media (max-width: 479.98px) {
     html[data-page="quadrilaterals"] #root .qdk .stn-rows:has(> :nth-child(2)):has(.qdk-he) { gap: 12px 10px; }
     html[data-page="quadrilaterals"] #root .qdk .stn-rows:has(> :nth-child(2)) .stn-row:has(.qdk-he) { grid-template-columns: 76px auto; }
@@ -20,9 +25,11 @@
   html[data-page="quadrilaterals"] #root .qdk.qdm-4 .stn-rows:has(.qdk-nm):has(> :nth-child(3)) { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 10px 14px; }
   html[data-page="quadrilaterals"] #root .qdk.qdm-4 .stn-rows:has(> :nth-child(3)) > .stn-row:has(.qdk-nm) { grid-template-columns: 76px auto; }
   html[data-page="quadrilaterals"] #root .qdk.qdm-4 .stn-rows:has(> :nth-child(3)) > .stn-row:has(.qdk-nm) :is(.stn-in, .stn-name) { width: 76px; }
+  html[data-page="quadrilaterals"] #root .qdk.qdm-4 .stn-rows > .stn-row:nth-child(3):last-child { grid-column: 1 / -1; justify-self: center; }
   html[data-page="quadrilaterals"] #root .qdk.qdm-4 .srn-opts.is-many { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   html[data-page="quadrilaterals"] #root .qdk.qdm-4 .srn-opts.is-many .srn-opt { width: auto; min-width: 0; justify-content: center; text-align: center; }
   @media (min-width: 640px) {
     html[data-page="quadrilaterals"] #root .qdk.qdm-4 .stn-rows:has(.qdk-nm):has(> :nth-child(3)) { grid-template-columns: none; grid-auto-flow: column; }
+    html[data-page="quadrilaterals"] #root .qdk.qdm-4 .stn-rows > .stn-row:nth-child(3):last-child { grid-column: auto; }
   }
 }

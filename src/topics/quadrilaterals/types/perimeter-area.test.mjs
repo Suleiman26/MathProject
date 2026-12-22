@@ -36,4 +36,8 @@ test('messages: clean, true, no answer in them', () => {
     }
   }
 });
-test('many cards', () => { cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); }); assert.equal(different(cards), PAIRS.length); assert.ok(PAIRS.length >= 100); });
+test('both numbers wrong: both are marked, one note, on the side', () => {
+  const c = makeDeck(seeded(5))(), r = c.check1(['33', '34']); assert.deepEqual(r.ok, [false, false]); assert.equal(r.msgs.length, 1); assert.match(r.msgs[0], /^הצלע לא נכונה/);
+  const q = c.check2(['33', '34']); assert.deepEqual(q.ok, [false, false]); assert.equal(q.msgs.length, 1); assert.match(q.msgs[0], /^הצלע לא נכונה/);
+});
+test('many cards', () => { cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); }); assert.equal(different(cards), PAIRS.length); assert.ok(PAIRS.length >= 70); });

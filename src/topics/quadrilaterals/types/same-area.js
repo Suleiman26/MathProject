@@ -33,7 +33,7 @@ export function makeCard(r, kind, key) {
   const his = kind === 'his', max = kind === 'max', S = his ? 24 : pick(r, AREAS);
   const S2 = his ? 54 : pick(r, NEXT.filter((x) => x !== S)), P = pairs(S), P2 = pairs(S2), per = (p) => 2 * (p[0] + p[1]);
   const c = { key, kind, S, S2, max, pairs: P, pairs2: P2, pic: draw2(S), sig: `${S},${S2},${max}` };
-  c.text = `לפניכם כל המלבנים ששטחם ${cm2(S)} ואורכי הצלעות שלהם מספרים שלמים. חשבו את ההיקף של כל אחד`;
+  c.text = `אלה כל המלבנים עם צלעות שלמות ששטחם ${cm2(S)}. מה ההיקף של כל אחד?`;
   c.picLabel = `מלבנים ששטחם ${S}: ${P.map(([w, l]) => `${w} על ${l}`).join(', ')}`;
   const ans = P.map(per);
   c.check1 = checkNums(c, 1, {

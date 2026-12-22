@@ -2,18 +2,19 @@
    the given pair is the lying side or the slanted one. The second height is in the layout from the start, drawn with step 2. */
 import { pick } from '../../equations-advanced/more-kit.js';
 import { para, withSides, height, settle, veil, checkNums, deck, fitH } from './qd-kit.js';
-import { cm, CM2, near, offHeight } from './measures.js';
+import { cm, CM2, near, offHeight, heightClear } from './measures.js';
 
 export const TEXT = {
   title: 'שני גבהים', label1: '1. שטח המקבילית', label2: '2. הגובה השני',
   lesson: 'לכל צלע יש גובה משלה, ושני הזוגות נותנים אותו שטח',
 };
 export const H = 200;
-/** b = BC (the longer side, lying), a = AB, hb / ha = the heights to them */
+/** b = BC (the longer side, lying), a = AB, hb / ha = the heights to them. Both feet are inside their side: on an extension the number of
+    the second height would stand under BC, beside the number of BC. ha is whole, or a half with the smaller numbers. */
 export const LIST = [];
-for (let b = 6; b <= 20; b++) for (let a = 5; a <= 16; a++) for (let hb = 2; hb < a; hb++) {
+for (let b = 6; b <= 30; b++) for (let a = 5; a < b; a++) for (let hb = 3; hb < a; hb++) {
   const ha = (b * hb) / a;
-  if (b >= 1.09 * a && b <= 2.5 * a && Number.isInteger(ha) && ha !== hb && hb >= 0.4 * a && hb <= 0.95 * a) LIST.push({ a, b, hb, ha });
+  if (Number.isInteger(b <= 24 ? 2 * ha : ha) && ha !== a && b >= 1.09 * a && b <= 2.5 * a && hb <= 0.95 * a && a - Math.sqrt(b * b - ha * ha) >= 0.08 * b) LIST.push({ a, b, hb, ha });
 }
 /** where the two heights stand: [from, side] for BC, then for AB; the first clean pair is taken */
 const SPOTS = {
@@ -22,21 +23,22 @@ const SPOTS = {
 };
 export function figOf({ a, b, hb, ha }, lean) {
   const make = (lay, sl) => () => {
-    const f = withSides(para({ ab: a, bc: b, h: hb, lean }), { [lay[1]]: b, [sl[1]]: a });
+    const f = withSides(para({ ab: a, bc: b, h: hb, lean }, { marks: 'none' }), { [lay[1]]: b, [sl[1]]: a });
     return { ...height(height(f, lay[0], lay[1], { value: hb }), sl[0], sl[1], { value: ha, name: '_K' }), lay, sl };
   };
-  return settle(SPOTS[lean].map(([l, s]) => make(l, s)), H);
+  const f = settle(SPOTS[lean].map(([l, s]) => make(l, s)), H);
+  return f && heightClear(f, H, f.lay[0], '_H', f.lay[1]) && heightClear(f, H, f.sl[0], '_K', f.sl[1]) ? f : null;
 }
 export function makeCard(r, kind, key) {
   const his = kind === 'his', lean = his || kind[0] === 'R' ? 1 : -1, lying = his || kind[1] === 'b';
-  let x = his ? { a: 10, b: 12, hb: 5, ha: 6 } : pick(r, LIST), fig = figOf(x, lean);
+  let x = his ? { a: 15, b: 18, hb: 10, ha: 12 } : pick(r, LIST), fig = figOf(x, lean);
   for (let t = 0; !fig && t < 200; t++) { x = pick(r, LIST); fig = figOf(x, lean); }
   const { a, b, hb, ha } = x, S = b * hb;
   // the given pair (1) and the other side (2)
   const [s1, h1, s2, h2] = lying ? [b, hb, a, ha] : [a, ha, b, hb], p1 = lying ? fig.lay : fig.sl, p2 = lying ? fig.sl : fig.lay, f1 = lying ? '_H' : '_K', f2 = lying ? '_K' : '_H';
   const n1 = p1[1], n2 = p2[1], c = { key, kind, a, b, hb, ha, S, s1, h1, s2, h2, n1, n2, fig, sig: `${lying ? 'b' : 'a'}${a},${b},${hb}` };
   c.h = fitH(fig, H);
-  c.text = `במקבילית [[ABCD]] אורך הצלע [[${n1}]] הוא ${cm(s1)}, והגובה אליה הוא ${cm(h1)}. אורך הצלע [[${n2}]] הוא ${cm(s2)}`;
+  c.text = `במקבילית [[ABCD]] הצלע [[${n1}]] היא ${cm(s1)}, והגובה אליה הוא ${cm(h1)}. הצלע [[${n2}]] היא ${cm(s2)}`;
   c.intro = `ומה הגובה לצלע [[${n2}]]?`;
   const hid = `|${p2[0]}${f2}`;
   c.veil = (n) => veil(n === 0 ? { hide: [hid] } : n === 1 ? { ask: [hid] } : { found: [hid] });
