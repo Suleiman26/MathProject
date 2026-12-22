@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   layout, textErrors, textBox, honestyIssues, interiorAngles, polyAngles, roundToSum, sqLen, shoelace2, gcd,
-  reflectPt, turnPt, transformPt, partsNear, circlePath, arcPath, rng, STAGE_W, STAGE_H, SIZE, badgeSpot, badgeErrors, inPoly, bestH,
+  reflectPt, turnPt, transformPt, partsNear, circlePath, arcPath, rng, STAGE_W, STAGE_H, SIZE, badgeSpot, badgeErrors, inPoly, bestH, snugH, SNUG_H, WIDE_R,
   plateTexts, haloEnds, segBoxDist, ASK_FAR, BADGE_OFF, HALO_W,
 } from './geo-core.js';
 import { FAMILIES, EQ_LONGEST, exprFig, evalExpr } from './geo-samples.js';
@@ -205,6 +205,22 @@ test('stage height: flat figures take a lower stage, tall ones the full 288', ()
   assert.equal(bestH({ points: { A: [0, 0], B: [3, 0], C: [1.5, 6] } }), 288);
 });
 
+test('snugH: the lowest of 136 / 168 / 200 that draws it as big as 200 and places every text; from the figure alone', () => {
+  assert.deepEqual(SNUG_H, [136, 168, 200]);
+  const scale = (fig, H) => { const L = layout(fig, { H }), [a, b] = Object.keys(fig.points); return Math.hypot(L.pts[a][0] - L.pts[b][0], L.pts[a][1] - L.pts[b][1]); };
+  const seen = new Set();
+  for (const [name, gen] of Object.entries(FAMILIES)) for (let s = 1; s <= 60; s++) {
+    const fig = gen(rng(s * 7919 + name.length)), H = snugH(fig);
+    seen.add(H);
+    assert.ok(SNUG_H.includes(H)); assert.equal(snugH(fig), H);
+    assert.deepEqual(layout(fig, { H }).errors, [], `${name} ${s} H ${H}`);
+    assert.ok(scale(fig, H) >= 0.95 * scale(fig, 200), `${name} ${s}: drawn smaller at ${H}`);
+  }
+  assert.deepEqual([...seen].sort(), SNUG_H, 'all three heights are used');
+  assert.equal(snugH({ points: { A: [0, 0], B: [8, 0], C: [4, 1.5] } }), 136);
+  assert.equal(snugH({ points: { A: [0, 0], B: [3, 0], C: [1.5, 6] } }), 200);
+});
+
 test('text boxes: an expression is ≥ 3.5× as wide as a digit; sizes follow the locked tokens', () => {
   assert.ok(textBox('2x + 10°', SIZE.expr).w >= 3.5 * textBox('5', SIZE.value).w);
   assert.deepEqual(SIZE, { letter: 15, value: 14, ask: 16, expr: 13, note: 13 });
@@ -333,4 +349,10 @@ test('a whole angle over the line that splits it (wide): no text, its arc outsid
   assert.equal(by.p.r, by.q.r); assert.ok(by.w.r > by.p.outer);
   assert.ok(!L.texts.some((t) => t.for === 'w')); assert.ok(L.texts.some((t) => t.for === 'm' && t.text === '90°'));
   assert.equal(by.w.arcD.length, 0, 'it is drawn only while it is asked');
+  assert.equal(by.w.r, WIDE_R);
+  // a nested angle beside it takes a second tier, and double arcs grow outwards: the wide one stays outside them all
+  const D = { ...fig.points, D: [-0.5, 0] };
+  const L2 = layout({ ...fig, points: D, segs: [...fig.segs, { a: 'A', b: 'D', kind: 'helper' }], angles: [{ v: 'A', a: 'B', b: 'D', id: 'n', arcs: 1 }, { v: 'A', a: 'B', b: 'M', id: 'p', arcs: 2 }, { v: 'A', a: 'B', b: 'C', id: 'w', wide: true }] }, { H: 240 });
+  const b2 = Object.fromEntries(L2.angles.map((a) => [a.id, a]));
+  assert.ok(b2.w.r >= Math.max(b2.n.outer, b2.p.outer) + 8, `${b2.w.r} over ${b2.n.outer}, ${b2.p.outer}`);
 });
