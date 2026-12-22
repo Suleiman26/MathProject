@@ -61,4 +61,14 @@
   html[data-page="intersection"] #root .ixm-lost .stn-unit { display: none; }
   html[data-page="intersection"] #root .ixm-lost .stn-name { text-align: end; white-space: nowrap; }
   @media (min-width: 480px) { html[data-page="intersection"] #root .ixm-lost .stn-rows { gap: 12px 28px; } html[data-page="intersection"] #root .ixm-lost .stn-row { grid-template-columns: 2.2em 96px; } html[data-page="intersection"] #root .ixm-lost .stn-in { width: 96px; } }
+
+  /* ix-1-1-d: the equations that come after the guess (each with a piece of its own line), and the two numbered lines of step 2 */
+  html[data-page="intersection"] #root .ixm-proof { margin: 0 0 16px; padding: 12px; border-radius: 14px; background: var(--surface-2, #f7f6f3); }
+  html[data-page="intersection"] #root .ixm-proof-h { margin: 0; font-weight: 600; line-height: 1.6; color: var(--ink, #1c1b19); text-wrap: pretty; }
+  html[data-page="intersection"] #root .ixm-proof ul { display: grid; gap: 6px; margin: 8px 0; padding: 0; list-style: none; direction: ltr; }
+  html[data-page="intersection"] #root .ixm-proof li { display: grid; grid-template-columns: minmax(0, 7.2em) minmax(0, 1fr); align-items: center; gap: 8px; margin: 0; padding: 8px 10px; border-radius: 10px; border-inline-start: 5px solid var(--c); background: #fff; }
+  html[data-page="intersection"] #root .ixm-proof li b { font-weight: 700; }
+  html[data-page="intersection"] #root .ixm-pair { display: grid; gap: 6px; max-width: 300px; margin: 0 auto 12px; padding: 0; list-style: none; direction: ltr; }
+  html[data-page="intersection"] #root .ixm-pair li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px 12px; border-radius: 12px; background: var(--a-50, #eff6ff); font-size: 1.1rem; font-weight: 600; }
+  html[data-page="intersection"] #root .ixm-pair b { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--a-600, #2563eb); color: #fff; font-size: .8rem; }
 }
