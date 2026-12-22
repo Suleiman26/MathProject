@@ -15,6 +15,7 @@ import { MorePanel, MORE_LABEL, lazyType } from '@/components/geo/GeoHost';
 export const IQ_MORE = {
   1: [
     { id: 'ineq-1-1-c', label: 'סיפורים', Comp: lazyType(() => import('./Stories')) },
+    { id: 'ineq-1-1-f', label: 'מאזניים נוטים', Comp: lazyType(() => import('./TiltScale')) },
   ],
   2: [
     { id: 'ineq-2-1-b', label: 'ממילים לסימן', Comp: lazyType(() => import('./WordsSign')) },

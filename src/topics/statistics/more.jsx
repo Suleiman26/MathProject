@@ -36,6 +36,7 @@ import AtLeastOne from './AtLeastOne';
 import HowMany from './HowMany';
 import Balance from './Balance';
 import WhichMeasure from './WhichMeasure';
+import ManyRolls from './ManyRolls';
 
 const MORE_CENTRAL = [
   { id: 'st-2-2-b', label: 'כמה צריך להוסיף?', Comp: AddMode, group: 'שכיח' },
@@ -72,6 +73,7 @@ const MORE_PROB = [
   { id: 'st-3-1-b', label: 'בנו את השקית', Comp: BuildBag },
   { id: 'st-3-1-c', label: 'חצי-חצי של יוסי', Comp: HalfHalf },
   { id: 'st-3-1-f', label: 'סולם הסיכויים', Comp: ProbScale },
+  { id: 'st-3-1-d', label: 'אלף הטלות', Comp: ManyRolls },
 ];
 const MORE_PROB2 = [
   { id: 'st-4-1-c', label: 'איזה סכום סביר יותר?', Comp: DiceSums },
