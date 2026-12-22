@@ -14,7 +14,7 @@
      angles:  [{ v, a, b, arcs, right, reflex, value, expr, ask, sector }]   the angle a-v-b; the small one unless
                                                       reflex (or use polyAngles() to get the interior one, reflex
                                                       when it is); right = the 9px square
-              wide: true = the WHOLE angle over a line that splits it: no text of its own, a bigger arc (r 30) that GeoFig draws
+              wide: true = the WHOLE angle over a line that splits it: no text of its own, a bigger arc (r 30 or more) that GeoFig draws
               only while it is asked (veil) or has a state; right + value: the square, and "90°" beside it
      regions: [{ id, pts:[...3+ names] }]            tintable / tappable areas (tint by state)
      circles: [{ c:'O', r }]  arcs: [{ c:'O', r, from, to }]   (degrees, counter-clockwise, maths)
@@ -38,7 +38,7 @@ export const SIZE = { letter: 15, value: 14, ask: 16, expr: 13, note: 13 };
 const ORDER = { letter: 0, value: 1, ask: 2, expr: 3, note: 4 };
 export const ARC_R = 18, ARC_STEP = 4, SQUARE = 9, TICK_HALF = 6, TICK_GAP = 4.6, CHEV = 7;
 const ARC_TIER = 2 * ARC_STEP + 3;
-export const WIDE_R = 30;        // a whole angle over the line that splits it: its arc runs outside the arcs of the parts
+export const WIDE_R = 30;        // a whole angle over the line that splits it: its arc runs outside the arcs of the parts (one tier outside the outermost)
 const HIT_W = 22, PULL_BUSY = 28, PULL = 12, WEDGE = 30;
 export const CLEAR = 2.5;        // air between a text's box and any line
 const TEXT_AIR = 2;              // air between two texts
@@ -306,10 +306,13 @@ function build(fig, W, H, pad, under) {
     const taken = new Set(angles.filter((b) => touch(a, b) && tier.has(b.id)).map((b) => tier.get(b.id)));
     tier.set(a.id, taken.has(0) ? (taken.has(1) ? 2 : 1) : 0);
   }
+  const arcsOf = (sp) => (sp.right ? 0 : Math.max(sp.arcs || 0, sp.value || sp.expr || sp.ask ? 1 : 0));
+  const outerOf = (b) => ARC_R + (tier.get(b.id) || 0) * ARC_TIER + ARC_STEP * Math.max(0, arcsOf(b.spec) - 1);
+  const wideR = (a) => Math.max(WIDE_R, ...angles.filter((b) => b.vn === a.vn && !b.spec.wide).map((b) => outerOf(b) + ARC_TIER));
   for (const a of angles) {
-    const sp = a.spec, r0 = sp.wide ? WIDE_R : ARC_R + (tier.get(a.id) || 0) * ARC_TIER;
+    const sp = a.spec, r0 = sp.wide ? wideR(a) : ARC_R + (tier.get(a.id) || 0) * ARC_TIER;
     a.r = r0;
-    const n = sp.right ? 0 : Math.max(sp.arcs || 0, (sp.value || sp.expr || sp.ask) && !sp.right ? 1 : 0);
+    const n = arcsOf(sp);
     a.arcD = [];
     a.outer = r0;
     if (sp.right) {
@@ -714,6 +717,15 @@ export function bestH(fig, W = STAGE_W) {
   const bw = Math.max(...xs) - Math.min(...xs) || 1e-9, bh = Math.max(...ys) - Math.min(...ys) || 1e-9;
   const sc = (H) => Math.min((W - 72) / bw, (H - 72) / bh);
   return STAGE_H.find((H) => sc(H) >= 0.97 * sc(288)) || 288;
+}
+/** h = 'snug' (a figure in a card's head or a FillStep): the lowest of 136 / 168 / 200 that draws it as big as 200 does and
+    places every text. From the figure alone, so it never moves inside an exercise; two figures side by side: the larger one. */
+export const SNUG_H = [136, 168, 200];
+export function snugH(fig, W = STAGE_W, opts = {}) {
+  const pts = Object.values(fig.points), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const bw = Math.max(...xs) - Math.min(...xs) || 1e-9, bh = Math.max(...ys) - Math.min(...ys) || 1e-9;
+  const sc = (H) => Math.min((W - 72) / bw, (H - 72) / bh);
+  return SNUG_H.find((H) => sc(H) >= 0.97 * sc(200) && !layout(fig, { ...opts, W, H }).errors.length) || 200;
 }
 
 /* ── seeded random (tests, the dev sheet, generators) ─────────────────────── */
