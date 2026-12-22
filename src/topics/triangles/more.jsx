@@ -18,13 +18,21 @@ export const TRI_MORE = {
   ],
   '2. סוגי משולשים': [],
   '4. חפיפה': [],
-  'ישר זווית': [],
+  'ישר זווית': [
+    { id: 'tri-3-1-a', label: 'איפה הזווית הישרה?', Comp: lazyType(() => import('./types/WhereRight.jsx')) },
+    { id: 'tri-3-1-g', label: 'איזה אורך לא ייתכן?', Comp: lazyType(() => import('./types/NotPossible.jsx')) },
+    { id: 'tri-3-2-a', label: 'הגובה ליתר', Comp: lazyType(() => import('./types/HypHeight.jsx')) },
+    { id: 'tri-3-3-g', label: 'המשפט באותיות אחרות', Comp: lazyType(() => import('./types/OtherLetters.jsx')) },
+    { id: 'tri-3-3-i', label: 'צלע, היקף ושטח', Comp: lazyType(() => import('./types/SidePerArea.jsx')) },
+  ],
   'הגדרות ותכונות': [
     { id: 'tri-3-5-b', label: 'שוק מתוך היקף', Comp: lazyType(() => import('./types/LegPerimeter.jsx')) },
     { id: 'tri-3-6-c', label: 'זווית הבסיס שנשכחה', Comp: lazyType(() => import('./types/ForgotBase.jsx')) },
+    { id: 'tri-3-4-f', label: 'בטוח או לא בטוח?', Comp: lazyType(() => import('./types/SureOrNot.jsx')) },
   ],
   'הגובה לבסיס': [
     { id: 'tri-3-9-a', label: 'ממלאים את כל הציור', Comp: lazyType(() => import('./types/FillFigure.jsx')) },
+    { id: 'tri-3-7-d', label: 'לחצו על הקטע הנכון', Comp: lazyType(() => import('./types/ThreeSegments.jsx')) },
   ],
   'שווה צלעות': [],
 };
