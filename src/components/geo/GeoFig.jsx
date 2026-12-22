@@ -1,6 +1,6 @@
 'use client';
 /* GeoFig: the geometry kit's static figure (qtypes geometry plan v2 §3, K0a; prefix gk-). One SVG, viewBox 288 wide,
-   heights 200 / 240 / 288 only, drawn at ≥ 1:1 (CSS: width 288–400px, centred; on a 320px phone it bleeds into the
+   heights 136 / 168 / 200 / 240 / 288 only, drawn at ≥ 1:1 (CSS: width 288–400px, centred; on a 320px phone it bleeds into the
    card's padding so it never shrinks). Everything comes from geo-core layout(): lines (main 2.4, helper 1.6, dashed
    5 4 only for extensions / outside), marks (ticks, arcs, right squares, chevrons: accent 700, never green / red),
    the asked part (accent sector or stroke + a "?"), letters / values / expressions placed by the ONE placer.
@@ -10,7 +10,8 @@
    Selected = a thicker accent stroke + a hatched area, so it never reads like the asked part (the only solid fill).
    Numbers win (P0): a text that touches a halo, a hatch or a tint gets a solid white plate behind it (geo-core plateTexts;
    the plates lie over the tints and UNDER the lines). The outer shape has a light neutral body fill (fig.body, geo-core).
-   Props: fig, h (200 | 240 | 288 | 'auto' = the lowest that draws it as big), states {id: state}, label (aria-label,
+   Props: fig, h ('snug' = the lowest of 136 / 168 / 200 that draws it as big as 200: the choice for a card's head and a
+   FillStep; 'auto' = the same over 200 / 240 / 288; or a number of these), states {id: state}, label (aria-label,
    Hebrew), paper ('plain' | 'dots'), children (more SVG on top; a function gets the layout L: K0b handles, taps),
    under (a function L → shapes, geo-core layout: a layer UNDER the figure, e.g. a story's wall and ground; its shapes are
    obstacles for every text and badge; pass a stable function), pad (a live figure: a FIXED padding + fig.frame, so a drag never rescales the drawing). A story prop lives in the figure: fig.props =
@@ -18,11 +19,11 @@
    obstacle for the placer).
    veil (P0): the figure is laid out ONCE with its final values, and the veil says what shows now, so nothing moves when an
    answer is found: { partId: 'ask' (the "?" of now: accent, filled) | 'wait' (a quiet "?") | 'hide' (no arc, no text)
-   | 'found' (the value, found by the student) | { show: 'x' } (another text in the value's place) }.
+   | 'found' (the value, found by the student) | 'shown' (the value, plain: "הצגת התשובה") | { show: 'x' } (another text in the value's place) }.
    Styles: src/styles/qt-geo-kit.css. */
-import React, { useId, useMemo } from 'react';
+import React, { useEffect, useId, useMemo } from 'react';
 import '@/styles/qt-geo-kit.css';
-import { layout, badgeSpot, bestH, sectorPath, plateTexts, haloEnds, SEL_R, STAGE_W } from './geo-core';
+import { layout, badgeSpot, bestH, snugH, sectorPath, plateTexts, haloEnds, SEL_R, STAGE_W } from './geo-core';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const NONE = {};
@@ -34,10 +35,15 @@ export function stateOf(states, ...ids) {
 }
 
 export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse, children, className = '', pad, under, veil = NONE }) {
-  const H = h === 'auto' ? bestH(fig) : [200, 240, 288].includes(h) ? h : 240;
+  const H = useMemo(() => (h === 'auto' ? bestH(fig) : h === 'snug' ? snugH(fig, STAGE_W, { pad, under }) : [136, 168, 200, 240, 288].includes(h) ? h : 240), [fig, h, pad, under]);
   const hatch = `gkh${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const hfill = (s) => (s === 'selected' ? { fill: `url(#${hatch})` } : undefined);
   const L = useMemo(() => layout(fig, { W: STAGE_W, H, pad, under }), [fig, H, pad, under]);
+  // builders: ask: '40°' (the final value, for the layout) needs a veil word, or the answer itself is printed
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') return;
+    for (const t of L.texts) if (t.kind === 'ask' && /\d/.test(t.text) && !veil[t.for]) console.warn(`GeoFig: "${t.text}" of ${t.for} is asked but has no veil, so the answer shows`);
+  }, [L, veil]);
   const polyOf = (lineId) => (fig.polys || []).find((p) => p.pts.some((q, i) => `s:${[q, p.pts[(i + 1) % p.pts.length]].sort().join('')}` === lineId));
   const st = (id, extra) => stateOf(states, id, extra);
   const veiled = (id) => { const x = veil[id]; return x && typeof x === 'object' ? 'show' : x || ''; };
