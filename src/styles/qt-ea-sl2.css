@@ -18,6 +18,11 @@
   html[data-page="equations-advanced"] #root .sl2-near .qsl-line:not(.is-math) { line-height: 50px; }
   html[data-page="equations-advanced"] #root .sl2-near .qsl-trail th { width: 38px; }
   html[data-page="equations-advanced"] #root .sl2-near .qsl-trail td { font-size: .9rem; }
+  /* four places, the gap and the asked difference (up to three digits each) on a small phone */
+  @media (max-width: 399px) {
+    html[data-page="equations-advanced"] #root .sl2-gap .qsl-trail th { width: 46px; }
+    html[data-page="equations-advanced"] #root .sl2-gap .qsl-trail td { font-size: .92rem; }
+  }
   /* eight or nine places with a minus and a tenth (-9.5 -9.2 -9.1 …) on a small phone */
   @media (max-width: 399px) {
     html[data-page="equations-advanced"] #root .sl2-near .gk-sl-ticks { font-size: .75rem; letter-spacing: -.02em; }

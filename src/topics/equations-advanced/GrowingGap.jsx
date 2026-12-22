@@ -29,7 +29,7 @@ export default function GrowingGap() {
   return (
     <StepRun
       makeDeck={makeDeck}
-      cls="qea sl2"
+      cls="qea sl2 sl2-gap"
       view={(it, st) => {
         const open = !!st[1], s = slider(it), { v, far } = walk.of(it.key, it.x0), got = seenOf(s, far);
         const table = (goal) => <Trail cols={trail(it, { far, goal, open })} here={v} label={TEXT.table} names={TEXT.names} />; // beside the box; step 2's stays there, so nothing moves at the end
