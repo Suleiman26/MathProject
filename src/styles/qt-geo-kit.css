@@ -16,6 +16,10 @@
 
   .gk-grid { fill: var(--line-strong); }
   .gk-fill { fill: transparent; transition: fill 160ms ease; }
+  .gk-fill.is-body { fill: var(--ink); fill-opacity: .03; }   /* the shape stands off the paper; neutral, so the asked part stays the only accent fill */
+  .gk-fill:is(.is-ok, .is-bad, .is-selected) { fill-opacity: 1; }
+  .gk-plate { fill: #fff; }                                       /* behind a number that touches a halo, a hatch or a tint */
+  .gk-under :is(path, line) { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-linecap: round; }
   .gk-region { fill: transparent; transition: fill 160ms ease; }
 
   /* lines: main 2.4 ink · helper 1.6 ink-2 solid · extensions / outside: dashed 5 4 */
@@ -43,16 +47,16 @@
   .gk-t--note { font-size: 13px; font-weight: 600; fill: var(--ink-3); }
 
   /* states: focus · selected · ok · bad · dim (never colour alone: ok / bad carry a badge) */
-  .gk-halo { fill: none; stroke: var(--a-600); stroke-opacity: .22; stroke-width: 13.6; stroke-linecap: round; }
+  .gk-halo { fill: none; stroke: var(--a-600); stroke-opacity: .22; stroke-width: 10; stroke-linecap: round; }
   /* focus = a soft halo only (where you are); selected = what you picked: thick accent stroke + hatched area */
   .gk-ln.is-selected, .gk-arc.is-selected, .gk-square.is-selected { stroke: var(--a-700); stroke-width: 4.4; stroke-linecap: round; }
   .gk-hatch-bg { fill: var(--a-50); }
-  .gk-hatch { stroke: var(--a-500); stroke-width: 1.6; }
+  .gk-hatch { stroke: var(--a-500); stroke-width: 1.1; stroke-opacity: .6; }
   .gk-ln.is-ok, .gk-arc.is-ok, .gk-square.is-ok { stroke: var(--ok-600); stroke-width: 3.6; }
   :is(.gk-fill, .gk-region, .gk-sector).is-ok { fill: var(--ok-100); }
   .gk-ln.is-bad, .gk-arc.is-bad, .gk-square.is-bad { stroke: var(--bad-600); stroke-width: 3.6; }
   :is(.gk-fill, .gk-region, .gk-sector).is-bad { fill: var(--bad-50); }
-  :is(.gk-ln, .gk-arc, .gk-square, .gk-sector, .gk-region, .gk-fill, .gk-dot, .gk-t).is-dim { opacity: .35; }
+  :is(.gk-ln, .gk-arc, .gk-square, .gk-sector, .gk-region, .gk-dot, .gk-t).is-dim { opacity: .35; }
   
   .gk-badge circle { stroke: #fff; stroke-width: 2; }
   .gk-badge path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -352,3 +356,12 @@
     .gk-bn-ghost { rotate: none; }
   }
 }
+
+/* ── the list of types in the three geometry topics (and on the dev sheet): two equal columns, an odd last one across both
+   (the other topics keep the shared row of moretab.css, which is outside the layers, so this is too) ─────────────── */
+:is(html:is([data-page="triangles"], [data-page="quadrilaterals"], [data-page="pythagoras"]) #root, .gkl#root) .mt-row:not(.is-one) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; width: 100%; max-width: 520px; }
+:is(html:is([data-page="triangles"], [data-page="quadrilaterals"], [data-page="pythagoras"]) #root, .gkl#root) .mt-row:not(.is-one) .mt-chip { min-width: 0; padding-inline: 10px; font-size: 14px; font-weight: 700; text-align: center; white-space: normal; text-wrap: balance; }
+:is(html:is([data-page="triangles"], [data-page="quadrilaterals"], [data-page="pythagoras"]) #root, .gkl#root) .mt-row:not(.is-one) .mt-chip:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; justify-self: stretch; width: auto; }
+/* "תרגול נוסף" among a chapter's unit names starts a last line of its own, so it never reads as one more unit */
+:is(html:is([data-page="triangles"], [data-page="quadrilaterals"]) #root, .gkl#root) .sub-tabs:has(> .gk-more-btn)::after { content: ''; order: 1; flex: 0 0 100%; height: 0; margin-top: -6px; }
+:is(html:is([data-page="triangles"], [data-page="quadrilaterals"]) #root, .gkl#root) .sub-tabs > .gk-more-btn { order: 2; }
