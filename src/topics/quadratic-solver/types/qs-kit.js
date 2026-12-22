@@ -8,7 +8,7 @@ import { pairBoxes, noStop, plus, subMsg, rootBoxes, nz, pick } from '../../equa
 export { num, poly, checkBoxes, readNum };
 export {
   seeded, bag, deckOf, withFixed, ri, nz, pick, shuffle, plus, noStop, pairBoxes, rootBoxes, subMsg, par, gcd,
-  MOVE_SIGN, SQ_NEVER_NEG, SIGNED, PRINTED, NOSIGN,
+  MOVE_SIGN, SQ_NEVER_NEG, SIGNED, PRINTED, NOSIGN, LINE_TEXT, lineStep,
 } from '../../equations-advanced/more-kit.js';
 
 export const TWICE = 'את אותו ערך כתבתם פעמיים';

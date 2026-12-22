@@ -1,0 +1,42 @@
+/* The typed inequalities types with a lettered template or two inequalities in the head (qtypes ineq-1-1-a, ineq-3-1-d, ineq-3-1-a):
+   src/topics/inequalities/{AllSteps,ThreeParts,TwoTogether,SlotLine}.jsx. Prefix iqs-, and eas- (the template,
+   ../equations-advanced/Slots.jsx: qt-ea-more.css is scoped to its own page). Inequalities page only. */
+@layer page {
+  html[data-page="inequalities"] #root .iqs .iqk-hint { margin-bottom: 6px; text-align: center; }
+  html[data-page="inequalities"] #root .iqs :is(.iqs-intro, .srn-numwrap > .srn-ask) { margin-top: 14px; }
+  html[data-page="inequalities"] #root .iqs :is(.srn-ask, .iqs-hint) { text-align: center; }
+  html[data-page="inequalities"] #root .iqs .iqs-hint { margin: 0 0 12px; font-size: .92rem; line-height: 1.7; color: var(--ink-3, #8a877f); text-wrap: pretty; }
+  html[data-page="inequalities"] #root .eas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 8px; margin: 0 0 12px; font-size: 1.2rem; font-weight: 700; }
+  html[data-page="inequalities"] #root :is(.eas-lead, .eas-tpl) { display: inline-flex; align-items: center; white-space: pre; }
+  html[data-page="inequalities"] #root .eas-slot { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 4px; margin: 0 2px; border: 2px dashed var(--a-500); border-radius: 8px; color: var(--a-700); font-size: .85em; font-weight: 800; line-height: 1; }
+  /* a system in the head: the two inequalities one under the other, each with its name */
+  html[data-page="inequalities"] #root .iqs-sys { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 4px 14px; margin: 0 0 14px; }
+  html[data-page="inequalities"] #root .iqs-sys p { margin: 0; }
+  html[data-page="inequalities"] #root .iqs-name { font-size: .92rem; font-weight: 600; color: var(--ink-2); }
+  html[data-page="inequalities"] #root .iqs-ineq { font-size: 1.25rem; font-weight: 700; text-align: center; color: var(--ink); }
+  html[data-page="inequalities"] #root .iqs-and { grid-column: 2; text-align: center; font-weight: 700; color: var(--a-700); }
+  /* names of (almost) the same length: one column, so the boxes stand exactly one under the other */
+  @media (max-width: 639px) {
+    html[data-page="inequalities"] #root .iqs .srn-numwrap .stn-row { grid-template-columns: 6.4em 112px; }
+    html[data-page="inequalities"] #root .iqs .srn-numwrap .stn-name { width: auto; white-space: nowrap; }
+  }
+  /* boxes named by one letter: the name right next to its box */
+  html[data-page="inequalities"] #root .iqs .srn-numwrap:has(> .iqs-intro) .stn-row { grid-template-columns: 1.4em 112px; }
+  html[data-page="inequalities"] #root .iqs .srn-numwrap:has(> .iqs-intro) .stn-name { width: auto; font-size: 1.05rem; }
+  html[data-page="inequalities"] #root .iqs .srn-numwrap:has(> .iqs-intro) .stn-in { width: 112px; }
+  /* phones: the message right under the boxes, "בדיקה" after it (as on the circle page), so two lines of messages stay above
+     the open keypad at 320×568 */
+  @media (max-width: 480px) {
+    html[data-page="inequalities"] #root .iqs .stn-ask { display: flex; flex-direction: column; }
+    html[data-page="inequalities"] #root .iqs .stn-ask > :is(.stn-fb, .stn-warn) { order: 1; margin-top: 10px; }
+    html[data-page="inequalities"] #root .iqs .stn-ask > .stn-go { order: 2; }
+    html[data-page="inequalities"] #root .iqs .stn-ask > .stn-fb { padding-block: 8px; font-size: 15px; }
+    html[data-page="inequalities"] #root .iqs .stn-ask .stn-fb-ln { line-height: 1.5; }
+    html[data-page="inequalities"] #root .iqs .stn-ask .stn-fb-ln + .stn-fb-ln { margin-top: 3px; }
+    html[data-page="inequalities"] #root .iqs .stn-rows { gap: 6px; }
+    html[data-page="inequalities"] #root .iqs .srn-numwrap:not(:has(> .iqs-intro)) .stn-row { grid-template-columns: 5.6em 96px; gap: 8px; }
+    html[data-page="inequalities"] #root .iqs .srn-numwrap:not(:has(> .iqs-intro)) .stn-name { font-size: .92rem; }
+    html[data-page="inequalities"] #root .iqs .srn-numwrap:not(:has(> .iqs-intro)) .stn-in { width: 96px; }
+    html[data-page="inequalities"] #root .iqs .stn-in { height: 44px; }
+  }
+}

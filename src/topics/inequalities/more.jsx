@@ -24,6 +24,7 @@ export const IQ_MORE = {
   1: [
     { id: 'ineq-1-1-c', label: 'סיפורים', Comp: lazyType(() => import('./Stories')) },
     { id: 'ineq-1-1-d', label: 'מתי הסימן מתהפך?', Comp: lazyType(() => import('./FlipOrder')) },
+    { id: 'ineq-1-1-a', label: 'צעד אחר צעד', Comp: lazyType(() => import('./AllSteps')) },
   ],
   2: [
     { id: 'ineq-2-1-a', group: LOOK, label: 'שני קצוות', Comp: lazyType(() => import('./TwoEnds')) },
@@ -36,6 +37,8 @@ export const IQ_MORE = {
     { id: 'ineq-2-3-e', group: WORDS, label: 'ליד הקצה', Comp: lazyType(() => import('./NearEnd')) },
   ],
   3: [
+    { id: 'ineq-3-1-d', label: 'שלושה חלקים', Comp: lazyType(() => import('./ThreeParts')) },
+    { id: 'ineq-3-1-a', label: 'התחום המשותף', Comp: lazyType(() => import('./TwoTogether')) },
     { id: 'ineq-3-1-f', label: 'שני תנאים', Comp: lazyType(() => import('./TwoConditions')) },
     ...(OR_TYPES_ON ? [{ id: 'ineq-3-1-c', label: 'וגם מול או', Comp: lazyType(() => import('./AndOr')) }] : []),
   ],

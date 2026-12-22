@@ -17,6 +17,7 @@ import HowMany from './types/HowMany';
 import CommonCoef from './types/CommonCoef';
 import SpecialCases from './types/SpecialCases';
 import FullFormula from './types/FullFormula';
+import FormulaSlip from './types/FormulaSlip';
 import OpenFirst from './types/OpenFirst';
 import FirstEquation from './types/FirstEquation';
 import RightTriangle from './types/RightTriangle';
@@ -40,6 +41,7 @@ export const MORE = {
   4: [
     { id: 'qs-4-1-b', label: 'כמה פתרונות?', Comp: HowMany },
     { id: 'qs-4-1-a', label: 'פתרון בנוסחה', Comp: FullFormula },
+    { id: 'qs-4-1-c', label: 'טעות בנוסחה', Comp: FormulaSlip },
   ],
   5: [
     { id: 'qs-5-1-a', label: 'קודם פותחים', Comp: OpenFirst },
