@@ -15,7 +15,9 @@
   .qgp-axis polygon { fill: var(--qgp-axis); }
   .qgp-svg text.qgp-name { font: italic 700 14px 'Times New Roman', Georgia, serif; text-anchor: middle; fill: var(--qgp-axis); }
   .qgp-num { font-size: 11px; font-weight: 600; text-anchor: middle; fill: var(--qgp-num); }
-  /* `still`: a number keeps its place, and a line passes behind its halo */
+  /* `still`: a number keeps its place, a line passes behind its halo, and the soft ring of a point lies under the numbers */
+  .qgp-under.is-wrong .qgp-halo { fill: var(--bad-600); }
+  .qgp-under.is-held .qgp-halo { r: 20px; opacity: .28; }
   .is-still .qgp-num { font-size: 10.5px; paint-order: stroke; stroke: var(--qgp-bg); stroke-width: 3px; stroke-linejoin: round; }
   .is-still:is(.is-lf, .is-ix) .qgp-num { stroke-width: 5px; }                 /* straight lines in strong colours: more air around the number */
   .qgp-letter { font-size: 15px; font-weight: 800; text-anchor: middle; fill: var(--qgp-given); }

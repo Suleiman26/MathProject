@@ -125,6 +125,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
           </g>
           {guide.map(([a, b], i) => <line key={i} className="qgp-guide" x1={r1(a[0])} y1={r1(a[1])} x2={r1(b[0])} y2={r1(b[1])} />)}
           {shapes.map((s, i) => <Shape key={s.key || i} s={s} f={f} />)}
+          {still && open && value.map((p, i) => p && <g key={`u${i}`} className={`qgp-under${wrong(p, i) ? ' is-wrong' : ''}${held === i ? ' is-held' : ''}`}><circle className="qgp-halo" cx={r1(f.X(p[0]))} cy={r1(f.Y(p[1]))} r="10" /></g>)}
           {T.nums.map((n) => <text key={n.axis + n.v} className="qgp-num" x={r1(n.x)} y={r1(n.y)}>{say(n.v)}</text>)}
           {ring && <circle className="qgp-hover" cx={f.X(ring[0])} cy={f.Y(ring[1])} r="7" />}
           {dots.map((d) => <circle key={d.at.join()} className={`qgp-dot is-${d.tone || 'given'}`} cx={f.X(d.at[0])} cy={f.Y(d.at[1])} r={DOT} />)}
@@ -132,8 +133,8 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
           {T.letters.map((l) => <text key={l.name} className="qgp-letter" x={r1(l.x)} y={r1(l.y)}>{l.name}</text>)}
           {value.map((p, i) => p && (
             <g key={i} className={`qgp-mine${wrong(p, i) ? ' is-wrong' : ''}${held === i ? ' is-held' : ''}`} transform={`translate(${r1(f.X(p[0]))} ${r1(f.Y(p[1]))})`}>
-              {open && <circle className="qgp-halo" r="10" />}
-              <circle className="qgp-pt" r={order || wrong(p, i) ? (still ? 7 : 8) : DOT} />
+              {open && !still && <circle className="qgp-halo" r="10" />}
+              <circle className="qgp-pt" r={!still && (order || wrong(p, i)) ? 8 : DOT} />
               {wrong(p, i) ? <path className="qgp-x" d="M-3 -3l6 6M3 -3l-6 6" /> : order && <text className="qgp-k" stroke="none" y="3.7">{i + 1}</text>}
             </g>
           ))}
