@@ -3905,69 +3905,158 @@
       "ref": "src/topics/powers-roots/WeightsBalloons.jsx, weights-balloons.js, ExpBalance.jsx, exp-balance-core.js"
     },
     {
-      "id": "ea-6-4-e",
+      "id": "ea-6-1-d",
       "date": "2026-12-22",
-      "tab": "6 — הכל יחד › תרגול נוסף › משוואה ופתרונות",
-      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-4-e",
-      "type": "משוואה והפתרונות שלה",
-      "desc": "משוואות שנראות דומות וארבע קופסאות של פתרונות: 4 וגם −4, רק 4, 0 וגם 4, אין פתרון. שמים כל משוואה אצל הפתרונות שלה (קופסה יכולה להישאר ריקה). הודעת הטעות מציבה מספר ומראה אם שני האגפים שווים.",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › גזרו והזיזו",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-1-d",
+      "type": "גזרו והזיזו",
+      "desc": "מריבוע נגזר ריבוע קטן בפינה: מקלידים את צלעות הרצועה, מזיזים אותה בלחיצה, מקלידים את צלעות המלבן שנוצר, ואז מחשבים כך הפרש ריבועים של מספרים גדולים.",
       "answer": [
-        "drag-sort"
+        "type-numbers"
       ],
       "level": "medium",
-      "ref": "src/topics/equations-advanced/MatchRoots.jsx, match-roots.js, match-kit.js; src/components/sort/"
+      "ref": "src/topics/equations-advanced/CutMove.jsx, cut-move.js"
     },
     {
-      "id": "ea-5-1-e",
+      "id": "ea-6-2-f",
       "date": "2026-12-22",
-      "tab": "5 — ריבועית עם מכנה › תרגול נוסף › לאיזו ריבועית?",
-      "href": "/topics/equations-advanced?ch=5%20%E2%80%94%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-5-1-e",
-      "type": "המשוואה והריבועית שלה",
-      "desc": "משוואות עם x במכנה, כולן עם אותם מספרים ורק הסימנים והסדר משתנים, וארבע משוואות ריבועיות. כופלים ב-x, מסדרים, ושמים כל משוואה אצל הריבועית שלה. אחרי הבדיקה רואים את השורה שאחרי הכפל.",
+      "tab": "1 — חוק הפילוג המורחב › תרגול נוסף › ריבוע שמתכווץ",
+      "href": "/topics/equations-advanced?ch=1%20%E2%80%94%20%D7%97%D7%95%D7%A7%20%D7%94%D7%A4%D7%99%D7%9C%D7%95%D7%92%20%D7%94%D7%9E%D7%95%D7%A8%D7%97%D7%91&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-2-f",
+      "type": "ריבוע שמתכווץ",
+      "desc": "מריבוע מורידים שתי רצועות שעוברות זו על זו בפינה: שטח של רצועה, כמה חסר בחשבון (הפינה ירדה פעמיים), ואז משלימים את הפיתוח של ריבוע הפרש עם נעלם.",
       "answer": [
-        "drag-sort"
+        "type-numbers"
       ],
       "level": "medium",
-      "ref": "src/topics/equations-advanced/ToQuadratic.jsx, to-quadratic.js, match-kit.js; src/components/sort/"
+      "ref": "src/topics/equations-advanced/ShrinkSquare.jsx, shrink-square.js"
     },
     {
-      "id": "ea-6-3-d",
+      "id": "cir-4-1-c",
       "date": "2026-12-22",
-      "tab": "2 — פירוק לגורמים › תרגול נוסף › מי שווה למי?",
-      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-3-d",
-      "type": "זוגות תואמים",
-      "desc": "ביטויים מפותחים שנבדלים רק בסימן או בסדר, וארבע מכפלות. שמים כל ביטוי אצל המכפלה ששווה לו: ריבועים והפרש ריבועים, טרינום, או גורם משותף. אחרי הבדיקה רואים את פתיחת הסוגריים.",
+      "tab": "4. שטח › תרגול נוסף › ריבועי רדיוס",
+      "href": "/topics/circle?ch=4.%20%D7%A9%D7%98%D7%97&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-4-1-c",
+      "type": "כמה ריבועי רדיוס?",
+      "desc": "ליד עיגול שצבוע כולו או חלקו מצויר ריבוע שבנוי על הרדיוס: בוחרים בערך כמה ריבועים כאלה הם השטח הצבוע, ומקלידים את שטח הריבוע ואת השטח הצבוע.",
       "answer": [
-        "drag-sort"
+        "choice",
+        "type-numbers"
       ],
-      "level": "medium",
-      "ref": "src/topics/equations-advanced/SameExpr.jsx, same-expr.js, match-kit.js; src/components/sort/"
+      "level": "easy",
+      "ref": "src/topics/circle/types/RadiusSq.jsx, radius-sq.js"
     },
     {
-      "id": "ea-2-3-f",
+      "id": "st-3-1-d",
       "date": "2026-12-22",
-      "tab": "2 — פירוק לגורמים › תרגול נוסף › מי שווה למי?",
-      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-3-d",
-      "type": "פירוק ובן הזוג שלו",
-      "desc": "אותו סוג כמו \"זוגות תואמים\" (ea-6-3-d): הטרינומים והגורם המשותף הם שניים משלושת סוגי התרגילים בו.",
+      "tab": "3. הסתברות › תרגול נוסף › אלף הטלות",
+      "href": "/topics/statistics?ch=3.%20%D7%94%D7%A1%D7%AA%D7%91%D7%A8%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=st-3-1-d",
+      "type": "אלף הטלות",
+      "desc": "מטילים קובייה 10, 100 ו-1000 פעמים: מקלידים את השכיחות היחסית של המאורע מתוך הטבלה, ובוחרים לאיזה מספר היא מתקרבת. בסוף רואים את שלוש התוצאות ליד קו ההסתברות.",
       "answer": [
-        "drag-sort"
+        "type-fraction",
+        "choice"
       ],
       "level": "medium",
-      "ref": "src/topics/equations-advanced/SameExpr.jsx, same-expr.js, match-kit.js; src/components/sort/"
+      "ref": "src/topics/statistics/ManyRolls.jsx, many-rolls.js"
     },
     {
-      "id": "ea-5-3-f",
+      "id": "ineq-1-1-f",
       "date": "2026-12-22",
-      "tab": "5 — ריבועית עם מכנה › תרגול נוסף › מה המכנה המשותף?",
-      "href": "/topics/equations-advanced?ch=5%20%E2%80%94%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-5-3-f",
-      "type": "משוואה ומכנה משותף",
-      "desc": "משוואות עם שני שברים וארבעה מכנים משותפים. מפרקים כל מכנה לגורמים ושמים כל משוואה אצל המכנה המשותף הפשוט שלה. הודעת הטעות אומרת איזה גורם חסר או מיותר.",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › מאזניים נוטים",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-f",
+      "type": "מאזניים נוטים",
+      "desc": "מאזניים שנוטים לצד אחד: מסמנים מה מורידים משתי הכפות עד שנשארות שקיות מול משקולות, בוחרים מה נכון על שקית אחת, ומקלידים את המשקל השלם הגדול או הקטן ביותר.",
       "answer": [
-        "drag-sort"
+        "tap-choice",
+        "choice",
+        "type-number"
       ],
       "level": "medium",
-      "ref": "src/topics/equations-advanced/WhichLcd.jsx, which-lcd.js, match-kit.js; src/components/sort/"
+      "ref": "src/topics/inequalities/TiltScale.jsx, tilt-scale.js"
+    },
+    {
+      "id": "pp-10-1-d",
+      "date": "2026-12-22",
+      "tab": "10. חיוביות/שליליות › תרגול נוסף › פלוס ומינוס",
+      "href": "/topics/parabola-practice?ch=10.%20%D7%97%D7%99%D7%95%D7%91%D7%99%D7%95%D7%AA%2F%D7%A9%D7%9C%D7%99%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-10-1-d",
+      "type": "פס הסימנים",
+      "desc": "פונקציה בלי גרף. מסמנים על הציר איפה היא שווה 0, ובוחרים לכל חלק של הציר פלוס או מינוס. בסוף הגרף מופיע מעל הפס. יש גם פונקציות עם שורש אחד.",
+      "answer": [
+        "drag-point",
+        "tap-line"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/SignStrip.jsx, sign-strip.js; src/components/line/"
+    },
+    {
+      "id": "pp-10-1-f",
+      "date": "2026-12-22",
+      "tab": "10. חיוביות/שליליות › תרגול נוסף › כמה זמן?",
+      "href": "/topics/parabola-practice?ch=10.%20%D7%97%D7%99%D7%95%D7%91%D7%99%D7%95%D7%AA%2F%D7%A9%D7%9C%D7%99%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-10-1-f",
+      "type": "כמה זמן מתחת למים?",
+      "desc": "שלדג שצולל למים, או חומר במעבדה שהטמפרטורה שלו יורדת מתחת ל-0. צובעים על ציר הזמן מתי הפונקציה שלילית, ומקלידים כמה זמן ביחד. בחלק מהתרגילים הזמן השלילי הוא מחוץ לשורשים.",
+      "answer": [
+        "drag-point",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/HowLong.jsx, how-long.js; src/components/line/"
+    },
+    {
+      "id": "ea-6-4-f",
+      "date": "2026-12-22",
+      "tab": "6 — הכל יחד › תרגול נוסף › אותו מרחק",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-4-f",
+      "type": "אותו מרחק לשני הצדדים",
+      "desc": "משוואה כמו (x + 1)² − 9 = 0. מסמנים את שני הפתרונות על הציר, מקלידים את האמצע ואת המרחק ממנו, ואז בוחרים איזו משוואה מתאימה לשני פתרונות אחרים.",
+      "answer": [
+        "drag-point",
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SameDist.jsx, same-dist.js; src/components/line/"
+    },
+    {
+      "id": "cir-3-1-f",
+      "date": "2026-12-22",
+      "tab": "3. היקף › תרגול נוסף › איפה הגלגל נוחת?",
+      "href": "/topics/circle?ch=3.%20%D7%94%D7%99%D7%A7%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-3-1-f",
+      "type": "איפה הגלגל נוחת?",
+      "desc": "גלגל עומד על 0 ומתגלגל. שמים דגל במקום שבו הסימן נוגע שוב בציר, ואחר כך: חצי סיבוב, שני סיבובים או גלגל עם רדיוס כפול. אחרי הבדיקה הגלגל מתגלגל והמקום המדויק מופיע.",
+      "answer": [
+        "drag-point"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/WheelLands.jsx, wheel-lands.js; src/components/line/"
+    },
+    {
+      "id": "ineq-2-1-e",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › התחום הנסתר",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-1-e",
+      "type": "הקרן הנסתרת",
+      "desc": "תחום מסתתר על הציר. בודקים מספרים ורואים אם הם בפנים או בחוץ, מקלידים את הקצה ובוחרים את התחום מתוך ארבעה.",
+      "answer": [
+        "tap-line",
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/HiddenRange.jsx, hidden-range.js; src/components/line/"
+    },
+    {
+      "id": "ineq-3-1-e",
+      "date": "2026-12-22",
+      "tab": "3. מערכת אי-שוויונות › תרגול נוסף › בונים מערכת",
+      "href": "/topics/inequalities?ch=3.%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-3-1-e",
+      "type": "שתי קרניים שקופות",
+      "desc": "בונים שני תחומים בשתי שורות, כך שהחלק המשותף יהיה התחום המבוקש. אחר כך משנים אותם, כדי שיישאר רק מספר אחד או שלא יהיה פתרון.",
+      "answer": [
+        "drag-point",
+        "tap-line"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/BuildSystem.jsx, build-system.js; src/components/line/"
     }
   ]
 }

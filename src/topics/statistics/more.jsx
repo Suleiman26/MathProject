@@ -74,6 +74,7 @@ const MORE_PROB = [
   { id: 'st-3-1-b', label: 'בנו את השקית', Comp: BuildBag },
   { id: 'st-3-1-c', label: 'חצי-חצי של יוסי', Comp: HalfHalf },
   { id: 'st-3-1-f', label: 'סולם הסיכויים', Comp: ProbScale },
+  { id: 'st-3-1-d', label: 'אלף הטלות', Comp: lazyType(() => import('./ManyRolls')) },
 ];
 const MORE_PROB2 = [
   { id: 'st-4-1-c', label: 'איזה סכום סביר יותר?', Comp: DiceSums },

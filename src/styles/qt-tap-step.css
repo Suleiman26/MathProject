@@ -1,0 +1,6 @@
+/* A single tap between two steps (qtypes ea-6-1-d, st-3-1-d): src/topics/statistics/TapStep.jsx. Prefix tps-. Any topic page. */
+@layer page {
+  html[data-page] #root .tps-btn { display: block; width: 100%; max-width: 440px; min-height: 52px; margin: 0 auto; }
+  html[data-page] #root .tps-btn :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page] #root .srn-numwrap:has(> .tps-gone:only-child) { display: none; }   /* the button after its tap */
+}

@@ -6,7 +6,7 @@
   html[data-page="powers-roots"] #root .prt .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
   html[data-page="powers-roots"] #root .prt .nw-m sup { font-size: .64em; line-height: 0; vertical-align: .8em; margin-inline: 1px .1em; }
   html[data-page="powers-roots"] #root .prt .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .12em; }
-  html[data-page="powers-roots"] #root .prt .nw-fr > span { padding: 0 .2em; line-height: 1.25; }
+  html[data-page="powers-roots"] #root .prt .nw-fr > span { padding: 0 .2em; line-height: 1.25; align-self: stretch; text-align: center; }
   html[data-page="powers-roots"] #root .prt .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: .08em; }
   html[data-page="powers-roots"] #root .prt .nw-fr > span:last-child { padding-top: .12em; }
   html[data-page="powers-roots"] #root .prt .nw-slot { display: inline-block; width: 1.3em; height: 1.2em; vertical-align: -.22em; margin: 0 .12em; border-radius: 9px; border: 2px dashed var(--a-300, #c4b5fd); background: var(--a-50, #f5f3ff); }

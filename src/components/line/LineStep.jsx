@@ -18,16 +18,18 @@
    keys on a circle: arrows, Home / End, Space = empty / full, Delete, Enter = בדיקה. The page scrolls from anywhere but a circle.
    A check: not a full drawing = a yellow note, no row · wrong = one `fb err` + one ✕ on the axis at the number the message names,
    nowhere else; the first move takes the ✕ away, the message stays · the same drawing again is not a new try · 3 wrong = הצגת התשובה.
-   Batch 2 (not built yet): given ends, parts: 'sign', two rows (lanes). Drawing: ./MarkLine.jsx. Styles: src/styles/qt-line.css (qln-) */
+   Batch 2, all optional: given: [v, v] + parts: 'sign' = locked points, and + / − for every part (value.sg; needs check) · shut, x0, x1,
+   lift, room, scene, pin: 'flag' (the drawing, ./MarkLine.jsx) · notes = the type's own yellow notes · hint = its own instruction line ·
+   name = the name of the line for screen readers. Two rows: ./LanesStep.jsx. A picture above a choice: ./LineChoice.jsx. Drawing: ./MarkLine.jsx. Styles: src/styles/qt-line.css (qln-) */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-line.css';
 import { FigStep } from '../geo/steps';
 import { Glued } from '../../topics/statistics/more-ui';
 import MarkLine, { PartIcon, sayNum } from './MarkLine';
-import { blank, cfgOf, tapAt, moveEnd, addEnd, dropEnd, setDot, flipPart, pressBtn, witness, missing } from './line-core';
+import { startOf, flipSign, cfgOf, tapAt, moveEnd, addEnd, dropEnd, setDot, flipPart, pressBtn, witness, missing } from './line-core';
 
 export const LINE_TEXT = {
-  hint: { paint: 'לחיצה: עיגול · גרירה: הזזה · צביעה: בכפתורים', none: 'לחיצה: נקודה · גרירה: הזזה' },
+  hint: { paint: 'לחיצה: עיגול · גרירה: הזזה · צביעה: בכפתורים', none: 'לחיצה: נקודה · גרירה: הזזה', sign: 'לחיצה על חלק: פלוס, ועוד לחיצה: מינוס' },
   none: 'אין פתרון', all: 'כל מספר', seen: 'כבר בדקתם את הסימון הזה', parts: { 2: ['משמאל', 'מימין'], 3: ['משמאל', 'באמצע', 'מימין'] },
 };
 
@@ -43,7 +45,20 @@ export function grade(p, val) {
 const Ring = ({ full }) => <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" className={`qln-ico${full ? ' is-full' : ''}`} /></svg>;
 const Cross = () => <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>;
 
+function SignParts({ value, set }) {
+  const words = LINE_TEXT.parts[value.sg.length];
+  return (
+    <div className="qln-parts" dir="ltr" role="group" aria-label="הסימן של כל חלק">
+      {value.sg.map((g, k) => (
+        <button key={k} type="button" className={`qln-part is-sign${g ? ' is-on' : ''}`} aria-label={`${words[k]}: ${g ? (g > 0 ? 'פלוס' : 'מינוס') : 'עוד לא נבחר'}`} onClick={() => set(flipSign(value, k))}>
+          <b aria-hidden="true">{g ? (g > 0 ? '+' : '−') : '?'}</b><span>{words[k]}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 function Controls({ p, c, value, set, sel, pick }) {
+  if (c.parts === 'sign') return <div className="qln-ctl"><SignParts value={value} set={set} /></div>;
   const at = Math.min(sel, value.ends.length - 1), chosen = value.ends[at];
   const drop = (i) => { set(dropEnd(value, i)); pick(0); };
   const X = ({ i }) => <button type="button" className="qln-x" aria-label={`הסרת העיגול של ${sayNum(value.ends[i].v)}`} onClick={() => drop(i)}><Cross /></button>;
@@ -109,11 +124,12 @@ function LineStep(p) {
   return (
     <div className="qln" ref={wrap} style={{ '--qln-c': color }}>
       <FigStep
-        label={label} ask={ask} solved={solved} init={blank()} answer={answer} onEnd={onEnd}
+        label={label} ask={ask} solved={solved} init={startOf(p)} answer={answer} onEnd={onEnd}
         check={(v) => grade(p, v)} sameNote={(v) => `${LINE_TEXT.seen}. ${grade(p, v).msg}`}
         stage={(s) => { now.current = s; return s.locked && done ? done(s.value) : (
           <MarkLine
-            c={c} value={s.value} sel={sel} mark={result(s)} locked={s.locked} above={p.above} links={s.locked ? p.to : null} hint={s.locked ? null : LINE_TEXT.hint[c.parts]}
+            c={c} value={s.value} sel={sel} mark={result(s)} locked={s.locked} above={p.above} links={s.locked ? p.to : null} hint={s.locked ? null : p.hint || LINE_TEXT.hint[c.parts]}
+            room={p.room} scene={p.scene} pin={p.pin} label={p.name} onSign={(k) => s.set(flipSign(s.value, k))}
             onTap={(x) => { const r = tapAt(s.value, x, c); pick(r.i); s.set(r.val); }}
             onAdd={() => { const r = addEnd(s.value, c); pick(r.i); s.set(r.val); }}
             onMove={(i, x) => { const v = moveEnd(s.value, i, x, c); if (v !== s.value) s.set(v); }}

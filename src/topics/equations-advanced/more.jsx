@@ -43,6 +43,7 @@ export const MORE1 = [
   { id: 'ea-1-1-c', label: 'בדיקה בהצבה', Comp: CheckSub },
   { id: 'ea-6-2-a', label: 'חשבון בראש', Comp: MentalSq },
   { id: 'ea-6-2-b', label: 'תמיד, לפעמים, אף פעם', Comp: AlwaysSome },
+  { id: 'ea-6-2-f', label: 'ריבוע שמתכווץ', Comp: lazyType(() => import('./ShrinkSquare')) },
 ];
 const G1 = 'לפני הסוגריים', G2 = 'משלימים מספרים', G3 = 'שני שלבים ובחירה', G4 = 'מפשטים ביטויים';
 export const MORE2 = [
@@ -56,6 +57,7 @@ export const MORE2 = [
   { id: 'ea-2-3-c', label: 'פירוק בשני שלבים', Comp: CfTrinomial, group: G3 },
   { id: 'ea-2-3-a', label: 'מתפרק או לא?', Comp: WhichMethod, group: G3 }, // not "בוחרים שיטה": it read as the track button "איזו שיטה מתאימה?"
   { id: 'ea-6-3-d', label: 'מי שווה למי?', Comp: lazyType(() => import('./SameExpr')), group: G3 }, // with ea-2-3-f
+  { id: 'ea-6-1-d', label: 'גזרו והזיזו', Comp: lazyType(() => import('./CutMove')), group: G3 },
   { id: 'ea-6-3-c', label: 'שתי נוסחאות', Comp: TwoFormulas, group: G4 },
   { id: 'ea-6-3-g', label: 'שתי דרכים', Comp: TwoWays, group: G4 },
   { id: 'ea-6-3-b', label: 'הגינה', Comp: Garden, group: G4 }, // last: a story, not a "simplify" task
@@ -109,6 +111,7 @@ export const MORE6 = [
   { id: 'ea-6-4-a', label: 'תשובה בשבר', Comp: FracRoots, group: S3 },
   { id: 'ea-6-5-g', label: 'סכום ריבועים', Comp: SumSquares, group: S3 },
   { id: 'ea-6-5-b', label: 'הדרך הקצרה', Comp: lazyType(() => import('./ShortWay')), group: S3 },
+  { id: 'ea-6-4-f', label: 'אותו מרחק', Comp: lazyType(() => import('./SameDist')), group: S3 },
   { id: 'ea-6-5-h', label: 'מספרים עוקבים', Comp: Consecutive, group: S4 },
   { id: 'ea-7-3-b', label: 'שני מלבנים', Comp: lazyType(() => import('./TwoRects')), group: S4 },
   { id: 'ea-6-4-c', label: 'ריבוע חדש', Comp: lazyType(() => import('./NewSquare')), group: S4 },
