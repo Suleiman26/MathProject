@@ -1,0 +1,30 @@
+/* The Pythagoras story types py-1-1-f and py-2-1-c (src/topics/pythagoras/types/). Prefix pst-. The frame is qt-st-run.css, the
+   number step qt-st-num.css, the drawing qt-geo-kit.css + qt-geo-ctx.css; here only what these two add. */
+@layer page {
+  html[data-page="pythagoras"] #root .pst .pst-story { margin-bottom: 8px; }
+  html[data-page="pythagoras"] #root .pst .srn-card > .gk-stage { margin-bottom: 12px; }
+  html[data-page="pythagoras"] #root .pst .gcx-legend { margin: -4px auto 10px; }
+  html[data-page="pythagoras"] #root .pst .stn-row { grid-template-columns: auto 112px auto; }
+  html[data-page="pythagoras"] #root .pst .stn-name { white-space: nowrap; }
+  html[data-page="pythagoras"] #root .pst .pst-eq { margin: 0 0 4px; text-align: center; font-weight: 700; font-size: 1.08rem; }
+  /* phones: box and "בדיקה" on one line (the step's title already says what the number is), so that the drawing, the box and the
+     message are in sight together above the keypad: the ladder that moved is the answer to the try */
+  @media (max-width: 639.98px) {
+    html[data-page="pythagoras"] #root .pst .stn-step { padding-block: 10px 12px; }
+    html[data-page="pythagoras"] #root .pst .stn-label { margin-bottom: 8px; }
+    html[data-page="pythagoras"] #root .pst .stn-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, 116px); align-items: center; gap: 10px 12px; }
+    html[data-page="pythagoras"] #root .pst .stn-row { grid-template-columns: 104px auto; gap: 8px; }
+    html[data-page="pythagoras"] #root .pst .stn-in { width: 104px; }
+    html[data-page="pythagoras"] #root .pst .stn-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    html[data-page="pythagoras"] #root .pst .stn-go { margin: 0; flex-wrap: nowrap; }
+    html[data-page="pythagoras"] #root .pst .stn-go .btn { min-width: 0; width: 100%; padding-inline: 8px; }
+    html[data-page="pythagoras"] #root .pst .stn-go.has-show { grid-column: 1 / -1; }
+    html[data-page="pythagoras"] #root .pst .stn-rows:has(+ .has-show) { grid-column: 1 / -1; }
+    html[data-page="pythagoras"] #root .pst :is(.stn-fb, .stn-warn) { grid-column: 1 / -1; margin: 0; }
+  }
+  @media (max-width: 359.98px) {
+    html[data-page="pythagoras"] #root .pst .stn-ask { grid-template-columns: minmax(0, 1fr) 76px; gap: 10px 8px; }
+    html[data-page="pythagoras"] #root .pst .stn-row { grid-template-columns: 88px auto; gap: 6px; }
+    html[data-page="pythagoras"] #root .pst .stn-in { width: 88px; padding: 0 4px; }
+  }
+}
