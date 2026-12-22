@@ -44,7 +44,8 @@ export default function BarsPic({ cols, list, sel = -1, marks = [], locked = tru
               {v > 0 && <path className="qd-bar" d={`M${cx(i) - bw / 2} ${BASE}V${y(v) + 4}q0 -4 4 -4h${bw - 8}q4 0 4 4V${BASE}z`} />}
               {(v > 0 || on) && <text className="qd-h" x={cx(i)} y={y(v) - (on ? 11 : 5)}>{v}</text>}
               <text className={`qd-name${c.tex ? ' is-num' : ''}${on ? ' is-sel' : ''}`} x={cx(i)} y={BASE + 20}>{c.short ?? c.name}</text>
-              {marks.includes(i) && <g className="qd-mark" transform={`translate(${cx(i)} ${Math.min(BASE - 13, y(v) + 17)})`}><circle r="8.5" /><path d="M-3 -3l6 6M3 -3l-6 6" /></g>}
+              {/* the ✕ lies on the column; a column too short for it has it over the number */}
+              {marks.includes(i) && <g className="qd-mark" transform={`translate(${cx(i)} ${y(v) + 26 <= BASE ? y(v) + 17 : y(v) - (on ? 33 : 27)})`}><circle r="8.5" /><path d="M-3 -3l6 6M3 -3l-6 6" /></g>}
             </g>
           );
         })}

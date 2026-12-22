@@ -5,17 +5,18 @@
    question: no step card, no feedback class, nothing counted (./data-core.js tapCube).
      <CubeStep start={[3, 7, 5, 9]} ask over(moves) → text onEnd />     a StepRun "own" step: onEnd('done') when all are level
      <CubesPic list />                                                   the same picture, still
+   The picture is as high as the tallest column of the start (rows) and keeps that height while the cubes move.
    The cubes that moved are painted dark. Styles: src/styles/qt-data.css (qd-). */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-data.css';
 import { Glued } from '../../topics/statistics/more-ui';
 import { tapCube, isLevel, canGive } from './data-core';
 
-const W = 288, S = 20, G = 1.5, TOP = 24, ROWS = 9, BASE = TOP + ROWS * (S + G), H = BASE + 8;
+const W = 288, S = 20, G = 1.5, TOP = 24;
 const stacksOf = (list) => list.map((h, c) => Array.from({ length: h }, (_, k) => ({ id: `${c}-${k}`, moved: false })));
 
-export function CubesPic({ list, stacks = stacksOf(list), from = -1, shake, level, onTap }) {
-  const n = stacks.length, slot = (W - 8) / n, cx = (i) => 4 + slot * (i + 0.5), hs = stacks.map((s) => s.length), y = (k) => BASE - (k + 1) * (S + G);
+export function CubesPic({ list, stacks = stacksOf(list), rows = Math.max(...stacks.map((s) => s.length)), from = -1, shake, level, onTap }) {
+  const BASE = TOP + rows * (S + G), H = BASE + 8, n = stacks.length, slot = (W - 8) / n, cx = (i) => 4 + slot * (i + 0.5), hs = stacks.map((s) => s.length), y = (k) => BASE - (k + 1) * (S + G);
   const bw = 23;
   const all = stacks.flatMap((s, c) => s.map((q, k) => ({ ...q, c, k, up: c === from && k === s.length - 1 }))).sort((a, b) => (a.id < b.id ? -1 : 1));   // a fixed order: a cube that moves is the same node
   const word = (i) => `עמודה ${i + 1}, ${hs[i]} קוביות`;
@@ -56,7 +57,7 @@ export default function CubeStep({ start, ask, over, onEnd }) {
   return (
     <div className="qd qd-free">
       <p className="qd-ask"><Glued text={level ? over(st.moves) : ask} /></p>
-      <CubesPic stacks={st.stacks} from={st.from} shake={st.shake} level={level} onTap={level ? null : tap} />
+      <CubesPic stacks={st.stacks} rows={Math.max(...start)} from={st.from} shake={st.shake} level={level} onTap={level ? null : tap} />
     </div>
   );
 }

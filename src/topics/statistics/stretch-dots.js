@@ -33,8 +33,8 @@ export const ask1 = (it) => `הזיזו נתונים, עד שהטווח יהיה
 export function check1(it, l) {
   const R = rangeOf(l), okR = R === it.R, okM = sumOf(l) === 5 * it.m;
   if (okR && okM) return { ok: true };
-  if (okM) return { msg: `אצלכם הממוצע נשאר [[${it.m}]], אבל הטווח הוא [[${R}]]` };
-  return { msg: okR ? `אצלכם הטווח [[${R}]], אבל הממוצע [[${mean(l)}]] במקום [[${it.m}]]` : `אצלכם הטווח [[${R}]], והממוצע [[${mean(l)}]] במקום [[${it.m}]]` };
+  if (okM) return { msg: `אצלכם הממוצע לא השתנה, אבל הטווח הוא [[${R}]]` };
+  return { msg: `אצלכם הטווח הוא [[${R}]], ${okR ? 'אבל ' : 'ו'}הממוצע השתנה ל-[[${mean(l)}]]` };   // the old mean is his to find
 }
 export const answer1 = (it) => it.x.map((v, i) => (i === 0 ? v - it.g / 2 : i === 4 ? v + it.g / 2 : v));
 export const solved1 = (it, l, shown) => `${shown ? `למשל [[${l.join(', ')}]], ואז הטווח` : 'הטווח'} [[${it.R}]] והממוצע נשאר [[${it.m}]]`;
@@ -56,7 +56,7 @@ export function msg2(it, i, w) {
     return 'כדי שהממוצע לא ישתנה, הסכום של כל הנתונים צריך להישאר אותו סכום';
   }
   if (w === it.u) return 'הטווח גדל משני הצדדים: הגדול עולה, וגם הקטן יורד';
-  if (it.v && w === 2 * (it.u + it.v)) return 'השני בגודלו לא משפיע על הטווח';
+  if (it.v && w === 2 * (it.u + it.v)) return `את הירידה של הקטן מוסיפים פעם אחת, כי הגדול ביותר עולה רק ב-[[${it.u}]]`;
   return 'הטווח הוא ההפרש בין הנתון הגדול ביותר לקטן ביותר';
 }
 export const check2 = (it, vals) => checkBoxes(answers2(it), vals, (i, w) => msg2(it, i, w), ['ירידה של הקטן', 'גדילה של הטווח']);
