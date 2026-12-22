@@ -13,9 +13,9 @@ const view = (it, st) => ({
   title: TEXT.title, lesson: TEXT.lesson,
   head: (
     <>
-      <p className="srn-story tr-story"><Glued text={it.text} /></p>
-      <GeoFig fig={it.fig} h={200} veil={{ [it.partId]: st[1] ? 'found' : { show: it.letter } }} label={it.figLabel} className={it.kind === 'h' && !st[1] ? 'tr-h-open' : ''} />
       <p className="tr-note">{TEXT.note}</p>
+      <p className="srn-story tr-story"><Glued text={it.text} /></p>
+      <GeoFig fig={it.fig} h="snug" veil={{ [it.partId]: st[1] ? (st[1] === 'done' ? 'found' : 'shown') : { show: it.letter } }} label={it.figLabel} className={it.kind === 'h' && !st[1] ? 'tr-h-open' : ''} />
     </>
   ),
   steps: [

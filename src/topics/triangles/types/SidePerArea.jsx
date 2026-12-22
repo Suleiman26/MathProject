@@ -14,7 +14,7 @@ const view = (it, st) => ({
   head: (
     <>
       <p className="srn-story tr-story"><Glued text={it.text} /></p>
-      <GeoFig fig={it.fig} h={200} veil={{ [it.missId]: st[0] ? 'found' : 'ask' }} label={it.figLabel} />
+      <GeoFig fig={it.fig} h="snug" veil={{ [it.missId]: st[0] ? (st[0] === 'done' ? 'found' : 'shown') : 'ask' }} label={it.figLabel} />
     </>
   ),
   steps: [

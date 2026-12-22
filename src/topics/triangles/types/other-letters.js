@@ -22,10 +22,10 @@ export function makeCard(r, kind, key) {
   const opt = (t) => ({ key: t, text: `[[${t}]]` });
   return {
     key, kind, fig, name, ids: [sideId(R, p), sideId(p, q)], figLabel: `משולש ${name} עם זווית ישרה ב-${R}`,
-    one: { ask: `איך כותבים את משפט פיתגורס במשולש [[${name}]]?`, opts: shuffle(r, [right1, ...Object.keys(claim), sum]).map(opt), right: right1,
+    one: { ask: `מהו משפט פיתגורס במשולש [[${name}]]?`, opts: shuffle(r, [right1, ...Object.keys(claim), sum]).map(opt), right: right1,
       why: `[[${hyp}]] נמצאת מול הזווית הישרה, ולכן היא היתר`,
       wrong: (t) => (t === sum ? 'במשפט פיתגורס מחברים את ריבועי הניצבים, לא את האורכים' : `הזווית הישרה ב-[[${R}]], ו-[[${claim[t]}]] יוצאת ממנה: היא ניצב ולא יתר`) },
-    two: { ask: `נתונים האורכים [[${g} = ${legs[0]}]] ו-[[${hyp} = ${c}]] בס"מ. איזו שורה מתאימה למשולש?`, opts: shuffle(r, [right2, ...bad2]).map(opt), right: right2,
+    two: { ask: `נתון [[${g} = ${legs[0]}]] ו-[[${hyp} = ${c}]] (בס"מ). איזו שורה מתאימה?`, opts: shuffle(r, [right2, ...bad2]).map(opt), right: right2,
       why: `היתר [[${hyp}]] ידוע, והניצב [[${x}]] הוא הצלע החסרה`, wrong: () => `לפי השורה הזאת [[${x}]] יוצא ארוך מהיתר [[${hyp}]], וזה לא ייתכן` },
     sig: `${name}${R}${g}${legs}-${Math.round(turn)}`,
   };

@@ -15,10 +15,11 @@ export const sideId = (a, b) => `s:${side(a, b)}`;
 const DEG = 180 / Math.PI;
 const spin = ([x, y], t) => { const c = Math.cos(t / DEG), s = Math.sin(t / DEG), k = (v) => Math.round(v * 1e9) / 1e9; return [k(x * c - y * s), k(x * s + y * c)]; };
 const corners = (lp, lq, turn) => [[0, 0], [lp, 0], [0, lq]].map((p) => spin(p, turn));
-/** the turns (degrees) in which the triangle is drawn large on a 288 × 200 stage: legs flat / upright, or the hypotenuse flat */
-export function turnsFor(lp, lq) {
+/** the turns (degrees) in which the triangle is drawn large on a 288 × 200 stage: legs flat / upright, or the hypotenuse flat;
+    onlyFlat = only the last two (with the height to the hypotenuse: it stands upright and its number is clear of the legs) */
+export function turnsFor(lp, lq, onlyFlat = false) {
   const flat = -Math.atan2(lq, -lp) * DEG;                 // the hypotenuse at the bottom
-  const all = [0, 90, 180, 270, flat, flat + 180].map((turn) => {
+  const all = (onlyFlat ? [flat, flat + 180] : [0, 90, 180, 270, flat, flat + 180]).map((turn) => {
     const P = corners(lp, lq, turn), w = (i) => Math.max(...P.map((p) => p[i])) - Math.min(...P.map((p) => p[i]));
     return { turn, s: Math.min(228 / w(0), 140 / w(1)) };
   });

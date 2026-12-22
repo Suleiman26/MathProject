@@ -4,7 +4,7 @@ import { bag, deckOf, pick, shuffle } from '../../equations-advanced/more-kit.js
 import { SETS, TRIPLES, rightFig, side, sideId, turnsFor, CLEAR_TRIPLES } from './right.js';
 
 export const TEXT = {
-  title: 'איפה הזווית הישרה?', label1: '1. הקודקוד', label2: '2. ומהזווית אל היתר',
+  title: 'איפה הזווית הישרה?', label1: '1. הקודקוד', label2: '2. היתר',
   text: 'אלה שלוש הצלעות של משולש ישר זווית. האורכים בס"מ',
   ask1: 'באיזה קודקוד נמצאת הזווית הישרה?',
   lesson: 'היתר הוא הצלע הארוכה ביותר, והוא תמיד מול הזווית הישרה',

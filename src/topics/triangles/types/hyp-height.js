@@ -17,8 +17,8 @@ export const tenth = (v) => Math.round(v * 10) / 10;
 export function makeCard(r, kind, key) {
   const [R, p, q] = shuffle(r, pick(r, SETS).split('')), k = ri(r, 1, 10), legs = shuffle(r, [3 * k, 4 * k]), [a, b] = legs;
   const c = 5 * k, h = tenth(2.4 * k), S = 6 * k * k, askH = kind === 'h';
-  // the asked height is an `expr` (its one use here): a "?" / `ask` of the kit finds no place for a wide number such as 14.4 beside an upright line
-  const fig = rightFig({ r: R, p, q, legs, turn: pick(r, turnsFor(a, b)), altitude: true,
+  // the asked height is an `expr` (its one use here): an `ask` of the kit has no place for a wide number such as 14.4 beside an upright line
+  const fig = rightFig({ r: R, p, q, legs, turn: pick(r, turnsFor(a, b, true)), altitude: true,
     marks: { rp: { value: String(a) }, rq: askH ? { value: String(b) } : { ask: String(b) }, pq: { value: String(c) }, rh: askH ? { expr: String(h) } : { value: String(h) } } });
   const id = askH ? `s:${['_H', R].sort().join('')}` : `s:${[R, q].sort().join('')}`, x = askH ? 'h' : 'x', ans = askH ? h : b, base = askH ? c : a;
   const mS = (v) => {
