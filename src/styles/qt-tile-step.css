@@ -37,7 +37,8 @@
     html[data-page] #root .tls-lead { font-size: 1.5rem; }
   }
   @media (max-width: 345px) {
-    html[data-page] #root .tls-ways.is-4 .tls-way { font-size: .86rem; padding-inline: 0; }
+    html[data-page] #root .tls-way { font-size: .82rem; padding-inline: 0; }
+    html[data-page] #root .tls-ways { gap: 5px; }
     html[data-page] #root .tls-foot { padding-inline: 4px; font-size: .88rem; }
   }
   @keyframes tls-pop { 0% { transform: scale(.9); opacity: .3; } 60% { transform: scale(1.04); } }
