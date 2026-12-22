@@ -30,7 +30,7 @@ function Sticks({ order, h, label }) {
   );
 }
 const view = (it, st) => ({
-  title: TEXT.title, lesson: TEXT.lesson,
+  title: TEXT.title, lesson: TEXT.lesson[it.right],
   head: (
     <>
       <p className="srn-story pst-story"><Glued text={it.text} /></p>

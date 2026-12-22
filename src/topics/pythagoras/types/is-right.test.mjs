@@ -33,7 +33,7 @@ test('the drawing: exact, the angle written is the drawn one, everything in a cl
   }
 });
 test('every message is true for the number, and never names the answer', () => {
-  for (const t of [TEXT.lesson, TEXT.ask]) lint(t);
+  for (const t of [TEXT.lesson.yes, TEXT.lesson.no, TEXT.ask]) lint(t);
   for (const c of uniq) {
     lint(c.text); lint(c.why); const [a, b, m] = c.s;
     const vs = new Set([-4, 0, 1, a + b, 2 * a + 2 * b, (a + b) ** 2, a * a, b * b, m, 2 * m, a * a + m * m, b * b + m * m, c.S + c.C, c.S, c.C, a * b, 77.5]); for (let v = 1; v < 1800; v += 13) vs.add(v);
