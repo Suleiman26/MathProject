@@ -28,7 +28,7 @@ import { emptyPlace, rightPlace, samePlace, placeId, checkBoxes, checkOrder, mar
 
 const LAYOUT = { 2: 'cols', 3: 'rows', 4: 'grid' };
 const plain = (s) => String(s).replace(/\[\[|\]\]/g, '').replace(/-/g, '−').replace(/\^2/g, '²');
-const chars = (c) => (c.math ? c.math.replace(/\^/g, '').length : c.text.replace(/\[\[|\]\]/g, '').length);
+const chars = (c) => (c.math ? c.math.replace(/\^/g, '').length : typeof c.text === 'string' ? c.text.replace(/\[\[|\]\]/g, '').length : c.text.length);   // text can be drawn lines (ix-3-2-e)
 const SHORT = 13;                                 // up to this many characters: two cards in a tray row on a phone
 const HALF = 14;                                  // 'stack': the same, measured with the narrower side padding of its cards
 
@@ -43,7 +43,7 @@ function SortStep({ label, ask, hint, cards, boxes, why, pair, ends = [], ltr, l
     })
     : boxes.map((b) => ({ id: b.id, name: plain(b.title), title: b.art ? <span className="qso-art">{b.art}</span> : <Glued text={b.title} /> }))), []); // eslint-disable-line react-hooks/exhaustive-deps
   const drawn = useMemo(() => cards.map((c) => ({
-    id: c.id, label: c.say || plain(c.math || c.text), body: c.math ? (stack && drawnLen(c.math) > HALF ? <span className="qso-wide"><M s={c.math} /></span> : <M s={c.math} />) : <span className="qso-txt"><Glued text={c.text} /></span>,
+    id: c.id, label: c.say || plain(c.math || c.text), body: c.math ? (stack && drawnLen(c.math) > HALF ? <span className="qso-wide"><M s={c.math} /></span> : <M s={c.math} />) : <span className="qso-txt">{typeof c.text === 'string' ? <Glued text={c.text} /> : c.text}</span>,
   })), []); // eslint-disable-line react-hooks/exhaustive-deps
   const notes = useMemo(() => Object.fromEntries(cards.filter((c) => c.note).map((c) => [c.id, <Glued key={c.id} text={c.note} />])), []); // eslint-disable-line react-hooks/exhaustive-deps
 
