@@ -5,7 +5,7 @@
    Test: node --test src/topics/powers-roots/two-pans.test.mjs
 
    A card: 2–3 terms per pan (4–5 in all), shown exponents 2–9, at least one "÷", the missing term on either pan
-   (the first term, a "·" term or a "÷" term), answer 2–12, every running sum on both pans ≥ 1 (natural, like the
+   (the first term, a "·" term or a "÷" term), the divided powers last, answer 2–12, every running sum on both pans ≥ 1 (natural, like the
    unit's own xᵃ ÷ xᵇ with b < a), pan total ≤ 24, never the same expression on both pans. Exactly one pick balances (the balance is linear in it). */
 import { deckOf, num, pw, ri, signedSum } from './exp-balance-core.js';
 
@@ -30,7 +30,9 @@ export function exprOf(terms, v, q = -1, pick = null) {
 }
 
 function pan(r, n) {
-  return Array.from({ length: n }, (_, i) => ({ op: i === 0 ? null : (r() < 0.42 ? '÷' : '·'), e: ri(r, 2, 9) }));
+  // the divided powers come last: "x^6 ÷ x^4 · x^8" could be read as ÷ (x^4 · x^8)
+  return Array.from({ length: n }, (_, i) => ({ op: i === 0 ? null : (r() < 0.42 ? '÷' : '·'), e: ri(r, 2, 9) }))
+    .sort((a, b) => (a.op === '÷') - (b.op === '÷'));
 }
 const runningOk = (ps) => { let s = 0; for (const p of ps) { s += p; if (s < 1) return false; } return true; };
 
@@ -65,9 +67,10 @@ export function weigh(card, pick) {
   return { ps, L: total(ps[0]), R: total(ps[1]) };
 }
 
-const sums = (card, pick) => {
+/** the two pans' sums; the totals only in the closing line (in a wrong message they would leave one subtraction) */
+const sums = (card, pick, totals) => {
   const { ps, L, R } = weigh(card, pick);
-  return [`[[${signedSum(ps[0])} = ${num(L)}]]`, `[[${signedSum(ps[1])} = ${num(R)}]]`];
+  return [[ps[0], L], [ps[1], R]].map(([p, t]) => `[[${signedSum(p)}${totals ? ` = ${num(t)}` : ''}]]`);
 };
 
 /** a check with a pick: { ok, diff (left − right), msg } | { empty, note } (nothing picked: not a try) */
@@ -75,13 +78,13 @@ export function judge(card, pick) {
   if (pick === null) return { empty: true, note: TEXT.first };
   const { L, R } = weigh(card, pick);
   if (L === R) return { ok: true, diff: 0 };
-  const [l, r] = sums(card, pick);
-  return { ok: false, diff: L - R, msg: `עם [[${pick}]] המאזניים נוטים: בכף השמאלית ${l}, ובכף הימנית ${r}` };
+  const [l, r] = sums(card, pick, false);
+  return { ok: false, diff: L - R, msg: `עם [[${pick}]] המאזניים נוטים, כי המעריכים לא שווים: בכף השמאלית ${l}, ובכף הימנית ${r}` };
 }
 
 /** the closing line (after a win and after "הצגת התשובה") */
 export function lesson(card) {
-  const [l, r] = sums(card, card.ans);
+  const [l, r] = sums(card, card.ans, true);
   return `המעריך החסר הוא [[${card.ans}]], כי בכף השמאלית ${l} וגם בכף הימנית ${r}`;
 }
 

@@ -45,6 +45,7 @@ test('4000 cards: card shape, natural running sums, at least one ÷', () => {
     assert.ok(c.pans.some((p) => p.some((t) => t.op === '÷')));
     for (const p of c.pans) {
       assert.equal(p[0].op, null);
+      assert.ok(!/÷.*·/.test(exprOf(p, c.v)), `the divided powers come last: ${c.key}`);
       let s = 0;
       for (const x of parts(p)) { s += x; assert.ok(s >= 1, `running sum ${s} in ${c.key}`); }
     }
@@ -63,19 +64,21 @@ test('4000 cards: exactly one pick of 1–12 balances, it is the answer (read fr
   }
 });
 
-test('messages: the real sums on both pans, house rules, nothing raw', () => {
+test('messages: the real sums on both pans (totals only in the closing line), house rules, nothing raw', () => {
   for (const c of cards) {
     for (const p of PICKS) {
       const r = judge(c, p);
       if (r.ok) { assert.equal(p, c.ans); continue; }
       const { L, R } = weigh(c, p);
       house(r.msg);
-      const ms = sumsTrue(r.msg);
-      assert.equal(ms.length, 2);
-      assert.equal(Number(evaluate(ms[0].split('=')[1], {}).n), L);
-      assert.equal(Number(evaluate(ms[1].split('=')[1], {}).n), R);
+      assert.ok(!r.msg.includes('='), r.msg); // a total would leave one subtraction for the next try
+      const ms = [...r.msg.matchAll(/\[\[([^\]]+)\]\]/g)].map((m) => m[1]);
+      assert.equal(ms.length, 3);
+      assert.equal(Number(evaluate(ms[1], {}).n), L);
+      assert.equal(Number(evaluate(ms[2], {}).n), R);
+      assert.notEqual(L, R); // "not equal" is true
       assert.equal(r.diff, L - R);
-      assert.match(r.msg, new RegExp(`^עם \\[\\[${p}\\]\\] המאזניים נוטים: בכף השמאלית \\[\\[.+\\]\\], ובכף הימנית \\[\\[.+\\]\\]$`));
+      assert.match(r.msg, new RegExp(`^עם \\[\\[${p}\\]\\] המאזניים נוטים, כי המעריכים לא שווים: בכף השמאלית \\[\\[.+\\]\\], ובכף הימנית \\[\\[.+\\]\\]$`));
     }
     const a = lesson(c);
     house(a);

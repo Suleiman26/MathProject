@@ -10,8 +10,9 @@
     --peb-balloon: #fb7f96; --peb-balloon-2: #e5556f;
     --peb-ease: cubic-bezier(.3, 1.4, .45, 1);
   }
-  html[data-page="powers-roots"] #root .peb .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
-  html[data-page="powers-roots"] #root .peb .nw-m sup { font-size: .66em; line-height: 0; vertical-align: .78em; margin-inline-start: 1px; }
+  /* math reads left to right everywhere in both types: the drawing, the messages, the step text and the banner */
+  html[data-page="powers-roots"] #root :is(.peb, .ptp, .pwb) .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
+  html[data-page="powers-roots"] #root :is(.peb, .ptp, .pwb) .nw-m sup { font-size: .66em; line-height: 0; vertical-align: .78em; margin-inline-start: 1px; }
   html[data-page="powers-roots"] #root .peb :is(.nw-m, .nw-v) { color: inherit !important; }
   /* the missing exponent: a small dashed box, as in the chapter's typed types */
   html[data-page="powers-roots"] #root .peb sup .nw-slot { display: inline-block; box-sizing: border-box; width: 1.05em; height: 1.05em; margin: 0 .1em; vertical-align: -.1em; border: 1.5px dashed var(--a-500); border-radius: 4px; background: var(--surface); }
