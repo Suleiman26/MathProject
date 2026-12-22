@@ -32,7 +32,6 @@
   html[data-page="equations-advanced"] #root .eab.is-again .eab-len.is-low { position: absolute; left: calc(100% / var(--n) + 56px); top: 0; width: auto; height: 36px; justify-content: center; }
   html[data-page="equations-advanced"] #root .eab.is-again .eab-len.is-low > i { display: none; }
   html[data-page="equations-advanced"] #root .eab.is-again .eab-len.is-low > b::before { content: "= "; }
-  .srn:has(.eab) :is(.center, .srn-banner) { text-align: center; }   /* as in qt-sort.css: outside an engine chapter no rule for it */
   @keyframes eab-in { from { opacity: 0; transform: scale(.8); } }
   @keyframes eab-drop { from { opacity: 0; transform: translateY(-34px); } }
   @media (prefers-reduced-motion: reduce) { html[data-page="equations-advanced"] #root :is(.eab-face, .eab-sum, .eab-len > b) { animation: none; } }
