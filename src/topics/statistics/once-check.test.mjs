@@ -10,4 +10,5 @@ test('the same wrong answer is a note, another one a new try, the right one pass
   assert.ok(onceCheck(a, 's', [' 5.0 '], chk).note);
   assert.ok(onceCheck(a, 's', ['6'], chk).ok); assert.ok(onceCheck(a, 't', ['5'], chk).ok); assert.ok(onceCheck(b, 's', ['5'], chk).ok);
   for (let i = 0; i < 2; i++) { assert.deepEqual(onceCheck(a, 's', ['4'], chk).ok, [true]); assert.ok(onceCheck(a, 's', [''], chk).empty); }
+  for (const msgs of [undefined, []]) { const f = () => ({ ok: [false], msgs }), c = {}; onceCheck(c, 's', ['1'], f); assert.equal(onceCheck(c, 's', ['1'], f).note, SEEN); }
 });

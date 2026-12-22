@@ -64,5 +64,5 @@ export const solved2 = (it) => `כאשר [[k = ${it.B}]] או [[k = -${it.B}]] �
 export const ask3 = ({ ks }) => `כמה פתרונות יש כאשר [[k = ${num(ks[0])}]], וכמה כאשר [[k = ${num(ks[1])}]]?`;
 const WORD = { N: TEXT.none, T: TEXT.two };
 export const opts3 = ({ ks }) => COMBOS.map((key) => ({ key, text: ks.map((k, i) => `[[k = ${num(k)}]]: ${WORD[key[i]]}`).join('\n') }));
-export const why3 = (it) => `בין [[-${it.B}]] ל-[[${it.B}]] יוצא מתחת לשורש מספר שלילי, ולכן אין פתרון. מחוץ לתחום הזה יש שני פתרונות`;
+export const why3 = (it) => `בין [[-${it.B}]] ל-[[${it.B}]] יוצא מתחת לשורש מספר שלילי, ולכן אין פתרון. מחוץ לשני המספרים האלה יש שני פתרונות`;
 export const wrong3 = (it) => it.ks.map((k) => gives(it, k)).join('. ');

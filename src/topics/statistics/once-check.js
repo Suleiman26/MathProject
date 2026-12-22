@@ -13,7 +13,7 @@ export function onceCheck(it, step, vals, check) {
   if (!r.ok || r.ok.every(Boolean)) return r;
   if (!cards.has(it)) cards.set(it, new Set());
   const seen = cards.get(it), key = `${step}:${keyOf(vals)}`;
-  if (seen.has(key)) return { missing: [r.ok.indexOf(false)], note: `${SEEN}. ${r.msgs[0]}` };
+  if (seen.has(key)) return { missing: [r.ok.indexOf(false)], note: r.msgs && r.msgs[0] ? `${SEEN}. ${r.msgs[0]}` : SEEN };
   seen.add(key);
   return r;
 }
