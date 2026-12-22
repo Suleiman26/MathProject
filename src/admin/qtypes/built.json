@@ -4057,6 +4057,71 @@
       ],
       "level": "medium",
       "ref": "src/topics/inequalities/BuildSystem.jsx, build-system.js; src/components/line/"
+    },
+    {
+      "id": "ea-6-4-e",
+      "date": "2026-12-22",
+      "tab": "6 — הכל יחד › תרגול נוסף › משוואה ופתרונות",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-4-e",
+      "type": "משוואה והפתרונות שלה",
+      "desc": "משוואות שנראות דומות וארבע קופסאות של פתרונות: 4 וגם −4, רק 4, 0 וגם 4, אין פתרון. שמים כל משוואה אצל הפתרונות שלה (קופסה יכולה להישאר ריקה). הודעת הטעות מציבה מספר ומראה אם שני האגפים שווים.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/MatchRoots.jsx, match-roots.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "ea-5-1-e",
+      "date": "2026-12-22",
+      "tab": "5 — ריבועית עם מכנה › תרגול נוסף › לאיזו ריבועית?",
+      "href": "/topics/equations-advanced?ch=5%20%E2%80%94%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-5-1-e",
+      "type": "המשוואה והריבועית שלה",
+      "desc": "משוואות עם x במכנה, כולן עם אותם מספרים ורק הסימנים והסדר משתנים, וארבע משוואות ריבועיות. כופלים ב-x, מסדרים, ושמים כל משוואה אצל הריבועית שלה. אחרי הבדיקה רואים את השורה שאחרי הכפל.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/ToQuadratic.jsx, to-quadratic.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "ea-6-3-d",
+      "date": "2026-12-22",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › מי שווה למי?",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-3-d",
+      "type": "זוגות תואמים",
+      "desc": "ביטויים מפותחים שנבדלים רק בסימן או בסדר, וארבע מכפלות. שמים כל ביטוי אצל המכפלה ששווה לו: ריבועים והפרש ריבועים, טרינום, או גורם משותף. אחרי הבדיקה רואים את פתיחת הסוגריים.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SameExpr.jsx, same-expr.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "ea-2-3-f",
+      "date": "2026-12-22",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › מי שווה למי?",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-3-d",
+      "type": "פירוק ובן הזוג שלו",
+      "desc": "אותו סוג כמו \"זוגות תואמים\" (ea-6-3-d): הטרינומים והגורם המשותף הם שניים משלושת סוגי התרגילים בו.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SameExpr.jsx, same-expr.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "ea-5-3-f",
+      "date": "2026-12-22",
+      "tab": "5 — ריבועית עם מכנה › תרגול נוסף › מה המכנה המשותף?",
+      "href": "/topics/equations-advanced?ch=5%20%E2%80%94%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-5-3-f",
+      "type": "משוואה ומכנה משותף",
+      "desc": "משוואות עם שני שברים וארבעה מכנים משותפים. מפרקים כל מכנה לגורמים ושמים כל משוואה אצל המכנה המשותף הפשוט שלה. הודעת הטעות אומרת איזה גורם חסר או מיותר.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/WhichLcd.jsx, which-lcd.js, match-kit.js; src/components/sort/"
     }
   ]
 }
