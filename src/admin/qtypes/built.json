@@ -3611,6 +3611,20 @@
       ],
       "level": "medium",
       "ref": "src/topics/powers-roots/MakeExercise.jsx, make-exercise.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
+    },
+    {
+      "id": "ea-2-1-f",
+      "date": "2026-12-22",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › לפני הסוגריים › גורם אחרי גורם",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-2-1-f",
+      "type": "גורם אחרי גורם",
+      "desc": "ביטוי כמו 12x² + 18x ואריחים 2, 3, 4, 5, x. כל אריח שמחלק את שני האיברים יוצא מהסוגריים והסוגריים מתכווצים מיד, בכל סדר. מחליטים לבד מתי אין עוד גורם משותף, ואז כותבים את המספר שמחוץ לסוגריים.",
+      "answer": [
+        "tap-tiles",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/FactorByFactor.jsx, factor-by-factor.js, src/components/tiles/MoveStep.jsx, move-core.js"
     }
   ]
 }
