@@ -2,7 +2,8 @@
 /* "מאזניים של שני צדדים" (qtypes pr-3-4-e): a chip of tab "תרגול נוסף" in chapter "3. פרמטרי", group "ד. חילוק"
    (src/components/MoreTab.jsx via ./more.jsx Ch3More; link ?ch=3. פרמטרי&sub=תרגול נוסף&type=pr-3-4-e).
    An exponent balance (./ExpBalance.jsx, shared with pr-3-6-d): each pan an expression of the same base, iron
-   weights with their power; a divided power is a ghost lifted off its pan; one weight is a dashed "?".
+   weights with their power; a divided power is a ghost lifted off its pan; one weight is dashed, its exponent an empty
+   box (M draws "?" as .nw-slot, styled in the balance CSS).
    The student picks its exponent (tiles 1–12). The beam is LOCKED level while picking; "בדיקה" releases it and it
    tilts by the real difference, so the beam never gives the answer away; a new pick locks it again.
    Frame, banner, double taps: ../statistics/more-run.jsx (StepRun); check / show / messages: the shared FigStep
@@ -37,7 +38,7 @@ function Stage({ it, value: pick, bad, locked }) {
     const isQ = s === it.side && i === it.q;
     return (
       <Weight key={isQ ? `q${pick}` : i} out={t.op === '÷'} q={isQ} picked={isQ && pick !== null}>
-        <M s={isQ ? (pick === null ? '?' : pw(it.v, pick)) : pw(it.v, t.e)} />
+        <M s={isQ ? (pick === null ? `${it.v}^{?}` : pw(it.v, pick)) : pw(it.v, t.e)} />
       </Weight>
     );
   });

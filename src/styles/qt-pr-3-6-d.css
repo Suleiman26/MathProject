@@ -1,6 +1,6 @@
 /* "משקולות ובלונים" (qtypes pr-3-6-d): src/topics/powers-roots/WeightsBalloons.jsx. Prefix pwb-. Powers-roots page only.
    The balance is the shared tool (qt-pr-balance.css, peb-); the frame is StepRun's (srn-) and the step is FigStep's (gk-). Here: the key (weight = x, balloon = x⁻¹), the running-total pill under each pan
-   and the two counters (− n +, 44px taps) side by side even at 320px. */
+   and the two counters (− n +, 44px taps) side by side, one per line on a phone. */
 @layer page {
   html[data-page="powers-roots"] #root .pwb-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 4px; }
   html[data-page="powers-roots"] #root .pwb-kchip {
@@ -36,9 +36,22 @@
   html[data-page="powers-roots"] #root .pwb-pm:focus-visible { outline: 2px solid var(--a-500); outline-offset: 2px; }
   html[data-page="powers-roots"] #root .pwb-pm:disabled { opacity: .35; cursor: default; }
   html[data-page="powers-roots"] #root .pwb-n { min-width: 1.8em; text-align: center; font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
-  @media (max-width: 360px) {
-    html[data-page="powers-roots"] #root .pwb-row { gap: 2px; }
-    html[data-page="powers-roots"] #root .pwb-n { min-width: 1.5em; }
+  /* phone: one counter per line (name, then − n +), so the 44px buttons stay inside their box */
+  @media (max-width: 519.98px) {
+    html[data-page="powers-roots"] #root .pwb-ctl { grid-template-columns: 1fr; margin-top: 10px; }
+    html[data-page="powers-roots"] #root .pwb-grp { flex-direction: row; justify-content: space-between; padding: 5px 14px; }
+    html[data-page="powers-roots"] #root .pwb-row { gap: 8px; }
+  }
+  /* phone: the word above the sum, so "−5 − 10 = −15" stays inside its half */
+  @media (max-width: 479.98px) {
+    html[data-page="powers-roots"] #root .pwb-sum { flex-direction: column; align-items: center; gap: 0; padding: 2px 10px 3px; border-radius: 12px; line-height: 1.35; }
+    html[data-page="powers-roots"] #root .pwb-sum-l { font-size: .72rem; }
+  }
+  @media (max-width: 359.98px) {
+    html[data-page="powers-roots"] #root .pwb-grp { padding: 5px 6px; }
+    html[data-page="powers-roots"] #root .pwb-gname { font-size: .88rem; gap: 4px; }
+    html[data-page="powers-roots"] #root .pwb-row { gap: 0; }
+    html[data-page="powers-roots"] #root .pwb-n { min-width: 1.45em; }
   }
   @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .pwb-pm { transition: none; } }
 }

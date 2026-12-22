@@ -1,8 +1,8 @@
 /* The exponent balance (qtypes pr-3-4-e, pr-3-6-d): src/topics/powers-roots/ExpBalance.jsx. Prefix peb-.
    Powers-roots page only. A post on a foot, a beam on a pivot with a needle over a small dial, two pans on strings.
    The beam angle comes in --peb-deg; each pan moves by --peb-dy (a share of the half-beam = 30cqw).
-   Iron weights carry their power; a divided one is a dashed ghost lifted off the pan; the missing one is a dashed
-   accent "?"; unit weights (= x) lie on the dish and balloons (= x⁻¹) float above it on strings. */
+   Iron weights carry their power; a divided one is a dashed ghost lifted off the pan; the missing one is dashed in
+   the accent colour with an empty exponent box; unit weights (= x) lie on the dish and balloons (= x⁻¹) float above it on strings. */
 @layer page {
   html[data-page="powers-roots"] #root :is(.peb, .pwb-key, .pwb-ctl) {
     --peb-iron-1: #6b768a; --peb-iron-2: #3d4657; --peb-iron-3: #262d39;
@@ -13,6 +13,8 @@
   html[data-page="powers-roots"] #root .peb .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
   html[data-page="powers-roots"] #root .peb .nw-m sup { font-size: .66em; line-height: 0; vertical-align: .78em; margin-inline-start: 1px; }
   html[data-page="powers-roots"] #root .peb :is(.nw-m, .nw-v) { color: inherit !important; }
+  /* the missing exponent: a small dashed box, as in the chapter's typed types */
+  html[data-page="powers-roots"] #root .peb sup .nw-slot { display: inline-block; box-sizing: border-box; width: 1.05em; height: 1.05em; margin: 0 .1em; vertical-align: -.1em; border: 1.5px dashed var(--a-500); border-radius: 4px; background: var(--surface); }
 
   html[data-page="powers-roots"] #root .peb-scale {
     position: relative; height: 232px; max-width: 520px; margin: 4px auto 0; container-type: inline-size;
@@ -107,7 +109,7 @@
     position: absolute; top: -9px; left: -8px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
     font-size: .8rem; font-weight: 800; line-height: 1; color: var(--ink-2); background: var(--surface); box-shadow: 0 0 0 1px var(--line-strong);
   }
-  /* the missing weight: a dashed accent "?" until a number is picked */
+  /* the missing weight: dashed accent until an exponent is picked */
   html[data-page="powers-roots"] #root .peb-wt.is-q { color: var(--a-800); background: var(--a-50); border: 2px dashed var(--a-500); box-shadow: none; }
   html[data-page="powers-roots"] #root .peb-wt.is-q::before { background: var(--a-50); border: 2px dashed var(--a-500); border-bottom: 0; box-shadow: none; top: -8px; }
   html[data-page="powers-roots"] #root .peb-wt.is-q.is-pick {
@@ -116,7 +118,9 @@
     animation: peb-pop 300ms cubic-bezier(.34, 1.56, .64, 1) both;
   }
   html[data-page="powers-roots"] #root .peb-wt.is-q.is-pick::before { border: 0; background: var(--a-600); top: -6px; }
-  html[data-page="powers-roots"] #root .peb-wt.is-q.is-out.is-pick { margin-bottom: 14px; }
+  /* a picked divisor is still taken off the pan: it stays a dashed ghost, in the accent colour */
+  html[data-page="powers-roots"] #root .peb-wt.is-q.is-out.is-pick { margin-bottom: 14px; color: var(--a-800); background: color-mix(in srgb, var(--a-100) 70%, transparent); border: 2px dashed var(--a-600); box-shadow: none; }
+  html[data-page="powers-roots"] #root .peb-wt.is-q.is-out.is-pick::before { background: var(--a-50); border: 2px dashed var(--a-600); border-bottom: 0; top: -8px; }
 
   /* unit weights (= x) on the dish, balloons (= x⁻¹) above it */
   html[data-page="powers-roots"] #root .peb-sink,
