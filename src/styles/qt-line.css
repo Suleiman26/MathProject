@@ -74,5 +74,36 @@
   .qln-pic-ax { stroke: var(--ink-3); stroke-width: 1.2; }
   .qln-pic-on { stroke: var(--qln-c); stroke-width: 3.4; }
   .qln-pic circle { fill: #fff; stroke: var(--ink-2); stroke-width: 1.4; }
+  /* batch 2: signs above the parts, a flag, two rows, the numbers tried on a hidden range */
+  .qln-sg rect { fill: color-mix(in srgb, var(--qln-c) 12%, #fff); }
+  .qln-sg.is-open rect { fill: #f1f5f9; }
+  .qln-svg .qln-sg text { font-size: 22px; font-weight: 800; fill: var(--ink); }
+  .qln-svg .qln-sg.is-open text { font-size: 15px; fill: #64748b; }
+  .qln-box:not(.is-locked) .qln-sg { cursor: pointer; }
+  .qln-part.is-sign { min-height: 52px; }
+  .qln-part.is-sign b { font-size: 1.5rem; line-height: 1; color: var(--ink); }
+  .qln-part.is-sign:not(.is-on) b { font-size: 1.15rem; color: var(--ink-2); }
+  .qln-part.is-sign.is-on { color: var(--ink); }
+  .qln-flag line { stroke: var(--qln-c); stroke-width: 2.6; stroke-linecap: round; }
+  .qln-flag :is(polygon, circle) { fill: var(--qln-c); }
+  .qln-lane-ax { stroke: var(--line-strong); stroke-width: 1.5; }
+  .qln-lane { display: grid; grid-template-columns: 20px 44px 44px 1fr 1fr; align-items: center; gap: 6px; min-height: 44px; max-width: 340px; width: 100%; margin: 0 auto; }
+  .qln-lane-n { text-align: center; font-size: 1.1rem; font-weight: 800; color: var(--qln-c); }
+  .qln-lane-tap { grid-column: 2 / -1; text-align: center; font-size: .95rem; font-weight: 500; color: var(--ink-2); }
+  .qln-mid line { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 4 3; }
+  .qln-mid rect { fill: var(--ink-2); }
+  .qln-svg .qln-mid text { font-size: 13px; font-weight: 800; fill: var(--ink-2); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  .qln-svg .qln-mid text.is-m { font-size: 14px; fill: var(--ink); }
+  .qln-try line { stroke: #94a3b8; stroke-width: 3; stroke-linecap: round; }
+  .qln-try line.is-in { stroke: var(--qln-c); stroke-width: 4; }
+  .qln-svg .qln-try text { font-size: 13px; font-weight: 800; fill: #475569; direction: rtl; }
+  .qln-svg .qln-try text.is-in { fill: var(--qln-c); }
+  .qln-probe { display: grid; gap: 6px; justify-items: center; margin: 0 0 12px; }
+  .qln-probe .qln-box { margin-bottom: 0; }
+  .qln-probe-row { display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .qln-try-go { min-height: 44px; margin: 0; padding: 8px 16px; border: 1.5px solid var(--qln-c); border-radius: 12px; background: var(--surface); color: var(--qln-c); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .qln-try-go:disabled { opacity: .45; cursor: default; }
+  .qln-try-go:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+  .qln-try-n { margin: 0; font-size: .92rem; font-weight: 500; line-height: 1.4; color: var(--ink-2); }
   @media (prefers-reduced-motion: reduce) { :is(.qln-dot, .qln-x, .qln-b, .qln-part) { transition: none; } }
 }
