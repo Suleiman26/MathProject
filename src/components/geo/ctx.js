@@ -3,12 +3,16 @@
    Every part, on a real figure: /dev/geoctx (samples: ./ctx-samples.js).
 
      const under = ctx(wall(['C', 'A'], { window: true }), ladder(['B', 'A']));      // once per card (a new function = a new layout)
-     <GeoFig fig={fig} h={240} under={under} />      <CtxLegend chips={under.chips} />
+     const { fig, h } = fit(figure, under);
+     <GeoFig fig={fig} h={h} under={under} />      <CtxLegend chips={under.chips} />
 
    Rules: at most TWO parts; only what the story names; never tappable, never a state, never a number; on the OUTER side of the
    figure (inside: only tile, frame, tufts, path). Every part is an obstacle of the text placer. Under a story there is no body
    fill. Do not draw dashed extensions too.
-   Height and place: const { fig, h } = fit(figure, under) picks the height (136 … 288) and centres the picture with its context.
+   ONE DOOR for the height: a figure with `under` ALWAYS takes fig and h from fit(): const { fig, h, ok } = fit(figure, under). It picks
+   136 … 288 and centres the picture with its context; the type's test asserts ok. h="snug" / "auto" are for figures without a story.
+   More than one step or a long story: fit(figure, under, { max: 240 }) (or 200) and look at it on a phone with the keypad open.
+   Only a figure that MOVES has its own fixed frame + pad + h instead (py-1-1-f), so that nothing rescales.
    Lengths of DIAGONALS (kite, rhombus, screen, park): never as a plain side text, it lands on the crossing or by a side. Use
    diagText(fig, ['A', 'C'], '90', { at: [0.6, 0.95] }): the number stands by its own diagonal, away from the crossing and the sides;
    test it with diagIssues(layout). If it cannot stand clear, the length goes into the text under the drawing.
@@ -53,7 +57,9 @@ const middle = (L) => { const c = L.polys.length ? L.polys.flatMap((g) => g.pts)
 function sideOf(L, [na, nb]) {
   const a = L.pts[na], b = L.pts[nb], d = unit(sub(b, a));
   let n = [-d[1], d[0]];
-  if (dot(n, sub(middle(L), a)) > 0) n = mul(n, -1);
+  // outside = not in the polygon that has this side (a room with a missing corner: its middle may lie on the other side)
+  const m = mul(add(a, b), 0.5), at = (k) => add(m, mul(n, k)), host = L.polys.map((g) => g.pts).find((q) => inside(at(2), q) !== inside(at(-2), q));
+  if (host ? inside(at(2), host) : dot(n, sub(middle(L), a)) > 0) n = mul(n, -1);
   return { a, b, d, n, len: dist(a, b) };
 }
 /* a ground line from p along d with its ticks below; it stops at the edge of the view */
@@ -193,13 +199,14 @@ export const kiteTail = (name, opt = {}) => part('tail', opt, (L) => {
   ];
 });
 
+/* a crown of three round bumps on a short trunk */
 export const trees = (names, corners, opt = {}) => part('tree', opt, (L) => {
-  const c = mul(names.map((n) => L.pts[n]).reduce(add, [0, 0]), 1 / names.length), R = 7;
+  const c = mul(names.map((n) => L.pts[n]).reduce(add, [0, 0]), 1 / names.length);
   return corners.map((k, i) => {
     const p = L.pts[k], sx = Math.sign(p[0] - c[0]) || 1, sy = Math.sign(p[1] - c[1]) || 1;
-    const m = [p[0] + sx * 15, p[1] + (sy < 0 ? 2 : -4)], b = m[1] + R;                 // beside the corner, its trunk down
-    return { id: `tree${i}`, d: `M${P([m[0] - R, m[1]])}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0M${P([m[0], m[1] - 1])}L${P([m[0], b + 6])}M${P([m[0], m[1] + 4])}l3.2 -3.2`, cls: 'gcx-line',
-      segs: [[[m[0] - R, m[1]], [m[0] + R, m[1]]], [[m[0], m[1] - R], [m[0], b + 6]], [[m[0] - 5, m[1] - 5], [m[0] + 5, m[1] - 5]], [[m[0] - 5, m[1] + 5], [m[0] + 5, m[1] + 5]]] };
+    const x = p[0] + sx * 17, y = p[1] + (sy < 0 ? 5 : -3);                             // beside the corner; (x, y) = where the trunk meets the crown
+    return { id: `tree${i}`, d: `M${P([x - 5, y])}a5 5 0 0 1 -1.5 -9.6a6.8 6.8 0 0 1 13 0a5 5 0 0 1 -1.500 9.6zM${P([x, y])}v9`.replace('-1.500', '-1.5'), cls: 'gcx-line',
+      segs: [[[x - 10, y - 5], [x + 10, y - 5]], [[x, y - 15], [x, y + 9]], [[x - 6, y - 11], [x + 6, y - 11]], [[x - 7, y], [x + 7, y]]] };
   });
 });
 
@@ -265,13 +272,14 @@ export function diagIssues(L) {
   const out = [], gap = (t, g) => { let m = Infinity; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) m = Math.min(m, distPointSeg([t.x + (x * t.w) / 2, t.y + (y * t.h) / 2], g.a, g.b)); return m; };
   for (const t of L.texts) {
     if (!/^s:_/.test(t.for)) continue;
-    const names = t.for.slice(3, -1).split('_')[0].slice(0, -1), own = L.lines.find((g) => g.n.join('') === names || [...g.n].reverse().join('') === names);
-    const mine = own ? gap(t, own) : Infinity;
-    for (const g of L.lines) if (g !== own) { const d = gap(t, g); if (d < 7 || d < mine + 1) out.push(`"${t.text}" of ${names} stands near ${g.id} (${r1(d)})`); }
+    const names = t.for.slice(3, -1).split('_')[0].slice(0, -1), A = L.pts[names[0]], B = L.pts[names[1]];
+    // its own line may be drawn in two halves through the crossing point
+    const own = L.lines.filter((g) => distPointSeg(g.a, A, B) < 0.6 && distPointSeg(g.b, A, B) < 0.6), mine = Math.min(Infinity, ...own.map((g) => gap(t, g)));
+    for (const g of L.lines) if (!own.includes(g)) { const d = gap(t, g); if (d < 7 || d < mine + 1) out.push(`"${t.text}" of ${names} stands near ${g.id} (${r1(d)})`); }
   }
   return out;
 }
-/** The stage that fits a story figure: { fig, h } with h = the lowest of 136 / 168 / 200 / 240 / 288 that draws it (almost) as big, and the
+/** The stage that fits a story figure: { fig, h, ok } (ok = every text and part is clear: assert it in the type's test) with h = the lowest of 136 / 168 / 200 / 240 / 288 that draws it (almost) as big, and the
     picture centred WITH its context and numbers. max = 240 where the card is long. Not for a live figure (that one needs its own fixed frame + pad). */
 export function fit(fig, under, { max = 288 } = {}) {
   const raw = Object.values(fig.points);
@@ -291,8 +299,7 @@ export function fit(fig, under, { max = 288 } = {}) {
   const hs = [...new Set([...SNUG_H, ...STAGE_H])].filter((H) => H <= max), big = centred(hs[hs.length - 1]);
   let out = big;
   for (const H of hs.slice(0, -1)) { if (layout(fig, { H, under }).s < 0.9 * big.s) continue; const c = centred(H); if (c.ok && c.s >= 0.97 * big.s) { out = c; break; } }
-  const { fig: f, h } = out;
-  return { fig: f, h };
+  return { fig: out.fig, h: out.h, ok: out.ok };
 }
 
 /** what is wrong with a story layer (tests, [] = fine): outside the view, or inside the figure though it is an outer part */

@@ -40,7 +40,7 @@ test('no number stands on the bricks', () => {
 });
 test('fit: the picture with its context stands in the middle, on the lowest stage that draws it as big; texts still clear', () => {
   for (const s of SAMPLES) for (let k = 1; k <= 60; k++) {
-    const m = s.make(rng(k * 31)), { fig, h } = K.fit(m.fig, m.under), L = layout(fig, { H: h, under: m.under });
+    const m = s.make(rng(k * 31)), { fig, h, ok } = K.fit(m.fig, m.under); assert.ok(ok, `${s.id} ${k}`); const L = layout(fig, { H: h, under: m.under });
     assert.deepEqual(textErrors(L), [], `${s.id} ${k}`); assert.deepEqual(K.ctxIssues(L, m.under), [], `${s.id} ${k}`);
     const xs = [...L.lines.flatMap((g) => [g.a[0], g.b[0]]), ...L.under.flatMap((u) => u.segs.flat().map((p) => p[0])), ...L.texts.flatMap((t) => [t.x - t.w / 2, t.x + t.w / 2])];
     assert.ok(Math.abs(Math.min(...xs) + Math.max(...xs) - L.W) < 14, `${s.id} ${k}: off centre`);
@@ -48,6 +48,20 @@ test('fit: the picture with its context stands in the middle, on the lowest stag
 });
 test('the length of a diagonal is never near a side or the other diagonal', () => {
   for (const id of ['window', 'kite', 'park']) { const s = SAMPLES.find((x) => x.id === id); for (let k = 1; k <= 300; k++) { const m = s.make(rng(k)), { fig, h } = K.fit(m.fig, m.under); assert.deepEqual(K.diagIssues(layout(fig, { H: h, under: m.under })), [], `${id} ${k}`); } }
+});
+test('outside is outside, also on a room with a deep notch', () => {
+  for (const [w, h, a, b] of [[9, 6, 3, 2], [9, 6, 6, 5], [8, 8, 5, 6], [6, 9, 5, 4], [10, 5, 8, 4]]) for (const flip of [1, -1]) {
+    const pts = [[0, 0], [w, 0], [w, h - b], [w - a, h - b], [w - a, h], [0, h]], n = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const fig = { points: Object.fromEntries(n.map((k, i) => [k, [flip * pts[i][0], pts[i][1]]])), hide: n, polys: [{ id: 'r', pts: n }] };
+    n.forEach((k, i) => { const under = K.ctx(K.block([k, n[(i + 1) % 6]], { w: 8 })), L = layout(fig, { H: 240, under }); assert.deepEqual(K.ctxIssues(L, under).filter((x) => /inside/.test(x)), [], `${w} ${h} ${a} ${b} ${k}`); });
+  }
+});
+test('a diagonal drawn in two halves through the crossing is still its own line', () => {
+  const half = (a, b) => ({ a, b, kind: 'helper' });
+  const kite = { points: { A: [0, 4], B: [6, 0], C: [0, -9], D: [-6, 0], M: [0, 0] }, hide: ['A', 'B', 'C', 'D', 'M'], polys: [{ id: 'k', pts: ['A', 'B', 'C', 'D'] }], segs: [half('A', 'M'), half('M', 'C'), half('B', 'M'), half('M', 'D')], angles: [{ v: 'M', a: 'A', b: 'B', right: true }] };
+  const f = K.diagText(K.diagText(kite, ['A', 'C'], 130, { at: [0.31, 0.64] }), ['D', 'B'], 120, { at: [0.5, 0.95], side: 'in' });
+  assert.deepEqual(K.diagIssues(layout(f, { H: 240 })), []);
+  assert.ok(K.diagIssues(layout({ ...f, sides: [...f.sides.slice(1), { a: 'A', b: 'B', value: '9' }] }, { H: 240 })).length === 0);
 });
 test('at most two parts; legend chips; the same picture every time', () => {
   assert.throws(() => K.ctx(K.wall(['C', 'A']), K.ladder(['B', 'A']), K.ground(['B', 'C'])));

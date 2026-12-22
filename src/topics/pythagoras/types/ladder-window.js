@@ -8,7 +8,7 @@ import { ctx, wall, ladder, fit } from '../../../components/geo/ctx.js';
 
 export const TEXT = {
   title: 'הסולם והחלון', label: { foot: 'כמה רחוק מהקיר?', height: 'לאיזה גובה?' }, row: { foot: 'המרחק', height: 'הגובה' },
-  lesson: 'הסולם הוא היתר, והקיר והרצפה הם הניצבים. ניצב מוצאים בחיסור: ריבוע היתר פחות ריבוע הניצב הידוע, ואז מוציאים שורש',
+  lesson: 'הסולם הוא היתר, והקיר והקרקע הם הניצבים. ניצב מוצאים בחיסור: ריבוע היתר פחות ריבוע הניצב הידוע, ואז מוציאים שורש',
 };
 /** [foot, height, ladder] in metres; the foot is always the short side (a ladder stands steep) */
 export const TRIPLES = [[1.5, 2, 2.5], [3, 4, 5], [2.5, 6, 6.5], [4.5, 6, 7.5], [4, 7.5, 8.5], [6, 8, 10], [7.5, 10, 12.5], [3.5, 12, 12.5], [5, 12, 13], [9, 12, 15]];
@@ -41,11 +41,11 @@ export function makeCard(r, kind, key) {
   const [w, h, L] = pick(r, TRIPLES), flip = r() < 0.5, isFoot = kind === 'foot';
   const answer = isFoot ? w : h, given = isFoot ? h : w;
   const fig = ladderFig({ x: w, L, h: isFoot ? h : null, flip, foot: { value: String(w) }, side: { value: String(h) }, len: { value: String(L) } });
-  const under = scene(fig, isFoot ? h : null);
+  const under = scene(fig, isFoot ? h : null), free = isFoot ? null : fit({ ...fig, frame: undefined }, under, { max: 240 });
   return {
     key, kind, w, h, L, flip, answer, given, under,
     // the ladder without a window never moves: no fixed frame, drawn as large as the stage allows, in the middle
-    ...(isFoot ? { fig, pad: PAD } : { fig: fit({ ...fig, frame: undefined }, under, { max: 240 }).fig, pad: undefined }), asked: isFoot ? 's:BC' : 's:CW', sig: `${kind}${L}-${w}`,
+    ...(isFoot ? { fig, pad: PAD, stage: 240, ok: true } : { fig: free.fig, pad: undefined, stage: free.h, ok: free.ok }), asked: isFoot ? 's:BC' : 's:CW', sig: `${kind}${L}-${w}`,
     text: isFoot
       ? `סולם באורך [[${L}]] מטר צריך להגיע בדיוק לחלון שבגובה [[${h}]] מטר. באיזה מרחק מהקיר מעמידים את רגלי הסולם?`
       : `סולם באורך [[${L}]] מטר נשען על קיר, ורגלי הסולם במרחק [[${w}]] מטר מהקיר. לאיזה גובה על הקיר מגיע הסולם?`,
@@ -74,7 +74,7 @@ export function wrongMsg(it, v) {
   if (v >= L) return `הסולם נשען באלכסון, ולכן הוא מגיע לגובה קטן מהאורך שלו, [[${L}]] מטר`;
   const need = Math.sqrt(v * v + w * w);
   if (same(D2(need), L)) return 'כמעט: בדקו שוב את החישוב';
-  return `כדי להגיע לגובה [[${th(v)}]] מטר צריך סולם באורך ${about(need)}, והסולם באורך [[${L}]] מטר`;
+  return `כדי להגיע לגובה [[${th(v)}]] מטר צריך סולם באורך ${about(need)}, אבל הסולם הזה באורך [[${L}]] מטר`;
 }
 export const check = (it, vals) => onceCheck(it, it.kind, vals, (x) => checkBoxes([it.answer], x, (i, v) => wrongMsg(it, v), [TEXT.row[it.kind]]));
 /** what the drawing shows after a wrong distance: the same ladder, its feet where the student put them */

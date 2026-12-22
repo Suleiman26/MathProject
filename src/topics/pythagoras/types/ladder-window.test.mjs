@@ -9,7 +9,7 @@ import { makeDeck, makeCard, check, wrongMsg, canStand, standing, KINDS, TRIPLES
 
 const cards = []; { const d = makeDeck(seeded(4)); for (let i = 0; i < 4000; i++) cards.push(d()); }
 const uniq = [...new Map(cards.map((c) => [`${c.sig}${c.flip}`, c])).values()];
-const lay = (g) => layout(g.fig, { H: 240, pad: 'pad' in g ? g.pad : PAD, under: g.under });
+const lay = (g) => layout(g.fig, { H: g.stage || 240, pad: 'pad' in g ? g.pad : PAD, under: g.under });
 
 test('the truth from the text alone, and from the drawing', () => {
   for (const c of cards) {
@@ -27,7 +27,7 @@ test('20 different exercises, both kinds equally, all dealt', () => {
 });
 test('every drawing: honest, in the view, no text on a line; the badge has a place', () => {
   for (const c of uniq) {
-    const L = lay(c); assert.deepEqual(textErrors(L), [], c.sig); assert.deepEqual(ctxIssues(L, c.under), [], c.sig);
+    const L = lay(c); assert.ok(c.ok, c.sig); assert.deepEqual(textErrors(L), [], c.sig); assert.deepEqual(ctxIssues(L, c.under), [], c.sig);
     assert.deepEqual(honestyIssues(c.fig, { shown: ['BC', 'CW', 'BW'] }), [], c.sig); assert.deepEqual(badgeErrors(L, badgeSpot(L, c.asked)), [], c.sig);
   }
 });

@@ -8,11 +8,13 @@ import { ctx, trees, path, fit, diagText, diagId, diagIssues } from '../../../co
 
 export const TEXT = {
   title: 'קיצור דרך בפארק', labels: ['1. הדרך מסביב', '2. הדרך בשביל', '3. כמה חוסכים?'], rows: ['לאורך הצלעות', 'באלכסון', 'חוסכים'],
-  lesson: 'האלכסון של מלבן הוא היתר במשולש ישר זווית, והוא תמיד קצר מסכום שתי הצלעות', chip: 'שביל',
+  // \u2060: his hyphen, and the word never breaks there
+  lesson: 'האלכסון של מלבן הוא היתר במשולש ישר-\u2060זווית, והוא תמיד קצר מסכום שתי הצלעות', chip: 'שביל',
 };
 export const TRIPLES = [[45, 60, 75], [40, 75, 85], [60, 80, 100], [75, 100, 125], [50, 120, 130], [100, 105, 145], [90, 120, 150], [80, 150, 170],
-  [75, 180, 195], [120, 160, 200], [70, 240, 250], [150, 200, 250], [120, 225, 255], [100, 240, 260], [200, 210, 290]];
-export const KINDS = TRIPLES.flatMap((t, i) => [`${i}l`, `${i}s`]);        // lying / standing; the bag deals all 30 before one comes again
+  [75, 180, 195], [120, 160, 200], [70, 240, 250], [150, 200, 250], [120, 225, 255], [100, 240, 260], [200, 210, 290],
+  [105, 140, 175], [135, 180, 225], [180, 240, 300], [60, 175, 185], [140, 225, 265]];
+export const KINDS = TRIPLES.map((t, i) => String(i));       // the bag deals all of them before one comes again
 
 /* the path's length stands by the path and away from the sides: in the middle of a flat park "250" read as the length of the lower
    side. The first clear place along the path; a flat park also gets a lower stage. `light` puts a "?" there until it is found */
@@ -23,27 +25,29 @@ function fitted(kind, fig, diag, under) {
   if (FITS.has(kind)) return FITS.get(kind);
   let out = null;
   for (const t of PLACES) {
-    const f = fit(diagText(fig, ['A', 'C'], diag, { at: [t - 0.1, t + 0.1] }), under), L = layout(f.fig, { H: f.h, under });
+    const f = fit(diagText(fig, ['A', 'C'], diag, { at: [t - 0.1, t + 0.1] }), under, { max: 200 }), L = layout(f.fig, { H: f.h, under });
     if (!out) out = f;
-    if (!L.errors.length && !diagIssues(L).length) { out = f; break; }
+    if (f.ok && !diagIssues(L).length) { out = f; break; }
   }
-  const res = { fig: out.fig, stage: out.h };
+  const res = { fig: out.fig, stage: out.h, ok: out.ok };
   FITS.set(kind, res);
   return res;
 }
 
+/* the long side always lies: drawing, box and message then share a phone's screen with the keypad (a standing park was cut off).
+   flip: the path climbs to the left instead of to the right, and the text names the short side first */
 export function makeCard(r, kind, key) {
-  const [s, l, diag] = TRIPLES[parseInt(kind, 10)], lying = kind.endsWith('l'), w = lying ? l : s, h = lying ? s : l;
-  const around = w + h, save = around - diag;
+  const [h, w, diag] = TRIPLES[Number(kind)], flip = r() < 0.5, k = flip ? -1 : 1, around = w + h, save = around - diag;
+  const said = flip ? [h, w] : [w, h];
   const fig = {
-    points: { A: [0, 0], B: [w, 0], C: [w, h], D: [0, h] }, hide: ['B', 'D'], polys: [{ id: 'park', pts: ['A', 'B', 'C', 'D'] }],
-    segs: [{ a: 'A', b: 'C', kind: 'helper' }], angles: ['A', 'B', 'C', 'D'].map((v, i, n) => ({ v, a: n[(i + 3) % 4], b: n[(i + 1) % 4], right: true })).filter((a) => 'BD'.includes(a.v)),
+    points: { A: [0, 0], B: [k * w, 0], C: [k * w, h], D: [0, h] }, hide: ['B', 'D'], polys: [{ id: 'park', pts: ['A', 'B', 'C', 'D'] }],
+    segs: [{ a: 'A', b: 'C', kind: 'helper' }], angles: [{ v: 'B', a: 'A', b: 'C', right: true }, { v: 'D', a: 'C', b: 'A', right: true }],
     sides: [{ a: 'A', b: 'B', value: String(w) }, { a: 'B', b: 'C', value: String(h) }],
   };
   const under = ctx(trees(['A', 'B', 'C', 'D'], ['B', 'D']), path(['A', 'C'], { word: TEXT.chip }));
   return {
-    key, kind, w, h, diag, around, save, under, ...fitted(kind, fig, diag, under), answers: [around, diag, save], sig: kind,
-    text: `פארק בצורת מלבן: צלע אחת [[${w}]] מטר, והצלע השנייה [[${h}]] מטר. הולכים מהפינה [[A]] לפינה שמולה, [[C]], לאורך שתי צלעות או ישר בשביל`,
+    key, kind, flip, w, h, diag, around, save, under, ...fitted(`${kind}${flip}`, fig, diag, under), answers: [around, diag, save], sig: kind,
+    text: `פארק בצורת מלבן: צלע אחת [[${said[0]}]] מטר, והצלע השנייה [[${said[1]}]] מטר. הולכים מהפינה [[A]] לפינה שמולה, [[C]], לאורך שתי צלעות או ישר בשביל`,
     figLabel: `פארק מלבני, הצלעות ${w} ו-${h}, שביל באלכסון מ-A ל-C`,
     solved: [[`${w} + ${h} = ${around}`], [`${w}^2 + ${h}^2 = ${diag * diag}`, `√${diag * diag} = ${diag}`], [`${around} - ${diag} = ${save}`]],
   };
@@ -61,7 +65,7 @@ export function wrongMsg(it, k, v) {
   }
   if (k === 1) {
     if (same(v, around)) return 'באלכסון לא הולכים לאורך הצלעות';
-    if (same(v, diag * diag)) return 'זה ריבוע הדרך. צריך עוד להוציא שורש';
+    if (same(v, diag * diag)) return 'זה ריבוע האלכסון. צריך עוד להוציא שורש';
     if (same(v, w * h)) return 'זה השטח של הפארק, לא דרך';
     if (v <= Math.max(w, h)) return 'השביל הוא היתר, ולכן הוא ארוך מכל אחת מהצלעות';
     if (v > around) return 'הדרך הישרה קצרה מהדרך מסביב';
@@ -73,11 +77,13 @@ export function wrongMsg(it, k, v) {
 }
 export const check = (it, k, vals) => onceCheck(it, `s${k}`, vals, (x) => checkBoxes([it.answers[k]], x, (i, v) => wrongMsg(it, k, v), [TEXT.rows[k]]));
 /** what is lit in the figure at step k (3 = all done): states + veil of GeoFig */
-export const light = (k) => ({
+export const light = (k, st = []) => ({
   states: k === 0 ? { 's:AB': 'focus', 's:BC': 'focus' } : k === 1 ? { 's:AC': 'ask' } : {},
-  veil: { [DIAG]: k === 0 ? 'wait' : k === 1 ? 'ask' : 'found' },
+  veil: { [DIAG]: k === 0 ? 'wait' : k === 1 ? 'ask' : st[1] === 'shown' ? 'shown' : 'found' },
 });
 export function makeDeck(r = Math.random) {
-  const next = bag(r, KINDS); let last = '';
-  return deckOf(r, () => { let k = next(); if (k === last) k = next(); last = k; return k; }, makeCard, 'pp');   // a new round never opens with the park before it
+  const next = bag(r, KINDS); let last = '', held = null;
+  // a new round never opens with the park before it: that one waits a turn
+  const draw = () => { let k = held || next(); held = null; if (k === last) { held = k; k = next(); } last = k; return k; };
+  return deckOf(r, draw, makeCard, 'pp');
 }

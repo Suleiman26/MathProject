@@ -15,7 +15,7 @@ const view = (it, st) => {
     head: (
       <>
         <p className="srn-story pst-story"><Glued text={it.text} /></p>
-        <div className="pst-fig" data-mp-keep=""><GeoFig fig={it.fig} h={it.stage} under={it.under} {...light(now)} label={it.figLabel} className="pst-stage" /></div>
+        <div className="pst-fig"><GeoFig fig={it.fig} h={it.stage} under={it.under} {...light(now, st)} label={it.figLabel} className="pst-stage" /></div>
         <CtxLegend chips={it.under.chips} />
       </>
     ),

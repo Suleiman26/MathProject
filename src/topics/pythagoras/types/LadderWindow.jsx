@@ -31,12 +31,12 @@ function useWalk(x) {
   }, [x]);
   return at;
 }
-function Scene({ it, x, over }) {          // x = the wrong distance the ladder stands at, or null
+function Scene({ it, x, st }) {          // x = the wrong distance the ladder stands at, or null
   const goal = x === null ? it.w : x, at = useWalk(goal), home = at === it.w;
   const away = useMemo(() => (home ? null : standing(it, at)), [home, at, it]);
   const moving = at !== goal;
   if (away) return <GeoFig fig={away.fig} h={240} pad={PAD} under={away.under} label={it.figLabel} states={moving ? undefined : { 's:BC': 'bad' }} veil={moving ? { 's:BC': 'hide', 's:BW': 'hide' } : undefined} className="pst-stage" />;
-  return <GeoFig fig={it.fig} h={240} pad={it.pad} under={it.under} label={it.figLabel} states={over ? { [it.asked]: 'ok' } : undefined} veil={{ [it.asked]: over ? 'found' : 'ask' }} className="pst-stage" />;
+  return <GeoFig fig={it.fig} h={it.stage} pad={it.pad} under={it.under} label={it.figLabel} states={st === 'done' ? { [it.asked]: 'ok' } : undefined} veil={{ [it.asked]: st === 'done' ? 'found' : st ? 'shown' : 'ask' }} className="pst-stage" />;
 }
 
 export default function LadderWindow() {
@@ -48,8 +48,7 @@ export default function LadderWindow() {
       head: (
         <>
           <p className="srn-story pst-story"><Glued text={it.text} /></p>
-          {/* data-mp-keep: mp-runtime centres every drawing of this topic again when a mark appears in it; here the wall must stand still */}
-          <div className="pst-fig" data-mp-keep=""><Scene key={it.key} it={it} over={over} x={!over && stand.key === it.key ? stand.x : null} /></div>
+          <div className="pst-fig"><Scene key={it.key} it={it} st={st[0]} x={!over && stand.key === it.key ? stand.x : null} /></div>
         </>
       ),
       steps: [{
