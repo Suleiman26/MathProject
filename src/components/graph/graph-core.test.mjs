@@ -1,7 +1,7 @@
 /* the shared graph step: node --test src/components/graph/graph-core.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tap, drag, drop, full, placed, checkSet, checkOrder, frame, guides, texts, pieces, missing, NOTE, W } from './graph-core.js';
+import { tap, drag, drop, full, placed, checkSet, checkOrder, frame, guides, texts, pieces, missing, same, inside, NOTE, W } from './graph-core.js';
 import { picture } from './graph-testkit.mjs';
 
 const S = { n: 3 }, O = { n: 3, order: true }, WIN = [[-5, 5], [-5, 5]];
@@ -48,4 +48,17 @@ test('shapes: cut cleanly at the window', () => {
   assert.equal(pieces({ kind: 'curve', f: (x) => 6 - x * x / 100 }, WIN).length, 0); assert.equal(pieces({ kind: 'curve', f: (x) => -x * x + 9 }, WIN).length, 2);
   assert.deepEqual(pieces({ kind: 'poly', pts: [[0, 0], [1, 1], [2, 0]], close: true }, WIN)[0].length, 4); assert.equal(pieces({ kind: 'poly', pts: [[0, 0]] }, WIN).length, 0);
   picture(WIN, [{ kind: 'curve', f: (x) => x * x - 4 }, { kind: 'up', x: 1 }], [], 'curve + axis');
+});
+test('a line through any two points, any scribble of the student: no number vanishes, off every point; a line is cut exactly', () => {
+  let seed = 11; const R = (k) => { seed = (seed * 1664525 + 1013904223) >>> 0; return Math.floor((seed / 4294967296) * k); };
+  let over = 0, all = 0;
+  for (const win of [[[-5, 5], [-5, 5]], [[-6, 6], [-6, 6]], [[-2, 8], [-3, 7]]]) for (let t = 0; t < 900; t++) {
+    const [[x0, x1], [y0, y1]] = win, f = frame(win), n = 2 + (t % 4), p = [];
+    while (p.length < n) { const q = [x0 + R(x1 - x0 + 1), y0 + R(y1 - y0 + 1)]; if (!p.some((z) => same(z, q))) p.push(q); }
+    const [a, b] = p, m = (b[1] - a[1]) / (b[0] - a[0]), s = n > 2 ? { kind: 'poly', pts: p, close: true } : a[0] === b[0] ? { kind: 'up', x: a[0] } : { kind: 'line', m, b: a[1] - m * a[0] };
+    const T = texts(f, { shapes: [s], dots: p }); all++; if (T.nums.some((k) => k.over)) over++;
+    assert.deepEqual(T.lost, [], JSON.stringify([win, p])); assert.equal(T.nums.length, x1 - x0 + y1 - y0);
+    if (n === 2) { const [run] = pieces(s, win); assert.equal(run.length, 2); for (const q of run) { assert.ok(inside(win, q, -1e-9)); assert.ok(q[0] === x0 || q[0] === x1 || Math.abs(q[1] - y0) < 1e-9 || Math.abs(q[1] - y1) < 1e-9); } }
+  }
+  console.log('numbers across a line in', over, 'of', all, 'random drawings'); assert.ok(over / all < 0.01);
 });

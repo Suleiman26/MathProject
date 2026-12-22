@@ -14,7 +14,7 @@ test('step 1: three points with the same sizes and other signs; messages true', 
       const [q] = pts(head(it)), [a, b] = abs(q);            // from the text the student reads
       return {
         p: step1(it), right: (l) => new Set(l.map(String)).size === 3 && l.every((p) => abs(p).join() === `${a},${b}` && p.join() !== q.join()),
-        truth: (m, p) => pts(m)[0].join() === p.join() && (/החליפו מקום/.test(m) ? abs(p).join() === `${b},${a}` && m.includes(`[[${a}]], עם`) : m.includes(`הם [[${abs(p)[0]}]] ו-[[${abs(p)[1]}]], ולא [[${a}]] ו-[[${b}]]`) && abs(p).join() !== `${a},${b}`),
+        truth: (m, p) => pts(m)[0].join() === p.join() && (/החליפו מקום/.test(m) ? abs(p).join() === `${b},${a}` && m.includes(`[[${a}]], חיובי או שלילי`) : m.includes(`הם [[${abs(p)[0]}]] ו-[[${abs(p)[1]}]], ולא [[${a}]] ו-[[${b}]]`) && abs(p).join() !== `${a},${b}`),
         says: step1(it).answer.map((p) => `(${p.join(', ')})`),
       };
     },

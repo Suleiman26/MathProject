@@ -38,12 +38,14 @@ function GraphStep(p) {
   const [tip, setTip] = useState(null);                         // 'full' | 'given': why a tap did nothing
   const [end, setEnd] = useState(null);
   const wrap = useRef(null), cur = useRef(null);
+  const keyOf = (v) => JSON.stringify(order ? v : [...v].sort((a, b) => a[0] - b[0] || a[1] - b[1]));   // no order asked: the same points = the same try
+  const keyRef = useRef(keyOf); keyRef.current = keyOf;
   /* "בדיקה" again on the drawing just marked wrong: mp-runtime would count the message that still stands as one more wrong try,
      so the click stops here (window, before its document listener) and only the ✕ comes back (as in ../line/LineStep.jsx) */
   useEffect(() => {
     const guard = (e) => {
       const t = e.target && e.target.closest && e.target.closest('.gk-check'), s = cur.current;
-      if (!t || !s || s.locked || !s.tested || !wrap.current.contains(t) || JSON.stringify(s.tested) !== JSON.stringify(s.value)) return;
+      if (!t || !s || s.locked || !s.tested || !wrap.current.contains(t) || keyRef.current(s.tested) !== keyRef.current(s.value)) return;
       e.stopPropagation(); e.preventDefault(); s.check();
     };
     window.addEventListener('click', guard, true);
@@ -79,7 +81,7 @@ function GraphStep(p) {
     <div className="qgp" ref={wrap}>
       <FigStep
         label={label} init={[]} answer={answer} stage={stage} check={(v) => grade(p, v)}
-        sameNote={(v) => `${NOTE.seen}. ${grade(p, v).msg}`}
+        keyOf={keyOf} sameNote={(v) => `${NOTE.seen}. ${grade(p, v).msg}`}
         solved={typeof solved === 'function' ? end && solved(end.v, end.shown) : solved}
         onEnd={(st) => { const v = st === 'done' ? cur.current.value : answer; setEnd({ v, shown: st === 'shown' }); if (onValue) onValue(v); onEnd(st); }}
         render={(s) => (s.locked || n < 2 ? null : (

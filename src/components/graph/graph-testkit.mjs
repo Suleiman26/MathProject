@@ -6,22 +6,24 @@
        the check and `right` agree, the ✕ stands on a point that is really wrong, the message is true, the "one more" line counts right.
      Also: the window is at most 11 × 10 units, every answer point is ≥ 1 unit inside it and is not a given point, `own` and `after` stay inside,
      no number or letter is lost or touches a line, a point or another text, and the middle of the picture is hardly ever right.
-     picture(win, items, pts, name)      the drawing check alone (still pictures) */
+     picture(win, items, pts, name, any) the drawing check alone (still pictures); any = the student's own random lines: nothing is lost, and
+       only there a number with no free place may stand across a line (`over` in ./graph-core.js texts()) */
 import assert from 'node:assert/strict';
 import { lint } from '../sort/sort-testkit.mjs';
 import { DOT, frame, inside, pieces, placed, same, texts, missing, checkOrder } from './graph-core.js';
 export { lint };
 
 const away = ([l, t, r, b], [x, y]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
-export function picture(win, items, pts = [], name = '') {
+export function picture(win, items, pts = [], name = '', any = false) {
   const f = frame(win), shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
   const all = [...dots.map((d) => d.at), ...pts], T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name) });
   assert.deepEqual(T.lost, [], `no free place: ${name}`);
-  const boxes = [...T.nums, ...T.letters].map((t) => t.box);
+  assert.ok(any || !T.nums.some((t) => t.over), `a number across a line: ${name}`);
+  const boxes = [...T.nums, ...T.letters].map((t) => t.box), clear = [...T.nums, ...T.letters].filter((t) => !t.over).map((t) => t.box);
   for (const s of shapes) for (const run of pieces(s, win)) for (let i = 1; i < run.length; i++) for (let k = 0; k <= 24; k++) {
     const q = [0, 1].map((a) => run[i - 1][a] + ((run[i][a] - run[i - 1][a]) * k) / 24);
     assert.ok(inside(win, q, -1e-9), `outside the window: ${name}`);
-    for (const b of boxes) assert.ok(away(b, [f.X(q[0]), f.Y(q[1])]) >= 2.5, `a text on a line: ${name}`);
+    for (const b of clear) assert.ok(away(b, [f.X(q[0]), f.Y(q[1])]) >= 2.5, `a text on a line: ${name}`);
   }
   for (const b of boxes) {
     for (const d of all) assert.ok(away(b, [f.X(d[0]), f.Y(d[1])]) >= DOT + 1, `a text on a point: ${name}`);
@@ -67,7 +69,7 @@ export function checkGraph({ makeDeck, spec, n = 3000 }) {
       assert.ok(truth(r.msg, r.bad.p, r.bad.i), `not true for ${r.bad.p} in ${it.sig}: ${r.msg}`);
       for (const w of says) assert.ok(!r.msg.includes(w), `the message holds the answer: ${r.msg}`);
     }
-    for (let r = 0; r < 12; r++) { const s = []; while (s.length < need) { const q = free[rnd(free.length)]; if (!s.some((x) => same(x, q))) s.push(q); } if (p.own) p.own([s[0], null, ...s.slice(2)]); }
+    for (let r = 0; r < 12; r++) { const s = []; while (s.length < need) { const q = free[rnd(free.length)]; if (!s.some((x) => same(x, q))) s.push(q); } if (p.own) { picture(win, [...given, ...p.own(s)], s, `own line of ${s.join(' ')} in ${it.sig}`, true); p.own([s[0], null, ...s.slice(2)]); } }
   }
   const best = Math.max(...hits.values()) / n;
   assert.ok(middle / n < 0.1, 'the middle of the picture is right too often');

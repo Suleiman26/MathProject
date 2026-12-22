@@ -67,7 +67,12 @@ export function pieces(s, win) {
   const [[x0, x1], [y0, y1]] = win;
   if (s.kind === 'poly') return s.pts.length < 2 ? [] : [s.close ? [...s.pts, s.pts[0]] : s.pts];
   if (s.kind === 'up') return [[[s.x, y0], [s.x, y1]]];
-  const f = s.kind === 'line' ? (x) => s.m * x + s.b : s.f, N = 400, out = [];
+  if (s.kind === 'line') {                                       // straight: its two ends in the window are enough
+    const at = (y) => (y - s.b) / s.m, [p, q] = s.m ? [at(y0), at(y1)].sort((a, b) => a - b) : inside(win, [x0, s.b]) ? [x0, x1] : [1, 0];
+    const a = Math.max(x0, p), b = Math.min(x1, q), y = (x) => Math.min(y1, Math.max(y0, s.m * x + s.b));
+    return a < b ? [[[a, y(a)], [b, y(b)]]] : [];
+  }
+  const f = s.f, N = 400, out = [];
   let run = [], last = null;
   const edge = (p, q) => { const y = q[1] > y1 || p[1] > y1 ? y1 : y0, t = (y - p[1]) / (q[1] - p[1]); return [p[0] + t * (q[0] - p[0]), y]; };
   for (let i = 0; i <= N; i++) {
@@ -89,8 +94,11 @@ const digits = (v) => String(v).replace('-', '').length * 6.3 + (v < 0 ? 6.3 : 0
 /* [other side of the axis, sideways, up or down]: small steps around the usual place, the nearest first */
 const AROUND = [0, 1].flatMap((k) => [0, 4, 7, 10, -4, -7, -10].flatMap((a) => [0, 3, 6, 9, -3, -6, -9].map((b) => [k, a, b])))
   .sort((p, q) => p[0] * 9 + Math.hypot(p[1], p[2]) - q[0] * 9 - Math.hypot(q[1], q[2]));
+/* a crowded picture (a student's own lines): as far as 20px away from the axis, still less than half a unit along it */
+const step = (n, d) => Array.from({ length: 2 * n + 1 }, (_, i) => (i - n) * d);
+const WIDER = [0, 1].flatMap((k) => step(12, 2).flatMap((a) => step(12, 2).map((b) => [k, a, b]))).sort((p, q) => Math.hypot(p[1], p[2]) + p[0] * 5 - Math.hypot(q[1], q[2]) - q[0] * 5);
 
-/** where every number and letter stands → { nums: [{ axis, v, x, y, box }], letters: [{ name, x, y, box }], lost: [what had no free place] }
+/** where every number and letter stands → { nums: [{ axis, v, x, y, box, over }], letters: [{ name, x, y, box }], lost: [what had no free place] }
     shapes = everything drawn, dots = every point drawn ([x, y]), named = [{ at: [x, y], name }] */
 export function texts(f, { shapes = [], dots = [], named = [] }) {
   const [[x0, x1], [y0, y1]] = f.win, segs = segsOf(f, shapes), O = [f.X(0), f.Y(0)];
@@ -98,20 +106,26 @@ export function texts(f, { shapes = [], dots = [], named = [] }) {
   const px = dots.map((p) => [f.X(p[0]), f.Y(p[1])]);
   const nums = [], letters = [], lost = [];
   const names = [box(f.X(x1) + 5, O[1] - 11, 8, 9), box(O[0] + 12, f.Y(y1) - 5, 8, 11)];
-  const free = (b, lines, taken, air) => lines.every(([p, q]) => segBoxDist(p, q, b) >= CLEAR + 1.3) && px.every((d) => gap(b, d) >= DOT + RING) && taken.every((t) => !meet(b, t, air));
+  const free = (b, lines, taken, air, clear = CLEAR + 1.3) => lines.every(([p, q]) => segBoxDist(p, q, b) >= clear) && px.every((d) => gap(b, d) >= DOT + RING) && taken.every((t) => !meet(b, t, air));
   const h = 8, range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i).filter(Boolean);
-  /* the usual place first; when it is taken, the nearest free one around it (never more than 10px, less than half a unit, aside), the other side of the axis last */
-  const put = (axis, v, home) => {
+  /* the usual place first; when it is taken, the nearest free one around it (never more than 10px, less than half a unit, aside), the other side of the axis last;
+     with no such place, once all the others stand: WIDER, with a little less air; the very last (`over`): across a line, on the
+     white outline of the text, clear of every point and text. A number never just vanishes */
+  const late = [];
+  const put = (axis, v, home, wide, over) => {
     const w = digits(v), out = Math.sign(v) || 1, [hx, hy, ox, oy] = home(w);
-    for (const [k, dx, dy] of AROUND) {
+    for (const [k, dx, dy] of wide ? WIDER : AROUND) {
+      if (wide && Math.abs(axis === 'x' ? dx : dy) > Math.min(10, f.u * 0.45)) continue;
       const [cx, cy] = [(k ? ox : hx) + dx * (axis === 'x' ? out : k ? 1 : -1), (k ? oy : hy) + dy * (axis === 'y' ? -out : k ? -1 : 1)], b = box(cx, cy, w, h);
-      if (!free(b, [...segs, ...axes], [...nums.map((n) => n.box), ...names], axis === 'x' ? 5 : 2.5)) continue;
-      nums.push({ axis, v, x: cx, y: cy + h / 2, box: b }); return;
+      if (!(b[0] > 1 && b[2] < W - 1 && b[1] > 1 && b[3] < f.H - 1)) continue;
+      if (!free(b, over ? axes : [...segs, ...axes], [...nums.map((n) => n.box), ...names], wide ? 2 : axis === 'x' ? 5 : 2.5, wide ? 2.6 : undefined)) continue;
+      nums.push({ axis, v, x: cx, y: cy + h / 2, box: b, over }); return;
     }
-    lost.push(`${axis}=${v}`);
+    if (over) lost.push(`${axis}=${v}`); else if (wide) put(axis, v, home, true, true); else late.push([axis, v, home]);
   };
   for (const v of range(x0, x1)) put('x', v, () => [f.X(v), O[1] + 12, f.X(v), O[1] - 12]);
   for (const v of range(y0, y1)) put('y', v, (w) => [O[0] - 5 - w / 2, f.Y(v), O[0] + 5 + w / 2, f.Y(v)]);
+  late.forEach(([axis, v, home]) => put(axis, v, home, true));
   for (const { at: p, name } of named) {
     const { w } = textBox(name, NAME), cx = f.X(p[0]), cy = f.Y(p[1]), d = [w / 2 + 6.4, 12.4];
     const s = [[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([a, b]) => ({ x: cx + a * d[0], y: cy + b * d[1] })).map((q) => ({ ...q, b: box(q.x, q.y, w, 11) }))

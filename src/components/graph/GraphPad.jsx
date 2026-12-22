@@ -50,7 +50,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
   const [last, setLast] = useState(null);                       // the point touched last (its guides show)
   const [held, setHeld] = useState(null);
   const [hover, setHover] = useState(null);
-  const [cross, setCross] = useState([1, 1]);
+  const [cross, setCross] = useState(() => f.clamp([1, 1]));
   const [keys, setKeys] = useState(false);
   const shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
   const mine = placed(value);

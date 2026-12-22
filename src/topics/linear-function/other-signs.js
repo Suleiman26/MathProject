@@ -29,7 +29,7 @@ export const head = (it) => `הנקודה [[${xy([it.x, it.y])}]] מסומנת �
 export const answer1 = ({ x, y }) => [[-x, y], [-x, -y], [x, -y]];
 export function msg1({ x, y }, [px, py]) {
   const a = Math.abs(x), b = Math.abs(y), p = Math.abs(px), q = Math.abs(py);
-  if (p === b && q === a) return `ב-[[${xy([px, py])}]] המספרים החליפו מקום: המספר של [[x]] צריך להיות [[${a}]], עם פלוס או עם מינוס`;
+  if (p === b && q === a) return `ב-[[${xy([px, py])}]] המספרים החליפו מקום: המספר של [[x]] צריך להיות [[${a}]], חיובי או שלילי`;
   return `ב-[[${xy([px, py])}]] המספרים הם [[${p}]] ו-[[${q}]], ולא [[${a}]] ו-[[${b}]]`;
 }
 export const step1 = (it) => ({

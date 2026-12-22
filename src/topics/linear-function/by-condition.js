@@ -60,7 +60,7 @@ const sumLine = (rel, [x, y]) => (rel.sum === undefined ? `[[${x} ${rel.d > 0 ? 
 export function step(it, k, before) {
   const c = k === 1 ? it.one : it.two, answer = core(c).find((p) => !before || p[0] !== before[0] || p[1] !== before[1]);
   return {
-    label: k === 1 ? TEXT.label1 : TEXT.label2, ask: `סמנו נקודה${k === 1 ? '' : ' אחרת'} שבה ${condText(c)}`, win: WIN, n: 1,
+    label: k === 1 ? TEXT.label1 : TEXT.label2, ask: `${k === 1 ? 'סמנו נקודה' : it.where === 'y' ? 'תנאי חדש: סמנו נקודה אחרת' : 'סמנו נקודה אחרת'} שבה ${condText(c)}`, win: WIN, n: 1,
     given: before ? [{ kind: 'point', at: before }] : [],
     check: ([p]) => (fits(c, p) ? { ok: true } : { msg: msg(c, p), bad: { p, i: 0 } }), answer: [answer],
     solved: ([p], shown) => `${shown ? 'למשל ' : ''}[[${xy(p)}]], כי ${sumLine(c.rel, p)}`,
