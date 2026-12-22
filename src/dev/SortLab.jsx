@@ -38,12 +38,23 @@ const artSpec = {
 function ArtSample() {
   return <StepRun makeDeck={() => () => ({ key: `art${++n}` })} view={() => ({ title: 'קופסאות עם ציור', steps: [sortStep(artSpec)], lesson: 'עיגול מלא: המספר עצמו מתאים' })} />;
 }
+/* a sample of the layout 'stack' with one-sentence text cards (each takes a whole row of the tray): not an exercise of the site */
+const textSpec = {
+  label: 'מיון', ask: 'לאיזו משוואה מתאים כל משפט?', layout: 'stack',
+  boxes: [['p', '[[x + 5 = 12]]'], ['m', '[[x - 5 = 12]]'], ['t', '[[5x = 12]]']].map(([id, title]) => ({ id, title })),
+  cards: [['מספר גדול ב-[[5]] הוא [[12]]', 'p'], ['הורידו מהמספר [[5]] ונשארו [[12]]', 'm'], ['חמש פעמים המספר הן [[12]]', 't'], ['סכום המספר ו-[[5]] הוא [[12]]', 'p']].map(([text, box], i) => ({ id: `k${i}`, box, text })),
+  why: () => 'קראו שוב מה עושים למספר',
+};
+function TextSample() {
+  return <StepRun makeDeck={() => () => ({ key: `text${++n}` })} view={() => ({ title: 'משפטים', steps: [sortStep(textSpec)], lesson: 'כל מילה היא פעולה' })} />;
+}
 const KINDS = [
   { id: '2', name: '2 קופסאות', topic: 'sky', Comp: lazyType(() => import('@/topics/circle/types/PerimeterArea')) },
   { id: '3', name: '3 קופסאות', topic: 'blue', Comp: lazyType(() => import('@/topics/linear-function/RiseFall')) },
   { id: '4', name: '4 קופסאות', topic: 'blue', Comp: lazyType(() => import('@/topics/linear-function/WhichQuadrant')) },
   { id: 'stack', name: 'תשובות', topic: 'violet', Comp: lazyType(() => import('@/topics/equations-advanced/MatchRoots')) },
   { id: 'art', name: 'ציורים', topic: 'sky', Comp: ArtSample },
+  { id: 'text', name: 'משפטים', topic: 'sky', Comp: TextSample },
   { id: 'order', name: 'סדר', topic: 'violet', Comp: lazyType(() => import('@/topics/parabola-practice/types/NarrowWide')) },
   { id: 'row', name: 'סדר בשורה', topic: 'blue', Comp: RowSample },
 ];
