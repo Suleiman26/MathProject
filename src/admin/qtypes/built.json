@@ -3406,6 +3406,75 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/SqDen.jsx, sq-den.js"
+    },
+    {
+      "id": "ea-6-1-d",
+      "date": "2026-12-22",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › גזרו והזיזו",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-1-d",
+      "type": "גזרו והזיזו",
+      "desc": "מריבוע נגזר ריבוע קטן בפינה: מקלידים את צלעות הרצועה, מזיזים אותה בלחיצה, מקלידים את צלעות המלבן שנוצר, ואז מחשבים כך הפרש ריבועים של מספרים גדולים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/CutMove.jsx, cut-move.js"
+    },
+    {
+      "id": "ea-6-2-f",
+      "date": "2026-12-22",
+      "tab": "1 — חוק הפילוג המורחב › תרגול נוסף › ריבוע שמתכווץ",
+      "href": "/topics/equations-advanced?ch=1%20%E2%80%94%20%D7%97%D7%95%D7%A7%20%D7%94%D7%A4%D7%99%D7%9C%D7%95%D7%92%20%D7%94%D7%9E%D7%95%D7%A8%D7%97%D7%91&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-2-f",
+      "type": "ריבוע שמתכווץ",
+      "desc": "מריבוע מורידים שתי רצועות שעוברות זו על זו בפינה: שטח של רצועה, כמה חסר בחשבון (הפינה ירדה פעמיים), ואז משלימים את הפיתוח של ריבוע הפרש עם נעלם.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/ShrinkSquare.jsx, shrink-square.js"
+    },
+    {
+      "id": "cir-4-1-c",
+      "date": "2026-12-22",
+      "tab": "4. שטח › תרגול נוסף › ריבועי רדיוס",
+      "href": "/topics/circle?ch=4.%20%D7%A9%D7%98%D7%97&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-4-1-c",
+      "type": "כמה ריבועי רדיוס?",
+      "desc": "ליד עיגול שצבוע כולו או חלקו מצויר ריבוע שבנוי על הרדיוס: בוחרים בערך כמה ריבועים כאלה הם השטח הצבוע, ומקלידים את שטח הריבוע ואת השטח הצבוע.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/circle/types/RadiusSq.jsx, radius-sq.js"
+    },
+    {
+      "id": "st-3-1-d",
+      "date": "2026-12-22",
+      "tab": "3. הסתברות › תרגול נוסף › אלף הטלות",
+      "href": "/topics/statistics?ch=3.%20%D7%94%D7%A1%D7%AA%D7%91%D7%A8%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=st-3-1-d",
+      "type": "אלף הטלות",
+      "desc": "מטילים קובייה 10, 100 ו-1000 פעמים: מקלידים את השכיחות היחסית של המאורע מתוך הטבלה, ובוחרים לאיזה מספר היא מתקרבת. בסוף רואים את שלוש התוצאות ליד קו ההסתברות.",
+      "answer": [
+        "type-fraction",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/statistics/ManyRolls.jsx, many-rolls.js"
+    },
+    {
+      "id": "ineq-1-1-f",
+      "date": "2026-12-22",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › מאזניים נוטים",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-f",
+      "type": "מאזניים נוטים",
+      "desc": "מאזניים שנוטים לצד אחד: מסמנים מה מורידים משתי הכפות עד שנשארות שקיות מול משקולות, בוחרים מה נכון על שקית אחת, ומקלידים את המשקל השלם הגדול או הקטן ביותר.",
+      "answer": [
+        "tap-choice",
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/TiltScale.jsx, tilt-scale.js"
     }
   ]
 }
