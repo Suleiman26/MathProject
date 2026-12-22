@@ -5021,6 +5021,32 @@
       "ref": "src/topics/triangles/types/Always.jsx, always.js; src/components/geo/"
     },
     {
+      "id": "py-1-1-f",
+      "date": "2026-12-22",
+      "tab": "פרק 1 — משולשים › תרגול נוסף › הסולם והחלון",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%201%20%E2%80%94%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-1-1-f",
+      "type": "הסולם והחלון",
+      "desc": "סולם באורך נתון נשען על קיר. מקלידים באיזה מרחק מהקיר מעמידים אותו כדי שיגיע בדיוק לחלון, ואחרי מספר שגוי הסולם זז למרחק שהוקלד ורואים לאן הוא מגיע. בחצי מהתרגילים נתון המרחק ומוצאים את הגובה.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/LadderWindow.jsx, ladder-window.js; src/components/geo/ctx.js"
+    },
+    {
+      "id": "py-2-1-c",
+      "date": "2026-12-22",
+      "tab": "פרק 2 — יישום › תרגול נוסף › קיצור דרך בפארק",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%202%20%E2%80%94%20%D7%99%D7%99%D7%A9%D7%95%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-2-1-c",
+      "type": "קיצור דרך בפארק",
+      "desc": "פארק מלבני, מפינה לפינה שמולה. מקלידים את הדרך מסביב, את הדרך בשביל שבאלכסון וכמה מטרים חוסכים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/ParkPath.jsx, park-path.js; src/components/geo/ctx.js"
+    },
+    {
       "id": "tri-3-1-a",
       "date": "2026-12-22",
       "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › איפה הזווית הישרה?",
