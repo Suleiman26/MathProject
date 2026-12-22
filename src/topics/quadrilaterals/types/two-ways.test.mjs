@@ -2,7 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { makeDeck, TEXT, T } from './two-ways.js';
+import { makeDeck, TEXT, T, figOf } from './two-ways.js';
+import { fitH } from './qd-kit.js';
+import { layout } from '../../../components/geo/geo-core.js';
 import { shows, figOk, textOk, wrongTexts, different, long } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(34)); for (let i = 0; i < 2400; i++) cards.push(d()); }
@@ -20,6 +22,14 @@ test('the truth from the text, both ways; the drawing is that rhombus', () => {
     for (const [n, q] of [['_ma_na', 'AC'], ['_md_nd', 'BD']]) assert.ok(eq(Number(f.sides.find((s) => s.a + s.b === n).expr), c[q]), 'the number at a diagonal is its length');
     const s0 = Object.values(shows(f, c.veil(0))); assert.deepEqual(s0.map((v) => (v === '?' ? v : Number(v))).sort(), [...nums, '?'].sort()); 
     figOk(f, c.h); textOk(c.text, c.done1, c.done2, TEXT.lesson, TEXT.tip);
+  }
+});
+test('the number of a diagonal belongs to it: farther from the other diagonal and from every side, not in one triangle with the other number', () => {
+  for (const t of T) for (const sharp of [true, false]) {
+    const f = figOf(t, sharp), L = layout(f, { H: fitH(f, 168) }), P = L.pts, on = (x, a, b) => ((b[0] - a[0]) * (x.y - a[1]) - (b[1] - a[1]) * (x.x - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const [x, y] = ['s:_ma_na', 's:_md_nd'].map((id) => L.texts.find((k) => k.for === id));
+    for (const [k, own, other] of [[x, 'AC', 'DB'], [y, 'DB', 'AC']]) { const d = (s) => Math.abs(on(k, P[s[0]], P[s[1]])); assert.ok(d(other) >= 1.75 * d(own), `${t} ${sharp} ${own}`); for (const s of ['AB', 'BC', 'CD', 'DA']) assert.ok(d(s) >= d(own) + 2, `${t} ${sharp} ${own} ${s}`); }
+    const tri = (k) => [on(k, P.A, P.C) > 0, on(k, P.D, P.B) > 0].join(); assert.notEqual(tri(x), tri(y));
   }
 });
 test('messages: clean, true, no answer in them', () => {

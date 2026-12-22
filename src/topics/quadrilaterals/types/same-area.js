@@ -54,7 +54,7 @@ export function makeCard(r, kind, key) {
   c.opts = shuffle(r, P2).map((p) => ({ key: String(p[0]), text: nameOf(p) }));
   const best = max ? P2[0] : P2[P2.length - 1];
   c.right = String(best[0]);
-  c.why = `אורך ועוד רוחב הם [[${best[0]} + ${best[1]} = ${best[0] + best[1]}]], הסכום ה${max ? 'גדול' : 'קטן'} ביותר`;
+  c.why = `אורך ועוד רוחב הם [[${best[0]} + ${best[1]} = ${best[0] + best[1]}]], הסכום ה${max ? 'גדול' : 'קטן'} ביותר${sq(best)}`;
   c.wrong = (k) => { const p = P2.find((x) => String(x[0]) === k); return `ההיקף של המלבן הזה הוא [[${per(p)}]], ויש מלבן עם היקף ${max ? 'גדול' : 'קטן'} יותר`; };
   return c;
 }

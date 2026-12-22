@@ -17,11 +17,11 @@ export const T = [0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 10];
 export function figOf(t, sharp) {
   const d6 = n1(6 * t), d8 = n1(8 * t), [ac, bd] = sharp ? [d8, d6] : [d6, d8];
   const f = rhomb({ p: ac / 2, q: bd / 2, pose: 'flat' }, { diag: ['AC', 'BD'] });
-  // the length of a diagonal stands beside its upper half, clear of the equal marks: at the crossing it could belong to either of the two (expr = no plain
-  // length of the short piece it stands on; the ids of the pieces: NUM)
-  // The hair (1e-4) by which a piece lies beside its diagonal says on which side the number goes: never both in one triangle.
-  const at = (p, q, k) => [0, 1].map((i) => f.points[p][i] + (f.points[q][i] - f.points[p][i]) * k + [1e-4, 0][i]), add = {};
-  for (const [s, p, q] of [['AC', '_ma', '_na'], ['DB', '_md', '_nd']]) { add[p] = at(s[0], s[1], 0.3); add[q] = at(s[0], s[1], 0.46); }
+  // The length of a diagonal stands beside its outer part: 16px from it, 30px from the other diagonal, 10px from the equal marks (measured on
+  // all 18 figures). In the middle of a triangle it could belong to either of the two. It sits on a short hidden piece of the diagonal (ids: NUM;
+  // expr = not the length of that piece); the hair (1e-4) by which the piece lies beside its diagonal says on which side the number goes.
+  const at = (p, q, k, hair) => [f.points[p][0] + (f.points[q][0] - f.points[p][0]) * k + hair, f.points[p][1] + (f.points[q][1] - f.points[p][1]) * k], add = {};
+  for (const [[p, q], m, n, k, hair] of [['AC', '_ma', '_na', sharp ? 0.28 : 0.22, sharp ? -1e-4 : 1e-4], ['DB', '_md', '_nd', sharp ? 0.22 : 0.28, sharp ? -1e-4 : 1e-4]]) { add[m] = at(p, q, k, hair); add[n] = at(p, q, k + 0.1, hair); }
   const g = { ...f, points: { ...f.points, ...add }, hide: [...f.hide, ...Object.keys(add)] };
   return height(withSides(g, { _ma_na: { expr: String(ac) }, _md_nd: { expr: String(bd) }, BC: n1(5 * t) }), sharp ? 'A' : 'D', 'BC', { value: n1(4.8 * t) });
 }
@@ -57,7 +57,7 @@ export function makeCard(r, kind, key) {
     answers: [h], names: [{ t: 'גובה', m: true }],
     msg: (i, v) => {
       if (near(v, S / a / 2)) return 'במקבילית השטח הוא צלע כפול הגובה אליה, בלי לחלק לשניים';
-      if (near(v, a)) return 'זו הצלע. הגובה מאונך לה, והוא קצר ממנה';
+      if (near(v, a)) return 'זו הצלע. הגובה יורד אליה בזווית ישרה, והוא קצר ממנה';
       if (near(v, 2 * S / a)) return 'חילקתם את מכפלת האלכסונים. צריך לחלק את השטח';
       if (near(v, d6) || near(v, d8)) return 'זה אלכסון. מחפשים את הגובה לצלע';
       if (near(v, S)) return 'זה השטח. עכשיו מחלקים אותו בצלע';
