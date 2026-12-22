@@ -14,7 +14,9 @@
                  what is drawn there (hide the letter in the figure). Without it the handle stands on the point, and while a FINGER drags,
                  two dashed lines through the point show its row and its column on both sides of the finger
        read(place) → [[{ name: 'BD', value: '5' }, …], …]    live numbers in rows under the drawing: what is compared stands on one row
-       steps     true (one point on a line or a path): ‹ › buttons, one step each · magnets, valueText(place), names { D: '…' } → Handle
+       over      one short line above the drawing: what the figure is and what can be dragged (in rounds it stays; not a second question)
+       lines(L, place, s)   for the tests: the segments `draw` paints, [[p, q], …] in px, so dragOk sees a letter or a number they touch
+       steps     true (one point on a line or a path): ‹ › buttons (an upright way: up and down), one step each · magnets, valueText(place), names { D: '…' } → Handle
        check     (place) → true | false | { ok, msg } | { empty: true, note } (a yellow line, not counted). Exact whole numbers decide, and
                  EVERY right place passes · msg: text or (place) → text, what is true at that place
        answer    the place "הצגת התשובה" shows (marked, never green)
@@ -36,7 +38,7 @@ import GeoFig from './GeoFig';
 import Handle, { svgPoint } from './Handle';
 import { toScreen } from './geo-core';
 import { Glued, bringUp } from '../../topics/statistics/more-ui';
-import { dragCheck, keyOfDrag, keyOfPlace, moveOf, shiftL, stepTo } from './geodrag-core';
+import { dragCheck, keyOfDrag, keyOfPlace, moveOf, shiftL, stepTo, upright, wayOf } from './geodrag-core';
 
 const HINT = 'גררו את הנקודה, ואחר כך לחצו על "בדיקה"';
 const STILL = 'קודם גררו את הנקודה למקום אחר';
@@ -56,7 +58,7 @@ function Point({ L, name, at, c, grip, s, others, accept, magnets, label, valueT
   };
   const free = () => setGrab(null);
   const tone = s.ok ? ' is-ok' : s.bad ? ' is-bad' : '';
-  const dir = c.kind === 'line' ? [c.b[0] - c.a[0], c.a[1] - c.b[1]] : c.kind === 'path' ? [c.pts[c.pts.length - 1][0] - c.pts[0][0], c.pts[0][1] - c.pts[c.pts.length - 1][1]] : [1, 0];
+  const [wx, wy] = wayOf(c), dir = [wx, -wy];
   return (
     <>
       {grab && grab.touch && !grip && <path className="gk-gd-cross" d={`M4 ${r1(P[1])}H${L.W - 4}M${r1(P[0])} 4V${L.H - 4}`} aria-hidden="true" />}
@@ -74,10 +76,12 @@ function Point({ L, name, at, c, grip, s, others, accept, magnets, label, valueT
   );
 }
 
-const Chev = ({ left }) => <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d={left ? 'M11 3.5L5.5 9l5.5 5.5' : 'M7 3.5L12.5 9L7 14.5'} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+const CHEV = { left: 'M11 3.5L5.5 9l5.5 5.5', right: 'M7 3.5L12.5 9L7 14.5', up: 'M3.5 11L9 5.5l5.5 5.5', down: 'M3.5 7L9 12.5L14.5 7' };
+const SAY = { left: 'שמאלה', right: 'ימינה', up: 'למעלה', down: 'למטה' };
+const Chev = ({ to }) => <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d={CHEV[to]} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 export function GeoDragStep({
-  label, ask, fig, start, move, accept, h = 240, pad = 30, paper, figLabel, draw, grip = {}, read, steps, magnets, names = {}, valueText, check, msg, answer, none, still = STILL,
+  label, ask, fig, start, move, accept, h = 240, pad = 30, paper, figLabel, over, draw, grip = {}, read, steps, magnets, names = {}, valueText, check, msg, answer, none, still = STILL,
   hint = HINT, body, solved, live = true, bring, ends = [], focus, onValue, onEnd,
 }) {
   const [done, setDone] = useState(null);
@@ -96,9 +100,10 @@ export function GeoDragStep({
     const at = s.value.at, st = { locked: s.locked, ok: s.ok && !s.value.none, shown: s.shown, bad: s.bad && !s.value.none, ends };
     const put = (n, p) => s.set({ at: { ...at, [n]: p } });
     const rows = read && read(at), nudge = (dir) => { const p = stepTo(at[only], moveOf(move, only), dir, accept && ((q) => accept({ [only]: q }))); return p && (() => put(only, p)); };
-    const btn = (dir) => { const go = nudge(dir); return <button type="button" className="gk-gd-step" disabled={s.locked || !go} aria-label={`הזזת ${only} ${dir < 0 ? 'שמאלה' : 'ימינה'}`} onClick={go || undefined}><Chev left={dir < 0} /></button>; };
+    const btn = (dir) => { const go = nudge(dir), to = upright(moveOf(move, only)) ? (dir < 0 ? 'down' : 'up') : dir < 0 ? 'left' : 'right'; return <button type="button" className="gk-gd-step" disabled={s.locked || !go} aria-label={`הזזת ${only} ${SAY[to]}`} onClick={go || undefined}><Chev to={to} /></button>; };
     return (
       <div className="gk-gd" ref={box}>
+        {over && <p className="gk-gd-over"><Glued text={over} /></p>}
         <Fig fig={fig} at={at} st={st} h={h} pad={pad} paper={paper} label={figLabel}>
           {(L) => (
             <>

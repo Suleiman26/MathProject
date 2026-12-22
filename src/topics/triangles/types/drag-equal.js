@@ -21,7 +21,7 @@ const OPTS = (b, c) => [
 ];
 export function card(r, key, kind, B, C, l) {
   const [a, b, c] = l, ab = a + b, ac = a + c, all = rights(B, C);
-  const wrong = { end: `על הישר הזה הזווית ליד ${N(b)} ישרה, ולכן ${N(ac)} ארוכה מ-${N(ab)}`, par: `על ישר כזה יש רק נקודה אחת שבה ${N(`${ab} = ${ac}`)}`, circ: `על המעגל הזה ${N(ab)} לא משתנה, אבל ${N(ac)} משתנה` };
+  const wrong = { end: `על הישר הזה הזווית ליד ${N(b)} ישרה, ולכן ${N(ac)} היא היתר, והיא ארוכה מ-${N(ab)}`, par: `על ישר כזה יש רק נקודה אחת שבה ${N(`${ab} = ${ac}`)}`, circ: `על המעגל הזה ${N(ab)} לא משתנה, אבל ${N(ac)} משתנה` };
   return {
     key, kind, B, C, l, right: all, answer: shuffle(r, all.filter((A) => within(A, 1))).slice(0, 3), sig: `${B}-${C}`,
     head: `הצלע ${N(b + c)} היא הבסיס של משולש שווה שוקיים. איפה יכול להיות הקודקוד ${N(a)}?`,

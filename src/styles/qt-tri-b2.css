@@ -12,6 +12,7 @@
   html[data-page="triangles"] #root .tb2-op .gk-gd-row { gap: 10px; }
   html[data-page="triangles"] #root .tb2-op .gk-gd-num { gap: 3px; font-size: .86rem; line-height: 1.7; }
   html[data-page="triangles"] #root .tb2-op .gk-gd-num b { min-width: 3.4ch; }
+  html[data-page="triangles"] #root .tb2-op .gk-gt-rounds > .gk-figstep-stage { margin-top: 0; }
   /* a finished round is one short line (it names its role itself), so the drawing, the next round and "בדיקה" fit on one phone screen */
   html[data-page="triangles"] #root .tb2-op .gk-gt-rounds > .gk-step:is(.done, .gk-was-shown):not(:last-child) { padding-block: 9px; }
   html[data-page="triangles"] #root .tb2-op .gk-gt-rounds > .gk-step:is(.done, .gk-was-shown):not(:last-child) .gk-step-label { display: none; }

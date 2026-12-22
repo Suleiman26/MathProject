@@ -41,8 +41,8 @@ export function check(it, H) {
   const [a, b, c] = it.l, bc = N(b + c), d = vec(it.B, it.C), up = vec(it.A, H);
   if (!onLine(H, it.B, it.C)) return { msg: `${N('H')} צריכה להיות על הישר ${bc}, כי הגובה מגיע אל הישר הזה`, bad: { p: H, i: 0 } };
   if (dot(up, d) === 0) return { ok: true };
-  const x = Math.atan2(Math.abs(cross(up, d)), Math.abs(dot(up, d))) * 180 / Math.PI;
-  return { msg: `${N(`${a}H`)} לא מאונך לישר ${bc}: הזווית ביניהם היא ${N(degText(x))}`, bad: { p: H, i: 0 } };
+  const far = sq(H, it.B) > sq(H, it.C) ? it.B : it.C;   // the angle the student sees at H, on the longer side
+  return { msg: `${N(`${a}H`)} לא מאונך לישר ${bc}, כי ${N(`∢${a}H${far === it.B ? b : c} = ${degText(angleAt(H, it.A, far))}`)}`, bad: { p: H, i: 0 } };
 }
 export const step1 = (it, second) => ({
   label: TEXT.label1, ask: it.ask1, look: 'dots', win: WIN, n: 1, clearNote: 'all', given: given(it), own: ([H]) => drawn(it, H), check: ([H]) => check(it, H), answer: [it.H],

@@ -18,8 +18,12 @@ export function dragCheck(v, { start, check, msg, noneRight = false, noneMsg, st
 }
 /** the figure's frame moved by (dx, dy) px: a handle drawn in it stands beside its point, and a finger on the handle moves the point */
 export const shiftL = (L, [dx, dy]) => ({ ...L, fit: { ...L.fit, ox: L.fit.ox + dx, oy: L.fit.oy + dy } });
-/** one press of ‹ or › : the next place of the point (null = it is at the end) */
-export const stepTo = (p, c, dir, accept) => keyMove(p, c, dir < 0 ? 'ArrowLeft' : 'ArrowRight', { accept });
+/** the way of a line or a path, from its first end to its last one */
+export const wayOf = (c) => { const [p, q] = c.kind === 'line' ? [c.a, c.b] : c.kind === 'path' ? [c.pts[0], c.pts[c.pts.length - 1]] : [[0, 0], [1, 0]]; return [q[0] - p[0], q[1] - p[1]]; };
+/** it goes up more than sideways: its two buttons are "up" and "down", not "right" and "left" */
+export const upright = (c) => { const [x, y] = wayOf(c); return Math.abs(y) > Math.abs(x); };
+/** one press of a step button: dir 1 = right (an upright way: up), -1 = left (down) → the next place of the point (null = it is at the end) */
+export const stepTo = (p, c, dir, accept) => keyMove(p, c, upright(c) ? (dir < 0 ? 'ArrowDown' : 'ArrowUp') : (dir < 0 ? 'ArrowLeft' : 'ArrowRight'), { accept });
 /** every place a stepped constraint allows, in order (tests; a constraint without a step has no list) */
 export function placesOf(c) {
   const st = c.step || (c.kind === 'lattice' ? 1 : 0), out = [];

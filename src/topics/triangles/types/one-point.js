@@ -9,7 +9,7 @@ export const ROLES = ['alt', 'med', 'bis'];
 export const NAMES = { alt: 'גובה', med: 'תיכון', bis: 'חוצה זווית' };
 export const TEXT = {
   title: 'נקודה אחת, שלושה תפקידים',
-  lesson: 'רק במשולש שווה שוקיים הגובה לבסיס, התיכון לבסיס וחוצה זווית הראש הם אותו קטע',
+  lesson: 'במשולש שווה שוקיים הגובה לבסיס, התיכון לבסיס וחוצה זווית הראש הם אותו קטע. במשולש שונה צלעות אלה שלושה קטעים שונים',
   hint: 'גררו את הנקודה ולחצו על "בדיקה". הזוויות מעוגלות למעלות שלמות',
 };
 /** AB, BC, AC with all three feet on whole units; the feet from B */
@@ -24,19 +24,20 @@ export const ISO = [10, 12, 14, 16].flatMap((a) => Array.from({ length: 12 }, (_
 });
 /** [the vertex, the side's two ends, the point] */
 export const LETTERS = [['A', 'B', 'C', 'D'], ['K', 'L', 'M', 'N'], ['P', 'Q', 'R', 'S'], ['D', 'E', 'F', 'G']];
-export const H = 240;
 export const PAD = 24;
 export const GRIP = 30;
+const UNDER = 28;
 
 const deg = (x) => `${Math.round(x)}°`;
 const N = (s) => `[[${s}]]`;
 
-/** one triangle: BC flat at the bottom, room under it for the handle */
+/** one triangle: BC flat at the bottom, room under it for the whole handle (30 + 22 px), on the lowest stage that does not make it smaller */
 function part({ a, foot, h, ab, ac }, l) {
-  const [v, b, c, d] = l, A = [foot, h], s = Math.min((H - 2 * PAD - 22) / h, (288 - 2 * PAD) / a), step = s >= 16 ? 0.5 : 1;   // neighbouring places ≥ 8 px apart
+  const scale = (H) => Math.min((H - 2 * PAD - UNDER) / h, (288 - 2 * PAD) / a), s = scale(240), H = [168, 200, 240].find((x) => scale(x) === s);
+  const [v, b, c, d] = l, A = [foot, h], step = s >= 16 ? 0.5 : 1;   // neighbouring places ≥ 8 px apart
   return {
-    a, l, A, step,
-    fig: { points: { [v]: A, [b]: [0, 0], [c]: [a, 0] }, polys: [{ id: 't', pts: [v, b, c] }], sides: [{ a: v, b, value: String(ab) }, { a: v, b: c, value: String(ac) }], frame: [[0, -22 / s], [a, h]] },
+    a, l, A, step, H,
+    fig: { points: { [v]: A, [b]: [0, 0], [c]: [a, 0] }, polys: [{ id: 't', pts: [v, b, c] }], sides: [{ a: v, b, value: String(ab) }, { a: v, b: c, value: String(ac) }], frame: [[0, -UNDER / s], [a, h]] },
     figLabel: `משולש ${v}${b}${c} והנקודה ${d} על הצלע ${b}${c}`,
     move: { kind: 'path', pts: [[1, 0], [a - 1, 0]], step },
   };
@@ -76,7 +77,8 @@ const round = (p, role, i) => {
 };
 /** the props every drag step of a triangle shares */
 const board = (p, x) => ({
-  fig: p.fig, figLabel: p.figLabel, h: H, pad: PAD, start: { [p.l[3]]: [x, 0] }, move: p.move, grip: { [p.l[3]]: [0, GRIP] }, steps: true, hint: TEXT.hint,
+  fig: p.fig, figLabel: p.figLabel, h: p.H, pad: PAD, start: { [p.l[3]]: [x, 0] }, move: p.move, grip: { [p.l[3]]: [0, GRIP] }, steps: true, hint: TEXT.hint,
+  lines: (L, at, { ends = [] }) => { const o = overlay(L, p, at[p.l[3]][0], [], ends.map((e) => e.at[p.l[3]][0])); return [o.ad, ...o.old]; },
   read: (at) => rows(p, at[p.l[3]][0]), valueText: (at) => `${p.l[1]}${p.l[3]} שווה ${at[p.l[3]][0]}`,
 });
 /** a start that is none of the three feet and at least two units from the place asked first and from the ends */
@@ -89,10 +91,10 @@ export function makeCard(r, order, key) {
   const [o1, o2] = [k1, k2].map((k) => NAMES[k]);
   return {
     key, order: [k1, k2, k3], one, two, sig: `${t.c}-${t.a}-${mirror}-${order}-${i.a}-${i.leg}`,
-    rounds: { ...board(one, s1), rounds: [round(one, k1, 1), round(one, k2, 2)] },
+    rounds: { ...board(one, s1), over: `משולש שונה צלעות: גררו את ${N(la[3])} על הצלע ${N(la[1] + la[2])}`, rounds: [round(one, k1, 1), round(one, k2, 2)] },
     third: {
       ...board(two, s2), ...round(two, k3, 3), label: `3. ${NAMES[k3]} במשולש שווה שוקיים`,
-      ask: `כאן ${N(`${la[0]}${la[1]} = ${la[0]}${la[2]}`)}, גררו את ${N(la[3])} כך שהקטע ${s} יהיה ${NAMES[k3]}`, solved: `באותה נקודה ${s} הוא גם ${o1} וגם ${o2}`,
+      over: `משולש שווה שוקיים: ${N(`${la[0]}${la[1]} = ${la[0]}${la[2]}`)}`, solved: `באותה נקודה ${s} הוא גם ${o1} וגם ${o2}`,
     },
   };
 }

@@ -1,9 +1,11 @@
 /* geoDrag (src/components/geo/GeoDrag.jsx). Prefix gk-gd-. The card, the message slot and the rounds: qt-geo-tap.css, qt-geo-kit.css. */
 @layer page {
   .gk-gd { position: relative; }
+  .gk-gd-over { --gk-w: clamp(288px, 100%, 400px); box-sizing: border-box; width: var(--gk-w); margin: 0 calc((100% - var(--gk-w)) / 2) 6px; font-weight: 600; line-height: 1.55; color: var(--ink); text-wrap: balance; }
   /* the message's own place (72px) holds two lines of a yellow note too: without its outer margin */
   .gk-figstep-stage:has(.gk-gd) ~ .gk-step .gk-figstep-slot > .gk-warn { margin: 0 !important; }
   .gk-figstep-stage:has(.gk-gd) ~ .gk-step :is(.gk-solved > span:last-child, .gk-figstep-slot > *) { text-wrap: balance; }
+  @media (max-width: 359.98px) { .gk-gd-over { font-size: .92rem; } }
   /* a handle that hangs from its point: the point stays free above the finger */
   .gk-gd-stem { stroke: var(--a-600); stroke-width: 1.8; }
   .gk-gd-dot { fill: var(--a-600); stroke: #fff; stroke-width: 1.8; }

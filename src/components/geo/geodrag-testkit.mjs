@@ -4,10 +4,11 @@
        place the point can reach and is right by the step's own check, a right place exists, every wrong place has a text, neighbouring places are
        ≥ 8px apart, the drawing never rescales, no text of a point that stands still moves (figures that are functions: `loose: true` lets letters step
        aside), no text touches a line, and the handle stays on the stage.
+       What `draw` paints is seen only through the step's lines(L, place, s) → [[p, q], …] px: give it whenever a moving line can reach a text.
      places(props) → { all: [place], right: [place] } of a one-point step
      blindDrag(cards, stepOf(card) → props) → how often a place chosen without looking is right: { still: "בדיקה" with nothing moved (a yellow note,
        so always 0), first, middle, last: the ends and the middle of the way (a lattice: of its box), any: a random place } */
-import { layout, textErrors, toScreen } from './geo-core.js';
+import { CLEAR, layout, segBoxDist, textErrors, toScreen } from './geo-core.js';
 import { constrain } from './interact-core.js';
 import { dragCheck, keyOfPlace, moveOf, placesOf, samePlace } from './geodrag-core.js';
 
@@ -18,10 +19,10 @@ export function places(p) { const all = walk(p, p.start); return { all, right: a
 
 export function dragOk({ rounds, ...props }) {
   if (rounds) {
-    let start = props.start;
-    return rounds.flatMap((r) => { const out = dragOk({ ...props, ...r, start }).map((x) => `${r.label}: ${x}`); start = r.answer; return out; });
+    let start = props.start; const ends = [];
+    return rounds.flatMap((r) => { const out = dragOk({ ...props, ...r, start, ends: [...ends] }).map((x) => `${r.label}: ${x}`); start = r.answer; ends.push({ how: 'done', at: r.answer }); return out; });
   }
-  const p = props, { start, answer, none, h = 240, pad = 30, fig, grip = {}, loose } = p, out = new Set(), seen = walk(p, start), more = answer ? walk(p, answer) : [];
+  const p = props, { start, answer, none, h = 240, pad = 30, fig, grip = {}, loose, lines, ends = [] } = p, out = new Set(), seen = walk(p, start), more = answer ? walk(p, answer) : [];
   const all = [...new Map([start, ...(answer ? [answer] : []), ...seen, ...more].map((at) => [keyOfPlace(at), at])).values()];
   const L0 = layout(typeof fig === 'function' ? fig(start, {}) : fig, { H: h, pad });
   if (ask(p, start).ok) out.add('the start is already right');
@@ -43,6 +44,10 @@ export function dragOk({ rounds, ...props }) {
   for (const at of all) {
     const r = ask(p, at);
     if (!r.ok && !(r.empty ? r.note : r.msg)) out.add(`no text at ${keyOfPlace(at)}`);
+    if (lines) {
+      const L = typeof fig === 'function' ? layout(fig(at, {}), { H: h, pad }) : L0;
+      for (const t of L.texts) for (const [a, b] of lines(L, at, { ends })) if (segBoxDist(a, b, [t.x - t.w / 2, t.y - t.h / 2, t.x + t.w / 2, t.y + t.h / 2]) < CLEAR) out.add(`${t.kind} "${t.text}" on a drawn line at ${keyOfPlace(at)}`);
+    }
     if (typeof fig !== 'function' && at !== all[0]) continue;
     for (const s of typeof fig === 'function' ? [{}, { locked: true, ok: true }, { locked: true, shown: true }] : [{}]) {
       const L = layout(typeof fig === 'function' ? fig(at, s) : fig, { H: h, pad });

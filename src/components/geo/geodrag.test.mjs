@@ -1,7 +1,7 @@
 // node --test src/components/geo/geodrag.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dragCheck, keyOfDrag, placesOf, samePlace, shiftL, stepTo, moveOf } from './geodrag-core.js';
+import { dragCheck, keyOfDrag, placesOf, samePlace, shiftL, stepTo, moveOf, upright, wayOf } from './geodrag-core.js';
 import { dragOk, places, blindDrag } from './geodrag-testkit.mjs';
 import { SAMPLES } from './geodrag-samples.js';
 import { layout, toMath, toScreen } from './geo-core.js';
@@ -39,6 +39,13 @@ test('‹ › and the arrows walk over every place and stop at the ends; a refus
   assert.deepEqual(stepTo([4, 0], line, 1, (q) => q[0] !== 4.5), [5, 0]);
   assert.deepEqual(keyMove([2, 0], line, 'ArrowLeft'), [1.5, 0]);
 });
+test('an upright way: up and down, whichever end it starts from; a slanted one that is more flat than steep keeps right and left', () => {
+  for (const pts of [[[0, 1], [0, 8]], [[0, 8], [0, 1]], [[0, 0], [2, 7]], [[2, 7], [0, 0]]]) for (const c of [{ kind: 'path', pts, step: 1 }, { kind: 'line', a: pts[0], b: pts[1], step: 1 }]) {
+    const p = constrain([1, 4], c).p; assert.ok(upright(c)); assert.ok(stepTo(p, c, 1)[1] > p[1]); assert.ok(stepTo(p, c, -1)[1] < p[1]);
+  }
+  for (const pts of [[[0, 0], [7, 4]], [[7, 4], [0, 0]]]) { const c = { kind: 'path', pts, step: 1 }, p = constrain([3, 2], c).p; assert.ok(!upright(c)); assert.ok(stepTo(p, c, 1)[0] > p[0]); assert.ok(stepTo(p, c, -1)[0] < p[0]); }
+  assert.deepEqual(wayOf({ kind: 'circle', c: [0, 0], r: 5 }), [1, 0]);
+});
 test('a handle that hangs from its point: a finger on the handle means the point, wherever in the handle it was taken', () => {
   const [, s] = SAMPLES.path, L = layout(s.fig, { H: s.h, pad: s.pad }), P = toScreen(L, [7, 0]);
   for (const off of [[0, 0], [14, -9], [-20, 5]]) {
@@ -55,6 +62,10 @@ test('dragOk finds what is wrong', () => {
   has({ answer: undefined }, /no answer/); has({ msg: () => '' }, /no text/); has({ move: { ...p.move, step: 0.25 } }, /apart/); has({ grip: { D: [0, 90] } }, /leaves/);
   has({ fig: ({ D }) => ({ ...p.fig, points: { ...p.fig.points, E: [D[0], -8] } }) }, /rescales|moves/);
   has({ none: { text: 'אין', right: true } }, /but a place passes/);
+  // what draw paints: a line from the point to a corner is clear, one that runs up to a letter is found
+  const to = (q) => (L, { D }) => [[toScreen(L, D), toScreen(L, q)]];
+  assert.deepEqual(dragOk({ ...p, lines: to([5, 9]) }), []); has({ lines: to([5, 9.8]) }, /letter "A" on a drawn line/);
+  const [, r] = SAMPLES.rounds; assert.ok(dragOk({ ...r, lines: (L, at, { ends }) => ends.map((e) => [toScreen(L, e.at.D), toScreen(L, [5, 9.8])]) }).every((x) => x.startsWith('2. ') && /drawn line/.test(x)));
 });
 test('blind rates count the place, not the look', () => {
   const [, p] = SAMPLES.path; assert.equal(places(p).right.length, 1);

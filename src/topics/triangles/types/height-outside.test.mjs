@@ -9,15 +9,15 @@ import { makeDeck, step1, TEXT } from './height-outside.js';
 const N = 4000, cards = []; { const d = makeDeck(seeded(5)); for (let i = 0; i < N; i++) cards.push(d()); }
 const seen = [...new Map(cards.map((c) => [c.sig, c])).values()];
 const between = (p, a, b) => Math.abs(len(a, p) + len(p, b) - len(a, b)) < 1e-9;
-/** the angle between AH and the line BC, from the points */
-const lean = (it, H) => { const far = len(H, it.B) > len(H, it.C) ? it.B : it.C, x = deg(H, it.A, far); return x > 90 ? 180 - x : x; };
+/** the angle at H that is on the screen: between A and the farther end of BC; at the obtuse corner itself, the obtuse angle */
+const farOf = (it, H) => (len(H, it.B) > len(H, it.C) ? 1 : 2), lean = (it, H) => deg(H, it.A, farOf(it, H) === 1 ? it.B : it.C);
 
 test('every card, each of the 99 crossings: one right place, the message is true', () => {
   for (const it of seen) {
     const [a, b, c] = it.l, p = step1(it), onLine = (H) => area2(H, it.B, it.C) === 0;
     const ok = everyPlace(p, (H) => (onLine(H) && isRight(lean(it, H)) ? 'ok' : 'bad'), (msg, H) => {
       if (!onLine(H)) return msg.includes('צריכה להיות על הישר') && msg.includes(`[[${b}${c}]]`);
-      const v = inside(msg).pop(); return msg.includes(`[[${a}H]] לא מאונך`) && v !== '90°' && Math.abs(parseFloat(v) - lean(it, H)) <= 0.5;
+      const [name, v] = inside(msg).pop().split(' = '); return name === `∢${a}H${it.l[farOf(it, H)]}` && msg.includes(`[[${a}H]] לא מאונך`) && v !== '90°' && Math.abs(parseFloat(v) - lean(it, H)) <= 0.5;
     }, it.sig);
     assert.equal(ok, 1);
   }

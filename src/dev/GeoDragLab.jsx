@@ -1,6 +1,6 @@
 'use client';
 /* /dev/geodrag: the drag step (batch B2) as a student sees it, one way of moving at a time, in the page frame of a topic.
-   ?t=path | rounds | lattice | none | circle | two . Samples (src/components/geo/geodrag-samples.js), not exercises of the site. */
+   ?t=path | rounds | upright | lattice | none | circle | two . Samples (src/components/geo/geodrag-samples.js), not exercises of the site. */
 import React, { useEffect, useState } from 'react';
 import { initRuntime } from '@/lib/mp-runtime';
 import TopBar from '@/components/TopBar';
