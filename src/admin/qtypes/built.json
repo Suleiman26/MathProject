@@ -4370,6 +4370,76 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/FactorVsFactor.jsx, factor-vs-factor.js, src/components/tiles/MoveStep.jsx, move-core.js"
+    },
+    {
+      "id": "lf-2-1-a",
+      "date": "2026-12-22",
+      "tab": "2. סימון נקודות › תרגול נוסף › נקודות מטבלה",
+      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-a",
+      "type": "נקודות מטבלה",
+      "desc": "טבלה קצרה של x ו-y: מסמנים את שלוש הנקודות, מחליטים אם הן על קו ישר אחד, ואז מסמנים את הנקודה הבאה או מתקנים את הנקודה שלא במקום.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/TablePoints.jsx, table-points.js; src/components/graph/"
+    },
+    {
+      "id": "lf-6-3-d",
+      "date": "2026-12-22",
+      "tab": "6. משוואת y=mx+b › תרגול נוסף › ישר לפי שני תנאים",
+      "href": "/topics/linear-function?ch=6.%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20y%3Dmx%2Bb&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-6-3-d",
+      "type": "ישר לפי שני תנאים",
+      "desc": "שני תנאים במילים: נקודה וחיתוך עם ציר y, או חיתוך עם שני הצירים. מציירים את הישר בשתי נקודות, מקלידים את השיפוע, ומחשבים את y בנקודה רחוקה.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/TwoConditions.jsx, two-conditions.js; src/components/graph/"
+    },
+    {
+      "id": "lf-8-1-d",
+      "date": "2026-12-22",
+      "tab": "8. ישר מ-m ונקודה › תרגול נוסף › נקודה ושיפוע",
+      "href": "/topics/linear-function?ch=8.%20%D7%99%D7%A9%D7%A8%20%D7%9E-m%20%D7%95%D7%A0%D7%A7%D7%95%D7%93%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-8-1-d",
+      "type": "ציר וסיבוב",
+      "desc": "נקודה אחת נתונה, ומסמנים עוד נקודה כדי שהישר יקבל את השיפוע המבוקש. קוראים את b מהציור, ואז מוצאים את b של ישר אחר דרך אותה נקודה, בלי ציור.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/PinSlope.jsx, pin-slope.js; src/components/graph/"
+    },
+    {
+      "id": "ix-1-1-d",
+      "date": "2026-12-22",
+      "tab": "1. ישר–ישר › תרגול נוסף › מנחשים ובודקים",
+      "href": "/topics/intersection?ch=1.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%99%D7%A9%D7%A8&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-1-1-d",
+      "type": "קודם מנחשים, אחר כך בודקים",
+      "desc": "שני ישרים מצוירים בלי משוואות: מסמנים את נקודת החיתוך, ואז המשוואות מופיעות עם ההצבה. אחר כך, בלי ציור, מחליטים על איזה משני ישרים נמצאת נקודה.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/GuessCheck.jsx, guess-check.js; src/components/graph/"
+    },
+    {
+      "id": "ix-2-1-d",
+      "date": "2026-12-22",
+      "tab": "2. ישר–פרבולה › תרגול נוסף › ישר דרך שתי נקודות",
+      "href": "/topics/intersection?ch=2.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-2-1-d",
+      "type": "ישר דרך שתי נקודות על הפרבולה",
+      "desc": "מסמנים על פרבולה מצוירת שתי נקודות לפי ה-x שלהן, והישר עובר דרכן. מקלידים את m ואת b, ורואים שהמשוואה המשותפת מחזירה את אותם ערכי x.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/LineOnCurve.jsx, line-on-curve.js; src/components/graph/"
     }
   ]
 }
