@@ -1,0 +1,75 @@
+/* The checks every graph type runs in its own test (qtypes graph plan 2026-12-21 + Fable review).
+     checkGraph({ makeDeck, spec, n })   spec(it) → { p, right, truth, says }
+       p      the props given to graphStep · right(pts) → bool, RECOMPUTED from the text the student reads
+       truth(msg, q, i) → bool: is the message true for the student's point q (the i-th)? · says = texts no message may hold
+       For every different card: every crossing of the window (one point) or every crossing in every place + 60 random sets (more points):
+       the check and `right` agree, the ✕ stands on a point that is really wrong, the message is true, the "one more" line counts right.
+     Also: the window is at most 11 × 10 units, every answer point is ≥ 1 unit inside it and is not a given point, `own` and `after` stay inside,
+     no number or letter is lost or touches a line, a point or another text, and the middle of the picture is hardly ever right.
+     picture(win, items, pts, name)      the drawing check alone (still pictures) */
+import assert from 'node:assert/strict';
+import { lint } from '../sort/sort-testkit.mjs';
+import { DOT, frame, inside, pieces, placed, same, texts, missing, checkOrder } from './graph-core.js';
+export { lint };
+
+const away = ([l, t, r, b], [x, y]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
+export function picture(win, items, pts = [], name = '') {
+  const f = frame(win), shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
+  const all = [...dots.map((d) => d.at), ...pts], T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name) });
+  assert.deepEqual(T.lost, [], `no free place: ${name}`);
+  const boxes = [...T.nums, ...T.letters].map((t) => t.box);
+  for (const s of shapes) for (const run of pieces(s, win)) for (let i = 1; i < run.length; i++) for (let k = 0; k <= 24; k++) {
+    const q = [0, 1].map((a) => run[i - 1][a] + ((run[i][a] - run[i - 1][a]) * k) / 24);
+    assert.ok(inside(win, q, -1e-9), `outside the window: ${name}`);
+    for (const b of boxes) assert.ok(away(b, [f.X(q[0]), f.Y(q[1])]) >= 2.5, `a text on a line: ${name}`);
+  }
+  for (const b of boxes) {
+    for (const d of all) assert.ok(away(b, [f.X(d[0]), f.Y(d[1])]) >= DOT + 1, `a text on a point: ${name}`);
+    for (const c of boxes) assert.ok(b === c || b[0] >= c[2] || c[0] >= b[2] || b[1] >= c[3] || c[1] >= b[3], `two texts touch: ${name}`);
+    assert.ok(b[0] > 0 && b[1] > 0 && b[2] < 288 && b[3] < f.H, `a text outside: ${name}`);
+  }
+}
+
+export function checkGraph({ makeDeck, spec, n = 3000 }) {
+  const deal = makeDeck(), seen = new Set(), hits = new Map();
+  let middle = 0, msgs = 0, seed = 7; const rnd = (k) => { seed = (seed * 1664525 + 1013904223) >>> 0; return Math.floor((seed / 4294967296) * k); };
+  for (let t = 0; t < n; t++) {
+    const it = deal(), { p, right, truth, says = [] } = spec(it), { win, n: need = 1, order, given = [], answer } = p, [[x0, x1], [y0, y1]] = win;
+    const single = (q) => (need === 1 ? !!p.check([q]).ok : answer.some((a) => same(a, q)));
+    const spots = []; for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) spots.push([x, y]);
+    const fits = spots.filter(single); fits.forEach((q) => hits.set(q.join(), (hits.get(q.join()) || 0) + 1));
+    if (single([(x0 + x1) / 2, (y0 + y1) / 2])) middle++;
+    if (seen.has(it.sig)) continue;
+    seen.add(it.sig);
+    assert.ok(Math.min(x1 - x0, y1 - y0) >= 4 && Math.max(x1 - x0, y1 - y0) <= 11 && Math.min(x1 - x0, y1 - y0) <= 10, 'the window');
+    const fixed = given.filter((g) => g.kind === 'point').map((g) => g.at);
+    assert.equal(answer.length, need); assert.equal(new Set(answer.map(String)).size, need); assert.ok(right(answer) && p.check(answer).ok, `the answer: ${it.sig}`);
+    for (const a of answer) { assert.ok(inside(win, a, 1), `an answer on the edge: ${it.sig}`); assert.ok(!fixed.some((g) => same(g, a)), 'an answer on a given point'); }
+    assert.ok(missing([], need) && (need === 1 || missing(answer.slice(1), need)));
+    lint(p.ask); lint(p.label);
+    const end = typeof p.solved === 'function' ? [p.solved(answer, false), p.solved(answer, true)] : [p.solved]; end.forEach((s) => s && lint(s));
+    picture(win, given, [], it.sig); picture(win, [...given, ...(p.own ? p.own(answer) : [])], answer, it.sig); if (p.after) picture(win, [...given, ...p.after(answer)], answer, it.sig);
+    const free = spots.filter((q) => !fixed.some((g) => same(g, q))), tries = [];
+    if (need === 1) free.forEach((q) => tries.push([q]));
+    else {
+      const step = seen.size > 150 ? 1 + (seen.size % 7) : 1;
+      for (let i = 0; i < need; i++) for (let k = step - 1; k < free.length; k += step) if (!answer.some((a) => same(a, free[k]))) tries.push(answer.map((a, j) => (j === i ? free[k] : a)));
+      for (let r = 0; r < 60; r++) { const s = []; while (s.length < need) { const q = free[rnd(free.length)]; if (!s.some((x) => same(x, q))) s.push(q); } tries.push(s); }
+      if (!order) tries.push(answer.slice().reverse()); else tries.push([...answer.slice(1), answer[0]]);
+    }
+    for (const pts of tries) {
+      const r = p.check(pts); assert.equal(!!r.ok, !!right(pts), `${it.sig}: ${JSON.stringify(pts)}`);
+      if (r.ok) continue;
+      msgs++;
+      assert.ok(same(r.bad.p, pts[r.bad.i])); lint(r.msg, { fb: true });
+      const wrong = order ? checkOrder(pts, answer, () => '') : null, off = need === 1 ? 1 : pts.filter((q, i) => (order ? !same(q, answer[i]) : !single(q))).length;
+      if (need > 1) { assert.equal(r.more || 0, off - 1); assert.ok(order ? r.bad.i === wrong.bad.i : pts.findIndex((q) => !single(q)) === r.bad.i, 'the ✕ is not on the first wrong point'); }
+      assert.ok(truth(r.msg, r.bad.p, r.bad.i), `not true for ${r.bad.p} in ${it.sig}: ${r.msg}`);
+      for (const w of says) assert.ok(!r.msg.includes(w), `the message holds the answer: ${r.msg}`);
+    }
+    for (let r = 0; r < 12; r++) { const s = []; while (s.length < need) { const q = free[rnd(free.length)]; if (!s.some((x) => same(x, q))) s.push(q); } if (p.own) p.own([s[0], null, ...s.slice(2)]); }
+  }
+  const best = Math.max(...hits.values()) / n;
+  assert.ok(middle / n < 0.1, 'the middle of the picture is right too often');
+  return { cards: seen.size, messages: msgs, bestConstant: +(best * 100).toFixed(1) };
+}
