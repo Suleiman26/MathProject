@@ -3,7 +3,7 @@
    A post on a foot, a beam on a pivot with a needle over a small dial, two pans on strings. The beam tilts by the
    difference `diff` (left − right, in exponent units; ./exp-balance-core.js tiltDeg) and the pans follow it
    (their shift is a share of the half-beam, in container units). `diff === null` = the beam is held level
-   (locked pivot: the student has not released it yet). `tone`: '' | 'good' (balanced and checked) | 'tip'.
+   (a small padlock sits on the pivot: the student has not released it yet). `tone`: '' | 'good' (balanced and checked) | 'tip'.
    `left` / `right` = what lies on each pan; `leftFoot` / `rightFoot` = the line under each pan.
    Display only: no buttons inside (the type puts its controls under it), so it is one labelled image.
    Left-to-right like the math. Styles: src/styles/qt-pr-balance.css (prefix peb-). */
@@ -39,7 +39,13 @@ export default function ExpBalance({ diff, tone = '', left, right, leftFoot, rig
         <span className="peb-foot" aria-hidden="true" />
         <span className="peb-needle" aria-hidden="true" />
         <span className="peb-beam" aria-hidden="true" />
-        <span className="peb-pivot" aria-hidden="true" />
+        {locked ? (
+          <svg className="peb-lock" viewBox="0 0 24 26" aria-hidden="true">
+            <path className="peb-lock-u" d="M7 12 V8 a5 5 0 0 1 10 0 V12" />
+            <rect className="peb-lock-b" x="3" y="11" width="18" height="13" rx="3.5" />
+            <path className="peb-lock-k" d="M12 16 V19.5" />
+          </svg>
+        ) : <span className="peb-pivot" aria-hidden="true" />}
         {pan('L', left)}
         {pan('R', right)}
       </div>

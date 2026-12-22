@@ -1,13 +1,11 @@
 /* "מאזניים של שני צדדים" (qtypes pr-3-4-e): src/topics/powers-roots/TwoPans.jsx. Prefix ptp-. Powers-roots page only.
-   The balance is the shared tool (qt-pr-balance.css, peb-); the card frame, check row, messages and closing are the
-   kit's (qt-pr-2-kit.css, pk-). Here: the expression under each pan and the 1–12 picker (4 columns on a phone,
+   The balance is the shared tool (qt-pr-balance.css, peb-); the frame is StepRun's (srn-) and the step is FigStep's (gk-). Here: the expression under each pan and the 1–12 picker (4 columns on a phone,
    6 from 420px, every tile at least 44px). */
 @layer page {
   html[data-page="powers-roots"] #root .ptp-ex { display: inline-flex; align-items: baseline; justify-content: center; flex-wrap: nowrap; gap: 0 .28em; white-space: nowrap; }
   html[data-page="powers-roots"] #root .ptp-op { font-weight: 700; color: var(--ink-2); }
   html[data-page="powers-roots"] #root .ptp-miss { color: var(--a-700); border-bottom: 2px dashed var(--a-500); padding: 0 1px; }
 
-  html[data-page="powers-roots"] #root .ptp-ask { margin: 16px 0 8px; text-align: center; font-size: .92rem; font-weight: 600; color: var(--ink-2); }
   html[data-page="powers-roots"] #root .ptp-picks {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
     max-width: 460px; margin: 0 auto; direction: ltr;
@@ -27,6 +25,5 @@
   html[data-page="powers-roots"] #root .ptp-n.is-on { color: #fff; background: var(--a-600); border-color: var(--a-600); box-shadow: var(--sh-accent); }
   html[data-page="powers-roots"] #root .ptp-n:disabled { cursor: default; opacity: .55; }
   html[data-page="powers-roots"] #root .ptp-n.is-on:disabled { opacity: 1; }
-  html[data-page="powers-roots"] #root .ptp-check:disabled { opacity: .5; cursor: default; }
   @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .ptp-n { transition: none; } }
 }

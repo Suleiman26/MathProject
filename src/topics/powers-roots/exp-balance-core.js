@@ -27,6 +27,22 @@ export function panShift(deg) {
   return { L: Number((-s).toFixed(4)), R: Number(s.toFixed(4)) };
 }
 
+/** a FigStep check per card: check(card) → (value) → result. The same wrong value again = a note, not a second try.
+    `keyOf` = what makes two values the same try. */
+export function onceEach(judge, keyOf = String) {
+  let key = null; // the card
+  let last = null; // its last wrong value
+  return (card) => (value) => {
+    if (key !== card.key) { key = card.key; last = null; }
+    const k = keyOf(value);
+    if (k === last) return { empty: true, note: SAME };
+    const r = judge(card, value);
+    if (!r.ok && !r.empty) last = k;
+    return r;
+  };
+}
+export const SAME = 'כבר בדקתם את התשובה הזאת, שנו אותה ובדקו שוב';
+
 export const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
 export const LETTERS = ['x', 'a', 'm', 'y', 'b', 'k'];
 

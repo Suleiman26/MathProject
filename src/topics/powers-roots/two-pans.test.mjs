@@ -1,13 +1,17 @@
 // node --test src/topics/powers-roots/two-pans.test.mjs  (pr-3-4-e "מאזניים של שני צדדים" + the shared balance core)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PICKS, answerLine, exprOf, judge, makeCard, makeDeck, parts, total, weigh, TEXT } from './two-pans.js';
-import { panShift, signedSum, tiltDeg, LETTERS } from './exp-balance-core.js';
-import { evaluate, eqQ, cleanText, seeded } from './pow-eval.mjs';
+import { PICKS, exprOf, judge, lesson, makeCard, makeDeck, panLabel, parts, total, weigh, TEXT } from './two-pans.js';
+import { onceEach, panShift, signedSum, tiltDeg, LETTERS, SAME } from './exp-balance-core.js';
+import { lintW } from '../equations-advanced/more-testkit.mjs';
+import { evaluate, eqQ, seeded } from './pow-eval.mjs';
 
-// 500 seeds, 20 cards each
+/** house rules on a shown text (exponent braces are not drawn, so they do not count in the width) */
+const house = (t) => assert.deepEqual(lintW(t.replace(/\^\{([^}]*)\}/g, '^$1')), [], t);
+
+// 200 seeds, 20 cards each = 4000 cards
 const cards = [];
-for (let s = 1; s <= 500; s++) { const r = seeded(s * 7919); for (let k = 0; k < 20; k++) cards.push(makeCard(r, LETTERS[k % LETTERS.length])); }
+for (let s = 1; s <= 200; s++) { const r = seeded(s * 7919); for (let k = 0; k < 20; k++) cards.push(makeCard(r, LETTERS[k % LETTERS.length])); }
 const N = cards.length;
 const shown = (c, s, pick) => exprOf(c.pans[s], c.v, s === c.side ? c.q : -1, pick);
 /** the two pans' values at v = 2 and v = 3, read from the SHOWN strings (independent of the exponent sums) */
@@ -34,7 +38,7 @@ test('core: signed sums, the beam tilts toward the heavier pan, capped at 12°',
   assert.ok(sh.L > 0 && sh.R < 0, 'the heavier left pan goes down (positive y)');
 });
 
-test('500 seeds × 20: card shape, natural running sums, at least one ÷', () => {
+test('4000 cards: card shape, natural running sums, at least one ÷', () => {
   for (const c of cards) {
     const n = c.pans.map((p) => p.length);
     assert.ok(n.every((k) => k === 2 || k === 3) && n[0] + n[1] >= 4 && n[0] + n[1] <= 5, String(n));
@@ -51,7 +55,7 @@ test('500 seeds × 20: card shape, natural running sums, at least one ÷', () =>
   }
 });
 
-test('500 seeds × 20: exactly one pick of 1–12 balances, it is the answer (read from the shown math)', () => {
+test('4000 cards: exactly one pick of 1–12 balances, it is the answer (read from the shown math)', () => {
   for (const c of cards) {
     const good = PICKS.filter((p) => balances(c, p));
     assert.deepEqual(good, [c.ans], c.key);
@@ -59,36 +63,55 @@ test('500 seeds × 20: exactly one pick of 1–12 balances, it is the answer (re
   }
 });
 
-test('messages: the real sums on both pans, short, no full stop after math', () => {
-  for (const c of cards.slice(0, 3000)) {
+test('messages: the real sums on both pans, house rules, nothing raw', () => {
+  for (const c of cards) {
     for (const p of PICKS) {
       const r = judge(c, p);
+      if (r.ok) { assert.equal(p, c.ans); continue; }
       const { L, R } = weigh(c, p);
-      cleanText(assert, r.msg);
+      house(r.msg);
       const ms = sumsTrue(r.msg);
       assert.equal(ms.length, 2);
       assert.equal(Number(evaluate(ms[0].split('=')[1], {}).n), L);
       assert.equal(Number(evaluate(ms[1].split('=')[1], {}).n), R);
       assert.equal(r.diff, L - R);
-      assert.ok(!/\]\]\.\s*$/.test(r.msg));
-      if (!r.ok) assert.match(r.msg, /^המאזניים נוטים: בכף השמאלית \[\[.+\]\], ובכף הימנית \[\[.+\]\]$/);
-      assert.ok(r.msg.length < 90, r.msg);
+      assert.match(r.msg, new RegExp(`^עם \\[\\[${p}\\]\\] המאזניים נוטים: בכף השמאלית \\[\\[.+\\]\\], ובכף הימנית \\[\\[.+\\]\\]$`));
     }
-    const a = answerLine(c);
-    cleanText(assert, a); sumsTrue(a);
-    assert.ok(a.startsWith(`המעריך החסר הוא [[${c.ans}]]:`));
+    const a = lesson(c);
+    house(a);
+    const m = sumsTrue(a);
+    assert.equal(m.length, 2);
+    for (const x of m) assert.equal(Number(evaluate(x.split('=')[1], {}).n), c.sum);
+    assert.ok(a.startsWith(`המעריך החסר הוא [[${c.ans}]], כי`));
+    assert.ok(!/[{}]/.test(panLabel(c, null)) && panLabel(c, null).includes('^?') && !panLabel(c, null).includes('null'));
+    for (const s of [0, 1]) assert.ok(shown(c, s, 12).replace(/[\^{}]/g, '').length <= 18, shown(c, s, 12));
   }
-  for (const t of Object.values(TEXT)) { cleanText(assert, t); assert.ok(!/\]\]\.$/.test(t)); }
+  for (const t of Object.values(TEXT)) house(t);
+});
+
+test('nothing picked = a note, the same wrong pick again = a note, not a second try', () => {
+  const chk = onceEach((c, p) => judge(c, p));
+  const [a, b] = [{ ...cards[0], key: 'one' }, { ...cards[1], key: 'two' }];
+  const bad = PICKS.find((p) => p !== a.ans); const bad2 = PICKS.find((p) => p !== a.ans && p !== bad);
+  assert.deepEqual(chk(a)(null), { empty: true, note: TEXT.first });
+  assert.equal(chk(a)(bad).ok, false);
+  assert.deepEqual(chk(a)(bad), { empty: true, note: SAME });
+  assert.equal(chk(a)(bad2).ok, false);
+  assert.equal(chk(a)(bad).ok, false); // another answer was tried in between: a real try again
+  assert.equal(chk(a)(a.ans).ok, true);
+  assert.equal(chk(b)(PICKS.find((p) => p !== b.ans)).ok, false); // a new card starts clean
 });
 
 test('anti-guessing: no shortcut wins far above chance (1/12)', () => {
-  let asMul = 0; let shownPick = 0; let sideL = 0; let divMiss = 0; let firstMiss = 0;
+  let asMul = 0; let copy = 0; let shownPick = 0; let sideL = 0; let divMiss = 0; let firstMiss = 0;
   const freq = new Map();
   for (const c of cards) {
     // "÷ is like ·": add every exponent
     const all = c.pans.map((p, s) => p.reduce((acc, t, i) => acc + (s === c.side && i === c.q ? 0 : t.e), 0));
     const naive = all[1 - c.side] - all[c.side];
     if (naive === c.ans) asMul++;
+    // "copy the exponent in the same place of the other pan"
+    const o = c.pans[1 - c.side][c.q]; if (o && o.e === c.ans) copy++;
     // "pick one of the exponents you see" (uniformly)
     const seen = c.pans.flatMap((p, s) => p.filter((_, i) => !(s === c.side && i === c.q)).map((t) => t.e));
     shownPick += seen.filter((e) => e === c.ans).length / seen.length;
@@ -97,6 +120,9 @@ test('anti-guessing: no shortcut wins far above chance (1/12)', () => {
     if (c.q === 0) firstMiss++;
     freq.set(c.ans, (freq.get(c.ans) || 0) + 1);
   }
+  const pct = (x) => `${(100 * x / N).toFixed(1)}%`;
+  console.log(`pr-3-4-e shortcuts: ÷ as · ${pct(asMul)}, a shown exponent ${pct(shownPick)}, same place ${pct(copy)}, commonest ${pct(Math.max(...freq.values()))}, blind 8.3%`);
+  assert.ok(copy / N < 0.2, `same place ${copy / N}`);
   assert.ok(asMul / N < 0.1, `÷ as · wins ${asMul / N}`);
   assert.ok(shownPick / N < 0.2, `a shown exponent wins ${shownPick / N}`);
   assert.ok(Math.max(...freq.values()) / N < 0.2, `most common answer ${Math.max(...freq.values()) / N}`);

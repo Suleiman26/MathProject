@@ -4,7 +4,7 @@
    Iron weights carry their power; a divided one is a dashed ghost lifted off the pan; the missing one is a dashed
    accent "?"; unit weights (= x) lie on the dish and balloons (= x⁻¹) float above it on strings. */
 @layer page {
-  html[data-page="powers-roots"] #root :is(.peb, .pwb) {
+  html[data-page="powers-roots"] #root :is(.peb, .pwb-key, .pwb-ctl) {
     --peb-iron-1: #6b768a; --peb-iron-2: #3d4657; --peb-iron-3: #262d39;
     --peb-metal-1: #b4bcc8; --peb-metal-2: #6a7486;
     --peb-balloon: #fb7f96; --peb-balloon-2: #e5556f;
@@ -55,6 +55,11 @@
     background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--peb-metal-1) 30%, var(--peb-metal-2) 100%);
     box-shadow: 0 1px 3px rgba(15, 23, 42, .35);
   }
+
+  html[data-page="powers-roots"] #root .peb-lock { position: absolute; left: 50%; top: 15px; width: 26px; height: 28px; margin-left: -13px; z-index: 6; overflow: visible; }
+  html[data-page="powers-roots"] #root .peb-lock-u { fill: none; stroke: var(--peb-metal-2); stroke-width: 2.6; stroke-linecap: round; }
+  html[data-page="powers-roots"] #root .peb-lock-b { fill: var(--a-600); stroke: var(--surface); stroke-width: 1.5; }
+  html[data-page="powers-roots"] #root .peb-lock-k { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
 
   /* a pan: hook, strings, its load, the dish */
   html[data-page="powers-roots"] #root .peb-pan {

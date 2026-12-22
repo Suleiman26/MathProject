@@ -5,20 +5,24 @@
    and b balloons with g + w − b = t wins. Pure logic, no React.
    Test: node --test src/topics/powers-roots/weights-balloons.test.mjs
 
-   A card: g and t in ±1..5, t ≠ g, the needed net a = t − g in ±1..9; about half the cards need balloons
-   (a < 0). The student adds 0–10 of each, so every card is solvable. */
-import { deckOf, num, pw, ri, signedSum } from './exp-balance-core.js';
+   A card: g and t in ±1..5, t ≠ g, the needed net a = t − g in ±1..9; half the cards need balloons (a < 0), and in
+   half g and t have the same sign (so "add the two numbers" is right only half the time). The student adds 0–10 of
+   each, so every card is solvable. */
+import { deckOf, num, pw as pwr, ri, signedSum } from './exp-balance-core.js';
 
 export const MAX_ADD = 10;
+/** a power; the exponent 1 is not written (one weight = x) */
+const pw = (v, e) => (e === 1 ? v : pwr(v, e));
 
 /** one card: { key, v, g, t, a } */
 export function makeCard(r = Math.random, v = 'x') {
   const want = r() < 0.5 ? -1 : 1; // the sign of the needed net
+  const mixed = r() < 0.5;         // g and t of opposite signs
   for (;;) {
     const g = ri(r, 1, 5) * (r() < 0.5 ? -1 : 1);
     const t = ri(r, 1, 5) * (r() < 0.5 ? -1 : 1);
     const a = t - g;
-    if (!a || Math.sign(a) !== want || Math.abs(a) > 9) continue;
+    if (!a || Math.sign(a) !== want || (g * t < 0) !== mixed || Math.abs(a) > 9) continue;
     return { key: `${v}|${g}|${t}`, v, g, t, a };
   }
 }
@@ -35,43 +39,49 @@ export function leftExpr(card, w, b) {
 }
 export const rightExpr = (card) => pw(card.v, card.t);
 
-/** the running sum under the left pan: "−5 + 8 = 3" (just "−5" while nothing is added) */
-export function leftSum(card, w, b) {
+/** the sum under the left pan: "−5 + 8", with its total "= 3" once `total` is on (just "−5" while nothing is added) */
+export function leftSum(card, w, b, total = true) {
   if (!w && !b) return num(card.g);
-  return `${signedSum([card.g, w - b])} = ${num(leftTotal(card, w, b))}`;
+  return `${signedSum([card.g, w - b])}${total ? ` = ${num(leftTotal(card, w, b))}` : ''}`;
 }
 
-/** a check: { ok, diff (left − right), msg }; null when nothing was added (a note, not a try) */
+/** the plain answer: only weights, or only balloons */
+export const answerOf = (card) => ({ w: Math.max(card.a, 0), b: Math.max(-card.a, 0), last: null });
+
+/** a check: { ok, diff (left − right), msg } | { empty, note } (nothing added: not a try) */
 export function judge(card, w, b) {
-  if (!w && !b) return null;
-  const L = leftTotal(card, w, b);
-  if (L === card.t) {
-    return { ok: true, diff: 0, msg: `[[${pw(card.v, card.g)} · ${pw(card.v, w - b)} = ${pw(card.v, card.t)}]]` };
-  }
-  return { ok: false, diff: L - card.t, msg: `עוד לא מאוזן: בכף השמאלית [[${leftSum(card, w, b)}]], ובכף הימנית [[${num(card.t)}]]` };
+  if (!w && !b) return { empty: true, note: TEXT.first };
+  const diff = leftTotal(card, w, b) - card.t;
+  if (!diff) return { ok: true, diff };
+  return { ok: false, diff, msg: `הכף השמאלית ${diff > 0 ? 'כבדה' : 'קלה'} מדי: המעריך בה הוא [[${leftSum(card, w, b)}]], ובכף הימנית [[${num(card.t)}]]` };
 }
 
-/** the count words for the screen reader label */
+/** the closing line (after a win and after "הצגת התשובה") */
+export function lesson(card) {
+  const why = card.g * card.a < 0 ? 'כי כל בלון מבטל משקולת אחת' : card.g > 0 ? 'כי המעריכים מתחברים' : 'כי גם מעריכים שליליים מתחברים';
+  return `המאזניים מאוזנים: [[${pw(card.v, card.g)} · ${pw(card.v, card.a)} = ${pw(card.v, card.t)}]], ${why}`;
+}
+
 const many = (n, one, few) => (n === 1 ? one : `${n} ${few}`);
 export function panWords(e) {
   if (e > 0) return many(e, 'משקולת אחת', 'משקולות');
   if (e < 0) return many(-e, 'בלון אחד', 'בלונים');
   return 'כלום';
 }
+/** the picture in words (screen readers) */
+export function panLabel(card, w, b) {
+  return `הכף השמאלית: ${panWords(card.g)}${w ? `, ועוד ${panWords(w)}` : ''}${b ? `, ועוד ${panWords(-b)}` : ''}. הכף הימנית: ${panWords(card.t)}`;
+}
 
 export const TEXT = {
   title: 'משקולות ובלונים',
-  intro: 'משקולת מורידה את הכף ובלון מרים אותה. הוסיפו לכף השמאלית משקולות או בלונים עד שהמאזניים מתאזנים, ולחצו על בדיקה.',
+  intro: 'משקולת מורידה את הכף ובלון מרים אותה. המאזניים נעולים עד הבדיקה, ואז רואים לאן הם נוטים.',
   weight: 'משקולת',
   balloon: 'בלון',
   weights: 'משקולות',
   balloons: 'בלונים',
   label: 'אזנו את המאזניים', // fixed: it is the step name in the answer stats
+  ask: 'הוסיפו לכף השמאלית משקולות או בלונים, כך ששתי הכפות יהיו שוות',
   total: 'מעריך',
-  check: 'בדיקה',
   first: 'הוסיפו קודם משקולות או בלונים לכף השמאלית',
-  win: 'כל הכבוד! המאזניים מאוזנים:',
-  lesson: 'בלון מבטל משקולת, ולכן מעריך שלילי מבטל מעריך חיובי.',
-  next: 'תרגיל חדש',
-  other: 'תרגיל אחר',
 };

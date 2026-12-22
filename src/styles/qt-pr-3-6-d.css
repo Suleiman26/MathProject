@@ -1,6 +1,5 @@
 /* "משקולות ובלונים" (qtypes pr-3-6-d): src/topics/powers-roots/WeightsBalloons.jsx. Prefix pwb-. Powers-roots page only.
-   The balance is the shared tool (qt-pr-balance.css, peb-); the card frame, check row, messages and closing are the
-   kit's (qt-pr-2-kit.css, pk-). Here: the key (weight = x, balloon = x⁻¹), the running-total pill under each pan
+   The balance is the shared tool (qt-pr-balance.css, peb-); the frame is StepRun's (srn-) and the step is FigStep's (gk-). Here: the key (weight = x, balloon = x⁻¹), the running-total pill under each pan
    and the two counters (− n +, 44px taps) side by side even at 320px. */
 @layer page {
   html[data-page="powers-roots"] #root .pwb-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 4px; }
@@ -9,8 +8,8 @@
     font-size: .92rem; font-weight: 600; color: var(--ink-2); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line);
   }
   html[data-page="powers-roots"] #root .pwb-kchip .nw-m { color: var(--ink) !important; }
-  html[data-page="powers-roots"] #root .pwb :is(.pwb-kchip, .pwb-gname) .peb-u { width: 15px; height: 13px; margin-top: 3px; }
-  html[data-page="powers-roots"] #root .pwb :is(.pwb-kchip, .pwb-gname) .peb-bl { width: 13px; margin-top: 0; }
+  html[data-page="powers-roots"] #root :is(.pwb-kchip, .pwb-gname) .peb-u { width: 15px; height: 13px; margin-top: 3px; }
+  html[data-page="powers-roots"] #root :is(.pwb-kchip, .pwb-gname) .peb-bl { width: 13px; margin-top: 0; }
 
   /* the running total under each pan */
   html[data-page="powers-roots"] #root .pwb-sum {
@@ -37,7 +36,6 @@
   html[data-page="powers-roots"] #root .pwb-pm:focus-visible { outline: 2px solid var(--a-500); outline-offset: 2px; }
   html[data-page="powers-roots"] #root .pwb-pm:disabled { opacity: .35; cursor: default; }
   html[data-page="powers-roots"] #root .pwb-n { min-width: 1.8em; text-align: center; font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums lining-nums; color: var(--ink); }
-  html[data-page="powers-roots"] #root .pwb-check:disabled { opacity: .5; cursor: default; }
   @media (max-width: 360px) {
     html[data-page="powers-roots"] #root .pwb-row { gap: 2px; }
     html[data-page="powers-roots"] #root .pwb-n { min-width: 1.5em; }

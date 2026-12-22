@@ -6,8 +6,8 @@
 
    A card: 2–3 terms per pan (4–5 in all), shown exponents 2–9, at least one "÷", the missing term on either pan
    (the first term, a "·" term or a "÷" term), answer 2–12, every running sum on both pans ≥ 1 (natural, like the
-   unit's own xᵃ ÷ xᵇ with b < a), pan total ≤ 24. Exactly one pick balances (the balance is linear in it). */
-import { deckOf, pw, ri, signedSum } from './exp-balance-core.js';
+   unit's own xᵃ ÷ xᵇ with b < a), pan total ≤ 24, never the same expression on both pans. Exactly one pick balances (the balance is linear in it). */
+import { deckOf, num, pw, ri, signedSum } from './exp-balance-core.js';
 
 export const PICKS = Array.from({ length: 12 }, (_, i) => i + 1);
 
@@ -48,6 +48,8 @@ export function makeCard(r = Math.random, v = 'x') {
     if (ans < 2 || ans > 12) continue;
     pans[side][q] = { ...pans[side][q], e: ans };
     if (!pans.every((p) => runningOk(parts(p)))) continue;
+    const sig = (p) => p.map((t, i) => `${i && t.op === '÷' ? '÷' : '·'}${t.e}`).sort().join('');
+    if (sig(pans[0]) === sig(pans[1])) continue; // the same weights on both pans: copying, no maths
     const sum = total(parts(pans[0]));
     if (sum > 24) continue;
     const key = `${v}|${exprOf(pans[0], v, side === 0 ? q : -1)}|${exprOf(pans[1], v, side === 1 ? q : -1)}`;
@@ -63,31 +65,36 @@ export function weigh(card, pick) {
   return { ps, L: total(ps[0]), R: total(ps[1]) };
 }
 
-/** a check with a pick: { ok, diff (left − right), msg } */
-export function judge(card, pick) {
+const sums = (card, pick) => {
   const { ps, L, R } = weigh(card, pick);
-  const lines = `[[${signedSum(ps[0])} = ${L}]]`;
-  const rines = `[[${signedSum(ps[1])} = ${R}]]`;
-  if (L === R) return { ok: true, diff: 0, msg: `${lines} וגם ${rines}` };
-  return { ok: false, diff: L - R, msg: `המאזניים נוטים: בכף השמאלית ${lines}, ובכף הימנית ${rines}` };
+  return [`[[${signedSum(ps[0])} = ${num(L)}]]`, `[[${signedSum(ps[1])} = ${num(R)}]]`];
+};
+
+/** a check with a pick: { ok, diff (left − right), msg } | { empty, note } (nothing picked: not a try) */
+export function judge(card, pick) {
+  if (pick === null) return { empty: true, note: TEXT.first };
+  const { L, R } = weigh(card, pick);
+  if (L === R) return { ok: true, diff: 0 };
+  const [l, r] = sums(card, pick);
+  return { ok: false, diff: L - R, msg: `עם [[${pick}]] המאזניים נוטים: בכף השמאלית ${l}, ובכף הימנית ${r}` };
 }
 
-/** shown after "הצגת התשובה" */
-export function answerLine(card) {
-  return `המעריך החסר הוא [[${card.ans}]]: ${judge(card, card.ans).msg}`;
+/** the closing line (after a win and after "הצגת התשובה") */
+export function lesson(card) {
+  const [l, r] = sums(card, card.ans);
+  return `המעריך החסר הוא [[${card.ans}]], כי בכף השמאלית ${l} וגם בכף הימנית ${r}`;
+}
+
+/** the picture in words (screen readers) */
+export function panLabel(card, pick) {
+  const e = (s) => exprOf(card.pans[s], card.v, s === card.side ? card.q : -1, pick).replace(/[{}]/g, '');
+  return `הכף השמאלית: ${e(0)}. הכף הימנית: ${e(1)}`;
 }
 
 export const TEXT = {
   title: 'מאזניים של שני צדדים',
-  intro: 'כפל מוסיף משקולת לכף, וחילוק מוריד ממנה. בחרו את המעריך החסר ולחצו על בדיקה: המאזניים ישתחררו ותראו לאן הם נוטים.',
+  intro: 'כפל מוסיף משקולת לכף, וחילוק מוריד ממנה. המאזניים נעולים עד הבדיקה, ואז רואים לאן הם נוטים.',
   label: 'המעריך החסר', // fixed: it is the step name in the answer stats
-  pick: 'המעריך במשקולת החסרה',
-  check: 'בדיקה',
+  ask: 'בחרו את המעריך של המשקולת החסרה',
   first: 'בחרו קודם מעריך למשקולת החסרה',
-  show: 'הצגת התשובה',
-  win: 'כל הכבוד! המאזניים מאוזנים:',
-  next: 'תרגיל חדש',
-  other: 'תרגיל אחר',
-  left: 'הכף השמאלית',
-  right: 'הכף הימנית',
 };
