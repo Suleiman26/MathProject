@@ -4851,6 +4851,76 @@
       ],
       "level": "medium",
       "ref": "src/topics/parabola-practice/types/VertexTrail.jsx, vertex-trail.js"
+    },
+    {
+      "id": "pp-2-1-f",
+      "date": "2026-12-22",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › חמש נקודות, פרבולה אחת",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-1-f",
+      "type": "חמש נקודות, פרבולה אחת",
+      "desc": "נוסחה של פרבולה מוזזת ורשת ריקה: מסמנים את חמש הנקודות שלה, ורק כשכולן נכונות הפרבולה עוברת דרכן. אחר כך מחשבים y של נקודה רחוקה, מחוץ לציור.",
+      "answer": [
+        "tap-figure",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/FivePoints.jsx, five-points.js; src/components/graph/"
+    },
+    {
+      "id": "pp-6-1-b",
+      "date": "2026-12-22",
+      "tab": "6. שרטוט חופשי › תרגול נוסף › טבלה ואז ציור",
+      "href": "/topics/parabola-practice?ch=6.%20%D7%A9%D7%A8%D7%98%D7%95%D7%98%20%D7%97%D7%95%D7%A4%D7%A9%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-6-1-b",
+      "type": "טבלה ואז ציור",
+      "desc": "משלימים טבלת ערכים, מסמנים את חמש הנקודות ברשת, ואז בלי לחשב מסמנים עוד נקודה על הפרבולה, לפי הסימטריה.",
+      "answer": [
+        "type-numbers",
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/TableDraw.jsx, table-draw.js; src/components/graph/"
+    },
+    {
+      "id": "pp-2-2-d",
+      "date": "2026-12-22",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › שתי נקודות באותו גובה",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-2-d",
+      "type": "שתי נקודות באותו גובה",
+      "desc": "פרבולה שזזה לצד עוברת דרך שתי נקודות באותו גובה. מסמנים איפה היא נוגעת בציר x (אחרי טעות רואים את הפרבולה שסימנו), בוחרים את הנוסחה, ומוצאים את p לשתי נקודות רחוקות.",
+      "answer": [
+        "tap-figure",
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/SameHeight.jsx, same-height.js; src/components/graph/"
+    },
+    {
+      "id": "ineq-4-1-d",
+      "date": "2026-12-22",
+      "tab": "4. אי-שוויון ריבועי › תרגול נוסף › בנו את הפרבולה",
+      "href": "/topics/inequalities?ch=4.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-4-1-d",
+      "type": "בנו את הפרבולה",
+      "desc": "נתון הפתרון של אי-שוויון ריבועי. מסמנים את שני השורשים, בוחרים ישרה או הפוכה, ואחרי טעות רואים את התחום של הפרבולה שבנו. אחר כך בוחרים נוסחה לפתרון אחר עם אותם שורשים.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/BuildParabola.jsx, build-parabola.js; src/components/graph/"
+    },
+    {
+      "id": "pp-11-1-f",
+      "date": "2026-12-22",
+      "tab": "11. חקירה מלאה › תרגול נוסף › הפרבולה הנסתרת",
+      "href": "/topics/parabola-practice?ch=11.%20%D7%97%D7%A7%D7%99%D7%A8%D7%94%20%D7%9E%D7%9C%D7%90%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-11-1-f",
+      "type": "הפרבולה הנסתרת",
+      "desc": "פרבולה מוסתרת וחמישה ממצאים סגורים. חושפים כמה שפחות ממצאים, ובונים את הפרבולה מקודקוד ועוד נקודה. אם יש עוד פרבולות שמתאימות, חושפים עוד ממצא.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/HiddenParabola.jsx, hidden-parabola.js; src/components/graph/"
     }
   ]
 }
