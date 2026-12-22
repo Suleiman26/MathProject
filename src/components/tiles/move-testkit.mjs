@@ -9,7 +9,7 @@ import { lintMath, lintText } from './tile-step-testkit.mjs';
 export function walk(rules, it, seeErr = () => {}, seeView = () => {}) {
   const first = rules.start(it), seen = new Map([[JSON.stringify(first), first]]), ends = new Set(), todo = [first];
   let wrong = 0;
-  assert.ok(!rules.done(first, it), 'nothing to do on this card');
+  assert.ok(rules.early || !rules.done(first, it), 'nothing to do on this card'); // with a finish button "nothing to do" is a question too
   while (todo.length) {
     const s = todo.pop(), before = JSON.stringify(s), v = rules.view(s, it);
     const ids = piecesOf(v).map((p) => p.id);

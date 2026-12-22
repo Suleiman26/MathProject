@@ -12,11 +12,13 @@ import { lazyType } from '@/components/geo/GeoHost';
 export const CIRC_MORE = {
   '1. היכרות': [
     { id: 'cir-1-1-a', label: 'נכון או לא נכון', Comp: lazyType(() => import('./types/PartsTF.jsx')) },
+    { id: 'cir-1-1-e', label: 'מסמנים מיתרים', Comp: lazyType(() => import('./types/MarkChords.jsx')) },
   ],
   rad: [
     { id: 'cir-2-1-a', label: 'מחוגי השעון', Comp: lazyType(() => import('./types/Clock.jsx')) },
     { id: 'cir-2-1-g', label: 'יותר מסיבוב', Comp: lazyType(() => import('./types/MoreTurns.jsx')) },
     { id: 'cir-2-1-e', label: 'מחלקים את המעגל', Comp: lazyType(() => import('./types/CutCircle.jsx')) },
+    { id: 'cir-2-1-d', label: 'בונים זווית', Comp: lazyType(() => import('./types/BuildAngle.jsx')) },
   ],
   '3. היקף': [
     { id: 'cir-3-1-c', label: 'נתון קוטר', Comp: lazyType(() => import('./types/DiamCirc.jsx')) },
@@ -33,6 +35,7 @@ export const CIRC_MORE = {
   '5. קשת': [
     { id: 'cir-5-1-g', label: 'איזה חלק?', Comp: lazyType(() => import('./types/ArcPart.jsx')) },
     { id: 'cir-5-1-a', label: 'מטוטלת', Comp: lazyType(() => import('./types/Pendulum.jsx')) },
+    { id: 'cir-5-1-e', label: 'מה שייך להיקף?', Comp: lazyType(() => import('./types/BorderLines.jsx')) },
     { id: 'cir-5-1-b', label: 'מסגרת עם קשת', Comp: lazyType(() => import('./types/ArchFrame.jsx')) },
   ],
   '6. הכל יחד': [

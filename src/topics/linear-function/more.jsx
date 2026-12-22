@@ -48,6 +48,7 @@ export const LF_MORE = {
     { id: 'lf-3-1-b', label: 'פונקציה או לא?', Comp: lazyType(() => import('./FnOrNot')) },
     { id: 'lf-3-1-h', label: 'מחירון: מה אומר כל מספר?', Comp: lazyType(() => import('./PriceRule')) },
     { id: 'lf-3-1-g', label: 'כלל ממילים', Comp: lazyType(() => import('./WordRule')) },
+    { id: 'lf-3-1-e', label: 'עמודות שגדלות', Comp: lazyType(() => import('./GrowingBars')) },
   ],
   5: [
     { id: 'lf-5-1-a', label: 'אופקי ואנכי', Comp: inNw(lazyType(() => import('./FlatSteep'))) },

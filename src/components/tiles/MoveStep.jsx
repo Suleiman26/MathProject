@@ -113,7 +113,7 @@ export default function MoveStep({ it, rules, text, onEnd }) {
   const draw = (p) => {
     if (p.root) return <Root row key={p.id} className="mvs-root">{p.root.map(draw)}</Root>;
     if (p.frac) return (
-      <span key={p.id} className="mvs-frac">{p.frac.map((ps, i) => <span key={i} className="mvs-frow">{ps.map(draw)}</span>)}</span>
+      <span key={p.id} className="mvs-frac nw-fr">{p.frac.map((ps, i) => <span key={i} className="mvs-frow">{ps.map(draw)}</span>)}</span>
     );
     if (p.tap) return press(p, 'mvs-piece');
     return <span key={p.id} className={`mvs-p${p.look ? ` is-${p.look}` : ''}`}><M s={p.math} /></span>;
@@ -124,7 +124,7 @@ export default function MoveStep({ it, rules, text, onEnd }) {
       <div className="step-label">{text.label}</div>
       {open && <p className="srn-ask"><Glued text={text.ask} /></p>}
       <div ref={board} className={`mvs-board is-${status}`} dir="ltr" role="group" aria-label={text.label}>
-        <span className="mvs-lead">{view.lead ? <M s={view.lead} /> : '\u00a0'}</span>
+        {view.lead !== undefined && <span className="mvs-lead">{view.lead ? <M s={view.lead} /> : '\u00a0'}</span>}
         <div className={`mvs-line${long ? ' is-long' : ''}`} aria-live="polite">{view.line.map(draw)}</div>
       </div>
       {open && view.tray && (
