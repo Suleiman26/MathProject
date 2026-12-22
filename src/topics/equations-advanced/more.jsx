@@ -48,6 +48,7 @@ const G1 = 'לפני הסוגריים', G2 = 'משלימים מספרים', G3 =
 export const MORE2 = [
   { id: 'ea-2-1-a', label: 'גורם שלילי', Comp: NegFactor, group: G1 },
   { id: 'ea-2-1-g', label: 'נשאר 1', Comp: OneLeft, group: G1 },
+  { id: 'ea-2-1-f', label: 'גורם אחרי גורם', Comp: lazyType(() => import('./FactorByFactor')), group: G1 },
   { id: 'ea-2-1-c', label: 'הגורם הגדול', Comp: BiggestFactor, group: G1 },
   { id: 'ea-2-2-a', label: 'מכפלה וסכום', Comp: ProductSum, group: G2 },
   { id: 'ea-2-2-c', label: 'פותרים משוואה', Comp: SolveEq, group: G2 },
