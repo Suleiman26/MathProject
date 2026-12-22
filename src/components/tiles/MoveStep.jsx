@@ -38,14 +38,16 @@ export default function MoveStep({ it, rules, text, onEnd }) {
   const showAt = useRef(-1e9);
   const byKey = useRef(false);
   const wrap = useRef(null);
+  const board = useRef(null);
   const msgRef = useRef(null);
   const open = status === 'open';
   const view = rules.view(state, it);
+  const long = view.line.length > 5;            // three things out and more: a smaller line on a narrow phone
 
   useEffect(() => { quiet.current = now(); }, []);
   useEffect(() => {
     if (!msg) return undefined;
-    const t = setTimeout(() => bringUp(msgRef.current, wrap.current), 160);
+    const t = setTimeout(() => bringUp(msgRef.current, board.current), 160);
     return () => clearTimeout(t);
   }, [msg]);
   // keyboard: the piece that was pressed left the line → the next one that can be pressed
@@ -118,9 +120,9 @@ export default function MoveStep({ it, rules, text, onEnd }) {
     <div className={`step-card mvs${status === 'done' ? ' done' : ''}${status === 'shown' ? ' stn-was-shown' : ''}`} ref={wrap}>
       <div className="step-label">{text.label}</div>
       {open && <p className="srn-ask"><Glued text={text.ask} /></p>}
-      <div className={`mvs-board is-${status}`} dir="ltr" role="group" aria-label={text.label}>
+      <div ref={board} className={`mvs-board is-${status}`} dir="ltr" role="group" aria-label={text.label}>
         <span className="mvs-lead">{view.lead ? <M s={view.lead} /> : '\u00a0'}</span>
-        <div className="mvs-line" aria-live="polite">{view.line.map(draw)}</div>
+        <div className={`mvs-line${long ? ' is-long' : ''}`} aria-live="polite">{view.line.map(draw)}</div>
       </div>
       {open && view.tray && (
         <div className="ptt-tray mvs-tray" dir="ltr" role="group" aria-label={text.tray}>
