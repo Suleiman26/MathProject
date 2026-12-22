@@ -12,7 +12,12 @@ import { TEXT, SAY, makeDeck, tripleFig, trip } from './always';
 function PairStep({ step, good, before, onEnd }) {
   const [res, setRes] = useState(null);
   const figs = useMemo(() => good.map(tripleFig), [good]);
-  const h = useMemo(() => Math.max(...figs.map((f) => snugH(f))), [figs]);   // side by side: one height, the larger
+  // side by side (qt-tri-more.css: from 720px) one height, the larger; one under the other (phones) each its own. The
+  // figures come only after a tap, so the browser's width is known
+  const hs = useMemo(() => {
+    const own = figs.map((f) => snugH(f));
+    return res && window.matchMedia('(min-width: 720px)').matches ? own.map(() => Math.max(...own)) : own;
+  }, [figs, res]);
   return (
     <>
       <ChoiceStep step={step} res={res} last allGood={before} onEnd={(x) => { setRes(x); onEnd(x); }} />
@@ -21,7 +26,7 @@ function PairStep({ step, good, before, onEnd }) {
           {good.map((t, i) => (
             <figure className="tm-tri" key={i}>
               <figcaption className={`tm-cap ${i ? 'is-no' : 'is-yes'}`}>{i ? TEXT.no : TEXT.yes}</figcaption>
-              <GeoFig fig={figs[i]} h={h} label={`משולש עם הזוויות ${trip(t)}`} />
+              <GeoFig fig={figs[i]} h={hs[i]} label={`משולש עם הזוויות ${trip(t)}`} />
             </figure>
           ))}
         </div>

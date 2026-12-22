@@ -1,0 +1,16 @@
+/* pythagoras: the row "תרגול · תרגול נוסף" of both chapters (GeoHost, src/topics/pythagoras/more.jsx). The topic has no second-level
+   tabs of its own, so the row had no look at all (glued to the right, no padding). Same look as in equations-advanced (qt-ea-host.css).
+   Loaded by more.jsx, not by the lazy types: the row is there before a type is opened. */
+@layer page {
+  html[data-page="pythagoras"] .gk-host-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0 18px; }
+  html[data-page="pythagoras"] .gk-host-row .gk-host-btn {
+    min-height: 44px; margin: 0; padding: 8px 18px; border-radius: var(--r-pill);
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-size: .9rem; font-weight: 500; line-height: 1.2; box-shadow: none;
+  }
+  html[data-page="pythagoras"] .gk-host-row .gk-host-btn:is(.active, .gk-on) { background: var(--a-50); border-color: var(--a-300); color: var(--a-800); font-weight: 600; box-shadow: none; }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="pythagoras"] .gk-host-row .gk-host-btn:not(.active):not(.gk-on):hover { border-color: var(--line-strong); color: var(--ink); }
+  }
+  html[data-page="pythagoras"] #root .srn :is(.srn-skip, .srn-end .center, .srn-banner) { text-align: center; }
+}

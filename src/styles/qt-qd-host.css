@@ -1,0 +1,17 @@
+/* quadrilaterals: the button "תרגול נוסף" among a chapter's own tabs (GeoHost row in "מהו מרובע", SubChapters in the shapes).
+   Loaded by src/topics/quadrilaterals/more.jsx, so it is there before a type is opened. Same look as the topic's own tabs. */
+@layer page {
+  html[data-page="quadrilaterals"] #root .gk-host-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 10px; }
+  html[data-page="quadrilaterals"] #root .gk-host-row .gk-host-btn {
+    min-height: 44px; margin: 0; padding: 8px 18px; border-radius: var(--r-pill);
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    font-size: .9rem; font-weight: 500; line-height: 1.2; box-shadow: none;
+  }
+  html[data-page="quadrilaterals"] #root .gk-host-row .gk-host-btn:is(.active, .gk-on) { background: var(--a-50); border-color: var(--a-300); color: var(--a-800); font-weight: 600; }
+  html[data-page="quadrilaterals"] #root .sub-tabs > .gk-more-btn { min-height: 44px; }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="quadrilaterals"] #root .gk-host-row .gk-host-btn:not(.active):not(.gk-on):hover { border-color: var(--line-strong); color: var(--ink); }
+  }
+}
+/* outside the layers, like the rule it answers (topic-fixes.css numbers the units): "תרגול נוסף" is not unit number 5 */
+html[data-page="quadrilaterals"] #root .sc-tabs .sub-tab.gk-more-btn::before { content: none; }
