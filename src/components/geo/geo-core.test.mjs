@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   layout, textErrors, textBox, honestyIssues, interiorAngles, polyAngles, roundToSum, sqLen, shoelace2, gcd,
-  reflectPt, turnPt, transformPt, partsNear, circlePath, arcPath, rng, STAGE_W, STAGE_H, SIZE, badgeSpot, inPoly, bestH,
+  reflectPt, turnPt, transformPt, partsNear, circlePath, arcPath, rng, STAGE_W, STAGE_H, SIZE, badgeSpot, badgeErrors, inPoly, bestH,
+  plateTexts, haloEnds, segBoxDist, ASK_FAR, BADGE_OFF, HALO_W,
 } from './geo-core.js';
 import { FAMILIES, EQ_LONGEST, exprFig, evalExpr } from './geo-samples.js';
 import { checkMulti, checkSet, readValue, eqSolved } from './steps-core.js';
@@ -122,13 +123,81 @@ test('✓ / ✕ badges: beside their part, never on a line, mark, arc, point or 
       const ids = [...L.angles.filter((a) => !a.spec.right).map((a) => a.id), ...L.lines.map((g) => g.id), ...L.polys.map((p) => p.id)];
       for (const id of ids) {
         const p = badgeSpot(L, id);
-        const fake = { ...L, texts: [...L.texts, { kind: 'badge', text: '✓', x: p[0], y: p[1], w: 20, h: 20 }] };
-        assert.deepEqual(textErrors(fake).filter((m) => /badge/.test(m) || /"✓"/.test(m)), [], `${name} seed ${s} H ${H}: badge of ${id}`);
+        assert.deepEqual(badgeErrors(L, p), [], `${name} seed ${s} H ${H}: badge of ${id}`);
         all++; if (L.polys.every((pg) => !inPoly(p, pg.pts))) outside++;
       }
     }
   }
   assert.ok(outside / all > 0.9, `badges off the figure: ${outside}/${all}`);
+});
+
+test('a side\'s ✓ / ✕ is pinned 14px from it when a spot is free there, and its "?" is never more than 22px away', () => {
+  const tri = { points: { A: [0, 0], B: [9, 0], C: [3.4, 5.5] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }] };
+  const L = layout(tri, { H: 200 });
+  for (const g of L.lines) {
+    const p = badgeSpot(L, g.id), m = [(g.a[0] + g.b[0]) / 2, (g.a[1] + g.b[1]) / 2];
+    assert.ok(Math.abs(Math.hypot(p[0] - m[0], p[1] - m[1]) - BADGE_OFF) < 0.1, `${g.id}: a bare side has its badge 14px from its middle`);
+  }
+  const off = (L2, t) => { const g = L2.lines.find((x) => x.id === t.for), d = [g.b[0] - g.a[0], g.b[1] - g.a[1]], n = Math.hypot(...d); return Math.abs(d[0] * (t.y - g.a[1]) - d[1] * (t.x - g.a[0])) / n; };
+  let seen = 0;
+  for (const gen of Object.values(FAMILIES)) for (let s = 1; s <= SEEDS; s++) for (const H of STAGE_H) {
+    const L2 = layout(gen(rng(s * 7919)), { H });
+    for (const t of L2.texts) if (t.kind === 'ask' && String(t.for).startsWith('s:')) { seen++; assert.ok(off(L2, t) <= ASK_FAR + 0.01); }
+  }
+  assert.ok(seen > 1000);
+});
+
+test('the body fill: the outer polygon only; off for regions, for a layer underneath, or when the figure says so', () => {
+  const P = { A: [0, 4], B: [-3, 0], C: [3, 0], M: [0, 0] };
+  const outer = { id: 't', pts: ['A', 'B', 'C'] }, half = { id: 'h', pts: ['A', 'B', 'M'] };
+  const body = (fig, opt) => layout(fig, { H: 200, ...opt }).polys.filter((p) => p.body).map((p) => p.id);
+  assert.deepEqual(body({ points: P, polys: [outer] }), ['t']);
+  assert.deepEqual(body({ points: P, polys: [half, outer] }), ['t']);
+  assert.deepEqual(body({ points: P, polys: [outer], regions: [{ id: 'r', pts: ['A', 'B', 'M'] }] }), []);
+  assert.deepEqual(body({ points: P, polys: [outer], body: false }), []);
+  const under = () => [{ id: 'g', segs: [[[0, 190], [288, 190]]] }];
+  assert.deepEqual(body({ points: P, polys: [outer] }, { under }), []);
+  assert.deepEqual(body({ points: P, polys: [outer], body: true }, { under }), ['t']);
+});
+
+test(`a layer under the figure: its lines are obstacles for every text and badge (${SEEDS} seeds)`, () => {
+  // a wall behind the upright side and a ground line under the base, as a story draws them (in screen pixels, from L)
+  const under = (L) => {
+    const C = L.pts.C, A = L.pts.A, B = L.pts.B, x = C[0] - 5, y = C[1] + 4;
+    return [{ id: 'wall', segs: [[[x, A[1] - 8], [x, y]], [[x - 10, A[1] - 8], [x - 10, y]]] }, { id: 'ground', segs: [[[x - 14, y], [B[0] + 18, y]]] }];
+  };
+  for (let s = 1; s <= SEEDS; s++) {
+    const r = rng(s * 613), a = r.int(4, 8), b = r.int(5, 9);
+    if (a === b) continue;
+    const fig = { points: { C: [0, 0], A: [0, a], B: [b, 0] }, hide: ['A', 'B', 'C'], polys: [{ id: 't', pts: ['A', 'B', 'C'] }],
+      sides: [{ a: 'A', b: 'B', ask: true }, { a: 'C', b: 'A', value: String(a) }, { a: 'C', b: 'B', value: String(b) }], angles: [{ v: 'C', a: 'A', b: 'B', right: true }] };
+    const L = layout(fig, { H: 240, under });
+    assert.equal(L.under.length, 2);
+    assert.ok(L.obs.some((o) => o.id === 'u:wall') && L.obs.some((o) => o.id === 'u:ground'));
+    assert.deepEqual(L.errors, [], `seed ${s}`);
+    for (const g of L.lines) assert.deepEqual(badgeErrors(L, badgeSpot(L, g.id)), [], `seed ${s} ${g.id}`);
+  }
+});
+
+test('numbers win: exactly the texts on a halo, a hatch or a tint get a white plate; a halo stops before the corners', () => {
+  const fig = { points: { A: [0, 0], B: [9, 0], C: [3.4, 5.5] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], sides: [{ a: 'A', b: 'B', value: '9' }],
+    angles: [{ id: 'aA', v: 'A', a: 'B', b: 'C', value: '58°' }, { id: 'aB', v: 'B', a: 'C', b: 'A', value: '46°' }, { id: 'aC', v: 'C', a: 'A', b: 'B', ask: true }] };
+  const L = layout(fig, { H: 200 }), names = (st) => plateTexts(L, st).map((i) => L.texts[i].text).sort();
+  assert.deepEqual(names({}), [], 'nothing touched, no plate (the light body fill is not a tint)');
+  assert.deepEqual(names({ aA: 'selected' }), ['58°']);
+  assert.deepEqual(names({ t: 'ok' }), ['46°', '58°', '?']);
+  const base = L.lines.find((g) => g.id === 's:AB'), [p, q] = haloEnds(base);
+  assert.ok(p[0] - base.a[0] === 12 && base.b[0] - q[0] === 12);
+  for (const i of L.texts.keys()) { const t = L.texts[i], b = [t.x - t.w / 2, t.y - t.h / 2, t.x + t.w / 2, t.y + t.h / 2]; assert.equal(plateTexts(L, { 's:AB': 'focus' }).includes(i), segBoxDist(p, q, b) < HALO_W / 2 + 0.5); }
+});
+
+test('honesty: one arc on each of two unequal angles is a lie too; a rectangle needs no ticks', () => {
+  const P = { A: [0, 0], B: [6, 0], C: [2, 4] }, t = [{ id: 't', pts: ['A', 'B', 'C'] }];
+  assert.ok(honestyIssues({ points: P, polys: t, angles: [{ v: 'A', a: 'B', b: 'C', arcs: 1 }, { v: 'B', a: 'C', b: 'A', arcs: 1 }] }).some((m) => /arcs say/.test(m)));
+  assert.ok(!honestyIssues({ points: P, polys: t, angles: [{ v: 'A', a: 'B', b: 'C', value: '63°' }, { v: 'B', a: 'C', b: 'A', value: '45°' }] }).some((m) => /arcs say/.test(m)));
+  const R = { points: { A: [0, 0], B: [7, 0], C: [7, 4], D: [0, 4] }, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }] };
+  assert.ok(honestyIssues(R).some((m) => /≈/.test(m)));
+  assert.deepEqual(honestyIssues({ ...R, angles: ['A', 'B', 'C', 'D'].map((v, i, n) => ({ v, a: n[(i + 3) % 4], b: n[(i + 1) % 4], right: true })) }), []);
 });
 
 test('stage height: flat figures take a lower stage, tall ones the full 288', () => {
@@ -251,4 +320,17 @@ test('fork rule: the kit never imports the hidden proofs section', () => {
     const src = readFileSync(new URL(`./${f}`, import.meta.url), 'utf8');
     assert.ok(!/from ['"][^'"]*proofs/.test(src), `${f} imports proofs`);
   }
+});
+
+test('a whole angle over the line that splits it (wide): no text, its arc outside the parts, the halves keep one radius', () => {
+  const h = Math.tan(50 * Math.PI / 180);
+  const fig = { points: { A: [0, h], B: [-1, 0], C: [1, 0], M: [0, 0] }, polys: [{ id: 't', pts: ['A', 'B', 'C'] }], segs: [{ a: 'A', b: 'M', kind: 'helper' }],
+    sides: [{ a: 'A', b: 'B', ticks: 1 }, { a: 'A', b: 'C', ticks: 1 }],
+    angles: [{ v: 'A', a: 'B', b: 'M', id: 'p', value: '40°' }, { v: 'A', a: 'M', b: 'C', id: 'q', value: '40°' }, { v: 'A', a: 'B', b: 'C', id: 'w', wide: true }, { v: 'M', a: 'A', b: 'B', id: 'm', right: true, value: '90°' }] };
+  assert.deepEqual(honestyIssues(fig), []);
+  const L = layout(fig, { H: 200 }), by = Object.fromEntries(L.angles.map((a) => [a.id, a]));
+  assert.deepEqual(L.errors, []);
+  assert.equal(by.p.r, by.q.r); assert.ok(by.w.r > by.p.outer);
+  assert.ok(!L.texts.some((t) => t.for === 'w')); assert.ok(L.texts.some((t) => t.for === 'm' && t.text === '90°'));
+  assert.equal(by.w.arcD.length, 0, 'it is drawn only while it is asked');
 });
