@@ -14,18 +14,18 @@ const says = (m, run, rise, want) => {
   const sg = /ו-\[\[[\d.]+\]\] למטה/.test(m) ? -1 : 1; return Number(g[0]) === run && sg * g[1] === (rise || 0) && Math.abs(val(g[2]) - rise / run) < 1e-9 && Math.abs(val(g[3]) - want) < 1e-9 && rise / run !== want;
 };
 test('steps 1 and 2: one right place, true messages, the open picture does not know the answer', () => {
-  for (const [name, spec, other, right, places] of [['step 1', spec1, (it) => ({ ...it, n: -it.n, rise1: -it.rise1 }), (it) => [it.run1, it.rise1], 17], ['step 2', spec2, (it) => ({ ...it, d: it.d + 1, run2: it.run2 + 1 }), (it) => [it.run2, it.rise2], 12]]) {
+  for (const [name, spec, other, right, places] of [['step 1', spec1, (it) => ({ ...it, n: -it.n, rise1: -it.rise1 }), (it) => [it.run1, it.rise1], 13], ['step 2', spec2, (it) => ({ ...it, d: it.d + 1, run2: it.run2 + 1 }), (it) => [it.run2, it.rise2], 12]]) {
     const out = checkSlide({
       makeDeck: () => { const d = deck(seeded(8)); let i = 0; return () => ({ ...d(), key: `k${i++}` }); }, n: 1500,
       spec: (it) => ({ ...spec(it), says: 'התשובה', other: other(it), truth: (v, m) => (name === 'step 1' ? says(m, it.run1, v, it.n / it.d) : says(m, v, it.rise2, it.n / it.d)) }),
     });
-    console.log('lf-5-1-f', name, JSON.stringify(out)); assert.equal(out.places, places); assert.ok(out.cards > 150);
+    console.log('lf-5-1-f', name, JSON.stringify(out)); assert.equal(out.places, places); assert.ok(out.cards > 120);
     for (const it of cards) { const [run, rise] = right(it); eq(rise / run, it.n / it.d); assert.ok(run <= RIGHT && Math.abs(rise) <= UP && rise); }
   }
 });
 test('cards: three different stairs, in the window; texts', () => {
   for (const it of cards) {
-    assert.notEqual(it.run1, it.run2); assert.ok(it.far > WIN[0][1] && Number.isInteger(it.rise3) && it.start2 !== it.run2);
+    assert.notEqual(it.run1, it.run2); assert.ok(WIN[0][0] === -1 && it.far > WIN[0][1] && Number.isInteger(it.rise3) && it.start2 !== it.run2);
     const g1 = maths(ask1(it)), g2 = maths(ask2(it)); eq(val(g1[1]), it.n / it.d); eq(Number(g1[0]), it.run1); eq(val(g2[0]), it.n / it.d); eq(Number(g2[1]), Math.abs(it.rise2)); assert.equal(ask2(it).includes('למטה'), it.n < 0);
     [ask1(it), ask2(it), ask3(it), spec1(it).solved, spec2(it).solved, solved3(it)].forEach((s) => lint(s));
     for (const s of [spec1(it).solved, spec2(it).solved, solved3(it)]) maths(s).at(-1).split(' = ').forEach((f) => eq(val(f), it.n / it.d));

@@ -10,7 +10,7 @@
   .qsp .qgp-shape.is-ok polygon { fill: var(--ok-600); }
   .qsp .qgp-dot.is-live { fill: var(--a-600); }
   .qsp .qgp-dot.is-past { fill: var(--a-300); }
-  .qsp-keys { align-items: center; gap: 2px 18px; min-height: 34px; box-sizing: border-box; font-weight: 700; direction: ltr; }
+  .qsp-keys { align-items: center; gap: 2px 18px; min-height: 46px; box-sizing: border-box; font-weight: 700; direction: ltr; }
   .qsp-key { display: inline-flex; align-items: center; gap: 7px; }
   .qsp-dash { flex: none; width: 24px; height: 0; border-top: 3px solid var(--ink-2); }
   .qsp-dash.is-base { border-top: 2.5px dashed #64748b; }

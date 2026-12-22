@@ -12,7 +12,7 @@ import { COUNT, countOf, options, rangeMsg } from './slide-kit.js';
 export const KMAX = 6;
 export const WIN = [[-7, 7], [-7, 7]];
 export const TEXT = {
-  title: 'ישר אופקי שעולה ויורד',
+  title: 'ישר אופקי',
   label1: '1. נקודה אחת בדיוק',
   label2: '2. בלי נקודות משותפות',
   slider: 'הגובה ⁦k⁩',
@@ -56,7 +56,7 @@ export const meets = (it, k) => { const s = Math.sqrt((k - it.H) / it.a); return
 /** plain data for SlidePad. Open: only the student's own lines, never the parabola */
 export function pic(it, { v, tested, over }) {
   const items = [], keys = [], add = (k, tone) => items.push({ kind: 'line', m: 0, b: k, tone });
-  if (tested !== null) { add(tested, 'tested'); keys.push({ tone: 'tested', text: `[[y = ${tested}]]` }); }
+  if (tested !== null) { if (tested !== v) add(tested, 'tested'); keys.push({ tone: tested === v ? 'live' : 'tested', text: `[[y = ${tested}]]` }); }
   const tone = over && v === it.H ? 'ok' : 'live';
   if (over) { items.push({ kind: 'para', a: it.a, h: it.h, k: it.H, tone: 'given' }); keys.push({ tone: 'given', text: `[[${parabola(it)}]]` }); }
   add(v, tone);

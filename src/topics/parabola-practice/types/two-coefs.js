@@ -55,9 +55,9 @@ export const sliders = (it) => [
 ];
 export const line = (v) => ({ a: 'y =', hot: fq(v.a, 0, v.c) });
 export function check1(it, v) {
-  if (!same(v.c, it.c)) return { msg: `עם [[c = ${num(v.c)}]] הפרבולה חותכת את ציר [[y]] בגובה [[${num(v.c)}]], והנקודה שם בגובה [[${it.c}]]` };
+  if (!same(v.c, it.c)) return { msg: `עם [[c = ${num(v.c)}]] הפרבולה חותכת את ציר [[y]] בגובה [[${num(v.c)}]], והנקודה שם בגובה [[${it.c}]]`, only: 'c' };
   if (same(v.a, it.a)) return { ok: true };
-  return { msg: `עם [[a = ${coef(v.a)}]] ועם [[c = ${it.c}]] הגובה ב-[[x = ${it.p}]] הוא [[${num(at(v, it.p))}]], והנקודה בגובה [[${it.q}]]` };
+  return { msg: `עם [[a = ${coef(v.a)}]] ועם [[c = ${it.c}]] הגובה ב-[[x = ${it.p}]] הוא [[${num(at(v, it.p))}]], ולא [[${it.q}]]`, only: 'a' };
 }
 const sq = (x) => (x < 0 ? `(${x})^2` : `${x}^2`);
 export const solved1 = (it) => `[[${it.p * it.p === 1 ? '' : it.p * it.p}a ${signed(it.c)} = ${it.q}]], ולכן [[a = ${coef(it.a)}]] והנוסחה היא [[${formula(it)}]]`;
@@ -66,8 +66,9 @@ export function pic(it, { v, tested, over }) {
   const items = [], keys = [], para = (w, tone) => { items.push({ kind: 'para', a: w.a, h: 0, k: w.c, tone }); keys.push({ tone, text: `[[${formula(w)}]]` }); };
   const right = over && same(v.a, it.a) && same(v.c, it.c);
   if (tested) para(tested, 'tested');
-  if (over) para(v, right ? 'ok' : 'live'); else items.push({ kind: 'point', at: [0, v.c], tone: 'live' });
-  items.push(...[[0, it.c], [it.p, it.q]].map((p) => ({ kind: 'point', at: p, tone: right ? 'ok' : 'given' })));
+  const on = !over && same(v.c, it.c);                                        // the student's dot sits on the given one
+  if (over) para(v, right ? 'ok' : 'live'); else if (!on) items.push({ kind: 'point', at: [0, v.c], tone: 'live' });
+  items.push({ kind: 'point', at: [0, it.c], tone: right ? 'ok' : on ? 'live' : 'given' }, { kind: 'point', at: [it.p, it.q], tone: right ? 'ok' : 'given' });
   return { win: WIN, still: it.p < 0 ? 'right' : 'left', items, keys, alt: `מערכת צירים ועליה שתי נקודות: ${pt(0, it.c)} ו-${pt(it.p, it.q)}`.replace(/-(?=\d)/g, '−') };
 }
 export const spec = (it) => ({ sliders: sliders(it), line, check: (v) => check1(it, v), answer: { a: it.a, c: it.c }, solved: solved1(it), pic: (view) => pic(it, view) });

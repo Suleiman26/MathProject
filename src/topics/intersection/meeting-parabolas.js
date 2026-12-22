@@ -4,8 +4,8 @@
    parabola is drawn after a check (the student's own). Step 2 (choice): for which c there are no common points. End: it moves freely.
    Changed: in half of the cards the picture is upside down (the fixed one opens down, the moving one up). Else the right range in step 2
    would always be "c < the smaller number".
-   Cards: y = s(ax^2) + d and y = −s(ax^2) + c, a = ½, 1, 2, d = −3..3, |c| ≤ 8: 25 × 2, dealt without a repeat until all were seen.
-   c runs over 14 places, from −5 to 8 (upside down: −8 to 5). Pure logic, no React. Tests: ./meeting-parabolas.test.mjs */
+   Cards: y = s(ax^2) + d and y = −s(ax^2) + c, a = ½, 1, 2, d = −3..3, |c| ≤ 7: 24 × 2, dealt without a repeat until all were seen.
+   c runs over 12 places, from −4 to 7 (upside down: −7 to 4). Pure logic, no React. Tests: ./meeting-parabolas.test.mjs */
 import { pick, shuffle } from '../linear-function/more-kit.js';
 import { fq } from '../parabola-practice/types/pp-kit.js';
 import { num, signed } from '../new/core.js';
@@ -24,9 +24,9 @@ export function card(s, a, d, p, start, r = Math.random) {
   const C = d + 2 * s * a * p * p;
   return { s, a, d, p, C, start, none: -s, limit: d, letter: 'c', ...options(r, 'c', d, -s, C), sig: `${s}|${a}|${d}|${p}` };
 }
-export const range = (s) => (s > 0 ? [-5, 8] : [-8, 5]);
-export const win = (it) => [[-7, 7], it.s > 0 ? [-7, 9] : [-9, 7]];
-export const CARDS = [1, -1].flatMap((s) => [[0.5, 2], [1, 1], [1, 2], [2, 1]].flatMap(([a, p]) => [-3, -2, -1, 0, 1, 2, 3].map((d) => [s, a, s * d, p]))).filter(([s, a, d, p]) => Math.abs(d + 2 * s * a * p * p) <= 8);
+export const range = (s) => (s > 0 ? [-4, 7] : [-7, 4]);
+export const win = (it) => [[-7, 7], it.s > 0 ? [-6, 8] : [-8, 6]];
+export const CARDS = [1, -1].flatMap((s) => [[0.5, 2], [1, 1], [1, 2], [2, 1]].flatMap(([a, p]) => [-3, -2, -1, 0, 1, 2, 3].map((d) => [s, a, s * d, p]))).filter(([s, a, d, p]) => Math.abs(d + 2 * s * a * p * p) <= 7);
 export function start(r, s, C) { const [lo, hi] = range(s); return pick(r, Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter((v) => v !== C)); }
 /** every card once, in a random order, then again */
 export function deck(r = Math.random) {

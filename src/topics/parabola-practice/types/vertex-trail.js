@@ -44,13 +44,13 @@ export const line = (it, b) => ({ a: `y = ${fq(it.a, 0, 0)}`, hot: `${b < 0 ? '-
 export const win = (it) => [[-5, 5], [it.c - 5, it.c + 5]];
 /** plain data for SlidePad: b = the slider, far = the furthest place reached; end = the exercise is over */
 export function pic(it, { v, far, end }) {
-  const dots = passed(STOPS, it.start, far).filter((b) => b !== v).map((b) => ({ kind: 'point', at: [vx(it, b), vy(it, b)], tone: 'past' }));
+  const dots = passed(STOPS, it.start, far).filter((b) => b !== v && !(end && b === 0)).map((b) => ({ kind: 'point', at: [vx(it, b), vy(it, b)], tone: 'past' }));
   return {
     win: win(it), still: 'left',
     items: [
       ...(end ? [{ kind: 'para', a: -it.a, h: 0, k: it.c, tone: 'help' }] : []),
       { kind: 'para', a: it.a, h: vx(it, v), k: vy(it, v), tone: 'live' }, ...dots,
-      { kind: 'point', at: [vx(it, v), vy(it, v)], tone: 'live' }, ...(end ? [{ kind: 'point', at: [0, it.c], tone: 'ok' }] : []),
+      ...(end && v === 0 ? [] : [{ kind: 'point', at: [vx(it, v), vy(it, v)], tone: 'live' }]), ...(end ? [{ kind: 'point', at: [0, it.c], tone: 'ok' }] : []),
     ],
     alt: `הפרבולה והקודקוד שלה כאשר b הוא ${v}`.replace('-', '−'),
   };

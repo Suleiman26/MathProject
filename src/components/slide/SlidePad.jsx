@@ -13,6 +13,8 @@ import GraphPad from '../graph/GraphPad';
 import { Glued } from '../../topics/statistics/more-ui';
 import { curve } from '../../topics/parabola-practice/types/graph-kit.js';
 
+const hebrew = (t) => (/[א-ת]/.test(t) ? 'rtl' : undefined);
+
 export default function SlidePad({ p }) {
   const items = p.items.map((s) => (s.kind === 'para' ? curve(s, p.win, s.tone) : s));
   return (
@@ -20,7 +22,7 @@ export default function SlidePad({ p }) {
       <GraphPad win={p.win} look={p.look || 'mini'} still={p.still || 'left'} items={items} label={p.alt} />
       {p.keys && (
         <figcaption className="qgp-line qsp-keys">
-          {p.keys.map((k) => <span key={k.tone + k.text} className="qsp-key"><i className={`qsp-dash is-${k.tone}`} aria-hidden="true" /><Glued text={k.text} /></span>)}
+          {p.keys.map((k) => <span key={k.tone + k.text} className="qsp-key" dir={hebrew(k.text)}><i className={`qsp-dash is-${k.tone}`} aria-hidden="true" /><span><Glued text={k.text} /></span></span>)}
         </figcaption>
       )}
     </figure>

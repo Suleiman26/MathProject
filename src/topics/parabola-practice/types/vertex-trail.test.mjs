@@ -23,7 +23,7 @@ test('the picture and the table: the turning point is really there, inside the w
       const y = curve({ a: it.a, h: x, k: vy(it, b) }, w).pts.map((p) => p[1]); assert.ok(Math.max(...y) - Math.min(...y) >= 3); assert.ok(Math.min(...y) >= w[1][0] && Math.max(...y) <= w[1][1]);
       lint(`[[${Object.values(line(it, b)).join(' ')}]]`);
       const p = pic(it, { v: b, far, end: true }), dots = p.items.filter((i) => i.kind === 'point').map((i) => i.at); assert.ok(roomy(w, dots, 'left'), JSON.stringify(dots));
-      assert.ok(dots.length === 6 && !pic(it, { v: b, far, end: false }).items.some((i) => i.tone === 'ok'));
+      assert.ok(dots.length === 5 && new Set(dots.map(String)).size === 5 && !pic(it, { v: b, far, end: false }).items.some((i) => i.tone === 'ok'));
     }
     const k = (t[4].y - t[0].y) / 8; near(it.X, k * it.B); assert.deepEqual(check1(it, [String(it.X)]).ok, [true]);
     assert.equal(trail(it, it.start).filter((c) => c.y !== undefined).length, 1);

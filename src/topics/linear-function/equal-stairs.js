@@ -4,20 +4,20 @@
    student's own numbers; its slope is said only after a check, and the line of the wanted slope only when a step is over.
    Changed: the given side is written in the question and drawn dark, not shown as a second, locked slider: one slider and the picture
    stay on one phone screen together.
-   Slopes: ±2, ±3, ±½, ±⅓, ±3/2, ±⅔; up or down −8..8 (17 places), to the right 1..12 (12 places).
+   Slopes: ±2, ±3, ±½, ±⅓, ±3/2, ±⅔; up or down −6..6 (13 places), to the right 1..12 (12 places).
    Pure logic, no React. Tests: ./equal-stairs.test.mjs */
 import { ri, pick, fracStr, wholeRatio, checkNums, makeDeck } from './more-kit.js';
 import { firstThen } from '../../components/sort/sort-core.js';
 
-export const UP = 8, RIGHT = 12;
+export const UP = 6, RIGHT = 12;
 export const FROM = [1, 1];                               // every stair starts here
-export const WIN = [[0, 13], [-7, 9]];
+export const WIN = [[-1, 13], [-5, 7]];                   // from −1: room for the minus signs left of the y axis
 export const TEXT = {
   title: 'מדרגות שוות',
   label1: '1. כמה למעלה או למטה?',
   label2: '2. כמה ימינה?',
   label3: '3. מדרגה ארוכה',
-  up: 'למעלה או למטה',
+  up: 'הגובה',
   right: 'ימינה',
   lesson: 'מדרגות בגדלים שונים יושבות על אותו ישר כשהיחס בין השינוי למעלה או למטה לבין הצעדים ימינה נשאר שווה',
 };
@@ -31,7 +31,7 @@ const SLOPES = [[2, 1], [2, 1], [1, 2], [1, 2], [1, 3], [1, 3], [2, 3], [2, 3], 
 export function make(r = Math.random) {
   const [m, d] = pick(r, SLOPES), n = pick(r, [-1, 1]) * m, ks = sizes(m, d);
   const k1 = pick(r, ks.filter((k) => k > 1)), rest = ks.filter((k) => k !== k1), k2 = pick(r, rest.length > 1 ? rest.filter((k) => k > 1) : rest);
-  let start2; do { start2 = ri(r, 1, RIGHT); } while (start2 === k2 * d);
+  const run2 = k2 * d, below = run2 > 1 && (run2 === RIGHT || r() < 0.5), start2 = below ? ri(r, 1, run2 - 1) : ri(r, run2 + 1, RIGHT);   // the way to go is a coin toss
   return card(n, d, k1, k2, d * pick(r, d === 1 ? [15, 20, 25, 30, 40] : d === 2 ? [10, 15, 20, 25, 30] : [7, 8, 10, 15, 20]), start2);
 }
 /** his slope 1/2 and his stair 6, 3 */

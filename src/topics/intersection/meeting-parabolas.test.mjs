@@ -22,10 +22,10 @@ test('step 1: one right c, true messages, the open picture does not know it', ()
       truth: (c, m) => { const g = [...m.matchAll(/\[\[(?:[a-z] = )?(-?[\d.]+)\]\]/g)].map((x) => Number(x[1])), [f, h] = both(it); return g[0] === c && g[1] === it.p && g[2] === h(c)(it.p) && g[3] === f(it.p) && g[2] !== g[3]; },
     }),
   });
-  console.log('ix-3-2-d', JSON.stringify(out), CARDS.length); assert.equal(out.places, 14); assert.equal(out.cards, CARDS.length);
+  console.log('ix-3-2-d', JSON.stringify(out), CARDS.length); assert.equal(out.places, 12); assert.equal(out.cards, CARDS.length);
 });
 test('the deck: no card comes back inside 8 rounds; the start is never right; the picture holds every place', () => {
-  cards.forEach((it, i) => { for (let k = 1; k <= 8 && i - k >= 0; k++) if (i % 50 > 8) assert.notEqual(it.sig, cards[i - k].sig); assert.notEqual(it.start, it.C); if (i) assert.notEqual(it.sig, cards[i - 1].sig); });
+  cards.forEach((it, i) => { for (let k = 1; k <= 8 && i - k >= 0; k++) if (i % CARDS.length > 8) assert.notEqual(it.sig, cards[i - k].sig); assert.notEqual(it.start, it.C); if (i) assert.notEqual(it.sig, cards[i - 1].sig); });
   for (const it of cards.slice(0, CARDS.length)) {
     const [f, g] = both(it), n = counter(it), w = win(it); assert.equal(f(it.p), g(it.C)(it.p)); assert.equal(f(-it.p), g(it.C)(-it.p));
     const [lo, hi] = range(it.s);
