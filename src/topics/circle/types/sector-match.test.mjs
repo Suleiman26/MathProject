@@ -29,7 +29,7 @@ test('every sector × every other area: the reason is true and never gives the a
     if (n === c.n) continue;
     const w = why(c, `a${n}`), m = maths(w).slice(2); lint(w);
     assert.ok(w.includes(`[[${c.r}]]`) && w.includes(`[[${c.a}°]]`));
-    if (/הקשת/.test(w)) { assert.ok(Math.abs(n - (c.a / 360) * 2 * c.r) < 1e-9 && maths(w)[0].replace(/^π$/, '1π') === `${n}π`); continue; }
+    if (/מההיקף/.test(w)) { assert.ok(Math.abs(n - (c.a / 360) * 2 * c.r) < 1e-9 && maths(w)[0].replace(/^π$/, '1π') === `${n}π`); continue; }
     const [, p, q] = /\{(\d+)\|(\d+)\}/.exec(m[0]), whole = Number(m[1].replace('π', ''));
     assert.equal(p / q, c.a / 360); assert.equal(whole, c.r * c.r); assert.notEqual(whole, c.n);
   }

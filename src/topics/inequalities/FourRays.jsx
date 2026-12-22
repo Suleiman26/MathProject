@@ -1,5 +1,5 @@
 'use client';
-/* "ארבע קרניים" (qtypes ineq-2-1-d with ineq-2-2-f): tab "תרגול נוסף" of chapter "2. ציר מספרים" (list ./more.jsx).
+/* "ארבעה ציורים" (qtypes ineq-2-1-d with ineq-2-2-f): tab "תרגול נוסף" of chapter "2. ציר מספרים" (list ./more.jsx).
    The boxes are small rays in the look of the shared number line (src/components/line/MarkLine.jsx Parts, Ring; its colours).
    Frame: IQRun (./iq-ui.jsx); step: the shared sorting step (src/components/sort). Logic: ./four-rays.js. Styles: qt-match-2.css */
 import React from 'react';

@@ -3,7 +3,7 @@
    angles 30°..270° (no 150°). The largest area of a round is at most 4 times the smallest. At most 3 cards in a box; a box
    may take one card, or none.
    Never a round that "a bigger radius" or "a bigger angle = a bigger area" sorts. A reason gives the part of the circle and the
-   area of the whole circle, never the product; a card put on the length of its arc hears that. Pure logic, no React.
+   area of the whole circle, never the product; a card put on its part of the circumference hears that. Pure logic, no React.
    Tests: ./sector-match.test.mjs */
 import { pi, shuffle, pick } from './circ-kit.js';
 import { firstThen, MATCH_NOTE } from '../../../components/sort/sort-core.js';
@@ -48,7 +48,7 @@ export const boxesOf = (it) => it.ns.map((n) => ({ id: `a${n}`, title: `[[${pi(n
 export function why(c, said) {
   const arc = (c.r * c.a) / 180;
   const own = `ברדיוס [[${c.r}]] ובזווית [[${c.a}°]]`;
-  if (said === `a${arc}`) return `[[${pi(arc)}]] הוא אורך הקשת ${own}, לא שטח הגזרה`;
+  if (said === `a${arc}`) return `[[${pi(arc)}]] הוא חלק מההיקף של המעגל ${own}, לא חלק מהשטח שלו`;
   return `${own} הגזרה היא [[{${PART[c.a]}}]] מהמעגל, ושטח המעגל כולו הוא [[${pi(c.r * c.r)}]]`;
 }
 export const spec = (it) => ({ cards: it.cards, boxes: boxesOf(it), why });

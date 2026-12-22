@@ -21,7 +21,7 @@ export function MiniPart({ part, turn = 0 }) {
       {part === 'rad' && line(O, P(35 + turn))}
       {part === 'dia' && line(P(25 + turn), P(205 + turn))}
       {part === 'cho' && line([x1, y1], [x2, y2])}
-      {part === 'tan' && <>{line([f(tx - 25 * ux), f(ty - 25 * uy)], [f(tx + 25 * ux), f(ty + 25 * uy)])}<circle className="qm2-dot is-touch" cx={f(tx)} cy={f(ty)} r="3" /></>}
+      {part === 'tan' && <>{line([f(tx - 22 * ux), f(ty - 22 * uy)], [f(tx + 22 * ux), f(ty + 22 * uy)])}<circle className="qm2-dot is-touch" cx={f(tx)} cy={f(ty)} r="3" /></>}
       <circle className="qm2-dot" cx={C} cy={C} r="2.4" />
     </svg>
   );

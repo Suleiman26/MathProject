@@ -1,4 +1,4 @@
-/* "ארבע קרניים" (qtypes ineq-2-1-d with ineq-2-2-f), chapter "2. ציר מספרים" (batch M2; plan-match.md + Fable's review).
+/* "ארבעה ציורים" (qtypes ineq-2-1-d with ineq-2-2-f), chapter "2. ציר מספרים" (batch M2; plan-match.md + Fable's review).
    Boxes = four small rays from the same number n (1..20): left / right, empty / full circle. Six cards:
      2 or 4 inequalities, exactly half of them with the number first (x < 2, 2 > x, 2 <= x …), so "the sign is an arrow" and its
        mirror are right on half of them, never on a round;
@@ -10,7 +10,7 @@ import { PHRASES } from './words-sign.js';
 import { splitBoxes, firstThen, MATCH_NOTE } from '../../components/sort/sort-core.js';
 
 export const TEXT = {
-  title: 'ארבע קרניים', label: 'מיון הכרטיסים', ask: 'איזה ציור מתאים לכל כרטיס?', hint: MATCH_NOTE,
+  title: 'ארבעה ציורים', label: 'מיון הכרטיסים', ask: 'איזה ציור מתאים לכל כרטיס?', hint: MATCH_NOTE,
   lesson: 'קודם הכיוון: אילו מספרים מתאימים, הקטנים או הגדולים. אחר כך העיגול: מלא כשהמספר עצמו מתאים, וריק כשהוא לא מתאים',
 };
 /** the boxes as they lie: left rays on the left, empty circles above */
@@ -40,7 +40,7 @@ const F = (rel, i) => forms(rel, 2)[i];
 export const FIRST = [round(2, [F('le', 0), F('gt', 0), F('ge', 2), F('lt', 0), F('le', 3), F('ge', 0)])];
 
 const SIDE = { true: 'שמאלה', false: 'ימינה' };
-export const boxesOf = (it) => ORDER.map((rel) => ({ id: rel, title: `קרן ${SIDE[isLeft(rel)]} מ-[[${it.n}]], עיגול ${isClosed(rel) ? 'מלא' : 'ריק'}` }));
+export const boxesOf = (it) => ORDER.map((rel) => ({ id: rel, title: `קו צבוע ${SIDE[isLeft(rel)]} מ-[[${it.n}]], עיגול ${isClosed(rel) ? 'מלא' : 'ריק'}` }));
 /** a number that fits the card: 0 on the left, the next ten on the right */
 export const witness = (rel, n) => (isLeft(rel) ? 0 : 10 * Math.floor(n / 10) + 10);
 export function why(c, said) {
