@@ -39,6 +39,13 @@
   html[data-page] #root .mvs-board:not(.is-open) .mvs-p.is-hole { border-color: var(--ok-600); }
   html[data-page] #root .mvs-board.is-shown .mvs-p.is-hole { border-color: var(--line-strong); }
 
+  @media (max-width: 359px) { /* three wide factors in one row, x · (x - 7) · (x - 3), stay inside the card */
+    html[data-page] #root .mvs-frac.nw-fr > .mvs-frow { padding-inline: 2px; }
+    html[data-page] #root .mvs-frac .mvs-frow .mvs-piece { padding-inline: 2px; }
+    html[data-page] #root .mvs-frac .mvs-frow .mvs-face { padding-inline: 5px; font-size: 1.16rem; }
+    html[data-page] #root .mvs-frac .mvs-frow .mvs-p.is-op { margin-inline: 0; }
+  }
+
   html[data-page] #root .mvs-tile.ptt-tile { touch-action: manipulation; cursor: pointer; }
   html[data-page] #root .mvs-tile.ptt-tile.is-red { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-700); }
   html[data-page] #root .mvs-tile.ptt-tile:not(:disabled):active { transform: scale(.95); }
