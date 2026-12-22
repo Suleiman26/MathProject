@@ -3,6 +3,7 @@
    The whole box is the target: its head button lies under the cards and fills it. Cards ≥ 44px. Accent = the topic's --a-*. */
 @layer page {
   .srn:has(.qso) { max-width: 760px; margin-inline: auto; }
+  .srn:has(.qso) :is(.center, .srn-banner) { text-align: center; }          /* outside an engine chapter the parabola page has no rule for it */
   .qso .gk-bn { max-width: none; gap: 12px; margin-top: 4px; }
   .qso :is(.nw-m, .nw-v) { color: inherit !important; }
   .qso-say { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

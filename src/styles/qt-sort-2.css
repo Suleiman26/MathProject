@@ -1,8 +1,6 @@
 /* What the sorting types of batch 2 add to the shared step (src/styles/qt-sort.css): lf-7-1-e, lf-9-1-f, lf-5-1-e, pp-2-2-e,
    pp-4-1-e, ix-3-2-e. Prefix qs2-; everything sits under .qs2 (the class of their StepRun), so no other sorting type changes. */
 @layer page {
-  .qs2 :is(.center, .srn-banner) { text-align: center; }          /* outside an engine chapter the parabola page has no rule for it */
-
   /* boxes with a name of two or three words: it wraps in its own column beside the cards (one under the other on a phone) */
   .qs2-names .qso .is-rows .gk-bn-head > span:first-child { max-width: 64px; line-height: 1.25; text-align: start; }
   .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 76px; }
