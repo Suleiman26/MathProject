@@ -47,6 +47,7 @@
   .qgp-mine.is-wrong .qgp-halo { fill: var(--bad-600); }
   .qgp-svg.is-ok .qgp-pt { fill: var(--ok-600); }
   .qgp-mine.is-held .qgp-pt { r: 9px; }
+  .qgp-mine.is-held path.qgp-pt { transform: scale(1.35); }
   .qgp-mine.is-held .qgp-halo { r: 20px; opacity: .28; }
   .qgp-x { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
   .qgp-k { font-size: 10.5px; font-weight: 800; text-anchor: middle; fill: #fff; }
@@ -75,11 +76,12 @@
   .qgp-shape.is-miss path { stroke: var(--bad-600); stroke-width: 2; stroke-dasharray: 6 5; opacity: .85; }
   .qgp-shape:is(.is-part, .is-part-bad) path { stroke: var(--ok-600); stroke-width: 5; }
   .qgp-shape.is-part-bad path { stroke: var(--bad-600); }
+  .is-rail .qgp-num { stroke-width: 7px; }                                    /* a thick graph goes right past the numbers of the roots */
   .is-hollow .qgp-pt { fill: #fff; stroke: var(--qgp-dot); stroke-width: 2.6; }
   .qgp-svg.is-ok.is-hollow .qgp-pt { fill: #fff; stroke: var(--ok-600); }
 
   /* `toggle`: which way the parabola opens */
-  .qgp-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: clamp(288px, 100%, 400px); margin: 0 calc((100% - clamp(288px, 100%, 400px)) / 2) 8px; }
+  .qgp-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: clamp(272px, 100%, 400px); margin: 0 calc((100% - clamp(272px, 100%, 400px)) / 2) 8px; }
   .qgp-way { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; margin: 0; padding: 4px 10px; border: 2px solid var(--line-strong); border-radius: 14px; background: #fff; color: var(--ink-2); font: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 140ms ease, border-color 140ms ease; }
   .qgp-way[aria-pressed="true"] { border-color: var(--a-600); background: var(--a-50); color: var(--a-800); }
   .qgp-way:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
@@ -88,10 +90,9 @@
   .qgp-ways.is-ok .qgp-way[aria-pressed="true"] { border-color: var(--ok-600); background: var(--ok-50, #f0fdf4); color: var(--ok-700, #15803d); }
 
   /* `parabola`: which point is which */
-  .qgp-roles { display: inline-flex; gap: 10px; }
-  .qgp-roles > span { display: inline-flex; align-items: center; gap: 3px; }
+  .qgp-roles { display: inline-flex; align-items: center; gap: 4px; }
   .qgp-roles svg { flex: none; }
-  .qgp-roles :is(path, circle) { fill: #ea580c; }
+  .qgp-roles path { fill: #ea580c; }
 
   @media (prefers-reduced-motion: reduce) {
     .qgp-shape.is-move path { animation: none; stroke-dashoffset: 0; }

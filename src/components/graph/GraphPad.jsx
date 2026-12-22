@@ -106,7 +106,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
   return (
     <>
       <svg
-        ref={svg} className={`qgp-svg is-${state}${open ? ' is-open' : ''}${still ? ` is-still is-${look}` : ''}${hollow ? ' is-hollow' : ''}`} viewBox={`0 0 ${W} ${r1(f.H)}`} direction="ltr" role={hands ? 'group' : 'img'} aria-label={label || 'מערכת צירים'}
+        ref={svg} className={`qgp-svg is-${state}${open ? ' is-open' : ''}${still ? ` is-still is-${look}` : ''}${hollow ? ' is-hollow' : ''}${rail ? ' is-rail' : ''}`} viewBox={`0 0 ${W} ${r1(f.H)}`} direction="ltr" role={hands ? 'group' : 'img'} aria-label={label || 'מערכת צירים'}
         style={{ '--qgp-bg': L.bg, '--qgp-grid': L.grid, '--qgp-axis': L.axis, '--qgp-num': L.num, '--qgp-dot': L.dot, '--qgp-given': L.given }}
       >
         <rect
@@ -137,7 +137,7 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
           {value.map((p, i) => p && (
             <g key={i} className={`qgp-mine${wrong(p, i) ? ' is-wrong' : ''}${held === i ? ' is-held' : ''}`} transform={`translate(${r1(f.X(p[0]))} ${r1(f.Y(p[1]))})`}>
               {open && !still && <circle className="qgp-halo" r="10" />}
-              {roles && !i ? <path className="qgp-pt" d={DIAMOND(9)} /> : <circle className="qgp-pt" r={!still && (order || wrong(p, i)) ? 8 : DOT} />}
+              {roles && !i ? <path className="qgp-pt" d={DIAMOND(DOT + 1.5)} /> : <circle className="qgp-pt" r={!still && (order || wrong(p, i)) ? 8 : DOT} />}
               {wrong(p, i) ? <path className="qgp-x" d="M-3 -3l6 6M3 -3l-6 6" /> : order && !roles && <text className="qgp-k" stroke="none" y="3.7">{i + 1}</text>}
             </g>
           ))}

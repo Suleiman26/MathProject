@@ -51,7 +51,7 @@ export function grade(p, v) {
   return r.ok || r.empty || !r.more ? r : { ...r, msg: `${r.msg}\n${NOTE[p.clearNote || p.line ? 'moreThen' : 'more'](r.more)}` };
 }
 
-const Roles = () => <b className="qgp-roles">{NOTE.roles.map((t, i) => <span key={t}><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true">{i ? <circle r="5" /> : <path d={DIAMOND(6)} />}</svg>{t}</span>)}</b>;
+const Roles = () => <b className="qgp-roles"><svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d={DIAMOND(6)} /></svg>{NOTE.turnName}</b>;
 
 function GraphStep(p) {
   const { label, ask, look, win, given = [], line, pin, parabola, toggle, rail, above, missed, hollow, answer, after, solved, foot, clearNote = !!(line || parabola || toggle), onValue, onEnd, still } = p, n = need(p);

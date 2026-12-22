@@ -7,7 +7,7 @@
 import { withFixed } from '../../equations-advanced/more-kit.js';
 import { badLine, paraAt } from '../../../components/graph/graph-core.js';
 import { deckOf, fq, ltr, pick } from './pp-kit.js';
-import { around, axisLine, curve, roomy, side, xWindow } from './graph-kit.js';
+import { around, axisLine, curve, roomy, xWindow } from './graph-kit.js';
 
 export const TEXT = {
   title: 'הפרבולה הנסתרת', label: 'בניית הפרבולה', menu: 'הממצאים',
@@ -17,13 +17,13 @@ export const TEXT = {
   lesson: 'כל ממצא מצמצם את האפשרויות. קודקוד ועוד נקודה אחת כבר קובעים פרבולה אחת',
 };
 export const KEYS = ['dir', 'axis', 'cut', 'root', 'top'];
-export const NAMES = { dir: 'לאן פתוחה', axis: 'ציר הסימטריה', cut: `חיתוך עם ציר ${ltr('y')}`, root: 'שורש אחד', top: 'גובה הקודקוד' };
+export const NAMES = { dir: 'לאן פתוחה', axis: 'ציר הסימטריה', cut: `חיתוך ציר ${ltr('y')}`, root: 'שורש אחד', top: 'גובה הקודקוד' };
 
 /** e: which root is the finding, −1 the left one, 1 the right one · w: from the axis to a root */
 export function card(a, h, w, e, key) {
   const k = -a * w * w, c = a * h * h + k, win = [xWindow(h, [h - w, h + w]), around([k, c], 10, a > 0), 26], p = { a, h, k };
   const far = [0, 2 * h].find((x) => x > win[0][0] && x < win[0][1]);
-  return { key, ...p, w, b: -2 * a * h, c, root: h + e * w, win, answer: [[h, k], c === k ? [h + w, 0] : [far, c]], still: side(win, [curve(p, win)], [[h, k], [h - w, 0], [h + w, 0], [0, c]], h), sig: `${a}|${h}|${w}|${e}` };
+  return { key, ...p, w, b: -2 * a * h, c, root: h + e * w, win, answer: [[h, k], c === k ? [h + w, 0] : [far, c]], still: h < 0 ? 'right' : 'left', sig: `${a}|${h}|${w}|${e}` };
 }
 export const okCard = ({ a, h, k, c, w, win, win: [X, Y], still }) => h && c && Y[1] - Y[0] <= 11 && X[1] - X[0] <= 10 && X[0] + X[1] !== 2 * h && !(Math.abs(a) === 2 && w > 2) && roomy(win, [[h, k], [h - w, 0], [h + w, 0], [0, c]], still);
 export const POOL = [1, -1, 2, -2].flatMap((a) => [1, 2, 3].flatMap((w) => [-4, -3, -2, -1, 1, 2, 3, 4].flatMap((h) => [-1, 1].map((e) => card(a, h, w, e, 'p'))))).filter(okCard);

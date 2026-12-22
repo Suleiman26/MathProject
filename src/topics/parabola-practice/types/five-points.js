@@ -61,7 +61,7 @@ export const step1 = (it) => ({
 });
 /* step 2 */
 export const rows2 = [{ name: ltr('y =') }];
-export const ask2 = (it) => `מה ה-[[y]] של הנקודה על אותה פרבולה, שבה [[x = ${it.X}]]?`;
+export const ask2 = (it) => `על הפרבולה [[${eq(it)}]] יש נקודה שבה [[x = ${it.X}]], מה ה-[[y]] שלה?`;
 export function check2(it, vals) {
   const rd = readRows(vals, [`ה-${ltr('y')}`]);
   if (!rd.nums) return rd;
