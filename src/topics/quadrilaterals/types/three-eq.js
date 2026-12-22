@@ -2,13 +2,13 @@
    By turns the given length is a side of a triangle, the long base or the perimeter → one side of the triangles, then the whole. */
 import { pick, ri } from '../../equations-advanced/more-kit.js';
 import { trap, withSides, withAngles, veil, checkNums, deck, sideId, fitH, issues } from './qd-kit.js';
-import { cm, near } from './measures.js';
+import { CM, cm, near } from './measures.js';
 
 export const TEXT = {
   title: 'שלושה משולשים שווי-צלעות', label1: '1. צלע של משולש', label2: '2. הטרפז כולו',
   lesson: 'הבסיס הארוך בנוי משתי צלעות של משולשים, וההיקף של הטרפז מחמש',
 };
-export const H = 200;
+export const H = 168;      // low: with the keypad open the drawing, the box and the message share the screen
 const NAME = { AB: 'השוק [[AB]]', CD: 'השוק [[CD]]', AD: 'הבסיס הקצר [[AD]]', BM: 'הקטע [[BM]]', MC: 'הקטע [[MC]]' };
 /** exact for every size: only the numbers written on it change. base = the length of the whole long base, on a line of its own under it */
 export function figOf(sides, base) {
@@ -36,7 +36,7 @@ export function makeCard(r, kind, key) {
   c.check1 = checkNums(c, 1, {
     answers: [s], names: ['צלע'],
     msg: (i, v) => {
-      if (leg) return 'גם הקטע הזה הוא צלע של משולש שווה-צלעות. חפשו את המשולש שלו';
+      if (leg) return 'גם הקטע הזה הוא צלע של משולש שווה-צלעות';
       if (k[0] === 'B') {
         if (near(v, 2 * s)) return 'זה כל הבסיס הארוך, והוא בנוי משתי צלעות של משולשים';
         if (near(v, (2 * s) / 3)) return 'על הבסיס הארוך יש צלעות של שני משולשים, לא של שלושה';
@@ -62,7 +62,7 @@ export function makeCard(r, kind, key) {
   };
   c.ans2 = end === 'B' ? 2 * s : 5 * s;
   c.check2 = checkNums(c, 2, { answers: [c.ans2], names: [end === 'B' ? { t: 'בסיס הארוך', m: true } : { t: 'היקף', m: true }], msg: (i, v) => (end === 'B' ? base(v) : around(v)) });
-  c.done1 = leg ? `[[${ask} = ${given} = ${s}]], כי במשולש שווה-צלעות כל הצלעות שוות` : k[0] === 'B' ? `[[${2 * s} : 2 = ${s}]], וזו הצלע של כל משולש` : `[[${5 * s} : 5 = ${s}]], וזו הצלע של כל משולש`;
+  c.done1 = leg ? `[[${ask} = ${given} = ${s}]]\u00a0${CM}` : k[0] === 'B' ? `[[${2 * s} : 2 = ${s}]], וזו צלע של משולש` : `[[${5 * s} : 5 = ${s}]], וזו צלע של משולש`;
   c.done2 = end === 'B' ? `[[${s} + ${s} = ${2 * s}]], והבסיס הארוך הוא ${cm(2 * s)}` : `[[5 · ${s} = ${5 * s}]], וההיקף הוא ${cm(5 * s)}`;
   return c;
 }

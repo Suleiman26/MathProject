@@ -33,7 +33,7 @@ export function makeCard(r, kind, key) {
   const { sum, h, S } = kind === 'his' ? { sum: 12, h: 4, S: 24 } : pick(r, LIST);
   const c = { key, kind, sum, h, S, got: [null, null], sig: `${S},${h}` };
   c.text = `בונים טרפז ששטחו ${cm2(S)} וגובהו ${cm(h)}. מה יכולים להיות שני הבסיסים שלו?`;
-  c.intro = 'יש עוד טרפז עם אותו שטח ואותו גובה. מה הבסיסים שלו?';
+  c.intro = 'מה יכול להיות זוג בסיסים אחר?';
   c.picLabel = `שני טרפזים בגובה ${h}`;
   const same = (p, q) => !!q && near(Math.min(...p), Math.min(...q)) && near(Math.max(...p), Math.max(...q));
   const both = (t) => ({ ok: [false, false], msgs: [t] });

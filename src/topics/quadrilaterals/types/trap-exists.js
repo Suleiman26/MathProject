@@ -10,7 +10,7 @@ export const TEXT = {
   ask: 'השוו את השוק לחצי ההפרש. מה נכון?',
   lesson: 'בטרפז שווה-שוקיים השוק תמיד ארוכה מחצי ההפרש בין הבסיסים',
 };
-export const H = 200;
+export const H = 168;      // low: with the keypad open the drawing, the box and the message share the screen
 export const OPTS = [['yL', 'כן: השוק ארוכה מחצי ההפרש'], ['yS', 'כן: השוק קצרה מחצי ההפרש'], ['nL', 'לא: השוק ארוכה מחצי ההפרש'], ['nS', 'לא: השוק קצרה מחצי ההפרש']];
 /** a, b = the bases, d = half the difference, g = the leg */
 export const YES = [], NO = [];
@@ -59,7 +59,7 @@ export function makeCard(r, kind, key) {
       return 'מחסרים את הבסיס הקצר מהבסיס הארוך, ומחלקים ב-[[2]]';
     },
   });
-  c.done1 = `[[(${b} - ${a}) : 2 = ${d}]], וזה מה שנשאר בכל צד`;
+  c.done1 = `[[(${b} - ${a}) : 2 = ${d}]] בכל צד`;
   c.opts = shuffle(r, OPTS).map(([k, text]) => ({ key: k, text }));
   c.right = yes ? 'yL' : 'nS';
   c.why = yes ? `[[${g} > ${d}]], ולכן השוקיים מגיעות אל הבסיס הקצר ונפגשות איתו` : `[[${g} < ${d}]], ולכן השוקיים לא מגיעות אל הבסיס הקצר`;
