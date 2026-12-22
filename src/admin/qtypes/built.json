@@ -5272,6 +5272,60 @@
       "ref": "src/topics/quadrilaterals/types/PaperKite.jsx, paper-kite.js"
     },
     {
+      "id": "py-1-1-b",
+      "date": "2026-12-22",
+      "tab": "פרק 1 — משולשים › תרגול נוסף › האם המשולש ישר-זווית?",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%201%20%E2%80%94%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-1-1-b",
+      "type": "האם המשולש ישר-זווית?",
+      "desc": "שלושה אורכים, בלי ציור של משולש. מקלידים את סכום הריבועים של שתי הקצרות ואת הריבוע של הארוכה, ובוחרים כן או לא. בסוף המשולש מצויר בקנה מידה.",
+      "answer": [
+        "type-numbers",
+        "true-false"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/IsRight.jsx, is-right.js"
+    },
+    {
+      "id": "py-2-1-a",
+      "date": "2026-12-22",
+      "tab": "פרק 2 — יישום › תרגול נוסף › מרחק על רשת משבצות",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%202%20%E2%80%94%20%D7%99%D7%99%D7%A9%D7%95%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-2-1-a",
+      "type": "מרחק על רשת משבצות",
+      "desc": "שתי נקודות על רשת משבצות. סופרים משבצות לצד ולמעלה או למטה, המשולש מופיע, ומקלידים את המרחק.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/GridDistance.jsx, grid-distance.js"
+    },
+    {
+      "id": "py-2-1-b",
+      "date": "2026-12-22",
+      "tab": "פרק 2 — יישום › תרגול נוסף › גובה ואז שטח",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%202%20%E2%80%94%20%D7%99%D7%99%D7%A9%D7%95%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-2-1-b",
+      "type": "גובה ואז שטח",
+      "desc": "משולש שווה-שוקיים, השוקיים והבסיס נתונים. מקלידים את הגובה לבסיס, ואחר כך את השטח.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/HeightArea.jsx, height-area.js"
+    },
+    {
+      "id": "py-2-1-e",
+      "date": "2026-12-22",
+      "tab": "פרק 2 — יישום › תרגול נוסף › שני משולשים בשרשרת",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%202%20%E2%80%94%20%D7%99%D7%99%D7%A9%D7%95%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-2-1-e",
+      "type": "שני משולשים בשרשרת",
+      "desc": "שני משולשים ישרי-זווית עם צלע משותפת. לוחצים על המשולש שממנו מתחילים, ומקלידים את הצלע המשותפת ואת הצלע המבוקשת.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/TwoTriangles.jsx, two-triangles.js; src/components/geo/GeoTap.jsx"
+    },
+    {
       "id": "tri-3-4-a",
       "date": "2026-12-22",
       "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › זיהוי מהזוויות",
