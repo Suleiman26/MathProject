@@ -12,4 +12,4 @@ const view = (it, st) => ({
     { kind: 'num', label: TEXT.label2, rows: [box('∢R = ∢L', '°')], check: it.check, solved: <Done text={it.done} line={it.line} /> },
   ],
 });
-export default function KiteHead() { return <QdRun makeDeck={makeDeck} view={view} cls="qdk-3" />; }
+export default function KiteHead() { return <QdRun makeDeck={makeDeck} view={view} cls="qdk-3 qdk-long" />; }

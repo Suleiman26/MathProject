@@ -1,7 +1,8 @@
 'use client';
 /* Screen parts of the quadrilaterals "תרגול נוסף" types (qtypes qd-*). OWNER: batch Q1; READ-ONLY for later batches.
    Logic and figures: ./qd-kit.js. Styles: src/styles/qt-qd-kit.css (prefix qdk-).
-     QdRun     the shared StepRun frame: <QdRun makeDeck={makeDeck} view={view} cls="…" />. cls="qdk-3" = three short options in one row.
+     QdRun     the shared StepRun frame: <QdRun makeDeck={makeDeck} view={view} cls="…" />. cls="qdk-3" = three short options in one row;
+               "qdk-long" = a title over 20 letters (two lines at 320 beside the count, so its row is that high from the start).
      Head      the exercise text over its drawing: <Head text fig h veil states label under />. h: 'snug' (default: as low
                as the figure allows, up to 200), or the card's own c.h = fitH(fig, 240 | 288) for a tall figure.
      box(n, u) a number row whose name is maths: box('∢BCA', '°') → "∢BCA = [ ] °" (phones: the boxes of a step stand side by side,

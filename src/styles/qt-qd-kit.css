@@ -26,11 +26,16 @@
   html[data-page="quadrilaterals"] #root .qdk-cap { margin: 8px 0 0; text-align: center; font-size: .88rem; color: var(--ink-2); }
   html[data-page="quadrilaterals"] #root .qdk-line { margin: 0; text-align: center; font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
 
-  /* the count beside the title on one line at 320 too, so nothing moves when an exercise is solved */
+  /* the count beside the title on one line on every phone, so nothing moves when an exercise is solved */
+  @media (max-width: 479.98px) {
+    html[data-page="quadrilaterals"] #root .qdk .srn-top { flex-wrap: nowrap; align-items: center; min-height: 36px; }
+    html[data-page="quadrilaterals"] #root .qdk .srn-tag { font-size: 1rem; line-height: 1.3; }
+    html[data-page="quadrilaterals"] #root .qdk .srn-count { flex: none; padding-inline: 7px; font-size: .76rem; }
+  }
   @media (max-width: 359.98px) {
-    html[data-page="quadrilaterals"] #root .qdk .srn-top { flex-wrap: nowrap; align-items: center; }
-    html[data-page="quadrilaterals"] #root .qdk .srn-tag { font-size: .98rem; line-height: 1.3; }
-    html[data-page="quadrilaterals"] #root .qdk .srn-count { flex: none; padding-inline: 7px; font-size: .74rem; }
+    html[data-page="quadrilaterals"] #root .qdk .srn-tag { font-size: .88rem; }
+    html[data-page="quadrilaterals"] #root .qdk .srn-count { padding-inline: 5px; font-size: .68rem; }
+    html[data-page="quadrilaterals"] #root .qdk-long .srn-top { min-height: 46px; }   /* cls="qdk-long": a title that takes two lines beside the count */
     html[data-page="quadrilaterals"] #root .qdk .stn-rows:has(.qdk-nm) { gap: 10px 10px; }
     html[data-page="quadrilaterals"] #root .qdk .stn-row:has(.qdk-nm) { grid-template-columns: 70px auto; }
     html[data-page="quadrilaterals"] #root .qdk .stn-row:has(.qdk-nm) :is(.stn-in, .stn-name) { width: 70px; min-width: 70px; }
