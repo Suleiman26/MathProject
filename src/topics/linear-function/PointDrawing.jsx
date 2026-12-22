@@ -20,7 +20,7 @@ export default function PointDrawing() {
         head: <PointList order list={it.list.map(xy)} />,
         steps: [
           graphStep(step1(it)),
-          { kind: 'num', label: label2(it), intro: <P cls={`srn-q${it.move ? ' lf-ltr' : ''}`} t={intro2(it)} />, rows: rows2(it), check: (v) => check2(it, v), solved: solved2(it).map((t, i) => <P key={i} cls="srn-solved-ln" t={t} />) },
+          { kind: 'num', label: label2(it), intro: <P cls={`srn-q ${it.move ? 'lf-ltr' : 'lfgt-size'}`} t={intro2(it)} />, rows: rows2(it), check: (v) => check2(it, v), solved: solved2(it).map((t, i) => <P key={i} cls="srn-solved-ln" t={t} />) },
         ],
         lesson: TEXT.lesson,
       })}
