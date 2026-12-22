@@ -9,6 +9,7 @@
   html[data-page="quadratic-solver"] .q61d-pic text.q61d-n.is-w { fill: var(--a-700); }
   /* air around the number and its unit in the marked box */
   html[data-page="quadratic-solver"] .q61d .gk-sl-out { min-width: 78px; padding: 0 7px; }
+  @media (max-width: 359.98px) { html[data-page="quadratic-solver"] .q61d .gk-sl-out { min-width: 68px; padding: 0 3px; } }
   /* always there, so nothing moves when it fills */
   html[data-page="quadratic-solver"] .q61d-key { display: flex; justify-content: center; align-items: center; gap: 8px; height: 26px; font-size: .98rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   html[data-page="quadratic-solver"] .q61d-key > i { width: 24px; height: 0; border-top: 2.5px dashed var(--ink-3); }
