@@ -79,8 +79,8 @@ const board = (p, x) => ({
   fig: p.fig, figLabel: p.figLabel, h: H, pad: PAD, start: { [p.l[3]]: [x, 0] }, move: p.move, grip: { [p.l[3]]: [0, GRIP] }, steps: true, hint: TEXT.hint,
   read: (at) => rows(p, at[p.l[3]][0]), valueText: (at) => `${p.l[1]}${p.l[3]} שווה ${at[p.l[3]][0]}`,
 });
-/** a start that is none of the three feet and at least two steps from the place asked first */
-const starts = (p, first) => { const out = []; for (let x = 1; x <= p.a - 1; x += p.step) if (!Object.values(p.at).includes(x) && Math.abs(x - p.at[first]) >= 2) out.push(x); return out; };
+/** a start that is none of the three feet and at least two units from the place asked first and from the ends */
+const starts = (p, first) => { const out = []; for (let x = 2; x <= p.a - 2; x += p.step) if (!Object.values(p.at).includes(x) && Math.abs(x - p.at[first]) >= 2) out.push(x); return out; };
 
 export function makeCard(r, order, key) {
   const [k1, k2, k3] = order.split('-'), first = key === 'first', t = first ? TRIS[0] : pick(r, TRIS), mirror = !first && r() < 0.5;
