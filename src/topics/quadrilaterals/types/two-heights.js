@@ -27,7 +27,9 @@ export function figOf({ a, b, hb, ha }, lean) {
     return { ...height(height(f, lay[0], lay[1], { value: hb }), sl[0], sl[1], { value: ha, name: '_K' }), lay, sl };
   };
   const f = settle(SPOTS[lean].map(([l, s]) => make(l, s)), H);
-  return f && heightClear(f, H, f.lay[0], '_H', f.lay[1]) && heightClear(f, H, f.sl[0], '_K', f.sl[1]) ? f : null;
+  if (!f) return null;
+  const h = fitH(f, H);
+  return heightClear(f, h, f.lay[0], '_H', f.lay[1]) && heightClear(f, h, f.sl[0], '_K', f.sl[1]) ? f : null;
 }
 export function makeCard(r, kind, key) {
   const his = kind === 'his', lean = his || kind[0] === 'R' ? 1 : -1, lying = his || kind[1] === 'b';

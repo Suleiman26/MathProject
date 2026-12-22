@@ -1,8 +1,6 @@
 /* The quadrilaterals "measures" types (qtypes batch Q2; src/topics/quadrilaterals/types/measures-ui.jsx). Prefix qdm-. On top of qt-qd-kit.css. */
 @layer page {
   html[data-page="quadrilaterals"] #root .qdm-tip { margin: 12px 0 8px; padding-inline: 4px; font-weight: 600; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
-  /* a height that is in the layout from the start and comes with step 2 (measures.js offHeight) */
-  html[data-page="quadrilaterals"] #root .qdk :is(.gk-ln, .gk-square).is-qdm-off { display: none; }
   html[data-page="quadrilaterals"] #root .qdm-rect { fill: var(--ink); fill-opacity: .04; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
   html[data-page="quadrilaterals"] #root .qdm-w .gk-t--expr { font-size: 14px; }   /* the length of a diagonal looks like every other length */
   /* boxes with ס"מ or סמ"ר: two of them side by side on a phone */
