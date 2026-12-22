@@ -146,16 +146,16 @@
   .gk-fill-ask { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; direction: ltr; }
   .gk-fill-slot { min-height: 72px; margin: 10px 0; }
   .gk-fill-slot > * { margin: 0; }
-  .gk-fill-hint { padding: 4px 0; color: var(--ink-3); font-size: .92rem; text-align: center; }
+  .gk-fill-hint { padding: 4px 0; color: var(--ink-3); font-size: .92rem; text-align: center; text-wrap: balance; }
   .gk-fill-name { font-size: 1.12rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
   .gk-fill-ask .gk-in { width: 72px; margin: 0; }
   .gk-fill-ask .gk-unit { margin-inline-start: -5px; font-size: 1.15rem; }
   .gk-fill-ask .gk-check { width: auto; flex: 0 1 132px; min-width: 84px; }
   .gk-fill-list + .gk-show { width: 100%; margin-top: 10px; }
   .gk-fill-catch { fill: transparent; cursor: pointer; }
-  @media (max-width: 419.98px) { .gk-fill-it { font-size: .86rem; gap: 3px; } }
-  @media (max-width: 359.98px) {
-    .gk-fill-it { flex-basis: calc((100% - 6px) / 2); font-size: .92rem; }
+  /* a phone: two in a row, so "∢BAC = 100°" has air on both sides */
+  @media (max-width: 419.98px) { .gk-fill-it { flex-basis: calc((100% - 6px) / 2); font-size: .92rem; } }
+  @media (max-width: 374.98px) {
     .gk-fill-ask { gap: 6px; margin-inline: -8px; }
     .gk-fill-name { font-size: 1rem; }
     .gk-fill-ask .gk-in { width: 58px; padding-inline: 4px; }
