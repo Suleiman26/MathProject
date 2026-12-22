@@ -22,7 +22,11 @@
     html[data-page="pythagoras"] #root .pst .stn-rows:has(+ .has-show) { grid-column: 1 / -1; }
     html[data-page="pythagoras"] #root .pst :is(.stn-fb, .stn-warn) { grid-column: 1 / -1; margin: 0; }
   }
+  /* the counter beside the title comes with the first solved exercise: the title row keeps its one line, so nothing moves down */
+  @media (max-width: 419.98px) { html[data-page="pythagoras"] #root .pst .srn-top { flex-wrap: nowrap; align-items: center; min-height: 34px; } }
   @media (max-width: 359.98px) {
+    html[data-page="pythagoras"] #root .pst .srn-tag { font-size: .98rem; white-space: nowrap; }
+    html[data-page="pythagoras"] #root .pst .srn-count { padding-inline: 6px; font-size: .72rem; }
     html[data-page="pythagoras"] #root .pst .stn-ask { grid-template-columns: minmax(0, 1fr) 76px; gap: 10px 8px; }
     html[data-page="pythagoras"] #root .pst .stn-row { grid-template-columns: 88px auto; gap: 6px; }
     html[data-page="pythagoras"] #root .pst .stn-in { width: 88px; padding: 0 4px; }

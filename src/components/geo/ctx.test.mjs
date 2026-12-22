@@ -47,7 +47,7 @@ test('fit: the picture with its context stands in the middle, on the lowest stag
   }
 });
 test('the length of a diagonal is never near a side or the other diagonal', () => {
-  for (const id of ['window', 'kite']) { const s = SAMPLES.find((x) => x.id === id); for (let k = 1; k <= 300; k++) { const m = s.make(rng(k)), { fig, h } = K.fit(m.fig, m.under); assert.deepEqual(K.diagIssues(layout(fig, { H: h, under: m.under })), [], `${id} ${k}`); } }
+  for (const id of ['window', 'kite', 'park']) { const s = SAMPLES.find((x) => x.id === id); for (let k = 1; k <= 300; k++) { const m = s.make(rng(k)), { fig, h } = K.fit(m.fig, m.under); assert.deepEqual(K.diagIssues(layout(fig, { H: h, under: m.under })), [], `${id} ${k}`); } }
 });
 test('at most two parts; legend chips; the same picture every time', () => {
   assert.throws(() => K.ctx(K.wall(['C', 'A']), K.ladder(['B', 'A']), K.ground(['B', 'C'])));
