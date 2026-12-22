@@ -1,0 +1,39 @@
+/* The bar of "פס שמחולק" (qtypes ea-4-1-e): src/topics/equations-advanced/PartBar.jsx. Prefix eab-. Equations-advanced only.
+   Top: the bar x in --n equal parts. Under its first part: the same part again and the piece that is added, together c.
+   The first part is filled AND outlined thicker; the added piece is dashed: nothing by colour alone. */
+@layer page {
+  html[data-page="equations-advanced"] #root .eab { --w: min(300px, 100%); width: var(--w); margin: 2px auto 16px; font-weight: 800; color: var(--ink); font-variant-numeric: lining-nums; }
+  html[data-page="equations-advanced"] #root .eab-len { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 1.15rem; line-height: 1.3; }
+  html[data-page="equations-advanced"] #root .eab-len > b { animation: eab-in 320ms ease both; }
+  html[data-page="equations-advanced"] #root .eab-len > i { box-sizing: border-box; width: 100%; height: 7px; border: solid var(--ink-3); border-width: 1.5px 1.5px 0; border-radius: 4px 4px 0 0; }
+  html[data-page="equations-advanced"] #root .eab-len.is-low { flex-direction: column-reverse; }
+  html[data-page="equations-advanced"] #root .eab-len.is-low > i { border-width: 0 1.5px 1.5px; border-radius: 0 0 4px 4px; }
+  html[data-page="equations-advanced"] #root .eab-bar { display: flex; margin-top: 4px; }
+  html[data-page="equations-advanced"] #root .eab-part { box-sizing: border-box; display: grid; place-items: center; flex: none; width: calc(100% / var(--n)); height: 54px; border: 2px solid var(--a-500); background: var(--a-50); font-size: 1.2rem; }
+  html[data-page="equations-advanced"] #root .eab-part.is-whole { width: 100%; border-radius: 12px; background: var(--a-100); }
+  html[data-page="equations-advanced"] #root .eab-bar .eab-part + .eab-part { border-inline-start: 0; }
+  html[data-page="equations-advanced"] #root .eab-bar .eab-part:first-child { border-start-start-radius: 12px; border-end-start-radius: 12px; }
+  html[data-page="equations-advanced"] #root .eab-bar .eab-part:last-child { border-start-end-radius: 12px; border-end-end-radius: 12px; }
+  html[data-page="equations-advanced"] #root .eab-part.is-one { background: var(--a-200); border-color: var(--a-700); }
+  html[data-page="equations-advanced"] #root .eab-face { display: grid; place-items: center; animation: eab-in 360ms ease both; animation-delay: calc(var(--i, 0) * 60ms); }
+  html[data-page="equations-advanced"] #root .eab-sum { width: 100%; margin-top: 10px; animation: eab-drop 420ms cubic-bezier(.22, 1, .36, 1) both; }
+  html[data-page="equations-advanced"] #root .eab-row { display: flex; }
+  html[data-page="equations-advanced"] #root .eab-row .eab-part.is-one { border-radius: 12px 0 0 12px; }
+  html[data-page="equations-advanced"] #root .eab-row .eab-part.is-add { width: 62px; border: 2px dashed var(--ink-3); border-inline-start: 0; border-radius: 0 12px 12px 0; background: var(--surface); }
+  html[data-page="equations-advanced"] #root .eab-len.is-low { width: calc(100% / var(--n) + 62px); margin-top: 4px; }
+  html[data-page="equations-advanced"] #root .qeb .eab-ask { margin: 14px 0 0; }
+  /* the small copy above the open step (as .qsl-again): with the keypad open on a short screen the bar itself is off screen */
+  html[data-page="equations-advanced"] #root .eab.is-again { display: none; margin: 8px auto 0; }
+  @media (max-width: 639px) and (max-height: 760px) { html.kp-open[data-page="equations-advanced"] #root .eab.is-again { display: block; } html.kp-open[data-page="equations-advanced"] #root .qeb .eab.is-again + .eab-ask { margin-top: 6px; } }
+  html[data-page="equations-advanced"] #root .eab.is-again > .eab-len { display: none; }
+  html[data-page="equations-advanced"] #root .eab.is-again .eab-part { height: 36px; font-size: .92rem; }
+  html[data-page="equations-advanced"] #root .eab.is-again .eab-sum { position: relative; margin-top: 4px; }
+  html[data-page="equations-advanced"] #root .eab.is-again .eab-row .eab-part.is-add { width: 48px; }
+  html[data-page="equations-advanced"] #root .eab.is-again .eab-len.is-low { position: absolute; left: calc(100% / var(--n) + 56px); top: 0; width: auto; height: 36px; justify-content: center; }
+  html[data-page="equations-advanced"] #root .eab.is-again .eab-len.is-low > i { display: none; }
+  html[data-page="equations-advanced"] #root .eab.is-again .eab-len.is-low > b::before { content: "= "; }
+  .srn:has(.eab) :is(.center, .srn-banner) { text-align: center; }   /* as in qt-sort.css: outside an engine chapter no rule for it */
+  @keyframes eab-in { from { opacity: 0; transform: scale(.8); } }
+  @keyframes eab-drop { from { opacity: 0; transform: translateY(-34px); } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="equations-advanced"] #root :is(.eab-face, .eab-sum, .eab-len > b) { animation: none; } }
+}

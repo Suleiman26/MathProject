@@ -62,3 +62,16 @@ test('a line through any two points, any scribble of the student: no number vani
   }
   console.log('numbers across a line in', over, 'of', all, 'random drawings'); assert.ok(over / all < 0.01);
 });
+test('still: a number has one place whatever is drawn, never under a point, always on its side of the axis', () => {
+  let gone = 0, all = 0;
+  for (const win of [[[-7, 3], [-9, 2]], [[-3, 7], [-6, 4]], [[-1, 10], [-1, 7]]]) for (const still of ['left', 'right']) {
+    const f = frame(win), T0 = texts(f, { still }), ox = f.X(0), at = (n) => `${n.axis}${n.v}`, home = new Map(T0.nums.map((n) => [at(n), n]));
+    assert.equal(T0.nums.length, win[0][1] - win[0][0] + win[1][1] - win[1][0]); assert.ok(T0.nums.every((n) => n.axis === 'x' || (still === 'left' ? n.box[2] < ox : n.box[0] > ox)));
+    for (const [i, a] of T0.nums.entries()) for (const b of T0.nums.slice(i + 1)) assert.ok(a.box[0] >= b.box[2] + 1 || b.box[0] >= a.box[2] + 1 || a.box[1] >= b.box[3] + 1 || b.box[1] >= a.box[3] + 1, `${win} ${at(a)} ${at(b)}`);
+    for (let x = win[0][0]; x <= win[0][1]; x++) for (let y = win[1][0]; y <= win[1][1]; y++) {
+      const T = texts(f, { still, dots: [[x, y]], shapes: [{ kind: 'line', m: 2, b: 1 }] }); all++; gone += T.hidden.length;
+      assert.ok(T.hidden.length <= 1 && T.nums.length + T.hidden.length === T0.nums.length); T.nums.forEach((n) => assert.deepEqual(n, home.get(at(n))));
+    }
+  }
+  console.log(`still: a number left out for ${gone} of ${all} single points`);
+});
