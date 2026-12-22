@@ -6,7 +6,7 @@
                 props: label, ask, opts [{ key, text, fig? }], right [keys], why?
      SetStep    type ALL the values, in any order, one chip each (tri-2-1-c)   props: label, ask, right [numbers], unit
      FillStep   fill a figure: several values, each checked by itself, in any order (tri-3-9-a)
-                props: label, fig, h, figLabel, parts [{ id (the figure's part), name ('∢BAM'), answer, unit, msg(v, found) → text }]
+                props: label, fig, h ('snug'), figLabel, parts [{ id (the figure's part), name ('∢BAM'), answer, unit, msg(v, found) → text }]
                 Order: figure, answer row, message (a place of fixed height), the list: on a phone the figure, the box and the
                 message stay in sight above the keypad. hint = the quiet line before a message.
                 The figure is laid out once with the final values (GeoFig veil), so nothing moves; the part asked now has the
@@ -15,7 +15,7 @@
                 part is not a new try (yellow note); 3 wrong on one part → "הצגת התשובה" for that part only.
      EqStep     pick the equation, then solve it in the shared EqBox (the EQ ideas)
                 props: label, ask, pick? { opts [equations], right }, equation, answer, letter, solvedText
-                pick.msg(equation) → the message of a wrong equation; with it, the same wrong one again is not a new try
+                pick.msg(equation) → the message of a wrong equation. The same wrong one again is not a new try (yellow note)
                 Not only geometry (2026-12-21): box {} = more EqBox props (goal, chips, cross, domain, whole, hint,
                 onStep…); accept(result) = what counts as solved (refused = a message, counted, the tool starts over);
                 solvedText = text or (result) => text, default the line the student reached; a list = one line each; shownText = the line for
@@ -220,16 +220,17 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
   const [moves, setMoves] = useState(0);
   const firstTry = useRef(true);
   const seq = useRef(0);
-  const picked = useRef([]);                       // pick.msg: the wrong equations already checked
+  const picked = useRef([]);                       // the wrong equations already checked
   const { wrap, same, wrongAt, showBlocked } = useCheck(`${phase}:${said}`);
   function verify() {
     if (phase !== 'pick' || !said || same()) return;
     if (said === pick.right) { setMsg(null); setPhase('solve'); return; }
-    if (pick.msg && picked.current.includes(said)) { setMsg({ seq: ++seq.current, text: `${SEEN}. ${pick.msg(said)}`, warn: true }); return; }
+    const own = pick.msg && pick.msg(said);
+    if (picked.current.includes(said)) { setMsg({ seq: ++seq.current, text: own ? `${SEEN}. ${own}` : SEEN, warn: true }); return; }
     picked.current.push(said);
     firstTry.current = false;
     wrongAt(tries); setTries((n) => n + 1);
-    setMsg({ seq: ++seq.current, text: pick.msg ? pick.msg(said) : 'המשוואה הזאת לא מתאימה לנתונים' });
+    setMsg({ seq: ++seq.current, text: own || 'המשוואה הזאת לא מתאימה לנתונים' });
   }
   function show() { if (phase !== 'pick' || showBlocked()) return; firstTry.current = false; setSaid(pick.right); setMsg(null); setPhase('solve'); }
   function solved(r) {
@@ -276,7 +277,7 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
 
 /* ── FillStep ────────────────────────────────────────────────────────────── */
 export const FILL_HINT = 'אפשר ללחוץ על סימן שאלה אחר בציור ולהתחיל ממנו';
-export function FillStep({ label, fig, h = 200, figLabel, parts, hint = FILL_HINT, onEnd }) {
+export function FillStep({ label, fig, h = 'snug', figLabel, parts, hint = FILL_HINT, onEnd }) {
   const [vals, setVals] = useState({});             // id → 'done' | 'shown'
   const [now1, setNow] = useState(parts[0].id);
   const [box, setBox] = useState('');
@@ -305,7 +306,7 @@ export function FillStep({ label, fig, h = 200, figLabel, parts, hint = FILL_HIN
     if (!v) { setMsg(box.trim() ? { seq: ++seq.current, text: 'כתבו מספר', warn: true } : null); return; }
     if (eqSolved({ kind: 'value', exact: v }, p.answer)) { put('done'); return; }
     const num = v.n / v.d, old = (seen.current[now1] = seen.current[now1] || []);
-    const text = p.msg(num, parts.filter((x) => vals[x.id]).map((x) => x.id));
+    const text = p.msg(num, parts.filter((x) => vals[x.id]).map((x) => x.id)) || 'בדקו שוב את החישוב';
     setBad(true);
     if (old.includes(num)) { setMsg({ seq: ++seq.current, text: `${SEEN}. ${text}`, warn: true }); return; }
     old.push(num);
@@ -315,7 +316,7 @@ export function FillStep({ label, fig, h = 200, figLabel, parts, hint = FILL_HIN
   }
   function show() { if (!open || showBlocked()) return; put('shown'); }
   const veil = {}, states = {};
-  for (const x of parts) veil[x.id] = vals[x.id] ? 'found' : x.id === now1 ? 'ask' : 'wait';
+  for (const x of parts) veil[x.id] = vals[x.id] === 'shown' ? 'shown' : vals[x.id] ? 'found' : x.id === now1 ? 'ask' : 'wait';
   if (open && bad) states[now1] = 'bad';
   // a tap on a "?" of the figure: the nearest one that is still open
   const tap = (e, L) => {
@@ -354,7 +355,7 @@ export function FillStep({ label, fig, h = 200, figLabel, parts, hint = FILL_HIN
             <button
               key={x.id} type="button" disabled={!!vals[x.id]} aria-pressed={open && x.id === now1} onClick={() => go(x.id)}
               className={`gk-fill-it${vals[x.id] ? ` step-done${vals[x.id] === 'shown' ? ' is-shown' : ''}` : x.id === now1 ? ' is-now' : ''}`}
-            ><Glued text={`[[${x.name}]]`} />{vals[x.id] ? <b>{x.answer}{x.unit}</b> : <i>?</i>}</button>
+            ><Glued text={`[[${x.name} =]]`} />{vals[x.id] ? <b>{x.answer}{x.unit}</b> : <i>?</i>}</button>
           ))}
         </div>
         {open && n >= 3 && <button type="button" className="btn gk-show" onClick={show}>{STEP_TEXT.show}</button>}
