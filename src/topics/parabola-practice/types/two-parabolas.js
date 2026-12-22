@@ -68,13 +68,12 @@ export const boxesOf = (it) => [
 const claims = { A: [true, false], B: [false, true], BOTH: [true, true], NONE: [false, false] };
 /** the check of a fact on one function g: true for the function whatever the fact says */
 export function tested(c, g) {
-  const f = `בפונקציה [[${g.eq}]]`, put = (x) => `בהצבה של [[x = ${num(x)}]]`;
+  const f = `בפונקציה [[${g.eq}]]`, x = (v) => `בהצבה של [[x = ${num(v)}]]`, put = (v) => `${x(v)} ${f} מתקבל [[y = ${num(at(g, v))}]]`;
   if (c.kind === 'open') return `${f} המקדם של [[x^2]] הוא [[${g.a}]]`;
-  if (c.kind === 'yint') return `${f}, ${put(0)}, מתקבל [[y = ${num(g.c)}]]`;
+  if (c.kind === 'yint') return put(0);
   if (c.kind === 'axis') return `${f} מתקיים [[{-b|2a} = {${num(-g.b)}|${2 * g.a}}]]`;
-  const y = (x) => `[[y = ${num(at(g, x))}]]`;
-  if (c.kind === 'roots') return c.holds(g) ? `${f}, גם ${put(c.g.u)} וגם ${put(c.g.v)}, מתקבל [[y = 0]]` : `${f}, ${put(c.g.u)}, מתקבל ${y(c.g.u)}`;
-  return `${f}, ${put(c.g.h)}, מתקבל ${y(c.g.h)}${c.holds(g) ? `, וזה הערך ${g.a > 0 ? 'הקטן' : 'הגדול'} ביותר שלה` : ''}`;
+  if (c.kind === 'roots') return c.holds(g) ? `גם ${x(c.g.u)} וגם ${x(c.g.v)} ${f} מתקבל [[y = 0]]` : put(c.g.u);
+  return `${put(c.g.h)}${c.holds(g) ? `, וזה הערך ${g.a > 0 ? 'הקטן' : 'הגדול'} ביותר שלה` : ''}`;
 }
 export function whyOf(it) {
   return (c, said) => {

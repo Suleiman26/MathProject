@@ -1,5 +1,5 @@
 'use client';
-/* "אותם מספרים, סיפור אחר" (qtypes qs-6-1-f): tab "תרגול נוסף" of chapter "6. הכל יחד" (list ../more.jsx; link …&type=qs-6-1-f).
+/* "אותם מספרים, סיפור אחר" (qtypes qs-6-1-f): tab "תרגול נוסף" of chapter "6. שאלות מילוליות" (list ../more.jsx; link …&type=qs-6-1-f).
    Frame: ./qs-ui.jsx QsRun; step: the shared sorting step (src/components/sort). Logic: ./same-numbers.js. Styles: qt-match-2.css */
 import React from 'react';
 import '@/styles/qt-match-2.css';

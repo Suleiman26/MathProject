@@ -9,10 +9,10 @@ import { calc, splitsOf } from '../../equations-advanced/match-testkit.mjs';
 /* the story read by itself, word by word, into a value of (small, big) */
 const value = (t, s, b) => {
   const half = /^חצי מ/.test(t) ? 0.5 : 1;
-  if (/היקף|גדר סביב/.test(t)) return 2 * s + 2 * b;
+  if (/היקף|גדר באורך/.test(t)) return 2 * s + 2 * b;
   if (/פעמיים הסכום/.test(t)) return 2 * (s + b);
   if (/השטח של משולש ישר/.test(t)) return (s * b) / 2;
-  if (/ יחד הם /.test(t)) return s + b;
+  if (/יחד הם /.test(t)) return s + b;
   if (/מכפלה|שטח של מלבן|השטח של גינה/.test(t)) return half * s * b;
   if (/^הסכום/.test(t)) return s + b;
   throw new Error(t);
@@ -39,7 +39,7 @@ test('4000 rounds: the story read by itself gives the equation; word and length 
 });
 test('every story × every wrong equation; two lines at most on a card', () => {
   for (let d = 2; d <= 7; d++) for (const b of IDS) skins(b, d, 90).forEach(([text, mean], i) => {
-    lint(text); assert.ok(text.replace(/\[|\]/g, '').length <= 78, `${text.length} ${text}`);
+    lint(text); assert.ok(text.replace(/\[|\]/g, '').length <= 66, `${text.length} ${text}`);
     for (const said of IDS) if (said !== b) { const w = why({ mean }, said); lint(w, { fb: true }); assert.ok(!w.includes('='), w); }
     assert.equal(boxOf(text, { d, N: 90 }), b, `${b}${i}`);
   });

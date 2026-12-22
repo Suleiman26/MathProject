@@ -42,7 +42,7 @@ test('the whole message table: every pair, every fact, every function: true by v
       assert.equal(c.box, boxOf(c.text, it)); lint(c.text);
       for (const g of [A, B]) {
         const t = tested(c, g), m = pieces(t); n++; lint(t);
-        assert.equal(m[0], g.eq);
+        assert.ok(m.includes(g.eq), t);
         if (c.kind === 'vertex') assert.equal(at(g, c.g.h) === c.g.k, c.holds(g), `${c.text} on ${g.eq}`);
         if (c.kind === 'axis') { const [u, v] = /\{(-?\d+)\|(-?\d+)\}$/.exec(m[1]).slice(1).map(Number); assert.equal(u / v === c.g.h, c.holds(g)); continue; }
         if (c.kind === 'open') { assert.equal(Number(m[2]), val(g.eq, 1) + val(g.eq, -1) === 2 * val(g.eq, 0) + 2 ? 1 : -1); continue; }

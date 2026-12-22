@@ -4,6 +4,19 @@
   /* cir-4-1-e: radius and angle on two lines of one card */
   .qm2 .qso-txt:has(.qm2-line) { display: grid; gap: 1px; justify-items: center; direction: ltr; font-size: 1rem; }
   .qm2 .qm2-line { display: block; white-space: nowrap; }
+  .qm2-sec .qso .is-rows .gk-bn-card + .gk-bn-card ~ .gk-bn-slot { display: none; }   /* no empty row under two cards: the whole box takes the tap */
+
+  /* qs-6-1-f: sentences keep their air; the box whose equation is a fraction is taller */
+  .qm2-story .qso .is-stack .gk-bn-tray .gk-bn-card { padding-inline: 8px; }
+  .qm2-story .qso .is-stack .gk-bn-zone:has(.gk-bn-head .nw-fr) .gk-bn-cards { margin-top: 50px; }
+
+  /* pp-11-1-d: short and long facts fill every row of the tray, no holes */
+  .qm2-two .qso .is-stack .gk-bn-tray .gk-bn-cards { display: flex; flex-wrap: wrap; }
+  .qm2-two .qso .is-stack .gk-bn-tray .gk-bn-card { flex: 1 1 calc(50% - 4px); }
+  .qm2-two .qso .is-stack .gk-bn-tray :is(.gk-bn-card:has(.qso-wide), .gk-bn-traynote) { flex-basis: 100%; }
+  @media (min-width: 560px) {
+    .qm2-two .qso .is-stack .gk-bn-tray .gk-bn-card, .qm2-two .qso .is-stack .gk-bn-tray .gk-bn-card:has(.qso-wide) { flex-basis: calc(33.3% - 8px); }
+  }
 
   /* ineq-2-1-d: a ray on every box */
   .qm2-rays .qso-art { width: 120px; height: 58px; max-width: 100%; }
@@ -12,11 +25,23 @@
   /* cir-1-1-f: the drawing at the side of its box, the descriptions beside it */
   .qm2-parts .qso-art { width: 72px; height: 72px; }
   .qm2-parts .qso .is-stack .gk-bn-zone:not(.gk-bn-tray) { min-height: 88px; }
-  .qm2-parts .qso .is-stack .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-top: 0; margin-inline-start: 84px; }
+  .qm2-parts .qso .is-stack .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-top: 0; margin-inline-start: 84px; min-height: 72px; align-content: center; }
   .qm2-circ { fill: none; stroke: #2563eb; stroke-width: 2; }
   .qm2-part { fill: none; stroke: #0369a1; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .qm2-part.is-area { fill: rgba(3, 105, 161, .25); stroke-width: 2.2; }
   .qm2-part.is-arc { stroke: #ea580c; stroke-width: 5; stroke-linecap: butt; }
   .qm2-dot { fill: #334155; }
   .qm2-dot.is-touch { fill: #0369a1; }
+
+  .qm2-story .qso .gk-bn-pin-in { text-align: center; }
+
+  /* small phones */
+  @media (max-width: 359.98px) {
+    .qm2-sec .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 50px; }
+    .qm2-sec .qso .is-rows .gk-bn-card { padding-inline: 6px; }
+    .qm2-rays .qso-art { width: 98px; height: 48px; }
+    .qm2-rays .qso .gk-bn-zone:not(.gk-bn-tray):has(.qso-art) .gk-bn-cards { margin-top: 56px; }
+    .qm2-rays .qso .gk-bn-card { padding-inline: 3px; }   /* "לא פחות מ-18" on one line */
+    .qm2-rays .qso .gk-bn-bins .qso-txt { font-size: .88rem; }
+  }
 }

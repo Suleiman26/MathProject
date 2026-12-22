@@ -17,7 +17,8 @@ test('4000 cards: the answer from the shown equation, one answer, his two equati
       assert.deepEqual(q.co, read(q.eq, pos), q.eq);
       assert.equal(q.co.reduce(g), 1, q.eq);
       assert.deepEqual(check(q, q.co.map(String)).ok, [true, true, true]);
-      for (const t of [`[[${q.eq}]]`, usual(q), abc(q)]) okText(t, true);
+      for (const t of [`[[${q.eq}]]`, usual(q)]) okText(t, true);
+      okText(abc(q));
     }
     assert.ok(it.two.co[0] > 0 && it.two.eq.split(' = ').every((s) => s !== '0') && it.one.eq.endsWith(' = 0'));
     const o = terms(it.one.eq.split(' = ')[0]).map((t) => t[0]); assert.ok(o.some((d, i) => i && o[i - 1] < d), it.one.eq);

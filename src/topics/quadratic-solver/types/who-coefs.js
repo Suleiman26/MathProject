@@ -72,4 +72,4 @@ export function check(q, vals) {
   return { ok: res.ok, msgs: [msg(q, i, readNum(vs[i]))] };
 }
 export const usual = (q) => `[[${poly(q.co)} = 0]]`;
-export const abc = ({ co: [a, b, c] }) => `[[a = ${num(a)}]] ו-[[b = ${num(b)}]] ו-[[c = ${num(c)}]]`;
+export const abc = ({ co: [a, b, c] }) => `[[a = ${num(a)}, b = ${num(b)}, c = ${num(c)}]]`;
