@@ -1,0 +1,8 @@
+/* "מרימים עמודות" (qtypes st-1-1-d): the answers of the survey as a compact list, or three relative frequencies. Prefix stb-. */
+@layer page {
+  .stb-list, .stb-pct { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .stb-list li { margin: 0; padding: 3px 9px; border-radius: 8px; background: var(--surface-2, #f7f6f3); color: var(--ink); font-size: .98rem; font-weight: 600; line-height: 1.5; }
+  .stb-pct { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 440px; margin-inline: auto; }
+  .stb-pct li { display: grid; gap: 1px; margin: 0; padding: 6px 4px; border-radius: 12px; background: var(--surface-2, #f7f6f3); text-align: center; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+  .stb-pct b { font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+}

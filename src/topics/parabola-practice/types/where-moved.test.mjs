@@ -16,7 +16,7 @@ const boxOf = (t) => { const [x, y] = low(t); assert.ok((x === 0) !== (y === 0),
 const inside = (t) => /\(/.test(t), minus = (t) => /-/.test(t);
 
 test('4000 rounds: boxes from the lowest point, messages, shortcuts', () => {
-  const out = checkDeck({
+  const out = checkDeck({ grid: true,
     makeDeck: () => makeDeck(rng(7)), spec, boxOf, n: 4000,
     rules: {
       'minus = left / down, plus = right / up': (t) => (inside(t) ? (minus(t) ? 'left' : 'right') : minus(t) ? 'down' : 'up'),
