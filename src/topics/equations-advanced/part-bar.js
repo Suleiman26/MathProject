@@ -10,7 +10,7 @@ import { pick, deckOf, bag, slotBoxes, subMsg, sumQ, POS_WHOLE } from './more-ki
 export const TEXT = {
   title: 'פס שמחולק', label1: '1. מחלקים את הפס', label2: '2. חלק אחד', label3: '3. כל הפס',
   row1: 'מספר החלקים', row2: 'חלק אחד', row3: 'x =',
-  ask1: 'לכמה חלקים שווים מחלקים במשוואה את הפס שאורכו [[x]]?',
+  ask1: 'לפי המשוואה, לכמה חלקים שווים מחלקים את הפס שאורכו [[x]]?',
   ask3: 'מה האורך של כל הפס?',
 };
 export const CARDS = [2, 3, 4, 5, 6].flatMap((a) => [2, 3, 4, 5, 6, 7, 8, 9].flatMap((part) => [1, 2, 3, 4, 5, 6, 7, 8, 9]

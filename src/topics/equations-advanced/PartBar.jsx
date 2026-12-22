@@ -13,11 +13,12 @@ import { Eq, Solved } from './b5-ui';
 import { makeDeck, TEXT, ask2, check1, check2, check3, solved1, solved2, solved3, lesson, picLabel } from './part-bar';
 
 const Len = ({ t, low }) => <div className={`eab-len${low ? ' is-low' : ''}`}><b key={t}><M s={t} /></b><i /></div>;
-/** done = the steps that are over. The parts are drawn equal, not to scale: every length is written in it */
-function Bar({ it, done }) {
+/** done = the steps that are over. The parts are drawn equal, not to scale: every length is written in it.
+    again = the small copy above the open step, only while the keypad covers the lower half of a short screen (css .is-again) */
+function Bar({ it, done, again }) {
   const face = done > 1 ? String(it.part) : it.frac;
   return (
-    <div className="eab" dir="ltr" role="img" aria-label={picLabel(it, done)} style={{ '--n': done ? it.a : 1 }}>
+    <div className={`eab${again ? ' is-again' : ''}`} dir="ltr" {...(again ? { 'aria-hidden': true } : { role: 'img', 'aria-label': picLabel(it, done) })} style={{ '--n': done ? it.a : 1 }}>
       <Len t={done > 2 ? `x = ${it.x}` : 'x'} />
       <div className="eab-bar">
         {done === 0 ? <span className="eab-part is-whole" /> : Array.from({ length: it.a }, (_, i) => (
@@ -46,7 +47,7 @@ export default function PartBar() {
       view={(it, st) => {
         const done = [0, 1, 2].filter((i) => st[i]).length;
         const num = (i, label, row, ask, check, solved) => ({
-          kind: 'num', label, rows: [{ name: row }], check: (v) => check(it, v), solved: <Solved text={solved(it)} />, intro: !st[i] && <Ask t={ask} />,
+          kind: 'num', label, rows: [{ name: row }], check: (v) => check(it, v), solved: <Solved text={solved(it)} />, intro: !st[i] && <>{i > 0 && <Bar it={it} done={done} again />}<Ask t={ask} /></>,
         });
         return {
           title: TEXT.title,

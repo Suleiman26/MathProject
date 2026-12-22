@@ -56,7 +56,14 @@ export function msgs2(it, vs) {
   });
   return out;
 }
-export const check2 = (it, vals) => slotBoxes(answers(it), vals, (vs) => msgs2(it, vs));
+/** a TRUE product of another rectangle, 2x(4x + 6) for 4x(2x + 3) → a yellow note, not a counted mistake (Fable 2026-12-22) */
+export function check2(it, vals) {
+  const res = slotBoxes(answers(it), vals, (vs) => msgs2(it, vs));
+  if (!res.ok || res.ok.every(Boolean) || it.p === 1) return res;
+  const [g, p, q] = vals.map(Number);
+  if (g * p === it.A && g * q === it.B) return { missing: [0], note: `המכפלה נכונה, אבל במלבן שעל המסך יש ${N(it.g)} שורות` };
+  return res;
+}
 export const product = (it) => `${it.side}(${it.top})`;
 export const solved2 = (it) => N(`${it.expr} = ${product(it)}`);
 export const lesson = (it) => `${N(it.g)} הוא המספר הגדול ביותר שמחלק גם את ${N(it.A)} וגם את ${N(it.B)}`;

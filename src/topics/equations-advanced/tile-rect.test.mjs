@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CARDS, MAX_ROWS, W, H, S, U, PAD, makeDeck, TEXT, check1, solved1, parts, answers, check2, msgs2, solved2, product, lesson, layout } from './tile-rect.js';
+import { CARDS, MAX_ROWS, W, H, S, U, PAD, make, makeDeck, TEXT, check1, solved1, parts, answers, check2, msgs2, solved2, product, lesson, layout } from './tile-rect.js';
 import { ev, lintW, pieces } from './more-testkit.mjs';
 import { rng, lintText } from '../../components/tiles/tile-step-testkit.mjs';
 
@@ -20,6 +20,21 @@ test('every card and every number of rows: the picture has all the tiles, none o
     assert.equal(holes.length === 0, fits); // a full rectangle exactly when both numbers divide
     if (fits) assert.ok(near(box.w * box.h, tiles.reduce((s, t) => s + (t.sq ? S : U) * S * k * k, 0)));
   }
+});
+test('step 2, all cards: a true product of another rectangle gets a yellow note, everything else is as before', () => {
+  let notes = 0; const cards = new Set(), all = Array.from({ length: 16 }, (_, i) => i + 1);
+  for (const c of CARDS) {
+    let it; for (let s = 1; !it || it.A !== c.A || it.B !== c.B; s++) it = make(rng(s), ['m2', 'm3', 'A', 'B'][s % 4]);
+    const ans = answers(it);
+    for (const g of all) for (const q of all) for (const p of (ans.length === 3 ? all : [null])) {
+      const vs = p === null ? [g, q] : [g, p, q], res = check2(it, vs.map(String));
+      const same = [2, 5, 7].every((x) => g * x * ((p ?? 1) * x + q) === c.A * x * x + c.B * x), right = vs.every((v, i) => v === ans[i]);
+      assert.equal(!!res.note, same && !right, `${vs} of ${it.expr}`);
+      if (res.note) { notes += 1; cards.add(it.sig); assert.ok(!res.ok && !res.msgs); assert.deepEqual(pieces(res.note), [String(it.g)]); lintText(res.note); }
+      else assert.equal(res.ok.every(Boolean), right);
+    }
+  }
+  assert.deepEqual([CARDS.length, cards.size, notes], [33, 18, 20]);
 });
 test(`${DECK} cards: messages, sides, rates`, () => {
   const r = rng(43), deal = makeDeck(r), tops = {}, rule = { A: 0, min: 0, half: 0, downFromA: 0, upFrom2: 0 };

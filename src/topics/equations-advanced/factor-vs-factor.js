@@ -6,7 +6,7 @@
    Kinds, twenty a round (Fable 2026-12-22): P products, one pair (1) or two (6) · M a product with a bracket whose x or number
    looks like a factor of the other row (5) · S only a sum: nothing leaves (5) · N products with nothing in common (3). So
    "tap equal tiles" is right in 4 cards of 10, "press the button first" in 40%, and in more than half the button has to be
-   weighed after a pair left. In half of the brackets that leave, the one below is written the other way round, (3 + x).
+   weighed after a pair left. In about two of three brackets that leave, the one below is written the other way round, (3 + x).
    Two different numbers on one card never have a common factor. Never (3 - x) against (x - 3).
    Pure logic, no React. Tests: node --test --test-concurrency=2 src/topics/equations-advanced/factor-vs-factor.test.mjs */
 import { factor } from '../new/core.js';
@@ -22,11 +22,11 @@ const num = (n) => ({ v: `n${n}`, m: String(n), say: String(n), at: () => n });
 const br = (p, turned) => ({ v: `b${p}`, m: turned ? `(${p} + x)` : factor(p), say: turned ? `${p} ועוד x` : `x ${p < 0 ? 'פחות' : 'ועוד'} ${Math.abs(p)}`, at: (x) => x + p });
 const plus = (k) => ({ sum: [X, num(k)], at: (x) => x + k });
 
-/** the rows [top, bottom] of one card */
-function draw(r, kind) {
+/** the rows [top, bottom] of one card; f = which of the kind's forms */
+function draw(r, kind, f) {
   let n = 0, m = 0;
   while (n === m || gcd(n, m) !== 1) { n = ri(r, 2, 9); m = ri(r, 2, 9); }
-  const p = ri(r, 1, 9) * (r() < 0.3 ? -1 : 1), B = br(p), C = br(p, p > 0 && r() < 0.5), N = num(n), M = num(m), S = plus(n);
+  const p = ri(r, 1, 9) * (r() < 0.3 ? -1 : 1), B = br(p), C = br(p, p > 0 && r() < 0.8), N = num(n), M = num(m), S = plus(n);
   let q = p; while (Math.abs(q) === Math.abs(p)) q = ri(r, 1, 9) * (r() < 0.3 ? -1 : 1);
   const L = br(q);
   const forms = {
@@ -38,7 +38,7 @@ function draw(r, kind) {
     S: [[[S], [N]], [[N, X], [S]], [[S], [X]]],
     N: [[[B], [br(-p)]], [[M, B], [X, br(-p)]], [[X, B], [M, L]]],
   }[kind];
-  return pick(r, forms); // each row in the usual order: number, x, brackets
+  return forms[f % forms.length]; // each row in the usual order: number, x, brackets
 }
 const prod = (fs, x) => fs.reduce((t, f) => t * f.at(x), 1);
 /** what stays when every equal pair of factors left */
@@ -50,20 +50,23 @@ const rowText = (fs) => (fs.length === 1 ? (fs[0].sum ? fs[0].sum.map((s) => s.m
   : fs.map((f) => (f.sum ? `(${f.sum.map((s) => s.m).join(' + ')})` : f.m)).join(' · '));
 export const fracText = ([t, b]) => `{${rowText(t)}|${rowText(b)}}`;
 
+const XS = Array.from({ length: 29 }, (_, i) => i + 2); // 2..30
 export function make(r = Math.random, slot = 'P1') {
   const kind = slot === 'P1' ? pick(r, ['P1v', 'P1e']) : slot;
-  for (;;) {
-    const rows = draw(r, kind), left = reduced(rows), sig = `${kind}|${fracText(rows)}`;
+  // the form first, then the answer (2..10, evenly), then numbers that give it: 2 fits most cards, so it must not be picked by x
+  const form = ri(r, 0, 11), goal = ri(r, 2, 10);
+  for (let tries = 0; ; tries++) {
+    const rows = draw(r, kind, form), left = reduced(rows), sig = `${kind}|${fracText(rows)}`;
     if (kind === 'P1e' || kind === 'P2e') return { sig, kind, rows, left, x: null, opts: optsOf(r, left, rows) };
     const [t, b] = left, k = (kind === 'S' || kind === 'M') ? rows.flat().find((f) => f.sum).sum[1].at() : null;
     // a whole value ≥ 2 with a denominator that is neither 0 nor ±1, and not the value after a forbidden reduction
-    const xs = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((x) => {
+    const xs = XS.filter((x) => {
       const d = prod(b, x), v = prod(t, x) / d;
-      return prod(rows[1], x) !== 0 && d > 1 && Number.isInteger(v) && v >= 2 && v <= 20 && !trapsOf(rows, k, x).includes(v);
+      return prod(rows[1], x) !== 0 && d > 1 && prod(t, x) <= 150 && Number.isInteger(v) && v >= 2 && v <= 20 && !trapsOf(rows, k, x).includes(v);
     });
-    if (!xs.length) continue;
-    const far = xs.filter((x) => prod(t, x) > 2 * prod(b, x)); // the value 2 fits most cards: not too often
-    const x = pick(r, far.length && r() < 0.8 ? far : xs);
+    const hit = xs.filter((x) => prod(t, x) === goal * prod(b, x)), ok = hit.length ? hit : tries > 80 ? xs : [];
+    if (!ok.length) continue;
+    const x = pick(r, ok);
     return { sig: `${sig}|${x}`, kind, rows, left, x, k, ans: prod(t, x) / prod(b, x), traps: trapsOf(rows, k, x) };
   }
 }
@@ -137,7 +140,7 @@ export const ask2 = (it) => `מה ערך השבר כאשר מציבים ${N(`x =
 export function msg2(it, v) {
   if (it.traps.includes(v)) return `${N(v)} יוצא אחרי צמצום של מחובר. הציבו בשבר שעל המסך`;
   if (!Number.isInteger(v)) return WHOLES;
-  return `המונה שווה ${N(prod(it.left[0], it.x))} והמכנה שווה ${N(prod(it.left[1], it.x))}`;
+  return `המונה שווה ${N(prod(it.left[0], it.x))}, חשבו גם את המכנה וחלקו`; // one half only (Fable 2026-12-22)
 }
 export const check2 = (it, vals) => slotBoxes([it.ans], vals, ([v]) => [msg2(it, v)], ['ערך של השבר']);
 export const solved2 = (it) => N(`{${prod(it.left[0], it.x)}|${prod(it.left[1], it.x)}} = ${it.ans}`);
@@ -145,5 +148,5 @@ export function lesson(it) {
   if (it.kind === 'S') return `ב-${N(fracText(it.rows))} אי אפשר לצמצם: מצמצמים רק גורמים, לא מחוברים`;
   if (it.kind === 'N') return `ב-${N(fracText(it.rows))} אין גורם שמופיע גם במונה וגם במכנה`;
   const [t, b] = it.left, end = !b.length ? rowText(t) : t.length ? fracText(it.left) : `{1|${rowText(b)}}`;
-  return `אחרי הצמצום נשאר ${N(end)}${it.kind === 'M' ? ', ומחובר לא מצמצמים' : ''}`;
+  return `${it.kind === 'M' ? 'מחובר לא מצמצמים. ' : ''}אחרי הצמצום נשאר ${N(end)}`; // nothing after the fraction: a comma stood apart from it
 }

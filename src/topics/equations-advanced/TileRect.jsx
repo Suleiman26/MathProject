@@ -17,6 +17,17 @@ const NAMES = ['א', 'ב', 'ג'];
 /** "2x", "x + 3" as SVG text: x in italics */
 const T = ({ s, ...p }) => <text {...p} textAnchor="middle" dominantBaseline="central">{s.split(/(x)/).map((c, i) => (c === 'x' ? <tspan key={i} fontStyle="italic">x</tspan> : c))}</text>;
 
+/** the found rectangle again, small, above the boxes: only while the keypad covers the lower half of a short screen (css) */
+function RectAgain({ it }) {
+  const { k, tiles, box } = layout(it, it.g), s = Math.min(27, 66 / it.g, 220 / (it.p + it.q * (U / S))), z = s / (S * k); // s = one square on the screen, px
+  return (
+    <svg className="ear-again" aria-hidden="true" viewBox={`${box.x - 3} ${box.y - 3} ${box.w + 6} ${box.h + 6}`} width={(box.w + 6) * z} height={(box.h + 6) * z}>
+      {tiles.map((t, i) => <g key={i} className={`ear-tile${t.sq ? ' is-sq' : ''}`} style={{ transform: `translate(${t.x}px, ${t.y}px) scale(${k})` }}><rect x="1" y="1" width={(t.sq ? S : U) - 2} height={S - 2} rx="4" /></g>)}
+      <rect className="ear-box" x={box.x - 1.5} y={box.y - 1.5} width={box.w + 3} height={box.h + 3} rx="5" />
+    </svg>
+  );
+}
+
 /** rows: null = loose; look: 'ok' | 'bad'; sides = both lengths are found, so they are written */
 export function TilePic({ it, rows, look, sides }) {
   const { k, tiles, holes, box } = layout(it, rows);
@@ -62,7 +73,7 @@ export default function TileRect() {
             check: (v) => check1(it, v), solved: solved1(it),
           }),
           { kind: 'num', label: TEXT.label2, rows: answers(it).map((_, i) => ({ name: NAMES[i] })), check: (v) => check2(it, v), solved: <Solved text={solved2(it)} />,
-            intro: !st[1] && <SlotIntro line={TEXT.line2} lead={`${it.expr} =`} parts={parts(it)} /> },
+            intro: !st[1] && <><RectAgain it={it} /><SlotIntro line={TEXT.line2} lead={`${it.expr} =`} parts={parts(it)} /></> },
         ],
         lesson: lesson(it),
       })}

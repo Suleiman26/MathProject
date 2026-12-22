@@ -50,6 +50,7 @@ test(`${CARDS} cards: every order, every message, step 2, rates`, () => {
     if (it.rows[1].some((f) => /^\(\d/.test(f.m || ''))) rate.turned += 1;
     const b = blindRun(rules, it, r); if (!b) rate.blind0 += 1; if (b < 3) rate.blind3 += 1;
     [TEXT.step1.ask, TEXT.ask2c].forEach(lintText); assert.deepEqual(lintW(lesson(it), 20), []);
+    let end = s0; for (let mv; (mv = movesOf(rules, end, it).map((m) => rules.move(end, m, it)).find((o) => o.state));) end = mv.state;
     const last = pieces(lesson(it))[0];
     if (!['S', 'N'].includes(it.kind)) assert.ok(XS.every((x) => same(ev(last, x), val(first, x))));
     if (it.opts) {
@@ -69,13 +70,13 @@ test(`${CARDS} cards: every order, every message, step 2, rates`, () => {
       for (const v of [...Array(40).keys(), -a, 1.5]) {
         if (v === a) continue;
         const c = check2(it, [String(v)]); assert.deepEqual(c.ok, [false]); const m = msg2(it, v); assert.deepEqual(c.msgs, [m]); lintText(m);
-        if (/והמכנה/.test(m)) { const [p, q] = pieces(m).map(Number); assert.ok(p / q === a && p !== a, `${m} ${a}`); }
+        if (/^המונה/.test(m)) { const [p] = pieces(m).map(Number); assert.ok(pieces(m).length === 1 && same(p, ev(shown(rules.view(end, it))[0], it.x)) && p !== a, `${m} ${a}`); }
       }
       assert.ok(same(ev(pieces(solved2(it))[0].split(' = ')[0]), a));
       tops[a] = (tops[a] || 0) + 1;
     }
   }
   const pc = Object.fromEntries(Object.entries(rate).map(([k, v]) => [k, +(v / CARDS).toFixed(3)]));
-  console.log('ea-3-1-d "tap equal tiles"', pc.equal, '· "finish first"', pc.first, '· "one pair, then finish"', pc.second, '· two pairs', pc.two, '· turned bracket', pc.turned, '· blind, no mistake', pc.blind0, '· under 3', pc.blind3, '· best fixed value', (Math.max(...Object.values(tops)) / values).toFixed(3), '· different cards', seen.size, '· right option by place', JSON.stringify(opt));
-  assert.ok(pc.equal <= 0.55 && pc.first <= 0.41 && pc.second <= 0.5);
+  console.log('ea-3-1-d "tap equal tiles"', pc.equal, '· "finish first"', pc.first, '· "one pair, then finish"', pc.second, '· two pairs', pc.two, '· turned bracket', pc.turned, '· blind, no mistake', pc.blind0, '· under 3', pc.blind3, '· best fixed value', (Math.max(...Object.values(tops)) / values).toFixed(3), JSON.stringify(Object.fromEntries(Object.entries(tops).map(([k, v]) => [k, +(v / values).toFixed(3)]))), '· different cards', seen.size, '· right option by place', JSON.stringify(opt));
+  assert.ok(pc.equal <= 0.55 && pc.first <= 0.41 && pc.second <= 0.5 && pc.turned >= 0.15 && Math.max(...Object.values(tops)) / values <= 0.3);
 });
