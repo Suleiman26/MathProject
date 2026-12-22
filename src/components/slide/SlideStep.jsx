@@ -10,7 +10,8 @@
                       tested = the last value checked and found wrong (its drawing stays, grey, with its own number, until the
                       next check); over = the step is over.
                       While over is false it must not use the answer (./slide-testkit.mjs checks it), and it moves with v
-             check(v) { ok: true } | { msg }: msg is TRUE for that v and says what v gives, never the right value
+             check(v) { ok: true } | { msg }: msg is TRUE for that v and says what v gives, never the right value; with two
+                      sliders { msg, only: key } puts the ✕ on the one the message is about
              solved   the line under the finished step
              free     true once the whole exercise is over: the slider opens again, now right under the picture, which follows it.
                       It must leave the step card: any text that changes inside a finished card is a stats row (mp-runtime)
@@ -35,15 +36,15 @@ function Line({ line }) {
   return <p className="qsl-line is-math" dir="ltr"><M s={line.a} />{line.a && ' '}<b className="qsl-hot"><M s={line.hot} /></b>{line.b && <> <M s={line.b} /></>}</p>;
 }
 
-/** one or two sliders over the same value; mark: 'ok' | 'bad' | 'locked' | undefined */
-function Sliders({ sliders, v, onChange, onCheck, mark }) {
+/** one or two sliders over the same value; mark: 'ok' | 'bad' | 'locked' | undefined; only = the ✕ stands on this one alone */
+function Sliders({ sliders, v, onChange, onCheck, mark, only }) {
   return sliders.map((s, i) => {
     const c = controlOf(s), fmt = s.fmt || show, x = part(sliders, v, i);
     return (
       <Slider
         key={s.key || i} label={s.label} unit={s.unit} value={c.to(x)} min={c.min} max={c.max} step={c.step} fmt={(k) => fmt(c.from(k))}
         ticks={ticksOf(s)} zero={crossesZero(s) ? c.to(0) : undefined} hold onCheck={onCheck}
-        locked={mark === 'locked' || s.lock} look={mark === 'ok' ? 'ok' : undefined} result={mark === 'bad' ? 'bad' : undefined}
+        locked={mark === 'locked' || s.lock} look={mark === 'ok' ? 'ok' : undefined} result={mark === 'bad' && (!only || only === s.key) ? 'bad' : undefined}
         onChange={(k) => onChange(withPart(sliders, v, i, c.from(k)))}
       />
     );
@@ -61,7 +62,7 @@ function SlideStep({ label, ask, sliders, line, stage, check, answer, solved, fr
         {line && <Line line={line(v, over)} />}
         <Sliders
           sliders={sliders} v={v} onCheck={over ? undefined : s.check}
-          mark={fr ? undefined : s.ok ? 'ok' : over ? 'locked' : s.bad ? 'bad' : undefined}
+          mark={fr ? undefined : s.ok ? 'ok' : over ? 'locked' : s.bad ? 'bad' : undefined} only={s.bad ? check(v).only : undefined}
           onChange={(x) => (over ? setLook(x) : s.set({ v: x, moved: true }))}
         />
       </div>
