@@ -1,0 +1,78 @@
+/* The shared slider step (src/components/slide: SlideStep.jsx, SlideGraph.jsx; prefix qsl-). The slider itself is the geometry
+   kit's (qt-geo-kit.css, gk-sl-); here only what stands around it. Accent = the topic's own --a-*. */
+@layer page {
+  .qsl :is(.nw-m, .nw-v), .qsl-fig :is(.nw-m, .nw-v) { color: inherit !important; }
+
+  /* the live line: the student's own number, in colour, inside the maths */
+  .qsl-line { margin: 0 0 2px; text-align: center; font-size: 1.05rem; font-weight: 700; line-height: 1.5; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .qsl-line.is-math { font-size: 1.3rem; direction: ltr; unicode-bidi: isolate; }
+  .qsl-hot { color: var(--a-700); font-weight: 800; }
+  .qsl.is-over:not(.is-free) .qsl-hot { color: var(--ok-700); }
+  /* the label and [ − value + ] in one row, the track under them over the full width: beside the two buttons it had only 60px
+     left on a 320px phone (35 places) */
+  .qsl .gk-sl :is(.gk-sl-top, .gk-sl-row) { display: contents; }
+  .qsl .gk-sl { grid-template-columns: 44px minmax(42px, auto) 44px minmax(0, 1fr); grid-template-areas: "minus out plus label" "track track track track" "ticks ticks ticks ticks"; align-items: center; gap: 0 2px; margin-top: 2px; direction: ltr; }
+  .qsl .gk-sl-label { grid-area: label; direction: rtl; padding-inline-end: 4px; line-height: 1.25; }
+  .qsl .gk-sl-out { grid-area: out; position: relative; justify-content: center; align-self: center; height: 34px; border-radius: 10px; }
+  .qsl .gk-sl.is-bad .gk-sl-out { background: var(--bad-50); box-shadow: inset 0 0 0 1.5px var(--bad-500); }
+  .qsl .gk-sl.is-ok .gk-sl-out { background: var(--ok-50); box-shadow: inset 0 0 0 1.5px var(--ok-500); }
+  .qsl .gk-sl-val { min-width: 2ch; text-align: center; font-size: 1.35rem; }
+  .qsl .gk-sl-badge { position: absolute; top: -11px; left: 50%; width: 18px; height: 18px; margin: 0 0 0 -9px; font-size: .66rem; }
+  .qsl .gk-sl-btn:first-child { grid-area: minus; }
+  .qsl .gk-sl-btn:last-child { grid-area: plus; }
+  .qsl .gk-sl-track { grid-area: track; }
+  /* the numbers stand clear below the handle, also while it is dragged (it grows then) */
+  .qsl .gk-sl-ticks { grid-area: ticks; margin: -1px 0 0; }
+  .qsl .gk-sl-tick { height: 12px; }
+  .qsl .gk-sl-btn { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+  .gk-figstep .gk-solved > .gk-tick { flex: none; }
+
+  /* the question, then the picture, both above the step card: picture and slider stay on one phone screen together */
+  .qsl-ask { margin: 0 0 10px; font-size: 1.08rem; font-weight: 700; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+  .qsl-ask :is(.nw-m, .nw-v) { color: inherit !important; }
+  .qsl-fig { margin: 0 auto; width: 100%; max-width: 330px; }
+  .qsl-fig svg { display: block; width: 100%; height: auto; direction: ltr; overflow: visible; }
+  .qsl-grid { stroke: var(--line); stroke-width: 1; }
+  .qsl-axis { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+  .qsl-arrow { fill: var(--ink); }
+  .qsl-num { font-size: 9.5px; font-weight: 600; fill: var(--ink-2); stroke: #fff; stroke-width: 3px; paint-order: stroke; direction: ltr; }
+  .qsl-name { font-size: 12px; font-style: italic; font-weight: 700; fill: var(--ink); }
+  .qsl-curve { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .qsl-curve.is-base { stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 5; }
+  .qsl-curve.is-tested { stroke: var(--ink-3); }
+  .qsl-curve.is-live { stroke: var(--a-600); }
+  .qsl-curve.is-ok { stroke: var(--ok-600); }
+  .qsl-mark { transition: transform 120ms cubic-bezier(.2, .8, .2, 1); }
+  .qsl-mark circle { fill: var(--a-600); stroke: #fff; stroke-width: 2; }
+  .qsl-pt { fill: #f97316; stroke: #fff; stroke-width: 2; }
+  .qsl-pt.is-ok { fill: var(--ok-600); }
+  .qsl-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; min-height: 1.7em; margin-top: 2px; font-size: .95rem; font-weight: 700; color: var(--ink-2); }
+  .qsl-key { display: inline-flex; align-items: center; gap: 7px; }
+  .qsl-dash { width: 24px; height: 0; border-top: 3px solid var(--ink-3); }
+  .qsl-dash.is-base { border-top: 2.5px dashed var(--ink-3); }
+  .qsl-dash.is-live { border-color: var(--a-600); }
+  .qsl-dash.is-ok { border-color: var(--ok-600); }
+
+  /* LOOK: the walk so far */
+  .qsl-head { max-width: 440px; margin: 0 auto 14px; }
+  .qsl-trail { width: 100%; max-width: 330px; table-layout: fixed; margin: 6px auto 4px; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; }
+  .qsl-trail :is(th, td) { box-sizing: border-box; height: 34px; padding: 0; text-align: center; font-size: 1.02rem; font-weight: 700; color: var(--ink); }
+  .qsl-trail th { width: 26px; background: var(--surface-2, #f7f6f3); color: var(--ink-2); font-size: 1.1rem; }
+  .qsl-trail tr + tr > * { border-top: 1px solid var(--line); }
+  .qsl-trail td { border-left: 1px solid var(--line); }
+  .qsl-trail tr:first-child td { font-weight: 600; color: var(--ink-2); }
+  .qsl-trail td.is-gap { width: 20px; color: var(--ink-3); }
+  .qsl-trail td.is-axis { background: var(--surface-2, #f7f6f3); }
+  .qsl-trail tr:first-child td.is-axis:not(.is-here) { background: var(--ink-2); color: #fff; font-weight: 800; }
+  .qsl-trail td.is-axis.is-empty { color: var(--a-700); font-weight: 800; font-size: 1.15rem; }
+  .qsl-trail td.is-here { background: var(--a-50); color: var(--a-800); font-weight: 800; }
+  .qsl-trail b { display: inline-block; font-weight: inherit; animation: qsl-in 200ms cubic-bezier(.2, .8, .2, 1) 1; }
+  @keyframes qsl-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
+  /* the copy beside the boxes: only while the keypad covers the lower half and the head has scrolled away */
+  .qsl-again { display: none; }
+  html.kp-open .qsl-again { display: block; }
+
+  @media (min-width: 640px) { .qsl-trail { max-width: 400px; } .qsl-trail :is(th, td) { height: 38px; } }
+  @media (prefers-reduced-motion: reduce) { .qsl-mark { transition: none; } .qsl-trail b { animation: none; } }
+}

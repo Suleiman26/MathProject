@@ -34,6 +34,7 @@ const inNw = (C) => function InNw() {
 export const LF_MORE = {
   1: [
     { id: 'lf-1-1-c', label: 'כמה צעדים ביניהן?', Comp: inNw(lazyType(() => import('./StepsApart'))) },
+    { id: 'lf-1-1-d', label: 'באיזה רביע?', Comp: inNw(lazyType(() => import('./WhichQuadrant'))) },
   ],
   'functions-intro': [
     { id: 'lf-3-1-b', label: 'פונקציה או לא?', Comp: lazyType(() => import('./FnOrNot')) },
@@ -44,6 +45,7 @@ export const LF_MORE = {
     { id: 'lf-5-1-a', label: 'אופקי ואנכי', Comp: inNw(lazyType(() => import('./FlatSteep'))) },
     { id: 'lf-5-1-c', label: 'מצאו את השיעור החסר', Comp: inNw(lazyType(() => import('./MissingCoord'))) },
     { id: 'lf-5-1-g', label: 'איזו רמפה תלולה יותר?', Comp: inNw(lazyType(() => import('./Ramps'))) },
+    { id: 'lf-5-1-e', label: 'מהקטן לגדול', Comp: inNw(lazyType(() => import('./SlopeOrder'))) },
   ],
   6: [
     { id: 'lf-6-2-b', label: 'הנקודה על הישר?', Comp: inNw(lazyType(() => import('./PointOnLine'))) },
@@ -51,18 +53,22 @@ export const LF_MORE = {
     { id: 'lf-6-2-g', label: 'מי תלול יותר?', Comp: inNw(lazyType(() => import('./Steeper'))) },
     { id: 'lf-6-3-g', label: 'קוראים בלי משוואה', Comp: inNw(lazyType(() => import('./ReadGraph'))) },
     { id: 'lf-6-3-a', label: 'איזו משוואה לישר?', Comp: inNw(lazyType(() => import('./GraphToEq'))) },
+    { id: 'lf-6-2-e', label: 'עולה, יורד או אופקי', Comp: inNw(lazyType(() => import('./RiseFall'))) },
   ],
   7: [
     { id: 'lf-7-1-c', label: 'אותו ישר בתחפושת', Comp: inNw(lazyType(() => import('./SameLine'))) },
     { id: 'lf-7-1-a', label: 'שיפוע שהוא שבר', Comp: inNw(lazyType(() => import('./FracSlope'))) },
     { id: 'lf-7-1-d', label: 'הישר לא זז', Comp: inNw(lazyType(() => import('./StillLine'))) },
+    { id: 'lf-7-1-e', label: 'ממיינים לפי שיפוע', Comp: inNw(lazyType(() => import('./BySlope'))) },
   ],
   8: [
     { id: 'lf-8-1-b', label: 'מקביל דרך נקודה', Comp: inNw(lazyType(() => import('./Parallel'))) },
+    { id: 'lf-8-1-e', label: 'צועדים אל הציר', Comp: inNw(lazyType(() => import('./WalkToAxis'))) },
   ],
   9: [
     { id: 'lf-9-1-b', label: 'על ישר אחד?', Comp: inNw(lazyType(() => import('./Collinear'))) },
     { id: 'lf-9-1-g', label: 'המשיכו את הישר', Comp: inNw(lazyType(() => import('./ExtendLine'))) },
+    { id: 'lf-9-1-f', label: 'זוג אחר', Comp: inNw(lazyType(() => import('./OtherPair'))) },
   ],
 };
 

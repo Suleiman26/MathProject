@@ -946,5 +946,5 @@ function App(){
 
 
 // ===== END ORIGINAL =====
-export { IqMiniLine };   // his small ray drawing, reused by WhatsWrong.jsx (qtypes ineq-2-1-c)
+export { IqMiniLine };   // his small ray drawing, reused by WhatsWrong.jsx, NearEnd.jsx (qtypes ineq-2-1-c, ineq-2-3-e)
 export default App;

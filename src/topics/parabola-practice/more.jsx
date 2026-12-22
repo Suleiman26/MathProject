@@ -14,6 +14,7 @@ export const PP_MORE = {
     { id: 'pp-1-1-a', label: 'איזו נוסחה?', Comp: lazyType(() => import('./types/WhichFormula.jsx')) },
     { id: 'pp-1-1-b', label: 'סימנים מהגרף', Comp: lazyType(() => import('./types/GraphSigns.jsx')) },
     { id: 'pp-1-1-c', label: 'תמיד, לפעמים, אף פעם', Comp: lazyType(() => import('./types/SometimesClaim.jsx')) },
+    { id: 'pp-1-1-e', label: 'מהצרה לרחבה', Comp: lazyType(() => import('./types/NarrowWide.jsx')) },
   ],
   // batch 2 (plan-parabola-practice-2.md): chapters 3, 4, 5 get their row by their key alone (no new patch)
   'ציר סימטריה': [
@@ -23,6 +24,7 @@ export const PP_MORE = {
   ],
   'קודקוד מגרף': [
     { id: 'pp-4-1-b', label: 'הערך הקטן ביותר', Comp: lazyType(() => import('./types/MinValue.jsx')) },
+    { id: 'pp-4-1-e', label: 'איזה ערך יש לה?', Comp: lazyType(() => import('./types/MinOrMax.jsx')) },
   ],
   'קודקוד ממשוואה': [
     // batch 4 (plan-parabola-practice-4.md)
@@ -65,10 +67,12 @@ export const FULL_MORE = [
 export const SHIFTS_MORE = [
   { id: 'pp-2-1-b', label: 'כמה פעמים פוגשת?', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/MeetAxis.jsx')) },
   { id: 'pp-2-1-c', label: 'טבלה שזזה', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/ShiftTable.jsx')) },
+  { id: 'pp-2-1-d', label: 'הרימו עד הנקודה', group: 'הזזה אנכית', Comp: lazyType(() => import('./types/LiftToPoint.jsx')) },
   { id: 'pp-2-2-a', label: 'מינוס זה שמאלה?', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/MinusLeft.jsx')) },
   { id: 'pp-2-2-b', label: 'הנקודה הנמוכה', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/LowPoint.jsx')) },
   // batch 4 (plan-parabola-practice-4.md): groups stay in the order אנכית → אופקית → משולבת
   { id: 'pp-2-2-c', label: 'שתי תשובות', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/TwoAnswers.jsx')) },
+  { id: 'pp-2-2-e', label: 'לאן היא זזה?', group: 'הזזה אופקית', Comp: lazyType(() => import('./types/WhereMoved.jsx')) },
   { id: 'pp-2-3-a', label: 'פותחים את הסוגריים', group: 'הזזה משולבת', Comp: lazyType(() => import('./types/OpenBrackets.jsx')) },
   { id: 'pp-2-3-g', label: 'מנהרה ומזרקה', group: 'הזזה משולבת', Comp: lazyType(() => import('./types/HighPoint.jsx')) },
 ];

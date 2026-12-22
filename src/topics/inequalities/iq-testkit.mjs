@@ -21,6 +21,8 @@ export const HALVES = Array.from({ length: 81 }, (_, i) => -20 + i / 2);
 export const setOf = (f, xs = HALVES) => xs.filter(f).join();
 /** drawn length of a math piece: powers raised, <= is one sign */
 export const drawn = (p) => p.replace(/<=|>=/g, '≤').replace(/\^/g, '').length;
+/** a Hebrew prefix with a dash is never right before a minus ("ו-[[-2]]" reads as two dashes) */
+export const noDashMinus = (texts) => texts.forEach((t) => assert.doesNotMatch(t, /[ובלמ]-(\[\[)?[-−]/, t));
 /** the house rules on every shown text (maxPiece: card heads may be longer) */
 export function clean(texts, maxPiece = 18) {
   for (const t of texts) {

@@ -16,6 +16,7 @@ export const CIRC_MORE = {
   rad: [
     { id: 'cir-2-1-a', label: 'מחוגי השעון', Comp: lazyType(() => import('./types/Clock.jsx')) },
     { id: 'cir-2-1-g', label: 'יותר מסיבוב', Comp: lazyType(() => import('./types/MoreTurns.jsx')) },
+    { id: 'cir-2-1-e', label: 'מחלקים את המעגל', Comp: lazyType(() => import('./types/CutCircle.jsx')) },
   ],
   '3. היקף': [
     { id: 'cir-3-1-c', label: 'נתון קוטר', Comp: lazyType(() => import('./types/DiamCirc.jsx')) },
@@ -25,6 +26,8 @@ export const CIRC_MORE = {
   '4. שטח': [
     { id: 'cir-4-1-a', label: 'פיצה או שתיים?', Comp: lazyType(() => import('./types/Pizza.jsx')) },
     { id: 'cir-4-1-b', label: 'איפה הטעות?', Comp: lazyType(() => import('./types/AreaError.jsx')) },
+    { id: 'cir-4-1-f', label: 'מה מחשבים?', Comp: lazyType(() => import('./types/PerimeterArea.jsx')) },
+    { id: 'cir-4-1-c', label: 'ריבועי רדיוס', Comp: lazyType(() => import('./types/RadiusSq.jsx')) },
   ],
   '5. קשת': [
     { id: 'cir-5-1-g', label: 'איזה חלק?', Comp: lazyType(() => import('./types/ArcPart.jsx')) },

@@ -2818,6 +2818,19 @@
       "ref": "src/topics/quadratic-solver/types/RightTriangle.jsx, right-triangle.js"
     },
     {
+      "id": "qs-6-1-g",
+      "date": "2026-12-22",
+      "tab": "6. שאלות מילוליות › תרגול נוסף › מסגרת ושביל",
+      "href": "/topics/quadratic-solver?ch=6.%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9E%D7%99%D7%9C%D7%95%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-6-1-g",
+      "type": "מסגרת לתמונה",
+      "desc": "מסגרת לתמונה או שביל ליד מלבן, עם ציור: משלימים את המידות החדשות, מסדרים את משוואת השטח, ומקלידים את הרוחב.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/FramePath.jsx, frame-path.js"
+    },
+    {
       "id": "ea-4-1-b",
       "date": "2026-12-21",
       "tab": "4 — לינארית עם מכנה › תרגול נוסף › המכנה הנוח",
@@ -3611,6 +3624,354 @@
       ],
       "level": "medium",
       "ref": "src/topics/powers-roots/MakeExercise.jsx, make-exercise.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
+    },
+    {
+      "id": "cir-4-1-f",
+      "date": "2026-12-22",
+      "tab": "4. שטח › תרגול נוסף › מה מחשבים?",
+      "href": "/topics/circle?ch=4.%20%D7%A9%D7%98%D7%97&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-4-1-f",
+      "type": "היקף או שטח?",
+      "desc": "שישה מצבים מהחיים ושתי קופסאות: היקף, שטח. ממיינים בהקשה או בגרירה, ואחר כך מחשבים את שניהם לעצם אחד מהסיבוב, עם π.",
+      "answer": [
+        "drag-sort",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/circle/types/PerimeterArea.jsx, perimeter-area.js"
+    },
+    {
+      "id": "lf-6-2-e",
+      "date": "2026-12-22",
+      "tab": "6. משוואת y=mx+b › תרגול נוסף › עולה, יורד או אופקי",
+      "href": "/topics/linear-function?ch=6.%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20y%3Dmx%2Bb&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-6-2-e",
+      "type": "עולה, יורד או אופקי",
+      "desc": "שש משוואות, חלקן כתובות בסדר לא רגיל, ושלוש קופסאות. ממיינים בלי לצייר, ובסוף רואים את m של כל ישר.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/RiseFall.jsx, rise-fall.js"
+    },
+    {
+      "id": "lf-1-1-d",
+      "date": "2026-12-22",
+      "tab": "1. קריאת נקודות › תרגול נוסף › באיזה רביע?",
+      "href": "/topics/linear-function?ch=1.%20%D7%A7%D7%A8%D7%99%D7%90%D7%AA%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-1-1-d",
+      "type": "באיזה רביע?",
+      "desc": "שש נקודות בלי גרף וארבע קופסאות: פעם ארבעת הרביעים, ופעם שני רביעים ושני הצירים. ממיינים לפי הסימנים של השיעורים.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "easy",
+      "ref": "src/topics/linear-function/WhichQuadrant.jsx, which-quadrant.js"
+    },
+    {
+      "id": "pp-1-1-e",
+      "date": "2026-12-22",
+      "tab": "1. השפעת מקדמים › תרגול נוסף › מהצרה לרחבה",
+      "href": "/topics/parabola-practice?ch=1.%20%D7%94%D7%A9%D7%A4%D7%A2%D7%AA%20%D7%9E%D7%A7%D7%93%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-1-1-e",
+      "type": "מהצרה לרחבה",
+      "desc": "ארבע נוסחאות: מסדרים אותן מהפרבולה הצרה ביותר לרחבה ביותר, לפי הגודל של a בלי הסימן.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/NarrowWide.jsx, narrow-wide.js"
+    },
+    {
+      "id": "ineq-2-3-e",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › ליד הקצה",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-3-e",
+      "type": "לא רק שלמים",
+      "desc": "תחום (אי-שוויון כפול, קרן או קטע על הציר) ושישה מספרים, רובם צמודים לקצוות: למשל 1.9 ליד 2. ממיינים לשתי קופסאות: בפנים או בחוץ.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/NearEnd.jsx, near-end.js"
+    },
+    {
+      "id": "ineq-2-1-f",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › ליד הקצה",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-3-e",
+      "type": "בפנים או בחוץ?",
+      "desc": "אוחד עם „לא רק שלמים”, כי זו אותה משימה: בחלק מהסיבובים התחום הוא קרן מצוירת על הציר. ממיינים כל מספר: בפנים או בחוץ.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/NearEnd.jsx, near-end.js"
+    },
+    {
+      "id": "ineq-3-1-f",
+      "date": "2026-12-22",
+      "tab": "3. מערכת אי-שוויונות › תרגול נוסף › שני תנאים",
+      "href": "/topics/inequalities?ch=3.%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-3-1-f",
+      "type": "מי מקיים את שניהם?",
+      "desc": "שני אי-שוויונות בשורות ממוספרות, שישה מספרים וארבע קופסאות: רק תנאי 1, רק תנאי 2, שניהם, אף אחד. בסוף רואים את פתרון המערכת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/TwoConditions.jsx, two-conditions.js"
+    },
+    {
+      "id": "ineq-4-1-f",
+      "date": "2026-12-22",
+      "tab": "4. אי-שוויון ריבועי › תרגול נוסף › איזו תשובה תצא?",
+      "href": "/topics/inequalities?ch=4.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-4-1-f",
+      "type": "איזו צורה תהיה לתשובה?",
+      "desc": "חמישה או שישה אי-שוויונות ריבועיים וארבע קופסאות: בין השורשים, משני צדי השורשים, כל מספר, אין פתרון. ממיינים בלי לפתור עד הסוף.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "hard",
+      "ref": "src/topics/inequalities/AnswerShape.jsx, answer-shape.js"
+    },
+    {
+      "id": "pp-2-1-d",
+      "date": "2026-12-22",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › הרימו עד הנקודה",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-1-d",
+      "type": "הרימו עד הנקודה",
+      "desc": "נקודה מסומנת על הגרף, והמחוון קובע את k. הפרבולה מצוירת רק אחרי בדיקה, אז מחשבים קודם. אחר כך נקודה רחוקה שלא נכנסת לשרטוט, בהקלדה.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/LiftToPoint.jsx, lift-to-point.js"
+    },
+    {
+      "id": "cir-2-1-e",
+      "date": "2026-12-22",
+      "tab": "2. רדיאנים › תרגול נוסף › מחלקים את המעגל",
+      "href": "/topics/circle?ch=2.%20%D7%A8%D7%93%D7%99%D7%90%D7%A0%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-2-1-e",
+      "type": "מחלקים את המעגל",
+      "desc": "המחוון מחלק את המעגל לחלקים שווים, והזווית מופיעה רק אחרי בדיקה. מוצאים את מספר החלקים לזווית נתונה, ואחר כך לזווית קטנה יותר, בהקלדה.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/CutCircle.jsx, cut-circle.js"
+    },
+    {
+      "id": "lf-8-1-e",
+      "date": "2026-12-22",
+      "tab": "8. ישר מ-m ונקודה › תרגול נוסף › צועדים אל הציר",
+      "href": "/topics/linear-function?ch=8.%20%D7%99%D7%A9%D7%A8%20%D7%9E-m%20%D7%95%D7%A0%D7%A7%D7%95%D7%93%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-8-1-e",
+      "type": "צועדים אל ציר y",
+      "desc": "המחוון מזיז נקודה לאורך ישר ונעצר לפני ציר y. לפי הטבלה מוצאים את b, ואחר כך את ה-y של נקודה בצד השני של הציר. השיפוע לא כתוב.",
+      "answer": [
+        "slider",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/WalkToAxis.jsx, walk-to-axis.js"
+    },
+    {
+      "id": "pp-2-2-e",
+      "date": "2026-12-22",
+      "tab": "2. הזזות של פרבולה › תרגול נוסף › הזזה אופקית › לאן היא זזה?",
+      "href": "/topics/parabola-practice?ch=2.%20%D7%94%D7%96%D7%96%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-2-2-e",
+      "type": "לאן היא זזה?",
+      "desc": "שש נוסחאות של פרבולה שזזה בכיוון אחד, וארבע קופסאות: ימינה, שמאלה, למעלה, למטה. ממיינים בלי לצייר, ובסוף רואים את הנקודה הנמוכה של כל אחת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/WhereMoved.jsx, where-moved.js"
+    },
+    {
+      "id": "pp-4-1-e",
+      "date": "2026-12-22",
+      "tab": "4. קודקוד מגרף › תרגול נוסף › איזה ערך יש לה?",
+      "href": "/topics/parabola-practice?ch=4.%20%D7%A7%D7%95%D7%93%D7%A7%D7%95%D7%93%20%D7%9E%D7%92%D7%A8%D7%A3&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-4-1-e",
+      "type": "ערך קטן ביותר או גדול ביותר",
+      "desc": "שש נוסחאות, חלקן כתובות בסדר לא רגיל, ושתי קופסאות: ערך קטן ביותר, ערך גדול ביותר. ממיינים לפי הסימן של המקדם של x² בלבד.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "easy",
+      "ref": "src/topics/parabola-practice/types/MinOrMax.jsx, min-or-max.js"
+    },
+    {
+      "id": "lf-7-1-e",
+      "date": "2026-12-22",
+      "tab": "7. סידור וזיהוי › תרגול נוסף › ממיינים לפי שיפוע",
+      "href": "/topics/linear-function?ch=7.%20%D7%A1%D7%99%D7%93%D7%95%D7%A8%20%D7%95%D7%96%D7%99%D7%94%D7%95%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-7-1-e",
+      "type": "מיינו לפי שיפוע",
+      "desc": "שש משוואות לא מסודרות ושלוש קופסאות של שיפועים, למשל 2, 2- ו-1/2. מסדרים בראש כל משוואה וממיינים.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/BySlope.jsx, by-slope.js"
+    },
+    {
+      "id": "lf-9-1-f",
+      "date": "2026-12-22",
+      "tab": "9. ישר מ-2 נקודות › תרגול נוסף › זוג אחר",
+      "href": "/topics/linear-function?ch=9.%20%D7%99%D7%A9%D7%A8%20%D7%9E-2%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-9-1-f",
+      "type": "אותו ישר, זוג אחר",
+      "desc": "ישר שנקבע משתי נקודות, וארבעה זוגות אחרים. ממיינים: אותו ישר, אותו שיפוע אבל ישר אחר, או שיפוע אחר.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/OtherPair.jsx, other-pair.js"
+    },
+    {
+      "id": "ix-3-2-e",
+      "date": "2026-12-22",
+      "tab": "3. פרבולה–פרבולה › תרגול נוסף › אפס, אחת או שתיים",
+      "href": "/topics/intersection?ch=3.%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-3-2-e",
+      "type": "אפס, אחת או שתיים",
+      "desc": "ארבעה זוגות של פרבולות ושלוש קופסאות: אין נקודות משותפות, נקודה אחת, שתי נקודות. ממיינים בלי לחשב את הנקודות עצמן.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/ZeroOneTwo.jsx, zero-one-two.js"
+    },
+    {
+      "id": "lf-5-1-e",
+      "date": "2026-12-22",
+      "tab": "5. חישוב שיפוע › תרגול נוסף › מהקטן לגדול",
+      "href": "/topics/linear-function?ch=5.%20%D7%97%D7%99%D7%A9%D7%95%D7%91%20%D7%A9%D7%99%D7%A4%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-5-1-e",
+      "type": "מהשיפוע הקטן לגדול",
+      "desc": "ארבעה קטעים על רשת. מסדרים אותם מהשיפוע הקטן ביותר לגדול ביותר, ומבחינים בין תלילות לבין גודל השיפוע.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/SlopeOrder.jsx, slope-order.js, Segments.jsx"
+    },
+    {
+      "id": "ineq-2-2-d",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › משפט על הציר",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-2-d",
+      "type": "שלוש שפות בבת אחת",
+      "desc": "משפט במילים (לפחות −2, לא שלילי, קטן מ-3…). שמים קצה על הציר, בוחרים עיגול ריק או מלא וצובעים צד. אי-השוויון בסימנים נכתב לבד לפי מה שציירו.",
+      "answer": [
+        "drag-point",
+        "tap-line"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/SayOnLine.jsx, say-on-line.js; src/components/line/"
+    },
+    {
+      "id": "ineq-1-1-d",
+      "date": "2026-12-22",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › מתי הסימן מתהפך?",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-d",
+      "type": "למה הסימן מתהפך?",
+      "desc": "שני מספרים על הציר ופעולה אחת (למשל כפל ב-(−2)). מסמנים את המקומות החדשים ורואים אם הקווים מצטלבים, ואז מסמנים אילו פעולות מתוך חמש הופכות את הסימן.",
+      "answer": [
+        "drag-point",
+        "multi-choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/FlipOrder.jsx, flip-order.js; src/components/line/"
+    },
+    {
+      "id": "pr-3-4-e",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › ד. חילוק › מאזניים של שני צדדים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-4-e",
+      "type": "מאזניים של שני צדדים",
+      "desc": "בכל כף ביטוי אחר עם אותו בסיס, ומעריך אחד חסר. בוחרים אותו (1–12); המאזניים נעולים עד הבדיקה, ואז נוטים לפי ההפרש האמיתי.",
+      "answer": [
+        "build"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/TwoPans.jsx, two-pans.js, ExpBalance.jsx, exp-balance-core.js"
+    },
+    {
+      "id": "pr-3-6-d",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › ו. חזקה שלילית › משקולות ובלונים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-6-d",
+      "type": "משקולות ובלונים",
+      "desc": "משקולת היא x ובלון הוא x⁻¹. מוסיפים משקולות או בלונים לכף השמאלית עד שהמעריך שווה לזה שבכף הימנית (כל שילוב נכון מתקבל); המאזניים נעולים עד הבדיקה.",
+      "answer": [
+        "build"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/WeightsBalloons.jsx, weights-balloons.js, ExpBalance.jsx, exp-balance-core.js"
+    },
+    {
+      "id": "ea-6-1-d",
+      "date": "2026-12-22",
+      "tab": "2 — פירוק לגורמים › תרגול נוסף › גזרו והזיזו",
+      "href": "/topics/equations-advanced?ch=2%20%E2%80%94%20%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%9C%D7%92%D7%95%D7%A8%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-1-d",
+      "type": "גזרו והזיזו",
+      "desc": "מריבוע נגזר ריבוע קטן בפינה: מקלידים את צלעות הרצועה, מזיזים אותה בלחיצה, מקלידים את צלעות המלבן שנוצר, ואז מחשבים כך הפרש ריבועים של מספרים גדולים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/CutMove.jsx, cut-move.js"
+    },
+    {
+      "id": "ea-6-2-f",
+      "date": "2026-12-22",
+      "tab": "1 — חוק הפילוג המורחב › תרגול נוסף › ריבוע שמתכווץ",
+      "href": "/topics/equations-advanced?ch=1%20%E2%80%94%20%D7%97%D7%95%D7%A7%20%D7%94%D7%A4%D7%99%D7%9C%D7%95%D7%92%20%D7%94%D7%9E%D7%95%D7%A8%D7%97%D7%91&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-2-f",
+      "type": "ריבוע שמתכווץ",
+      "desc": "מריבוע מורידים שתי רצועות שעוברות זו על זו בפינה: שטח של רצועה, כמה חסר בחשבון (הפינה ירדה פעמיים), ואז משלימים את הפיתוח של ריבוע הפרש עם נעלם.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/ShrinkSquare.jsx, shrink-square.js"
+    },
+    {
+      "id": "cir-4-1-c",
+      "date": "2026-12-22",
+      "tab": "4. שטח › תרגול נוסף › ריבועי רדיוס",
+      "href": "/topics/circle?ch=4.%20%D7%A9%D7%98%D7%97&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-4-1-c",
+      "type": "כמה ריבועי רדיוס?",
+      "desc": "ליד עיגול שצבוע כולו או חלקו מצויר ריבוע שבנוי על הרדיוס: בוחרים בערך כמה ריבועים כאלה הם השטח הצבוע, ומקלידים את שטח הריבוע ואת השטח הצבוע.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/circle/types/RadiusSq.jsx, radius-sq.js"
+    },
+    {
+      "id": "st-3-1-d",
+      "date": "2026-12-22",
+      "tab": "3. הסתברות › תרגול נוסף › אלף הטלות",
+      "href": "/topics/statistics?ch=3.%20%D7%94%D7%A1%D7%AA%D7%91%D7%A8%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=st-3-1-d",
+      "type": "אלף הטלות",
+      "desc": "מטילים קובייה 10, 100 ו-1000 פעמים: מקלידים את השכיחות היחסית של המאורע מתוך הטבלה, ובוחרים לאיזה מספר היא מתקרבת. בסוף רואים את שלוש התוצאות ליד קו ההסתברות.",
+      "answer": [
+        "type-fraction",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/statistics/ManyRolls.jsx, many-rolls.js"
+    },
+    {
+      "id": "ineq-1-1-f",
+      "date": "2026-12-22",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › מאזניים נוטים",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-f",
+      "type": "מאזניים נוטים",
+      "desc": "מאזניים שנוטים לצד אחד: מסמנים מה מורידים משתי הכפות עד שנשארות שקיות מול משקולות, בוחרים מה נכון על שקית אחת, ומקלידים את המשקל השלם הגדול או הקטן ביותר.",
+      "answer": [
+        "tap-choice",
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/TiltScale.jsx, tilt-scale.js"
     },
     {
       "id": "ea-2-1-f",

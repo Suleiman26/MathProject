@@ -1,7 +1,7 @@
 'use client';
 /* Tab "תרגול נוסף" of the intersection topic (qtypes batch ix-1; plan design/qtypes-build/_night-build/
    plan-intersection-1.md). Chip row: src/components/MoreTab.jsx. No `group` (chapters 1–2 have no sub-units, chapter 3
-   has one type). Every Comp loads only when its chip is opened (lazyType).
+   has one group). Every Comp loads only when its chip is opened (lazyType).
      IX_MORE[1], [2]  "1. ישר–ישר", "2. ישר–פרבולה": his whole page stays under "תרגול" (the default) and GeoHost draws
                       the row "תרגול · תרגול נוסף" above it. inNw: they are not engine chapters, so their types get the
                       engine's nw-* styles (MOUNT_CSS), as in linear-function/more.jsx.
@@ -33,6 +33,7 @@ export const IX_MORE = {
   ],
   3: [
     { id: 'ix-3-2-a', label: 'מי מעל מי?', Comp: lazyType(() => import('./WhoAbove')) },
+    { id: 'ix-3-2-e', label: 'אפס, אחת או שתיים', Comp: lazyType(() => import('./ZeroOneTwo')) },
   ],
 };
 
