@@ -1,0 +1,22 @@
+/* The quadrilaterals "equation" types (qtypes batch E1; src/topics/quadrilaterals/types/eq-ui.jsx). Prefix qde-. On top of qt-qd-kit.css. */
+@layer page {
+  /* four equations, two in a row; once the right one is picked it stays alone over the tool, so the drawing stays near */
+  html[data-page="quadrilaterals"] #root .qde .gk-eqpick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-page="quadrilaterals"] #root .qde .gk-eq { min-width: 0; padding: 4px; white-space: nowrap; font-size: 1.04rem; }
+  html[data-page="quadrilaterals"] #root .qde .gk-eq:disabled:not(.is-ok) { display: none; }
+  html[data-page="quadrilaterals"] #root .qde .gk-eq.is-ok { grid-column: 1 / -1; }
+  @media (max-width: 359.98px) {
+    html[data-page="quadrilaterals"] #root .qde .gk-eq { font-size: .94rem; }
+  }
+  /* the question is answered: more room for the tool */
+  html[data-page="quadrilaterals"] #root .qde .gk-eqstep:has(.gk-eqbox) .gk-ask { display: none; }
+  /* a fraction (the maths of rich.jsx is styled by every page itself) */
+  html[data-page="quadrilaterals"] #root .qde .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .86em; line-height: 1.2; margin: 0 .14em; }
+  html[data-page="quadrilaterals"] #root .qde .nw-fr > span { padding: 0 .3em; align-self: stretch; text-align: center; }
+  html[data-page="quadrilaterals"] #root .qde .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+  html[data-page="quadrilaterals"] #root .qde .nw-fr > span:last-child { padding-top: 1px; }
+  /* an expression that stands in the wider place of its number (eq-kit cell) is as big as the others */
+  html[data-page="quadrilaterals"] #root .qde-x .gk-t--value { font-size: 13px; }
+  /* the numbers that took the place of the expressions: found, like every found number */
+  html[data-page="quadrilaterals"] #root .qde-over .gk-t--expr { fill: var(--ok-700); font-size: 14px; }
+}

@@ -15,6 +15,7 @@ import { lazyType } from '@/components/geo/GeoHost';
 export const QD_MORE = {
   'מהו מרובע': [
     { id: 'qd-0-1-g', label: 'מרובע משני משולשים', Comp: lazyType(() => import('./types/TwoTriangles.jsx')) },
+    { id: 'qd-0-1-a', label: 'זוויות כביטויים', Comp: lazyType(() => import('./types/AngleExprs.jsx')) },
   ],
   'ריבוע': [
     { id: 'qd-1-1-b', label: 'ריצוף חדר', Comp: lazyType(() => import('./types/RoomTiles.jsx')) },
@@ -24,11 +25,13 @@ export const QD_MORE = {
   'מלבן': [
     { id: 'qd-2-1-a', label: 'חדר בצורת ר׳', Comp: lazyType(() => import('./types/LRoom.jsx')) },
     { id: 'qd-2-2-b', label: 'אותו שטח, היקף אחר', Comp: lazyType(() => import('./types/SameArea.jsx')) },
+    { id: 'qd-2-2-c', label: 'צלעות כביטויים', Comp: lazyType(() => import('./types/SideExprs.jsx')) },
   ],
   'מעוין': [
     { id: 'qd-3-1-c', label: 'המשולש שבתוך המעוין', Comp: lazyType(() => import('./types/RhombInside.jsx')) },
     { id: 'qd-3-2-b', label: 'חלון בצורת מעוין', Comp: lazyType(() => import('./types/RhombWindow.jsx')) },
     { id: 'qd-3-2-a', label: 'שטח בשתי דרכים', Comp: lazyType(() => import('./types/TwoWays.jsx')) },
+    { id: 'qd-3-4-g', label: 'מהשטח לאלכסון', Comp: lazyType(() => import('./types/AreaToDiagonal.jsx')) },
   ],
   'מקבילית': [
     { id: 'qd-4-1-g', label: 'מהמשך הצלע', Comp: lazyType(() => import('./types/PastSide.jsx')) },
@@ -37,10 +40,12 @@ export const QD_MORE = {
   ],
   'טרפז': [
     { id: 'qd-5-1-a', label: 'רק שתי זוויות', Comp: lazyType(() => import('./types/TwoAngles.jsx')) },
+    { id: 'qd-5-1-g', label: 'זוויות ליד שוק כביטויים', Comp: lazyType(() => import('./types/LegExprs.jsx')) },
   ],
   'דלתון': [
     { id: 'qd-6-1-a', label: 'זווית הראש והזווית שמולה', Comp: lazyType(() => import('./types/KiteHead.jsx')) },
     { id: 'qd-6-1-h', label: 'דלתון משני משולשים', Comp: lazyType(() => import('./types/KiteTriangles.jsx')) },
+    { id: 'qd-6-1-g', label: 'זוויות הדלתון כביטויים', Comp: lazyType(() => import('./types/KiteExprs.jsx')) },
     { id: 'qd-6-2-a', label: 'עפיפון מנייר', Comp: lazyType(() => import('./types/PaperKite.jsx')) },
   ],
 };
