@@ -1,0 +1,15 @@
+/* "מוסיפים שניים" (qtypes st-2-4-f): src/topics/statistics/AddTwo.jsx. Prefix sad-. Statistics page only.
+   Two lines, read from the right: "הרשימה:" + the three numbers, "מוסיפים:" + the two empty places. */
+@layer page {
+  html[data-page="statistics"] #root .sad .ptt-line { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 6px; }
+  html[data-page="statistics"] #root .sad .ptt-lead, html[data-page="statistics"] #root .sad .ptt-side { display: grid; grid-template-columns: 154px 5em; align-items: center; justify-items: end; gap: 10px; }
+  html[data-page="statistics"] #root .sad .ptt-side { grid-template-columns: 73px 71px 5em; }
+  html[data-page="statistics"] #root .sad .ptt-expr { font-size: 1rem; padding: 2px 0 4px; }
+  html[data-page="statistics"] #root .sad .ptt-lead .sls { margin: 0; flex-wrap: nowrap; }
+  html[data-page="statistics"] #root .sad .ptt-cap { justify-self: stretch; text-align: start; font-size: 1rem; line-height: 1.4; font-weight: 700; color: var(--ink-2); }
+  html[data-page="statistics"] #root .sad .tls-aside .sls { flex-wrap: nowrap; }
+  @media (max-width: 380px) {
+    html[data-page="statistics"] #root .sad .ptt-lead, html[data-page="statistics"] #root .sad .ptt-side { gap: 8px; }
+    html[data-page="statistics"] #root .sad .tls-aside .sls { gap: 6px; }
+  }
+}
