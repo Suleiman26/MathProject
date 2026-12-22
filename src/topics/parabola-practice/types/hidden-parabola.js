@@ -2,12 +2,13 @@
    (which way it opens, axis of symmetry, cut with the y axis, one root, height of the vertex) and builds it: vertex + one more point (`parabola` mode of the
    shared graph step). A parabola that breaks an open finding is wrong (the first such finding, in the order they were opened, is named); one that fits
    them all but is not the hidden one is NOT a try: a yellow note, because more parabolas fit. Three findings can be enough, two never are.
-   y = a(x − h)² + k, a ±1, ±2, two whole roots; h, k, c never 0, so the root is not on the y axis. Vertex, roots and (0, c) are crossings of the window.
+   y = a(x − h)² + k, a ±1, ±2, two whole roots; h, k, c never 0, so the root is not on the y axis. Vertex, roots and (0, c) are crossings of the window,
+   always 11 high; the free rows beyond the vertex (1–3) are dealt per card, so its edge says nothing about the height of the vertex.
    Pure logic, no React. Tests: ./hidden-parabola.test.mjs */
 import { withFixed } from '../../equations-advanced/more-kit.js';
 import { badLine, paraAt } from '../../../components/graph/graph-core.js';
 import { deckOf, fq, ltr, pick } from './pp-kit.js';
-import { around, axisLine, curve, roomy, xWindow } from './graph-kit.js';
+import { axisLine, curve, roomy, slid, xWindow } from './graph-kit.js';
 
 export const TEXT = {
   title: 'הפרבולה הנסתרת', label: 'בניית הפרבולה', menu: 'הממצאים',
@@ -17,18 +18,21 @@ export const TEXT = {
   lesson: 'כל ממצא מצמצם את האפשרויות. קודקוד ועוד נקודה אחת כבר קובעים פרבולה אחת',
 };
 export const KEYS = ['dir', 'axis', 'cut', 'root', 'top'];
-export const NAMES = { dir: 'לאן פתוחה', axis: 'ציר הסימטריה', cut: `חיתוך ציר ${ltr('y')}`, root: 'שורש אחד', top: 'גובה הקודקוד' };
+export const NAMES = { dir: 'לאן פתוחה', axis: 'ציר הסימטריה', cut: `חיתוך עם ציר ${ltr('y')}`, root: 'שורש אחד', top: 'גובה הקודקוד' };
 
-/** e: which root is the finding, −1 the left one, 1 the right one · w: from the axis to a root */
-export function card(a, h, w, e, key) {
-  const k = -a * w * w, c = a * h * h + k, win = [xWindow(h, [h - w, h + w]), around([k, c], 10, a > 0), 26], p = { a, h, k };
+/** e: which root is the finding, −1 the left one, 1 the right one · w: from the axis to a root · s: free rows beyond the vertex */
+export function card(a, h, w, e, s, key) {
+  const k = -a * w * w, c = a * h * h + k, win = [xWindow(h, [h - w, h + w]), slid([k, c], s, 11, a > 0), 26], p = { a, h, k };
   const far = [0, 2 * h].find((x) => x > win[0][0] && x < win[0][1]);
-  return { key, ...p, w, b: -2 * a * h, c, root: h + e * w, win, answer: [[h, k], c === k ? [h + w, 0] : [far, c]], still: h < 0 ? 'right' : 'left', sig: `${a}|${h}|${w}|${e}` };
+  return { key, ...p, w, b: -2 * a * h, c, root: h + e * w, win, answer: [[h, k], c === k ? [h + w, 0] : [far, c]], still: h < 0 ? 'right' : 'left', s, sig: `${a}|${h}|${w}|${e}|${s}` };
 }
-export const okCard = ({ a, h, k, c, w, win, win: [X, Y], still }) => h && c && Y[1] - Y[0] <= 11 && X[1] - X[0] <= 10 && X[0] + X[1] !== 2 * h && !(Math.abs(a) === 2 && w > 2) && roomy(win, [[h, k], [h - w, 0], [h + w, 0], [0, c]], still);
-export const POOL = [1, -1, 2, -2].flatMap((a) => [1, 2, 3].flatMap((w) => [-4, -3, -2, -1, 1, 2, 3, 4].flatMap((h) => [-1, 1].map((e) => card(a, h, w, e, 'p'))))).filter(okCard);
-export const make = (r = Math.random, key = 'h1') => ({ ...pick(r, POOL), key });
-export const FIXED = [(key) => card(-1, 1, 2, 1, key)];
+export const okCard = ({ a, h, k, c, w, win, win: [X, Y], still }) => h && c && Y && X[1] - X[0] <= 10 && X[0] + X[1] !== 2 * h && !(Math.abs(a) === 2 && w > 2) && roomy(win, [[h, k], [h - w, 0], [h + w, 0], [0, c]], still);
+export const POOL = [1, -1, 2, -2].flatMap((a) => [1, 2, 3].flatMap((w) => [-4, -3, -2, -1, 1, 2, 3, 4].flatMap((h) => [-1, 1].flatMap((e) => [1, 2, 3].map((s) => card(a, h, w, e, s, 'p')))))).filter(okCard);
+/* half of the parabolas fill the window and leave only 1 row beyond the vertex: they come once in five; where there is a choice, 2 rows come twice as often */
+const ways = (q) => [1, 2, 2, 3].flatMap((s) => POOL.filter((p) => p.sig === q.sig.slice(0, -1) + s));
+const CARDS = POOL.filter((q) => q.s === 1).map(ways), TIGHT = CARDS.filter((l) => l.length === 1), LOOSE = CARDS.filter((l) => l.length > 1);
+export const make = (r = Math.random, key = 'h1') => ({ ...pick(r, pick(r, pick(r, [TIGHT, LOOSE, LOOSE, LOOSE, LOOSE]))), key });
+export const FIXED = [(key) => card(-1, 1, 2, 1, 2, key)];
 export const makeDeck = (r = Math.random) => withFixed(r, deckOf(make, r, 'h'), FIXED);
 
 /** the finding as maths (dir: true = opens up, drawn as ∪ / ∩) */

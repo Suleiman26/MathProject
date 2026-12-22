@@ -38,6 +38,11 @@ test('step 2: every wrong number gets a true message; a miss in the words of the
   }
   assert.ok(check2(FIXED[0]('x'), ['']).empty);
 });
+test('the edge of the window says nothing about k: rows between (0, k) and the edge on its side', () => {
+  const r = rng(8), at = {}, a = {}, n = 6000;
+  for (let t = 0; t < n; t++) { const it = make(r), [y0, y1] = it.win[1], d = it.a > 0 ? it.k - y0 : y1 - it.k; assert.ok(y1 - y0 === 11 && d >= 1); at[d] = (at[d] || 0) + 1 / n; a[it.a] = (a[it.a] || 0) + 1 / n; }
+  console.log('pp-2-1-f rows beyond (0, k)', JSON.stringify(at, (k, v) => (typeof v === 'number' ? +v.toFixed(3) : v)), JSON.stringify(a)); assert.ok(Math.max(...Object.values(at)) < 0.45);
+});
 test('the deck: his card early, the lesson words only', () => {
   deckOk(makeDeck, rng, FIXED[0]('x').sig); lintAll(Object.values(TEXT)); assert.ok(!/קודקוד|סימטרי/.test(Object.values(TEXT).join()));
   assert.deepEqual(FIXED[0]('x').pts, [[-2, 2], [-1, -1], [0, -2], [1, -1], [2, 2]]); assert.equal(FIXED[0]('x').Y, 47);

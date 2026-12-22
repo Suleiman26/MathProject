@@ -1,7 +1,7 @@
 // node --test src/topics/parabola-practice/types/hidden-parabola.test.mjs   (qtypes pp-11-1-f)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { KEYS, NAMES, POOL, FIXED, TEXT, makeDeck, step, value, check, solved, eq, frac } from './hidden-parabola.js';
+import { KEYS, NAMES, POOL, make, FIXED, TEXT, makeDeck, step, value, check, solved, eq, frac } from './hidden-parabola.js';
 import { paraAt, paraOf } from '../../../components/graph/graph-core.js';
 import { checkPara, lint } from '../../../components/graph/graph-testkit.mjs';
 import { rng, shuffle } from './pp-kit.js';
@@ -43,6 +43,11 @@ test('some three findings fix the parabola on every card, no two do (with every 
     KEYS.forEach((a, i) => KEYS.slice(i + 1).forEach((b, j) => { assert.ok(fit([a, b]) > 1, `${it.sig}: ${a} ${b}`); KEYS.slice(i + j + 2).forEach((c) => { three += fit([a, b, c]) === 1; }); }));
     assert.ok(three >= 2, it.sig); assert.equal(fit(KEYS), 1);
   }
+});
+test('the edge of the window says nothing about the height of the vertex: rows between the vertex and the edge on its side', () => {
+  const r = rng(8), at = {}, n = 6000;
+  for (let t = 0; t < n; t++) { const it = make(r), [y0, y1] = it.win[1], d = it.a > 0 ? it.k - y0 : y1 - it.k; assert.ok(y1 - y0 === 11 && d === it.s); at[d] = (at[d] || 0) + 1 / n; }
+  console.log('pp-11-1-f rows beyond the vertex', JSON.stringify(at, (k, v) => (typeof v === 'number' ? +v.toFixed(3) : v)), 'parabolas', new Set(POOL.map((c) => eq(c))).size); assert.ok(Math.max(...Object.values(at)) < 0.52);
 });
 test('no finding open = a note; the ends; the deck', () => {
   const it = FIXED[0]('x'); assert.equal(eq(it), 'y = -x^2 + 2x + 3'); assert.deepEqual([it.h, it.k, it.c, it.root], [1, 4, 3, 3]); assert.ok(check(it, [], paraOf(...it.answer)).empty); lint(TEXT.none);

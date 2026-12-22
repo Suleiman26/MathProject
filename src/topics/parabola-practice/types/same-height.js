@@ -31,14 +31,14 @@ export const makeDeck = (r = Math.random) => withFixed(r, deckOf(make, r, 's'), 
 
 export const from = (it) => `[[y = ${fq(it.a, 0, 0)}]]`;
 const two = (l) => `[[${xy(l[0])}]] ו-[[${xy(l[1])}]]`;
-export const head = (it) => `הזיזו את ${from(it)} ימינה או שמאלה, ועכשיו היא עוברת דרך ${two(it.base)}`;
+export const head = (it) => `מזיזים את ${from(it)} ימינה או שמאלה, ואז היא עוברת דרך ${two(it.base)}`;
 /* step 1 */
 const gaps = (v, [[l], [r]]) => `המרחק בין [[${num(v)}]] לבין [[${l}]] הוא ${dist(Math.abs(v - l))}, ובין [[${num(v)}]] לבין [[${r}]] הוא ${dist(Math.abs(v - r))}`;
 export function msg1(it, p) {
   if (p[1]) return `[[${xy(p)}]] לא נמצאת על ציר ה-[[x]]`;
   const [l, r] = it.base.map((b) => b[0]);
   if (p[0] === l || p[0] === r) return `הפרבולה שבדקתם נוגעת בציר בדיוק ${it.y > 0 ? 'מתחת' : 'מעל'} לנקודה [[${xy([p[0], it.y])}]], ולכן לא עוברת דרכה`;
-  return `הפרבולה שבדקתם לא עוברת דרך שתי הנקודות: ${gaps(p[0], it.base)}`;
+  return `הפרבולה שבדקתם לא עוברת דרך שתיהן: ${gaps(p[0], it.base)}`;
 }
 export const step1 = (it) => ({
   label: TEXT.label1, ask: TEXT.ask1, look: 'mini', still: it.still, win: it.win, n: 1, clearNote: true, given: it.base.map(dot), answer: [[it.p, 0]],

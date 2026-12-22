@@ -46,6 +46,6 @@ test('step 2: one formula fits the new solution; the shape of step 1 says nothin
     at[it.opts.findIndex((o) => o.key === 'right')]++; same += it.up === it.up2; minus += !it.up2;
     for (const o of it.opts) if (o.key !== 'right') { const m = wrong2(it, o.key); lint(m, { fb: true }); if (/מתאפס/.test(m)) { const z = [...m.matchAll(/x = (-?\d)\]/g)].map((q) => +q[1]); assert.ok(z.length === 2 && z.every((x) => fn(o)(x) === 0)); } else assert.ok(fn(o)(100) > 0 === /ישרה/.test(m) && agrees(fn(o), op, inRange(/משני/.test(m) ? `[[x ${op.length > 1 ? '<=' : '<'} ${it.roots[0]}]] או [[x ${op.length > 1 ? '>=' : '>'} ${it.roots[1]}]]` : `[[${it.roots[0]} ${op.length > 1 ? '<=' : '<'} x < ${it.roots[1]}]]`))); }
   }
-  console.log('ineq-4-1-d step 2', JSON.stringify({ at, sameShape: same / n, minus: minus / n })); at.forEach((v) => assert.ok(v / n < 0.29)); assert.ok(same / n < 0.55 && same / n > 0.4);
+  console.log('ineq-4-1-d step 2', JSON.stringify({ at, sameShape: same / n, minus: minus / n })); at.forEach((v) => assert.ok(v / n < 0.29)); assert.ok(Math.abs(same / n - 0.5) < 0.03);
 });
 test('the texts', () => Object.values(TEXT).forEach((t) => lint(t)));

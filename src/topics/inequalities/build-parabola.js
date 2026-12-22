@@ -9,7 +9,7 @@ import { factor } from '../new/core.js';
 export const TEXT = {
   title: 'בנו את הפרבולה', label1: 'בניית הפרבולה', label2: 'אותם שורשים, פתרון אחר', up: 'ישרה', down: 'הפוכה',
   ask1: 'סמנו את שתי נקודות החיתוך עם ציר ה-[[x]], ובחרו: ישרה או הפוכה',
-  lesson: 'השורשים הם הקצוות של הפתרון, והסימן של אי-השוויון קובע אם הפרבולה ישרה או הפוכה',
+  lesson: 'השורשים הם הקצוות של הפתרון. הסימן של אי-השוויון, יחד עם מקום הפתרון (בין השורשים או משני צדיהם), קובע אם הפרבולה ישרה או הפוכה',
 };
 const OPS = ['<', '<=', '>', '>='], WINS = [[-5, 6], [-6, 5]];
 /** a parabola that opens up is below the axis between its roots */
@@ -27,8 +27,10 @@ export function card(roots, X, op, inside, op2, inside2, r, key) {
 const okRoots = (r1, r2, [x0, x1]) => r1 && r2 && r1 + r2 && r2 - r1 >= 2 && r1 > x0 && r2 < x1 && r1 + r2 !== x0 + x1;
 export function make(r = Math.random, kind = 'in', key = 'b1') {
   for (;;) {
-    const X = pick(r, WINS), r1 = pick(r, [-5, -4, -3, -2, -1, 1, 2, 3]), r2 = pick(r, [-3, -2, -1, 1, 2, 3, 4, 5]), op = pick(r, OPS), op2 = pick(r, OPS), inside = kind === 'in', inside2 = r() < 0.5;
-    if (okRoots(r1, r2, X) && (op !== op2 || inside !== inside2)) return card([r1, r2], X, op, inside, op2, inside2, r, key);
+    const X = pick(r, WINS), r1 = pick(r, [-5, -4, -3, -2, -1, 1, 2, 3]), r2 = pick(r, [-3, -2, -1, 1, 2, 3, 4, 5]), op = pick(r, OPS), inside = kind === 'in';
+    /* a coin: does step 2 turn the parabola over? The same shape again needs another sign, else it is the same goal */
+    const turn = r() < 0.5, op2 = pick(r, turn ? OPS : OPS.filter((o) => o !== op)), inside2 = upFor(op2, true) === (upFor(op, inside) !== turn);
+    if (okRoots(r1, r2, X)) return card([r1, r2], X, op, inside, op2, inside2, r, key);
   }
 }
 /** his two goals: f(x) < 0 between −2 and 3, then f(x) < 0 on both sides of the same roots */
@@ -39,10 +41,10 @@ export const goal = (it) => `בנו פרבולה שבה הפתרון של [[f(x)
 /* step 1. The height of the sketch says nothing: every parabola is drawn 3 units deep */
 export const shape = ([r1, r2], up) => ({ kind: 'para', h: (r1 + r2) / 2, k: up ? -3 : 3, a: ((up ? 1 : -1) * 12) / (r2 - r1) ** 2 });
 const rootsOf = (pts) => pts.map((p) => p[0]).sort((a, b) => a - b);
-/** where f(x) op 0 for these roots: the piece(s) of the parabola, and under them the piece(s) of the axis */
+/** where f(x) op 0 for these roots: the piece(s) of the parabola, and under them the thick band(s) on the axis */
 export function parts([r1, r2], up, op, [x0, x1], tone) {
   const s = shape([r1, r2], up), on = upFor(op, true) === up ? [[r1, r2]] : [[x0, r1], [r2, x1]];
-  return on.flatMap(([from, to]) => [{ ...s, from, to, tone }, { kind: 'poly', tone, pts: [[from, 0], [to, 0]] }]);
+  return on.flatMap(([from, to]) => [{ ...s, from, to, tone }, { kind: 'poly', tone: tone.replace('part', 'band'), pts: [[from, 0], [to, 0]] }]);
 }
 export const mine = (it, roots, up) => range(...roots, it.op, upFor(it.op, true) === up);
 export const step1 = (it) => ({
