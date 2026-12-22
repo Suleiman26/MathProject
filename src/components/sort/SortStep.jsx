@@ -43,7 +43,7 @@ function SortStep({ label, ask, hint, cards, boxes, why, pair, ends = [], ltr, l
     })
     : boxes.map((b) => ({ id: b.id, name: plain(b.title), title: b.art ? <span className="qso-art">{b.art}</span> : <Glued text={b.title} /> }))), []); // eslint-disable-line react-hooks/exhaustive-deps
   const drawn = useMemo(() => cards.map((c) => ({
-    id: c.id, label: c.say || plain(c.math || c.text), body: c.math ? (stack && drawnLen(c.math) > HALF ? <span className="qso-wide"><M s={c.math} /></span> : <M s={c.math} />) : <span className="qso-txt">{typeof c.text === 'string' ? <Glued text={c.text} /> : c.text}</span>,
+    id: c.id, label: c.say || plain(c.math || c.text), body: c.math ? (stack && drawnLen(c.math) > HALF ? <span className="qso-wide"><M s={c.math} /></span> : <M s={c.math} />) : <span className={`qso-txt${stack && typeof c.text === 'string' && chars(c) > HALF ? ' qso-wide' : ''}`}>{typeof c.text === 'string' ? <Glued text={c.text} /> : c.text}</span>,
   })), []); // eslint-disable-line react-hooks/exhaustive-deps
   const notes = useMemo(() => Object.fromEntries(cards.filter((c) => c.note).map((c) => [c.id, <Glued key={c.id} text={c.note} />])), []); // eslint-disable-line react-hooks/exhaustive-deps
 

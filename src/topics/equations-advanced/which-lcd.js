@@ -82,7 +82,7 @@ export function card(box, dens, nums, shape, k, p) {
 /** the numerator shows the sign of another box that is on the screen, and not the sign of its own */
 const decoy = (n, box, boxes) => !n.sign.includes(box) && n.sign.some((b) => boxes.includes(b));
 function deal1(r, box, p, boxes, used) {
-  const N = NUM(p), decoys = Object.values(N).filter((n) => decoy(n, box, boxes));
+  const N = NUM(p), decoys = Object.values(N).filter((n) => decoy(n, box, boxes) && n.math !== '1');   // p = ±1: a 9 that is a plain 1 shows nothing
   const plain = [3, 4, 5, 7, 8].map((v) => ({ math: String(v), c: [v], sign: [] }));
   const bad = [p, ...(box === 'DIF' ? [-p] : []), ...(box === 'X' ? [0] : [])];
   for (let t = 0; t < 400; t++) {
@@ -96,7 +96,7 @@ function deal1(r, box, p, boxes, used) {
   }
   return null;
 }
-const decoyed = (c, boxes) => c.nums.some((n) => decoy(n, c.box, boxes));
+const decoyed = (c, boxes) => c.nums.some((n) => decoy(n, c.box, boxes) && n.math !== '1');
 export function make(r = Math.random) {
   for (;;) {
     const p = pick(r, [-1, 1]) * ri(r, 1, 6), boxes = shuffle(r, [pick(r, ['TWO', 'X']), 'DIF', 'SQ', 'ONE']);

@@ -54,12 +54,12 @@
   /* boxes as answers ('stack'): one under the other, the title on its own line, the cards under it */
   .qso .is-stack .gk-bn-bins { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .qso .is-stack .gk-bn-head { align-items: flex-start; justify-content: flex-start; padding-top: 8px; line-height: 24px; }
-  .qso .is-stack .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { display: flex; flex-wrap: wrap; justify-content: flex-start; margin-top: 30px; }
+  .qso .is-stack .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px 10px; margin-top: 30px; }   /* 14: room for the ✓ ✕ under a card */
   .qso .is-stack .gk-bn-slot { flex: 1 1 28px; }
   /* a box with a wide card, or with two: no landing place beside them (it would open an empty row); the whole box takes the tap */
   .qso .is-stack :is(.gk-bn-card:has(.qso-wide), .gk-bn-card + .gk-bn-card) ~ .gk-bn-slot { display: none; }
   .qso .is-stack .gk-bn-card { padding-inline: 8px; }
-  .qso .is-stack .gk-bn-badge { top: auto; bottom: -11px; inset-inline-end: -13px; }   /* at the top it would cover the title of the box, further in the first letter of the note */
+  .qso .is-stack .gk-bn-badge { top: auto; bottom: -11px; inset-inline-end: -13px; z-index: 2; }   /* at the top it would cover the title of the box, further in the first letter of the note */
   .qso .is-stack sup { line-height: 0; }
   .qso .is-stack .gk-bn-tray .gk-bn-cards { grid-auto-flow: dense; }
   .qso .is-stack .gk-bn-tray .gk-bn-card:has(.qso-wide) { grid-column: 1 / -1; }

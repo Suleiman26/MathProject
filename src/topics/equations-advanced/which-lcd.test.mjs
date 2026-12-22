@@ -26,15 +26,19 @@ const signOf = (d, it) => {
   const q = String(it.p * it.p), m = denText('M', it.p);
   if (/^2x?$|^2x /.test(d)) return 'TWO';
   if (d === 'x' || (/^x\^2 [+-] \d*x$/.test(d))) return 'X';
-  if (d === m || new RegExp(`(^|\\D)${q}$`).test(d)) return 'DIF';
+  if (d === m || d === `x^2 - ${q}`) return 'DIF';
   return null;
 };
 const glance = (t, it) => fracs(t).map((f) => signOf(f.b, it)).find(Boolean) || 'ONE';
-const anywhere = (t, it) => fracs(t).flatMap((f) => [signOf(f.a, it), signOf(f.b, it)]).find((b) => b && it.boxes.includes(b)) || 'ONE';
+/* the glance + "three terms → the square": every card, always. Not a trick to remove: a common denominator IS decided by the
+   form of each denominator (Fable 2026-12-22); printed so that the report says the true number */
+const forms = (t, it) => (fracs(t).some((f) => /^x\^2 [+-] \d*x \+ \d+$/.test(f.b)) ? 'SQ' : glance(t, it));
+const top = (a, it) => (a !== '1' && a === String(it.p * it.p) ? 'DIF' : signOf(a, it));   // a 9 above a line
+const anywhere = (t, it) => fracs(t).flatMap((f) => [top(f.a, it), signOf(f.b, it)]).find((b) => b && it.boxes.includes(b)) || 'ONE';
 
 test('4000 rounds: the simplest denominator recomputed, reasons, shortcuts', () => {
   const out = checkDeck({
-    makeDeck: () => makeDeck(seeded(11)), spec, boxOf, n: 4000, piece: 25,
+    makeDeck: () => makeDeck(seeded(11)), spec, boxOf, n: 4000, piece: 25, max: 0.7,   // the glance: 68%, accepted by Fable 2026-12-22 (every card but the squares)
     rules: {
       'multiply the denominators': (t, it) => it.boxes.find((b) => ofBox(boxText(b, it.p)) === product(t)) || 'none',
       'one extra sign in a denominator': glance,
@@ -44,6 +48,9 @@ test('4000 rounds: the simplest denominator recomputed, reasons, shortcuts', () 
   });
   assert.ok(out.rules['multiply the denominators'].card <= 0.55);
   assert.ok(out.empty > 0.1);
+  const deal = makeDeck(seeded(12)); let hit = 0, all = 0;
+  for (let t = 0; t < 2000; t++) { const it = deal(); for (const c of spec(it).cards) { all++; if (forms(shownOf(c), it) === c.box) hit++; } }
+  console.log(JSON.stringify({ 'glance + three terms = the square': hit / all }));
 });
 test('every fraction is reduced, the equation has an allowed real solution, 3 of 5 need work, 3 of 5 have a decoy', () => {
   const r = seeded(3), kinds = {}; let tried = 0, none = 0;
@@ -58,7 +65,7 @@ test('every fraction is reduced, the equation has an allowed real solution, 3 of
         assert.ok(!(content(b) === 2 && [1, 2, 3, 4].every((v) => calc(a, v) % 2 === 0)), `not reduced by 2: ${c.math}`);
       }
       if (fracs(c.math).some(({ a }) => {
-        const shows = a === '2x' ? ['TWO', 'X'] : a === 'x' ? ['X'] : a === String(it.p * it.p) ? ['DIF', 'SQ'] : [signOf(a, it)];
+        const shows = a === '2x' ? ['TWO', 'X'] : a === 'x' ? ['X'] : a === String(it.p * it.p) ? (a === '1' ? [] : ['DIF', 'SQ']) : [signOf(a, it)];
         return !shows.includes(c.box) && shows.some((b) => it.boxes.includes(b));
       })) decoys++;
       if (t < 150) {                                                // a solution = the equation without fractions changes sign there
