@@ -43,6 +43,7 @@ export const MORE1 = [
   { id: 'ea-1-1-c', label: 'בדיקה בהצבה', Comp: CheckSub },
   { id: 'ea-6-2-a', label: 'חשבון בראש', Comp: MentalSq },
   { id: 'ea-6-2-b', label: 'תמיד, לפעמים, אף פעם', Comp: AlwaysSome },
+  { id: 'ea-6-2-d', label: 'הפער בין הריבועים', Comp: lazyType(() => import('./SquareGap')) },
   { id: 'ea-6-2-f', label: 'ריבוע שמתכווץ', Comp: lazyType(() => import('./ShrinkSquare')) },
 ];
 const G1 = 'לפני הסוגריים', G2 = 'משלימים מספרים', G3 = 'שני שלבים ובחירה', G4 = 'מפשטים ביטויים';
@@ -54,6 +55,7 @@ export const MORE2 = [
   { id: 'ea-2-2-a', label: 'מכפלה וסכום', Comp: ProductSum, group: G2 },
   { id: 'ea-2-2-c', label: 'פותרים משוואה', Comp: SolveEq, group: G2 },
   { id: 'ea-1-1-a', label: 'מה חסר בריבוע', Comp: MissingSq, group: G2 },
+  { id: 'ea-2-2-f', label: 'איפה מתאפס?', Comp: lazyType(() => import('./ZeroBars')), group: G2 },
   { id: 'ea-6-1-g', label: 'גורם ואז נוסחה', Comp: CfFormula, group: G3 },
   { id: 'ea-2-3-c', label: 'פירוק בשני שלבים', Comp: CfTrinomial, group: G3 },
   { id: 'ea-2-3-a', label: 'מתפרק או לא?', Comp: WhichMethod, group: G3 }, // not "בוחרים שיטה": it read as the track button "איזו שיטה מתאימה?"
@@ -83,6 +85,7 @@ export const MORE4 = [
   { id: 'ea-4-2-b', label: 'מינוס לפני שבר', Comp: lazyType(() => import('./MinusFrac')) },
   { id: 'ea-4-2-a', label: 'איפה השתבש?', Comp: lazyType(() => import('./FracSlip')) }, // after 4-2-b: judging comes after doing (Fable 2026-12-22)
   { id: 'ea-4-3-a', label: 'מתי יוצא אפס?', Comp: lazyType(() => import('./ZeroFrac')) },
+  { id: 'ea-4-3-e', label: 'ליד האסור', Comp: lazyType(() => import('./NearForbidden')) },
   { id: 'ea-4-3-c', label: 'שני ערכים אסורים', Comp: lazyType(() => import('./TwoForbidden')) },
 ];
 export const MORE5 = [
@@ -113,6 +116,8 @@ export const MORE6 = [
   { id: 'ea-6-5-g', label: 'סכום ריבועים', Comp: SumSquares, group: S3 },
   { id: 'ea-6-5-b', label: 'הדרך הקצרה', Comp: lazyType(() => import('./ShortWay')), group: S3 },
   { id: 'ea-6-4-f', label: 'אותו מרחק', Comp: lazyType(() => import('./SameDist')), group: S3 },
+  { id: 'ea-7-3-d', label: 'בלי מספר חופשי', Comp: lazyType(() => import('./NoFree')), group: S3 },
+  { id: 'ea-6-5-e', label: 'הפרש שגדל', Comp: lazyType(() => import('./GrowingGap')), group: S3 },
   { id: 'ea-6-5-h', label: 'מספרים עוקבים', Comp: Consecutive, group: S4 },
   { id: 'ea-7-3-b', label: 'שני מלבנים', Comp: lazyType(() => import('./TwoRects')), group: S4 },
   { id: 'ea-6-4-c', label: 'ריבוע חדש', Comp: lazyType(() => import('./NewSquare')), group: S4 },
