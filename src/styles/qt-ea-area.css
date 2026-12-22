@@ -1,0 +1,24 @@
+/* The area pictures of qtypes ea-6-1-d and ea-6-2-f: src/topics/equations-advanced/AreaPic.jsx. Prefix qar-.
+   Equations-advanced page only. The topic's own colour; nothing by colour alone (the hole is dashed, the strips hatch by overlap). */
+@layer page {
+  html[data-page="equations-advanced"] #root .qar { display: block; direction: ltr; width: 100%; max-width: 320px; height: auto; margin: 0 auto 10px; overflow: visible; }
+  html[data-page="equations-advanced"] #root .qar rect { stroke-width: 2; stroke-linejoin: round; }
+  html[data-page="equations-advanced"] #root .qar-main { fill: var(--a-100, #ffedd5); stroke: var(--a-600, #ea580c); }
+  html[data-page="equations-advanced"] #root .qar-strip { fill: var(--a-300, #fdba74); stroke: var(--a-700, #c2410c); }
+  html[data-page="equations-advanced"] #root .qar-hole { fill: none; stroke: var(--ink-3, #8a877f); stroke-dasharray: 5 4; transition: opacity 300ms ease; }
+  html[data-page="equations-advanced"] #root .qar-hole.is-off { opacity: 0; }
+  html[data-page="equations-advanced"] #root .qar-off { fill: color-mix(in srgb, var(--a-500, #f97316) 38%, transparent); stroke: var(--a-700, #c2410c); }
+  html[data-page="equations-advanced"] #root .qar-corner { fill: var(--ok-500, #22c55e); stroke: var(--ok-800, #166534); animation: qar-in 420ms ease both; }
+  html[data-page="equations-advanced"] #root .qar-move { transition: transform 900ms cubic-bezier(.22, 1, .36, 1); }
+  html[data-page="equations-advanced"] #root .qar-len line { stroke: var(--ink-2, #44423d); stroke-width: 1.3; }
+  html[data-page="equations-advanced"] #root .qar-len text { font: 700 15px/1 var(--font, system-ui); fill: var(--ink, #1c1b19); }
+  html[data-page="equations-advanced"] #root .qar-total { margin: 0 0 12px; text-align: center; font-size: 1.12rem; font-weight: 700; line-height: 1.6; }
+  @keyframes qar-in { from { opacity: 0; } }
+  /* two rows named by words ("צלע אחת", "צלע שנייה") */
+  html[data-page="equations-advanced"] #root .qar-words .stn-row { grid-template-columns: 5.2em 112px 0; }
+  html[data-page="equations-advanced"] #root .qar-words .stn-name { white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-page="equations-advanced"] #root .qar-move, html[data-page="equations-advanced"] #root .qar-hole { transition: none; }
+    html[data-page="equations-advanced"] #root .qar-corner { animation: none; }
+  }
+}
