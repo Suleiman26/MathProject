@@ -52,4 +52,13 @@
   /* ix-3-2-a: the two functions, each on its own line, left to right */
   html[data-page="intersection"] #root .ixm-fn { margin: 0 0 6px; text-align: center; direction: ltr; font-size: 1.12rem; }
   html[data-page="intersection"] #root .ixm-fn + .srn-numwrap { margin-top: 14px; }
+
+  /* ix-2-1-c: the two equations and the text above the student's lines; step 2: one point per line, x and y side by side */
+  html[data-page="intersection"] #root .ixm-lost .ixm-story { margin: 10px 0 12px; line-height: 1.75; font-weight: 600; color: var(--ink-2, #44423d); text-wrap: pretty; }
+  html[data-page="intersection"] #root .ixm-lost .stn-rows { grid-auto-flow: row; grid-template-columns: auto auto; direction: ltr; gap: 10px 12px; }
+  html[data-page="intersection"] #root .ixm-lost .stn-row { direction: ltr; grid-template-columns: 1.9em 68px; gap: 6px; }
+  html[data-page="intersection"] #root .ixm-lost .stn-in { width: 68px; }
+  html[data-page="intersection"] #root .ixm-lost .stn-unit { display: none; }
+  html[data-page="intersection"] #root .ixm-lost .stn-name { text-align: end; white-space: nowrap; }
+  @media (min-width: 480px) { html[data-page="intersection"] #root .ixm-lost .stn-rows { gap: 12px 28px; } html[data-page="intersection"] #root .ixm-lost .stn-row { grid-template-columns: 2.2em 96px; } html[data-page="intersection"] #root .ixm-lost .stn-in { width: 96px; } }
 }

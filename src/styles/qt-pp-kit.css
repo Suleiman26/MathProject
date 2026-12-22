@@ -63,4 +63,11 @@
     html[data-page="parabola-practice"] #root .ppr-step .pp-gt { font-size: 22px; }
     html[data-page="parabola-practice"] #root .ppr-step .pp-mon-hint { font-size: 13.5px; line-height: 1.5; margin-bottom: 6px; }
   }
+
+  /* pp-5-1-b: the equation above the student's lines; the "x =", "y =" rows read left to right */
+  html[data-page="parabola-practice"] #root .ppk-slip .ppk-eq { text-align: center; font-size: 1.25rem; }
+  html[data-page="parabola-practice"] #root .ppk-slip .stn-rows, html[data-page="parabola-practice"] #root .ppk-slip .stn-row { direction: ltr; }
+  html[data-page="parabola-practice"] #root .ppk-slip .stn-row { grid-template-columns: 2.6em 112px; }
+  html[data-page="parabola-practice"] #root .ppk-slip .stn-name { text-align: end; }
+  html[data-page="parabola-practice"] #root .ppk-slip .stn-unit { display: none; }
 }
