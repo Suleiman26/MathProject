@@ -41,10 +41,17 @@ test('every drawing: clear, the known numbers and the letters never move between
   }
   const c = cards[0]; assert.equal(light(c, ['done']).veil[c.askedId], 'wait'); assert.equal(light(c, ['done', 'shown']).veil[c.sharedId], 'shown');
 });
+test('no two sides of one triangle look equal without a mark: legs 10% apart or more, a leg and its marked hypotenuse 7%', () => {
+  for (const c of cards) for (const t of [c.one, c.two]) {
+    const v = c.fig.angles.find((a) => [a.v, a.a, a.b].sort().join('') === t).v, s = [t[0] + t[1], t[1] + t[2], t[0] + t[2]].map((x) => ({ leg: x.includes(v), n: len(c.fig, x[0], x[1]), x }));
+    for (const p of s) for (const q of s) if (p.n < q.n) assert.ok((q.n - p.n) / q.n >= (p.leg && q.leg ? 0.1 : 0.07), `${c.sig} ${t}: ${p.x} ${p.n.toFixed(1)}, ${q.x} ${q.n.toFixed(1)}`);
+    assert.equal(new Set(s.map((x) => x.n.toFixed(6))).size, 3);
+  }
+});
 test('messages: true for the number, no number that is not found yet; no chain twice in a row', () => {
   for (const t of [TEXT.lesson, TEXT.ask, TEXT.hint, TEXT.empty]) lint(t);
   for (let i = 1; i < cards.length; i++) assert.notEqual(parseInt(cards[i].sig, 10), parseInt(cards[i - 1].sig, 10));
-  assert.equal(uniq.length, KINDS.length); about(share(cards, (c) => c.kind === 'bck'), 0.5, 0.04);
+  assert.equal(uniq.length, 39); assert.equal(KINDS.length, 39); about(share(cards, (c) => c.kind === 'bck'), 0.5, 0.04);
   for (const c of cards.slice(0, 400)) {
     lint(c.text); lint(c.tapMsg); lint(c.tapOk); const g = c.given, [s, end] = c.answers, k3 = c.open.sides.map((x) => +x.value), [a, b] = k3, L2 = [...k3, s];
     for (const k of [0, 1]) for (const v of [...Array.from({ length: 150 }, (_, i) => i / 2 - 1), a + b, s * s, end * end, s + g, Math.abs(g - s), ...L2.flatMap((x) => L2.flatMap((y) => [x + y, x * x + y * y, Math.round(100 * Math.hypot(x, y)) / 100, Math.round(100 * Math.sqrt(Math.abs(x * x - y * y))) / 100]))]) {

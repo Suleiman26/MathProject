@@ -35,7 +35,7 @@ test('every drawing: clear texts, a true mark, no paper line through a text that
   assert.equal(light(0).veil[LEG_X], 'hide'); assert.equal(light(1, ['shown']).veil[LEG_X], 'shown'); assert.equal(light(1, ['done']).veil[DIST], 'ask'); assert.equal(light(2, ['done', 'done']).veil[DIST], 'found');
 });
 test('messages: true for the number, never the answer', () => {
-  for (const t of [TEXT.lesson, TEXT.text]) lint(t);
+  for (const t of [TEXT.lesson('למעלה'), TEXT.lesson('למטה'), TEXT.text]) lint(t);
   for (const c of uniq) {
     lint(c.solved1); const long = Math.max(c.dx, c.dy);
     for (let v = -1; v <= 14; v++) for (const i of [0, 1]) if (v !== c.answers[i]) { const t = wrongCount(c, i, v); lint(t); assert.ok(!nums(t).includes(c.answers[i])); if (/לא את הקווים/.test(t)) assert.equal(Math.abs(v - c.answers[i]), 1); }

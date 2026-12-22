@@ -1,4 +1,4 @@
-/* qtype py-2-1-e "שני משולשים בשרשרת": the hypotenuse of the small right triangle is a leg of the other. Which one can be solved now (a
+/* qtype py-2-1-e "שני משולשים בשרשרת": the hypotenuse of the small right triangle is a leg of the other. In which one does Pythagoras work already now (a
    tap)? Then the shared side, then the asked side. In half of the cards ('back') the known pair is in the other triangle and the chain runs
    backwards; without them "tap the smaller one" was right 94 times of 100. The two triangles are told apart by their letters, not by a colour or a number.
    Pure, no React. Test: node --test src/topics/pythagoras/types/two-triangles.test.mjs */
@@ -10,13 +10,14 @@ import { CM, RIGHT, SAY, placed, roughly, scaleOf, squareOf } from './y1-kit.js'
 
 export const TEXT = {
   title: 'שני משולשים בשרשרת', labels: ['1. מאיזה משולש מתחילים?', '2. הצלע המשותפת', '3. הצלע המבוקשת'], row: 'האורך',
-  ask: 'איזה משולש אפשר לפתור קודם? לחצו עליו בציור', hint: 'לחצו על אחד המשולשים, ואחר כך על "בדיקה"', empty: 'קודם לחצו על אחד המשולשים',
+  ask: 'באיזה משולש אפשר להשתמש במשפט פיתגורס כבר עכשיו? לחצו עליו בציור', hint: 'לחצו על אחד המשולשים, ואחר כך על "בדיקה"', empty: 'קודם לחצו על אחד המשולשים',
   lesson: 'מתחילים במשולש שבו ידועות שתי צלעות. מוצאים בו את הצלע המשותפת, ואז ידועות שתי צלעות גם במשולש השני',
 };
 /** [leg, leg, shared, the other leg of the second triangle, its hypotenuse] */
-export const CHAINS = [[3, 4, 5, 12, 13], [6, 8, 10, 24, 26], [9, 12, 15, 8, 17], [9, 12, 15, 20, 25], [9, 12, 15, 36, 39], [12, 16, 20, 21, 29], [12, 16, 20, 48, 52],
-  [15, 20, 25, 60, 65], [18, 24, 30, 16, 34], [18, 24, 30, 40, 50], [24, 32, 40, 42, 58], [15, 36, 39, 52, 65], [27, 36, 45, 24, 51], [36, 48, 60, 25, 65], [20, 48, 52, 39, 65]];
-/* left out: 12-16-20-15-25, 24-32-40-30-50, 27-36-45-28-53. The outer angle at A comes out 90° or nearly, and has no mark */
+export const CHAINS = [[3, 4, 5, 12, 13], [6, 8, 10, 24, 26], [9, 12, 15, 8, 17], [9, 12, 15, 20, 25], [9, 12, 15, 36, 39], [12, 16, 20, 48, 52],
+  [15, 20, 25, 60, 65], [18, 24, 30, 16, 34], [18, 24, 30, 40, 50], [15, 36, 39, 52, 65], [27, 36, 45, 24, 51], [36, 48, 60, 25, 65], [20, 48, 52, 39, 65]];
+/* left out: 12-16-20-15-25, 24-32-40-30-50, 27-36-45-28-53. The outer angle at A comes out 90° or nearly, and has no mark.
+   And 12-16-20-21-29, 24-32-40-42-58: the legs of the second triangle (20 and 21, 40 and 42) look equal, and have no mark */
 export const KINDS = CHAINS.flatMap((c, i) => ['hyp', 'leg', 'bck'].map((k) => `${i}${k}`));
 const DEG = 180 / Math.PI, name = (...n) => [...n].sort().join('');
 
@@ -98,13 +99,13 @@ export function wrongMsg(it, k, v) {
   if (same(v, it.answers[1] ** 2)) return squareOf(v, 'הצלע המבוקשת');
   if (hyp) {
     if (same(v, c + g)) return SAY.added;
-    if (first) return `במשולש [[${it.two}]] הניצבים הם [[${it.shared}]] והצלע [[${it.givenName}]]`;
+    if (first) return `במשולש [[${it.two}]] הניצבים הם [[${it.shared} = ${c}]] ו-[[${it.givenName} = ${g}]]`;
     if (v <= Math.max(c, g)) return `הצלע המבוקשת היא היתר, ולכן היא ארוכה מ-[[${Math.max(c, g)}]]`;
     return `במשולש [[${it.two}]] הצלע המבוקשת היא היתר: הריבוע שלה שווה לסכום ריבועי הניצבים`;
   }
-  if (roughly(v, Math.sqrt(g * g + c * c)) || same(v, g + c)) return `כאן נתון היתר, [[${it.givenName}]]: מחסרים, לא מחברים`;
+  if (roughly(v, Math.sqrt(g * g + c * c)) || same(v, g + c)) return `כאן נתון היתר, [[${it.givenName} = ${g}]]: מחסרים, לא מחברים`;
   if (same(v, g - c)) return SAY.minus;
-  if (first) return `במשולש [[${it.two}]] הניצב הידוע הוא הצלע המשותפת, [[${it.shared}]]`;
+  if (first) return `במשולש [[${it.two}]] הניצב הידוע הוא הצלע המשותפת, [[${it.shared} = ${c}]]`;
   if (v >= g) return `[[${g}]] הוא היתר, ולכן הוא ארוך מהצלע המבוקשת`;
   return 'חסר ניצב: מחסרים מריבוע היתר את ריבוע הניצב הידוע';
 }
@@ -115,7 +116,7 @@ function wrongBack(it, k, v, [a, c, d, e]) {
   if (k === 0 && same(v, a)) return `זה האורך של [[${it.givenName}]], צלע במשולש השני`;
   if (roughly(v, Math.sqrt(h * h + n * n)) || same(v, h + n) || same(v, h * h + n * n)) return `במשולש [[${k ? it.two : it.one}]] ידוע היתר, [[${h}]]: מחסרים, לא מחברים`;
   if (same(v, h - n)) return SAY.minus;
-  if (k && [d, e].some((x) => roughly(v, Math.sqrt(Math.abs(x * x - a * a))))) return `במשולש [[${it.two}]] היתר הוא הצלע המשותפת, [[${it.shared}]]`;
+  if (k && [d, e].some((x) => roughly(v, Math.sqrt(Math.abs(x * x - a * a))))) return `במשולש [[${it.two}]] היתר הוא הצלע המשותפת, [[${it.shared} = ${c}]]`;
   if (v >= h) return `[[${h}]] הוא היתר, ולכן הוא ארוך מהצלע ${k ? 'המבוקשת' : 'המשותפת'}`;
   return 'חסר ניצב: מחסרים מריבוע היתר את ריבוע הניצב הידוע';
 }

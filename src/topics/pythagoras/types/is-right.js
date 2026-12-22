@@ -39,7 +39,7 @@ export function triFig([a, b, c], flip) {
   return {
     points: { P: [0, 0], Q: [k * c, 0], T: [k * x, y] }, hide: ['P', 'Q', 'T'], polys: [{ id: 't', pts: ['P', 'Q', 'T'] }],
     sides: [{ a: 'P', b: 'Q', value: String(c) }, { a: 'P', b: 'T', value: String(a) }, { a: 'Q', b: 'T', value: String(b) }],
-    angles: [{ v: 'T', a: 'P', b: 'Q', ...(right ? { right: true } : { value: `${Math.round(deg)}°` }) }],
+    angles: [{ v: 'T', a: 'P', b: 'Q', ...(right ? { right: true } : { value: `≈${Math.round(deg)}°` }) }],
   };
 }
 export function makeCard(r, kind, key) {

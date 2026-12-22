@@ -9,8 +9,8 @@ import { CM, D2, SAY, onceMsgs, roughly, squareOf } from './y1-kit.js';
 
 export const TEXT = {
   title: 'מרחק על רשת משבצות', labels: ['1. סופרים', '2. המרחק'], row2: 'המרחק',
-  text: `כל משבצת היא ${CM} על ${CM}. מה המרחק בין [[A]] ל-[[B]]? אם צריך, עגלו לשתי ספרות אחרי הנקודה`,
-  lesson: 'המשבצות לצד ולמעלה הן הניצבים, והמרחק בין הנקודות הוא היתר',
+  text: `כל משבצת היא [[1]]\u00A0${CM} על [[1]]\u00A0${CM}. מה המרחק בין [[A]] ל-[[B]]? אם צריך, עגלו לשתי ספרות אחרי הנקודה`,
+  lesson: (high) => `המשבצות לצד ו${high} הן הניצבים, והמרחק בין הנקודות הוא היתר`,
 };
 /* the paper: 12 × 7 squares of 22px on a 288 × 168 stage, the same on every card (low: the keypad is open while they count) */
 export const COLS = 12, ROWS = 7, H = 168, PAD = [12, 7];

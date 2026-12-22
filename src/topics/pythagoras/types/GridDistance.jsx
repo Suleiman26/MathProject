@@ -12,7 +12,7 @@ import { CM } from './y1-kit';
 const view = (it, st) => {
   const k = st[1] ? 2 : st[0] ? 1 : 0;
   return {
-    title: TEXT.title, lesson: TEXT.lesson,
+    title: TEXT.title, lesson: TEXT.lesson(it.high),
     head: (
       <>
         <p className="srn-story pst-story"><Glued text={it.text} /></p>
