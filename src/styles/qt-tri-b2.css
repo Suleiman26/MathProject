@@ -1,0 +1,24 @@
+/* Triangles, batch B2 (qtypes tri-3-7-e, 3-4-d, 3-1-f, 3-7-f; src/topics/triangles/types/). Prefix tb2-. The drag step: qt-geo-drag.css, the dot
+   paper: qt-graph.css, the frame: qt-st-run.css */
+@layer page {
+  html[data-page="triangles"] #root .tb2-head { margin: 0 0 8px; font-weight: 600; line-height: 1.55; color: var(--ink); text-wrap: balance; }
+  /* tri-3-7-e: AD, the places of the rounds before, and the marks that come when a step is over */
+  html[data-page="triangles"] #root .tb2-over :is(line, path) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  html[data-page="triangles"] #root .tb2-ad { stroke: var(--a-600); stroke-width: 2.6; }
+  html[data-page="triangles"] #root .tb2-old { stroke: var(--ink-3); stroke-width: 1.6; stroke-dasharray: 4 5; }
+  html[data-page="triangles"] #root .tb2-mark { stroke: var(--a-700); stroke-width: 2; }
+  html[data-page="triangles"] #root .tb2-over.is-ok .tb2-ad { stroke: var(--ok-600); }
+  /* the dot paper in the topic's own colour (its look is violet): the student's points and triangles, neutral until "בדיקה" */
+  html[data-page="triangles"] #root .tb2-dots .qgp-svg { --qgp-bg: #fff !important; --qgp-grid: #eef1f4 !important; --qgp-dot: var(--a-600) !important; --qgp-given: var(--ink) !important; }
+  html[data-page="triangles"] #root .tb2-dots .qgp-pegs circle { fill: #b6bfca; }
+  html[data-page="triangles"] #root .tb2-dots .is-base path { stroke: var(--ink); stroke-width: 3; }
+  html[data-page="triangles"] #root .tb2-dots .is-tri path { fill: color-mix(in srgb, var(--a-600) 9%, transparent); stroke: var(--ink-2); stroke-width: 2; }
+  html[data-page="triangles"] #root .tb2-dots .is-legs path { stroke: var(--a-600); stroke-width: 1.8; opacity: .55; }
+  html[data-page="triangles"] #root .tb2-dots .is-ext path { stroke: var(--ink-3); stroke-width: 1.6; }
+  html[data-page="triangles"] #root .tb2-dots .is-line path { stroke: var(--a-700); stroke-width: 2.4; }
+  html[data-page="triangles"] #root .tb2-dots .is-alt path { stroke: var(--a-600); stroke-width: 2.8; }
+  html[data-page="triangles"] #root .tb2-dots .is-alt2 path { stroke: #b45309; stroke-width: 2.8; }
+  html[data-page="triangles"] #root .tb2-dots .is-mark path { stroke: var(--a-700); stroke-width: 1.8; }
+  html[data-page="triangles"] #root .tb2-dots .qgp-svg.is-ok :is(.is-legs, .is-alt) path { stroke: var(--ok-600); opacity: .8; }
+  html[data-page="triangles"] #root .tb2-dots .qgp-svg.is-ok .is-tri path { fill: color-mix(in srgb, var(--ok-600) 12%, transparent); }
+}
