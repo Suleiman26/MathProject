@@ -272,8 +272,8 @@ export function diagIssues(L) {
   return out;
 }
 /** The stage that fits a story figure: { fig, h } with h = the lowest of 200 / 240 / 288 that draws it (almost) as big, and the
-    picture centred WITH its context and numbers. Not for a live figure (that one needs its own fixed frame + pad). */
-export function fit(fig, under) {
+    picture centred WITH its context and numbers. max = 240 where the card is long. Not for a live figure (that one needs its own fixed frame + pad). */
+export function fit(fig, under, { max = 288 } = {}) {
   const raw = Object.values(fig.points);
   const centred = (H) => {
     let f = fig;
@@ -288,7 +288,7 @@ export function fit(fig, under) {
     }
     return { fig: f, h: H, s: layout(f, { H, under }).s };
   };
-  const all = STAGE_H.map(centred), best = all[all.length - 1].s;
+  const all = STAGE_H.filter((H) => H <= max).map(centred), best = all[all.length - 1].s;
   const { s, ...out } = all.find((c) => c.s >= 0.97 * best) || all[all.length - 1];
   return out;
 }

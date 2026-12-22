@@ -4,8 +4,8 @@ import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { lintW } from '../../equations-advanced/more-testkit.mjs';
 import { layout, honestyIssues, textErrors } from '../../../components/geo/geo-core.js';
-import { ctxIssues } from '../../../components/geo/ctx.js';
-import { makeDeck, check, wrongMsg, light, TEXT, TRIPLES } from './park-path.js';
+import { ctxIssues, diagIssues } from '../../../components/geo/ctx.js';
+import { makeDeck, check, wrongMsg, light, DIAG, TEXT, TRIPLES } from './park-path.js';
 
 const cards = []; { const d = makeDeck(seeded(6)); for (let i = 0; i < 4000; i++) cards.push(d()); }
 const uniq = [...new Map(cards.map((c) => [c.sig, c])).values()];
@@ -25,8 +25,9 @@ test('30 different parks, none twice in a row, all 30 before one comes again', (
 });
 test('every drawing: honest, in the view, no text on a line', () => {
   for (const c of uniq) {
-    const L = layout(c.fig, { H: c.stage, under: c.under }); assert.deepEqual(textErrors(L), [], c.sig); assert.deepEqual(ctxIssues(L, c.under), [], c.sig);
-    assert.deepEqual(honestyIssues(c.fig, { allow: ['AB=CD', 'BC=AD'], shown: ['AB', 'BC', 'CD', 'AD', 'A', 'C'] }), [], c.sig); assert.ok(Object.values(L.pts).length === 4 && L.polys[0].pts.every((p) => p[0] >= 24));
+    const L = layout(c.fig, { H: c.stage, under: c.under }); assert.deepEqual(textErrors(L), [], c.sig); assert.deepEqual(ctxIssues(L, c.under), [], c.sig); assert.deepEqual(diagIssues(L), [], c.sig);
+    assert.ok(L.texts.some((t) => t.for === DIAG && t.text === String(c.diag)), c.sig);
+    assert.deepEqual(honestyIssues(c.fig, { allow: ['AB=CD', 'BC=AD'], shown: ['AB', 'BC', 'CD', 'AD', 'A', 'C'] }), [], c.sig); assert.ok(L.polys[0].pts.every((p) => p[0] >= 24));
   }
 });
 test('messages: no lint, never the number asked now or later', () => {
@@ -39,4 +40,4 @@ test('messages: no lint, never the number asked now or later', () => {
   }
   const c = uniq[0]; assert.match(wrongMsg(c, 0, 2 * c.around), /סיבוב שלם/); assert.match(wrongMsg(c, 1, c.diag ** 2), /ריבוע הדרך/); assert.match(wrongMsg(c, 2, c.around + c.diag), /חיברתם/);
 });
-test('the figure never shows the diagonal before it is found', () => { assert.equal(light(0).veil['s:AC'], 'wait'); assert.equal(light(1).veil['s:AC'], 'ask'); assert.equal(light(2).veil['s:AC'], 'found'); });
+test('the figure never shows the diagonal before it is found', () => { assert.equal(light(0).veil[DIAG], 'wait'); assert.equal(light(1).veil[DIAG], 'ask'); assert.equal(light(2).veil[DIAG], 'found'); });

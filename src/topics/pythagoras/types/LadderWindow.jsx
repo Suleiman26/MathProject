@@ -36,7 +36,7 @@ function Scene({ it, x, over }) {          // x = the wrong distance the ladder 
   const away = useMemo(() => (home ? null : standing(it, at)), [home, at, it]);
   const moving = at !== goal;
   if (away) return <GeoFig fig={away.fig} h={240} pad={PAD} under={away.under} label={it.figLabel} states={moving ? undefined : { 's:BC': 'bad' }} veil={moving ? { 's:BC': 'hide', 's:BW': 'hide' } : undefined} className="pst-stage" />;
-  return <GeoFig fig={it.fig} h={240} pad={PAD} under={it.under} label={it.figLabel} states={over ? { [it.asked]: 'ok' } : undefined} veil={{ [it.asked]: over ? 'found' : 'ask' }} className="pst-stage" />;
+  return <GeoFig fig={it.fig} h={240} pad={it.pad} under={it.under} label={it.figLabel} states={over ? { [it.asked]: 'ok' } : undefined} veil={{ [it.asked]: over ? 'found' : 'ask' }} className="pst-stage" />;
 }
 
 export default function LadderWindow() {

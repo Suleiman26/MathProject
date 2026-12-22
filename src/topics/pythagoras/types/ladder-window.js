@@ -4,7 +4,7 @@
 import { bag, deckOf, pick } from '../../equations-advanced/more-kit.js';
 import { checkBoxes, same, th } from '../../statistics/num-check.js';
 import { onceCheck } from '../../statistics/once-check.js';
-import { ctx, wall, ladder } from '../../../components/geo/ctx.js';
+import { ctx, wall, ladder, fit } from '../../../components/geo/ctx.js';
 
 export const TEXT = {
   title: 'הסולם והחלון', label: { foot: 'כמה רחוק מהקיר?', height: 'לאיזה גובה?' }, row: { foot: 'המרחק', height: 'הגובה' },
@@ -41,8 +41,11 @@ export function makeCard(r, kind, key) {
   const [w, h, L] = pick(r, TRIPLES), flip = r() < 0.5, isFoot = kind === 'foot';
   const answer = isFoot ? w : h, given = isFoot ? h : w;
   const fig = ladderFig({ x: w, L, h: isFoot ? h : null, flip, foot: { value: String(w) }, side: { value: String(h) }, len: { value: String(L) } });
+  const under = scene(fig, isFoot ? h : null);
   return {
-    key, kind, w, h, L, flip, answer, given, fig, under: scene(fig, isFoot ? h : null), asked: isFoot ? 's:BC' : 's:CW', sig: `${kind}${L}-${w}`,
+    key, kind, w, h, L, flip, answer, given, under,
+    // the ladder without a window never moves: no fixed frame, drawn as large as the stage allows, in the middle
+    ...(isFoot ? { fig, pad: PAD } : { fig: fit({ ...fig, frame: undefined }, under, { max: 240 }).fig, pad: undefined }), asked: isFoot ? 's:BC' : 's:CW', sig: `${kind}${L}-${w}`,
     text: isFoot
       ? `סולם באורך [[${L}]] מטר צריך להגיע בדיוק לחלון שבגובה [[${h}]] מטר. באיזה מרחק מהקיר מעמידים את רגלי הסולם?`
       : `סולם באורך [[${L}]] מטר נשען על קיר, ורגלי הסולם במרחק [[${w}]] מטר מהקיר. לאיזה גובה על הקיר מגיע הסולם?`,

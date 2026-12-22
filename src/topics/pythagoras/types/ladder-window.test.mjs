@@ -9,7 +9,7 @@ import { makeDeck, makeCard, check, wrongMsg, canStand, standing, KINDS, TRIPLES
 
 const cards = []; { const d = makeDeck(seeded(4)); for (let i = 0; i < 4000; i++) cards.push(d()); }
 const uniq = [...new Map(cards.map((c) => [`${c.sig}${c.flip}`, c])).values()];
-const lay = (g) => layout(g.fig, { H: 240, pad: PAD, under: g.under });
+const lay = (g) => layout(g.fig, { H: 240, pad: 'pad' in g ? g.pad : PAD, under: g.under });
 
 test('the truth from the text alone, and from the drawing', () => {
   for (const c of cards) {
