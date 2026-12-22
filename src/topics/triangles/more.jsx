@@ -26,12 +26,14 @@ export const TRI_MORE = {
     { id: 'tri-3-2-a', label: 'הגובה ליתר', Comp: lazyType(() => import('./types/HypHeight.jsx')) },
     { id: 'tri-3-3-g', label: 'המשפט באותיות אחרות', Comp: lazyType(() => import('./types/OtherLetters.jsx')) },
     { id: 'tri-3-3-i', label: 'צלע, היקף ושטח', Comp: lazyType(() => import('./types/SidePerArea.jsx')) },
+    { id: 'tri-3-1-f', label: 'בונים סביב קטע נתון', Comp: lazyType(() => import('./types/AroundSegment.jsx')) },
   ],
   'הגדרות ותכונות': [
     { id: 'tri-3-4-a', label: 'זיהוי מהזוויות', group: 'זיהוי', Comp: lazyType(() => import('./types/FromAngles.jsx')) },
     { id: 'tri-3-4-b', label: 'נכון או לא נכון', group: 'זיהוי', Comp: lazyType(() => import('./types/IsoClaims.jsx')) },
     { id: 'tri-3-4-g', label: 'מי הבסיס ומי הראש?', group: 'זיהוי', Comp: lazyType(() => import('./types/WhoIsBase.jsx')) },
     { id: 'tri-3-4-f', label: 'בטוח או לא בטוח?', group: 'זיהוי', Comp: lazyType(() => import('./types/SureOrNot.jsx')) },
+    { id: 'tri-3-4-d', label: 'גוררים עד שוויון', group: 'זיהוי', Comp: lazyType(() => import('./types/DragEqual.jsx')) },
     { id: 'tri-3-5-b', label: 'שוק מתוך היקף', group: 'שוק חסר', Comp: lazyType(() => import('./types/LegPerimeter.jsx')) },
     { id: 'tri-3-5-g', label: 'היקף מזוויות שוות', group: 'שוק חסר', Comp: lazyType(() => import('./types/ArcsPerimeter.jsx')) },
     { id: 'tri-3-5-h', label: 'קודם מחשבים זווית', group: 'שוק חסר', Comp: lazyType(() => import('./types/AngleToSide.jsx')) },
@@ -40,6 +42,8 @@ export const TRI_MORE = {
   ],
   'הגובה לבסיס': [
     { id: 'tri-3-7-d', group: 'גובה/תיכון/חוצה זווית', label: 'לחצו על הקטע הנכון', Comp: lazyType(() => import('./types/ThreeSegments.jsx')) },
+    { id: 'tri-3-7-e', group: 'גובה/תיכון/חוצה זווית', label: 'נקודה אחת, שלושה תפקידים', Comp: lazyType(() => import('./types/OnePoint.jsx')) },
+    { id: 'tri-3-7-f', group: 'גובה/תיכון/חוצה זווית', label: 'הגובה שבחוץ', Comp: lazyType(() => import('./types/HeightOutside.jsx')) },
     { id: 'tri-3-9-a', group: 'זוויות עם הגובה', label: 'ממלאים את כל הציור', Comp: lazyType(() => import('./types/FillFigure.jsx')) },
     { id: 'tri-3-8-g', group: 'זוויות עם הגובה', label: 'סכום של 90', Comp: lazyType(() => import('./types/SumNinety.jsx')) },
     { id: 'tri-3-10-i', group: 'אורך הבסיס', label: 'שני חצאים עם נעלם', Comp: lazyType(() => import('./types/HalvesX.jsx')) },
