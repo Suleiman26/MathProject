@@ -5220,6 +5220,274 @@
       "ref": "src/topics/triangles/types/ThreeSegments.jsx, three-segments.js; src/components/geo/GeoTap.jsx"
     },
     {
+      "id": "qd-1-1-b",
+      "date": "2026-12-23",
+      "tab": "1. ריבוע › תרגול נוסף › ריצוף חדר",
+      "href": "/topics/quadrilaterals?ch=1.%20%D7%A8%D7%99%D7%91%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-1-1-b",
+      "type": "ריצוף חדר",
+      "desc": "חדר ריבועי במטרים ואריחים בסנטימטרים. מוצאים כמה אריחים יש בשורה אחת, ואז כמה בכל החדר. השורה והרצפה מתמלאות בציור אחרי כל תשובה נכונה.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/RoomTiles.jsx, room-tiles.js"
+    },
+    {
+      "id": "qd-2-1-a",
+      "date": "2026-12-23",
+      "tab": "2. מלבן › תרגול נוסף › חדר בצורת ר׳",
+      "href": "/topics/quadrilaterals?ch=2.%20%D7%9E%D7%9C%D7%91%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-2-1-a",
+      "type": "חדר בצורת ר׳",
+      "desc": "תוכנית של חדר: מלבן שחסרה ממנו פינה. מוצאים את השטח, ואז את ההיקף, ומגלים שהוא נשאר כמו של המלבן השלם.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/LRoom.jsx, l-room.js"
+    },
+    {
+      "id": "qd-3-2-b",
+      "date": "2026-12-23",
+      "tab": "3. מעוין › תרגול נוסף › חלון בצורת מעוין",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-2-b",
+      "type": "חלון בצורת מעוין",
+      "desc": "מאלכסוני החלון מוצאים את השטח בסנטימטר רבוע, עוברים למטר רבוע, ומחשבים כמה עולה הזכוכית.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/RhombWindow.jsx, rhomb-window.js"
+    },
+    {
+      "id": "qd-6-2-a",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › עפיפון מנייר",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-2-a",
+      "type": "עפיפון מנייר",
+      "desc": "המקלות של העפיפון הם האלכסונים. מוצאים כמה נייר צריך לעפיפון אחד, ואז לכמה עפיפונים, או כמה עפיפונים אפשר להכין מהנייר שיש.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/PaperKite.jsx, paper-kite.js"
+    },
+    {
+      "id": "py-1-1-b",
+      "date": "2026-12-22",
+      "tab": "פרק 1 — משולשים › תרגול נוסף › האם המשולש ישר-זווית?",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%201%20%E2%80%94%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-1-1-b",
+      "type": "האם המשולש ישר-זווית?",
+      "desc": "שלושה אורכים, בלי ציור של משולש. מקלידים את סכום הריבועים של שתי הקצרות ואת הריבוע של הארוכה, ובוחרים כן או לא. בסוף המשולש מצויר בקנה מידה.",
+      "answer": [
+        "type-numbers",
+        "true-false"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/IsRight.jsx, is-right.js"
+    },
+    {
+      "id": "py-2-1-a",
+      "date": "2026-12-22",
+      "tab": "פרק 2 — יישום › תרגול נוסף › מרחק על רשת משבצות",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%202%20%E2%80%94%20%D7%99%D7%99%D7%A9%D7%95%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-2-1-a",
+      "type": "מרחק על רשת משבצות",
+      "desc": "שתי נקודות על רשת משבצות. סופרים משבצות לצד ולמעלה או למטה, המשולש מופיע, ומקלידים את המרחק.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/GridDistance.jsx, grid-distance.js"
+    },
+    {
+      "id": "py-2-1-b",
+      "date": "2026-12-22",
+      "tab": "פרק 2 — יישום › תרגול נוסף › גובה ואז שטח",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%202%20%E2%80%94%20%D7%99%D7%99%D7%A9%D7%95%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-2-1-b",
+      "type": "גובה ואז שטח",
+      "desc": "משולש שווה-שוקיים, השוקיים והבסיס נתונים. מקלידים את הגובה לבסיס, ואחר כך את השטח.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/HeightArea.jsx, height-area.js"
+    },
+    {
+      "id": "py-2-1-e",
+      "date": "2026-12-22",
+      "tab": "פרק 2 — יישום › תרגול נוסף › שני משולשים בשרשרת",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%202%20%E2%80%94%20%D7%99%D7%99%D7%A9%D7%95%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-2-1-e",
+      "type": "שני משולשים בשרשרת",
+      "desc": "שני משולשים ישרי-זווית עם צלע משותפת. לוחצים על המשולש שממנו מתחילים, ומקלידים את הצלע המשותפת ואת הצלע המבוקשת.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/TwoTriangles.jsx, two-triangles.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "qd-1-3-g",
+      "date": "2026-12-22",
+      "tab": "1. ריבוע › תרגול נוסף › מהיקף לשטח ובחזרה",
+      "href": "/topics/quadrilaterals?ch=1.%20%D7%A8%D7%99%D7%91%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-1-3-g",
+      "type": "מהיקף לשטח ובחזרה",
+      "desc": "שני ריבועים: באחד נתון ההיקף ומוצאים את הצלע ואת השטח, ובשני נתון השטח ומוצאים את הצלע ואת ההיקף.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/PerimeterArea.jsx, perimeter-area.js"
+    },
+    {
+      "id": "qd-1-2-b",
+      "date": "2026-12-22",
+      "tab": "1. ריבוע › תרגול נוסף › ריבועים בשורה",
+      "href": "/topics/quadrilaterals?ch=1.%20%D7%A8%D7%99%D7%91%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-1-2-b",
+      "type": "ריבועים בשורה",
+      "desc": "מצמידים כמה ריבועים זהים בשורה. מחשבים את היקף הצורה, ובוחרים למה הוא קטן מסכום ההיקפים של הריבועים.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/SquaresRow.jsx, squares-row.js"
+    },
+    {
+      "id": "qd-2-2-b",
+      "date": "2026-12-22",
+      "tab": "2. מלבן › תרגול נוסף › אותו שטח, היקף אחר",
+      "href": "/topics/quadrilaterals?ch=2.%20%D7%9E%D7%9C%D7%91%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-2-2-b",
+      "type": "אותו שטח, היקף אחר",
+      "desc": "כל המלבנים עם צלעות שלמות ושטח נתון. מחשבים את ההיקף של כל אחד, ואז בוחרים בשטח אחר למי יש ההיקף הקטן או הגדול ביותר.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/SameArea.jsx, same-area.js"
+    },
+    {
+      "id": "qd-3-2-a",
+      "date": "2026-12-22",
+      "tab": "3. מעוין › תרגול נוסף › שטח בשתי דרכים",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-2-a",
+      "type": "שטח בשתי דרכים",
+      "desc": "במעוין מחשבים את השטח בדרך אחת (אלכסונים, או צלע וגובה), ומשתמשים בו כדי למצוא את הגובה לצלע או את האלכסון השני.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TwoWays.jsx, two-ways.js"
+    },
+    {
+      "id": "qd-4-3-a",
+      "date": "2026-12-22",
+      "tab": "4. מקבילית › תרגול נוסף › צלע מתוך ההיקף",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-3-a",
+      "type": "צלע מתוך ההיקף",
+      "desc": "במקבילית נתונים ההיקף וצלע אחת. מוצאים את הצלע השנייה, ואז, עם הגובה אליה, את השטח.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/OtherSide.jsx, other-side.js"
+    },
+    {
+      "id": "qd-4-2-a",
+      "date": "2026-12-22",
+      "tab": "4. מקבילית › תרגול נוסף › שני גבהים",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-2-a",
+      "type": "שני גבהים",
+      "desc": "במקבילית נתונים צלע והגובה אליה. מחשבים את השטח, ואז את הגובה לצלע השנייה.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TwoHeights.jsx, two-heights.js"
+    },
+    {
+      "id": "tri-3-4-a",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › זיהוי מהזוויות",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-4-a",
+      "type": "זיהוי מהזוויות",
+      "desc": "רואים שתי זוויות של משולש, מקלידים את השלישית ובוחרים אילו צלעות שוות, או שאין צלעות שוות. בסוף המשולש מצויר.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/triangles/types/FromAngles.jsx, from-angles.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-4-b",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › נכון או לא נכון",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-4-b",
+      "type": "נכון או לא נכון",
+      "desc": "טענה על משולש שווה שוקיים: בוחרים נכון או לא נכון, ואז את הנימוק מתוך שלושה. בסוף מצויר משולש לדוגמה.",
+      "answer": [
+        "true-false",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/IsoClaims.jsx, iso-claims.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-4-g",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › מי הבסיס ומי הראש?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-4-g",
+      "type": "מי הבסיס ומי הראש?",
+      "desc": "משולש שווה שוקיים נתון רק בשמות. בוחרים את הבסיס ואת זווית הראש, ואז במשולש מסובב עוברים מהבסיס אל השוויון.",
+      "answer": [
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/triangles/types/WhoIsBase.jsx, who-is-base.js; src/components/geo/"
+    },
+    {
+      "id": "tri-2-1-c",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › כל האפשרויות",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-2-1-c",
+      "type": "כל האפשרויות",
+      "desc": "נתונה זווית אחת של משולש שווה שוקיים, בלי לומר איזו. מקלידים את כל הערכים האפשריים לזווית אחרת, ובסוף רואים את שני המקרים.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/AllValues.jsx, all-values.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-5-g",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › היקף מזוויות שוות",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-5-g",
+      "type": "היקף מזוויות שוות",
+      "desc": "במשולש מסומנות שתי זוויות שוות. בוחרים איזו צלע שווה לצלע הנתונה, או אף צלע אחרת, ואז מחשבים את ההיקף.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/ArcsPerimeter.jsx, arcs-perimeter.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-5-h",
+      "date": "2026-12-22",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › קודם מחשבים זווית",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-5-h",
+      "type": "קודם מחשבים זווית",
+      "desc": "נתונות צלע אחת ושתי זוויות. מחשבים את הזווית השלישית, מגלים אילו צלעות שוות ומוצאים את האורך.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/AngleToSide.jsx, angle-to-side.js; src/components/geo/"
+    },
+    {
       "id": "tri-3-7-a",
       "date": "2026-12-23",
       "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › תכונה אחת נותנת שלוש",

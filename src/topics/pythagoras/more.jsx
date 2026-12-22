@@ -10,8 +10,12 @@ import { lazyType } from '@/components/geo/GeoHost';
 export const PY_MORE = {
   1: [
     { id: 'py-1-1-f', label: 'הסולם והחלון', Comp: lazyType(() => import('./types/LadderWindow.jsx')) },
+    { id: 'py-1-1-b', label: 'האם המשולש ישר-\u2060זווית?', Comp: lazyType(() => import('./types/IsRight.jsx')) },
   ],
   2: [
     { id: 'py-2-1-c', label: 'קיצור דרך בפארק', Comp: lazyType(() => import('./types/ParkPath.jsx')) },
+    { id: 'py-2-1-a', label: 'מרחק על רשת משבצות', Comp: lazyType(() => import('./types/GridDistance.jsx')) },
+    { id: 'py-2-1-b', label: 'גובה ואז שטח', Comp: lazyType(() => import('./types/HeightArea.jsx')) },
+    { id: 'py-2-1-e', label: 'שני משולשים בשרשרת', Comp: lazyType(() => import('./types/TwoTriangles.jsx')) },
   ],
 };

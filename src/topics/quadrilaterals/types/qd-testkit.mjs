@@ -1,6 +1,7 @@
 /* Test helpers of the qd-* types (not shipped to the page). Kit: ./qd-kit.js */
 import assert from 'node:assert/strict';
 import { angleDeg, interiorAngles } from '../../../components/geo/geo-core.js';
+import { heightClear } from '../../../components/geo/height.js';
 import { lintW } from '../../equations-advanced/more-testkit.mjs';
 import { issues, fitH, angId, sideId } from './qd-kit.js';
 
@@ -33,7 +34,11 @@ export function sidesTrue(fig) {
   assert.ok(l.every((k) => Math.abs(k - l[0]) < 1e-6 * l[0]), 'a printed length is not the drawn one');
 }
 /** at h, or at the height Head draws it by itself ("snug"): honest, every text free, and no two texts so near that they read as one (18px between their middles) */
-export function figOk(fig, h, opt) { assert.deepEqual(issues(fig, h ?? fitH(fig), opt), []); anglesTrue(fig); sidesTrue(fig); }
+/** opt.heights: [[from, foot, side], …] = the heights inside the shape that must read at a glance (geo/height.js) */
+export function figOk(fig, h, { heights = [], ...opt } = {}) {
+  const H = h ?? fitH(fig); assert.deepEqual(issues(fig, H, opt), []); anglesTrue(fig); sidesTrue(fig);
+  for (const k of heights) assert.ok(heightClear(fig, H, ...k), `the height ${k} does not read at a glance`);
+}
 export function textOk(...list) { for (const t of list.flat()) assert.deepEqual(lintW(t), [], t); }
 /** a step's check that forgets: a repeated wrong answer gives its message again (not the yellow note) */
 export const fresh = (check, answers) => (vals) => {

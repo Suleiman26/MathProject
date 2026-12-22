@@ -1,0 +1,7 @@
+/* The story types qd-1-1-b, 2-1-a, 3-2-b, 6-2-a (src/topics/quadrilaterals/types/story-ui.jsx). Prefix qst-: only the parts drawn by
+   these four. The steps' look on phones, the solved lines and the legend: qt-geo-story.css (class "gst", any topic). */
+@layer page {
+  html[data-page="quadrilaterals"] #root .gk-under .qst-wall { fill: var(--ink); fill-opacity: .16; stroke: none; }
+  html[data-page="quadrilaterals"] #root .qst-floor { fill: var(--ink); fill-opacity: .08; stroke: none; }
+  html[data-page="quadrilaterals"] #root .qst-joints { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+}
