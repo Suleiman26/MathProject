@@ -105,12 +105,12 @@ export function texts(f, { shapes = [], dots = [], named = [] }) {
     const w = digits(v), out = Math.sign(v) || 1, [hx, hy, ox, oy] = home(w);
     for (const [k, dx, dy] of AROUND) {
       const [cx, cy] = [(k ? ox : hx) + dx * (axis === 'x' ? out : k ? 1 : -1), (k ? oy : hy) + dy * (axis === 'y' ? -out : k ? -1 : 1)], b = box(cx, cy, w, h);
-      if (!free(b, [...segs, ...axes], [...nums.map((n) => n.box), ...names], 1.5)) continue;
+      if (!free(b, [...segs, ...axes], [...nums.map((n) => n.box), ...names], axis === 'x' ? 5 : 2.5)) continue;
       nums.push({ axis, v, x: cx, y: cy + h / 2, box: b }); return;
     }
     lost.push(`${axis}=${v}`);
   };
-  for (const v of range(x0, x1)) put('x', v, () => [f.X(v), O[1] + 13.2, f.X(v), O[1] - 13]);
+  for (const v of range(x0, x1)) put('x', v, () => [f.X(v), O[1] + 12, f.X(v), O[1] - 12]);
   for (const v of range(y0, y1)) put('y', v, (w) => [O[0] - 5 - w / 2, f.Y(v), O[0] + 5 + w / 2, f.Y(v)]);
   for (const { at: p, name } of named) {
     const { w } = textBox(name, NAME), cx = f.X(p[0]), cy = f.Y(p[1]), d = [w / 2 + 6.4, 12.4];

@@ -127,9 +127,9 @@ export default function GraphPad({ win = [[-5, 5], [-5, 5]], look = 'lf', items 
           {T.letters.map((l) => <text key={l.name} className="qgp-letter" x={r1(l.x)} y={r1(l.y)}>{l.name}</text>)}
           {value.map((p, i) => p && (
             <g key={i} className={`qgp-mine${wrong(p, i) ? ' is-wrong' : ''}${held === i ? ' is-held' : ''}`} transform={`translate(${r1(f.X(p[0]))} ${r1(f.Y(p[1]))})`}>
-              {open && <circle className="qgp-halo" r="12" />}
+              {open && <circle className="qgp-halo" r="10" />}
               <circle className="qgp-pt" r={order || wrong(p, i) ? 8 : DOT} />
-              {wrong(p, i) ? <path className="qgp-x" d="M-3 -3l6 6M3 -3l-6 6" /> : order && <text className="qgp-k" y="3.7">{i + 1}</text>}
+              {wrong(p, i) ? <path className="qgp-x" d="M-3 -3l6 6M3 -3l-6 6" /> : order && <text className="qgp-k" stroke="none" y="3.7">{i + 1}</text>}
             </g>
           ))}
           {open && keys && <path className="qgp-cross" d="M-13 0h7M6 0h7M0 -13v7M0 6v7" transform={`translate(${r1(f.X(cross[0]))} ${r1(f.Y(cross[1]))})`} />}

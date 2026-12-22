@@ -43,9 +43,9 @@ export const answer1 = (it) => (it.kind === 'one' ? [it.c[3]] : [it.c[1], it.c[3
 /** the given corners hold both x and both y of the rectangle: a point with a right x and a right y is a corner */
 export function msg1(it, p) {
   const okX = it.c.some((q) => q[0] === p[0]), okY = it.c.some((q) => q[1] === p[1]), at = `[[${xy(p)}]]`;
-  if (okX) return `ל-${at} אין אותו [[y]] כמו לאף קודקוד נתון`;
-  if (okY) return `ל-${at} אין אותו [[x]] כמו לאף קודקוד נתון`;
-  return `ל-${at} אין אותו [[x]] וגם לא אותו [[y]] כמו לאף קודקוד נתון`;
+  if (okX) return `ה-[[y]] של ${at} לא מופיע באף קודקוד נתון`;
+  if (okY) return `ה-[[x]] של ${at} לא מופיע באף קודקוד נתון`;
+  return `ה-[[x]] וה-[[y]] של ${at} לא מופיעים באף קודקוד נתון`;
 }
 export const step1 = (it) => ({
   label: TEXT.label1, ask: it.kind === 'one' ? 'סמנו את הקודקוד הרביעי' : 'סמנו את שני הקודקודים החסרים', win: WIN, n: answer1(it).length,

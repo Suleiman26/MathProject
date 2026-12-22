@@ -16,7 +16,7 @@ test('step 1: the given corners and the marked ones make a rectangle; messages t
       const g = pts(given(it).join()); kinds[it.kind] = (kinds[it.kind] || 0) + 1;
       return {
         p: step1(it), right: (l) => rect([...g, ...l]),
-        truth: (m, p) => { const sx = g.some((q) => q[0] === p[0]), sy = g.some((q) => q[1] === p[1]); return pts(m)[0].join() === p.join() && !(sx && sy) && (/וגם לא/.test(m) ? !sx && !sy : /אותו \[\[x\]\]/.test(m) ? !sx && sy : sx && !sy); },
+        truth: (m, p) => { const sx = g.some((q) => q[0] === p[0]), sy = g.some((q) => q[1] === p[1]); return pts(m)[0].join() === p.join() && !(sx && sy) && (/מופיעים/.test(m) ? !sx && !sy : /^ה-\[\[x\]\]/.test(m) ? !sx && sy : sx && !sy); },
         says: step1(it).answer.map((p) => `(${p.join(', ')})`),
       };
     },

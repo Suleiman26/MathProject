@@ -67,4 +67,7 @@
     .qgp-shape.is-move polygon, .qgp-dot.is-late { animation: none; opacity: 1; }
     .qgp-line.is-tip { animation: none; }
   }
+  /* 320 phones: the short word, so that the button never meets the step's label */
+  .qgp-short { display: none; }
+  @media (max-width: 359px) { .qgp-long { display: none; } .qgp-short { display: inline; } }
 }

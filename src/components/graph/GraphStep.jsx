@@ -83,7 +83,7 @@ function GraphStep(p) {
         solved={typeof solved === 'function' ? end && solved(end.v, end.shown) : solved}
         onEnd={(st) => { const v = st === 'done' ? cur.current.value : answer; setEnd({ v, shown: st === 'shown' }); if (onValue) onValue(v); onEnd(st); }}
         render={(s) => (s.locked || n < 2 ? null : (
-          <button type="button" className="qgp-undo" disabled={!placed(s.value).length} aria-label="מחיקת הנקודה האחרונה" onClick={() => put(s, drop(s.value, s.value.length - 1, order))}><Undo />מחיקת האחרונה</button>
+          <button type="button" className="qgp-undo" disabled={!placed(s.value).length} aria-label="מחיקת הנקודה האחרונה" onClick={() => put(s, drop(s.value, s.value.length - 1, order))}><Undo /><span className="qgp-long">מחיקת האחרונה</span><span className="qgp-short">מחיקה</span></button>
         ))}
       />
     </div>

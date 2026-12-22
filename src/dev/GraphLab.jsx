@@ -6,6 +6,8 @@ import { initRuntime } from '@/lib/mp-runtime';
 import TopBar from '@/components/TopBar';
 import { NW_CSS } from '@/topics/new/engine-css.js';
 import { lazyType } from '@/components/geo/GeoHost';
+import '@/styles/topic-fixes.css'; // as on a real topic page (its white outline on every svg text)
+import '@/styles/qt-lf-host.css';
 
 const KINDS = [
   { id: 'three', name: 'שלוש נקודות', Comp: lazyType(() => import('@/topics/linear-function/OtherSigns')) },
