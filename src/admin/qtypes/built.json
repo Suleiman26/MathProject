@@ -3659,6 +3659,74 @@
       ],
       "level": "medium",
       "ref": "src/topics/inequalities/FlipOrder.jsx, flip-order.js; src/components/line/"
+    },
+    {
+      "id": "lf-1-1-f",
+      "date": "2026-12-22",
+      "tab": "1. קריאת נקודות › תרגול נוסף › לאן תגיע הנקודה?",
+      "href": "/topics/linear-function?ch=1.%20%D7%A7%D7%A8%D7%99%D7%90%D7%AA%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-1-1-f",
+      "type": "לאן תגיע הנקודה?",
+      "desc": "נקודת התחלה ושלוש תנועות. מקלידים לאן הנקודה מגיעה, ורק אז המסלול מצויר על הגרף. אחר כך אותן תנועות לאחור: מאיפה התחלנו.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/WhereLands.jsx, where-lands.js; src/components/graph/"
+    },
+    {
+      "id": "lf-2-1-f",
+      "date": "2026-12-22",
+      "tab": "2. סימון נקודות › תרגול נוסף › סימנים אחרים",
+      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-f",
+      "type": "אותם מספרים, סימנים אחרים",
+      "desc": "נקודה אחת מסומנת, ומסמנים את שלוש הנקודות עם אותם מספרים וסימנים אחרים. הארבע מתחברות למלבן, ומקלידים את הרוחב והגובה שלו.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/OtherSigns.jsx, other-signs.js; src/components/graph/"
+    },
+    {
+      "id": "lf-2-1-c",
+      "date": "2026-12-22",
+      "tab": "2. סימון נקודות › תרגול נוסף › מצאו את הקודקוד החסר",
+      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-c",
+      "type": "השלימו למלבן",
+      "desc": "נתונים שלושה קודקודים של מלבן, או שני קודקודים נגדיים, ומסמנים את החסרים על הגרף. אחר כך מלבן אחר בלי ציור ועם מספרים גדולים: מקלידים את הקודקוד הרביעי.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/MissingCorner.jsx, missing-corner.js; src/components/graph/"
+    },
+    {
+      "id": "lf-2-1-b",
+      "date": "2026-12-22",
+      "tab": "2. סימון נקודות › תרגול נוסף › נקודה לפי תנאי",
+      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-b",
+      "type": "נקודה לפי תנאי",
+      "desc": "תנאי במילים על x ועל y, ומסמנים נקודה שמקיימת אותו. אחר כך נקודה אחרת עם תנאי נוסף. כל נקודה מתאימה מתקבלת.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/ByCondition.jsx, by-condition.js; src/components/graph/"
+    },
+    {
+      "id": "lf-2-1-e",
+      "date": "2026-12-22",
+      "tab": "2. סימון נקודות › תרגול נוסף › ציור בנקודות",
+      "href": "/topics/linear-function?ch=2.%20%D7%A1%D7%99%D7%9E%D7%95%D7%9F%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-2-1-e",
+      "type": "ציור בנקודות",
+      "desc": "רשימה של 4 או 5 נקודות לפי הסדר. כל נקודה שמסמנים מתחברת בקו לקודמת עד שנסגרת צורה. אחר כך הרוחב והגובה של הציור, או לאן מגיעה נקודה כשהציור זז.",
+      "answer": [
+        "tap-figure",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/PointDrawing.jsx, point-drawing.js; src/components/graph/"
     }
   ]
 }
