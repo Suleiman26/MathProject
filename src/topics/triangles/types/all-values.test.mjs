@@ -11,7 +11,7 @@ const cards = sample(makeDeck, seeded(33), 3000), V = (...x) => ({ chips: x.map(
 const search = (g) => { const out = new Set(); for (let b = 0.5; b < 90; b += 0.5) { const t = [b, b, 180 - 2 * b], i = t.indexOf(g); if (i < 0) continue; t.forEach((x, k) => { if (k !== i) out.add(x); }); } return [...out].sort((x, y) => x - y); };
 const all = [...new Map(cards.map((c) => [c.g, c])).values()];
 test('the values = a search over every isosceles triangle; one or three', () => {
-  for (const c of all) { assert.equal(nums(c.text)[0], c.g); assert.deepEqual(c.right, search(c.g)); assert.deepEqual(valuesOf(c.g), c.right); assert.equal(c.right.length, c.g === 60 || c.g >= 90 ? 1 : 3); assert.equal(checkAll(c.g, c.answer).ok, true); }
+  for (const c of all) { assert.equal(nums(c.text)[0], c.g); assert.deepEqual(c.right, search(c.g)); assert.deepEqual(valuesOf(c.g), c.right); assert.notEqual(c.g, 60); assert.equal(c.right.length, c.g >= 90 ? 1 : 3); assert.equal(checkAll(c.g, c.answer).ok, true); }
 });
 test('every wrong value: a true message; missing, twice, in the box, another order', () => {
   for (const c of all) {
@@ -35,7 +35,7 @@ test('drawings: both cases, exact, every angle printed; texts; the deck', () => 
   Object.values(TEXT).forEach((t) => lint(t));
   for (const c of all) {
     [c.text, c.solved, c.corner[0].text, ...c.cases.map((x) => x.cap)].forEach((t) => lint(t));
-    assert.equal(c.cases.length, c.g < 90 && c.g !== 60 ? 2 : 1);
+    assert.equal(c.cases.length, c.g < 90 ? 2 : 1);
     for (const k of c.cases) { const L = layout(k.fig, { H: snugH(k.fig) }); assert.deepEqual([...L.errors, ...textErrors(L)], [], c.sig);
       const A = angle(k.fig, 'A', 'B', 'C'), B = angle(k.fig, 'B', 'A', 'C'); assert.ok(Math.abs((k.id === 'base' ? B : A) - c.g) < 1e-6);
       for (const [v, x] of [['A', A], ['B', B], ['C', B]]) { const s = k.fig.angles.find((a) => a.v === v); assert.equal(parseFloat(s.value), Math.round(x * 100) / 100); } }

@@ -4,10 +4,9 @@
            A corner that is not known yet is a dashed "?" of the same size, so nothing moves when it is found, and no drawing
            shows which sides are equal before the student has worked it out.
    Pick    a choice step with a drawing above its card (a 288 stage does not fit inside one) and / or below it once it is answered. */
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChoiceStep } from '../../statistics/more-run';
-import { Glued } from '../../statistics/more-ui';
-import { useArrive } from './a1-kit';
+import { Glued, bringUp, fine } from '../../statistics/more-ui';
 
 const RAD = Math.PI / 180, r1 = (v) => Math.round(v * 10) / 10;
 function Corner({ d, W, H, big }) {
@@ -40,6 +39,19 @@ export function Parts({ corners, stick = null, label, big = false }) {
   );
 }
 
+/** the new step comes fully into view, but a red message of the step before it is never scrolled away: it has just come */
+function useArrive() {
+  const el = useRef(null);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const me = el.current, card = me && me.closest('.srn-card');
+      const prev = card && [...card.querySelectorAll('.srn-step, .stn-step')].filter((s) => me.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_PRECEDING).pop();
+      bringUp(me, (prev && prev.querySelector('.fb.err')) || me);
+    }, fine() ? 700 : 320);
+    return () => clearTimeout(t);
+  }, []);
+  return el;
+}
 /** before = all steps before it were right at the first tap (only for the last step) */
 export function Pick({ step, last = true, before = true, over = null, after = null, onEnd }) {
   const [res, setRes] = useState(null);

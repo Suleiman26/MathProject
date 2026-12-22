@@ -44,6 +44,9 @@
   html[data-page="triangles"] #root .tt-three .srn-opts .srn-opt { padding-inline: 2px; text-align: center; font-size: clamp(.92rem, 4.2vw, 1.12rem); font-weight: 700; }
   html[data-page="triangles"] #root .tt-eqs .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
   html[data-page="triangles"] #root .tt-eqs .srn-opts .srn-opt { padding-inline: 4px; text-align: center; font-weight: 700; }
+  /* tri-3-4-g: the base is a thick line in the topic colour (the kit's soft halo read as a shadow beside it) */
+  html[data-page="triangles"] #root .tt .gk-halo { display: none; }
+  html[data-page="triangles"] #root .tt .gk-ln.is-focus { stroke: var(--a-600); stroke-width: 6; stroke-linecap: round; }
   /* tri-3-4-g, step 3: the marks of the equal sides come with the answer */
   html[data-page="triangles"] #root .tt-unmarked .gk-tick { visibility: hidden; }
   html[data-page="triangles"] #root .tt .tt-other { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }

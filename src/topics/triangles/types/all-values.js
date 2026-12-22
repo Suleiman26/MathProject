@@ -1,5 +1,6 @@
 /* qtype tri-2-1-c "כל האפשרויות": one angle of an isosceles triangle, without saying which → every value another angle can have.
-   g on top → (180 − g) / 2; g at the base → g and 180 − 2g. From 90° up only the first case exists, and at 60° both give 60°. */
+   g on top → (180 − g) / 2; g at the base → g and 180 − 2g. From 90° up only the first case exists.
+   60° is never dealt: such a triangle is equilateral, and whether that counts as isosceles is an open question. */
 import { bag, deckOf, pick } from '../../equations-advanced/more-kit.js';
 import { checkSet, readValue } from '../../../components/geo/steps-core.js';
 import { deg, notAngle } from './iso.js';
@@ -13,8 +14,8 @@ export const TEXT = {
   lesson: 'כשלא כתוב איזו זווית נתונה, בודקים שני מקרים: היא זווית הראש, או שהיא זווית בסיס',
 };
 const EVEN = Array.from({ length: 61 }, (_, i) => 20 + 2 * i);
-/** three values: any even angle from 20 to 80 (not 60; 58 and 62 look like it) · one value: 60, and 90 to 140; no triangle is a sliver */
-export const MANY = EVEN.filter((g) => g <= 80 && ![58, 60, 62].includes(g)), ONE = [60, ...EVEN.filter((g) => g >= 90)];
+/** three values: any even angle from 20 to 80 (not 60; 58 and 62 look like it) · one value: 90 to 140; no triangle is a sliver */
+export const MANY = EVEN.filter((g) => g <= 80 && ![58, 60, 62].includes(g)), ONE = EVEN.filter((g) => g >= 90);
 export const KINDS = ['many', 'one'], WEIGHTS = [2, 1];
 export const valuesOf = (g) => [...new Set([(180 - g) / 2, ...(2 * g < 180 ? [g, 180 - 2 * g] : [])])].sort((x, y) => x - y);
 
@@ -43,18 +44,17 @@ export const keyOf = (value) => listOf(value).map((x) => { const q = readValue(x
 
 const fig = (g, top) => {                                    // g on top, or at the base
   const names = ['A', 'B', 'C'], b = top ? (180 - g) / 2 : g, a = 180 - 2 * b;
-  return triFig({ names, angs: { A: a, B: b, C: b }, turn: 180 + b + (a < 34 ? 90 : 0), equal: a === 60 ? ['AB', 'AC', 'BC'] : ['AB', 'AC'], show: names });
+  return triFig({ names, angs: { A: a, B: b, C: b }, turn: 180 + b + (a < 34 ? 90 : 0), equal: ['AB', 'AC'], show: names });
 };
 export function makeCard(r, kind, key) {
   const g = pick(r, kind === 'one' ? ONE : MANY), right = valuesOf(g), G = `[[${deg(g)}]]`;
-  const cases = g === 60 ? [{ id: 'both', cap: 'בשני המקרים יוצא אותו משולש', fig: fig(60, true) }]
-    : [{ id: 'top', cap: `${G} היא זווית הראש`, fig: fig(g, true) }, ...(g < 90 ? [{ id: 'base', cap: `${G} היא זווית בסיס`, fig: fig(g, false) }] : [])];
+  const cases = [{ id: 'top', cap: `${G} היא זווית הראש`, fig: fig(g, true) }, ...(g < 90 ? [{ id: 'base', cap: `${G} היא זווית בסיס`, fig: fig(g, false) }] : [])];
   return {
     key, kind, g, right, cases,
     text: `במשולש שווה שוקיים יש זווית של ${G}, ולא כתוב אם היא זווית הראש. מה יכולה להיות זווית אחרת במשולש?`, ask: 'רשמו את כל הערכים האפשריים',
     corner: [{ d: g, text: `הזווית הנתונה: ${G}` }], cornerLabel: `זווית של ${g} מעלות`,
     check: (value) => checkAll(g, value), answer: { chips: right.map(String), box: '' },
-    solved: g === 60 ? 'גם כזווית הראש וגם כזווית בסיס יוצא: כל הזוויות [[60°]]' : g >= 90 ? `${G} לא יכולה להיות זווית בסיס: שתיים כאלה הן כבר [[${deg(2 * g)}]]` : `${G} יכולה להיות זווית הראש וגם זווית בסיס`,
+    solved: g >= 90 ? `${G} לא יכולה להיות זווית בסיס: שתיים כאלה הן כבר [[${deg(2 * g)}]]` : `${G} יכולה להיות זווית הראש וגם זווית בסיס`,
     sig: String(g),
   };
 }

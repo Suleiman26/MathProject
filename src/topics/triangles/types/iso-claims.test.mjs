@@ -9,15 +9,16 @@ import { blind, longest, shortest, strip, RAD } from './a2-testkit.mjs';
 
 const cards = sample(makeDeck, seeded(36), 5600);
 /* every isosceles triangle with half-degree angles: a = apex, b = base angle, q = base : leg · every triangle with whole angles */
-const ISO = []; for (let b = 0.5; b < 90; b += 0.5) ISO.push({ a: 180 - 2 * b, b, q: 2 * Math.cos(b * RAD), t: [180 - 2 * b, b, b] });
+let ISO = []; for (let b = 0.5; b < 90; b += 0.5) ISO.push({ a: 180 - 2 * b, b, q: 2 * Math.cos(b * RAD), t: [180 - 2 * b, b, b] });
 const ANY = []; for (let x = 1; x < 179; x++) for (let y = 1; x + y < 180; y++) ANY.push([x, y, 180 - x - y]);
 const every = (f) => ISO.every(f), some = (f) => ISO.some(f), eq = (x, y) => Math.abs(x - y) < 1e-9, two = (t) => new Set(t).size < 3;
 /* what each text SAYS, found by its words → true / false. Claims, right reasons and wrong ones in one table */
 const SAYS = [
   [/^משולש שווה שוקיים יכול להיות גם ישר זווית/, () => some((s) => s.t.includes(90))],
   [/^אם אחת הזוויות במשולש שווה שוקיים היא (\d+)°, היא זווית הראש/, (v) => every((s) => !eq(s.b, v)) && some((s) => eq(s.a, v))],
-  [/^במשולש שווה שוקיים כל שלוש הזוויות יכולות להיות 60°/, () => some((s) => s.t.every((x) => x === 60))],
-  [/^משולש שיש בו שתי זוויות שוות הוא תמיד שווה שוקיים|^הצלעות שמול שתי הזוויות השוות שוות/, () => ANY.filter(two).every((t) => { const s = t.map((x) => Math.sin(x * RAD)); return [[0, 1], [0, 2], [1, 2]].every(([i, j]) => t[i] !== t[j] || eq(s[i], s[j])); })],
+  [/^זווית הראש במשולש שווה שוקיים יכולה להיות קטנה מזוויות הבסיס/, () => some((s) => s.a < s.b)],
+  [/^משולש שיש בו שתי זוויות של 55° הוא תמיד שווה שוקיים/, () => ANY.filter((t) => t.filter((x) => x === 55).length > 1).every((t) => ISO.some((s) => String([...s.t].sort()) === String([...t].sort())))],
+  [/^הצלעות שמול שתי הזוויות השוות שוות/, () => ANY.filter(two).every((t) => { const s = t.map((x) => Math.sin(x * RAD)); return [[0, 1], [0, 2], [1, 2]].every(([i, j]) => t[i] !== t[j] || eq(s[i], s[j])); })],
   [/^השוקיים יכולות להיות קצרות מהבסיס/, () => some((s) => s.q > 1)],
   [/^מזווית בסיס אחת אפשר תמיד לחשב/, () => every((s) => s.a === 180 - 2 * s.b && s.a > 0)],
   [/^זווית בסיס במשולש שווה שוקיים היא תמיד חדה/, () => every((s) => s.b < 90)],
@@ -27,40 +28,39 @@ const SAYS = [
   [/^זווית הראש במשולש שווה שוקיים היא תמיד חדה/, () => every((s) => s.a < 90)],
   [/^אם בשני משולשים שווי שוקיים זווית הראש היא 50°, גם השוקיים שלהם באותו אורך/, () => false],            // the legs are free: 6 and 9 with the same apex (the drawing is measured below)
   [/^הבסיס הוא תמיד הצלע שנמצאת למטה/, () => false],                                                      // turned drawings (measured below)
-  [/^במשולש שווה שוקיים זווית הראש וזווית הבסיס לא יכולות להיות שוות/, () => every((s) => s.a !== s.b)],
+  [/^אם זווית הראש במשולש שווה שוקיים היא (\d+)°, זווית בסיס יכולה להיות (\d+)°/, (a, b) => some((s) => s.a === a && s.b === b)],
   // right reasons
   [/^כשזווית הראש היא 90°, לזוויות הבסיס נשאר יחד 90°/, () => every((s) => s.a !== 90 || 2 * s.b === 90)],
   [/^שתי זוויות בסיס של (\d+)° הן יחד יותר מ-180°/, (v) => 2 * v > 180],
-  [/^משולש שכל הצלעות שלו שוות הוא גם שווה שוקיים/, () => true],
-  [/^כשזווית הראש גדולה מזוויות הבסיס, הבסיס ארוך מהשוק/, () => every((s) => s.a <= s.b || s.q > 1)],
+  [/^כשזוויות הבסיס הן (\d+)° כל אחת, לזווית הראש נשאר (\d+)°/, (b, a) => 180 - 2 * b === a && a > 0],
+  [/^כשזווית הראש היא 90°, הבסיס הוא היתר, והוא ארוך מכל ניצב/, () => every((s) => s.a !== 90 || s.q > 1)],          // the apex is the right angle: the base faces it
   [/^זווית הבסיס השנייה שווה לה, והסכום של כולן 180°/, () => every((s) => s.a + 2 * s.b === 180)],
   [/^שתי זוויות הבסיס שוות, והן יחד פחות מ-180°/, () => every((s) => 2 * s.b < 180)],
   [/^שתי זוויות קהות הן יחד יותר מ-180°/, () => 90.5 + 90.5 > 180],
   [/^גם זווית הבסיס השנייה הייתה 90°, ולראש לא נשאר כלום/, () => 180 - 2 * 90 === 0],
-  [/^כשזווית הראש היא 120°, הבסיס הוא הצלע הארוכה/, () => every((s) => s.a !== 120 || s.q > 1)],
+  [/^כשהשוקיים הן (\d+) והבסיס (\d+), הבסיס הוא הצלע הארוכה/, (l, b) => b > l && b < 2 * l],
   [/^כשזוויות הבסיס הן יחד פחות מ-90°, זווית הראש קהה/, () => every((s) => 2 * s.b >= 90 || s.a > 90)],
   [/^אפשר להגדיל משולש בלי לשנות את הזוויות שלו/, () => true],
   [/^הבסיס הוא הצלע שמול זווית הראש, בכל כיוון/, () => true],
-  [/^כששלוש הצלעות שוות, גם שלוש הזוויות שוות/, () => every((s) => !eq(s.q, 1) || s.a === s.b)],
+  [/^שתי זוויות הבסיס שוות, ולכן כל אחת היא (\d+)°/, (v) => 2 * v + 40 === 180],                                    // f7: the apex is 40°
   // wrong reasons: false by themselves
   [/^בכל משולש ישר זווית יש שתי צלעות שוות/, () => ANY.filter((t) => t.includes(90)).every(two)],
   [/^כשזווית הבסיס היא 90°, לזווית הראש נשאר 90°/, () => 180 - 2 * 90 === 90],
   [/^זווית הראש היא תמיד הזווית הגדולה ביותר/, () => every((s) => s.a >= s.b)],
   [/^שתי זוויות בסיס של (\d+)° הן יחד פחות מ-180°/, (v) => 2 * v < 180],
-  [/^במשולש שווה שוקיים הבסיס שווה תמיד לשוק|^הבסיס שווה תמיד לשוקיים/, () => every((s) => eq(s.q, 1))],
-  [/^בכל משולש שלוש הזוויות הן 60°/, () => ANY.every((t) => t.every((x) => x === 60))],
   [/^בכל משולש יש לפחות שתי זוויות שוות/, () => ANY.every(two)],
   [/^השוקיים נפגשות תמיד בזווית של 60°/, () => every((s) => s.a === 60)],
   [/^הבסיס הוא תמיד הצלע הארוכה ביותר/, () => every((s) => s.q >= 1)],
-  [/^כשזווית הראש קטנה מזוויות הבסיס, הבסיס ארוך מהשוק/, () => every((s) => s.a >= s.b || s.q > 1)],
-  [/^כל שלוש הזוויות במשולש שווה שוקיים שוות לה תמיד|^זווית הראש שווה תמיד לזוויות הבסיס|^כששתי צלעות שוות, כל שלוש הזוויות שוות/, () => every((s) => s.a === s.b)],
+  [/^כשזווית הראש היא 90°, הבסיס הוא ניצב/, () => false],                                                 // the base faces the right angle
+  [/^זווית הראש היא תמיד הזווית הקטנה ביותר/, () => every((s) => s.a <= s.b)],
+  [/^שתי זוויות הבסיס שוות, והן יחד יותר מ-180°/, () => every((s) => 2 * s.b > 180)],
+  [/^גם זווית הבסיס השנייה הייתה 90°, ולראש נשאר 90°/, () => 180 - 2 * 90 === 90],
+  [/^כל שלוש הזוויות במשולש שווה שוקיים שוות לה תמיד|^זוויות הבסיס שוות תמיד לזווית הראש/, () => every((s) => s.a === s.b)],
   [/^זווית הבסיס השנייה שווה לה, והסכום של כולן 90°/, () => every((s) => s.a + 2 * s.b === 90)],
-  [/^שלוש הזוויות במשולש שווה שוקיים תמיד חדות/, () => every((s) => s.t.every((x) => x < 90))],
   [/^שתי זוויות הבסיס שוות, והן יחד תמיד 90°/, () => every((s) => 2 * s.b === 90)],
   [/^במשולש שווה שוקיים אין אף פעם זווית קהה/, () => every((s) => s.a <= 90)],
   [/^שתי זוויות קהות הן יחד פחות מ-180°/, () => 90.5 + 90.5 < 180],
   [/^זווית הבסיס קטנה תמיד מזווית הראש/, () => every((s) => s.b < s.a)],
-  [/^במשולש שווה שוקיים אין אף פעם זווית ישרה/, () => every((s) => s.a !== 90)],
   [/^כשזוויות הבסיס הן יחד יותר מ-90°, זווית הראש קהה/, () => every((s) => 2 * s.b <= 90 || s.a > 90)],
   [/^כשמגדילים משולש, גם הזוויות שלו גדלות/, () => false], [/^אין שני משולשים שונים עם אותה זווית ראש/, () => false], [/^כשמסובבים את הציור, צלע אחרת נעשית הבסיס/, () => false],
 ];
@@ -70,6 +70,11 @@ const one = [...new Map(cards.map((c) => [c.sig, c])).values()];
 test('14 claims, 7 true; each claim and each reason is what its words say; exactly one true reason', () => {
   assert.equal(Object.keys(CLAIMS).length, 14); assert.equal(Object.values(CLAIMS).filter((c) => c.t).length, 7); assert.equal(new Set(one.map((c) => c.id)).size, 14);
   for (const c of one) { assert.equal(says(c.text), c.t, c.text); assert.equal(c.one.right, c.t ? 'yes' : 'no'); assert.deepEqual(c.two.opts.filter((o) => says(o.text)).map((o) => o.key), ['r'], c.text); }
+});
+test('no sentence depends on whether an equilateral triangle is isosceles', () => {
+  const full = ISO, read = () => one.flatMap((c) => [c.text, ...c.two.opts.map((o) => o.text)].map((t) => [t, says(t)])), a = read(); ISO = full.filter((s) => s.a !== 60);
+  try { assert.deepEqual(read(), a); } finally { ISO = full; }
+  for (const c of one) for (const t of [c.text, c.cap, c.one.wrong, ...c.two.opts.map((o) => o.text), c.two.wrong('w1'), c.two.wrong('w2')]) assert.ok(!/שווה צלעות|60°, 60°|שלוש הצלעות/.test(t), t);
 });
 test('the counterexamples: real triangles; step 1 never says the reason of step 2', () => {
   for (const c of one) for (const t of [c.one.wrong, c.two.wrong('w1'), c.two.wrong('w2')]) {
@@ -95,8 +100,8 @@ test('texts, deck, blind rules', () => {
   places(cards, (c) => c.two.opts.findIndex((o) => o.key === 'r'), 3);
   for (let i = 0; i + 14 <= cards.length; i += 14) assert.equal(new Set(cards.slice(i, i + 14).map((c) => c.id)).size, 14);
   const s = (c) => strip(c.text), F = (c) => c.fig;
-  blind('3-4-b step 1', cards, (c) => c.one.right, { 'always "true"': () => 'yes', '"always" = false': (c) => (/תמיד/.test(s(c)) ? 'no' : 'yes'), '"can" = true': (c) => (/יכול/.test(s(c)) ? 'yes' : 'no'), 'long = true': (c) => (s(c).length > 45 ? 'yes' : 'no'), 'long = false': (c) => (s(c).length > 45 ? 'no' : 'yes'), 'a number = true': (c) => (/\d/.test(s(c)) ? 'yes' : 'no') }, 0.6);
-  blind('3-4-b step 2', cards, () => 'r', { longest: (c) => longest(c.two.opts), shortest: (c) => shortest(c.two.opts), 'no "always"': (c) => { const o = c.two.opts.filter((x) => !/תמיד|אף פעם|אין|בכל/.test(x.text)); return (o.length === 1 ? o[0] : c.two.opts[0]).key; }, 'only number': (c) => { const o = c.two.opts.filter((x) => /\d/.test(x.text)); return (o.length === 1 ? o[0] : c.two.opts[0]).key; } }, 0.6);
+  blind('3-4-b step 1', cards, (c) => c.one.right, { 'always "true"': () => 'yes', '"always" = false': (c) => (/תמיד/.test(s(c)) ? 'no' : 'yes'), '"can" = true': (c) => (/יכול/.test(s(c)) ? 'yes' : 'no'), 'long = true': (c) => (s(c).length > 45 ? 'yes' : 'no'), 'long = false': (c) => (s(c).length > 45 ? 'no' : 'yes'), 'a number = true': (c) => (/\d/.test(s(c)) ? 'yes' : 'no') }, 0.65);
+  blind('3-4-b step 2', cards, () => 'r', { longest: (c) => longest(c.two.opts), shortest: (c) => shortest(c.two.opts), 'no "always"': (c) => { const o = c.two.opts.filter((x) => !/תמיד|אף פעם|אין|בכל/.test(x.text)); return (o.length === 1 ? o[0] : c.two.opts[0]).key; }, 'no always / every / never': (c) => { const o = c.two.opts.filter((x) => !/תמיד|אף פעם|בכל |אין/.test(x.text)); return o[0].key; }, 'only number': (c) => { const o = c.two.opts.filter((x) => /\d/.test(x.text)); return (o.length === 1 ? o[0] : c.two.opts[0]).key; } }, 0.6);
   for (const c of one) console.log(c.id, c.two.opts.map((o) => `${o.key}:${strip(o.text).length}`).sort().join(' '));
   void F; void share; console.log('different cards', deckRules(cards, 18));
 });
