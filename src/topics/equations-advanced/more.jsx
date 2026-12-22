@@ -89,6 +89,7 @@ export const MORE5 = [
   { id: 'ea-5-2-g', label: 'כופלים כל איבר', Comp: lazyType(() => import('./EachTerm')) },
   { id: 'ea-5-2-b', label: 'פתרון שנפסל', Comp: lazyType(() => import('./OnlyRejected')) },
   { id: 'ea-5-2-c', label: 'כפולה חכמה', Comp: lazyType(() => import('./SmartLcd')) },
+  { id: 'ea-5-3-f', label: 'מה המכנה המשותף?', Comp: lazyType(() => import('./WhichLcd')) },
   { id: 'ea-5-3-c', label: 'פתרון או לא?', Comp: lazyType(() => import('./IsRoot')) },
   { id: 'ea-5-3-b', label: 'הפרש ריבועים', Comp: lazyType(() => import('./SqDen')) },
 ];
