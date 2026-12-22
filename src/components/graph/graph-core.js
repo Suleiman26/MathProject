@@ -4,6 +4,7 @@
                              number of the point: a deleted one leaves a hole (null), and the next tap fills it.
      2 the checks            checkSet (points without a name) and checkOrder (the k-th point against the k-th of the list);
                              `line` mode: lineOf two points, lineAt, sameLine; a check of the whole line answers with badLine(msg)
+                             `parabola` mode: paraOf the turning point and one more, paraAt, samePara; badLine as well
      3 the picture           288 wide = 1:1 on a 320 phone. House rule: no number and no letter on a line or under a point: an
                              axis number that something drawn would touch steps aside (beside the line, or over the axis). It
                              looks only at what is already drawn, so a number that moved tells nothing about the answer. */
@@ -49,9 +50,18 @@ export const onLine = (l, [x, y]) => l.dy * (x - l.p[0]) === l.dx * (y - l.p[1])
 export const sameLine = (a, b) => !!a && !!b && a.dy * b.dx === b.dy * a.dx && onLine(a, b.p);
 /** the student's line in `line` mode: through the given point and the one that was put, or through the two that were put */
 export const lineFrom = (val, pin) => { const v = pin ? [pin, ...placed(val)] : placed(val); return v.length === 2 ? lineOf(v[0], v[1]) : null; };
-/** how many points a step asks for, and what the student's own points draw (p = the props of graphStep) */
-export const need = (p) => p.n || (p.line && !p.pin ? 2 : 1);
-export const ownOf = (p, pts) => { const l = p.line && lineFrom(pts, p.pin); return [...(l ? [{ ...l, tone: 'own' }] : []), ...(p.own ? p.own(pts) : [])]; };
+/* a parabola from its turning point and one more point: whole numbers too, a = dy / dx² (null: the second point is on the axis or at the same height) */
+export function paraOf([h, k], [x, y]) {
+  const dy = y - k, dd = (x - h) ** 2;
+  return dy && dd ? { kind: 'para', h, k, a: dy / dd, dy, dd } : null;
+}
+export const paraFrom = (val) => (val[0] && val[1] ? paraOf(val[0], val[1]) : null);
+/** the height of the parabola at x as a whole pair [n, d], d > 0 */
+export const paraAt = (s, x) => [nz(s.k * s.dd + s.dy * (x - s.h) ** 2), s.dd];
+export const samePara = (s, t) => !!s && !!t && s.h === t.h && s.k === t.k && s.dy * t.dd === t.dy * s.dd;
+/** how many points a step asks for, and what the student's own points draw (p = the props of graphStep; up = the pressed ∪ / ∩ of `toggle`) */
+export const need = (p) => p.n || ((p.line && !p.pin) || p.parabola ? 2 : 1);
+export const ownOf = (p, pts, up) => { const l = p.line ? lineFrom(pts, p.pin) : p.parabola ? paraFrom(pts) : null; return [...(l ? [{ ...l, tone: 'own' }] : []), ...(p.own ? p.own(pts, up) : [])]; };
 /** the whole line is judged, not one of its points: it turns red with one ✕ on it (at its emptiest place, markOn) */
 export const badLine = (msg) => ({ msg, bad: { line: true } });
 
@@ -61,9 +71,14 @@ export const NOTE = {
   full: 'כל הנקודות מסומנות. גררו נקודה או מחקו אחת', given: 'הנקודה הזאת כבר מסומנת', seen: 'כבר בדקתם את הסימון הזה', seenLine: 'כבר בדקתם את הישר הזה',
   first: (n) => (n === 1 ? 'סמנו קודם נקודה על הגרף' : `סמנו קודם ${n === 2 ? 'שתי' : n} נקודות על הגרף`), some: (k, n) => `סימנתם ${k} מתוך ${n}. סמנו את כל הנקודות`,
   more: (k) => (k === 1 ? 'ויש עוד נקודה שלא במקום' : `ויש עוד ${k} נקודות שלא במקום`),
+  way: (t) => `בחרו גם: ${t.join(' או ')}`, rail: 'לחצו על ציר ה-⁦x⁩ כדי לסמן נקודה', turn: 'לחצו על הרשת כדי לסמן את הקודקוד', other: 'עכשיו סמנו עוד נקודה על הפרבולה', turnName: 'קודקוד',
+  noTurn: 'סמנו קודם את הקודקוד', noOther: 'סמנו גם עוד נקודה על הפרבולה', seenPara: 'כבר בדקתם את הפרבולה הזאת', seenAll: 'כבר בדקתם את השרטוט הזה',
+  level: 'הנקודה הנוספת באותו גובה כמו הקודקוד, ואין פרבולה כזאת. הזיזו אותה', above: 'הנקודה הנוספת בדיוק מעל הקודקוד או מתחתיו, ואין פרבולה כזאת. הזיזו אותה',
   moreThen: (k) => (k === 1 ? 'בבדיקה הייתה עוד נקודה שלא במקום' : `בבדיקה היו עוד ${k} נקודות שלא במקום`),   // stays true after a point has moved (`clearNote` steps)
 };
 export const missing = (val, n) => { const k = placed(val).length; return k >= n ? null : k ? NOTE.some(k, n) : NOTE.first(n); };
+/** `parabola` mode: what is still missing before there is a parabola to check */
+export const noPara = (val) => (!val[0] ? NOTE.noTurn : !val[1] ? NOTE.noOther : val[0][1] === val[1][1] ? NOTE.level : val[0][0] === val[1][0] ? NOTE.above : null);
 
 /* ── 3. the picture ── */
 export const W = 288, EDGE = 14, DOT = 6.5, RING = 1.6;
@@ -82,7 +97,8 @@ export function frame(win) {
 export const inside = ([[x0, x1], [y0, y1]], [x, y], by = 0) => x >= x0 + by && x <= x1 - by && y >= y0 + by && y <= y1 - by;
 
 /** a shape → its pieces, each a list of maths points, cut cleanly at the window (the plane never rescales):
-      { kind: 'poly', pts, close } · { kind: 'line', m, b } · { kind: 'up', x } (an upright line) · { kind: 'curve', f } */
+      { kind: 'poly', pts, close } · { kind: 'line', m, b } · { kind: 'up', x } (an upright line) · { kind: 'curve', f }
+      { kind: 'para', h, k, a, from?, to? } a parabola with its true tip (or its part over from..to) */
 export function pieces(s, win) {
   const [[x0, x1], [y0, y1]] = win;
   if (s.kind === 'poly') return s.pts.length < 2 ? [] : [s.close ? [...s.pts, s.pts[0]] : s.pts];
@@ -92,7 +108,13 @@ export function pieces(s, win) {
     const a = Math.max(x0, p), b = Math.min(x1, q), y = (x) => Math.min(y1, Math.max(y0, s.m * x + s.b));
     return a < b ? [[[a, y(a)], [b, y(b)]]] : [];
   }
-  const f = s.f, N = 120, out = [];
+  if (s.kind === 'para' && s.k >= y0 && s.k <= y1) {             // the tip is a point of the path, and both arms end exactly at the frame
+    const { h, k, a } = s, t = Math.sqrt(((a > 0 ? y1 : y0) - k) / a), y = (x) => Math.min(y1, Math.max(y0, a * (x - h) ** 2 + k));
+    const p = Math.max(x0, h - t, s.from ?? x0), q = Math.min(x1, h + t, s.to ?? x1), mid = Math.min(q, Math.max(p, h));
+    const arm = (u, v) => (v - u < 1e-9 ? [] : Array.from({ length: 40 }, (_, i) => u + ((v - u) * (i + 1)) / 40));
+    return p < q ? [[p, ...arm(p, mid), ...arm(mid, q)].map((x) => [x, y(x)])] : [];
+  }
+  const f = s.f || ((x) => s.a * (x - s.h) ** 2 + s.k), N = 120, out = [];
   let run = [], last = null;
   const edge = (p, q) => { const y = q[1] > y1 || p[1] > y1 ? y1 : y0, t = (y - p[1]) / (q[1] - p[1]); return [p[0] + t * (q[0] - p[0]), y]; };
   for (let i = 0; i <= N; i++) {
@@ -126,7 +148,7 @@ const ROUND = [13, 15, 17, 19, 21, 23, 25].flatMap((r) => Array.from({ length: 2
     halo of the background (GraphPad), so a curve passes behind it. The place is clear of a point on the axis and of one a unit beside it; where
     a point would still cover a number (a narrow unit), the number is left out: `hidden` (a window with a least unit of 26, see frame(), never needs that). A letter still steps aside for a line */
 export const NUM_STILL = 10.5;
-export function stillTexts(f, dots, side) {
+export function stillTexts(f, dots, side, rail) {
   if (side === 'off') return { nums: [], hidden: [] };           // the dot grid (look 'dots'): no axes, no numbers
   const [[x0, x1], [y0, y1]] = f.win, ox = f.X(0), oy = f.Y(0), e = side === 'right' ? 1 : -1, nums = [], hidden = [];
   const row = Math.min(13, f.u / 2), h = 8, px = dots.map((p) => [f.X(p[0]), f.Y(p[1])]);
@@ -136,17 +158,17 @@ export function stillTexts(f, dots, side) {
   };
   const wide = (v) => (digits(v) * NUM_STILL) / NUM - 1;         // the ink: without the air at both ends
   for (let v = x0; v <= x1; v++) if (v) put('x', v, f.X(v), oy + row, wide(v));
-  for (let v = y0; v <= y1; v++) if (v) put('y', v, ox + e * Math.max(row, DOT + 1 + wide(v) / 2), f.Y(v), wide(v));
+  if (!rail) for (let v = y0; v <= y1; v++) if (v) put('y', v, ox + e * Math.max(row, DOT + 1 + wide(v) / 2), f.Y(v), wide(v));
   return { nums, hidden };
 }
 
 /** where every number and letter stands → { nums: [{ axis, v, x, y, box, over }], letters: [{ name, x, y, box }], lost: [what had no free place] }
     shapes = everything drawn, dots = every point drawn ([x, y]), named = [{ at: [x, y], name }], marks = other round things, in px */
-export function texts(f, { shapes = [], dots = [], named = [], marks = [], still }) {
+export function texts(f, { shapes = [], dots = [], named = [], marks = [], still, rail }) {
   const [[x0, x1], [y0, y1]] = f.win, segs = segsOf(f, shapes), O = [f.X(0), f.Y(0)];
   const axes = [[[f.X(x0), O[1]], [f.X(x1) + 12, O[1]]], [[O[0], f.Y(y0)], [O[0], f.Y(y1) - 12]]];
   const px = [...dots.map((p) => [f.X(p[0]), f.Y(p[1])]), ...marks];
-  const { nums, hidden } = still ? stillTexts(f, dots, still) : { nums: [] }, letters = [], lost = [];
+  const { nums, hidden } = still ? stillTexts(f, dots, still, rail) : { nums: [] }, letters = [], lost = [];
   const names = [box(f.X(x1) + 5, O[1] - 11, 8, 9), box(O[0] + (still === 'right' ? -12 : 12), f.Y(y1) - 5, 8, 11)];
   const free = (b, lines, taken, air, clear = CLEAR + 1.3) => lines.every(([p, q]) => aside(p, q, b, clear) || segBoxDist(p, q, b) >= clear) && px.every((d) => gap(b, d) >= DOT + RING) && taken.every((t) => !meet(b, t, air));
   const h = 8, range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i).filter(Boolean);
@@ -185,14 +207,14 @@ export function tidy(win, items, pts = [], still) {
   const T = texts(frame(win), { shapes: items.filter((s) => s.kind !== 'point'), dots: [...dots.map((d) => d.at), ...pts], named: dots.filter((d) => d.name), still });
   return !T.lost.length && !T.nums.some((k) => k.over);
 }
-/** the ✕ of a wrong line: the place on it that is farthest from the points, the axes and the frame (px); with `still` clear of the numbers too */
-export function markOn(f, line, dots, still) {
+/** the ✕ of a wrong line or parabola: the place on it that is farthest from the points, the axes and the frame (px); with `still` clear of the numbers too */
+export function markOn(f, line, dots, still, rail) {
   const [run] = pieces(line, f.win); if (!run) return null;
-  const [a, b] = run.map((p) => [f.X(p[0]), f.Y(p[1])]), ox = f.X(0), oy = f.Y(0), px = dots.map((d) => [f.X(d[0]), f.Y(d[1])]);
-  const nums = still ? stillTexts(f, [], still).nums.map((n) => n.box) : [];
+  const path = run.map((p) => [f.X(p[0]), f.Y(p[1])]), [a, b] = path, ox = f.X(0), oy = f.Y(0), px = dots.map((d) => [f.X(d[0]), f.Y(d[1])]);
+  const nums = still ? stillTexts(f, [], still, rail).nums.map((n) => n.box) : [], bent = path.length > 2;
   let best = null, top = -1e9;
-  for (let i = 1; i < 60; i++) {
-    const t = i / 60, q = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  for (let i = 1; i < (bent ? path.length - 1 : 60); i++) {
+    const t = i / 60, q = bent ? path[i] : [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     const near = Math.min(9.5, ...nums.map((n) => gap(n, q))), room = (near - 9.5) * 1e3 + Math.min(...px.map((d) => Math.hypot(d[0] - q[0], d[1] - q[1])), Math.abs(q[0] - ox) * 0.8, Math.abs(q[1] - oy) * 0.8, q[0], W - q[0], q[1], f.H - q[1]);
     if (room > top + 0.01) { top = room; best = q; }
   }

@@ -14,4 +14,14 @@
   .qgp-shape.is-mirror path { stroke: #64748b; }
   /* the bridge: poles thicker than the cable */
   .qgp-shape.is-pole path { stroke: #94a3b8; stroke-width: 6; stroke-linecap: butt; }
+  /* the hidden parabola: five findings, closed ("?") or open, always the same size */
+  .ppg-finds { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; width: clamp(272px, 100%, 400px); margin: 0 calc((100% - clamp(272px, 100%, 400px)) / 2) 10px; }
+  .ppg-find { grid-column: span 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 58px; margin: 0; padding: 4px 2px; border: 2px dashed var(--a-300); border-radius: 14px; background: var(--a-50); color: var(--a-800); font: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .ppg-find:nth-child(n + 4) { grid-column: span 3; }
+  .ppg-find-n { font-size: .8rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+  .ppg-find-v { display: flex; align-items: center; height: 24px; font-size: 1.08rem; font-weight: 700; }
+  .ppg-find:is(.is-on, .is-end) { border: 2px solid var(--line); background: #fff; color: var(--ink); cursor: default; }
+  .ppg-find.is-on { border-color: var(--a-600); }
+  .ppg-find.is-end { opacity: .6; }
+  .ppg-find:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
 }

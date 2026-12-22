@@ -65,4 +65,6 @@
   html[data-page="inequalities"] #root .iql-orword { display: block; font-size: 1.05rem; line-height: 1.2; color: var(--ink-2); }
   html[data-page="inequalities"] #root .iqk-given p { margin: 0; }
   html[data-page="inequalities"] #root .iql-do { font-size: 1.1rem; font-weight: 600; color: var(--ink-2); }
+  /* ineq-4-1-d on the shared graph step: the finished parabola in the blue of the chapter's own graphs */
+  html[data-page="inequalities"] .qgp-shape.is-given path { stroke: #2563eb; stroke-width: 2.6; }
 }

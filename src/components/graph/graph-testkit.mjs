@@ -10,16 +10,16 @@
        only there a number with no free place may stand across a line (`over` in ./graph-core.js texts()) */
 import assert from 'node:assert/strict';
 import { lint } from '../sort/sort-testkit.mjs';
-import { DOT, frame, inside, pieces, placed, same, texts, missing, checkOrder, lineFrom, markOn, need as needOf, onLine, ownOf, sameLine, lineOf } from './graph-core.js';
+import { DOT, frame, inside, pieces, placed, same, texts, missing, checkOrder, lineFrom, markOn, need as needOf, onLine, ownOf, sameLine, lineOf, noPara, paraAt, paraOf, samePara } from './graph-core.js';
 export { lint };
 
 const away = ([l, t, r, b], [x, y]) => Math.hypot(Math.max(l - x, 0, x - r), Math.max(t - y, 0, y - b));
-export function picture(win, items, pts = [], name = '', any = false, still) {
+export function picture(win, items, pts = [], name = '', any = false, still, rail) {
   const f = frame(win), shapes = items.filter((s) => s.kind !== 'point'), dots = items.filter((s) => s.kind === 'point');
-  const all = [...dots.map((d) => d.at), ...pts], marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, all, still)).filter(Boolean);
-  const T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name), marks, still });
+  const all = [...dots.map((d) => d.at), ...pts], marks = shapes.filter((s) => s.tone === 'bad').map((s) => markOn(f, s, all, still, rail)).filter(Boolean);
+  const T = texts(f, { shapes, dots: all, named: dots.filter((d) => d.name), marks, still, rail });
   if (still) {                                                  // one place for every number: none moved, none under a point; curves pass behind their halo
-    const T0 = texts(f, { still }); assert.deepEqual(T.nums, T0.nums, `a number moved or hides: ${name}`); assert.deepEqual(T.hidden, []);
+    const T0 = texts(f, { still, rail }); assert.deepEqual(T.nums, T0.nums, `a number moved or hides: ${name}`); assert.deepEqual(T.hidden, []);
   }
   assert.deepEqual(T.lost, [], `no free place: ${name}`);
   assert.ok(any || !T.nums.some((t) => t.over), `a number across a line: ${name}`);
@@ -117,4 +117,33 @@ export function checkLine({ makeDeck, spec, n = 3000, all = 40 }) {
     });
   }
   return { cards: seen.size, messages: msgs, bestLine: +((100 * Math.max(...hits.values())) / n).toFixed(1), over: `${over} of ${drawn}` };
+}
+
+/* `parabola` mode judged as a whole.   checkPara({ makeDeck, spec, n })   spec(it) → { p, fits(f) , right(f), truth(msg, f), says }
+     f = the parabola (paraOf) of his two points; fits = agrees with all the student knows, right = is the one parabola meant, both RECOMPUTED from the texts.
+     right → ok · fits but not right → a note, no try · does not fit → badLine with a true message. Every pair of crossings that gives the right parabola, and
+     900 random pairs a card. The pictures too: his own parabola grey and red, never outside the frame, its ✕ on no number (his point right beside "−10" hides that whole number: not looked at). */
+export function checkPara({ makeDeck, spec, n = 400 }) {
+  const deal = makeDeck(), seen = new Set(), out = { cards: 0, messages: 0, notes: 0 };
+  let seed = 5; const rnd = (k) => { seed = (seed * 1664525 + 1013904223) >>> 0; return Math.floor((seed / 4294967296) * k); };
+  for (let t = 0; t < n; t++) {
+    const it = deal(), { p, fits, right, truth, says = [], id = it.sig } = spec(it), { win, given = [], answer } = p, [[x0, x1], [y0, y1]] = win, free = [];
+    if (seen.has(id)) continue; seen.add(id); out.cards++;
+    assert.ok(Math.max(x1 - x0, y1 - y0) <= 11 && Math.min(x1 - x0, y1 - y0) <= 10, 'the window'); lint(p.ask); lint(p.label);
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) free.push([x, y]);
+    assert.ok(answer.length === 2 && !noPara(answer) && answer.every((a) => inside(win, a, 1)), `the answer: ${id}`); assert.ok(noPara([]) && noPara([answer[0]]) && noPara([answer[0], [answer[0][0], y1]]) && noPara([answer[0], [x0, answer[0][1]]]));
+    const good = paraOf(...answer); assert.ok(right(good) && fits(good)); assert.ok(!right(paraOf(answer[0], [answer[1][0], 2 * answer[0][1] - answer[1][1]])));
+    picture(win, given, [], id, false, p.still); picture(win, [...given, ...ownOf(p, answer)], answer, id, false, p.still); if (p.after) picture(win, [...given, ...p.after(answer)], answer, id, false, p.still);
+    const tries = free.filter((q) => q[0] !== good.h && paraAt(good, q[0])[0] === q[1] * good.dd).map((q) => [answer[0], q]); assert.ok(tries.length >= 2);
+    for (let i = 0; i < 900; i++) { const v = [i % 3 ? free[rnd(free.length)] : answer[0], free[rnd(free.length)]]; if (!noPara(v)) tries.push(v); }
+    tries.forEach((v, i) => {
+      const f = paraOf(...v), r = p.check(v, f), ok = samePara(f, good); assert.equal(!!right(f), ok);
+      assert.equal(!!r.ok, ok, `${id}: ${JSON.stringify(v)}`); if (ok) return;
+      if (fits(f)) { out.notes++; assert.ok(r.empty && r.note && !r.bad); lint(r.note); return; }
+      out.messages++; assert.ok(r.bad.line && !r.empty); lint(r.msg, { fb: true }); assert.ok(truth(r.msg, f), `not true for ${v.join(' ')} in ${id}: ${r.msg}`);
+      for (const w of says) assert.ok(!r.msg.includes(w), `the message holds the answer: ${r.msg}`);
+      if (i % 9 === 0 && !texts(frame(win), { dots: v, still: p.still }).hidden.length) picture(win, [...given, { ...f, tone: 'bad' }], v, `red ${v.join(' ')} in ${id}`, true, p.still);
+    });
+  }
+  return out;
 }

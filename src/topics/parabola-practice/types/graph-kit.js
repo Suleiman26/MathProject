@@ -27,6 +27,12 @@ export function around(must, size, up) {
   const lo = Math.min(0, ...must) - 1, hi = Math.max(0, ...must) + 1, more = Math.max(0, size - (hi - lo));
   return up ? [lo, hi + more] : [lo - more, hi];
 }
+/** a y window always `size` high with `s` free units beyond the lowest (up) or highest value, so its edge says nothing about the turning point;
+    null when that leaves less than 1 unit at the other end */
+export function slid(must, s, size, up) {
+  const lo = Math.min(0, ...must), hi = Math.max(0, ...must);
+  return hi - lo + s + 1 > size ? null : up ? [lo - s, lo - s + size] : [hi + s - size, hi + s];
+}
 /** the x window: `must` inside, 10 wide at most, more room on the side of 0: its middle is never the axis of the parabola */
 export const xWindow = (h, must) => around(must, 10, h < 0);
 export const roomy = (win, dots, still) => !texts(frame(win), { dots, still }).hidden.length;
