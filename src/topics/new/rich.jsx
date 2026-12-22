@@ -37,6 +37,7 @@ function parseMath(s, i, stop) {
     else if (c === '<' && s[i + 1] === '=') { buf += '≤'; i += 2; }
     else if (c === '>' && s[i + 1] === '=') { buf += '≥'; i += 2; }
     else if (c === '!' && s[i + 1] === '=') { buf += '≠'; i += 2; }
+    else if (c === '∢') { flush(); out.push({ t: 'ang' }); i++; }   // the font has no such sign: it is drawn
     else if (c === '*') { buf += '·'; i++; }
     else if (c === '-') { buf += '−'; i++; }
     else if (/[a-z]/.test(c)) { flush(); out.push({ t: 'var', v: c }); i++; }
@@ -46,6 +47,7 @@ function parseMath(s, i, stop) {
   return { nodes: out, i };
 }
 
+const ANGLE_SIGN = { display: 'inline-block', width: '1.02em', height: '.82em', verticalAlign: '-.04em', overflow: 'visible', fill: 'none', stroke: 'currentColor', strokeWidth: 2.1, strokeLinecap: 'round', strokeLinejoin: 'round', marginInlineEnd: '.08em' };
 function Nodes({ nodes }) {
   return nodes.map((n, k) => {
     switch (n.t) {
@@ -54,6 +56,7 @@ function Nodes({ nodes }) {
       case 'sup': return <sup key={k}><Nodes nodes={n.b} /></sup>;
       case 'sub': return <sub key={k}><Nodes nodes={n.b} /></sub>;
       case 'root': return <Root key={k}><Nodes nodes={n.b} /></Root>;
+      case 'ang': return <svg key={k} viewBox="0 0 20 16" role="img" aria-label="זווית" focusable="false" data-mp-keep="" style={ANGLE_SIGN}><path d="M17 2L3 14h15" /><path d="M13 14A10 10 0 0 0 10.6 7.5" /></svg>;
       case 'slot': return <span className="nw-slot" key={k} aria-label="מקום ריק" />;
       case 'frac': return <span className="nw-fr" key={k}><span><Nodes nodes={n.a} /></span><span><Nodes nodes={n.b} /></span></span>;
       default: return null;
