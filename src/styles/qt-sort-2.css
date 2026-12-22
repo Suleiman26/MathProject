@@ -7,11 +7,6 @@
   .qs2-names .qso .is-rows .gk-bn-head > span:first-child { max-width: 64px; line-height: 1.25; text-align: start; }
   .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 76px; }
 
-  /* the pinned copy of the card in the hand must not move the page: its own row still costs one grid gap (a row cannot be
-     smaller than 0, so the shared negative margin does nothing), the card moved 12px, came back into view, the copy left, and so
-     on at every frame. The next zone gives the gap back */
-  .qs2 .qso .gk-bn-pin + .gk-bn-zone { margin-top: -12px; }
-
   /* ix-3-2-e: a pair of parabolas on one card */
   .qs2 .qso-txt:has(.qs2-line) { display: grid; gap: 2px; justify-items: center; direction: ltr; font-size: 1rem; }
   .qs2 .qs2-line { display: block; white-space: nowrap; }
@@ -43,7 +38,6 @@
     .qs2-graph { max-width: 250px; }
   }
   @media (min-width: 560px) {
-    .qs2 .qso .gk-bn-pin + .gk-bn-zone { margin-top: -16px; }
     .qs2-names .qso .is-rows .gk-bn-head > span:first-child { max-width: none; text-align: center; }
     .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 0; }
     .qs2-tall .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-top: 52px; }   /* lf-7-1-e: a fraction in the name of a box */
