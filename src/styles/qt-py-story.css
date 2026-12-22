@@ -30,6 +30,7 @@
     html[data-page="pythagoras"] #root .pst-park .stn-solved .pst-eq { margin: 0; font-size: .88rem; line-height: 1.6; white-space: nowrap; }
     html[data-page="pythagoras"] #root .pst-park .stn-tick { position: absolute; inset-inline-end: -2px; top: calc(50% - 9px); width: 18px; height: 18px; margin: 0; font-size: .7rem; }
   }
+  @media (min-width: 360px) and (max-width: 374.98px) { html[data-page="pythagoras"] #root .pst-park .stn-solved .pst-eq { font-size: .8rem; } }
   /* the counter beside the title comes with the first solved exercise: the title row keeps its one line, so nothing moves down */
   @media (max-width: 419.98px) { html[data-page="pythagoras"] #root .pst .srn-top { flex-wrap: nowrap; align-items: center; min-height: 34px; } }
   @media (max-width: 359.98px) {
