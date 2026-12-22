@@ -1,4 +1,4 @@
-/* "הקרן שנוסעת" (qtypes ineq-2-2-e), chapter "2. ציר מספרים" (slider plan 2026-12-21 + Fable review).
+/* "הקצה שנוסע" (qtypes ineq-2-2-e), chapter "2. ציר מספרים" (slider plan 2026-12-21 + Fable review).
    Step 1 (slider = the answer): x + a < 3 (also 2x + a, and ≤ > ≥): which a brings the edge of the ray to 5? The inequality above
    the slider holds the student's own a; the ray of a value is drawn only by a check, then it stays, grey, with its own "a = 2".
    Step 2 (one tap): now a grows or shrinks by 2 or 4: to which side does the edge move, and by how much? With 2x only by half.
@@ -11,7 +11,7 @@ import { bag, deckOf, pick, num, relOf, relStr } from './iq-kit.js';
 import { firstThen } from '../../components/sort/sort-core.js';
 
 export const TEXT = {
-  title: 'הקרן שנוסעת',
+  title: 'הקצה שנוסע',
   label1: '1. מביאים את הקצה למקום',
   label2: '2. לאן הקצה זז?',
   slider: 'המספר ⁦a⁩',
@@ -48,7 +48,7 @@ export const rayOf = (it, a) => ({ ends: [{ v: edgeOf(it, a), full: isFull(it) }
 export const windowOf = (it) => (it.p === 1 ? { min: it.n - REACH, max: it.n + REACH } : { min: Math.floor((it.n - MAX) / 2) - 2, max: Math.ceil((it.n + MAX) / 2) + 2 });
 
 /* step 1 */
-export const ask1 = (it) => `הפתרון של [[${given(it)}]] הוא קרן. איזה [[a]] מביא את הקצה שלה אל [[${it.e}]]? חשבו, ואז הזיזו`;
+export const ask1 = (it) => `את הפתרון של [[${given(it)}]] מסמנים על הציר. איזה [[a]] מביא את הקצה של הקו הצבוע אל [[${it.e}]]? חשבו, ואז הזיזו`;
 export const sliderOf = (it) => [{ label: TEXT.slider, min: -MAX, max: MAX, start: it.start }];
 export const line = (it, a) => ({ a: px(it.p), hot: sgn(a), b: `${it.op} ${it.n}` });
 export const check1 = (it, a) => (a === it.a ? { ok: true } : { msg: `עם [[a = ${num(a)}]] הקצה הוא [[${num(edgeOf(it, a))}]], ולא [[${it.e}]]` });
@@ -61,7 +61,7 @@ export function pic(it, { v, tested, over }) {
 export const spec = (it) => ({ sliders: sliderOf(it), line: (a) => line(it, a), check: (a) => check1(it, a), answer: it.a, solved: solved1(it), pic: (view) => pic(it, view) });
 
 /* step 2: side × how far; the two distances are the change of a and half of it */
-export const ask2 = (it) => `אם [[a]] ${it.d > 0 ? 'יגדל' : 'יקטן'} עכשיו ב-[[${Math.abs(it.d)}]], לאן יזוז הקצה של הקרן?`;
+export const ask2 = (it) => `אם [[a]] ${it.d > 0 ? 'יגדל' : 'יקטן'} עכשיו ב-[[${Math.abs(it.d)}]], לאן יזוז הקצה?`;
 const text = (left, by) => `${left ? 'שמאלה' : 'ימינה'} ב-[[${by}]]`;
 export const opts2 = (it) => [true, false].flatMap((left) => [Math.abs(it.d) / 2, Math.abs(it.d)].map((by) => ({ key: `${left ? 'L' : 'R'}${by}`, text: text(left, by) })));
 export const right2 = (it) => `${it.d > 0 ? 'L' : 'R'}${Math.abs(it.d) / it.p}`;

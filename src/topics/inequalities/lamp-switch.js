@@ -52,7 +52,7 @@ export function pic(it, { v, lo, hi }, known, over) {
 }
 
 /* step 1 */
-export const ask1 = 'הנורה מתחלפת בין שני מספרים שלמים. מה ה-[[x]] המדויק של הגבול?';
+export const ask1 = 'הנורה מתחלפת בין שני מספרים שלמים. המקום המדויק הוא הגבול: מה ה-[[x]] שלו?';
 export const rows1 = [{ name: 'x =' }];
 /** 7/5 is the same answer as 1.4 */
 export function asNumber(s) {

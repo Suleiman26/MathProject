@@ -1,5 +1,5 @@
 'use client';
-/* "הקרן שנוסעת" (qtypes ineq-2-2-e): a chip of tab "תרגול נוסף" in chapter "2. ציר מספרים" (list ./more.jsx).
+/* "הקצה שנוסע" (qtypes ineq-2-2-e): a chip of tab "תרגול נוסף" in chapter "2. ציר מספרים" (list ./more.jsx).
    Frame: IQRun (./iq-ui.jsx); step 1: the shared slider step (src/components/slide, onceStep). RayPic is drawn with the parts of the
    shared number line (src/components/line/MarkLine.jsx: Axis, Parts, Ring), so a ray looks the same in the whole topic: the dashed
    orange circle = the place the edge must reach. Logic: ./moving-ray.js. Styles: qt-line.css + src/styles/qt-ineq-2-2-e.css (q22e-). */
@@ -20,7 +20,7 @@ export function RayPic({ p }) {
   const { c, e, was, ray, ok, a } = p, s = scaleOf(c, X0, X1), x = s.toX(e), shown = was ? was.a : a;
   return (
     <figure className="qln-box q22e">
-      <svg className="qln-svg" viewBox="0 0 288 86" role="img" aria-label={`ציר מספרים, והמקום המבוקש לקצה: ${e}${ray ? `. קרן שהקצה שלה ${ray.ends[0].v}` : was ? `. הקרן שבדקתם, הקצה שלה ${was.ray.ends[0].v}` : ''}`}>
+      <svg className="qln-svg" viewBox="0 0 288 86" role="img" aria-label={`ציר מספרים, והמקום המבוקש לקצה: ${e}${ray ? `. הקצה של הקו הצבוע: ${ray.ends[0].v}` : was ? `. הקצה של הקו הצבוע שבדקתם: ${was.ray.ends[0].v}` : ''}`}>
         <Axis c={c} s={s} y={AX} x0={X0} x1={X1} hot={[e]} />
         <line className="q22e-drop" x1={x} y1={Y + 14} x2={x} y2={AX - 5} />
         {was && <Ray ray={was.ray} s={s} cls="q22e-was" />}
