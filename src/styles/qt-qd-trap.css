@@ -2,7 +2,7 @@
    and qt-qd-measures.css. */
 @layer page {
   /* a title that takes two lines beside the count: its row is that high from the start, so nothing moves when an exercise is solved */
-  @media (max-width: 479.98px) { html[data-page="quadrilaterals"] #root .qdt-long .srn-top { min-height: 50px; } }
+  @media (max-width: 479.98px) { html[data-page="quadrilaterals"] #root .qdk.qdt-long .srn-top { min-height: 52px; } }
 
   /* a fraction in a formula: numerator over denominator (the kit has no style for it) */
   html[data-page="quadrilaterals"] #root .qdk .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .92em; line-height: 1.25; margin: 0 .14em; }

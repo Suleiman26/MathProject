@@ -43,7 +43,7 @@ for (const [m, n, d] of TRIPLES) {
   if (m > n) NUMS.push({ shape: 're', m, n, d });
   for (let k = 1; k < m; k++) if (m - k >= 2 && m - k >= 0.28 * (m + k) && n <= 0.75 * (m + k) && n >= 0.38 * (m + k) && k >= 0.2 * m) NUMS.push({ shape: 'tr', m, n, d, a: m - k, b: m + k });
 }
-export const H = 200;
+export const H = 168;
 const wide = (s) => ({ AC: { expr: String(s) } });
 export function bigFig(x) {
   if (x.shape === 're') return settle([() => withSides(withAngles(para({ A: 90, ab: x.n, bc: x.m }, { ...DIAG, marks: 'none' }), { A: { right: true }, B: { right: true }, C: { right: true }, D: { right: true } }), { BC: x.m, AB: x.n, ...wide(x.d) })], H);
@@ -67,21 +67,21 @@ export function makeCard(r, kind, key) {
     if (q.wrong.length) { const w = list.find((k) => q.wrong.includes(k)); return `${SHAPES[w].of} האלכסונים ${no ? 'כן ניצבים זה לזה, והנוסחה מתאימה' : 'לא ניצבים זה לזה, והנוסחה לא מתאימה'}`; }
     return q.missed === 1 ? `חסר עוד מרובע שהאלכסונים שלו ${mean}` : `חסרים עוד מרובעים שהאלכסונים שלהם ${mean}`;
   };
-  c.why = 'הנוסחה מתאימה כשהאלכסונים ניצבים זה לזה. עכשיו הזווית הישרה מסומנת בציורים';
+  c.why = 'הנוסחה מתאימה כשהאלכסונים ניצבים זה לזה, כמו שמסומן עכשיו בציורים';
   c.intro = rect ? `במלבן הצלעות הן ${cm(m)} ו-${cm(n)}, וכל אלכסון הוא ${cm(d)}. מה השטח שלו, ומה יוצא לפי הנוסחה?`
     : `בטרפז שווה-שוקיים הבסיסים הם ${cm(x.a)} ו-${cm(x.b)}, הגובה ${cm(n)} וכל אלכסון ${cm(d)}. מה השטח שלו, ומה יוצא לפי הנוסחה?`;
   c.figLabel = rect ? `מלבן, הצלעות ${m} ו-${n}, האלכסון ${d}` : `טרפז שווה-שוקיים, הבסיסים ${x.a} ו-${x.b}, הגובה ${n}, האלכסון ${d}`;
   c.check2 = checkNums(c, 2, {
-    answers: [S, F], names: [{ t: 'שטח', m: true }, 'תוצאה לפי הנוסחה'],
+    answers: [S, F], names: [{ t: 'שטח', m: true }, 'תוצאה בנוסחה'],
     msg: (i, v) => {
       if (i) {
         if (near(v, d * d)) return 'חסרה החלוקה ב-[[2]]';
         if (near(v, S / 2) || near(v, S)) return 'בנוסחה כופלים את האלכסונים, לא את הצלעות';
         if (near(v, d) || near(v, 2 * d)) return 'כופלים את שני האלכסונים זה בזה, ואחר כך מחלקים ב-[[2]]';
-        return 'שני האלכסונים שווים: כופלים אלכסון באלכסון, ומחלקים ב-[[2]]';
+        return 'כופלים אלכסון באלכסון, ומחלקים ב-[[2]]';
       }
       if (rect) return near(v, S / 2) ? 'במלבן כופלים אורך ברוחב, בלי לחלק ב-[[2]]' : near(v, 2 * (m + n)) ? 'זה ההיקף. מחפשים את השטח' : 'השטח של מלבן הוא אורך כפול רוחב';
-      return near(v, 2 * S) ? 'חסרה החלוקה ב-[[2]]' : 'שטח הטרפז: מחברים את שני הבסיסים, מחלקים ב-[[2]] וכופלים בגובה';
+      return near(v, 2 * S) ? 'חסרה החלוקה ב-[[2]]' : 'שטח הטרפז הוא חצי מסכום הבסיסים, כפול הגובה';
     },
   });
   c.done2 = `השטח הוא [[${S}]], אבל הנוסחה נותנת [[${F}]], ולכן היא לא מתאימה כאן`;
