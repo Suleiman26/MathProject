@@ -31,11 +31,12 @@ const TRAY = TILES.map((n) => ({ id: `t${n}`, math: String(n), say: String(n), t
 /* step 1. state: { out: [split off, in order], rest: what is left to split } */
 export const splitRules = {
   start: (it) => ({ out: [], rest: it.n }),
-  view: (s, it) => ({
-    lead: s.out.length ? `${it.n} =` : '',
-    line: joined([...s.out.map((n, i) => ({ id: `o${i}`, math: String(n), look: 'out' })), { id: isTile(s.rest) ? 'last' : 'rest', math: String(s.rest), look: isTile(s.rest) ? 'out' : 'live' }]),
-    tray: TRAY,
-  }),
+  view(s, it) {
+    const last = isTile(s.rest); // over: the factors stand small to big, as step 2 starts
+    const ps = last ? splitRules.fin(s).map((n, i) => ({ id: `e${i}`, math: String(n), look: 'out' }))
+      : [...s.out.map((n, i) => ({ id: `o${i}`, math: String(n), look: 'out' })), { id: 'rest', math: String(s.rest), look: 'live' }];
+    return { lead: s.out.length ? `${it.n} =` : '', line: joined(ps), tray: TRAY };
+  },
   move(s, [id]) {
     const n = Number(id.slice(1));
     return s.rest % n ? { err: `${N(n)} לא מחלק את ${N(s.rest)} בלי שארית` } : { state: { out: [...s.out, n], rest: s.rest / n } };
@@ -64,13 +65,12 @@ export const pairRules = {
 
 export const TEXT = {
   title: 'זוגות יוצאים מהשורש',
-  tray: 'המספרים',
   step1: (it) => ({
-    label: 'מפרקים למכפלה', ask: `פרקו את ${N(it.n)} למכפלה: לחצו על מספר שמחלק את המספר המסומן, עד שאי אפשר לפרק עוד.`,
+    label: 'מפרקים למכפלה', ask: `פרקו את ${N(it.n)} למכפלה. בכל פעם לחצו על מספר שמחלק את המספר המסומן.`,
     show: 'הצגת התשובה', tray: 'המספרים',
   }),
   step2: {
-    label: 'מוציאים זוגות מהשורש', ask: 'לחצו על שני מספרים שווים: כל זוג יוצא מהשורש כמספר אחד. כשאין עוד זוגות, לחצו על הכפתור.',
+    label: 'מוציאים זוגות מהשורש', ask: 'לחצו על שני מספרים שווים. לא נשאר זוג? לחצו על הכפתור.',
     finish: 'אין עוד זוגות', show: 'הצגת התשובה',
   },
   label3: 'כותבים את התוצאה',
