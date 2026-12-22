@@ -1,0 +1,12 @@
+/* "קשת במידה מדויקת" (qtypes cir-5-1-d, src/topics/circle/types/ArcExact.jsx). Prefix q51d-. The circle itself: qt-circ-fig.css. */
+@layer page {
+  html[data-page="circle"] .q51d-arc { fill: none; stroke: #ea580c; stroke-width: 6; stroke-linecap: butt; }
+  html[data-page="circle"] .q51d-arc.is-right { stroke: var(--ok-600); }
+  html[data-page="circle"] .qcl-svg text.q51d-r { font-size: 13px; fill: #dc2626; text-anchor: end; }
+  html[data-page="circle"] .q51d-was { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 4; }
+  html[data-page="circle"] .qcl-svg text.q51d-was-t { font-size: 13px; fill: var(--ink-2); }
+  html[data-page="circle"] #root .q51d-two { max-width: 320px; margin: 6px auto 0; }
+  html[data-page="circle"] .q51d-two .q51d-thin { stroke-width: 1.8; }
+  html[data-page="circle"] .q51d-two .q51d-arc { stroke-width: 5; }
+  html[data-page="circle"] .qcl-svg text.q51d-cap { font-size: 13px; fill: var(--ink); }
+}
