@@ -1,0 +1,27 @@
+/* The triangles "תרגול נוסף" types (qtypes tri-*; src/topics/triangles/types/). Prefix tm-. The frame is qt-st-run.css, the
+   drawings and steps qt-geo-kit.css; here only what these types add. */
+@layer page {
+  html[data-page="triangles"] #root .tm-story { margin-bottom: 8px; }
+  html[data-page="triangles"] #root .tm .srn-card > .gk-stage { margin-bottom: 12px; }
+  html[data-page="triangles"] #root .tm .gk-eqpick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-page="triangles"] #root .tm .gk-eq { padding-inline: 4px; white-space: nowrap; font-size: 1.02rem; }
+  html[data-page="triangles"] #root .tm .gk-eq:disabled:not(.is-ok) { display: none; }
+  html[data-page="triangles"] #root .tm .gk-eq.is-ok { grid-column: 1 / -1; }
+  html[data-page="triangles"] #root .tm .stn-row { grid-template-columns: auto 100px auto; }
+  html[data-page="triangles"] #root .tm .stn-name { white-space: nowrap; }
+  /* ↑ tri-3-5-b: short equations, two in a row, and only the right one stays over the tool, so the drawing stays in sight */
+  /* the count beside the title on one line at 320 too, so nothing moves when an exercise is solved */
+  @media (max-width: 359.98px) { html[data-page="triangles"] #root .tm .srn-top { flex-wrap: nowrap; align-items: center; } html[data-page="triangles"] #root .tm .srn-tag { font-size: .98rem; line-height: 1.3; } html[data-page="triangles"] #root .tm .srn-count { flex: none; padding-inline: 7px; font-size: .74rem; } }
+  /* the claim (tri-1-1-c) */
+  html[data-page="triangles"] #root .tm-claim { margin: 0 0 14px; padding: 14px 16px 16px; border-radius: 16px; background: var(--a-50); text-align: center; }
+  html[data-page="triangles"] #root .tm-claim-tag { display: inline-block; margin-bottom: 4px; color: var(--a-800); font-size: .85rem; font-weight: 700; }
+  html[data-page="triangles"] #root .tm-claim p { margin: 0; color: var(--ink); font-size: 1.18rem; font-weight: 700; line-height: 1.65; text-wrap: balance; }
+  html[data-page="triangles"] #root .tm-anf .srn-opts.is-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 520px; }
+  html[data-page="triangles"] #root .tm-anf .srn-opts.is-wide .srn-opt { padding-inline: 4px; text-align: center; font-weight: 700; }
+  html[data-page="triangles"] #root .tm-two { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+  html[data-page="triangles"] #root .tm-tri { margin: 0; min-width: 0; }
+  html[data-page="triangles"] #root .tm-cap { width: fit-content; margin: 0 auto 6px; padding: 3px 12px; border-radius: 999px; font-size: .9rem; font-weight: 700; }
+  html[data-page="triangles"] #root .tm-cap.is-yes { background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="triangles"] #root .tm-cap.is-no { background: var(--surface-2, #f7f6f3); color: var(--ink-2); }
+  @media (min-width: 720px) { html[data-page="triangles"] #root .tm-two { grid-template-columns: 1fr 1fr; } }
+}
