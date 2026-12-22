@@ -142,8 +142,14 @@ const at = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
 export function extended(fig, side, { out, len = 0.5 } = {}) {
   const [p, q] = side, order = fig.polys[0].pts, i = order.indexOf(q), k = order.length, end = `_${side}`;
   const other = [order[(i + 1) % k], order[(i + k - 1) % k]].find((n) => n !== p);
+  // the end has no letter, so the room kept for one there would push the figure off the middle: the same room on the other side
+  const E = at(fig.points[p], fig.points[q], 1 + len), all = Object.values(fig.points);
+  const far = [0, 1].map((c) => {
+    const l = all.map((x) => x[c]), lo = Math.min(...l), hi = Math.max(...l), add = (c ? 0.1 : 0.06) * (Math.max(hi, E[c]) - Math.min(lo, E[c]));
+    return E[c] < lo - 1e-9 ? hi + add : E[c] > hi + 1e-9 ? lo - add : (lo + hi) / 2;
+  });
   return {
-    ...fig, points: { ...fig.points, [end]: at(fig.points[p], fig.points[q], 1 + len) }, hide: [...fig.hide, end],
+    ...fig, frame: [...(fig.frame || []), far], points: { ...fig.points, [end]: E }, hide: [...fig.hide, end],
     segs: [...fig.segs, { a: q, b: end, kind: 'ext' }],
     angles: out == null ? fig.angles : [...fig.angles, { v: q, a: end, b: other, id: angId(`out:${side}`), ...spec(out) }],
   };
