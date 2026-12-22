@@ -1,0 +1,7 @@
+/* What the equation sorting types add to the shared step (src/styles/qt-sort.css): qs-3-1-e, ea-4-2-e, ea-6-5-f, ea-7-3-e.
+   Prefix qse-; everything sits under .qse (the class of their StepRun), so no other sorting type changes. */
+@layer page {
+  @media (min-width: 560px) {
+    .qse-three .qso .is-stack .gk-bn-bins { grid-template-columns: repeat(3, minmax(0, 1fr)); }   /* three boxes: one row, no odd box alone */
+  }
+}
