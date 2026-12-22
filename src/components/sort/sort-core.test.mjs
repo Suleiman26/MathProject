@@ -1,7 +1,7 @@
 // node --test src/components/sort/sort-core.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { emptyPlace, rightPlace, placeId, checkBoxes, checkOrder, seqOf, marksOf, boxMessage, orderMessage, tail, leftNote, samePlace, LOCK_FROM } from './sort-core.js';
+import { emptyPlace, rightPlace, placeId, checkBoxes, checkOrder, seqOf, marksOf, boxMessage, orderMessage, tail, leftNote, samePlace, LOCK_FROM, splitBoxes, drawnLen } from './sort-core.js';
 import { binsMove } from '../geo/interact-core.js';
 
 const B = ['a', 'b', 'c'].map((x, i) => ({ id: `k${i}`, math: `y = ${i}x`, box: x })).concat({ id: 'k3', math: 'y = 9', box: 'a' });
@@ -50,4 +50,21 @@ test('a full place swaps (cap 1): from the tray the old card goes back, from a p
   p = binsMove(p, 'k0', 'p2', bins); p = binsMove(p, 'k0', 'p0', bins);
   assert.deepEqual([p.k0, p.k1], ['p0', 'p2']);
   assert.ok(samePlace(O, p, { k0: 'p0', k1: 'p2' }) && !samePlace(O, p, emptyPlace(O)));
+});
+
+test('answers as boxes: splitBoxes, drawnLen', () => {
+  let s = 7; const r = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  for (const n of [5, 6]) {
+    let three = 0, empty = 0;
+    for (let i = 0; i < 4000; i++) {
+      const v = Object.values(splitBoxes(r, ['a', 'b', 'c', 'd'], n));
+      assert.equal(v.length, 4); assert.equal(v.reduce((a, b) => a + b, 0), n);
+      assert.ok(Math.max(...v) <= 3 && v.filter(Boolean).length >= 3);
+      if (Math.max(...v) === 3) three++; if (v.includes(0)) empty++;
+    }
+    assert.ok(Math.abs(three / 4000 - 0.25) < 0.03); assert.ok(empty / 4000 > 0.25 && empty / 4000 < 0.75);
+  }
+  assert.equal(drawnLen('x^2 + 81 = 18x'), 13);
+  assert.equal(drawnLen('x + {6|x} = 5'), 9);
+  assert.equal(drawnLen('{2|x - 3} + {5|2x - 6} = 1'), 18);
 });
