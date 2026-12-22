@@ -16,7 +16,9 @@ export const TRI_MORE = {
   '1. זוויות': [
     { id: 'tri-1-1-c', label: 'תמיד, לפעמים או אף פעם', Comp: lazyType(() => import('./types/Always.jsx')) },
   ],
-  '2. סוגי משולשים': [],
+  '2. סוגי משולשים': [
+    { id: 'tri-2-1-h', label: 'צלעות עם נעלם', Comp: lazyType(() => import('./types/SidesKind.jsx')) },
+  ],
   '4. חפיפה': [],
   'ישר זווית': [
     { id: 'tri-3-1-a', label: 'איפה הזווית הישרה?', Comp: lazyType(() => import('./types/WhereRight.jsx')) },
@@ -37,8 +39,13 @@ export const TRI_MORE = {
     { id: 'tri-2-1-c', label: 'כל האפשרויות', group: 'זווית חסרה', Comp: lazyType(() => import('./types/AllValues.jsx')) },
   ],
   'הגובה לבסיס': [
-    { id: 'tri-3-9-a', label: 'ממלאים את כל הציור', Comp: lazyType(() => import('./types/FillFigure.jsx')) },
-    { id: 'tri-3-7-d', label: 'לחצו על הקטע הנכון', Comp: lazyType(() => import('./types/ThreeSegments.jsx')) },
+    { id: 'tri-3-7-d', group: 'גובה/תיכון/חוצה זווית', label: 'לחצו על הקטע הנכון', Comp: lazyType(() => import('./types/ThreeSegments.jsx')) },
+    { id: 'tri-3-9-a', group: 'זוויות עם הגובה', label: 'ממלאים את כל הציור', Comp: lazyType(() => import('./types/FillFigure.jsx')) },
+    { id: 'tri-3-8-g', group: 'זוויות עם הגובה', label: 'סכום של 90', Comp: lazyType(() => import('./types/SumNinety.jsx')) },
+    { id: 'tri-3-10-i', group: 'אורך הבסיס', label: 'שני חצאים עם נעלם', Comp: lazyType(() => import('./types/HalvesX.jsx')) },
   ],
-  'שווה צלעות': [],
+  'שווה צלעות': [
+    { id: 'tri-3-11-h', label: 'היקף נתון', Comp: lazyType(() => import('./types/SidePerimeter.jsx')) },
+    { id: 'tri-3-11-g', label: 'שווה שוקיים עם 60°', Comp: lazyType(() => import('./types/Sixty.jsx')) },
+  ],
 };
