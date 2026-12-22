@@ -8,7 +8,7 @@ export const TEXT = {
   title: 'דלתון משני משולשים', label1: '1. זווית הראש של כל משולש', label2: '2. זווית הצד השלמה',
   lesson: 'כל זווית צד בדלתון בנויה מאותן שתי זוויות בסיס, אחת מכל משולש. לכן שתי זוויות הצד שוות',
 };
-export const H = 240;
+export const H = 288;
 const five = (a, b) => Array.from({ length: (b - a) / 5 + 1 }, (_, i) => a + 5 * i);
 export const figOf = (a, b) => withAngles(kite({ T: 180 - 2 * a, B: 180 - 2 * b }, { diag: ['RL'] }), {
   T: 180 - 2 * a, B: 180 - 2 * b, TRL: a, TLR: a, BRL: b, BLR: b, R: { wide: true }, L: { wide: true },
@@ -16,8 +16,9 @@ export const figOf = (a, b) => withAngles(kite({ T: 180 - 2 * a, B: 180 - 2 * b 
 let pool = null;
 export const POOL = () => pool || (pool = five(25, 65).flatMap((a) => five(30, 75).filter((b) => a !== 45 && b !== 45 && a !== b && a + b <= 140 && (a + b < 85 || a + b > 95)
   && readable(180 - 2 * a, 180 - 2 * b) && !issues(figOf(a, b), H).length).map((b) => [a, b])));
+/** the first card is [50, 60]: his own example [50, 70] is so narrow that the numbers do not fit in their triangles */
 export function makeCard(r, kind, key) {
-  const his = kind === 'his', [a, b] = his ? [50, 70] : pick(r, POOL()), T = 180 - 2 * a, B = 180 - 2 * b, R = a + b;
+  const his = kind === 'his', [a, b] = his ? [50, 60] : pick(r, POOL()), T = 180 - 2 * a, B = 180 - 2 * b, R = a + b;
   const up = his ? 'R' : kind[0], low = his ? 'L' : kind[1], twin = { R: 'L', L: 'R' }, at = { R: 'TRL', L: 'TLR' }, bt = { R: 'BRL', L: 'BLR' };
   const c = { key, kind, a, b, T, B, R, up, low, fig: figOf(a, b), sig: `${a},${b}${up}${low}` };
   c.text = 'האלכסון [[RL]] מחלק את הדלתון לשני משולשים שווי-שוקיים, ובכל אחד נתונה זווית בסיס אחת. מצאו את זוויות הדלתון';
@@ -49,7 +50,7 @@ export function makeCard(r, kind, key) {
     },
   });
   c.done1 = `[[∢T = ${T}°]] וגם [[∢B = ${B}°]]`;
-  c.done2 = `[[∢R = ${a}° + ${b}°]], וגם [[∢L]] בנויה כך. ארבע הזוויות יחד:`;
+  c.done2 = `[[∢R = ${a}° + ${b}°]], וכך גם [[∢L]]`;
   c.line = sumLine([T, R, B, R]);
   return c;
 }

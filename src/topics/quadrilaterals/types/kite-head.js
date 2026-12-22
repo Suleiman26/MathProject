@@ -7,7 +7,7 @@ export const TEXT = {
   title: 'זווית הראש והזווית שמולה', label1: '1. הזוויות השוות', label2: '2. כמה מעלות בכל אחת?',
   lesson: 'בדלתון שתי זוויות הצד (בין הצלעות הלא-שוות) שוות: מחסרים מ-[[360°]] את שתי האחרות, ומחלקים ל-[[2]]',
 };
-export const H = 240;
+export const H = 288;                                              // 288: the two side angles stand level, beside each other
 const step5 = (a, b) => Array.from({ length: (b - a) / 5 + 1 }, (_, i) => a + 5 * i);
 /** a kite that is easy to read: not a needle, not a flat strip, R and L not squeezed to one end (his own limits) */
 export function readable(T, B) {
@@ -43,7 +43,7 @@ export function makeCard(r, kind, key) {
       return noAngle(v) ? 'בדלתון הזה כל זווית גדולה מ-[[0°]] וקטנה מ-[[180°]]' : 'מחסרים מ-[[360°]] את שתי הזוויות הנתונות, ומה שנשאר מתחלק שווה בשווה בין [[∢R]] ובין [[∢L]]';
     },
   });
-  c.done = `כל אחת משתי זוויות הצד היא [[${x}°]], וארבע הזוויות יחד:`;
+  c.done = `כל אחת משתי זוויות הצד היא [[${x}°]]`;
   c.line = sumLine([T, x, B, x]);
   return c;
 }

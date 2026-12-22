@@ -25,12 +25,13 @@
                                                 B, id a:out:AB. The end is the hidden point _AB
      height(fig, 'A', 'BC', { value, name })    the height from A to the line BC, right-angle mark; its foot is _H (or name: 'E');
                                                 foot outside the side: the side goes on dashed. id s:A_H
-   3 IS IT CLEAN?  issues(fig, h, { shown }) → [] when honest AND every text is free (the equal sides of a parallelogram are known).
+   3 IS IT CLEAN?  issues(fig, h, { shown }) → [] when honest AND every text is free AND no angle's number slid past another line
+     (the equal sides of a parallelogram are known). Run it for every card, at the h of the screen.
      settle(makers, h, { shown }) → the first clean figure of a list of functions (else null). Use it in the generator.
    4 WHAT SHOWS NOW   veil({ ask, wait, hide, found }) lists of names ('B', 'BAC', '|AB' for a side) → GeoFig veil. Lay the figure out once
      with the final values and change only the veil: nothing moves.
    5 CHECKING   checkNums(it, step, { answers, names, msg }) → a NumStep check: reads "40°" too, the same wrong answer again is only
-     a yellow note, no full stop after maths, equal messages once; two different messages: each starts with its box ("… לא נכונה:").
+     a yellow note, no full stop after maths, equal messages once; two different messages: each starts with its box or boxes ("… לא נכונה:").
      names = the box in a note, a feminine word without "ה" ('זווית [[BCA]]', 'צלע'), or { t: 'שטח', m: true } for a masculine
      one; msg(i, v) → the text for a wrong v.
      noAngle(v, 180 | 360) → the message for a number that is no angle at all, or null.
@@ -155,7 +156,22 @@ export function height(fig, from, side, { name = '_H', value, ask } = {}) {
 }
 
 /* ── 3 clean? ── */
-export const issues = (fig, h = 240, { shown, under } = {}) => (fig ? [...honestyIssues(fig, { allow: fig.allow, shown }), ...layout(fig, { H: h, under }).errors] : ['no figure']);
+/* a number of a narrow angle slides away from its corner; past another line it reads as the number of something else */
+const side3 = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+function strays(fig, L) {
+  const lines = [...fig.polys.flatMap((p) => p.pts.map((n, i) => [n, p.pts[(i + 1) % p.pts.length]])), ...fig.segs.map((s) => [s.a, s.b])];
+  return L.texts.flatMap((t) => {
+    const an = fig.angles.find((x) => x.id === t.for);
+    if (!an) return [];
+    const v = L.pts[an.v], c = [t.x, t.y];
+    return lines.some(([a, b]) => a !== an.v && b !== an.v && side3(L.pts[a], L.pts[b], v) * side3(L.pts[a], L.pts[b], c) < 0 && side3(v, c, L.pts[a]) * side3(v, c, L.pts[b]) < 0) ? [`${t.for}: its number is past another line`] : [];
+  });
+}
+export function issues(fig, h = 240, { shown, under } = {}) {
+  if (!fig) return ['no figure'];
+  const L = layout(fig, { H: h, under });
+  return [...honestyIssues(fig, { allow: fig.allow, shown }), ...L.errors, ...strays(fig, L)];
+}
 export function settle(makers, h = 240, opt) {
   for (const m of makers) { const f = m(); if (f && !issues(f, h, opt).length) return f; }
   return null;
@@ -178,7 +194,10 @@ export function checkNums(it, step, { answers, names: list, msg }) {
     const r = checkBoxes(answers, vals.map((x) => String(x ?? '').replace('°', '')), msg, names);
     if (!r.ok) return noStop(r);
     const bad = r.ok.map((x, i) => (x ? -1 : i)).filter((i) => i >= 0), diff = [...new Set(r.msgs)];
-    return { ok: r.ok, msgs: diff.length < 2 ? diff : r.msgs.map((t, k) => `ה${names[bad[k]]} ${list[bad[k]].m ? 'לא נכון' : 'לא נכונה'}: ${t}`) };
+    return { ok: r.ok, msgs: diff.length < 2 ? diff : diff.map((t) => {
+      const of = bad.filter((_, k) => r.msgs[k] === t), many = of.length > 1, m = of.some((i) => list[i].m);
+      return `${of.map((i) => `ה${names[i]}`).join(' ו')} לא ${many ? (m ? 'נכונים' : 'נכונות') : m ? 'נכון' : 'נכונה'}: ${t}`;
+    }) };
   };
   return (vals) => onceCheck(it, step, vals, one);
 }

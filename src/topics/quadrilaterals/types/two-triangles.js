@@ -54,7 +54,7 @@ export function makeCard(r, kind, key) {
   c.check1 = checkNums(c, 1, { answers: [BCA, D], names: ['זווית [[BCA]]', 'זווית [[D]]'], msg: msg1 });
   c.check2 = checkNums(c, 2, { answers: [A, C], names: ['זווית [[A]]', 'זווית [[C]]'], msg: msg2 });
   c.done1 = `[[∢BCA = ${BCA}°]] וגם [[∢D = ${D}°]]`;
-  c.done2 = `[[∢A = ${A}°]] וגם [[∢C = ${C}°]], וארבע הזוויות יחד:`;
+  c.done2 = `[[∢A = ${A}°]] וגם [[∢C = ${C}°]]`;
   c.line = sumLine([A, B, C, D]);
   return c;
 }

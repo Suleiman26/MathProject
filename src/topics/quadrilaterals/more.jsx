@@ -9,6 +9,7 @@
                                           (key = its poster name; groups e.g. "זוויות המעוין" / "מידות המעוין")
      'טרפז'                              → a 4th button after כללי / שווה שוקיים / ישר זווית (Ch5Trapezoid;
                                           groups "זוויות בטרפז" / "מידות הטרפז") */
+import '@/styles/qt-qd-host.css';
 import { lazyType } from '@/components/geo/GeoHost';
 
 export const QD_MORE = {

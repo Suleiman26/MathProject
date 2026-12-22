@@ -24,7 +24,7 @@ test('messages', () => {
     const { out, inner } = c;
     textOk(c.text, c.done1, TEXT.lesson);
     wrongTexts(c.check1, [inner], [out, 360 - out, 90, 0, 180, 33, 200], [out]);
-    for (const [i, , t] of wrongTexts(c.check2, c.rest.map((n) => c.ang[n]), [out, inner, 90, 0, 200, 33], [out, inner])) if (/ל-\[\[∢/.test(t)) assert.equal(/נגדית/.test(t), c.rest[i] === c.opp);
+    for (const [i, , t] of wrongTexts(c.check2, c.rest.map((n) => c.ang[n]), [out, inner, 90, 0, 200, 33], [out, inner])) if (/\[\[∢/.test(t)) assert.equal(/נגדית/.test(t), c.rest[i] === c.opp);
   }
 });
 test('the deck: four places equally often, 72 cards', () => {

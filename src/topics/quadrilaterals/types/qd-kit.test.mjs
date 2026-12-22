@@ -75,6 +75,10 @@ test('withAngles, withSides, veil, sideId, settle', () => {
   assert.ok(settle([() => trap({ A: 90, C: 70 }), () => trap({ A: 105, C: 50 })], 200));
   assert.deepEqual(issues(null), ['no figure']);
 });
+test('issues: a number that slid past another line is found', () => {
+  const f = (a, b) => withAngles(kite({ T: 180 - 2 * a, B: 180 - 2 * b }, { diag: ['RL'] }), { T: 180 - 2 * a, B: 180 - 2 * b, TRL: a, TLR: a, BRL: b, BLR: b });
+  assert.ok(issues(f(50, 70), 240).some((t) => /past another line/.test(t))); assert.deepEqual(issues(f(50, 60), 288), []);
+});
 test('checkNums: °, the same wrong again, equal messages once, two boxes named; deck; sumLine', () => {
   const it = {}, c = checkNums(it, 's', { answers: [40, 110], names: ['זווית [[BCA]]', 'זווית [[D]]'], msg: (i, v) => (v > 100 ? 'גדול מדי' : `לא [[${v}]]`) });
   assert.deepEqual(c(['40°', '110']).ok, [true, true]); assert.equal(c(['', '']).empty, true);
@@ -82,6 +86,8 @@ test('checkNums: °, the same wrong again, equal messages once, two boxes named;
   assert.deepEqual(c(['1', '1']).msgs, ['לא [[1]]']);
   assert.match(c(['1', '1']).note, /כבר בדקתם/);
   assert.deepEqual(c(['1', '200']).msgs, ['הזווית [[BCA]] לא נכונה: לא [[1]]', 'הזווית [[D]] לא נכונה: גדול מדי']);
+  const c3 = checkNums({}, 's', { answers: [1, 2, 3], names: ['זווית [[A]]', 'זווית [[C]]', { t: 'שטח', m: true }], msg: (i) => (i < 2 ? 'אותו דבר' : 'אחר') });
+  assert.deepEqual(c3(['9', '9', '9']).msgs, ['הזווית [[A]] והזווית [[C]] לא נכונות: אותו דבר', 'השטח לא נכון: אחר']);
   assert.equal(noAngle(40), null); assert.ok(noAngle(180)); assert.equal(noAngle(200, 360), null);
   assert.equal(sumLine([70, 100, 80, 110]), '70 + 100 + 80 + 110 = 360');
   const d = deck(seeded(3), { first: 'his', kinds: ['a', 'b'], prefix: 'x', make: (r, kind, key) => ({ kind, key, sig: kind + ri(r, 1, 9) }) });

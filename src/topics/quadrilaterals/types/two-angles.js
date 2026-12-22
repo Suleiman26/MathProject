@@ -42,7 +42,7 @@ export function makeCard(r, kind, key) {
       return noAngle(v) ? 'בטרפז כל זווית גדולה מ-[[0°]] וקטנה מ-[[180°]]' : `[[∢${m}]] ו-[[∢${near}]] נמצאות ליד אותה שוק: יחד הן [[180°]]`;
     },
   });
-  c.done = `[[∢${miss[0]} = ${ang[miss[0]]}°]] וגם [[∢${miss[1]} = ${ang[miss[1]]}°]], וארבע הזוויות יחד:`;
+  c.done = `[[∢${miss[0]} = ${ang[miss[0]]}°]] וגם [[∢${miss[1]} = ${ang[miss[1]]}°]]`;
   c.line = sumLine(QUAD.map((n) => ang[n]));
   return c;
 }

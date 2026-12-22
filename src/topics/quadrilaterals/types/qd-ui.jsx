@@ -1,12 +1,13 @@
 'use client';
 /* Screen parts of the quadrilaterals "תרגול נוסף" types (qtypes qd-*). OWNER: batch Q1; READ-ONLY for later batches.
    Logic and figures: ./qd-kit.js. Styles: src/styles/qt-qd-kit.css (prefix qdk-).
-     QdRun     the shared StepRun frame: <QdRun makeDeck={makeDeck} view={view} cls="…" />
+     QdRun     the shared StepRun frame: <QdRun makeDeck={makeDeck} view={view} cls="…" />. cls="qdk-3" = three short options in one row.
      Head      the exercise text over its drawing: <Head text fig h veil states label under />. h 200 or 240, the same for every card.
      box(n, u) a number row whose name is maths: box('∢BCA', '°') → "∢BCA = [ ] °" (phones: the boxes of a step stand side by side,
                each under its name, so the drawing and the boxes share one screen). Several names: box('∢R = ∢L', '°').
                A Hebrew name needs nothing: { name: 'היקף', unit: 'ס"מ' }.
-     Done      the line of a finished step; line = a long maths line, alone and left to right (25 characters fit at 320). */
+     Done      the line of a finished step; line = the closing maths line, alone and left to right (25 characters fit at 320),
+               under its caption cap (default: the four angles together). */
 import React from 'react';
 import '@/styles/qt-qd-kit.css';
 import StepRun from '../../statistics/more-run';
@@ -30,9 +31,10 @@ export function box(name, unit) {
   el.toString = () => name.replace(/∢/g, 'זווית ').replace(/=/g, 'וגם');
   return { name: el, unit };
 }
-export const Done = ({ text, line }) => (
+export const Done = ({ text, line, cap = 'סכום ארבע הזוויות' }) => (
   <>
     {text && <p className="srn-solved-ln"><Glued text={text} /></p>}
+    {line && <p className="qdk-cap">{cap}</p>}
     {line && <p className="qdk-line" dir="ltr"><M s={line} /></p>}
   </>
 );
