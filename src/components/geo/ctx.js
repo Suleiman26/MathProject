@@ -7,7 +7,11 @@
 
    Rules: at most TWO parts; only what the story names; never tappable, never a state, never a number; on the OUTER side of the
    figure (inside: only tile, frame, tufts, path). Every part is an obstacle of the text placer. Under a story there is no body
-   fill. A figure with a part on it is drawn at h = 240 or 288 (never 200). Do not draw dashed extensions too.
+   fill. Do not draw dashed extensions too.
+   Height and place: const { fig, h } = fit(figure, under) picks 200 / 240 / 288 and centres the picture with its context.
+   Lengths of DIAGONALS (kite, rhombus, screen, park): never as a plain side text, it lands on the crossing or by a side. Use
+   diagText(fig, ['A', 'C'], '90', { at: [0.6, 0.95] }): the number stands by its own diagonal, away from the crossing and the sides;
+   test it with diagIssues(layout). If it cannot stand clear, the length goes into the text under the drawing.
    A part = f(names, options); names are points of the figure:
      wall([foot, top], { window, floor })   bricks behind an upright side, a little over its top.
                                              window: true = a window whose sill is the top point; the wall runs on around it, so
@@ -30,6 +34,7 @@
      mark(sample, word)                     draws nothing: a legend chip for a line of the figure itself ('line', 'helper')
    Every part takes { word }: with it the legend row gets a chip { sample, word }. */
 import { add, sub, mul, dot, unit, dist, distPointSeg } from '../../topics/new/chapters/geometry/geo.js';
+import { layout, STAGE_H } from './geo-core.js';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 const P = (p) => `${r1(p[0])} ${r1(p[1])}`;
@@ -39,8 +44,8 @@ const edges = (pts, closed = true) => pts.slice(0, closed ? undefined : -1).map(
 const cross = (p, q) => p[0] * q[1] - p[1] * q[0];
 const inside = (p, pts) => { let c = false; pts.forEach((a, i) => { const b = pts[(i + 1) % pts.length]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) c = !c; }); return c; };
 
-const GROUND = 20, TICK = 6, TICK_STEP = 8, WALL = 15, WALL_WIN = 28, BRICK = 10, RAIL = 8, RUNG = 16;
-export const WINDOW = [15, 19];
+const GROUND = 20, TICK = 6, TICK_STEP = 8, WALL = 15, WALL_WIN = 32, BRICK = 10, RAIL = 8, RUNG = 16;
+export const WINDOW = [19, 22];
 
 /* the middle of the figure, to know which side of a line is outside */
 const middle = (L) => { const c = L.polys.length ? L.polys.flatMap((g) => g.pts) : Object.values(L.pts); return mul(c.reduce(add, [0, 0]), 1 / c.length); };
@@ -51,10 +56,12 @@ function sideOf(L, [na, nb]) {
   if (dot(n, sub(middle(L), a)) > 0) n = mul(n, -1);
   return { a, b, d, n, len: dist(a, b) };
 }
-/* a ground line from p along d with its ticks below */
-function floorBits(id, p, d, len) {
+/* a ground line from p along d with its ticks below; it stops at the edge of the view */
+function floorBits(L, id, p, d, want) {
+  const len = Math.max(0, Math.min(want, (d[0] > 0 ? L.W - 3 - p[0] : p[0] - 3) / Math.max(Math.abs(d[0]), 1e-6)));
   const down = [0, 1], q = add(p, mul(d, len));
   let t = '';
+  if (len < 5) return [];
   for (let s = 4; s <= len - 1; s += TICK_STEP) { const o = add(p, mul(d, s)); t += line(o, add(o, [-TICK * 0.7, TICK * 0.7])); }
   const lo = mul(down, TICK * 0.7);
   return [
@@ -81,23 +88,23 @@ export const wall = (s, opt = {}) => part('wall', opt, (L) => {
   const w = win ? WALL_WIN : WALL, over = win ? H + 10 : 12, end = add(b, mul(d, over)), box = [a, end, add(end, mul(n, w)), add(a, mul(n, w))];
   const k0 = (w - WINDOW[0]) / 2, k1 = k0 + WINDOW[0];
   const out = [{ id: 'wall-b', d: poly(box), cls: 'gcx-solid', segs: [] },
-    { id: 'wall', d: bricks(a, d, n, len + over, w, win ? [len, len + H, k0, k1] : null), cls: 'gcx-brick', segs: [...edges(box), [add(a, mul(n, w / 2)), add(end, mul(n, w / 2))]] },
+    { id: 'wall', d: bricks(a, d, n, len + over, w, win ? [len, len + H, k0 - 1, k1 + 1] : null), cls: 'gcx-brick', segs: [...edges(box), [add(a, mul(n, w / 2)), add(end, mul(n, w / 2))]] },
     { id: 'wall-e', d: line(b, end, box[2], box[3], a), cls: 'gcx-firm', segs: [] }];
   if (win) {                                               // the sill stands at the exact height, and reaches the ladder
     const at = (t, k) => add(add(b, mul(d, t)), mul(n, k));
     out.push({ id: 'win', d: poly([at(0, k0), at(H, k0), at(H, k1), at(0, k1)]), cls: 'gcx-win', segs: [] });
-    out.push({ id: 'win-x', d: line(at(0, w / 2), at(H, w / 2)) + line(at(H * 0.5, k0), at(H * 0.5, k1)), cls: 'gcx-soft', segs: [] });
+    out.push({ id: 'win-x', d: line(at(0, w / 2), at(H, w / 2)) + line(at(H * 0.55, k0), at(H * 0.55, k1)), cls: 'gcx-soft', segs: [] });
     out.push({ id: 'sill', d: line(b, at(0, w)), cls: 'gcx-sill', segs: [] });
   }
-  if (opt.floor) { const f = L.pts[opt.floor.from], dir = [Math.sign(f[0] - a[0]) || 1, 0]; out.push(...floorBits('floor', f, dir, opt.floor.len || GROUND)); }
+  if (opt.floor) { const f = L.pts[opt.floor.from], dir = [Math.sign(f[0] - a[0]) || 1, 0]; out.push(...floorBits(L, 'floor', f, dir, opt.floor.len || GROUND)); }
   return out;
 });
 
 export const ground = (s, opt = {}) => part('ground', opt, (L) => {
   const { a, b, d } = sideOf(L, s), ends = opt.ends || s;
   return [
-    ...(ends.includes(s[0]) ? floorBits('gr-a', a, mul(d, -1), GROUND) : []),
-    ...(ends.includes(s[1]) ? floorBits('gr-b', b, d, GROUND) : []),
+    ...(ends.includes(s[0]) ? floorBits(L, 'gr-a', a, mul(d, -1), GROUND) : []),
+    ...(ends.includes(s[1]) ? floorBits(L, 'gr-b', b, d, GROUND) : []),
   ];
 });
 
@@ -177,14 +184,11 @@ export const frame = (names, opt = {}) => part('frame', opt, (L) => {
 
 export const kiteTail = (name, opt = {}) => part('tail', opt, (L) => {
   const o = L.pts[name], k = opt.flip ? -1 : 1, at = (x, y) => [o[0] + k * x, o[1] + y];
-  const B = [[at(0, 0), at(12, 6), at(8, 13), at(4, 18)], [at(4, 18), at(-1, 24), at(6, 33), at(18, 32)]];   // two smooth waves
-  const on = ([p, q, r, s], t) => { const u = 1 - t; return { p: add(add(mul(p, u * u * u), mul(q, 3 * u * u * t)), add(mul(r, 3 * u * t * t), mul(s, t * t * t))), d: unit(add(add(mul(sub(q, p), u * u), mul(sub(r, q), 2 * u * t)), mul(sub(s, r), t * t))) }; };
-  const bow = (g) => { const n = [-g.d[1], g.d[0]], c = (u, v) => add(g.p, add(mul(n, u), mul(g.d, v))); return line(g.p, c(6.5, -3.2), c(6.5, 3.2)) + 'Z' + line(g.p, c(-6.5, -3.2), c(-6.5, 3.2)) + 'Z'; };
-  const b1 = on(B[0], 0.68), b2 = on(B[1], 0.45), steps = [0, 0.33, 0.66, 1], ln = (c) => steps.slice(1).map((t, i) => [on(c, steps[i] || 1e-6).p, on(c, t).p]);
-  const wide = (g) => { const n = mul([-g.d[1], g.d[0]], 6.5); return [add(g.p, n), sub(g.p, n)]; };
+  // one smooth wave, straight down at the kite; the bows sit where it swings (level, so they stay clean at 1:1)
+  const pts = [at(0, 0), at(5, 11), at(1, 22), at(8, 34)], bow = ([x, y]) => `M${P([x, y])}l-5.5 -3v6zM${P([x, y])}l5.5 -3v6z`;
   return [
-    { id: 'tail', d: B.map(([p, q, r, s]) => `M${P(p)}C${P(q)} ${P(r)} ${P(s)}`).join(''), cls: 'gcx-line', segs: [...ln(B[0]), ...ln(B[1])] },
-    { id: 'bows', d: bow(b1) + bow(b2), cls: 'gcx-bow', segs: [wide(b1), wide(b2)] },
+    { id: 'tail', d: `M${P(pts[0])}C${P(at(0, 5))} ${P(at(5, 6))} ${P(pts[1])}S${P(at(0, 16))} ${P(pts[2])}S${P(at(4, 33))} ${P(pts[3])}`, cls: 'gcx-line', segs: edges(pts, false) },
+    { id: 'bows', d: bow(pts[1]) + bow(pts[2]), cls: 'gcx-bow', segs: [pts[1], pts[2]].map((p) => [[p[0] - 6, p[1]], [p[0] + 6, p[1]]]) },
   ];
 });
 
@@ -244,6 +248,48 @@ export function ctx(...parts) {
   under.chips = parts.map((p) => p.chip).filter(Boolean);
   under.cuts = (L) => parts.flatMap((p) => (p.cuts ? p.cuts(L) : []));
   return under;
+}
+
+/** The length of a DIAGONAL (or any whole line that another line crosses): its number stands beside its own line, in the part `at`
+    = [from, to] of the way a → b, so away from the crossing and from the sides. → the figure with the number; its part id (states,
+    veil) is diagId(a, b). side: 'in' = towards the middle of the figure. Check it in the test with diagIssues(L). */
+export const diagId = (a, b) => `s:${[`_${a}${b}1`, `_${a}${b}2`].sort().join('')}`;
+export function diagText(fig, [a, b], text, { at = [0.6, 0.95], side } = {}) {
+  const p = fig.points[a], v = sub(fig.points[b], p), n = [`_${a}${b}1`, `_${a}${b}2`];
+  return { ...fig, points: { ...fig.points, [n[0]]: add(p, mul(v, at[0])), [n[1]]: add(p, mul(v, at[1])) }, hide: [...(fig.hide || []), ...n],
+    sides: [...(fig.sides || []), { a: n[0], b: n[1], value: String(text), ...(side ? { side } : {}) }] };
+}
+/** diagonal numbers that can be read as something else: nearer than 7px to another line, or not nearest to their own ([] = fine) */
+export function diagIssues(L) {
+  const out = [], gap = (t, g) => { let m = Infinity; for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) m = Math.min(m, distPointSeg([t.x + (x * t.w) / 2, t.y + (y * t.h) / 2], g.a, g.b)); return m; };
+  for (const t of L.texts) {
+    if (!/^s:_/.test(t.for)) continue;
+    const names = t.for.slice(3, -1).split('_')[0].slice(0, -1), own = L.lines.find((g) => g.n.join('') === names || [...g.n].reverse().join('') === names);
+    const mine = own ? gap(t, own) : Infinity;
+    for (const g of L.lines) if (g !== own) { const d = gap(t, g); if (d < 7 || d < mine + 1) out.push(`"${t.text}" of ${names} stands near ${g.id} (${r1(d)})`); }
+  }
+  return out;
+}
+/** The stage that fits a story figure: { fig, h } with h = the lowest of 200 / 240 / 288 that draws it (almost) as big, and the
+    picture centred WITH its context and numbers. Not for a live figure (that one needs its own fixed frame + pad). */
+export function fit(fig, under) {
+  const raw = Object.values(fig.points);
+  const centred = (H) => {
+    let f = fig;
+    for (let k = 0; k < 4; k++) {
+      const L = layout(f, { H, under }), xs = [], ys = [];
+      for (const p of [...L.lines.flatMap((g) => [g.a, g.b]), ...L.under.flatMap((u) => u.segs.flat())]) { xs.push(p[0]); ys.push(p[1]); }
+      for (const t of L.texts) { xs.push(t.x - t.w / 2, t.x + t.w / 2); ys.push(t.y - t.h / 2, t.y + t.h / 2); }
+      const off = [Math.min(...xs) + Math.max(...xs) - L.W, Math.min(...ys) + Math.max(...ys) - H];      // > 0: too far right / down
+      if (Math.abs(off[0]) < 3 && Math.abs(off[1]) < 3) break;
+      const all = [...raw, ...(f.frame || [])], X = all.map((p) => p[0]), Y = all.map((p) => p[1]), u = [off[0] / L.s, off[1] / L.s];
+      f = { ...f, frame: [[Math.min(...X) - Math.max(0, -u[0]), Math.min(...Y) - Math.max(0, u[1])], [Math.max(...X) + Math.max(0, u[0]), Math.max(...Y) + Math.max(0, -u[1])]] };
+    }
+    return { fig: f, h: H, s: layout(f, { H, under }).s };
+  };
+  const all = STAGE_H.map(centred), best = all[all.length - 1].s;
+  const { s, ...out } = all.find((c) => c.s >= 0.97 * best) || all[all.length - 1];
+  return out;
 }
 
 /** what is wrong with a story layer (tests, [] = fine): outside the view, or inside the figure though it is an outer part */

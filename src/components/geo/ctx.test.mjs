@@ -38,6 +38,17 @@ test('no number stands on the bricks', () => {
     for (const t of L.texts) assert.ok(t.x + t.w / 2 < Math.min(...xs) || t.x - t.w / 2 > Math.max(...xs), `${s.id} ${k} ${t.text}`);
   }
 });
+test('fit: the picture with its context stands in the middle, on the lowest stage that draws it as big; texts still clear', () => {
+  for (const s of SAMPLES) for (let k = 1; k <= 60; k++) {
+    const m = s.make(rng(k * 31)), { fig, h } = K.fit(m.fig, m.under), L = layout(fig, { H: h, under: m.under });
+    assert.deepEqual(textErrors(L), [], `${s.id} ${k}`); assert.deepEqual(K.ctxIssues(L, m.under), [], `${s.id} ${k}`);
+    const xs = [...L.lines.flatMap((g) => [g.a[0], g.b[0]]), ...L.under.flatMap((u) => u.segs.flat().map((p) => p[0])), ...L.texts.flatMap((t) => [t.x - t.w / 2, t.x + t.w / 2])];
+    assert.ok(Math.abs(Math.min(...xs) + Math.max(...xs) - L.W) < 14, `${s.id} ${k}: off centre`);
+  }
+});
+test('the length of a diagonal is never near a side or the other diagonal', () => {
+  for (const id of ['window', 'kite']) { const s = SAMPLES.find((x) => x.id === id); for (let k = 1; k <= 300; k++) { const m = s.make(rng(k)), { fig, h } = K.fit(m.fig, m.under); assert.deepEqual(K.diagIssues(layout(fig, { H: h, under: m.under })), [], `${id} ${k}`); } }
+});
 test('at most two parts; legend chips; the same picture every time', () => {
   assert.throws(() => K.ctx(K.wall(['C', 'A']), K.ladder(['B', 'A']), K.ground(['B', 'C'])));
   const u = K.ctx(K.pole(['C', 'A'], { word: 'עמוד' }), K.ground(['B', 'C']), K.mark('line', 'כבל'));

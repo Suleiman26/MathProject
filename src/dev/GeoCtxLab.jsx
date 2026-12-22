@@ -6,11 +6,12 @@ import GeoFig from '@/components/geo/GeoFig';
 import CtxLegend, { CtxCuts } from '@/components/geo/CtxLegend';
 import { SAMPLES } from '@/components/geo/ctx-samples';
 import { rng } from '@/components/geo/geo-core';
+import { fit } from '@/components/geo/ctx';
 
 export default function GeoCtxLab() {
   const [seed, setSeed] = useState(null);
   useEffect(() => { setSeed(Number(new URLSearchParams(window.location.search).get('seed') || 0)); }, []);
-  const items = useMemo(() => (seed === null ? [] : SAMPLES.map((s) => ({ ...s, ...s.make(seed ? rng(seed) : () => 0.5) }))), [seed]);
+  const items = useMemo(() => (seed === null ? [] : SAMPLES.map((s) => { const m = s.make(seed ? rng(seed) : () => 0.5); return { ...s, ...m, ...fit(m.fig, m.under) }; })), [seed]);
   return (
     <div id="root" className="gcl">
       <h1>שכבת הסיפור: כל החלקים</h1>
@@ -18,7 +19,7 @@ export default function GeoCtxLab() {
         {items.map((s) => (
           <figure key={s.id} data-id={s.id}>
             <figcaption>{s.name}{s.used && <small dir="ltr">{s.used}</small>}</figcaption>
-            <GeoFig fig={s.fig} h={240} under={s.under} label={s.name}>{(L) => <CtxCuts L={L} under={s.under} />}</GeoFig>
+            <GeoFig fig={s.fig} h={s.h} under={s.under} label={s.name}>{(L) => <CtxCuts L={L} under={s.under} />}</GeoFig>
             <CtxLegend chips={s.under.chips} />
           </figure>
         ))}
