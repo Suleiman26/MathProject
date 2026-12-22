@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { inPoly, layout, textErrors } from '../../../components/geo/geo-core.js';
+import { badgeErrors, badgeSpot, inPoly, layout, textErrors } from '../../../components/geo/geo-core.js';
 import { clearSpot } from '../../../components/geo/interact-core.js';
 import { tapOk } from '../../../components/geo/geotap-testkit.mjs';
 import { makeDeck, check, wrongMsg, light, askSpots, tapStep, KINDS, TEXT } from './two-triangles.js';
@@ -36,6 +36,7 @@ test('every drawing: clear, the known numbers and the letters never move between
     const L = layout(c.fig, { H: c.h }), O = layout(c.open, { H: c.h }); assert.deepEqual(textErrors(L), [], c.sig); assert.deepEqual(textErrors(O), [], c.sig); assert.ok(c.h <= 200);
     for (const t of O.texts) assert.ok(L.texts.some((x) => x.text === t.text && x.for === t.for && Math.hypot(x.x - t.x, x.y - t.y) < 0.01), `${c.sig} ${t.text} moves`);
     assert.deepEqual(tapOk(tapStep(c)), [], c.sig);
+    for (const id of ['one', 'two']) assert.deepEqual(badgeErrors({ ...O, texts: L.texts }, badgeSpot(O, id)), [], `${c.sig}: the badge of ${id} meets a "?"`);
     assert.equal(askSpots(c).length, 2); assert.ok(!O.texts.some((t) => t.for === c.sharedId || t.for === c.askedId));
     for (const id of ['one', 'two']) { assert.ok(clearSpot(O, id, ['one', 'two'])); const g = O.regions.find((x) => x.id === id); assert.ok(inPoly(g.c, g.pts)); const s = g.pts.map((p, i) => Math.hypot(p[0] - g.pts[(i + 1) % 3][0], p[1] - g.pts[(i + 1) % 3][1])); assert.ok(Math.min(...s) >= 40, `${c.sig} ${Math.min(...s)}`); }
   }

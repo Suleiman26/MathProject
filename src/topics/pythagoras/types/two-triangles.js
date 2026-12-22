@@ -5,7 +5,7 @@
 import { bag, deckOf, pick, shuffle } from '../../equations-advanced/more-kit.js';
 import { checkBoxes, same } from '../../statistics/num-check.js';
 import { onceCheck } from '../../statistics/once-check.js';
-import { honestyIssues, layout, snugH } from '../../../components/geo/geo-core.js';
+import { badgeErrors, badgeSpot, honestyIssues, layout, snugH } from '../../../components/geo/geo-core.js';
 import { CM, RIGHT, SAY, placed, roughly, scaleOf, squareOf } from './y1-kit.js';
 
 export const TEXT = {
@@ -36,10 +36,12 @@ export function chainFig([a, b, c, d, e], l, kind, turn, flip) {
 }
 /** the same drawing before anything is found: without the two asked numbers (their "?" are drawn by askSpots) */
 export const openFig = (fig) => ({ ...fig, sides: fig.sides.slice(0, 3) });
+/** the ✓ / ✕ of a tapped triangle is placed without knowing the two "?": a drawing where it would meet one is not used */
+const badgeMeets = (fig, h, L) => { const O = layout(openFig(fig), { H: h }); return ['one', 'two'].flatMap((id) => badgeErrors({ ...O, texts: L.texts }, badgeSpot(O, id))); };
 const problems = (fig, l, h) => {
   const [A, B, C, D] = l, L = layout(fig, { H: h });
   const shown = fig.sides.slice(0, 3).map((s) => s.a + s.b);
-  return [...L.errors, ...honestyIssues(fig, { shown, allow: [`${C}${D}=${A}${D}`] })];
+  return [...L.errors, ...badgeMeets(fig, h, L), ...honestyIssues(fig, { shown, allow: [`${C}${D}=${A}${D}`] })];
 };
 /** the ways a chain can lie: a side flat, mirrored or not, either leg of the first triangle beside the second one; large, everything clear */
 const WAYS = new Map();

@@ -17,7 +17,7 @@
   @keyframes pyy-in { from { opacity: 0; transform: translateY(6px); } }
   @media (prefers-reduced-motion: reduce) { .pyy-grid * { transition: none !important; } .pyy-in .gk-fig { animation: none; } }
 
-  /* two boxes with names (py-1-1-b, py-2-1-a). Phones: name and box in two short rows, "בדיקה" beside them */
+  /* two boxes with names (py-1-1-b). Phones: name and box in two short rows */
   @media (max-width: 639.98px) {
     html[data-page="pythagoras"] #root .pyy-two .stn-rows:has(> .stn-row + .stn-row) .stn-row { grid-template-columns: minmax(0, 1fr) 84px; gap: 8px; }
     html[data-page="pythagoras"] #root .pyy-two .stn-rows:has(> .stn-row + .stn-row) { justify-content: stretch; gap: 8px; }
@@ -31,6 +31,16 @@
   @media (max-width: 359.98px) {
     html[data-page="pythagoras"] #root .pyy-two .stn-ask:has(.stn-row + .stn-row) { grid-template-columns: minmax(0, 1fr); }
   }
+  /* py-2-1-a counts on the drawing with the keypad open: both boxes and "בדיקה" in one row, each name over its box */
+  @media (max-width: 639.98px) {
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) .stn-row { grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: end; gap: 4px; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) .stn-in { width: 100%; max-width: 96px; height: 50px; min-height: 0; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) .stn-unit { display: none; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) .stn-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; text-align: center; font-size: .9rem; line-height: 1.2; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-ask:has(.stn-row + .stn-row) { grid-template-columns: minmax(0, 1fr) 84px; align-items: end; }
+  }
+  @media (max-width: 359.98px) { html[data-page="pythagoras"] #root .pyy-side .stn-ask:has(.stn-row + .stn-row) { grid-template-columns: minmax(0, 1fr); } }
   /* long titles: "פתרתם תרגיל אחד" comes beside them after the first win, and nothing below may move */
   @media (max-width: 419.98px) { html[data-page="pythagoras"] #root .pyy-long .srn-tag { font-size: 1rem; line-height: 1.3; } html[data-page="pythagoras"] #root .pyy-long .srn-count { flex: none; } }
   @media (max-width: 374.98px) { html[data-page="pythagoras"] #root .pyy-long .srn-tag { font-size: .95rem; } html[data-page="pythagoras"] #root .pyy-long .srn-top { min-height: 46px; } }
