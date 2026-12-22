@@ -19,7 +19,7 @@ export function makeCard(r, kind, key) {
   const half = left ? `${b}${f}` : `${f}${c}`, tri = left ? `${v}${b}${f}` : `${v}${f}${c}`, name = `${v}${b}${c}`, alt = `${v}${f}`;
   do {
     [B, H] = pick(r, PAIRS);
-    const P = isoPoints({ ratio: H / B }, l), mid = (p) => [0.44 * P[p][0], 0.2 * (H / B)], S = String((B * H) / 2);
+    const P = isoPoints({ ratio: H / B }, l), mid = (p) => [0.4 * P[p][0], 0.3 * (H / B)], S = String((B * H) / 2);
     fig = drawCev({ ...P, _x: mid(x), _y: mid(y) }, l, {
       sides: [...legTicks(l), { a: x, b: f, ...(kind === 'whole' ? { ask: String(B) } : { value: String(B) }) }, { a: v, b: f, ...(kind === 'half' ? { ask: String(H) } : { value: String(H) }) }],
       angles: [{ id: 'sq', v: f, a: v, b: y, right: true }], regions: [{ id: 'rx', pts: [v, x, f] }, { id: 'ry', pts: [v, y, f] }],

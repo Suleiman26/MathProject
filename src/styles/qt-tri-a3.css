@@ -59,6 +59,11 @@
     html[data-page="triangles"] #root .tc-num .stn-go:not(.has-show) .btn { padding-inline: 8px; }
     html[data-page="triangles"] #root .tc-deg .stn-row { grid-template-columns: auto .7em 84px; column-gap: 4px; }
   }
+  @media (max-width: 419.98px) {   /* "שטח DEM" and סמ"ר are long: a smaller box keeps the row in one line */
+    html[data-page="triangles"] #root .tc-sq .stn-row { grid-template-columns: auto 72px auto; gap: 4px; }
+    html[data-page="triangles"] #root .tc-sq .stn-in { width: 72px; padding-inline: 4px; }
+    html[data-page="triangles"] #root .tc-sq .stn-ask { column-gap: 5px; }
+  }
   @media (max-width: 359.98px) {
     html[data-page="triangles"] #root .tc .srn-tag { font-size: .88rem; } html[data-page="triangles"] #root .tc .srn-count { padding-inline: 6px; font-size: .68rem; }
     html[data-page="triangles"] #root .tc-two .srn-opts.is-many { grid-template-columns: minmax(0, 1fr); }

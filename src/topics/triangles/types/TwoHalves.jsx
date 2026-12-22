@@ -23,4 +23,4 @@ const view = (it, st) => {
     steps: it.steps.map((s, k) => ({ kind: 'num', label: s.label, rows: s.rows, check: (v) => onceCheck(it, `s${k}`, v, s.check), solved: <Lines lines={s.solved} /> })),
   };
 };
-export default function TwoHalves() { return <StepRun makeDeck={makeDeck} view={view} cls="tc tc-num" />; }
+export default function TwoHalves() { return <StepRun makeDeck={makeDeck} view={view} cls="tc tc-num tc-sq" />; }
