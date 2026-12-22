@@ -126,9 +126,11 @@ export function texts(f, { shapes = [], dots = [], named = [] }) {
   for (const v of range(x0, x1)) put('x', v, () => [f.X(v), O[1] + 12, f.X(v), O[1] - 12]);
   for (const v of range(y0, y1)) put('y', v, (w) => [O[0] - 5 - w / 2, f.Y(v), O[0] + 5 + w / 2, f.Y(v)]);
   late.forEach(([axis, v, home]) => put(axis, v, home, true));
+  /* a letter keeps out of the two rows of axis numbers when another corner is free ("1 C 2" reads as one row) */
+  const inRow = (b) => +(b[1] < O[1] + 18 && b[3] > O[1] + 6) + +(b[0] < O[0] - 4 && b[2] > O[0] - 16);
   for (const { at: p, name } of named) {
     const { w } = textBox(name, NAME), cx = f.X(p[0]), cy = f.Y(p[1]), d = [w / 2 + 6.4, 12.4];
-    const s = [[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([a, b]) => ({ x: cx + a * d[0], y: cy + b * d[1] })).map((q) => ({ ...q, b: box(q.x, q.y, w, 11) }))
+    const s = [[1, -1], [-1, -1], [1, 1], [-1, 1]].map(([a, b]) => ({ x: cx + a * d[0], y: cy + b * d[1] })).map((q) => ({ ...q, b: box(q.x, q.y, w, 11) })).sort((q, r) => inRow(q.b) - inRow(r.b))
       .find((q) => q.b[0] > 1 && q.b[2] < W - 1 && q.b[1] > 1 && q.b[3] < f.H - 1 && free(q.b, [...segs, ...axes], [...nums.map((n) => n.box), ...names, ...letters.map((l) => l.box)], 1));
     if (s) letters.push({ name, x: s.x, y: s.y + 5.3, box: s.b }); else lost.push(name);
   }
