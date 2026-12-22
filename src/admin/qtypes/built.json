@@ -3406,6 +3406,88 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/SqDen.jsx, sq-den.js"
+    },
+    {
+      "id": "cir-5-1-b",
+      "date": "2026-12-22",
+      "tab": "5. קשת › תרגול נוסף › מסגרת עם קשת",
+      "href": "/topics/circle?ch=5.%20%D7%A7%D7%A9%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-5-1-b",
+      "type": "מסגרת עם קשת",
+      "desc": "מלבן שבמקום אחת או שתיים מהצלעות שלו יש חצי עיגול: מקלידים את סכום הצלעות הישרות, את אורך הקשת עם π ואת ההיקף.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/ArchFrame.jsx, arch-frame.js"
+    },
+    {
+      "id": "cir-6-1-b",
+      "date": "2026-12-22",
+      "tab": "6. הכל יחד › תרגול נוסף › ריבוע ומעגל",
+      "href": "/topics/circle?ch=6.%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-6-1-b",
+      "type": "ריבוע ומעגל",
+      "desc": "מעגל בתוך ריבוע או שני מעגלים בתוך מלבן: מקלידים את שטח הצורה הגדולה, את שטח המעגל עם π ואת השטח שנשאר.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/CornerArea.jsx, corner-area.js"
+    },
+    {
+      "id": "ineq-1-1-a",
+      "date": "2026-12-22",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › צעד אחר צעד",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-a",
+      "type": "צעד אחר צעד",
+      "desc": "הנעלם בשני האגפים או בתוך סוגריים: מקלידים את האי-שוויון המסודר, מחלקים, ובוחרים את הפתרון עם הסימן הנכון.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/AllSteps.jsx, all-steps.js"
+    },
+    {
+      "id": "ineq-3-1-d",
+      "date": "2026-12-22",
+      "tab": "3. מערכת אי-שוויונות › תרגול נוסף › שלושה חלקים",
+      "href": "/topics/inequalities?ch=3.%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-3-1-d",
+      "type": "שלושה חלקים",
+      "desc": "אי-שוויון כפול: עושים אותה פעולה על שלושת החלקים, מקלידים את הקצוות ובוחרים את הסימנים.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/ThreeParts.jsx, three-parts.js"
+    },
+    {
+      "id": "ineq-3-1-a",
+      "date": "2026-12-22",
+      "tab": "3. מערכת אי-שוויונות › תרגול נוסף › שני תנאים יחד",
+      "href": "/topics/inequalities?ch=3.%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-3-1-a",
+      "type": "שני תנאים יחד",
+      "desc": "מערכת של שני אי-שוויונות: מקלידים את הקצוות, בוחרים את הפתרון של כל אחד ואת התחום המשותף, גם כשהוא קרן אחת.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/TwoTogether.jsx, two-together.js"
+    },
+    {
+      "id": "pr-3-7-e",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › ז. ביטוי מעורב › שתי דרכים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-7-e",
+      "type": "שתי דרכים, אותה תשובה",
+      "desc": "ביטוי מעורב: מוצאים איזה צעד ראשון שגוי, ואז פותרים בשתי דרכים ומגיעים לאותה תשובה.",
+      "answer": [
+        "choice",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/TwoWays.jsx, two-ways.js"
     }
   ]
 }
