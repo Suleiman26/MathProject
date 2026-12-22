@@ -4,7 +4,7 @@
   html[data-page="powers-roots"] #root .pbk .nw-m { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; font-family: var(--font); font-weight: 700; font-variant-numeric: lining-nums; }
   html[data-page="powers-roots"] #root .pbk .nw-m sup { font-size: .64em; line-height: 0; vertical-align: .8em; margin-inline: 1px .1em; }
   html[data-page="powers-roots"] #root .pbk .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .12em; }
-  html[data-page="powers-roots"] #root .pbk .nw-fr > span { padding: 0 .2em; line-height: 1.25; }
+  html[data-page="powers-roots"] #root .pbk .nw-fr > span { padding: 0 .2em; line-height: 1.25; align-self: stretch; text-align: center; }
   html[data-page="powers-roots"] #root .pbk .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: .08em; }
   html[data-page="powers-roots"] #root .pbk .nw-fr > span:last-child { padding-top: .12em; }
   html[data-page="powers-roots"] #root .pbk :is(.nw-m, .nw-v) { color: inherit !important; }

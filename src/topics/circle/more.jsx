@@ -22,6 +22,7 @@ export const CIRC_MORE = {
     { id: 'cir-3-1-c', label: 'נתון קוטר', Comp: lazyType(() => import('./types/DiamCirc.jsx')) },
     { id: 'cir-3-1-g', label: 'סרט סביב עוגה', Comp: lazyType(() => import('./types/Ribbon.jsx')) },
     { id: 'cir-3-1-b', label: 'הרדיוס גדל', Comp: lazyType(() => import('./types/GrowR.jsx')) },
+    { id: 'cir-3-1-f', label: 'איפה הגלגל נוחת?', Comp: lazyType(() => import('./types/WheelLands.jsx')) },
   ],
   '4. שטח': [
     { id: 'cir-4-1-a', label: 'פיצה או שתיים?', Comp: lazyType(() => import('./types/Pizza.jsx')) },

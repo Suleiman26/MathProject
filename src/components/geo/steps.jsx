@@ -17,7 +17,8 @@
                 For the shared slider step (src/components/slide), optional: state.tested = the last value checked and
                 found wrong (null until then), state.check = the same as "בדיקה" (Enter on a slider); solved = the line
                 under a finished step; sameNote(value) = a value already marked wrong is not a new try: it gets this
-                yellow note (nothing when its message is still on the screen, only the ✕ comes back)
+                yellow note (nothing when its message is still on the screen, only the ✕ comes back);
+                keyOf(value) → string = when two values are the same try (default: the same JSON)
                 The figure is drawn ABOVE the step card, never inside it: a 288 stage cannot fit inside a card AND a
                 step card on a 320px phone (it would cover the step card's border); at card level it bleeds into the
                 card's padding and stays 1:1.
@@ -255,31 +256,31 @@ export function EqStep({ label, ask, pick, equation, answer, letter = 'x', solve
 }
 
 /* ── FigStep ─────────────────────────────────────────────────────────────── */
-export function FigStep({ label, ask, init = null, stage, render, check, answer, solved, sameNote, onEnd }) {
+export function FigStep({ label, ask, init = null, stage, render, check, answer, solved, sameNote, keyOf = JSON.stringify, onEnd }) {
   const [value, setValue] = useState(init);
   const [tries, setTries] = useState(0);
   const [msg, setMsg] = useState(null);
   const [status, setStatus] = useState('open');
   const [bad, setBad] = useState(false);
   const [tested, setTested] = useState(null);
-  const wrongs = useRef([]);                      // sameNote: the values already marked wrong, the last one last
+  const wrongs = useRef([]);                      // sameNote: [{ key, value }] already marked wrong, the last one last
   const seq = useRef(0);
   const { wrap, same, wrongAt, showBlocked } = useCheck(JSON.stringify(value));
   const open = status === 'open';
   const set = (v) => { if (!open) return; setValue(v); setBad(false); };
   function verify() {
     if (!open || same()) return;
-    const key = JSON.stringify(value);
-    if (sameNote && wrongs.current.includes(key)) {
-      const here = wrongs.current[wrongs.current.length - 1] === key && msg && !msg.warn;
-      setBad(true); setTested(value);
-      if (!here) setMsg({ seq: ++seq.current, text: sameNote(value), warn: true });
+    const key = keyOf(value), old = sameNote && wrongs.current.find((w) => w.key === key);
+    if (old) {                                      // as it was marked then (the same thing in another order: the ✕ and the words agree)
+      const here = wrongs.current[wrongs.current.length - 1] === old && msg && !msg.warn;
+      setBad(true); setTested(old.value);
+      if (!here) setMsg({ seq: ++seq.current, text: sameNote(old.value), warn: true });
       return;
     }
     const r = check(value);
     if (r.empty) { setMsg(r.note ? { seq: ++seq.current, text: r.note, warn: true } : null); return; }
     if (r.ok) { setMsg(null); setBad(false); setTested(null); setStatus('done'); onEnd('done'); return; }
-    wrongAt(tries); setTries((n) => n + 1); setBad(true); setTested(value); wrongs.current.push(key);
+    wrongAt(tries); setTries((n) => n + 1); setBad(true); setTested(value); wrongs.current.push({ key, value });
     setMsg({ seq: ++seq.current, text: r.msg || 'לא נכון, נסו שוב' });
   }
   function show() { if (!open || showBlocked()) return; setMsg(null); setValue(answer); setBad(false); setTested(null); setStatus('shown'); onEnd('shown'); }

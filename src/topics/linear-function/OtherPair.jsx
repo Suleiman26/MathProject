@@ -15,7 +15,7 @@ export default function OtherPair() {
   return (
     <StepRun
       makeDeck={deal}
-      cls="qs2 qs2-names"
+      cls="qs2 qs2-names qs2-long"
       view={(it) => ({
         title: TEXT.title,
         head: <p className="srn-q"><Glued text={head(it)} /></p>,

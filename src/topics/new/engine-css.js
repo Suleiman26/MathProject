@@ -28,7 +28,7 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-m sup{font-size:.68em;line-height:0;vertical-align:.55em;margin-left:.04em}
 #root .nw-m sub{font-size:.68em;line-height:0;vertical-align:-.3em}
 #root .nw-fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.86em;line-height:1.2;margin:0 .14em}
-#root .nw-fr>span{padding:0 .3em}
+#root .nw-fr>span{padding:0 .3em;align-self:stretch;text-align:center}
 #root .nw-fr>span:first-child{border-bottom:2px solid currentColor;padding-bottom:1px}
 #root .nw-fr>span:last-child{padding-top:1px}
 #root .nw-slot{display:inline-block;width:1.5em;height:1.35em;vertical-align:-.3em;margin:0 .12em;border-radius:7px;border:1.5px dashed var(--a-300);background:var(--a-50)}

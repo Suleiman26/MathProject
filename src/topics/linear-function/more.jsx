@@ -4,6 +4,7 @@
    LF_MORE: chapter → its extra types [{ id, label, Comp }] (id = the qtype id, so the link is
    ?ch=<chapter>&sub=תרגול נוסף&type=<id>). Every Comp loads only when its chip is opened (lazyType).
      1                 "1. קריאת נקודות"   (Topic.jsx Chapter1, through GeoHost: a row "תרגול · תרגול נוסף" above it)
+     2                 "2. סימון נקודות"   (Topic.jsx Chapter2, through GeoHost; graph batch G1: the shared graph step, src/components/graph)
      5                 "5. חישוב שיפוע"    (Topic.jsx Chapter3, through GeoHost)
      6                 "6. משוואת y=mx+b"  (Topic.jsx ChapterLineEq: LF_TAB6 adds a 4th button "תרגול נוסף" to its own
                                             LINE_TABS row; empty list → no button; batch lf-2)
@@ -11,10 +12,10 @@
      8                 "8. ישר מ-m ונקודה" (Topic.jsx Chapter5, through GeoHost; batch lf-3)
      9                 "9. ישר מ-2 נקודות" (Topic.jsx Chapter6, through GeoHost; batch lf-2)
      'functions-intro' "3. מבוא לפונקציות" (an engine chapter: NewChapter below adds the tab to the engine's `extra`)
-   Topic.jsx imports NewChapter from here instead of ../new/Mount, so ch.3 needs no ORIGINAL change; ch.1 and ch.5
+   Topic.jsx imports NewChapter from here instead of ../new/Mount, so ch.3 needs no ORIGINAL change; ch.1, ch.2 and ch.5
    are one display patch each, ch.6 / ch.7 / ch.8 / ch.9 one more each (tools/display-patches.json).
    No `group` in ch.6: all its types are unit "תרגול" (add groups to all of them when "משוואה וגרף" types arrive).
-   inNw: ch.1 / ch.5 – ch.9 are not engine chapters, so their types get the engine's nw-* styles (MOUNT_CSS: M math, .nw
+   inNw: ch.1 / ch.2 / ch.5 – ch.9 are not engine chapters, so their types get the engine's nw-* styles (MOUNT_CSS: M math, .nw
    .card / .banner), as equation-solver's ChapterMore does. Ch.3 types render inside the engine and need no wrapper. */
 import React from 'react';
 import Mount from '../new/Mount';
@@ -35,6 +36,13 @@ export const LF_MORE = {
   1: [
     { id: 'lf-1-1-c', label: 'כמה צעדים ביניהן?', Comp: inNw(lazyType(() => import('./StepsApart'))) },
     { id: 'lf-1-1-d', label: 'באיזה רביע?', Comp: inNw(lazyType(() => import('./WhichQuadrant'))) },
+    { id: 'lf-1-1-f', label: 'לאן תגיע הנקודה?', Comp: inNw(lazyType(() => import('./WhereLands'))) },
+  ],
+  2: [
+    { id: 'lf-2-1-f', label: 'סימנים אחרים', Comp: inNw(lazyType(() => import('./OtherSigns'))) },
+    { id: 'lf-2-1-c', label: 'מצאו את הקודקוד החסר', Comp: inNw(lazyType(() => import('./MissingCorner'))) },
+    { id: 'lf-2-1-b', label: 'נקודה לפי תנאי', Comp: inNw(lazyType(() => import('./ByCondition'))) },
+    { id: 'lf-2-1-e', label: 'ציור בנקודות', Comp: inNw(lazyType(() => import('./PointDrawing'))) },
   ],
   'functions-intro': [
     { id: 'lf-3-1-b', label: 'פונקציה או לא?', Comp: lazyType(() => import('./FnOrNot')) },

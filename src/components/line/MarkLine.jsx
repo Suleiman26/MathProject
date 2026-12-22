@@ -4,48 +4,54 @@
                 circles stand above the axis. It draws ONLY the value it gets (never the answer) + mark = the ✕ of a wrong check.
      SetRows    a finished picture: two sets on two rows (1 blue, 2 orange), and on the axis, in green, what they give together
                 (his chapter 3). PartIcon: the tiny drawing on a "colour this part" button.
+   Options of batch 2 (without them the drawing is as in batch 1): c.x0, c.x1, c.shut, c.lift (./line-core.js cfgOf) · room = free height
+   on top · scene(g) = what a type draws under the marks, g = { toX, y (the row of the marks), ax (the axis), value, locked } · pin
+   'flag' = a flag on the axis instead of a circle · value.sg = a sign above every part, the ends are locked, a tap turns the sign.
+   Exported for other drawings of the tool (./LanesStep.jsx, a type's own finished picture): scaleOf, Axis, Parts, Ring, Cross8.
    Dragging: the kit's useDrag on one group of 44px circles; a touch takes the circle whose centre is nearest. */
 import React, { useRef, useState } from 'react';
 import { useDrag, svgPoint } from '../geo/Handle';
-import { nearest } from './line-core';
+import { nearest, partAt } from './line-core';
 
 const W = 288, X0 = 24, X1 = 264;
 export const sayNum = (v) => String(v).replace('-', '−');
-const scale = (c, x0 = X0, x1 = X1) => ({ toX: (v) => x0 + ((v - c.min) / (c.max - c.min)) * (x1 - x0), fromX: (x) => c.min + ((x - x0) / (x1 - x0)) * (c.max - c.min) });
+export const scaleOf = (c, x0 = c.x0 ?? X0, x1 = c.x1 ?? X1) => ({ toX: (v) => x0 + ((v - c.min) / (c.max - c.min)) * (x1 - x0), fromX: (x) => c.min + ((x - x0) / (x1 - x0)) * (c.max - c.min) });
 const wide = (v) => sayNum(v).length * 7.2;
 
 /** the axis, a tick on every whole number, as many numbers as fit; `hot` numbers always stand, in colour */
-function Axis({ c, s, y, hot = [], x0 = X0, x1 = X1 }) {
+/** clear = [left, right]: a type's own sign stands there, the numbers it would touch are left out */
+export function Axis({ c, s, y, hot = [], x0 = c.x0 ?? X0, x1 = c.x1 ?? X1, clear }) {
   const vs = Array.from({ length: Math.round(c.max - c.min) + 1 }, (_, i) => c.min + i);
   const unit = s.toX(1) - s.toX(0), every = unit > 19 ? 1 : 2;
   const near = (v) => hot.some((h) => h !== v && Math.abs(s.toX(h) - s.toX(v)) < (wide(h) + wide(v)) / 2 + 5);
+  const off = (v) => clear && s.toX(v) + wide(v) / 2 + 3 > clear[0] && s.toX(v) - wide(v) / 2 - 3 < clear[1];
   return (
     <g className="qln-axis">
-      <line x1={x0 - 16} y1={y} x2={x1 + 16} y2={y} />
-      <path d={`M${x1 + 11} ${y - 5}L${x1 + 17} ${y}L${x1 + 11} ${y + 5}`} />
+      <line x1={c.shut ? x0 : x0 - 16} y1={y} x2={c.shut ? x1 : x1 + 16} y2={y} />
+      {!c.shut && <path d={`M${x1 + 11} ${y - 5}L${x1 + 17} ${y}L${x1 + 11} ${y + 5}`} />}
       {vs.map((v) => <line key={v} className="qln-tick" x1={s.toX(v)} y1={y - 4} x2={s.toX(v)} y2={y + 4} />)}
-      {vs.filter((v) => v % every === 0 && !hot.includes(v) && !near(v)).map((v) => <text key={`t${v}`} x={s.toX(v)} y={y + 21}>{sayNum(v)}</text>)}
+      {vs.filter((v) => v % every === 0 && !hot.includes(v) && !near(v) && !off(v)).map((v) => <text key={`t${v}`} x={s.toX(v)} y={y + 21}>{sayNum(v)}</text>)}
       {hot.map((v) => <text key={`h${v}`} className="is-hot" x={s.toX(v)} y={y + 21}>{sayNum(v)}</text>)}
     </g>
   );
 }
 const tip = (x, y, d) => `${x},${y} ${x - d * 11},${y - 7} ${x - d * 11},${y + 7}`;
 /** the coloured parts of a value, on the row y */
-function Parts({ value, s, y, w = 6, x0 = X0, x1 = X1 }) {
-  const xs = value.ends.map((e) => s.toX(e.v)), L = x0 - 16, R = x1 + 16;
+export function Parts({ value, s, y, w = 6, x0 = X0, x1 = X1, shut }) {
+  const xs = value.ends.map((e) => s.toX(e.v)), L = shut ? x0 - 9 : x0 - 16, R = shut ? x1 + 9 : x1 + 16;
   return value.on.map((on, k) => {
     if (!on) return null;
     const a = k ? xs[k - 1] : null, b = k < xs.length ? xs[k] : null;
     return (
       <g key={k} className="qln-paint">
         <line x1={a === null ? L + 9 : a} y1={y} x2={b === null ? R - 9 : b} y2={y} strokeWidth={w} />
-        {a === null && <polygon points={tip(L, y, -1)} />}
-        {b === null && <polygon points={tip(R, y, 1)} />}
+        {a === null && !shut && <polygon points={tip(L, y, -1)} />}
+        {b === null && !shut && <polygon points={tip(R, y, 1)} />}
       </g>
     );
   });
 }
-function Ring({ x, y, full, r = 9 }) {
+export function Ring({ x, y, full, r = 9 }) {
   return (
     <g className={`qln-ring${full === null ? ' is-open' : full ? ' is-full' : ''}`}>
       <circle cx={x} cy={y} r={r} />
@@ -53,10 +59,22 @@ function Ring({ x, y, full, r = 9 }) {
     </g>
   );
 }
+/** the ✕ of a wrong check */
+export const Cross8 = ({ x, y }) => <g className="qln-mark" transform={`translate(${x} ${y})`}><circle r="8" /><path d="M-3 -3l6 6M3 -3l-6 6" /></g>;
+const Flag = ({ x, y, ax }) => <g className="qln-flag"><line x1={x} y1={ax} x2={x} y2={y - 11} /><polygon points={`${x},${y - 12} ${x + 18},${y - 5} ${x},${y + 2}`} /><circle cx={x} cy={ax} r="3.2" /></g>;
+/** the signs above the parts: "?" while open, in ink (green / red would look like right / wrong) */
+function Signs({ value, s, y, x0, x1 }) {
+  const xs = value.ends.map((e) => s.toX(e.v));
+  return value.sg.map((g, k) => {
+    const a = k ? xs[k - 1] + 11 : x0 - 16, b = k < xs.length ? xs[k] - 11 : x1 + 16;
+    return <g key={k} className={`qln-sg${g ? '' : ' is-open'}`}><rect x={a} y={y - 13} width={b - a} height="26" rx="8" /><text x={(a + b) / 2} y={y + 7.5}>{g ? (g > 0 ? '+' : '−') : '?'}</text></g>;
+  });
+}
 const dotWord = (e) => (e.full === null ? 'העיגול עוד לא נבחר' : e.full ? 'עיגול מלא' : 'עיגול ריק');
 
-export default function MarkLine({ c, value, sel, mark, locked, above, links, hint, onTap, onAdd, onMove, onPick, onDrop, onDot, onCheck }) {
-  const s = scale(c), top = above ? 44 : 0, y = 34 + top, ax = 54 + top, H = 84 + top;
+export default function MarkLine({ c, value, sel, mark, locked: over, above, links, hint, room = 0, scene, pin, label = 'ציר המספרים', onSign, onTap, onAdd, onMove, onPick, onDrop, onDot, onCheck }) {
+  const s = scaleOf(c), top = (above ? 44 : 0) + room, y = 34 + top, ax = 54 + top + (c.lift || 0), H = 84 + top + (c.lift || 0);
+  const signs = !!value.sg, locked = over || signs, x0 = c.x0 ?? X0, x1 = c.x1 ?? X1;     // signs: the ends stay where they are
   const g = useRef(null);
   const grab = useRef(null);
   const [held, setHeld] = useState(null);
@@ -80,11 +98,11 @@ export default function MarkLine({ c, value, sel, mark, locked, above, links, hi
   const canAdd = !locked && value.ends.length < c.ends;
   const chosen = Math.min(sel, value.ends.length - 1);
   return (
-    <div className={`qln-box${locked ? ' is-locked' : ''}`}>
-      <svg className="qln-svg" viewBox={`0 0 ${W} ${H}`} direction="ltr" role="group" aria-label="ציר המספרים">
+    <div className={`qln-box${over ? ' is-locked' : ''}`}>
+      <svg className="qln-svg" viewBox={`0 0 ${W} ${H}`} direction="ltr" role="group" aria-label={label}>
         <g
           className="qln-catch" role={canAdd ? 'button' : undefined} tabIndex={canAdd ? 0 : -1} aria-label={canAdd ? 'הוספת עיגול על הציר' : undefined}
-          onClick={(e) => { if (locked) return; const q = svgPoint(e.currentTarget, e.clientX, e.clientY); if (q) onTap(s.fromX(q[0])); }}
+          onClick={(e) => { if (over) return; const q = svgPoint(e.currentTarget, e.clientX, e.clientY); if (q) (signs ? onSign(partAt(value, s.fromX(q[0]))) : onTap(s.fromX(q[0]))); }}
           onKeyDown={(e) => { if (canAdd && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (!e.repeat) onAdd(); } }}
         ><rect x="0" y="0" width={W} height={H} /></g>
         <g className="qln-draw">
@@ -96,26 +114,24 @@ export default function MarkLine({ c, value, sel, mark, locked, above, links, hi
             </g>
           )}
           <Axis c={c} s={s} y={ax} hot={value.ends.map((e) => e.v)} />
+          {scene && scene({ toX: s.toX, y, ax, value, locked })}
           {links && links.map((v, i) => <line key={v} className="qln-link" x1={s.toX(above[i])} y1="31" x2={s.toX(v)} y2={y} />)}
-          <Parts value={value} s={s} y={y} />
+          <Parts value={value} s={s} y={y} x0={x0} x1={x1} shut={c.shut} />
+          {signs && <Signs value={value} s={s} y={y} x0={x0} x1={x1} />}
           {value.btn && <text className="qln-btnword" x={W / 2} y={y - 12}>{value.btn === 'all' ? 'כל מספר' : 'אין פתרון'}</text>}
           {value.ends.map((e, i) => (
             <g key={i}>
               {!locked && i === chosen && <circle className={`qln-halo${dragging && held === i ? ' is-held' : ''}`} cx={s.toX(e.v)} cy={y} r="15" />}
-              <Ring x={s.toX(e.v)} y={y} full={e.full} />
-              {!links && <text className="qln-tag" x={s.toX(e.v)} y={y - 18}>{sayNum(e.v)}</text>}
+              {pin === 'flag' ? <Flag x={s.toX(e.v)} y={y} ax={ax} /> : <Ring x={s.toX(e.v)} y={y} full={e.full} />}
+              {!links && !signs && <text className="qln-tag" x={s.toX(e.v)} y={y - 18}>{sayNum(e.v)}</text>}
             </g>
           ))}
-          {mark && (
-            <g className="qln-mark" transform={`translate(${s.toX(mark.x)} ${mark.above ? 26 : ax})`}>
-              <circle r="8" /><path d="M-3 -3l6 6M3 -3l-6 6" />
-            </g>
-          )}
+          {mark && <Cross8 x={s.toX(mark.x)} y={mark.above ? 26 : ax} />}
         </g>
         <g ref={g} className="qln-hits">
           {!locked && value.ends.map((e, i) => (
             <circle
-              key={i} className="qln-hit" cx={s.toX(e.v)} cy={y} r="22" role="slider" tabIndex={0} aria-label={c.dots === 'full' ? 'נקודה על הציר' : 'קצה על הציר'}
+              key={i} className="qln-hit" cx={s.toX(e.v)} cy={y} r="22" role="slider" tabIndex={0} aria-label={pin === 'flag' ? 'הדגל' : c.dots === 'full' ? 'נקודה על הציר' : 'קצה על הציר'}
               aria-valuemin={c.lo} aria-valuemax={c.hi} aria-valuenow={e.v} aria-valuetext={c.dots === 'full' ? sayNum(e.v) : `${sayNum(e.v)}, ${dotWord(e)}`}
               onKeyDown={(k) => keys(k, i)} onFocus={() => onPick(i)}
             />
@@ -129,7 +145,7 @@ export default function MarkLine({ c, value, sel, mark, locked, above, links, hi
 
 export const ROW_COLORS = ['#2563eb', '#ea580c'];   // his own colours of the two rows (chapter 3)
 export function SetRows({ min, max, rows, result, label }) {
-  const c = { min, max }, x0 = 46, x1 = 266, s = scale(c, x0, x1), Y = [16, 40], ax = 68;
+  const c = { min, max }, x0 = 46, x1 = 266, s = scaleOf(c, x0, x1), Y = [16, 40], ax = 68;
   const hot = [...new Set(rows.flatMap((r) => r.ends.map((e) => e.v)))];
   return (
     <div className="qln-box is-locked">

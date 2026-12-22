@@ -1434,7 +1434,7 @@ function ChapterLineEq(){
 const CHAPTERS=[
   {label:'0. מערכת הצירים',comp:Chapter0},
   {label:'1. קריאת נקודות',comp:()=><GeoHost Base={Chapter1} list={LF_MORE[1]}/>},
-  {label:'2. סימון נקודות',comp:Chapter2},
+  {label:'2. סימון נקודות',comp:()=><GeoHost Base={Chapter2} list={LF_MORE[2]}/>},
   {label:'3. מבוא לפונקציות',comp:()=><NewChapter ch={functionsIntro}/>},
   {label:'4. קו ישר ושיפוע',comp:ChapterSlopeIntro},
   {label:'5. חישוב שיפוע',comp:()=><GeoHost Base={Chapter3} list={LF_MORE[5]}/>},
