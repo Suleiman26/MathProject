@@ -5488,6 +5488,61 @@
       "ref": "src/topics/triangles/types/AngleToSide.jsx, angle-to-side.js; src/components/geo/"
     },
     {
+      "id": "tri-3-7-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › נקודה אחת, שלושה תפקידים",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-7-e",
+      "type": "נקודה אחת, שלושה תפקידים",
+      "desc": "גוררים נקודה על צלע של משולש עד שהקטע מהקודקוד הוא תיכון, גובה או חוצה זווית. במשולש שווה שוקיים מגלים שאותה נקודה ממלאת את שלושת התפקידים.",
+      "answer": [
+        "drag-point"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/OnePoint.jsx, one-point.js; src/components/geo/GeoDrag.jsx"
+    },
+    {
+      "id": "tri-3-4-d",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › גוררים עד שוויון",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-4-d",
+      "type": "גוררים עד שוויון",
+      "desc": "על רשת נקודות נתון הבסיס. מסמנים שלושה מקומות שונים לקודקוד הראש כך ששתי השוקיים שוות, ואז בוחרים על איזה קו נמצאים כל המקומות.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/DragEqual.jsx, drag-equal.js; src/components/graph/GraphStep.jsx"
+    },
+    {
+      "id": "tri-3-1-f",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › בונים סביב קטע נתון",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-1-f",
+      "type": "בונים סביב קטע נתון",
+      "desc": "על רשת נקודות נתון קטע. מסמנים קודקוד שלישי כך שהקטע יהיה היתר, ואז כך שהוא יהיה ניצב, ובוחרים איפה נמצאת הזווית הישרה.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/AroundSegment.jsx, around-segment.js; src/components/graph/GraphStep.jsx"
+    },
+    {
+      "id": "tri-3-7-f",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › הגובה שבחוץ",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-7-f",
+      "type": "הגובה שבחוץ",
+      "desc": "משולש קהה זווית על רשת נקודות. מסמנים איפה הגובה פוגש את הישר של הצלע, גם מחוץ למשולש, ואז בוחרים איפה נופל הגובה מקודקוד אחר.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/HeightOutside.jsx, height-outside.js; src/components/graph/GraphStep.jsx"
+    },
+    {
       "id": "qd-5-5-c",
       "date": "2026-12-23",
       "tab": "5. טרפז › תרגול נוסף › שלושה משולשים שווי-צלעות",
