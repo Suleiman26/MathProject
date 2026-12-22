@@ -5126,6 +5126,58 @@
       ],
       "level": "medium",
       "ref": "src/topics/quadrilaterals/types/KiteTriangles.jsx, kite-triangles.js"
+    },
+    {
+      "id": "qd-1-1-b",
+      "date": "2026-12-23",
+      "tab": "1. ריבוע › תרגול נוסף › ריצוף חדר",
+      "href": "/topics/quadrilaterals?ch=1.%20%D7%A8%D7%99%D7%91%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-1-1-b",
+      "type": "ריצוף חדר",
+      "desc": "חדר ריבועי במטרים ואריחים בסנטימטרים. מוצאים כמה אריחים יש בשורה אחת, ואז כמה בכל החדר. השורה והרצפה מתמלאות בציור אחרי כל תשובה נכונה.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/RoomTiles.jsx, room-tiles.js"
+    },
+    {
+      "id": "qd-2-1-a",
+      "date": "2026-12-23",
+      "tab": "2. מלבן › תרגול נוסף › חדר בצורת ר׳",
+      "href": "/topics/quadrilaterals?ch=2.%20%D7%9E%D7%9C%D7%91%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-2-1-a",
+      "type": "חדר בצורת ר׳",
+      "desc": "תוכנית של חדר: מלבן שחסרה ממנו פינה. מוצאים את השטח, ואז את ההיקף, ומגלים שהוא נשאר כמו של המלבן השלם.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/LRoom.jsx, l-room.js"
+    },
+    {
+      "id": "qd-3-2-b",
+      "date": "2026-12-23",
+      "tab": "3. מעוין › תרגול נוסף › חלון בצורת מעוין",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-2-b",
+      "type": "חלון בצורת מעוין",
+      "desc": "מאלכסוני החלון מוצאים את השטח בסנטימטר רבוע, עוברים למטר רבוע, ומחשבים כמה עולה הזכוכית.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/RhombWindow.jsx, rhomb-window.js"
+    },
+    {
+      "id": "qd-6-2-a",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › עפיפון מנייר",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-2-a",
+      "type": "עפיפון מנייר",
+      "desc": "המקלות של העפיפון הם האלכסונים. מוצאים כמה נייר צריך לעפיפון אחד, ואז לכמה עפיפונים, או כמה עפיפונים אפשר להכין מהנייר שיש.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/PaperKite.jsx, paper-kite.js"
     }
   ]
 }
