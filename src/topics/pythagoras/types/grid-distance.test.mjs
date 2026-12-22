@@ -25,10 +25,11 @@ test('every drawing: clear texts, a true mark, no paper line through a text that
   for (const c of cards.slice(0, 2500)) {
     const L = layout(c.fig, { H, pad: PAD, under: c.under }); assert.deepEqual(textErrors(L), [], sigOf(c)); assert.equal(L.s, 22);
     assert.deepEqual(honestyIssues({ ...c.fig, polys: [] }), []);
-    for (const [u, texts] of [[c.before, L.texts.filter((t) => t.kind === 'letter')], [c.under, L.texts]]) for (const m of u()[0].d.matchAll(/M([\d.]+) ([\d.]+)([HV])([\d.]+)/g)) {
+    for (const [u, texts] of [[c.before, []], [c.under, L.texts]]) for (const m of u()[0].d.matchAll(/M([\d.]+) ([\d.]+)([HV])([\d.]+)/g)) {
       const [x, y, e] = [+m[1], +m[2], +m[4]], [x1, y1] = m[3] === 'H' ? [e, y] : [x, e];
       for (const t of texts) assert.ok(x1 < t.x - t.w / 2 || x > t.x + t.w / 2 || y1 < t.y - t.h / 2 || y > t.y + t.h / 2, `${sigOf(c)} ${t.text}`);
     }
+    for (const [n, P] of [['_a', 'A'], ['_b', 'B']]) { const [p, q] = c.fig.points[n], [x, y] = c.fig.points[P]; assert.ok(p > 0 && p < COLS && q > 0 && q < ROWS && Math.abs(p - x) === 0.5 && Math.abs(q - y) === 0.5); for (const t of L.texts) assert.ok(Math.abs(t.x - L.pts[n][0]) > t.w / 2 + 5 || Math.abs(t.y - L.pts[n][1]) > t.h / 2 + 5, `${sigOf(c)} ${t.text} on ${P}`); }
     assert.ok(!/\d/.test(c.figLabels[0])); assert.ok(!c.figLabels[1].includes(String(c.d)) || [c.dx, c.dy].includes(c.d));
   }
   assert.equal(light(0).veil[LEG_X], 'hide'); assert.equal(light(1, ['shown']).veil[LEG_X], 'shown'); assert.equal(light(1, ['done']).veil[DIST], 'ask'); assert.equal(light(2, ['done', 'done']).veil[DIST], 'found');

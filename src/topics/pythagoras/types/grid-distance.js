@@ -21,15 +21,18 @@ export const KINDS = ['whole', 'long'];
 
 export function gridFig({ dx, dy, sx, sy, at: [x, y] }) {
   const A = [x, y], B = [x + sx * dx, y + sy * dy];
+  // each letter stands in the middle of a square beside its point (never on a line): away from the triangle when the paper goes on there
+  const inside = ([p, q]) => p > 0 && p < COLS && q > 0 && q < ROWS, spot = (P, ways) => ways.map(([u, w]) => [P[0] + u / 2, P[1] + w / 2]).find(inside);
+  const _a = spot(A, [[-sx, -sy], [-sx, sy], [sx, -sy]]), _b = spot(B, [[sx, sy], [sx, -sy], [-sx, sy]]);
   return {
-    points: { A, B, _C: [B[0], A[1]] }, hide: ['_C'], frame: [[0, 0], [COLS, ROWS]], handles: ['A', 'B'], body: true,
+    points: { A, B, _C: [B[0], A[1]], _a, _b }, hide: ['A', 'B', '_C', '_a', '_b'], frame: [[0, 0], [COLS, ROWS]], handles: ['_a', '_b'],
     polys: [{ id: 't', pts: ['A', '_C', 'B'] }], angles: [{ v: '_C', a: 'A', b: 'B', right: true }],
     sides: [{ a: 'A', b: '_C', value: String(dx) }, { a: '_C', b: 'B', value: String(dy) }, { a: 'A', b: 'B', value: String(D2(Math.hypot(dx, dy))) }],
   };
 }
 /** the squared paper as a layer under the figure. Its lines stop around every text that shows now, so no letter or number stands on a line */
 export function paper(fig, all) {
-  const texts = layout(fig, { H, pad: PAD }).texts.filter((t) => all || t.kind === 'letter');
+  const texts = all ? layout(fig, { H, pad: PAD }).texts : [];
   const cut = (from, to, hit) => {                       // [from, to] without the parts under a text
     let parts = [[from, to]];
     for (const [a, b] of hit) parts = parts.flatMap(([p, q]) => (b <= p || a >= q ? [[p, q]] : [[p, a], [b, q]].filter(([m, n]) => n - m > 1)));

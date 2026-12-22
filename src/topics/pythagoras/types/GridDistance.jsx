@@ -18,7 +18,12 @@ const view = (it, st) => {
         <p className="srn-story pst-story"><Glued text={it.text} /></p>
         <div className="pst-fig">
           <GeoFig fig={it.fig} h={H} pad={PAD} under={k ? it.under : it.before} {...light(k, st)} label={it.figLabels[k ? 1 : 0]} className={`pst-stage pyy-grid${k ? '' : ' is-early'}`}>
-            {(L) => ['A', 'B'].map((n) => <circle key={n} className="pyy-pt" cx={L.pts[n][0]} cy={L.pts[n][1]} r="5" />)}
+            {(L) => ['A', 'B'].map((n) => (
+              <g key={n}>
+                <circle className="pyy-pt" cx={L.pts[n][0]} cy={L.pts[n][1]} r="4.5" />
+                <text className="gk-t gk-t--letter" x={L.pts[`_${n.toLowerCase()}`][0]} y={L.pts[`_${n.toLowerCase()}`][1]} textAnchor="middle" dominantBaseline="central">{n}</text>
+              </g>
+            ))}
           </GeoFig>
         </div>
       </>
