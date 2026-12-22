@@ -5,7 +5,8 @@ import { seeded } from '../../equations-advanced/more-kit.js';
 import { makeDeck, TEXT } from './two-triangles.js';
 import { shows, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
 
-const cards = []; { const d = makeDeck(seeded(21)); for (let i = 0; i < 700; i++) cards.push(d()); }
+const N = Number(process.env.QD_N || 400);                          // a card here is laid out up to six times (25 ms): QD_N=2000 for the long run
+const cards = []; { const d = makeDeck(seeded(21)); for (let i = 0; i < N; i++) cards.push(d()); }
 const num = (t) => parseInt(t, 10);
 
 test('the truth from the drawing: the four given angles give everything; honest and free', () => {
@@ -33,5 +34,5 @@ test('messages: clean, true, no answer in them', () => {
 });
 test('many cards, never the same twice in a row', () => {
   cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); });
-  assert.ok(different(cards) > 500, String(different(cards)));
+  assert.ok(different(cards) > 0.7 * N, String(different(cards)));
 });
