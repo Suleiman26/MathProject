@@ -144,7 +144,7 @@ export default function Pieces({
   const selPc = sel && pieces.find((p) => p.id === sel);
   return (
     <div className={`gk-pcs${locked ? ' is-locked' : ''}`}>
-      <div className={`gk-stage${grid ? ' gk-stage--dots' : ''}`} data-h={h}>
+      <div className={`gk-stage${grid ? ' gk-stage--dots' : ''}`} data-h={h} data-mp-keep="">
         <svg ref={svgRef} className="gk-fig" viewBox={`0 0 ${STAGE_W} ${h}`} width={STAGE_W} height={h} direction="ltr" role="group" aria-label={label}>
           {dots.map((p, i) => <circle key={`g${i}`} className="gk-grid" cx={r1(p[0])} cy={r1(p[1])} r="1.3" />)}
           {slots.map((s) => <polygon key={s.id} className="gk-pc-slot" points={s.pts.map(fit.to).map((q) => q.map(r1).join(',')).join(' ')} />)}

@@ -13,7 +13,7 @@ const view = (it, st) => ({
   head: (
     <>
       <p className="srn-story tm-story"><Glued text={it.text} /></p>
-      <GeoFig fig={it.fig} h={200} veil={it.veil(!!st[0])} label={it.figLabel} />
+      <GeoFig fig={it.fig} h="snug" veil={it.veil(!!st[0])} label={it.figLabel} />
     </>
   ),
   steps: [{ kind: 'own', Comp: EqStep, props: { label: TEXT.label, ask: it.ask, pick: it.pick, equation: it.equation, answer: it.answer, solvedText: it.solvedText } }],

@@ -57,7 +57,7 @@ export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse,
   }).filter(Boolean);
 
   return (
-    <div className={`gk-stage${paper === 'dots' || fig.grid ? ' gk-stage--dots' : ''}${className ? ` ${className}` : ''}`} data-h={H}>
+    <div className={`gk-stage${paper === 'dots' || fig.grid ? ' gk-stage--dots' : ''}${className ? ` ${className}` : ''}`} data-h={H} data-mp-keep="">{/* the layout centres it; mp-runtime must not slide it when something appears */}
       <svg
         key={pulse} className={`gk-fig${pulse ? ' gk-pulse' : ''}`} viewBox={`0 0 ${STAGE_W} ${H}`} width={STAGE_W} height={H}
         role="img" aria-label={label} direction="ltr"

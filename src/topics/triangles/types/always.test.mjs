@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { lintW } from '../../equations-advanced/more-testkit.mjs';
-import { layout, honestyIssues, angleDeg } from '../../../components/geo/geo-core.js';
+import { layout, honestyIssues, angleDeg, snugH } from '../../../components/geo/geo-core.js';
 import { makeDeck, CLAIMS, TRIPLES, TEXT, tripleFig } from './always.js';
 
 const cards = []; { const d = makeDeck(seeded(21)); for (let i = 0; i < 3600; i++) cards.push(d()); }
@@ -11,7 +11,7 @@ const ALL = []; for (let a = 1; a < 179; a++) for (let b = 1; a + b < 180; b++) 
 const cnt = (t, f) => t.filter(f).length;
 /* the claim read from its WORDS → a test on a triangle (null = the "if" part does not hold) */
 function read(text) {
-  const n = [...text.replace(/\((גדולה|קטנה) מ-\[\[90°\]\]\)/g, '').matchAll(/(\d+)°/g)].map((m) => +m[1]);
+  const n = [...text.replace(/\((גדולה|קטנה|גדולות|קטנות) מ-\[\[90°\]\]\)/g, '').matchAll(/(\d+)°/g)].map((m) => +m[1]);
   const T = [
     [/^יש במשולש לפחות שתי זוויות חדות/, (t) => cnt(t, (v) => v < 90) >= 2],
     [/^הסכום של שתי זוויות במשולש קטן/, (t) => [0, 1, 2].every((i) => 180 - t[i] < n[0])],
@@ -62,11 +62,21 @@ test('texts are clean; n6: the sum is said right', () => {
   }
   assert.ok(TEXT.askPair);
 });
+test('the gloss agrees with its noun; the reasons: only the right one is true, and it is not the one to guess by its length', () => {
+  let long = 0, all = 0;
+  for (const c of new Map(cards.map((x) => [x.id, x])).values()) {
+    assert.ok(!/זוויות (חדות|קהות) \((גדולה|קטנה) /.test(c.text) && !/זווית (חדה|קהה) \((גדולות|קטנות) /.test(c.text), c.text);
+    if (c.t === 'sometimes') continue;
+    const len = (k) => c.opts.find((o) => o.key === k).text.replace(/[[\]]/g, '').length;
+    all++; if (len('r') > Math.max(len('w1'), len('w2'))) long++;
+  }
+  assert.equal(all, 12); assert.ok(long <= 6, `the right reason is the longest on ${long} of ${all}`);
+});
 test('the drawn triangles: the printed angles are the drawn ones, every text clear', () => {
   for (const t of TRIPLES) {
     const fig = tripleFig(t), P = fig.points;
     for (const a of fig.angles) assert.ok(Math.abs(angleDeg(P[a.a], P[a.v], P[a.b]) - parseInt(a.value, 10)) < 1e-6);
-    assert.deepEqual(layout(fig, { H: 200 }).errors, [], String(t));
+    for (const H of [136, 168, 200].filter((x) => x >= snugH(fig))) assert.deepEqual(layout(fig, { H }).errors, [], `${t} H ${H}`);   // a pair is drawn at the larger height of the two
     assert.deepEqual(honestyIssues(fig, { shown: ['_P', '_Q', '_R'] }).filter((x) => !/unmarked$/.test(x) || /looks/.test(x)), [], String(t));
   }
 });
