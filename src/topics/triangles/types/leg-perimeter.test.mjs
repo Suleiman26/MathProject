@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { lintW, ev } from '../../equations-advanced/more-testkit.mjs';
-import { layout, honestyIssues } from '../../../components/geo/geo-core.js';
+import { layout, honestyIssues, snugH } from '../../../components/geo/geo-core.js';
 import { makeDeck, TEXT } from './leg-perimeter.js';
 
 const cards = []; { const d = makeDeck(seeded(8)); for (let i = 0; i < 4000; i++) cards.push(d()); }
@@ -27,7 +27,7 @@ test('texts and drawings', () => {
     for (const t of [c.text, c.ask, ...c.solvedText, TEXT.lesson, ...c.pick.opts.filter((e) => e !== c.pick.right).map(c.pick.msg)]) assert.deepEqual(lintW(t), [], t);
     for (const e of c.pick.opts) if (e !== c.pick.right) assert.ok(!/\d/.test(c.pick.msg(e)), 'a message names no number');
   }
-  for (const c of new Map(cards.map((x) => [x.sig, x])).values()) { assert.deepEqual(honestyIssues(c.fig), [], c.sig); assert.deepEqual(layout(c.fig, { H: 200 }).errors, [], c.sig); }
+  for (const c of new Map(cards.map((x) => [x.sig, x])).values()) { assert.deepEqual(honestyIssues(c.fig), [], c.sig); assert.deepEqual(layout(c.fig, { H: snugH(c.fig) }).errors, [], c.sig); }
 });
 test('the deck: both directions equally, the right equation in every place, many cards', () => {
   assert.equal(cards.filter((c) => c.kind === 'leg').length, 2000);
