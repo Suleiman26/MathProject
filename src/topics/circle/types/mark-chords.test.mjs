@@ -1,7 +1,7 @@
 // node --test src/topics/circle/types/mark-chords.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeDeck, step1, step2, TEXT, C, R, H, FIRST } from './mark-chords.js';
+import { makeDeck, step1, step2, list, TEXT, C, R, H, FIRST } from './mark-chords.js';
 import { seeded } from './circ-kit.js';
 import { lint, noStop, sample, share, maths } from './circ-testkit.mjs';
 import { gradePick, pickAt, clearSpot, len, distLine, apart, TAG } from './pick-core.js';
@@ -59,6 +59,10 @@ test('messages: true for the line, only about a marked one, never the number of 
       assert.ok(n > 0, g.msg);
     }
   }
+});
+test('a list of lines: every number apart, in the reading order of the sentence', () => {
+  assert.equal(list([2]), '[[2]]'); assert.equal(list([1, 6]), '[[1]] ו-[[6]]'); assert.equal(list([4, 5, 6]), '[[4]], [[5]] ו-[[6]]');
+  for (const it of cards) { assert.deepEqual(maths(step2(it).solved), it.radii.map(String)); assert.deepEqual(maths(step1(it).solved), [...it.chords, ...(it.diam ? [it.diam] : [])].map(String)); }
 });
 test('the mix of the cards, and what a shortcut is worth', () => {
   const has = (k) => (c) => c.kinds.includes(k), kind = (c, f) => c.lines.filter((l) => f(l)).map((l) => l.id).join();

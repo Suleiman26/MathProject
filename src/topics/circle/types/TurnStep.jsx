@@ -45,7 +45,7 @@ function Settled({ base, from, to, shown }) {
     id = requestAnimationFrame(go);
     return () => cancelAnimationFrame(id);
   }, [from, to]);
-  const q = on(C, R + (Math.abs(Math.sin(((base + to / 2) * Math.PI) / 180)) > 0.8 ? 17 : 24), base + to / 2);
+  const mid = ((base + to / 2) * Math.PI) / 180, q = on(C, R + 9 + 19 * Math.abs(Math.cos(mid)) + 7 * Math.abs(Math.sin(mid)), base + to / 2);   // a 38 × 14 label, 9 off the circle
   return (
     <Circle base={base} a={from + (to - from) * t} cls={shown ? ' is-told' : ' is-right'} say={`זווית מרכזית של ${to} מעלות`}>
       <text className="qcl-deg" stroke="none" x={q[0]} y={q[1] + 5.5}>{to}°</text>

@@ -126,7 +126,8 @@ const NOT_RAD = {
 const kindAt = (it, id) => it.lines.find((l) => l.id === id).kind;
 export const wrong1 = (it, id) => `קו [[${id}]] ${NOT_CHORD[kindAt(it, id)]}`;
 export const wrong2 = (it, id) => `קו [[${id}]] ${NOT_RAD[kindAt(it, id)]}`;
-const list = (ids) => `[[${ids.join(', ')}]]`;
+/** every number is its own piece, so the list runs right to left like the sentence around it: 4, 5 ו-6 */
+export const list = (ids) => (ids.length < 2 ? `[[${ids[0]}]]` : `${ids.slice(0, -1).map((n) => `[[${n}]]`).join(', ')} ו-[[${ids[ids.length - 1]}]]`);
 export const solved1 = (it) => `המיתרים הם קווים ${list(it.chords)}${it.diam ? `, וקו [[${it.diam}]] הוא גם קוטר` : ''}`;
 export const solved2 = (it) => (it.radii.length === 1 ? `הרדיוס היחיד הוא קו ${list(it.radii)}` : `הרדיוסים הם קווים ${list(it.radii)}`);
 export const step1 = (it) => ({ label: TEXT.labels[0], ask: TEXT.asks[0], name: TEXT.names, right: it.chords, wrong: (id) => wrong1(it, id), missing: TEXT.missing[0], solved: solved1(it) });
