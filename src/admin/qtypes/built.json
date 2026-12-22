@@ -4637,6 +4637,58 @@
       ],
       "level": "medium",
       "ref": "src/topics/intersection/LineOnCurve.jsx, line-on-curve.js; src/components/graph/"
+    },
+    {
+      "id": "qs-3-1-e",
+      "date": "2026-12-22",
+      "tab": "3. בידוד x² › תרגול נוסף › בלי לפתור",
+      "href": "/topics/quadratic-solver?ch=3.%20%D7%91%D7%99%D7%93%D7%95%D7%93%20x%C2%B2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-3-1-e",
+      "type": "כמה פתרונות יש?",
+      "desc": "שש משוואות ושלוש קופסאות: שני פתרונות, פתרון אחד, אין פתרון. ממיינים בלי לפתור עד הסוף, לפי המספר ש-x² שווה לו אחרי הבידוד (קופסה יכולה להישאר ריקה). הודעת הטעות מבודדת את x² ושואלת על הריבוע.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/NoSolving.jsx, no-solving.js; src/components/sort/"
+    },
+    {
+      "id": "ea-4-2-e",
+      "date": "2026-12-22",
+      "tab": "4 — לינארית עם מכנה › תרגול נוסף › אותו פתרון?",
+      "href": "/topics/equations-advanced?ch=4%20%E2%80%94%20%D7%9C%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%A2%D7%9D%20%D7%9E%D7%9B%D7%A0%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-4-2-e",
+      "type": "אותו פתרון או פתרון אחר?",
+      "desc": "משוואה עם שבר למעלה ושש משוואות שדומות לה. ממיינים לאילו יש אותו פתרון ולאילו פתרון אחר. הודעת הטעות אומרת מה עשו למשוואה, ובסוף רואים את הפתרון של כל כרטיס.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/SameSolution.jsx, same-solution.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "ea-6-5-f",
+      "date": "2026-12-22",
+      "tab": "6 — הכל יחד › תרגול נוסף › מה יישאר?",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-6-5-f",
+      "type": "לינארית או ריבועית?",
+      "desc": "חמש משוואות עם סוגריים ושתי קופסאות. לפני שפותחים סוגריים מחליטים אם האיברים עם x² מתבטלים ונשארת משוואה לינארית, או שנשארת ריבועית. בסוף רואים מה יצא מכל משוואה.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/WhatRemains.jsx, what-remains.js, match-kit.js; src/components/sort/"
+    },
+    {
+      "id": "ea-7-3-e",
+      "date": "2026-12-22",
+      "tab": "6 — הכל יחד › תרגול נוסף › איך זה מתפרק?",
+      "href": "/topics/equations-advanced?ch=6%20%E2%80%94%20%D7%94%D7%9B%D7%9C%20%D7%99%D7%97%D7%93&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-7-3-e",
+      "type": "ארבע שיטות, ארבע קופסאות",
+      "desc": "חמש משוואות ריבועיות לא מסודרות וארבע קופסאות: גורם משותף, הפרש ריבועים, סוגריים בריבוע, טרינום עם שני סוגריים שונים. מעבירים הכול לאגף אחד ומחליטים איך הביטוי מתפרק (קופסה יכולה להישאר ריקה). בסוף רואים את הפירוק של כל משוואה.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/HowFactors.jsx, how-factors.js, match-kit.js; src/components/sort/"
     }
   ]
 }
