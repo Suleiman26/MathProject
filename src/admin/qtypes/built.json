@@ -4510,6 +4510,77 @@
       ],
       "level": "medium",
       "ref": "src/topics/parabola-practice/types/NoFormula.jsx, no-formula.js; src/components/graph/"
+    },
+    {
+      "id": "pp-1-1-d",
+      "date": "2026-12-22",
+      "tab": "1. השפעת מקדמים › תרגול נוסף › דרך שתי נקודות",
+      "href": "/topics/parabola-practice?ch=1.%20%D7%94%D7%A9%D7%A4%D7%A2%D7%AA%20%D7%9E%D7%A7%D7%93%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-1-1-d",
+      "type": "פרבולה דרך שתי נקודות",
+      "desc": "שתי נקודות מסומנות, ושני מחוונים קובעים את a ואת c. הפרבולה מצוירת רק אחרי בדיקה, אז מחשבים קודם. אחר כך הגובה ב-x שמחוץ לשרטוט, בהקלדה.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/TwoCoefs.jsx, two-coefs.js"
+    },
+    {
+      "id": "lf-5-1-f",
+      "date": "2026-12-22",
+      "tab": "5. חישוב שיפוע › תרגול נוסף › מדרגות שוות",
+      "href": "/topics/linear-function?ch=5.%20%D7%97%D7%99%D7%A9%D7%95%D7%91%20%D7%A9%D7%99%D7%A4%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=lf-5-1-f",
+      "type": "מדרגות שוות",
+      "desc": "שיפוע נתון ובונים לו שתי מדרגות בגדלים שונים במחוון: פעם כמה למעלה או למטה, ופעם כמה ימינה. בסוף מדרגה ארוכה שלא נכנסת לשרטוט, בהקלדה.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/linear-function/EqualStairs.jsx, equal-stairs.js"
+    },
+    {
+      "id": "ix-2-1-e",
+      "date": "2026-12-22",
+      "tab": "2. ישר–פרבולה › תרגול נוסף › ישר אופקי",
+      "href": "/topics/intersection?ch=2.%20%D7%99%D7%A9%D7%A8%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-2-1-e",
+      "type": "ישר אופקי שעולה ויורד",
+      "desc": "משוואה של פרבולה, והמחוון קובע את הגובה של ישר אופקי שיש לו איתה נקודה משותפת אחת. הפרבולה מצוירת רק בסוף. אחר כך בוחרים לאילו k אין נקודות משותפות.",
+      "answer": [
+        "slider",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/HorizontalLine.jsx, horizontal-line.js, slide-kit.js"
+    },
+    {
+      "id": "ix-3-2-d",
+      "date": "2026-12-22",
+      "tab": "3. פרבולה–פרבולה › תרגול נוסף › פרבולה שזזה",
+      "href": "/topics/intersection?ch=3.%20%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94%E2%80%93%D7%A4%D7%A8%D7%91%D7%95%D7%9C%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ix-3-2-d",
+      "type": "פרבולה שזזה",
+      "desc": "פרבולה אחת קבועה, והמחוון קובע את c של פרבולה שפתוחה לכיוון ההפוך, כדי שייפגשו ב-x הנתון. אחר כך בוחרים לאילו c הן לא נפגשות, ובסוף מזיזים בחופשיות.",
+      "answer": [
+        "slider",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/intersection/MeetingParabolas.jsx, meeting-parabolas.js, slide-kit.js"
+    },
+    {
+      "id": "pp-1-1-f",
+      "date": "2026-12-22",
+      "tab": "1. השפעת מקדמים › תרגול נוסף › השביל של הקודקוד",
+      "href": "/topics/parabola-practice?ch=1.%20%D7%94%D7%A9%D7%A4%D7%A2%D7%AA%20%D7%9E%D7%A7%D7%93%D7%9E%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-1-1-f",
+      "type": "השביל של הקודקוד",
+      "desc": "מזיזים את b והקודקוד משאיר נקודות וטבלה. לפי הקשר מוצאים איפה הוא יהיה ב-b רחוק, ואחר כך בוחרים איזו נקודה של הפרבולה לא זזה.",
+      "answer": [
+        "slider",
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/VertexTrail.jsx, vertex-trail.js"
     }
   ]
 }
