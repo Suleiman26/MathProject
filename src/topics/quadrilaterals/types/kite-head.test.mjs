@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { makeDeck, TEXT, H, POOL } from './kite-head.js';
+import { makeDeck, TEXT, POOL } from './kite-head.js';
 import { shows, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(6)); for (let i = 0; i < 3000; i++) cards.push(d()); }
@@ -13,7 +13,7 @@ test('the truth from the drawing: only T and B are written; R = L = (360 âˆ’ T â
     const s = shows(c.fig, c.veil(0)), T = parseInt(s['a:T'], 10), B = parseInt(s['a:B'], 10);
     assert.equal(s['a:R'], '?'); assert.equal(s['a:L'], '?');
     assert.deepEqual(c.check([String((360 - T - B) / 2)]).ok, [true]);
-    assert.equal(c.line, `${T} + ${c.x} + ${B} + ${c.x} = 360`); figOk(c.fig, H);
+    assert.equal(c.line, `${T} + ${c.x} + ${B} + ${c.x} = 360`); figOk(c.fig, c.h);
     assert.ok(c.x !== T && c.x !== B);
   }
 });

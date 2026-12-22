@@ -2,11 +2,12 @@
    it, then BD (when it is equilateral) or the base angle (when it is only isosceles). The angle at A or the whole ∢ABC is given,
    the side or the perimeter: the givens never tell which kind of card it is. */
 import { pick, ri, shuffle } from '../../equations-advanced/more-kit.js';
-import { rhomb, withAngles, withSides, veil, checkNums, deck, noAngle } from './qd-kit.js';
+import { rhomb, withAngles, withSides, veil, checkNums, deck, noAngle, fitH } from './qd-kit.js';
 
 export const TEXT = {
   title: 'המשולש שבתוך המעוין', label1: '1. איזה משולש נוצר?', label2: '2. מוצאים בעזרת המשולש',
 };
+/** the highest the drawing may be; a low figure gets less (fitH) */
 export const H = 200;
 export const CM = 'ס"מ';
 export const OTHER = [40, 50, 70, 80];                             // head angles that give no equilateral triangle
@@ -21,6 +22,7 @@ export function makeCard(r, kind, key) {
   const A = eq ? 60 : pick(r, OTHER), s = his ? 7 : ri(r, 3, 15), P = 4 * s, whole = 180 - A, base = whole / 2;
   const c = { key, kind, eq, A, s, P, whole, base, given: ang, len, fig: figOf(A, s), sig: `${len}${ang}${A},${s}` };
   const L = len === 's' ? `אורך הצלע הוא [[${s}]]\u00a0${CM}` : `ההיקף הוא [[${P}]]\u00a0${CM}`, G = ang === 'A' ? `[[∢A = ${A}°]]` : `[[∢ABC = ${whole}°]]`;
+  c.h = fitH(c.fig, H);
   c.text = `האלכסון [[BD]] יוצר בתוך המעוין [[ABCD]] את המשולש [[ABD]], ונתונים: ${L}, וגם ${G}`;
   c.ask1 = 'איזה משולש הוא [[ABD]]?';
   c.opts = shuffle(r, Object.keys(SAY)).map((key2) => ({ key: key2, text: SAY[key2] }));

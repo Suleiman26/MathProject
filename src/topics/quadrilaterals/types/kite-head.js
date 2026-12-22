@@ -1,12 +1,13 @@
 /* qtype qd-6-1-a "זווית הראש והזווית שמולה": a kite with only ∢T and ∢B given → which angle equals ∢R (or ∢L), then its size.
    Three angles and 360 are not enough here: the equal pair must be used. */
-import { pick, shuffle } from '../../equations-advanced/more-kit.js';
-import { kite, withAngles, issues, veil, checkNums, deck, sumLine, noAngle, KITE } from './qd-kit.js';
+import { shuffle } from '../../equations-advanced/more-kit.js';
+import { kite, withAngles, issues, veil, checkNums, deck, sumLine, noAngle, KITE, fitH, draw } from './qd-kit.js';
 
 export const TEXT = {
   title: 'זווית הראש והזווית שמולה', label1: '1. הזוויות השוות', label2: '2. כמה מעלות בכל אחת?',
   lesson: 'בדלתון שתי זוויות הצד (בין הצלעות הלא-שוות) שוות: מחסרים מ-[[360°]] את שתי האחרות, ומחלקים ל-[[2]]',
 };
+/** the highest the drawing may be; a low figure gets less (fitH) */
 export const H = 288;                                              // 288: the two side angles stand level, beside each other
 const step5 = (a, b) => Array.from({ length: (b - a) / 5 + 1 }, (_, i) => a + 5 * i);
 /** a kite that is easy to read: not a needle, not a flat strip, R and L not squeezed to one end (his own limits) */
@@ -15,14 +16,16 @@ export function readable(T, B) {
   return y >= 0.2 && y <= 0.8 && 2 * w >= 0.45 && 2 * w <= 1.7;
 }
 export const figOf = (T, B) => { const x = (360 - T - B) / 2; return withAngles(kite({ T, B }), { T, B, R: x, L: x }); };
-let pool = null;
-export const POOL = () => pool || (pool = step5(40, 130).flatMap((T) => step5(30, 110).filter((B) => {
+const PAIRS = step5(40, 130).flatMap((T) => step5(30, 110).filter((B) => {
   const x = (360 - T - B) / 2;
-  return ![T, B, x].some((v) => v === 85 || v === 95) && x % 5 === 0 && x !== 90 && x <= 140 && x !== T && x !== B && Math.abs(T - B) >= 20 && readable(T, B) && !issues(figOf(T, B), H).length;
-}).map((B) => [T, B])));
+  return ![T, B, x].some((v) => v === 85 || v === 95) && x % 5 === 0 && x !== 90 && x <= 140 && x !== T && x !== B && Math.abs(T - B) >= 20 && readable(T, B);
+}).map((B) => [T, B]));
+const clean = ([T, B]) => !issues(figOf(T, B), H).length;
+export const POOL = () => PAIRS.filter(clean);
 export function makeCard(r, kind, key) {
-  const [T, B] = kind === 'his' ? [70, 50] : pick(r, POOL()), x = (360 - T - B) / 2, ask = kind === 'L' ? 'L' : 'R', mate = ask === 'R' ? 'L' : 'R';
+  const [T, B] = kind === 'his' ? [70, 50] : draw(r, PAIRS, clean), x = (360 - T - B) / 2, ask = kind === 'L' ? 'L' : 'R', mate = ask === 'R' ? 'L' : 'R';
   const c = { key, kind, T, B, x, ask, mate, fig: figOf(T, B), sig: `${T},${B}` };
+  c.h = fitH(c.fig, H);
   c.text = 'בדלתון [[TRBL]] זווית הראש [[∢T]] והזווית שמולה [[∢B]] נתונות. מצאו את שתי זוויות הצד (בין הצלעות הלא-שוות)';
   c.ask1 = `איזו זווית שווה ל-[[∢${ask}]]?`;
   c.opts = shuffle(r, KITE.filter((n) => n !== ask)).map((n) => ({ key: n, text: `[[∢${n}]]` }));

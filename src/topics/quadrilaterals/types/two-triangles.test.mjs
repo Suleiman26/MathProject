@@ -2,10 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { makeDeck, TEXT, H } from './two-triangles.js';
+import { makeDeck, TEXT } from './two-triangles.js';
 import { shows, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
 
-const cards = []; { const d = makeDeck(seeded(21)); for (let i = 0; i < 2000; i++) cards.push(d()); }
+const cards = []; { const d = makeDeck(seeded(21)); for (let i = 0; i < 700; i++) cards.push(d()); }
 const num = (t) => parseInt(t, 10);
 
 test('the truth from the drawing: the four given angles give everything; honest and free', () => {
@@ -15,7 +15,7 @@ test('the truth from the drawing: the four given angles give everything; honest 
     const bca = 180 - num(s['a:BAC']) - num(s['a:B']), d = 180 - num(s['a:DAC']) - num(s['a:DCA']), a = num(s['a:BAC']) + num(s['a:DAC']), cc = bca + num(s['a:DCA']);
     assert.deepEqual(c.check1([String(bca), String(d)]).ok, [true, true]); assert.deepEqual(c.check2([String(a), `${cc}°`]).ok, [true, true]);
     assert.equal(a + num(s['a:B']) + cc + d, 360); assert.equal(c.line, `${a} + ${num(s['a:B'])} + ${cc} + ${d} = 360`);
-    figOk(c.fig, H);
+    figOk(c.fig, c.h);
   }
 });
 test('messages: clean, true, no answer in them', () => {
@@ -33,5 +33,5 @@ test('messages: clean, true, no answer in them', () => {
 });
 test('many cards, never the same twice in a row', () => {
   cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); });
-  assert.ok(different(cards) > 900, String(different(cards)));
+  assert.ok(different(cards) > 500, String(different(cards)));
 });

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { angleDeg } from '../../../components/geo/geo-core.js';
-import { makeDeck, TEXT, H } from './past-side.js';
+import { makeDeck, TEXT } from './past-side.js';
 import { shows, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(9)); for (let i = 0; i < 2000; i++) cards.push(d()); }
@@ -16,7 +16,7 @@ test('the truth from the drawing: only the outside angle is written, beside the 
     assert.ok(Math.abs(angleDeg(P[p], P[V], P[`_${c.side}`]) - 180) < 1e-4, 'straight on');
     const o = ['A', 'B', 'C', 'D'], opp = o[(o.indexOf(V) + 2) % 4], want = c.rest.map((n) => (n === opp ? 180 - out : out));
     assert.deepEqual(c.check1([String(180 - out)]).ok, [true]); assert.deepEqual(c.check2(want.map(String)).ok, [true, true, true]);
-    assert.match(c.text, new RegExp(`${out}°`)); figOk(c.fig, H);
+    assert.match(c.text, new RegExp(`${out}°`)); figOk(c.fig, c.h);
   }
 });
 test('messages', () => {

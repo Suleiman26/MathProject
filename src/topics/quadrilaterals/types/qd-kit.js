@@ -28,6 +28,11 @@
    3 IS IT CLEAN?  issues(fig, h, { shown }) → [] when honest AND every text is free AND no angle's number slid past another line
      (the equal sides of a parallelogram are known). Run it for every card, at the h of the screen.
      settle(makers, h, { shown }) → the first clean figure of a list of functions (else null). Use it in the generator.
+     fitH(fig, max) → the height of the drawing: the lowest of 136 … 288 (up to max) that draws it as big as max does and stays clean
+     (settle or draw at max first), so a low figure never floats in a high frame. Keep it on the card (c.h = fitH(c.fig, 240)): it is the same through all the steps.
+     Up to 200 the frame does it alone (Head h="snug", the default); tall figures (kites, a side that goes on) take 240 or 288.
+     draw(r, list, ok) → a random item that passes ok. Never filter a whole list with issues() on the page: a layout takes 5 ms on a
+     Mac, so a list of 100 stops a phone for seconds. (In the test: do go over the whole list.)
    4 WHAT SHOWS NOW   veil({ ask, wait, hide, found }) lists of names ('B', 'BAC', '|AB' for a side) → GeoFig veil. Lay the figure out once
      with the final values and change only the veil: nothing moves.
    5 CHECKING   checkNums(it, step, { answers, names, msg }) → a NumStep check: reads "40°" too, the same wrong answer again is only
@@ -36,10 +41,10 @@
      one; msg(i, v) → the text for a wrong v.
      noAngle(v, 180 | 360) → the message for a number that is no angle at all, or null.
    6 DECK   deck(r, { first, kinds, weights, make, prefix }): the plan's own example first, then balanced kinds; never twice the same .sig. */
-import { bag, deckOf, noStop } from '../../equations-advanced/more-kit.js';
+import { bag, deckOf, noStop, pick } from '../../equations-advanced/more-kit.js';
 import { checkBoxes } from '../../statistics/num-check.js';
 import { onceCheck } from '../../statistics/once-check.js';
-import { honestyIssues, layout, interiorAngles } from '../../../components/geo/geo-core.js';
+import { honestyIssues, layout, interiorAngles, STAGE_W } from '../../../components/geo/geo-core.js';
 
 const R = Math.PI / 180, cos = (d) => Math.cos(d * R), sin = (d) => Math.sin(d * R), cot = (d) => 1 / Math.tan(d * R);
 export const QUAD = ['A', 'B', 'C', 'D'];
@@ -171,6 +176,15 @@ export function issues(fig, h = 240, { shown, under } = {}) {
   if (!fig) return ['no figure'];
   const L = layout(fig, { H: h, under });
   return [...honestyIssues(fig, { allow: fig.allow, shown }), ...L.errors, ...strays(fig, L)];
+}
+export function fitH(fig, max = 200) {
+  const pts = Object.values(fig.points), span = (k) => Math.max(...pts.map((p) => p[k])) - Math.min(...pts.map((p) => p[k]));
+  const w = span(0), y = span(1), scale = (H) => Math.min((STAGE_W - 72) / w, (H - 72) / y);
+  return [136, 168, 200, 240].find((H) => H < max && scale(H) >= 0.97 * scale(max) && !issues(fig, H).length) || max;
+}
+export function draw(r, list, ok) {
+  for (let i = 0; i < 200; i++) { const x = pick(r, list); if (ok(x)) return x; }
+  return list.find(ok);
 }
 export function settle(makers, h = 240, opt) {
   for (const m of makers) { const f = m(); if (f && !issues(f, h, opt).length) return f; }

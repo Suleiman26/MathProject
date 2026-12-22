@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded, ri, pick } from '../../equations-advanced/more-kit.js';
 import { layout } from '../../../components/geo/geo-core.js';
-import { quad, quadDiag, para, rhomb, trap, kite, extended, height, withAngles, withSides, issues, settle, veil, checkNums, deck, sumLine, noAngle, sideId, QUAD, KITE } from './qd-kit.js';
+import { fitH, quad, quadDiag, para, rhomb, trap, kite, extended, height, withAngles, withSides, issues, settle, veil, checkNums, deck, sumLine, noAngle, sideId, QUAD, KITE } from './qd-kit.js';
 import { measure, long, shows, anglesTrue } from './qd-testkit.mjs';
 
 const near = (a, b, m) => assert.ok(Math.abs(a - b) < 1e-6, `${m || ''} ${a} / ${b}`);
@@ -78,6 +78,10 @@ test('withAngles, withSides, veil, sideId, settle', () => {
 test('issues: a number that slid past another line is found', () => {
   const f = (a, b) => withAngles(kite({ T: 180 - 2 * a, B: 180 - 2 * b }, { diag: ['RL'] }), { T: 180 - 2 * a, B: 180 - 2 * b, TRL: a, TLR: a, BRL: b, BLR: b });
   assert.ok(issues(f(50, 70), 240).some((t) => /past another line/.test(t))); assert.deepEqual(issues(f(50, 60), 288), []);
+});
+test('fitH: a low figure gets a low frame, never higher than asked, always clean', () => {
+  assert.equal(fitH(trap({ A: 75, C: 120 }), 200), 168); assert.equal(fitH(kite({ T: 70, B: 50 }), 288), 288);
+  for (const A of FREE) { const f = withAngles(para({ A }), { A }), H = fitH(f, 200); assert.ok(H <= 200); assert.deepEqual(issues(f, H), []); }
 });
 test('checkNums: °, the same wrong again, equal messages once, two boxes named; deck; sumLine', () => {
   const it = {}, c = checkNums(it, 's', { answers: [40, 110], names: ['זווית [[BCA]]', 'זווית [[D]]'], msg: (i, v) => (v > 100 ? 'גדול מדי' : `לא [[${v}]]`) });

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { makeDeck, H } from './rhomb-inside.js';
+import { makeDeck } from './rhomb-inside.js';
 import { shows, figOk, textOk, wrongTexts, different, long } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(12)); for (let i = 0; i < 4400; i++) cards.push(d()); }
@@ -16,7 +16,7 @@ test('the truth from the text: the head angle, the side; the drawing agrees and 
     const want = A === 60 ? s : (180 - A) / 2; assert.deepEqual(c.check([String(want)]).ok, [true]); assert.ok(Number.isInteger(want));
     assert.ok(Math.abs(long(c.fig, 'BD') / long(c.fig, 'AB') - 2 * Math.sin(A * Math.PI / 360)) < 1e-9); assert.ok(A < 90, 'BD is the short diagonal');
     const seen = shows(c.fig, c.veil(0)); assert.deepEqual(seen, { ...(/∢A =/.test(t) ? { 'a:A': `${A}°` } : {}), ...(/הצלע הוא/.test(t) ? { 's:AD': String(s) } : {}) });
-    figOk(c.fig, H);
+    figOk(c.fig, c.h);
   }
 });
 test('step 1: no answer wins far above chance, and the givens do not tell', () => {

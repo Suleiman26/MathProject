@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { makeDeck, TEXT, H, POOL } from './kite-triangles.js';
+import { makeDeck, TEXT, POOL } from './kite-triangles.js';
 import { shows, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(7)); for (let i = 0; i < 3000; i++) cards.push(d()); }
@@ -15,7 +15,7 @@ test('the truth from the drawing: one base angle of each triangle is written, no
     const a = parseInt(seen.find(([k]) => /TRL|TLR/.test(k))[1], 10), b = parseInt(seen.find(([k]) => /BRL|BLR/.test(k))[1], 10);
     assert.deepEqual(c.check1([String(180 - 2 * a), String(180 - 2 * b)]).ok, [true, true]); assert.deepEqual(c.check2([String(a + b)]).ok, [true]);
     assert.equal(c.line, `${180 - 2 * a} + ${a + b} + ${180 - 2 * b} + ${a + b} = 360`);
-    figOk(c.fig, H); assert.equal(Object.keys(shows(c.fig, c.veil(2))).length, 6);
+    figOk(c.fig, c.h); assert.equal(Object.keys(shows(c.fig, c.veil(2))).length, 6);
   }
 });
 test('messages: clean, true, no answer in them', () => {

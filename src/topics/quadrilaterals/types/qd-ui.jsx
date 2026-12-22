@@ -2,7 +2,8 @@
 /* Screen parts of the quadrilaterals "תרגול נוסף" types (qtypes qd-*). OWNER: batch Q1; READ-ONLY for later batches.
    Logic and figures: ./qd-kit.js. Styles: src/styles/qt-qd-kit.css (prefix qdk-).
      QdRun     the shared StepRun frame: <QdRun makeDeck={makeDeck} view={view} cls="…" />. cls="qdk-3" = three short options in one row.
-     Head      the exercise text over its drawing: <Head text fig h veil states label under />. h 200 or 240, the same for every card.
+     Head      the exercise text over its drawing: <Head text fig h veil states label under />. h: 'snug' (default: as low
+               as the figure allows, up to 200), or the card's own c.h = fitH(fig, 240 | 288) for a tall figure.
      box(n, u) a number row whose name is maths: box('∢BCA', '°') → "∢BCA = [ ] °" (phones: the boxes of a step stand side by side,
                each under its name, so the drawing and the boxes share one screen). Several names: box('∢R = ∢L', '°').
                A Hebrew name needs nothing: { name: 'היקף', unit: 'ס"מ' }.
@@ -17,7 +18,7 @@ import GeoFig from '@/components/geo/GeoFig';
 
 export { Glued };
 export const QdRun = ({ cls = '', ...p }) => <StepRun {...p} cls={`qdk ${cls}`} />;
-export function Head({ text, fig, h = 240, veil, states, label, under, children }) {
+export function Head({ text, fig, h = 'snug', veil, states, label, under, children }) {
   return (
     <>
       <p className="srn-story qdk-story"><Glued text={text} /></p>

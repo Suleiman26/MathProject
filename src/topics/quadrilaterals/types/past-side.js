@@ -1,12 +1,13 @@
 /* qtype qd-4-1-g "מהמשך הצלע": a side of the parallelogram goes on past a vertex, and only the angle OUTSIDE is given →
    first the inner angle there, then the other three. */
 import { pick } from '../../equations-advanced/more-kit.js';
-import { para, extended, withAngles, settle, veil, checkNums, deck, sumLine, noAngle, QUAD } from './qd-kit.js';
+import { para, extended, withAngles, settle, veil, checkNums, deck, sumLine, noAngle, QUAD, fitH } from './qd-kit.js';
 
 export const TEXT = {
   title: 'מהמשך הצלע', label1: '1. מבחוץ פנימה', label2: '2. שאר זוויות המקבילית',
   lesson: 'קודם מוצאים זווית אחת בתוך המקבילית. אחר כך: זוויות נגדיות שוות, וזוויות סמוכות משלימות ל-[[180°]]',
 };
+/** the highest the drawing may be; a low figure gets less (fitH) */
 export const H = 240;
 export const OUT = [40, 45, 50, 55, 60, 65, 70, 75, 80, 100, 105, 110, 115, 120, 125, 130, 135, 140];
 export const PLACES = ['AB', 'BA', 'DC', 'CD'];                    // the side that goes on, past its second letter
@@ -18,6 +19,7 @@ export function makeCard(r, kind, key) {
   const his = kind === 'his', side = his ? 'AB' : kind, V = side[1], out = his ? 65 : pick(r, OUT), inner = 180 - out;
   const i = QUAD.indexOf(V), opp = QUAD[(i + 2) % 4], rest = QUAD.filter((n) => n !== V), ang = Object.fromEntries(QUAD.map((n) => [n, n === V || n === opp ? inner : out]));
   const c = { key, kind, side, V, out, inner, opp, rest, ang, fig: figOf(side, out), sig: `${side}${out}` };
+  c.h = fitH(c.fig, H);
   c.text = `הצלע [[${side}]] של המקבילית [[ABCD]] נמשכת מעבר לקודקוד [[${V}]], ובחוץ נוצרת זווית של [[${out}°]]`;
   c.veil = (n) => veil(n === 0 ? { ask: [V], hide: rest } : n === 1 ? { found: [V], ask: rest } : { found: QUAD });
   c.figLabel = `מקבילית ABCD. הצלע ${side} ממשיכה מעבר ל-${V}, והזווית בין ההמשך לצלע השנייה היא ${out} מעלות`;

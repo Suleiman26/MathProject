@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { makeDeck, TEXT, H, POOL } from './two-angles.js';
+import { makeDeck, TEXT, POOL } from './two-angles.js';
 import { shows, figOk, textOk, wrongTexts, different, measure } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(5)); for (let i = 0; i < 4000; i++) cards.push(d()); }
@@ -20,7 +20,7 @@ test('the truth from the drawing: A + B = 180 and C + D = 180, from the two angl
     assert.equal(c.line, `${all.A} + ${all.B} + ${all.C} + ${all.D} = 360`);
     assert.ok(all.A !== all.C && all.A + all.C !== 180);
   }
-  for (const c of uniq) { figOk(c.fig, H); const P = c.fig.points; assert.ok(Math.abs(P.A[1] - P.D[1]) < 1e-9 && Math.abs(measure(c.fig, 'A') - c.ang.A) < 1e-6); }
+  for (const c of uniq) { figOk(c.fig, c.h); const P = c.fig.points; assert.ok(Math.abs(P.A[1] - P.D[1]) < 1e-9 && Math.abs(measure(c.fig, 'A') - c.ang.A) < 1e-6); }
 });
 test('step 1: the right answer is in every place and is every letter; the wrong texts are true', () => {
   const at = [0, 0, 0], letter = {};

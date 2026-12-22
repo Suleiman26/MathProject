@@ -1,12 +1,13 @@
 /* qtype qd-0-1-g "מרובע משני משולשים": ABCD cut by the diagonal AC, two angles given in each triangle → the third angle of
    each one, then the whole angles A and C. 360 comes out of 180 + 180. All angles multiples of 5; the drawing is exact. */
 import { pick } from '../../equations-advanced/more-kit.js';
-import { quadDiag, withAngles, settle, veil, checkNums, deck, sumLine, noAngle } from './qd-kit.js';
+import { quadDiag, withAngles, settle, veil, checkNums, deck, sumLine, noAngle, fitH } from './qd-kit.js';
 
 export const TEXT = {
   title: 'מרובע משני משולשים', label1: '1. הזווית השלישית בכל משולש', label2: '2. שתי הזוויות שהאלכסון חילק',
   lesson: 'אלכסון מחלק כל מרובע לשני משולשים, ולכן סכום הזוויות במרובע הוא [[180° + 180° = 360°]]',
 };
+/** the highest the drawing may be; a low figure gets less (fitH) */
 export const H = 240;
 const PARTS = Array.from({ length: 12 }, (_, i) => 25 + 5 * i);       // 25..80
 const whole = (v, lo, hi) => v >= lo && v <= hi && (v < 85 || v > 95);
@@ -32,6 +33,7 @@ export function makeCard(r, kind, key) {
   }
   const { BAC, BCA, DAC, DCA } = g, B = 180 - BAC - BCA, D = 180 - DAC - DCA, A = BAC + DAC, C = BCA + DCA;
   const c = { key, kind, ...g, B, D, A, C, fig, sig: [BAC, B, DAC, DCA].join() };
+  c.h = fitH(c.fig, H);
   c.text = 'האלכסון [[AC]] מחלק את המרובע [[ABCD]] לשני משולשים. מצאו את כל זוויות המרובע';
   c.figLabel = `מרובע ABCD עם האלכסון AC. במשולש ABC: זווית BAC ${BAC} מעלות, זווית B ${B} מעלות. במשולש ACD: זווית DAC ${DAC} מעלות, זווית DCA ${DCA} מעלות`;
   c.veil = (n) => (n === 0 ? veil({ ask: ['BCA', 'D'] }) : n === 1 ? veil({ found: ['BCA', 'D'], ask: ['A', 'C'] }) : veil({ found: ['BCA', 'D'] }));

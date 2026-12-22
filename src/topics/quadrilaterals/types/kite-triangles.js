@@ -1,26 +1,29 @@
 /* qtype qd-6-1-h "דלתון משני משולשים": the diagonal RL cuts the kite into two isosceles triangles; ONE base angle of each is
    given (at R or at L) → the head angles T and B, then the whole ∢R. */
-import { pick } from '../../equations-advanced/more-kit.js';
-import { kite, withAngles, issues, veil, checkNums, deck, sumLine, noAngle } from './qd-kit.js';
+import { kite, withAngles, issues, veil, checkNums, deck, sumLine, noAngle, fitH, draw } from './qd-kit.js';
 import { readable } from './kite-head.js';
 
 export const TEXT = {
   title: 'דלתון משני משולשים', label1: '1. זווית הראש של כל משולש', label2: '2. זווית הצד השלמה',
   lesson: 'כל זווית צד בדלתון בנויה מאותן שתי זוויות בסיס, אחת מכל משולש. לכן שתי זוויות הצד שוות',
 };
+/** the highest the drawing may be; a low figure gets less (fitH) */
 export const H = 288;
 const five = (a, b) => Array.from({ length: (b - a) / 5 + 1 }, (_, i) => a + 5 * i);
 export const figOf = (a, b) => withAngles(kite({ T: 180 - 2 * a, B: 180 - 2 * b }, { diag: ['RL'] }), {
   T: 180 - 2 * a, B: 180 - 2 * b, TRL: a, TLR: a, BRL: b, BLR: b, R: { wide: true }, L: { wide: true },
 });
-let pool = null;
-export const POOL = () => pool || (pool = five(25, 65).flatMap((a) => five(30, 75).filter((b) => a !== 45 && b !== 45 && a !== b && a + b <= 140 && (a + b < 85 || a + b > 95)
-  && readable(180 - 2 * a, 180 - 2 * b) && !issues(figOf(a, b), H).length).map((b) => [a, b])));
+const PAIRS = five(25, 65).flatMap((a) => five(30, 75).filter((b) => a !== 45 && b !== 45 && a !== b && a + b <= 140 && (a + b < 85 || a + b > 95)
+  && readable(180 - 2 * a, 180 - 2 * b)).map((b) => [a, b]));
+const seen = new Map();                                            // each pair is laid out once
+const look = (a, b) => { const k = `${a},${b}`; if (!seen.has(k)) { const f = figOf(a, b); seen.set(k, issues(f, H).length ? null : { fig: f, h: fitH(f, H) }); } return seen.get(k); };
+const clean = ([a, b]) => !!look(a, b);
+export const POOL = () => PAIRS.filter(clean);
 /** the first card is [50, 60]: his own example [50, 70] is so narrow that the numbers do not fit in their triangles */
 export function makeCard(r, kind, key) {
-  const his = kind === 'his', [a, b] = his ? [50, 60] : pick(r, POOL()), T = 180 - 2 * a, B = 180 - 2 * b, R = a + b;
+  const his = kind === 'his', [a, b] = his ? [50, 60] : draw(r, PAIRS, clean), T = 180 - 2 * a, B = 180 - 2 * b, R = a + b;
   const up = his ? 'R' : kind[0], low = his ? 'L' : kind[1], twin = { R: 'L', L: 'R' }, at = { R: 'TRL', L: 'TLR' }, bt = { R: 'BRL', L: 'BLR' };
-  const c = { key, kind, a, b, T, B, R, up, low, fig: figOf(a, b), sig: `${a},${b}${up}${low}` };
+  const c = { key, kind, a, b, T, B, R, up, low, ...look(a, b), sig: `${a},${b}${up}${low}` };
   c.text = 'האלכסון [[RL]] מחלק את הדלתון לשני משולשים שווי-שוקיים, ובכל אחד נתונה זווית בסיס אחת. מצאו את זוויות הדלתון';
   c.ask2 = 'שימו לב לשני החלקים של [[∢R]], למעלה ולמטה';
   const rest = [at[twin[up]], bt[twin[low]]];

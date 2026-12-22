@@ -1,26 +1,29 @@
 /* qtype qd-5-1-a "רק שתי זוויות": a trapezoid with one angle given at each leg → which angle is beside the same leg, then the
    two missing angles. Only the rule of the leg works here (three angles and 360 are not enough). */
-import { pick, shuffle } from '../../equations-advanced/more-kit.js';
-import { trap, withAngles, issues, veil, checkNums, deck, sumLine, noAngle, sideId, QUAD } from './qd-kit.js';
+import { shuffle } from '../../equations-advanced/more-kit.js';
+import { trap, withAngles, issues, veil, checkNums, deck, sumLine, noAngle, sideId, QUAD, fitH, draw } from './qd-kit.js';
 
 export const TEXT = {
   title: 'רק שתי זוויות', label1: '1. מי ליד אותה שוק?', label2: '2. שתי הזוויות החסרות',
   lesson: 'בטרפז, שתי זוויות ליד אותה שוק משלימות זו את זו ל-[[180°]]',
 };
+/** the highest the drawing may be; a low figure gets less (fitH) */
 export const H = 200;
 export const VALUES = [50, 55, 60, 65, 70, 75, 80, 100, 105, 110, 115, 120, 125, 130];
 export const MATE = { A: 'B', B: 'A', C: 'D', D: 'C' };          // the other angle beside the same leg
 const BASE = { A: 'D', D: 'A', B: 'C', C: 'B' };                  // the other angle beside the same base
 const LEG = { A: 'AB', B: 'AB', C: 'DC', D: 'DC' };
 export const figOf = (A, C) => withAngles(trap({ A, C }), { A, B: 180 - A, C, D: 180 - C });
-let pool = null;
-/** every [A, C] that may be dealt: no parallelogram (A = C), no equal legs (A + C = 180), an honest drawing */
-export const POOL = () => pool || (pool = VALUES.flatMap((A) => VALUES.filter((C) => C !== A && A + C !== 180 && !issues(figOf(A, C), H).length).map((C) => [A, C])));
+/** every [A, C] that may be dealt: no parallelogram (A = C), no equal legs (A + C = 180), and an honest drawing (clean) */
+const PAIRS = VALUES.flatMap((A) => VALUES.filter((C) => C !== A && A + C !== 180).map((C) => [A, C]));
+const clean = ([A, C]) => !issues(figOf(A, C), H).length;
+export const POOL = () => PAIRS.filter(clean);
 export function makeCard(r, kind, key) {
-  const his = kind === 'his', [A, C] = his ? [75, 120] : pick(r, POOL()), ang = { A, B: 180 - A, C, D: 180 - C };
+  const his = kind === 'his', [A, C] = his ? [75, 120] : draw(r, PAIRS, clean), ang = { A, B: 180 - A, C, D: 180 - C };
   const given = his || kind[0] === 'A' ? ['A', 'C'] : ['B', 'D'], ask = his ? 'A' : given[Number(kind[1])];
   const miss = QUAD.filter((n) => !given.includes(n)), mate = MATE[ask], opp = given.find((n) => n !== ask);
   const c = { key, kind, ang, given, ask, miss, mate, fig: figOf(A, C), sig: `${given}${A},${C}` };
+  c.h = fitH(c.fig, H);
   c.text = 'הבסיסים של הטרפז [[ABCD]] הם [[AD]] ו-[[BC]], ונתונות רק שתי זוויות. מצאו את שתי האחרות';
   c.ask1 = `איזו זווית נמצאת יחד עם [[∢${ask}]] ליד אותה שוק?`;
   c.opts = shuffle(r, QUAD.filter((n) => n !== ask)).map((n) => ({ key: n, text: `[[∢${n}]]` }));
