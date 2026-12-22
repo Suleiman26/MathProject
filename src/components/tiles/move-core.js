@@ -1,12 +1,13 @@
 /* MoveStep, the pure part (qtypes TL2a: ea-2-1-f, pr-4-2-f). The screen is ./MoveStep.jsx.
    One `rules` object per step, pure functions of (state, it); a state is plain data (JSON):
      start(it)            → the first state
-     view(state, it)      → DATA, never JSX: { lead ('' = its place stays empty), line: [piece], tray: [piece] }
+     view(state, it)      → DATA, never JSX: { lead ('' = its place stays empty, none = no such line), line: [piece], tray: [piece] }
                             piece = { id, math, look?, tap?, say? } or a group: { id, root: [piece] } (under one root sign),
                             { id, frac: [[top pieces], [bottom pieces]] };
                             long (optional): true / false = the smaller line on a phone (default: more than 5 pieces;
                             a type with wide pieces says it itself);
                             look: 'op' (a sign) | 'out' (already taken out) | 'live' (what is worked on now) | 'body' (the bracket)
+                            | 'par' (a bracket sign) | 'hole' (math '?': a row of a fraction with no factor left)
                             tap: the student can press it (say = its spoken name)
      move(state, ids, it) → { state } (a right move) | { err } (its true message; nothing changes). The message must NAME the pieces
                             that were pressed: each wrong set of pieces is its own try

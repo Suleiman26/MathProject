@@ -1,0 +1,21 @@
+/* The tiles of "מלבן מאריחים" (qtypes ea-2-1-d): src/topics/equations-advanced/TileRect.jsx. Prefix ear-.
+   Equations-advanced only. x^2 = a square, x = a narrow tile (another shape AND another colour); a place that stays empty in
+   the rows is dashed. The tiles travel with a CSS transition on `transform` (none with reduced motion). */
+@layer page {
+  html[data-page="equations-advanced"] #root .ear { display: block; direction: ltr; width: 100%; max-width: 330px; height: auto; margin: 0 auto 8px; overflow: visible; }
+  html[data-page="equations-advanced"] #root .ear-tile { transition: transform 620ms cubic-bezier(.22, 1, .36, 1); }
+  html[data-page="equations-advanced"] #root .ear-tile rect { fill: var(--warn-50, #fffbeb); stroke: #d97706; stroke-width: 1.6; }
+  html[data-page="equations-advanced"] #root .ear-tile.is-sq rect { fill: var(--a-100); stroke: var(--a-600); }
+  html[data-page="equations-advanced"] #root .ear-tile text, html[data-page="equations-advanced"] #root .ear-tile tspan { stroke: none; } /* no halo: it covered the border of the narrow tile */
+  html[data-page="equations-advanced"] #root .ear-tile text { font: 700 12px/1 var(--font, system-ui); fill: #92400e; }
+  html[data-page="equations-advanced"] #root .ear-tile.is-sq text { fill: var(--a-900); font-size: 15px; }
+  html[data-page="equations-advanced"] #root .ear-hole { fill: none; stroke: var(--bad-500); stroke-width: 1.5; stroke-dasharray: 4 3; animation: ear-in 300ms 520ms ease both; }
+  html[data-page="equations-advanced"] #root .ear-box { fill: none; stroke: var(--ok-600); stroke-width: 2.5; animation: ear-in 320ms 700ms ease both; }
+  html[data-page="equations-advanced"] #root .ear-side text { font: 800 16px/1 var(--font, system-ui); fill: var(--ok-800); animation: ear-in 320ms ease both; }
+  html[data-page="equations-advanced"] #root .qea .ear-key { margin-bottom: 8px; text-align: center; }
+  /* the slider goes once the rows are found (the line under it says how many): the picture stays near the boxes */
+  html[data-page="equations-advanced"] #root .ear-run .qsl.is-over { display: none; }
+  html[data-page="equations-advanced"] #root .ear-run .gk-solved { flex-wrap: nowrap; justify-content: flex-start; margin: 0; }
+  @keyframes ear-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="equations-advanced"] #root .ear-tile { transition: none; } html[data-page="equations-advanced"] #root :is(.ear-hole, .ear-box, .ear-side text) { animation: none; } }
+}
