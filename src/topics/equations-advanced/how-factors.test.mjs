@@ -41,7 +41,8 @@ test('the reason is true for the card and the chosen box', () => {
       assert.deepEqual(coef(p[0]), [1, b, k], w);
       const say = w.split('\n')[1]; seen.add(`${c.box}-${id}`);
       if (/^יש מספר חופשי/.test(say)) assert.notEqual(k, 0);
-      else if (/^יש גם איבר/.test(say)) assert.ok(b !== 0 && calc(p[1].replace(/^-x/, '-1x').replace(/^-/, '0 - '), 1) === b, w);
+      else if (/^אחרי/.test(say)) assert.ok(k === 0 && b !== 0);
+      else if (/^יש גם איבר/.test(say)) assert.ok(k !== 0 && b !== 0 && calc(p[1].replace(/^-x/, '-1x').replace(/^-/, '0 - '), 1) === b, w);
       else if (/^אין מספר חופשי/.test(say)) assert.equal(k, 0); else if (/^אין איבר אמצעי/.test(say)) assert.equal(b, 0);
       else if (/^יש רק שני/.test(say)) assert.ok(b === 0 || k === 0);
       else { assert.match(say, /^שני המספרים שהמכפלה/); assert.ok(+p[1] === k && +p[2] === b); assert.equal(!/לא שווים/.test(say), b * b === 4 * k, w); }

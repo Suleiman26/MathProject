@@ -35,7 +35,7 @@ test('reasons and notes are true; a whole solution; a pair of look-alikes in eve
       assert.ok(Math.abs(d(c.x0)) < 1e-9, c.math);
       if (/יש \[\[(2?)x\^2\]\] בכל אגף/.test(w)) assert.ok(L === R && L === (/2x\^2/.test(w) ? 2 : 1), w);
       else if (/מינוס/.test(w)) assert.ok(L === 1 && R === -1 && /- x\^2$/.test(r), w);
-      else if (/באגף שמאל יש \[\[2?x\^2\]\] ובאגף ימין/.test(w)) { const k = pieces(w).map((p) => calc(p, 1)); assert.deepEqual(k, [L, R]); } else if (/אין \[\[x\^2\]\]/.test(w)) assert.ok(L === 1 && R === 0 && /x/.test(r));
+      else if (/סוגריים יש \[\[2?x\^2\]\] באגף שמאל ו-/.test(w)) { const k = pieces(w).map((p) => calc(p, 1)); assert.deepEqual(k, [L, R]); } else if (/אין \[\[x\^2\]\]/.test(w)) assert.ok(L === 1 && R === 0 && /x/.test(r));
       else { assert.equal(R, 0); assert.equal(L, /מתחברים|מחברים/.test(w) ? 2 : 0, `${c.math} ${w}`); }
       if (/מהריבועים/.test(w)) assert.equal(l.match(/\)\^2/g).length, 2);
       assert.equal(c.box === 'lin', /[^א]הם מתבטלים/.test(w) && !/לא מתבטלים/.test(w), w);
