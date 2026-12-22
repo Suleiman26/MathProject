@@ -8,12 +8,13 @@
    A step that passes turns .step-card.done (one ok); a wrong try shows a short fb err (one bad), a format problem or
    "not finished yet" feedback-warn (not a try); step 2 right draws a short banner (the win) and a solution card
    beside it (not a feedback class: the counted element stays small). 3 wrong tries in a step → "הצגת הפתרון".
-   Logic: ./balance.js. Styles: src/styles/qt-es-4-2-d.css (classes bal-*). Brief: design/qtypes-build/
+   Logic: ./balance.js. The balance itself: src/components/balance/BalancePic.jsx. Styles: src/styles/qt-es-4-2-d.css (bal-*). Brief: design/qtypes-build/
    _night-build/brief-es-4-2-d.md. */
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { M, Rich } from '../new/rich';
 import { deck as makeDeck, checkPans, checkBag, solution, win, line, tilt, weight, TAG, ASK, GOAL, LABELS } from './balance';
+import { Bag, Weight, Scale, Fell } from '@/components/balance/BalancePic';
 import '@/styles/qt-es-4-2-d.css';
 
 const GUARD_MS = 350;
@@ -23,30 +24,6 @@ const kpOpen = () => { try { return document.documentElement.classList.contains(
 const still = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 const BOX = { type: 'text', autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellCheck: false };
 const SIDE = { L: 'השמאלית', R: 'הימנית' };
-
-/* a closed paper bag; `label` = "x", or its weight after the win */
-function Bag({ label = 'x', mini = false }) {
-  return (
-    <svg className={`bal-bag${mini ? ' bal-mini' : ''}`} viewBox="0 0 24 28" aria-hidden="true">
-      <path className="bal-bag-top" d="M7.2 1.8c1.6 1.5 7.9 1.5 9.6 0l-.9 4.4H8.1z" />
-      <path className="bal-bag-body" d="M8.2 6.2h7.6c4.6 3.2 6.7 9.2 5.6 15.4-.6 3.6-4.3 5.2-9.4 5.2S3.2 25.2 2.6 21.6C1.5 15.4 3.6 9.4 8.2 6.2z" />
-      <path className="bal-bag-shine" d="M6.6 11.5c-1.6 2.6-2 6-1.4 8.6" />
-      <rect className="bal-bag-tie" x="7.4" y="5.2" width="9.2" height="2.2" rx="1.1" />
-      {!mini && <text className="bal-bag-t" x="12" y="20.4" textAnchor="middle">{label}</text>}
-    </svg>
-  );
-}
-/* a 1 kg iron weight */
-function Weight({ mini = false }) {
-  return (
-    <svg className={`bal-w${mini ? ' bal-mini' : ''}`} viewBox="0 0 22 18" aria-hidden="true">
-      <path className="bal-w-ring" d="M7.6 6.2c0-4.2 6.8-4.2 6.8 0" />
-      <path className="bal-w-body" d="M5.4 5.4h11.2c.6 0 1 .4 1.1.9l2 9.6c.1.7-.4 1.3-1.1 1.3H3.4c-.7 0-1.2-.6-1.1-1.3l2-9.6c.1-.5.5-.9 1.1-.9z" />
-      <path className="bal-w-shine" d="M6.3 7.4 5 14" />
-      {!mini && <text className="bal-w-t" x="11" y="14.6" textAnchor="middle">1</text>}
-    </svg>
-  );
-}
 
 export default function BalanceTab() {
   const deck = useRef(null);
@@ -63,10 +40,8 @@ export default function BalanceTab() {
   const [shown, setShown] = useState(false);
   const [count, setCount] = useState(0);
   const [drag, setDrag] = useState(null);         // { s, k, x, y, off }
-  const [half, setHalf] = useState(70);           // px from the middle to a pan's hook
   const seq = useRef(0);
   const cardRef = useRef(null);
-  const scaleRef = useRef(null);
   const stepRefs = useRef({});
   const box = useRef(null);
   const lastAct = useRef(0);
@@ -84,16 +59,6 @@ export default function BalanceTab() {
     };
     window.addEventListener('click', guard, true);
     return () => window.removeEventListener('click', guard, true);
-  }, []);
-
-  useLayoutEffect(() => {
-    const el = scaleRef.current;
-    if (!el) return undefined;
-    const fit = () => setHalf(el.offsetWidth * 0.28);
-    fit();
-    let ro = null;
-    try { ro = new ResizeObserver(fit); ro.observe(el); } catch (e) { window.addEventListener('resize', fit); }
-    return () => { if (ro) ro.disconnect(); else window.removeEventListener('resize', fit); };
   }, []);
 
   const say = (kind, text) => setMsg({ kind, text, n: ++seq.current });
@@ -232,10 +197,9 @@ export default function BalanceTab() {
   const t = tilt(pans.L, pans.R, ex.x);
   const diff = Math.abs(weight(pans.L, ex.x) - weight(pans.R, ex.x));
   const deg = t === 0 ? 0 : -t * Math.min(11, 3 + 1.2 * diff);
-  const dy = half * Math.sin((deg * Math.PI) / 180);
   const tipped = t !== 0;
   const working = step === 1 && !over;
-  const gone = (s) => hist.filter((h) => h.s === s);
+  const gone = (s, k) => hist.filter((h) => h.s === s && h.k === k).length;
 
   const msgOf = (s) => (msg && step === s && !over
     ? <div key={msg.n} className={msg.kind === 'err' ? 'fb err bal-msg' : 'feedback-warn nw-warn bal-msg'}><Rich text={msg.text} /></div>
@@ -247,27 +211,20 @@ export default function BalanceTab() {
     const p = pans[s];
     const label = won || shown ? String(ex.x) : 'x';
     return (
-      <div className={`bal-pan bal-pan-${s}`} data-pan={s} style={{ transform: `translateY(${s === 'L' ? -dy : dy}px)` }}>
-        <svg className="bal-strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M50 0 L5 100 M50 0 L95 100" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <span className="bal-hook" aria-hidden="true" />
-        <div className="bal-load">
-          {p.b > 0 && (
-            <button type="button" className="bal-grp bal-bags" disabled={!working} {...grp(s, 'b')}
-              aria-label={`${p.b === 1 ? 'שקית אחת' : `${p.b} שקיות`} בכף ${SIDE[s]}: להוריד שקית`}>
-              {Array.from({ length: p.b }, (_, i) => <Bag key={i} label={label} />)}
-            </button>
-          )}
-          {p.w > 0 && (
-            <button type="button" className="bal-grp bal-ws" disabled={!working} {...grp(s, 'w')}
-              aria-label={`${p.w === 1 ? 'משקולת אחת' : `${p.w} משקולות`} בכף ${SIDE[s]}: להוריד משקולת`}>
-              {Array.from({ length: p.w }, (_, i) => <Weight key={i} />)}
-            </button>
-          )}
-        </div>
-        <span className="bal-dish" aria-hidden="true" />
-      </div>
+      <>
+        {p.b > 0 && (
+          <button type="button" className="bal-grp bal-bags" disabled={!working} {...grp(s, 'b')}
+            aria-label={`${p.b === 1 ? 'שקית אחת' : `${p.b} שקיות`} בכף ${SIDE[s]}: להוריד שקית`}>
+            {Array.from({ length: p.b }, (_, i) => <Bag key={i} label={label} />)}
+          </button>
+        )}
+        {p.w > 0 && (
+          <button type="button" className="bal-grp bal-ws" disabled={!working} {...grp(s, 'w')}
+            aria-label={`${p.w === 1 ? 'משקולת אחת' : `${p.w} משקולות`} בכף ${SIDE[s]}: להוריד משקולת`}>
+            {Array.from({ length: p.w }, (_, i) => <Weight key={i} />)}
+          </button>
+        )}
+      </>
     );
   };
 
@@ -282,23 +239,10 @@ export default function BalanceTab() {
 
         <div className={`step-card bal-step${step > 1 ? ' done' : ''}`} key={`s1-${ex.n}`} ref={setRef(1)}>
           <span className="step-label bal-lbl">{LABELS[1]}</span>
-          <div className={`bal-scale${tipped ? ' bal-tipped' : ''}${drag && drag.off ? ' bal-out' : ''}`} ref={scaleRef} dir="ltr"
-            role="group" aria-label={`מאזניים: ${line(pans.L, pans.R, ex.x).replace('!=', 'לא שווה ל')}`}>
-            <span className="bal-post" aria-hidden="true" />
-            <span className="bal-foot" aria-hidden="true" />
-            <span className="bal-beam" style={{ transform: `translateX(-50%) rotate(${deg}deg)` }} aria-hidden="true" />
-            <span className="bal-pivot" aria-hidden="true" />
-            {pan('L')}
-            {pan('R')}
-            {['L', 'R'].map((s) => (
-              <span key={s} className={`bal-table bal-table-${s}`} aria-hidden="true">
-                {['b', 'w'].map((k) => {
-                  const n = gone(s).filter((h) => h.k === k).length;
-                  return n > 0 && <span key={`${k}${n}`} className="bal-fell">{k === 'b' ? <Bag mini /> : <Weight mini />}<b>{`×${n}`}</b></span>;
-                })}
-              </span>
-            ))}
-          </div>
+          <Scale deg={deg} pan={pan} cls={`${tipped ? ' bal-tipped' : ''}${drag && drag.off ? ' bal-out' : ''}`}
+            label={`מאזניים: ${line(pans.L, pans.R, ex.x).replace('!=', 'לא שווה ל')}`}>
+            <Fell counts={{ L: { b: gone('L', 'b'), w: gone('L', 'w') }, R: { b: gone('R', 'b'), w: gone('R', 'w') } }} />
+          </Scale>
           <p className={`bal-line${tipped ? ' bal-line-tip' : ''}`}><M s={line(pans.L, pans.R, ex.x)} /></p>
           {working && !tipped && !msg && <p className="bal-goal">{GOAL}</p>}
           {working && tipped && !msg && <p className="bal-hint">המאזניים נטו: הורידו את אותו הדבר גם מהכף השנייה, או לחצו על ביטול</p>}

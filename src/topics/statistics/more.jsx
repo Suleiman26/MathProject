@@ -36,6 +36,7 @@ import AtLeastOne from './AtLeastOne';
 import HowMany from './HowMany';
 import Balance from './Balance';
 import WhichMeasure from './WhichMeasure';
+import { lazyType } from '@/components/geo/GeoHost';
 
 const MORE_CENTRAL = [
   { id: 'st-2-2-b', label: 'כמה צריך להוסיף?', Comp: AddMode, group: 'שכיח' },
@@ -49,6 +50,7 @@ const MORE_CENTRAL = [
   { id: 'st-2-4-b', label: 'המשכורת של המנהל', Comp: BossPay, group: 'חציון' },
   { id: 'st-2-4-c', label: 'הנתון החסר והחציון', Comp: GapMedian, group: 'חציון' },
   { id: 'st-2-4-a', label: 'חציון מטבלת שכיחויות', Comp: FreqMedian, group: 'חציון' },
+  { id: 'st-2-4-f', label: 'מוסיפים שניים', Comp: lazyType(() => import('./AddTwo')), group: 'חציון' },
   { id: 'st-2-5-a', label: 'שתי כיתות, אותו ממוצע', Comp: SameMean, group: 'טווח' },
   { id: 'st-2-5-b', label: 'כולם קיבלו 5 נקודות', Comp: PlusAll, group: 'טווח' },
   { id: 'st-2-5-c', label: 'בנו רשימה לפי מדדים', Comp: BuildList, group: 'טווח' },
@@ -72,6 +74,7 @@ const MORE_PROB = [
   { id: 'st-3-1-b', label: 'בנו את השקית', Comp: BuildBag },
   { id: 'st-3-1-c', label: 'חצי-חצי של יוסי', Comp: HalfHalf },
   { id: 'st-3-1-f', label: 'סולם הסיכויים', Comp: ProbScale },
+  { id: 'st-3-1-d', label: 'אלף הטלות', Comp: lazyType(() => import('./ManyRolls')) },
 ];
 const MORE_PROB2 = [
   { id: 'st-4-1-c', label: 'איזה סכום סביר יותר?', Comp: DiceSums },
