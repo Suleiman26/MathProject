@@ -5,7 +5,7 @@ import { pick, bag, deckOf } from '../../equations-advanced/more-kit.js';
 import { ctx, fit } from '../../../components/geo/ctx.js';
 import { honestyIssues, layout } from '../../../components/geo/geo-core.js';
 import { checkNums, veil, sideId } from './qd-kit.js';
-import { M2, NB, trap } from './story-kit.js';
+import { M2, NB, mistake } from './story-kit.js';
 
 export const TEXT = {
   title: 'חדר בצורת ר׳', label1: '1. השטח', label2: '2. ההיקף',
@@ -64,19 +64,19 @@ export function makeCard(r, kind, key) {
   if (kind !== 'his') for (let i = 0; i < 80; i++) { room = pick(r, ROOMS); if (fair(room) && drawing(room, at).ok) break; }
   const [W, H, c, d] = room, S = W * H - c * d, P = 2 * (W + H), a = H - d, b = W - c;
   const it = { key, kind, at, W, H, c, d, S, P, under, ...drawing(room, at), sig: String(room) };
-  it.text = `הרצפה היא מלבן של [[${W}]]${NB}מטר על [[${H}]]${NB}מטר, שחסרה ממנו פינה מלבנית של [[${c}]]${NB}מטר על [[${d}]]${NB}מטר`;
+  it.text = `רצפת החדר היא מלבן של [[${W}]]${NB}מטר על [[${H}]]${NB}מטר, שחסרה ממנו פינה מלבנית של [[${c}]]${NB}מטר על [[${d}]]${NB}מטר. מה שטח הרצפה, ומה ההיקף שלה?`;
   it.figLabel = `תוכנית של חדר: מלבן ${W} על ${H} מטר, וחסרה ממנו פינה של ${c} על ${d} מטר`;
   it.check1 = checkNums(it, 1, { answers: [S], names: [{ t: 'שטח', m: true }], msg: (i, v) => {
     if (v <= 0) return 'שטח גדול מ-[[0]]';
     const way = 'כאן מחפשים שטח: כמה מטרים רבועים יש ברצפה', part = 'זה רק חלק אחד מהחדר. חסר עוד חלק';
-    return trap(v, [[W * H, 'כך חישבתם גם את הפינה החסרה'], [W * H + c * d, 'הפינה חסרה בחדר: היא לא מוסיפה שטח'], [c * d, 'זה השטח של הפינה החסרה, לא של החדר'],
+    return mistake(v, [[W * H, 'כך חישבתם גם את הפינה החסרה'], [W * H + c * d, 'הפינה חסרה בחדר: היא לא מוסיפה שטח'], [c * d, 'זה השטח של הפינה החסרה, לא של החדר'],
       [b * a, part], [W * a, part], [H * b, part], [c * a, part], [b * d, part], [P, way], [W + H + c + d, way], [W + H, way]],
     'מחסרים את שטח הפינה משטח המלבן השלם, או מחלקים את החדר לשני מלבנים');
   } });
   it.check2 = checkNums(it, 2, { answers: [P], names: [{ t: 'היקף', m: true }], msg: (i, v) => {
     if (v <= 0) return 'היקף גדול מ-[[0]]';
     const less = 'בפינה נוספו שני קירות במקום אלה שחסרים', more = 'קירות הפינה באים במקום חלק מהמלבן, הם לא נוספים להיקף שלו';
-    return trap(v, [[P - c - d, less], [P - 2 * (c + d), less], [P + c + d, more], [P + 2 * (c + d), more],
+    return mistake(v, [[P - c - d, less], [P - 2 * (c + d), less], [P + c + d, more], [P + 2 * (c + d), more],
       [W + H + c + d, 'לחדר יש שש צלעות. חיברתם רק את האורכים שכתובים'], [W + H, 'חיברתם רק שני קירות. ההיקף הוא כל הדרך מסביב לחדר'], [S, 'זה השטח. ההיקף הוא כל הדרך מסביב לחדר']],
     'עוברים קיר אחר קיר, בכל ששת הקירות. אורך שלא כתוב מוצאים בחיסור');
   } });

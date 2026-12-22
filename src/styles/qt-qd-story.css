@@ -1,55 +1,7 @@
-/* The story types qd-1-1-b, 2-1-a, 3-2-b, 6-2-a (src/topics/quadrilaterals/types/story-ui.jsx). Prefix qst-. The frame is
-   qt-st-run.css + qt-st-num.css + qt-qd-kit.css, the drawing qt-geo-kit.css + qt-geo-ctx.css; here only what the stories add
-   (.qdk.qst: stronger than the kit file, whichever of the two loads last). */
+/* The story types qd-1-1-b, 2-1-a, 3-2-b, 6-2-a (src/topics/quadrilaterals/types/story-ui.jsx). Prefix qst-: only the parts drawn by
+   these four. The steps' look on phones, the solved lines and the legend: qt-geo-story.css (class "gst", any topic). */
 @layer page {
-  html[data-page="quadrilaterals"] #root .qdk.qst .gcx-legend { margin: -4px auto 10px; }
-  html[data-page="quadrilaterals"] #root .qdk.qst .stn-row { grid-template-columns: auto 112px auto; }
-  html[data-page="quadrilaterals"] #root .qst :is(.stn-name, .stn-unit) { white-space: nowrap; }
-  html[data-page="quadrilaterals"] #root .qdk.qst .qst-eq { margin: 0 0 4px; text-align: center; font-weight: 700; font-size: 1.08rem; }
-  html[data-page="quadrilaterals"] #root .qdk.qst .qst-say { margin: 4px 0 0; }
   html[data-page="quadrilaterals"] #root .gk-under .qst-wall { fill: var(--ink); fill-opacity: .16; stroke: none; }
   html[data-page="quadrilaterals"] #root .qst-floor { fill: var(--ink); fill-opacity: .08; stroke: none; }
   html[data-page="quadrilaterals"] #root .qst-joints { fill: none; stroke: var(--ink-3); stroke-width: 1; }
-  /* the tick stands beside the equations, so they stay one under the other in the middle */
-  html[data-page="quadrilaterals"] #root .qdk.qst .stn-solved { position: relative; }
-  html[data-page="quadrilaterals"] #root .qdk.qst .stn-tick { position: absolute; inset-inline-start: 0; top: 0; margin: 0; }
-  /* phones: box and "בדיקה" on one line, a solved step one short row: the drawing stays in sight over the keypad */
-  @media (max-width: 639.98px) {
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-step { padding-block: 10px 12px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-label { margin-bottom: 8px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(76px, 106px); align-items: center; gap: 10px 14px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-rows { justify-content: start; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-row { grid-template-columns: 96px auto; gap: 8px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-in { width: 96px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-go { margin: 0; flex-wrap: nowrap; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-go .btn { min-width: 0; width: 100%; padding-inline: 8px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-go.has-show { grid-column: 1 / -1; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-rows:has(+ .has-show) { grid-column: 1 / -1; }
-    html[data-page="quadrilaterals"] #root .qst :is(.stn-fb, .stn-warn) { grid-column: 1 / -1; margin: 0; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-step:has(> .stn-solved) { padding: 8px 10px; position: relative; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-step:has(> .stn-solved) > .stn-label { margin: 0 0 2px; padding-inline: 7px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-solved .qst-eq { margin: 0; font-size: 1rem; line-height: 1.6; white-space: nowrap; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-solved .qst-say { padding-inline: 7px 24px; font-size: .95rem; line-height: 1.5; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-solved { position: static; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-tick { inset-inline: auto 8px; top: 9px; width: 20px; height: 20px; margin: 0; font-size: .74rem; }
-  }
-  /* name | equation on one row */
-  @media (min-width: 360px) and (max-width: 639.98px) {
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-step:has(> .stn-solved) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 6px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-step:has(> .stn-solved) > .stn-label { margin: 0; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-solved { padding-inline-end: 20px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-solved .qst-eq { font-size: .9rem; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-solved .qst-say { padding-inline: 0; font-size: .88rem; text-align: center; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-tick { inset-inline: auto -2px; top: calc(50% - 10px); }
-  }
-  @media (min-width: 360px) and (max-width: 374.98px) { html[data-page="quadrilaterals"] #root .qdk.qst .stn-solved .qst-eq { font-size: .82rem; } }
-  @media (max-width: 359.98px) {
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-solved .qst-eq { font-size: .95rem; margin-top: 4px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-tick { top: 7px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-ask { grid-template-columns: minmax(0, 1fr) 76px; gap: 10px 8px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-row { grid-template-columns: 84px auto; gap: 6px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-in { width: 84px; padding: 0 4px; }
-    html[data-page="quadrilaterals"] #root .qdk.qst .stn-unit { font-size: .92rem; }
-  }
 }

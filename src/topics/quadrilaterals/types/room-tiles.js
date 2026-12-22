@@ -5,7 +5,7 @@ import { deckOf } from '../../equations-advanced/more-kit.js';
 import { ctx, tile, door, fit } from '../../../components/geo/ctx.js';
 import { layout } from '../../../components/geo/geo-core.js';
 import { checkNums } from './qd-kit.js';
-import { CM, NB, trap, turns } from './story-kit.js';
+import { CM, NB, mistake, turns } from './story-kit.js';
 
 export const TEXT = {
   title: 'ריצוף חדר', label1: '1. בשורה אחת', label2: '2. בכל החדר',
@@ -13,8 +13,8 @@ export const TEXT = {
 };
 export const ROOMS = [2, 2.4, 2.5, 3, 3.5, 3.6, 4, 4.5, 4.8, 5, 5.5, 6], TILES = [20, 25, 30, 40, 50, 60];
 const cm = (s) => Math.round(s * 100);
-/** every room and tile that fit exactly, 4–20 tiles in a row: "4,50" */
-export const PAIRS = ROOMS.flatMap((s) => TILES.filter((t) => cm(s) % t === 0 && cm(s) / t >= 4 && cm(s) / t <= 20).map((t) => `${s},${t}`));
+/** every room and tile that fit exactly, 4–16 tiles in a row: "4,50" */
+export const PAIRS = ROOMS.flatMap((s) => TILES.filter((t) => cm(s) % t === 0 && cm(s) / t >= 4 && cm(s) / t <= 16).map((t) => `${s},${t}`));
 export const MAX = 200, DOOR = 0.8;                         // the door is 80 cm wide
 
 const FITS = new Map();
@@ -53,14 +53,14 @@ export function makeCard(r, kind, key) {
   c.check1 = checkNums(c, 1, { answers: [n], names: [{ t: 'מספר', m: true }], msg: (i, v) => {
     if (v <= 0) return 'מספר האריחים גדול מ-[[0]]';
     const hundred = 'במטר אחד יש [[100]] סנטימטרים';
-    return trap(v, [[s / t, 'החדר נתון במטרים והאריח בסנטימטרים. עברו קודם ליחידה אחת'], [t / s, 'החדר נתון במטרים והאריח בסנטימטרים. עברו קודם ליחידה אחת'],
+    return mistake(v, [[s / t, 'החדר נתון במטרים והאריח בסנטימטרים. עברו קודם ליחידה אחת'], [t / s, 'החדר נתון במטרים והאריח בסנטימטרים. עברו קודם ליחידה אחת'],
       [n / 10, hundred], [n * 10, hundred], [n * 100, hundred], [cm(s), `זה אורך הקיר בסנטימטרים. כמה אריחים של [[${t}]]${NB}${CM} נכנסים בו?`],
       [all, 'כאן שואלים רק על שורה אחת, לאורך קיר אחד']], 'בדקו כמה פעמים אורך האריח נכנס באורך הקיר, כששניהם באותה יחידה');
   } });
   c.check2 = checkNums(c, 2, { answers: [all], names: [{ t: 'מספר', m: true }], msg: (i, v) => {
     if (v <= 0) return 'מספר האריחים גדול מ-[[0]]';
     const walls = 'ספרתם רק את האריחים ליד הקירות. האריחים מכסים את כל הרצפה';
-    return trap(v, [[4 * n, walls], [4 * n - 4, walls], [2 * n, 'חיברתם שתי שורות. בחדר יש יותר שורות'], [n, 'זה מספר האריחים בשורה אחת. כמה שורות כאלה יש בחדר?'],
+    return mistake(v, [[4 * n, walls], [4 * n - 4, walls], [2 * n, 'חיברתם שתי שורות. בחדר יש יותר שורות'], [n, 'זה מספר האריחים בשורה אחת. כמה שורות כאלה יש בחדר?'],
       [s * s, 'זה שטח החדר במטרים רבועים, לא מספר האריחים']], `בכל שורה יש [[${n}]] אריחים. החדר ריבועי, ולכן מספר השורות שווה למספר האריחים בשורה`);
   } });
   c.solved = [[`${s} * 100 = ${cm(s)}`, `${cm(s)} : ${t} = ${n}`], [`${n} * ${n} = ${all}`]];

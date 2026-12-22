@@ -4,7 +4,7 @@ import { bag, deckOf, pick, ri } from '../../equations-advanced/more-kit.js';
 import { ctx } from '../../../components/geo/ctx.js';
 import { honestyIssues } from '../../../components/geo/geo-core.js';
 import { checkNums } from './qd-kit.js';
-import { CM, CM2, NB, trap, withDiags } from './story-kit.js';
+import { CM, CM2, NB, mistake, withDiags } from './story-kit.js';
 
 export const TEXT = {
   title: 'עפיפון מנייר', label1: '1. עפיפון אחד', many: '2. כל העפיפונים', count: '2. כמה עפיפונים?',
@@ -53,13 +53,13 @@ export function makeCard(r, kind, key) {
   it.unit2 = k === 'many' ? CM2 : 'עפיפונים';
   it.check1 = checkNums(it, 1, { answers: [one], names: [{ t: 'שטח', m: true }], msg: (i, v) => {
     if (v <= 0) return 'שטח גדול מ-[[0]]';
-    return trap(v, [[p * q, 'זה השטח של המלבן שמסביב לעפיפון'], [one / 2, 'זה הנייר לחצי עפיפון'], [p + q, 'חיברתם את המקלות. לשטח צריך לכפול אותם'], [(p + q) / 2, 'חיברתם את המקלות. לשטח צריך לכפול אותם'],
+    return mistake(v, [[p * q, 'זה השטח של המלבן שמסביב לעפיפון'], [one / 2, 'זה הנייר לחצי עפיפון'], [p + q, 'חיברתם את המקלות. לשטח צריך לכפול אותם'], [(p + q) / 2, 'חיברתם את המקלות. לשטח צריך לכפול אותם'],
       [k === 'many' ? n * one : paper, k === 'many' ? 'כאן שואלים רק על עפיפון אחד' : 'זה כל הנייר שיש. כמה נייר צריך לעפיפון אחד?']], 'שטח הדלתון הוא מכפלת האלכסונים חלקי\u00a0[[2]], והמקלות הם האלכסונים');
   } });
   const each = `לכל עפיפון צריך [[${one}]]${NB}${CM2}`;
   it.check2 = checkNums(it, 2, { answers: [k === 'many' ? paper : n], names: [{ t: k === 'many' ? 'שטח' : 'מספר', m: true }], msg: k === 'many' ? (i, v) => {
     if (v <= 0) return 'שטח גדול מ-[[0]]';
-    return trap(v, [[one, 'זה הנייר לעפיפון אחד'], [n * p * q, 'כפלתם את המלבן שמסביב לעפיפון. העפיפון הוא חצי ממנו']], v < one ? 'לכמה עפיפונים צריך יותר נייר מאשר לעפיפון אחד' : `${each}, ומכינים [[${n}]] עפיפונים`);
+    return mistake(v, [[one, 'זה הנייר לעפיפון אחד'], [n * p * q, 'כפלתם את המלבן שמסביב לעפיפון. העפיפון הוא חצי ממנו']], v < one ? 'לכמה עפיפונים צריך יותר נייר מאשר לעפיפון אחד' : `${each}, ומכינים [[${n}]] עפיפונים`);
   } : (i, v) => {
     if (v <= 0) return 'מספר העפיפונים גדול מ-[[0]]';
     if (v !== Math.round(v)) return 'סופרים רק עפיפונים שלמים';
@@ -68,7 +68,7 @@ export function makeCard(r, kind, key) {
     if (v > n) return `ל-[[${v}]] עפיפונים צריך [[${v * one}]]${NB}${CM2}, ויש רק [[${paper}]]${NB}${CM2}`;
     return v === 1 ? 'נשאר נייר לעוד עפיפונים' : `ל-[[${v}]] עפיפונים מספיק [[${v * one}]]${NB}${CM2}. נשאר נייר לעוד עפיפון`;
   } });
-  it.solved = [[`${p} * ${q} : 2 = ${one}`], k === 'many' ? [`${n} * ${one} = ${paper}`] : [`${n} * ${one} = ${n * one}`]];
+  it.solved = [[`${p} * ${q} : 2 = ${one}`], k === 'many' ? [`${n} * ${one} = ${paper}`] : k === 'exact' ? [`${paper} : ${one} = ${n}`] : [`${n} * ${one} = ${n * one}`]];
   it.tail = k === 'rest' ? `נשארו [[${rest}]]${NB}${CM2}, וזה לא מספיק לעוד עפיפון` : '';
   return it;
 }

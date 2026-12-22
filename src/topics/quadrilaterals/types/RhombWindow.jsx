@@ -14,4 +14,4 @@ const view = (it) => ({
     numStep(TEXT.label3, 'מחיר', 'שקלים', it.check3, lines(it.solved[2])),
   ],
 });
-export default function RhombWindow() { return <StoryRun makeDeck={makeDeck} view={view} cls="qst-3" />; }
+export default function RhombWindow() { return <StoryRun makeDeck={makeDeck} view={view} />; }

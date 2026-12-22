@@ -16,6 +16,7 @@ const nums = (t) => [...t.matchAll(/\[\[(\d+(?:\.\d+)?)\]\]/g)].map((m) => Numbe
 const near = (a, b) => Math.abs(a - b) < 1e-6;
 /* the drawing is clear at its own height, honest, and in true proportion to the written lengths */
 function drawingOk(c, shown = []) {
+  assert.match(c.text, /\?$/); // the story asks its question at the top
   assert.ok(c.ok, c.sig); assert.ok(c.h <= 200);
   const L = layout(c.fig, { H: c.h, under: c.under });
   assert.deepEqual(textErrors(L), [], c.sig); assert.deepEqual(ctxIssues(L, c.under), [], c.sig); assert.deepEqual(diagIssues(L), [], c.sig);
@@ -28,10 +29,10 @@ const solvedOk = (c, width = 26) => { for (const s of c.solved.flat()) { assert.
 
 test('qd-1-1-b: the truth from the text, one tile at true scale, the row only after it is found', () => {
   const all = deal(rt, 1), cards = uniq(all, (c) => c.flip);
-  assert.equal(cards[0].sig, '4,50'); assert.equal(different(all), rt.PAIRS.length); assert.ok(rt.PAIRS.length >= 36, String(rt.PAIRS.length)); noRepeat(all);
+  assert.equal(cards[0].sig, '4,50'); assert.equal(different(all), rt.PAIRS.length); assert.ok(rt.PAIRS.length >= 33, String(rt.PAIRS.length)); noRepeat(all);
   for (const c of cards) {
     const [s, s2, t, t2] = nums(c.text); assert.equal(s, s2); assert.equal(t, t2);
-    const n = Math.round(s * 100) / t; assert.ok(Number.isInteger(n) && n >= 4 && n <= 20);
+    const n = Math.round(s * 100) / t; assert.ok(Number.isInteger(n) && n >= 4 && n <= 16);
     right(c, 1, n); right(c, 2, n * n); textOk(c.text, rt.TEXT.lesson); solvedOk(c);
     const L = drawingOk(c, ['A', 'B', 'C', 'D', 'AB', 'BC', 'CD', 'AD']), u = c.under(L).find((x) => x.id === 'tile');
     assert.ok(Math.abs(Math.hypot(u.segs[0][0][0] - u.segs[0][1][0], u.segs[0][0][1] - u.segs[0][1][1]) - (t / 100) * L.s) < 0.01);
@@ -74,7 +75,8 @@ test('qd-3-2-b: area, square metres and price from the text; 10,000 is never wri
     assert.ok(Number.isInteger(Math.round(cost * 1e6) / 1e6) && near(m * 100, Math.round(m * 100)), c.kind); assert.ok(cost >= 5 && cost <= 480, String(cost));
     right(c, 1, S); right(c, 2, m); right(c, 3, Math.round(cost)); textOk(c.text, rw.TEXT.lesson); solvedOk(c); assert.ok(!/100/.test(c.text.replace(/\[\[100\]\]/g, '')));
     assert.ok(near(long(c.fig, 'BD') / long(c.fig, 'AC'), Math.max(a, b) / Math.min(a, b)));
-    drawingOk(c);
+    const L = drawingOk(c), at = (n) => L.texts.find((x) => x.text === String(n)), y = L.pts.B[1]; // the long number over the long bar, the short one under it
+    assert.ok(at(Math.max(a, b)).y < y && at(Math.min(a, b)).y > y, c.kind);
     for (const [, v, t] of wrongTexts(c.check1, [S], [a * b, S / 2, a + b, (a + b) / 2, m, 1, 99999, 0], [])) { if (/חצי ממנה/.test(t)) assert.equal(v, a * b); if (/חצי חלון/.test(t)) assert.equal(v, S / 2); if (/חיברתם/.test(t)) assert.ok(v === a + b || v === (a + b) / 2); }
     for (const [, v, t] of wrongTexts(c.check2, [m], [S / 100, S / 1000, S, S * 100, S * 10000, m / 10, 0.5001, 0], [100])) { if (/המספר קטן יותר/.test(t)) assert.ok(v >= S && m < S); if (/100 שורות/.test(t)) assert.ok(near(v, S / 100)); }
     for (const [, v, t] of wrongTexts(c.check3, [cost], [price / m, S * price, price, 1, 99999, 0], [m, price])) { if (/כופלים בשטח/.test(t)) assert.ok(near(v, price / m)); if (/בשטח בסנט/.test(t)) assert.equal(v, S * price); }
