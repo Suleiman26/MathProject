@@ -1,0 +1,57 @@
+/* The Pythagoras types of qtypes batch Y1: py-1-1-b, py-2-1-a, py-2-1-b, py-2-1-e (src/topics/pythagoras/types/). Prefix pyy-.
+   On top of qt-py-story.css (pst-: one box and "בדיקה" on one line, a solved step in one short row); here only what these four add. */
+@layer page {
+  /* fractions {a|b} (rich.jsx): their engine CSS is not on this page */
+  html[data-page="pythagoras"] #root .pyy .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .88em; line-height: 1.2; margin: 0 .14em; }
+  html[data-page="pythagoras"] #root .pyy .nw-fr > span { padding: 0 .3em; align-self: stretch; text-align: center; }
+  html[data-page="pythagoras"] #root .pyy .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: 1px; }
+  html[data-page="pythagoras"] #root .pyy .nw-fr > span:last-child { padding-top: 1px; }
+
+  /* squared paper: the lines stop around every text (grid-distance.js paper()) */
+  .pyy-sq { fill: none; stroke: var(--line-strong); stroke-width: 1; opacity: .55; }
+  .pyy-pt { fill: var(--a-700); }
+  .pyy-grid :is(.gk-ln, .gk-fill, .gk-square) { transition: opacity 320ms ease; }
+  .pyy-grid.is-early :is(.gk-ln, .gk-fill, .gk-square) { opacity: 0; }
+  /* the three sticks become a triangle */
+  .pyy-in .gk-fig { animation: pyy-in 360ms ease both; }
+  @keyframes pyy-in { from { opacity: 0; transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .pyy-grid * { transition: none !important; } .pyy-in .gk-fig { animation: none; } }
+
+  /* two boxes with names (py-1-1-b). Phones: name and box in two short rows */
+  @media (max-width: 639.98px) {
+    html[data-page="pythagoras"] #root .pyy-two .stn-rows:has(> .stn-row + .stn-row) .stn-row { grid-template-columns: minmax(0, 1fr) 84px; gap: 8px; }
+    html[data-page="pythagoras"] #root .pyy-two .stn-rows:has(> .stn-row + .stn-row) { justify-content: stretch; gap: 8px; }
+    html[data-page="pythagoras"] #root .pyy-two .stn-rows:has(> .stn-row + .stn-row) .stn-in { width: 84px; }
+    html[data-page="pythagoras"] #root .pyy-two .stn-rows:has(> .stn-row + .stn-row) .stn-unit { display: none; }
+    html[data-page="pythagoras"] #root .pyy-two .stn-rows:has(> .stn-row + .stn-row) .stn-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; font-size: .95rem; line-height: 1.35; text-wrap: balance; }
+    html[data-page="pythagoras"] #root .pyy-two .stn-ask:has(.stn-row + .stn-row) { grid-template-columns: minmax(0, 1fr) 84px; }
+    /* long names: "בדיקה" goes under the boxes, so a name takes two lines at most */
+    html[data-page="pythagoras"] #root .pyy-right .stn-ask:has(.stn-row + .stn-row) { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 359.98px) {
+    html[data-page="pythagoras"] #root .pyy-two .stn-ask:has(.stn-row + .stn-row) { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* py-2-1-a counts on the drawing with the keypad open: both boxes and "בדיקה" in one row, each name over its box */
+  @media (max-width: 639.98px) {
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) .stn-row { grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: end; gap: 4px; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) .stn-in { width: 100%; max-width: 96px; height: 50px; min-height: 0; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) .stn-unit { display: none; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-rows:has(> .stn-row + .stn-row) .stn-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; text-align: center; font-size: .9rem; line-height: 1.2; }
+    html[data-page="pythagoras"] #root .pyy-side .stn-ask:has(.stn-row + .stn-row) { grid-template-columns: minmax(0, 1fr) 84px; align-items: end; }
+  }
+  @media (max-width: 359.98px) { html[data-page="pythagoras"] #root .pyy-side .stn-ask:has(.stn-row + .stn-row) { grid-template-columns: minmax(0, 1fr); } }
+  /* long titles: "פתרתם תרגיל אחד" comes beside them after the first win, and nothing below may move */
+  @media (max-width: 419.98px) { html[data-page="pythagoras"] #root .pyy-long .srn-tag { font-size: 1rem; line-height: 1.3; } html[data-page="pythagoras"] #root .pyy-long .srn-count { flex: none; } }
+  @media (max-width: 374.98px) { html[data-page="pythagoras"] #root .pyy-long .srn-tag { font-size: .95rem; } html[data-page="pythagoras"] #root .pyy-long .srn-top { min-height: 46px; } }
+  @media (max-width: 419.98px) { html[data-page="pythagoras"] #root .pyy-right .srn-tag { font-size: .93rem; } }
+  /* yes / no: two short answers beside each other */
+  html[data-page="pythagoras"] #root .pyy-right .srn-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* the tapped step, finished: its name and its result */
+  html[data-page="pythagoras"] #root .pyy .gk-step:is(.done, .gk-was-shown) .gk-ask { display: none; }
+  @media (max-width: 639.98px) {   /* one short row, so the drawing stays on the screen with the box and the keypad */
+    html[data-page="pythagoras"] #root .pyy .gk-step:is(.done, .gk-was-shown) { padding-block: 8px; }
+    html[data-page="pythagoras"] #root .pyy .gk-step:is(.done, .gk-was-shown) .gk-step-label { display: none; }
+    html[data-page="pythagoras"] #root .pyy .gk-step:is(.done, .gk-was-shown) .gk-solved { margin: 0; font-size: 1rem; }
+  }
+}
