@@ -1,0 +1,76 @@
+/* The shared data step (src/components/data; qtypes plan-data-grid.md A). Prefix qd-. Grey = given, the topic's colour = the
+   student's; green only after a right check. */
+@layer page {
+  .qd-ask { margin: 0 0 8px; font-size: 1.06rem; font-weight: 700; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+  .qd-ask :is(.nw-m, .nw-v) { color: inherit !important; }
+  .qd-box { --qd-c: var(--a-600); box-sizing: border-box; width: clamp(288px, 100%, 400px); margin: 0 calc((100% - clamp(288px, 100%, 400px)) / 2); border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  @media (max-width: 359.98px) { .content:has(.qd-box) { padding-inline: 10px; } }
+  .qd-box.is-ok { --qd-c: var(--ok-600); }
+  .qd-svg { display: block; width: 100%; height: auto; direction: ltr; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .qd-svg text { font-family: inherit; font-size: 11px; font-weight: 600; text-anchor: middle; fill: #475569; font-variant-numeric: tabular-nums; pointer-events: none; }
+  .qd-axis line { stroke: #334155; stroke-width: 1.6; }
+  .qd-axis line.qd-grid { stroke: #e2e8f0; stroke-width: 1; }
+  .qd-box:not(.is-dots) .qd-axis text { text-anchor: end; }
+  .qd-svg text.qd-ax { font-size: 12px; font-weight: 700; fill: var(--ink-2); }
+  .qd-svg text.qd-ax.is-math { font-size: 14px; font-style: italic; fill: var(--ink); }
+
+  .qd-track { fill: var(--a-50); }
+  .qd-track.is-sel { stroke: var(--a-300); stroke-width: 1.5; }
+  .qd-bar { fill: #cbd5e1; stroke: #64748b; stroke-width: 1.2; }
+  .is-mine .qd-bar { fill: var(--qd-c); stroke: none; }
+  .qd-svg text.qd-h { font-size: 14px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  .is-mine .qd-h { fill: var(--qd-c) !important; }
+  .qd-svg text.qd-name { font-size: 12.5px; font-weight: 600; fill: var(--ink); }
+  .qd-svg text.qd-name.is-num { font-size: 14px; font-weight: 700; }
+  .qd-svg text.qd-name.is-sel { font-weight: 800; fill: var(--a-700); }
+  .qd-mark circle { fill: var(--bad-600); stroke: #fff; stroke-width: 1.8; }
+  .qd-mark path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+  .qd-mark, .qd-col, .qd-stair, .qd-dot, .qd-facts { pointer-events: none; }
+  .qd-stair path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 4 3; }
+  .qd-stair path.is-tip { fill: var(--ink); stroke: none; }
+
+  .qd-hit { fill: transparent; cursor: pointer; outline: none; touch-action: manipulation; }
+  .qd-hit:focus-visible { stroke: var(--a-500); stroke-width: 3; }
+  .qd-grip { cursor: ns-resize; touch-action: none; }
+  .qd-grip-hit { fill: transparent; }
+  .qd-grip-face { fill: #fff; stroke: var(--qd-c); stroke-width: 2.5; }
+  .qd-grip path { fill: none; stroke: var(--qd-c); stroke-width: 1.4; stroke-linecap: round; }
+  .qd-grip.is-held .qd-grip-face { fill: var(--a-100); stroke-width: 3; }
+
+  .qd-was { fill: none; stroke: #94a3b8; stroke-width: 1.6; stroke-dasharray: 2.5 2.2; }
+  .qd-pt { fill: var(--qd-c); stroke: #fff; stroke-width: 1.5; }
+  .qd-dot .qd-h { fill: var(--qd-c) !important; }
+  .qd-halo { fill: var(--qd-c); opacity: .18; }
+  .qd-halo.is-held { opacity: .32; }
+  .qd-pt-hit { fill: transparent; cursor: grab; touch-action: none; outline: none; }
+  .qd-pt-hit:active { cursor: grabbing; }
+  .qd-pt-hit:focus-visible { stroke: var(--a-300); stroke-width: 3; }
+  .qd-facts path { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+  .qd-facts path.is-tip { fill: var(--ink); stroke: none; }
+  .qd-svg .qd-facts text { font-size: 12.5px; font-weight: 800; fill: var(--ink); direction: rtl; }
+
+  .qd-ghost { fill: var(--a-50); stroke: var(--a-500); stroke-width: 1.3; stroke-dasharray: 3 3; }
+  .qd-cube { fill: var(--a-200); stroke: var(--a-600); stroke-width: 1.2; transition: transform 260ms cubic-bezier(.3, .8, .3, 1), fill 200ms ease; }
+  .qd-cube.is-moved { fill: var(--a-600); }
+  .qd-cube.is-up { stroke-width: 2.4; }
+  .qd-cube.is-shake0 { animation: qd-shake0 280ms ease; }
+  .qd-cube.is-shake1 { animation: qd-shake1 280ms ease; }
+  .qd-mean { stroke: var(--ok-600); stroke-width: 2.4; stroke-dasharray: 6 4; }
+  .is-cubes .qd-hit { cursor: pointer; }
+  .is-cubes.is-locked .qd-h { fill: var(--ink); }
+
+  .qd-nudge { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .qd-b { box-sizing: border-box; display: inline-grid; place-items: center; width: 56px; min-height: 44px; margin: 0; padding: 0; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .qd-b:disabled { opacity: .38; cursor: default; }
+  .qd-b:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+  .qd-now { display: inline-flex; align-items: baseline; justify-content: center; gap: 8px; min-width: 112px; font-size: 1rem; font-weight: 700; color: var(--ink-2); }
+  .qd-now b { min-width: 2ch; text-align: center; font-size: 1.3rem; font-weight: 800; color: var(--a-700); font-variant-numeric: tabular-nums; }
+  .qd .gk-figstep-stage { margin-top: 0; }
+  .qd .gk-figstep { margin-top: 10px; }
+  .qd .gk-tick { flex: none; }
+  .qd .gk-solved { line-height: 1.5; }
+  .qd-free { max-width: 640px; margin-inline: auto; padding-block: 4px; }
+  @keyframes qd-shake0 { 25%, 75% { translate: -3px 0; } 50% { translate: 3px 0; } }
+  @keyframes qd-shake1 { 25%, 75% { translate: -3px 0; } 50% { translate: 3px 0; } }
+  @media (prefers-reduced-motion: reduce) { .qd-cube { transition: none; animation: none !important; } }
+}
