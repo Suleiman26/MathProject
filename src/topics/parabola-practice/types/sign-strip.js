@@ -67,7 +67,7 @@ export function check2(it, val) {
 }
 const where = (it) => (it.roots.length === 1 ? `[[x = ${num(it.roots[0])}]]` : `[[x = ${num(it.roots[0])}]] וגם [[x = ${num(it.roots[1])}]]`);
 const LINE = { min: MIN, max: MAX, dots: 'full', name: 'ציר המספרים של x' };
-export const spec1 = (it) => ({ ...LINE, label: TEXT.labels[0], ask: TEXT.ask1, ends: 2, parts: 'none', nudge: true, answer: points(...it.roots), check: (v) => check1(it, v), solved: `הפונקציה שווה 0 כש-${where(it)}` });
+export const spec1 = (it) => ({ ...LINE, label: TEXT.labels[0], ask: TEXT.ask1, ends: 2, parts: 'none', nudge: true, answer: points(...it.roots), check: (v) => check1(it, v), solved: `${it.roots.length === 1 ? 'השורש' : 'השורשים'}: ${where(it)}` });
 export const spec2 = (it) => ({
   ...LINE, label: TEXT.labels[1], ask: TEXT.ask2, ends: it.roots.length, parts: 'sign', given: it.roots, answer: { ...points(...it.roots), sg: it.signs }, check: (v) => check2(it, v),
   solved: it.roots.length === 1 ? (it.a > 0 ? 'משני הצדדים פלוס' : 'משני הצדדים מינוס') : it.a > 0 ? 'פלוס בחוץ, מינוס בין השורשים' : 'מינוס בחוץ, פלוס בין השורשים',

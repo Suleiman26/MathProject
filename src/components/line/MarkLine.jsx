@@ -104,7 +104,6 @@ export default function MarkLine({ c, value, sel, mark, locked: over, above, lin
           onKeyDown={(e) => { if (canAdd && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (!e.repeat) onAdd(); } }}
         ><rect x="0" y="0" width={W} height={H} /></g>
         <g className="qln-draw">
-          {scene && scene({ toX: s.toX, y, ax, value, locked })}
           {above && (
             <g className="qln-above">
               <line x1={X0 - 16} y1="26" x2={X1 + 16} y2="26" />
@@ -113,6 +112,7 @@ export default function MarkLine({ c, value, sel, mark, locked: over, above, lin
             </g>
           )}
           <Axis c={c} s={s} y={ax} hot={value.ends.map((e) => e.v)} />
+          {scene && scene({ toX: s.toX, y, ax, value, locked })}
           {links && links.map((v, i) => <line key={v} className="qln-link" x1={s.toX(above[i])} y1="31" x2={s.toX(v)} y2={y} />)}
           <Parts value={value} s={s} y={y} x0={x0} x1={x1} shut={c.shut} />
           {signs && <Signs value={value} s={s} y={y} x0={x0} x1={x1} />}

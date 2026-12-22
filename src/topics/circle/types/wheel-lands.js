@@ -56,7 +56,7 @@ export function msg2(it, v) {
 }
 const check = (g, msg) => (val) => { const v = val.ends[0].v; return right(g, v) ? { ok: true } : { msg: msg(v), mark: { x: v } }; };
 const snap = (x) => Math.round(x / STEP) * STEP;
-const spec = (g) => ({ min: MIN, max: MAX, step: STEP, ends: 1, dots: 'full', parts: 'none', nudge: true, x0: 40, x1: 270, room: 24, pin: 'flag', hint: TEXT.hint, notes: { point: TEXT.note }, answer: points(snap(g.at)) });
+const spec = (g) => ({ min: MIN, max: MAX, step: STEP, ends: 1, dots: 'full', parts: 'none', nudge: true, x0: 40, x1: 266, room: 24, pin: 'flag', hint: TEXT.hint, notes: { point: TEXT.note }, answer: points(snap(g.at)) });
 const oneTurn = (r) => `[[3.14 * ${dec(2 * r)} = ${dec(place(1, r))}]]`;
 export const solved1 = (it) => `${it.diam ? '' : `הקוטר הוא ${V(2 * it.r)}, ולכן `}ההיקף הוא בערך ${oneTurn(it.r)}`;
 export const solved2 = (it) => ({

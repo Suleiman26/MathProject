@@ -38,13 +38,13 @@ function Rolled({ g, flag, c }) {
   }, []);
   const s = scaleOf(c), u = s.toX(1) - s.toX(0), d = g.at * t, x = s.toX(d), end = s.toX(g.at), fx = s.toX(flag);
   return (
-    <div className="qln-box is-locked">
+    <div className="qln-box is-locked" data-mp-keep="">{/* mp-runtime must not slide this frame: the axis stands where it stood while working */}
       <svg className="qln-svg" viewBox={`0 0 288 ${H}`} direction="ltr" role="img" aria-label={`הגלגל התגלגל מ-0 עד ${dec(g.at)}`}>
         <Axis c={c} s={s} y={AX} hot={[]} />
         <g className="qcir-wh-flag"><line x1={fx} y1={AX} x2={fx} y2={AX - 31} /><polygon points={`${fx},${AX - 32} ${fx + 14},${AX - 26} ${fx},${AX - 20}`} /></g>
         <line className="qcir-wh-way" x1={s.toX(0)} y1={AX} x2={x} y2={AX} />
         <Wheel x={x} ax={AX} R={g.r * u} a={2 * Math.PI * g.turns * t} />
-        {t === 1 && <g className="qcir-wh-end"><rect x={end - 21} y={AX + 8} width="42" height="18" rx="6" /><text x={end} y={AX + 21.5}>{dec(g.at)}</text></g>}
+        {t === 1 && <g className="qcir-wh-end"><rect x={end - 21} y={AX + 8} width="42" height="18" rx="6" /><text stroke="none" x={end} y={AX + 21.5}>{dec(g.at)}</text></g>}
       </svg>
     </div>
   );

@@ -74,6 +74,7 @@
   .qln-pic-ax { stroke: var(--ink-3); stroke-width: 1.2; }
   .qln-pic-on { stroke: var(--qln-c); stroke-width: 3.4; }
   .qln-pic circle { fill: #fff; stroke: var(--ink-2); stroke-width: 1.4; }
+  .srn:has(.qln) :is(.center, .srn-banner) { text-align: center; }          /* as in qt-sort.css: the parabola page has no rule for it */
   /* batch 2: signs above the parts, a flag, two rows, the numbers tried on a hidden range */
   .qln-sg rect { fill: color-mix(in srgb, var(--qln-c) 12%, #fff); }
   .qln-sg.is-open rect { fill: #f1f5f9; }
@@ -89,6 +90,7 @@
   .qln-lane-ax { stroke: var(--line-strong); stroke-width: 1.5; }
   .qln-lane { display: grid; grid-template-columns: 20px 44px 44px 1fr 1fr; align-items: center; gap: 6px; min-height: 44px; max-width: 340px; width: 100%; margin: 0 auto; }
   .qln-lane-n { text-align: center; font-size: 1.1rem; font-weight: 800; color: var(--qln-c); }
+  @media (max-width: 359.98px) { .qln-lane { grid-template-columns: 14px 44px 44px 1fr 1fr; gap: 4px; .qln-part { padding-inline: 0; font-size: .88rem; } } }
   .qln-lane-tap { grid-column: 2 / -1; text-align: center; font-size: .95rem; font-weight: 500; color: var(--ink-2); }
   .qln-mid line { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 4 3; }
   .qln-mid rect { fill: var(--ink-2); }
@@ -101,7 +103,7 @@
   .qln-probe { display: grid; gap: 6px; justify-items: center; margin: 0 0 12px; }
   .qln-probe .qln-box { margin-bottom: 0; }
   .qln-probe-row { display: flex; justify-content: center; align-items: center; gap: 8px; }
-  .qln-try-go { min-height: 44px; margin: 0; padding: 8px 16px; border: 1.5px solid var(--qln-c); border-radius: 12px; background: var(--surface); color: var(--qln-c); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+  .qln-try-go { min-height: 44px; margin: 0; padding: 8px 12px; white-space: nowrap; border: 1.5px solid var(--qln-c); border-radius: 12px; background: var(--surface); color: var(--qln-c); font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; }
   .qln-try-go:disabled { opacity: .45; cursor: default; }
   .qln-try-go:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
   .qln-try-n { margin: 0; font-size: .92rem; font-weight: 500; line-height: 1.4; color: var(--ink-2); }
