@@ -52,3 +52,20 @@ export function firstThen(first, deal) {
   let n = 0;
   return () => { n += 1; return n <= first.length ? { ...first[n - 1], key: `first-${n}` } : deal(); };
 }
+
+/* ── answers as boxes (matching, batch M1 2026-12-22): the boxes are the answers, the cards the questions ── */
+/** the quiet line under the ask of every such type (sortStep({ hint })) */
+export const MATCH_NOTE = 'אפשר לשים כמה כרטיסים באותו מקום, ומקום יכול להישאר ריק';
+/** how many of n cards go to each box → { boxId: count }. In about `three` of the rounds one box holds exactly 3, else 2 at most
+    (always "2 at most" = a box with two cards is known to be full); at least `used` boxes are in use. r = the random source */
+export function splitBoxes(r, ids, n, { three = 0.25, used = 3 } = {}) {
+  const most = r() < three ? 3 : 2;
+  for (;;) {
+    const k = Object.fromEntries(ids.map((b) => [b, 0]));
+    for (let i = 0; i < n; i++) k[ids[Math.floor(r() * ids.length)]]++;
+    const v = Object.values(k);
+    if (Math.max(...v) === most && v.filter(Boolean).length >= used) return k;
+  }
+}
+/** how wide a maths source is drawn, in characters: no "^", a fraction = the longer of its top and bottom */
+export const drawnLen = (math) => String(math).replace(/\{([^{}|]*)\|([^{}]*)\}/g, (_, a, b) => (drawnLen(a) > drawnLen(b) ? a : b)).replace(/[\^{}]/g, '').length;

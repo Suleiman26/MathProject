@@ -5,12 +5,14 @@
      checkOrderDeck({ makeDeck, spec, rankKey, n }): spec(it) → { cards, pair }; rankKey(shown text) → a number, ascending
        = first place to last, recomputed from the shown text.
    They fail on: a wrong box, a missing / empty / false-looking reason, a reason that names the right box (3–4 boxes), the same
-   card twice, a maths piece over 18 characters, a message mp-runtime would not count, a round a shortcut solves alone. */
+   card twice, a maths piece over 18 characters as drawn (a fraction = the longer of its top and bottom; checkDeck({ piece })
+   for one wide card a row), 4 boxes with a title or a card over 9 characters that are not in the layout 'stack'
+   (grid: true = an older type, looked at at 320 as it is), a message mp-runtime would not count, a round a shortcut solves alone. */
 import assert from 'node:assert/strict';
 import { elCount } from '../../topics/parabola-practice/types/pp-kit.js';
-import { emptyPlace, rightPlace, placeId, checkBoxes, checkOrder, boxMessage, orderMessage, tail } from './sort-core.js';
+import { emptyPlace, rightPlace, placeId, checkBoxes, checkOrder, boxMessage, orderMessage, tail, drawnLen } from './sort-core.js';
 
-export function lint(text, { fb = false } = {}) {
+export function lint(text, { fb = false, piece = 18 } = {}) {
   const s = String(text), at = `«${s}»`;
   assert.ok(s.trim() && !/undefined|NaN|null|\[object/.test(s), at);
   assert.ok(!/(^|[^\d.])-?1[xπ](?![a-z])/.test(s), `1x ${at}`);
@@ -20,26 +22,31 @@ export function lint(text, { fb = false } = {}) {
   assert.ok(!/\d\.\d{3,}/.test(s), `raw float ${at}`);
   assert.ok(!/\+ -|- -/.test(s), `two signs ${at}`);
   assert.ok(!/[\^*]/.test(s.replace(/\[\[.*?\]\]/g, '')), `^ or * outside maths ${at}`);
-  for (const m of s.matchAll(/\[\[(.*?)\]\]/g)) assert.ok(m[1].length <= 18, `long maths piece ${m[1]} ${at}`);
+  for (const m of s.matchAll(/\[\[(.*?)\]\]/g)) assert.ok(drawnLen(m[1]) <= piece, `long maths piece ${m[1]} ${at}`);
   if (fb) assert.ok(elCount(s, 1) + 1 <= 40, `too many elements for the stats: ${elCount(s, 1) + 1} ${at}`);
 }
 export const shownOf = (c) => c.math || c.text;
-const lintCards = (cards) => {
+const lintCards = (cards, o) => {
   assert.equal(new Set(cards.map(shownOf)).size, cards.length, `the same card twice: ${cards.map(shownOf)}`);
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
-  cards.forEach((c) => { lint(c.math ? `[[${c.math}]]` : c.text); if (c.note) lint(c.note); });
+  cards.forEach((c) => { lint(c.math ? `[[${c.math}]]` : c.text, o); if (c.note) lint(c.note, o); });
 };
 const share = (x) => Number(x.toFixed(3));
 
-export function checkDeck({ makeDeck, spec, boxOf, rules = {}, n = 3000, max = 0.65, quiet }) {
+export function checkDeck({ makeDeck, spec, boxOf, rules = {}, n = 3000, max = 0.65, piece = 18, grid = false, quiet }) {
   const deal = makeDeck();
   const hit = Object.fromEntries(Object.keys(rules).map((k) => [k, { card: 0, said: 0, round: 0 }]));
   const splits = new Set(), inBox = {};
   let cards = 0, empties = 0;
   for (let t = 0; t < n; t++) {
     const it = deal(), s = spec(it);
-    lintCards(s.cards);
+    lintCards(s.cards, { piece });
     assert.ok(s.boxes.length >= 2 && s.boxes.length <= 4);
+    s.boxes.forEach((b) => { lint(b.title); if (b.art) assert.ok(b.title.trim(), 'a drawing without a name'); });
+    if (s.boxes.length === 4 && s.layout !== 'stack' && !grid) {
+      const long = [...s.boxes.filter((b) => !b.art).map((b) => b.title), ...s.cards.map(shownOf)].find((x) => drawnLen(x.replace(/\[\[|\]\]/g, '')) > 9);
+      assert.ok(!long, `«${long}» is too wide for boxes two by two: layout 'stack'`);
+    }
     const ids = s.boxes.map((b) => b.id), counts = Object.fromEntries(ids.map((b) => [b, 0]));
     for (const c of s.cards) {
       assert.ok(ids.includes(c.box), `no such box ${c.box}`);
@@ -49,11 +56,11 @@ export function checkDeck({ makeDeck, spec, boxOf, rules = {}, n = 3000, max = 0
       for (const b of ids) {
         if (b === c.box) continue;
         const w = s.why(c, b);
-        lint(w);
+        lint(w, { piece });
         if (ids.length > 2) assert.ok(!w.includes(own), `the reason names the right box «${own}»: ${w}`);
         const place = { ...rightPlace(s.cards), [c.id]: b };
         const m = boxMessage(s.cards, place, checkBoxes(s.cards, place), s.why);
-        lint(`${m}\n${tail(5)}`, { fb: true });
+        lint(`${m}\n${tail(5)}`, { fb: true, piece });
       }
     }
     splits.add(ids.map((b) => counts[b]).join('-'));

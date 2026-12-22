@@ -35,6 +35,16 @@
     .qs2 .qso .is-row .gk-bn-note { font-size: .76rem; }
     .qs2-graph { max-width: 250px; }
   }
+  /* lf-9-1-f: "אותו שיפוע, ישר אחר" on two lines, not three from edge to edge of an empty box (phones only) */
+  @media (max-width: 559.98px) {
+    .qs2-long .qso .is-rows .gk-bn-head > span:first-child { max-width: 86px; }
+    .qs2-long .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 96px; }
+    .qs2-long .qso .is-rows .gk-bn-card ~ .gk-bn-slot { display: none; }   /* no empty row under wide cards: the whole box takes the tap and the drop */
+  }
+  @media (max-width: 359.98px) {
+    .qs2-long .qso .is-rows .gk-bn-head > span:first-child { max-width: 80px; }
+    .qs2-long .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 86px; }
+  }
   @media (min-width: 560px) {
     .qs2-names .qso .is-rows .gk-bn-head > span:first-child { max-width: none; text-align: center; }
     .qs2-names .qso .is-rows .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-inline-start: 0; }

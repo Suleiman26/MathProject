@@ -9,6 +9,7 @@
   html[data-page="equations-advanced"] #root .qea .nw-fr > span { padding: 0 .3em; align-self: stretch; text-align: center; }
   html[data-page="equations-advanced"] #root .qea .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: 1px; }
   html[data-page="equations-advanced"] #root .qea .nw-fr > span:last-child { padding-top: 1px; }
+  html[data-page="equations-advanced"] #root .qea .qso .nw-fr > span:last-child:has(sup) { padding-top: 5px; }   /* the raised 2 clear of the bar */
   html[data-page="equations-advanced"] #root .sc-extra .srn-card { box-shadow: none; border: 1px solid var(--line, #e7e5e0); padding-inline: 12px; }
   @media (max-width: 480px) {
     html[data-page="equations-advanced"] #root .sc-extra .srn-card { border: 0; border-top: 1px solid var(--line, #e7e5e0); border-radius: 0; padding-inline: 2px; }

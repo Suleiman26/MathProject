@@ -7,7 +7,7 @@
    `extra`: its tab is a SOLVE_TABS entry after END ORIGINAL, no display patch; ch. 4 and 5 have no tab row at all: the
    shared GeoHost (src/components/geo/GeoHost.jsx) puts "תרגול · תרגול נוסף" above them, 2 display patches in App).
    A new type = one more entry in MORE1 … MORE6. MORE1 and MORE3: no `group` (Fable 2026-12-19: a group row repeated the
-   chapter's own tabs). MORE2 has 14 types (batches 2–3, TL2a, TL2b), so 4 groups of 3–5, named by what the student does and checked against the chapter's own buttons
+   chapter's own tabs). MORE2 has 15 types (batches 2–3, M1, TL2a, TL2b), so 4 groups of 3–5, named by what the student does and checked against the chapter's own buttons
    (הוצאת גורם משותף, פירוק טרינום, פירוק בעזרת כפל מקוצר, איזו שיטה מתאימה?, מעורב: פירוק לגורמים): no group name repeats
    or nearly repeats one ("מוציאים גורם" would echo "הוצאת גורם משותף", so the first group is "לפני הסוגריים"). Every type runs in the statistics StepRun frame (../statistics/more-run.jsx).
    Link to one type: ?ch=<chapter button>&sub=תרגול נוסף&type=<id>. */
@@ -58,6 +58,7 @@ export const MORE2 = [
   { id: 'ea-6-1-g', label: 'גורם ואז נוסחה', Comp: CfFormula, group: G3 },
   { id: 'ea-2-3-c', label: 'פירוק בשני שלבים', Comp: CfTrinomial, group: G3 },
   { id: 'ea-2-3-a', label: 'מתפרק או לא?', Comp: WhichMethod, group: G3 }, // not "בוחרים שיטה": it read as the track button "איזו שיטה מתאימה?"
+  { id: 'ea-6-3-d', label: 'מי שווה למי?', Comp: lazyType(() => import('./SameExpr')), group: G3 }, // with ea-2-3-f
   { id: 'ea-6-1-d', label: 'גזרו והזיזו', Comp: lazyType(() => import('./CutMove')), group: G3 },
   { id: 'ea-6-3-c', label: 'שתי נוסחאות', Comp: TwoFormulas, group: G4 },
   { id: 'ea-6-3-g', label: 'שתי דרכים', Comp: TwoWays, group: G4 },
@@ -90,9 +91,11 @@ export const MORE4 = [
 export const MORE5 = [
   { id: 'ea-5-1-a', label: 'לפעמים אין', Comp: lazyType(() => import('./NoRoot')) },
   { id: 'ea-5-1-g', label: 'מספר ו-1 חלקיו', Comp: lazyType(() => import('./NumAndOver')) },
+  { id: 'ea-5-1-e', label: 'לאיזו ריבועית?', Comp: lazyType(() => import('./ToQuadratic')) },
   { id: 'ea-5-2-g', label: 'כופלים כל איבר', Comp: lazyType(() => import('./EachTerm')) },
   { id: 'ea-5-2-b', label: 'פתרון שנפסל', Comp: lazyType(() => import('./OnlyRejected')) },
   { id: 'ea-5-2-c', label: 'כפולה חכמה', Comp: lazyType(() => import('./SmartLcd')) },
+  { id: 'ea-5-3-f', label: 'מה המכנה המשותף?', Comp: lazyType(() => import('./WhichLcd')) },
   { id: 'ea-5-3-c', label: 'פתרון או לא?', Comp: lazyType(() => import('./IsRoot')) },
   { id: 'ea-5-3-b', label: 'הפרש ריבועים', Comp: lazyType(() => import('./SqDen')) },
 ];
@@ -108,6 +111,7 @@ export const MORE6 = [
   { id: 'ea-7-2-a', label: 'אפס נפסל', Comp: ZeroOut, group: S2 },
   { id: 'ea-7-2-b', label: 'המספר החסר', Comp: MissingC, group: S2 },
   { id: 'ea-6-4-b', label: 'כמה פתרונות?', Comp: OneRoot, group: S2 },
+  { id: 'ea-6-4-e', label: 'משוואה ופתרונות', Comp: lazyType(() => import('./MatchRoots')), group: S2 },
   { id: 'ea-6-4-a', label: 'תשובה בשבר', Comp: FracRoots, group: S3 },
   { id: 'ea-6-5-g', label: 'סכום ריבועים', Comp: SumSquares, group: S3 },
   { id: 'ea-6-5-b', label: 'הדרך הקצרה', Comp: lazyType(() => import('./ShortWay')), group: S3 },
