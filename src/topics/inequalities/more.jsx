@@ -29,6 +29,7 @@ export const IQ_MORE = {
   ],
   2: [
     { id: 'ineq-2-1-a', group: LOOK, label: 'שני קצוות', Comp: lazyType(() => import('./TwoEnds')) },
+    { id: 'ineq-2-1-e', group: LOOK, label: 'התחום הנסתר', Comp: lazyType(() => import('./HiddenRange')) },
     { id: 'ineq-2-1-c', group: LOOK, label: 'מה לא נכון כאן?', Comp: lazyType(() => import('./WhatsWrong')) },
     { id: 'ineq-2-2-d', group: MARK, label: 'משפט על הציר', Comp: lazyType(() => import('./SayOnLine')) },
     ...(OR_TYPES_ON ? [{ id: 'ineq-2-2-b', group: MARK, label: 'צובעים תחום', Comp: lazyType(() => import('./TwoParts')) }] : []),
@@ -41,6 +42,7 @@ export const IQ_MORE = {
     { id: 'ineq-3-1-d', label: 'שלושה חלקים', Comp: lazyType(() => import('./ThreeParts')) },
     { id: 'ineq-3-1-a', label: 'התחום המשותף', Comp: lazyType(() => import('./TwoTogether')) },
     { id: 'ineq-3-1-f', label: 'שני תנאים', Comp: lazyType(() => import('./TwoConditions')) },
+    { id: 'ineq-3-1-e', label: 'בונים מערכת', Comp: lazyType(() => import('./BuildSystem')) },
     ...(OR_TYPES_ON ? [{ id: 'ineq-3-1-c', label: 'וגם מול או', Comp: lazyType(() => import('./AndOr')) }] : []),
   ],
   4: [
