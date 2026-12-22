@@ -24,15 +24,19 @@ export const TRI_MORE = {
     { id: 'tri-3-2-a', label: 'הגובה ליתר', Comp: lazyType(() => import('./types/HypHeight.jsx')) },
     { id: 'tri-3-3-g', label: 'המשפט באותיות אחרות', Comp: lazyType(() => import('./types/OtherLetters.jsx')) },
     { id: 'tri-3-3-i', label: 'צלע, היקף ושטח', Comp: lazyType(() => import('./types/SidePerArea.jsx')) },
+    { id: 'tri-3-1-f', label: 'בונים סביב קטע נתון', Comp: lazyType(() => import('./types/AroundSegment.jsx')) },
   ],
   'הגדרות ותכונות': [
     { id: 'tri-3-5-b', label: 'שוק מתוך היקף', Comp: lazyType(() => import('./types/LegPerimeter.jsx')) },
     { id: 'tri-3-6-c', label: 'זווית הבסיס שנשכחה', Comp: lazyType(() => import('./types/ForgotBase.jsx')) },
     { id: 'tri-3-4-f', label: 'בטוח או לא בטוח?', Comp: lazyType(() => import('./types/SureOrNot.jsx')) },
+    { id: 'tri-3-4-d', label: 'גוררים עד שוויון', Comp: lazyType(() => import('./types/DragEqual.jsx')) },
   ],
   'הגובה לבסיס': [
     { id: 'tri-3-9-a', label: 'ממלאים את כל הציור', Comp: lazyType(() => import('./types/FillFigure.jsx')) },
     { id: 'tri-3-7-d', label: 'לחצו על הקטע הנכון', Comp: lazyType(() => import('./types/ThreeSegments.jsx')) },
+    { id: 'tri-3-7-e', label: 'נקודה אחת, שלושה תפקידים', Comp: lazyType(() => import('./types/OnePoint.jsx')) },
+    { id: 'tri-3-7-f', label: 'הגובה שבחוץ', Comp: lazyType(() => import('./types/HeightOutside.jsx')) },
   ],
   'שווה צלעות': [],
 };
