@@ -4510,6 +4510,63 @@
       ],
       "level": "medium",
       "ref": "src/topics/parabola-practice/types/NoFormula.jsx, no-formula.js; src/components/graph/"
+    },
+    {
+      "id": "cir-5-1-d",
+      "date": "2026-12-22",
+      "tab": "5. קשת › תרגול נוסף › קשת במידה מדויקת",
+      "href": "/topics/circle?ch=5.%20%D7%A7%D7%A9%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=cir-5-1-d",
+      "type": "קשת במידה מדויקת",
+      "desc": "מחשבים איזו זווית נותנת קשת באורך מבוקש, ומזיזים אליה מחוון: הגזרה והקשת זזות יחד איתו. אחר כך איזו זווית נותנת את אותה קשת במעגל אחר, גדול או קטן פי 2 או 3.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/circle/types/ArcExact.jsx, arc-exact.js; src/components/slide/OnceSlide.jsx"
+    },
+    {
+      "id": "ineq-2-2-e",
+      "date": "2026-12-22",
+      "tab": "2. ציר מספרים › תרגול נוסף › הקצה שנוסע",
+      "href": "/topics/inequalities?ch=2.%20%D7%A6%D7%99%D7%A8%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-2-2-e",
+      "type": "הקצה שנוסע",
+      "desc": "אי-שוויון עם מספר a שנשלט במחוון: מחשבים איזה a מביא את הקצה של הקו הצבוע למקום המסומן, ומזיזים. אחר כך לאן יזוז הקצה, ובכמה, כש-a יגדל או יקטן.",
+      "answer": [
+        "slider",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/MovingRay.jsx, moving-ray.js; src/components/slide/OnceSlide.jsx"
+    },
+    {
+      "id": "ineq-1-1-e",
+      "date": "2026-12-22",
+      "tab": "1. אי-שוויון פשוט › תרגול נוסף › איפה הנורה נדלקת?",
+      "href": "/topics/inequalities?ch=1.%20%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%9F%20%D7%A4%D7%A9%D7%95%D7%98&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ineq-1-1-e",
+      "type": "איפה הנורה נדלקת?",
+      "desc": "מזיזים מחוון של x מעל ציר מספרים, ונורה דולקת רק כשאי-השוויון נכון. מקלידים את הגבול המדויק, שאינו מספר שלם, ובוחרים את הפתרון.",
+      "answer": [
+        "slider",
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/inequalities/LampSwitch.jsx, lamp-switch.js"
+    },
+    {
+      "id": "qs-6-1-d",
+      "date": "2026-12-22",
+      "tab": "6. שאלות מילוליות › תרגול נוסף › המלבן שמשתנה",
+      "href": "/topics/quadratic-solver?ch=6.%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9E%D7%99%D7%9C%D7%95%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qs-6-1-d",
+      "type": "המלבן שמשתנה",
+      "desc": "מלבן שהאורך שלו תלוי ברוחב לפי הסיפור: מחשבים איזה רוחב נותן את השטח, ומזיזים אליו מחוון. אחר כך בוחרים משוואה מארבע.",
+      "answer": [
+        "slider",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadratic-solver/types/LiveRect.jsx, live-rect.js; src/components/slide/OnceSlide.jsx"
     }
   ]
 }
