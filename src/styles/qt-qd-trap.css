@@ -20,7 +20,7 @@
   /* qd-5-2-b: two trapezoids; the one that is still a question is dashed */
   html[data-page="quadrilaterals"] #root .qdt-body { fill: var(--ink); fill-opacity: .04; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
   html[data-page="quadrilaterals"] #root .qdt-two.is-ghost .qdt-body { fill: none; stroke: var(--ink-3); stroke-width: 1.8; stroke-dasharray: 6 5; }
-  html[data-page="quadrilaterals"] #root .qdt-two.is-later { opacity: .45; }
+  html[data-page="quadrilaterals"] #root .qdt-two.is-next { opacity: .45; }
 
   /* qd-6-2-c: the formula alone on its line; the figures in two columns, each over its name */
   html[data-page="quadrilaterals"] #root .qdt-formula { margin: 6px 0 12px; text-align: center; font-size: 1.25rem; font-weight: 700; color: var(--ink); }

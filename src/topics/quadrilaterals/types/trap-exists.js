@@ -49,7 +49,7 @@ export function makeCard(r, kind, key) {
   const legs = [`C${fig.tip[0]}`, `B${fig.tip[1]}`], bar = (s) => `|${s}`;
   c.legs = legs.map(sideId);
   c.veil = (n) => ({ ...veil(n === 0 ? { ask: ['|C_H'], hide: ['|B_K'] } : { found: ['|C_H', '|B_K'] }), ...(n < 2 ? veil({ hide: legs.map(bar) }) : {}) });
-  c.states = (n) => Object.fromEntries(c.legs.map((id) => [id, n < 2 ? 'qdm-off' : 'qdt-leg']));
+  c.states = (n) => Object.fromEntries(c.legs.map((id) => [id, n < 2 ? 'later' : 'qdt-leg']));
   c.check1 = checkNums(c, 1, {
     answers: [d], names: [{ t: 'חצי', m: true }],
     msg: (i, v) => {

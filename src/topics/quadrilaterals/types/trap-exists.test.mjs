@@ -21,7 +21,7 @@ test('the truth from the text; the drawing is exact, and the legs come only at t
     assert.ok(Math.abs(P.D[0] - P.C[0] - (P.B[0] - P.A[0])) < 1e-9);
     const at = [0, 1, 2].map((n) => Object.values(shows(c.fig, c.veil(n))));
     assert.deepEqual(at[0].sort(), ['?', String(a), String(b)].sort()); assert.equal(at[1].filter((x) => x === String(d)).length >= 2, true); assert.equal(at[1].length, 4); assert.equal(at[2].length, 6);
-    assert.deepEqual(Object.values(c.states(0)), ['qdm-off', 'qdm-off']);
+    assert.deepEqual(Object.values(c.states(0)), ['later', 'later']);
     assert.deepEqual(issues(c.fig, c.h0), []); figOk(c.fig, c.h0);
     textOk(c.text, c.done1, c.why, TEXT.lesson, TEXT.ask, c.opts.map((o) => o.text));
   }

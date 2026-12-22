@@ -32,7 +32,7 @@ export function makeCard(r, kind, key) {
   // the whole base: given from the start, or the question of step 2 (its line comes with it)
   const late = end === 'B', bar = '|_S_T';
   c.veil = (n) => veil(n === 0 ? { ask: [`|${ask}`], hide: late ? [bar] : [] } : { found: [`|${ask}`, ...(late && n === 2 ? [bar] : [])], ask: late && n === 1 ? [bar] : [] });
-  c.states = (n) => (late ? (n ? {} : { [sideId('_S_T')]: 'qdm-off' }) : n === 1 ? Object.fromEntries(['AB', 'BC', 'CD', 'AD'].map((x) => [sideId(x), 'focus'])) : {});
+  c.states = (n) => (late ? (n ? {} : { [sideId('_S_T')]: 'later' }) : n === 1 ? Object.fromEntries(['AB', 'BC', 'CD', 'AD'].map((x) => [sideId(x), 'focus'])) : {});
   c.check1 = checkNums(c, 1, {
     answers: [s], names: ['צלע'],
     msg: (i, v) => {

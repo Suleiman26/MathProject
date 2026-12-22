@@ -15,7 +15,7 @@ function Two({ it, st }) {
     <div className="gk-stage" data-mp-keep="">
       <svg className="gk-fig" viewBox={`0 0 ${PIC.W} ${h}`} width={PIC.W} height={h} role="img" aria-label={it.picLabel} direction="ltr">
         {list.map((q, i) => (
-          <g key={i} className={`qdt-two${q.ghost ? ' is-ghost' : ''}${q.ghost && i && !st[0] ? ' is-later' : ''}`}>
+          <g key={i} className={`qdt-two${q.ghost ? ' is-ghost' : ''}${q.ghost && i && !st[0] ? ' is-next' : ''}`}>
             <polygon className="qdt-body" points={q.pts.map((p) => p.map(r1).join(',')).join(' ')} />
             <line className="gk-ln gk-ln--ext" x1={r1(q.x)} y1={r1(q.y0)} x2={r1(q.x)} y2={r1(q.y1)} />
             <path className="gk-mark gk-square" d={`M${r1(q.x - 8)} ${r1(q.y1)}v-8h8`} />
