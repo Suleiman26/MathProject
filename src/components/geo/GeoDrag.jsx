@@ -1,0 +1,181 @@
+'use client';
+/* geoDrag: "drag the point to the right place" as a StepRun step (qtypes geometry plan v2, batch B2; prefix gk-gd-). It is FigStep
+   (./steps.jsx: the card, one "בדיקה", the messages, "הצגת התשובה") over Handle (./Handle.jsx) on a GeoFig. A type never uses Handle directly.
+     geoDrag({ label, ask, fig, start, move, check, answer, msg, … })
+       start     { D: [x, y] } every point that can be dragged and where it stands at first (never a right place: dragOk)
+       move      where it may go (./interact-core.js constrain): { kind: 'path', pts, step } · { kind: 'line', a, b, step } · { kind: 'lattice', box } ·
+                 { kind: 'circle', c, r, stepDeg } · { kind: 'free', box }; several points: { C: …, D: … }. Neighbouring places ≥ 8px apart
+       accept    (place) → may the points stand so? A refused place is jumped over
+       fig       a figure that never changes (best: nothing in it can move; what moves is drawn by `draw`), or (place, s) → figure with
+                 `frame` (and handles: ['C'] when the handle stands on the point): the drawing never rescales. s = { locked, ok, shown, bad }
+       h, pad    a height and a FIXED padding, as for every live figure
+       draw(L, place, s)   SVG over the figure: the moving segments, the marks of a finished step
+       grip      { D: [0, 30] } px: the handle hangs that far from its point and carries its letter, so the finger never covers the point or
+                 what is drawn there (hide the letter in the figure). Without it the handle stands on the point, and while a FINGER drags,
+                 two dashed lines through the point show its row and its column on both sides of the finger
+       read(place) → [[{ name: 'BD', value: '5' }, …], …]    live numbers in rows under the drawing: what is compared stands on one row
+       steps     true (one point on a line or a path): ‹ › buttons, one step each · magnets, valueText(place), names { D: '…' } → Handle
+       check     (place) → true | false | { ok, msg } | { empty: true, note } (a yellow line, not counted). Exact whole numbers decide, and
+                 EVERY right place passes · msg: text or (place) → text, what is true at that place
+       answer    the place "הצגת התשובה" shows (marked, never green)
+       none      { text: 'אי אפשר', right, msg } → a button for "there is no such place"; right = it is the answer, msg = when it is not
+       still     the yellow line for "בדיקה" with nothing moved · hint: the quiet line before a message · body: a node under the ask
+       bring     true for a step that is not the first: it scrolls itself into view · solved: text or (place, none) → text
+       onValue(place, shown, none)   just before the step ends
+     geoDrags({ the drawing's props, rounds: [{ label, ask, check, answer, msg, solved, … }] })
+       several places on ONE drawing that stays: a card (and a stats name) per round, the point starts where the round before it ended; draw gets
+       s.ends = [{ how: 'done' | 'shown', at }] of the rounds that are over.
+   Nothing says "right" before "בדיקה". A wrong check never moves a point; moving a point takes the ✕ and the message away (they spoke of the
+   old place), and the same place again = a yellow note, no new try. Enter on a handle = "בדיקה", arrows = one step, PageUp / Down = five.
+   Only the 44px handle stops the page's scroll. Styles: src/styles/qt-geo-drag.css. Every state: /dev/geodrag. Tests of a type: ./geodrag-testkit.mjs */
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import '@/styles/qt-geo-tap.css';
+import '@/styles/qt-geo-drag.css';
+import { FigStep, SEEN } from './steps';
+import GeoFig from './GeoFig';
+import Handle, { svgPoint } from './Handle';
+import { toScreen } from './geo-core';
+import { Glued, bringUp } from '../../topics/statistics/more-ui';
+import { dragCheck, keyOfDrag, keyOfPlace, moveOf, shiftL, stepTo } from './geodrag-core';
+
+const HINT = 'גררו את הנקודה, ואחר כך לחצו על "בדיקה"';
+const STILL = 'קודם גררו את הנקודה למקום אחר';
+const AGAIN = () => `${SEEN}, נסו מקום אחר`;
+const call = (f, ...a) => (typeof f === 'function' ? f(...a) : f);
+const r1 = (n) => Math.round(n * 10) / 10;
+
+/** one point with its handle. The wrapper keeps the grab: the point does not jump under the finger's middle (the frame is moved by
+    what the finger is off, and the drawing of the handle back by the same) */
+function Point({ L, name, at, c, grip, s, others, accept, magnets, label, valueText, arrows, onMove, onCheck }) {
+  const [grab, setGrab] = useState(null);                       // { off: [dx, dy], touch }
+  const g = grip || [0, 0], off = grab ? grab.off : [0, 0], P = toScreen(L, at);
+  const down = (e) => {
+    if (s.locked) return;
+    const q = svgPoint(e.currentTarget, e.clientX, e.clientY); if (!q) return;
+    setGrab({ off: [r1(q[0] - P[0] - g[0]), r1(q[1] - P[1] - g[1])], touch: e.pointerType !== 'mouse' });
+  };
+  const free = () => setGrab(null);
+  const tone = s.ok ? ' is-ok' : s.bad ? ' is-bad' : '';
+  const dir = c.kind === 'line' ? [c.b[0] - c.a[0], c.a[1] - c.b[1]] : c.kind === 'path' ? [c.pts[c.pts.length - 1][0] - c.pts[0][0], c.pts[0][1] - c.pts[c.pts.length - 1][1]] : [1, 0];
+  return (
+    <>
+      {grab && grab.touch && !grip && <path className="gk-gd-cross" d={`M4 ${r1(P[1])}H${L.W - 4}M${r1(P[0])} 4V${L.H - 4}`} aria-hidden="true" />}
+      {grip && <line className={`gk-gd-stem${tone}`} x1={r1(P[0])} y1={r1(P[1])} x2={r1(P[0] + g[0])} y2={r1(P[1] + g[1])} />}
+      {grip && <circle className={`gk-gd-dot${tone}`} cx={r1(P[0])} cy={r1(P[1])} r="4.5" />}
+      <g transform={`translate(${-off[0]} ${-off[1]})`} onPointerDownCapture={down} onPointerUpCapture={free} onPointerCancelCapture={free}>
+        <Handle
+          L={shiftL(L, [g[0] + off[0], g[1] + off[1]])} at={at} c={c} magnets={magnets} accept={accept ? (p) => accept({ ...others, [name]: p }) : undefined}
+          onMove={(p) => onMove(name, p)} onCheck={onCheck} label={label || `הנקודה ${name}`} valueText={valueText}
+          locked={s.locked} look={s.ok ? 'ok' : undefined} result={s.bad ? 'bad' : undefined} hint={arrows} hintDir={dir} badgeAt={grip ? [17, 7] : undefined}
+        />
+      </g>
+      {grip && <text className={`gk-gd-name${s.locked && !s.ok ? ' is-locked' : ''}`} x={r1(P[0] + g[0])} y={r1(P[1] + g[1])} textAnchor="middle" dominantBaseline="central" aria-hidden="true">{name}</text>}
+    </>
+  );
+}
+
+const Chev = ({ left }) => <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d={left ? 'M11 3.5L5.5 9l5.5 5.5' : 'M7 3.5L12.5 9L7 14.5'} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+
+export function GeoDragStep({
+  label, ask, fig, start, move, accept, h = 240, pad = 30, paper, figLabel, draw, grip = {}, read, steps, magnets, names = {}, valueText, check, msg, answer, none, still = STILL,
+  hint = HINT, body, solved, live = true, bring, ends = [], focus, onValue, onEnd,
+}) {
+  const [done, setDone] = useState(null);
+  const box = useRef(null), byKey = useRef(false);
+  useEffect(() => {
+    if (!bring) return undefined;
+    const t = setTimeout(() => { const st = box.current && box.current.parentElement, card = st && st.nextElementSibling; if (card) bringUp(card, st); }, 320);
+    return () => clearTimeout(t);
+  }, [bring]);
+  // the round before was checked from the keyboard: the handle keeps the focus
+  useEffect(() => { if (focus && box.current) { const el = box.current.querySelector('.gk-hd'); if (el) el.focus({ preventScroll: true }); } }, [focus]);
+  // Enter on a handle presses the real button, so a repeat is dropped before the page counts it
+  const press = () => { const card = box.current.parentElement.nextElementSibling, b = card && card.querySelector('.gk-check'); byKey.current = true; if (b) b.click(); byKey.current = false; };
+  const only = Object.keys(start).length === 1 ? Object.keys(start)[0] : null;
+  const stage = (s) => {
+    const at = s.value.at, st = { locked: s.locked, ok: s.ok && !s.value.none, shown: s.shown, bad: s.bad && !s.value.none, ends };
+    const put = (n, p) => s.set({ at: { ...at, [n]: p } });
+    const rows = read && read(at), nudge = (dir) => { const p = stepTo(at[only], moveOf(move, only), dir, accept && ((q) => accept({ [only]: q }))); return p && (() => put(only, p)); };
+    const btn = (dir) => { const go = nudge(dir); return <button type="button" className="gk-gd-step" disabled={s.locked || !go} aria-label={`הזזת ${only} ${dir < 0 ? 'שמאלה' : 'ימינה'}`} onClick={go || undefined}><Chev left={dir < 0} /></button>; };
+    return (
+      <div className="gk-gd" ref={box}>
+        <Fig fig={fig} at={at} st={st} h={h} pad={pad} paper={paper} label={figLabel}>
+          {(L) => (
+            <>
+              {draw && draw(L, at, st)}
+              {Object.keys(start).map((n) => (
+                <Point
+                  key={n} L={L} name={n} at={at[n]} c={moveOf(move, n)} grip={grip[n]} s={st} others={at} accept={accept} magnets={magnets} label={names[n]} valueText={valueText && valueText(at, n)}
+                  arrows={!ends.length && /^(line|path)$/.test(moveOf(move, n).kind)} onMove={put} onCheck={press}
+                />
+              ))}
+            </>
+          )}
+        </Fig>
+        {(rows || steps) && (
+          <div className={`gk-gd-bar${steps ? ' has-steps' : ''}`} dir="ltr">
+            {steps && btn(-1)}
+            <div className="gk-gd-read" role="group" aria-label="מדידות">
+              {(rows || []).map((row, i) => (
+                <div key={i} className="gk-gd-row">{row.map((x) => <span key={x.name} className="gk-gd-num"><Glued text={`[[${x.name}]]`} /><i>=</i><b>{x.value}</b></span>)}</div>
+              ))}
+            </div>
+            {steps && btn(1)}
+          </div>
+        )}
+      </div>
+    );
+  };
+  const render = (s) => (body || none ? (
+    <>
+      {body}
+      {none && (
+        <button
+          type="button" disabled={s.locked} aria-pressed={!!s.value.none} onClick={() => s.set(s.value.none ? { at: s.value.at } : { at: s.value.at, none: true })}
+          className={`gk-gt-none${s.value.none ? (s.ok ? ' is-ok' : s.bad ? ' is-bad' : ' is-on') : ''}`}
+        ><Glued text={none.text} /></button>
+      )}
+    </>
+  ) : null);
+  return (
+    <FigStep
+      label={label} ask={ask} init={{ at: start }} stage={live ? stage : null} render={render} keyOf={keyOfDrag} once sameNote={AGAIN} clearNote="all"
+      check={(v) => dragCheck(v, { start, check, msg, still, noneRight: !!(none && none.right), noneMsg: none && none.msg })}
+      answer={none && none.right ? { at: start, none: true } : { at: answer }}
+      slot={(s) => (s.value.none ? `בחרתם: ${none.text}` : hint)}
+      solved={done && call(solved, done.at, !!done.none)}
+      onValue={(v, shown) => { setDone(v); if (onValue) onValue(v.at, shown, !!v.none, byKey.current); }}
+      onEnd={onEnd}
+    />
+  );
+}
+/** the figure of now: laid out again only when a point really moved */
+function Fig({ fig, at, st, children, ...p }) {
+  const now = useMemo(() => (typeof fig === 'function' ? fig(at, st) : fig), [fig, keyOfPlace(at), st.locked, st.ok, st.bad]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <GeoFig fig={now} {...p}>{children}</GeoFig>;
+}
+
+export function GeoDragsStep({ rounds, start, onEnd, ...figure }) {
+  const [ends, setEnds] = useState([]);                         // [{ how, at, byKey }]
+  const wrap = useRef(null);
+  useEffect(() => {
+    if (!ends.length || ends.length >= rounds.length) return undefined;
+    const t = setTimeout(() => { const w = wrap.current; if (w) bringUp(w.querySelector(':scope > .gk-step:last-child'), w); }, 260);
+    return () => clearTimeout(t);
+  }, [ends.length, rounds.length]);
+  const at = Math.min(ends.length, rounds.length - 1);
+  function end(i, how, v) {
+    const e2 = [...ends]; e2[i] = { how, ...v };
+    setEnds(e2);
+    if (i === rounds.length - 1) onEnd(e2.every((x) => x.how === 'done') ? 'done' : 'shown');
+  }
+  return <div className="gk-gt-rounds" ref={wrap}>{rounds.slice(0, at + 1).map((r, i) => <Round key={r.label} r={r} figure={figure} live={i === at} start={i ? ends[i - 1].at : start} ends={ends.slice(0, i)} focus={i > 0 && i === at && ends[i - 1].byKey} onEnd={(how, v) => end(i, how, v)} />)}</div>;
+}
+function Round({ r, figure, onEnd, ...p }) {
+  const v = useRef(null);
+  return <GeoDragStep {...figure} {...r} {...p} onValue={(at, shown, none, byKey) => { v.current = { at, byKey }; if (r.onValue) r.onValue(at, shown, none); }} onEnd={(how) => onEnd(how, v.current)} />;
+}
+
+export const geoDrag = (props) => ({ kind: 'own', Comp: GeoDragStep, props });
+export const geoDrags = (props) => ({ kind: 'own', Comp: GeoDragsStep, props });
+export default GeoDragStep;

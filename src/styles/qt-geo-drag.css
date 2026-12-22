@@ -1,0 +1,30 @@
+/* geoDrag (src/components/geo/GeoDrag.jsx). Prefix gk-gd-. The card, the message slot and the rounds: qt-geo-tap.css, qt-geo-kit.css. */
+@layer page {
+  .gk-gd { position: relative; }
+  /* the message's own place (72px) holds two lines of a yellow note too: without its outer margin */
+  .gk-figstep-stage:has(.gk-gd) ~ .gk-step .gk-figstep-slot > .gk-warn { margin: 0 !important; }
+  .gk-figstep-stage:has(.gk-gd) ~ .gk-step :is(.gk-solved > span:last-child, .gk-figstep-slot > *) { text-wrap: balance; }
+  /* a handle that hangs from its point: the point stays free above the finger */
+  .gk-gd-stem { stroke: var(--a-600); stroke-width: 1.8; }
+  .gk-gd-dot { fill: var(--a-600); stroke: #fff; stroke-width: 1.8; }
+  .gk-gd-stem.is-ok { stroke: var(--ok-600); }
+  .gk-gd-dot.is-ok { fill: var(--ok-600); }
+  .gk-gd-stem.is-bad { stroke: var(--bad-600); }
+  .gk-gd-dot.is-bad { fill: var(--bad-600); }
+  .gk-gd-name { font-size: 12px; font-weight: 800; fill: var(--a-800); pointer-events: none; }
+  .gk-gd-name.is-locked { fill: var(--ink-2); }
+  .gk-gd-cross { fill: none; stroke: var(--a-600); stroke-width: 1.4; stroke-dasharray: 5 4; opacity: .7; pointer-events: none; }
+
+  /* the live numbers, ‹ › on both sides: every number has a width of its own, so nothing beside it moves */
+  .gk-gd-bar { --gk-w: clamp(288px, 100%, 400px); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--gk-w); margin: 6px calc((100% - var(--gk-w)) / 2) 8px; }
+  .gk-gd-bar.has-steps { justify-content: space-between; }
+  .gk-gd-read { display: grid; gap: 1px; }
+  .gk-gd-row { display: flex; justify-content: center; gap: 14px; }
+  .gk-gd-num { display: inline-flex; align-items: baseline; gap: 5px; font-size: .94rem; font-weight: 700; line-height: 1.55; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gk-gd-num i { font-style: normal; color: var(--ink-3); }
+  .gk-gd-num b { min-width: 4ch; text-align: left; font-weight: 800; color: var(--a-800); }
+  .gk-gd-step { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--a-700); box-shadow: inset 0 0 0 1.5px var(--line-strong); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .gk-gd-step:disabled { opacity: .4; cursor: default; }
+  .gk-gd-step:focus-visible { outline: 2px solid var(--a-600); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) { .gk-gd-step:not(:disabled):hover { background: var(--a-50); } }
+}
