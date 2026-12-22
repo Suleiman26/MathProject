@@ -3559,6 +3559,58 @@
       ],
       "level": "medium",
       "ref": "src/topics/equations-advanced/NumAndOver.jsx, num-and-over.js"
+    },
+    {
+      "id": "pr-3-1-d",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › א. כפל פשוט › שלושה אריחים",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-1-d",
+      "type": "שלושה אריחים",
+      "desc": "נתונה חזקה (למשל x¹²) ושישה אריחים. בוחרים שלושה אריחים שמכפלתם שווה למטרה ומוצאים את כל הדרכים: 3 דרכים בחזקות רגילות, 2 כשיש גם מקדמים. על טעות מוצגת המכפלה של מה שנבנה.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/ThreeTiles.jsx, three-tiles.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
+    },
+    {
+      "id": "pr-4-3-f",
+      "date": "2026-12-22",
+      "tab": "4. שורשים › תרגול נוסף › ג. פעולות עם שורשים › מכפלות שלמות",
+      "href": "/topics/powers-roots?ch=4.%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-4-3-f",
+      "type": "מכפלות שלמות",
+      "desc": "שבעה אריחי שורשים. בוחרים שניים שהמכפלה שלהם מספר שלם ומוצאים 4 מתוך 6 הזוגות. בסוף רואים את שתי המשפחות, למשל √2, √8, √18.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/WholeProducts.jsx, whole-products.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
+    },
+    {
+      "id": "st-2-4-f",
+      "date": "2026-12-22",
+      "tab": "2. מדדים סטטיסטיים › תרגול נוסף › חציון › מוסיפים שניים",
+      "href": "/topics/statistics?ch=2.%20%D7%9E%D7%93%D7%93%D7%99%D7%9D%20%D7%A1%D7%98%D7%98%D7%99%D7%A1%D7%98%D7%99%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=st-2-4-f",
+      "type": "מוסיפים שניים",
+      "desc": "רשימה של 3 מספרים ואריחי מספרים. מוסיפים שני מספרים כך שהחציון יהיה מספר המטרה, בשתי דרכים. על טעות מוצגת הרשימה המסודרת והאמצע שלה מסומן.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/statistics/AddTwo.jsx, add-two.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
+    },
+    {
+      "id": "pr-3-7-f",
+      "date": "2026-12-22",
+      "tab": "3. פרמטרי › תרגול נוסף › ז. ביטוי מעורב › ממציאים תרגיל",
+      "href": "/topics/powers-roots?ch=3.%20%D7%A4%D7%A8%D7%9E%D7%98%D7%A8%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pr-3-7-f",
+      "type": "ממציאים תרגיל",
+      "desc": "נתונה תוצאה (למשל x⁵) ותבנית □ · □ ÷ □. בונים מאריחים שני תרגילים שונים שיוצא מהם המטרה, ובכל אחד חזקה של חזקה. תרגיל נכון בלי סוגריים מקבל הערה ולא נספר.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/powers-roots/MakeExercise.jsx, make-exercise.js, src/components/tiles/TileStep.jsx, tile-step-core.js"
     }
   ]
 }
