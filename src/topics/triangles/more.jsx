@@ -26,9 +26,15 @@ export const TRI_MORE = {
     { id: 'tri-3-3-i', label: 'צלע, היקף ושטח', Comp: lazyType(() => import('./types/SidePerArea.jsx')) },
   ],
   'הגדרות ותכונות': [
-    { id: 'tri-3-5-b', label: 'שוק מתוך היקף', Comp: lazyType(() => import('./types/LegPerimeter.jsx')) },
-    { id: 'tri-3-6-c', label: 'זווית הבסיס שנשכחה', Comp: lazyType(() => import('./types/ForgotBase.jsx')) },
-    { id: 'tri-3-4-f', label: 'בטוח או לא בטוח?', Comp: lazyType(() => import('./types/SureOrNot.jsx')) },
+    { id: 'tri-3-4-a', label: 'זיהוי מהזוויות', group: 'זיהוי', Comp: lazyType(() => import('./types/FromAngles.jsx')) },
+    { id: 'tri-3-4-b', label: 'נכון או לא נכון', group: 'זיהוי', Comp: lazyType(() => import('./types/IsoClaims.jsx')) },
+    { id: 'tri-3-4-g', label: 'מי הבסיס ומי הראש?', group: 'זיהוי', Comp: lazyType(() => import('./types/WhoIsBase.jsx')) },
+    { id: 'tri-3-4-f', label: 'בטוח או לא בטוח?', group: 'זיהוי', Comp: lazyType(() => import('./types/SureOrNot.jsx')) },
+    { id: 'tri-3-5-b', label: 'שוק מתוך היקף', group: 'שוק חסר', Comp: lazyType(() => import('./types/LegPerimeter.jsx')) },
+    { id: 'tri-3-5-g', label: 'היקף מזוויות שוות', group: 'שוק חסר', Comp: lazyType(() => import('./types/ArcsPerimeter.jsx')) },
+    { id: 'tri-3-5-h', label: 'קודם מחשבים זווית', group: 'שוק חסר', Comp: lazyType(() => import('./types/AngleToSide.jsx')) },
+    { id: 'tri-3-6-c', label: 'זווית הבסיס שנשכחה', group: 'זווית חסרה', Comp: lazyType(() => import('./types/ForgotBase.jsx')) },
+    { id: 'tri-2-1-c', label: 'כל האפשרויות', group: 'זווית חסרה', Comp: lazyType(() => import('./types/AllValues.jsx')) },
   ],
   'הגובה לבסיס': [
     { id: 'tri-3-9-a', label: 'ממלאים את כל הציור', Comp: lazyType(() => import('./types/FillFigure.jsx')) },
