@@ -36,6 +36,7 @@ test('step 3: the point that completes a straight line; messages true and never 
       return {
         p, right, says: [xy(it.goal)],
         truth: (m, q) => {
+          if (!/נקודה שבדקתם/.test(m) || /סימנתם|שלכם/.test(m) || !p.clearNote) return false;   // still true after the point has moved
           if (q[0] !== x) return m.includes(`[[x = ${q[0]}]]`) && m.includes(`[[x = ${x}]]`);
           const all = [...rest, q].sort((a, b) => a[0] - b[0]), d = all.slice(1).map((v, i) => v[1] - all[i][1]), got = moves(m);
           return got.length === 2 && (it.kind === 'line' ? got[0] === d[0] && got[0] === d[1] && got[1] === d[2] : got[0] === d[0] && got[1] === d[1]);

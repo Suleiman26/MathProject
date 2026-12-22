@@ -52,6 +52,7 @@ export function make(r = Math.random, kind = 'both', key = 'gc') {
     if (ms[0] === ms[1] || (ms[0] * ms[1] > 0 && Math.abs(ms[0] - ms[1]) < 2)) continue;
     const it = card(kind, at, ms, second(r, kind), key);
     if (it.lines.some(([, b]) => !b || Math.abs(b) > 9) || !tidy(WIN, shapes(it)) || !tidy(WIN, shapes(it), [at])) continue;
+    if (it.two.lines.some(([m, b]) => it.lines.some(([n, c]) => n === m && c === b))) continue;   // a line of step 2 must not be on the screen already
     return it;
   }
 }
@@ -64,7 +65,7 @@ export function msg1(it, p) {
   return on ? `הנקודה [[${xy(p)}]] נמצאת רק על אחד הישרים` : `הנקודה [[${xy(p)}]] לא נמצאת על אף אחד מהישרים`;
 }
 export const step1 = (it) => ({
-  label: TEXT.label1, ask: TEXT.ask1, win: WIN, look: 'mini', n: 1, given: shapes(it), answer: [it.at],
+  label: TEXT.label1, ask: TEXT.ask1, win: WIN, look: 'ix', still: 'left', n: 1, given: shapes(it), answer: [it.at],
   check: (v) => checkSet(v, [it.at], (p) => msg1(it, p)), after: () => [], solved: `הישרים נחתכים בנקודה [[${xy(it.at)}]]`,
 });
 /** -2, 2, 7 → '-2 · 2 + 7' ; 1, 2, 1 → '2 + 1' ; -1, 2, 7 → '-2 + 7' ; -1, -3, 7 → '-(-3) + 7' */

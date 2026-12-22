@@ -43,7 +43,7 @@ export function msg1(it, p) {
   return `אין בטבלה עמודה שבה [[x = ${p[0]}]]`;
 }
 export const step1 = (it) => ({
-  label: TEXT.label1, ask: TEXT.ask1, win: it.win, n: 3, clearNote: true, check: (v) => checkSet(v, it.pts, (p) => msg1(it, p)), answer: it.pts, solved: TEXT.solved1,
+  label: TEXT.label1, ask: TEXT.ask1, win: it.win, still: 'left', n: 3, clearNote: true, check: (v) => checkSet(v, it.pts, (p) => msg1(it, p)), answer: it.pts, solved: TEXT.solved1,
 });
 export function why2(it) {
   const [a, b] = steps(it.pts);
@@ -54,13 +54,13 @@ export const step2 = (it) => ({
 });
 export function msg3(it, p) {
   const x = it.goal[0];
-  if (p[0] !== x) return `הנקודה שסימנתם נמצאת ב-[[x = ${p[0]}]], וצריך [[x = ${x}]]`;
-  if (it.kind === 'line') return `עד עכשיו ה-[[y]] ${goes(steps(it.pts)[0], true)} בכל צעד, ובצעד האחרון שלכם הוא ${goes(p[1] - it.pts[2][1], true)}`;
+  if (p[0] !== x) return `הנקודה שבדקתם נמצאת ב-[[x = ${p[0]}]], וצריך [[x = ${x}]]`;
+  if (it.kind === 'line') return `עד עכשיו ה-[[y]] ${goes(steps(it.pts)[0], true)} בכל צעד, ועד הנקודה שבדקתם הוא ${goes(p[1] - it.pts[2][1], true)}`;
   const [a, b] = steps(it.pts.map((q, i) => (i === it.off ? p : q)));
-  return `עם הנקודה שסימנתם, ה-[[y]] קודם ${goes(a)}, ואחר כך ${goes(b)}`;
+  return `עם הנקודה שבדקתם, ה-[[y]] קודם ${goes(a)}, ואחר כך ${goes(b)}`;
 }
 export const step3 = (it) => ({
-  label: TEXT.label3[it.kind], win: it.win, n: 1,
+  label: TEXT.label3[it.kind], win: it.win, still: 'left', n: 1, clearNote: true,
   ask: it.kind === 'line' ? `סמנו את הנקודה הבאה על אותו קו ישר, שבה [[x = ${it.goal[0]}]]` : `לאן צריך להזיז את הנקודה שבה [[x = ${it.goal[0]}]], כדי לקבל קו ישר?`,
   given: it.pts.map((at, i) => ({ kind: 'point', at, tone: i === it.off ? 'was' : 'given' })),
   check: (v) => checkSet(v, [it.goal], (p) => msg3(it, p)), answer: [it.goal],

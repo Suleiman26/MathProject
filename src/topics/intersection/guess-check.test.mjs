@@ -19,6 +19,7 @@ test('the equations are the drawn lines; step 2 is read from the text; 25% each;
   const N = 6000, cs = cards(makeDeck, 52, N), kinds = {}, rule = { meetIsBoth: 0, signs: 0 };
   for (const it of cs) {
     const p = step1(it);
+    for (const e of eqs2(it)) assert.ok(!proof(it).some((q) => q.eq === e.eq), 'a line of step 2 is already on the screen');
     proof(it).forEach((e, i) => {
       const f = yOf(e.eq); for (const x of [-2, 0, 3]) assert.equal(f(x), p.given[i].m * x + p.given[i].b);
       const [sub, y] = e.sub.split(' = '); assert.equal(fx(sub.replace(/·/g, '*'))(0), Number(y)); assert.equal(Number(y), it.at[1]); assert.equal(f(it.at[0]), it.at[1]); ok(`[[${e.eq}]]`); ok(`[[${e.sub}]]`);

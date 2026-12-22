@@ -3,7 +3,8 @@
    step 2 m and b of that line · the end: line = parabola gives the same two x again.
    Pure logic, no React. Tests: node --test src/topics/intersection/line-on-curve.test.mjs
    Card: x1 < x2 in ±1..±3 (never 0: that point hands b over; never opposite: m = 0), b ≠ 0, |c| ≤ 6; the window is 8 wide and 10 or 11
-   high, with the vertex and both points ≥ 1 inside. b = c - a·x1·x2 may be outside the picture, so nothing says "read it". */
+   high, never below -9 (a "-10" is too wide beside a point),
+   with the vertex and both points ≥ 1 inside. b = c - a·x1·x2 may be outside the picture, so nothing says "read it". */
 import { poly } from '../new/core.js';
 import { ri, pick, minus, fracStr, lineStr, slopeTrap, checkNums } from '../linear-function/more-kit.js';
 import { checkSet, inside, lineOf, tidy, xy } from '../../components/graph/graph-core.js';
@@ -26,13 +27,13 @@ export function make(r = Math.random, kind = 'up', key = 'lc') {
   const a = kind === 'up' ? 1 : -1;
   for (;;) {
     const x1 = pick(r, X), x2 = pick(r, X), c = ri(r, -6, 6); if (x1 >= x2 || x1 === -x2) continue;
-    const high = Math.max(Math.abs(x1), Math.abs(x2)) === 3 ? 11 : 10, y0 = ri(r, 1 - high, -1), win = [[-4, 4], [y0, y0 + high]], it = card(a, c, x1, x2, win, key);
+    const high = Math.max(Math.abs(x1), Math.abs(x2)) === 3 ? 11 : 10, y0 = ri(r, -9, -1), win = [[-4, 4], [y0, y0 + high], 26], it = card(a, c, x1, x2, win, key);
     if (!it.b || ![[0, c], ...it.pts].every((p) => inside(win, p, 1))) continue;
     if (!tidy(win, [curve(it)]) || !tidy(win, [curve(it), lineOf(...it.pts)], it.pts)) continue;
     return it;
   }
 }
-export const FIXED = [(key) => card(1, 0, -1, 2, [[-4, 4], [-2, 8]], key)];
+export const FIXED = [(key) => card(1, 0, -1, 2, [[-4, 4], [-2, 8], 26], key)];
 export const makeDeck = (r = Math.random) => makeDeckOf(r, ['up', 'down'], [3, 3], make, 'lc', FIXED);
 
 export const head = (it) => `לפניכם הפרבולה [[${it.eq}]]`;
@@ -43,7 +44,7 @@ export function msg1(it, p) {
   return `הנקודה [[${xy(p)}]] לא נמצאת על הפרבולה`;
 }
 export const step1 = (it) => ({
-  label: TEXT.label1, ask: ask1(it), win: it.win, look: 'mini', line: true, given: [curve(it)], answer: it.pts,
+  label: TEXT.label1, ask: ask1(it), win: it.win, look: 'ix', still: 'left', line: true, given: [curve(it)], answer: it.pts,
   check: (v) => checkSet(v, it.pts, (p) => msg1(it, p)), after: () => [{ ...lineOf(...it.pts), tone: 'ok' }],
   solved: `הישר עובר דרך [[${xy(it.pts[0])}]] ו-[[${xy(it.pts[1])}]]`,
 });

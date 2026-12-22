@@ -44,7 +44,7 @@ export function msg1(it, l) {
   return `השיפוע של הישר שבדקתם הוא [[${own}]], ולא [[${it.ms}]]`;
 }
 export const step1 = (it) => ({
-  label: TEXT.label1, ask: 'סמנו עוד נקודה על הישר הזה', win: WIN, line: true, pin: it.P, given: given(it),
+  label: TEXT.label1, ask: 'סמנו עוד נקודה על הישר הזה', win: WIN, still: 'left', line: true, pin: it.P, given: given(it),
   answer: [near(it)], check: (v, l) => (l.dx && l.dy * it.d === it.n * l.dx ? { ok: true } : badLine(msg1(it, l))),
   after: () => [{ ...lineOf(it.P, [0, it.b]), tone: 'ok' }],
   solved: `זה הישר דרך [[P]] בשיפוע [[${it.ms}]]`,

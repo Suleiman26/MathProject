@@ -56,7 +56,7 @@ export function msg1(it, l) {
   return cut ? `${first}, אבל הוא ${cutY(cut)}, ולא ב-[[y = ${it.b}]]` : `${first}, אבל הוא לא ${cutY(it.b)}`;
 }
 export const step1 = (it) => ({
-  label: TEXT.label1, ask: TEXT.ask1, win: WIN, line: true, answer: [it.A, [0, it.b]],
+  label: TEXT.label1, ask: TEXT.ask1, win: WIN, still: 'left', line: true, answer: [it.A, [0, it.b]],
   check: (v, l) => (l.dx && l.dy * it.dx === it.dy * l.dx && lineAt(l, 0)[0] === it.b * l.dx ? { ok: true } : badLine(msg1(it, l))),
   after: () => [{ ...lineOf(it.A, [0, it.b]), tone: 'ok' }],
   solved: `הישר ${conds(it)[0]} ו${conds(it)[1]}`,
