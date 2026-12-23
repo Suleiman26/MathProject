@@ -29,7 +29,7 @@ export function makeCard(r, kind, key) {
     label: TEXT.label1, ask: 'לאיזו צלע שייך הגובה המודגש? לחצו עליה', fig: c.open, h: c.h, figLabel: `מקבילית ABCD ושני גבהים. הגובה המודגש יורד מ-${from}`, states: c.states, hint: TEXT.hint, empty: TEXT.empty,
     targets: SIDES.map((n) => ({ id: sid(n), name: n })), right: right.map(sid),
     msg: ([id]) => `הגובה המודגש לא יוצר זווית ישרה עם הצלע [[${id.slice(2)}]]`,
-    solved: `הגובה המודגש שייך ל-[[${right[0]}]] וגם ל-[[${right[1]}]]`,
+    solved: `הוא הגובה ל-[[${right[0]}]] ול-[[${right[1]}]]`,
   };
   c.check2 = checkNums(c, 2, {
     answers: [S], names: [{ t: 'שטח', m: true }],
