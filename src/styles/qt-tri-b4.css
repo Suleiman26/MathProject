@@ -1,0 +1,55 @@
+/* Triangles, batch B4 (qtypes tri-2-1-f, 3-10-f, 1-1-f, 3-3-e, 3-6-f; src/topics/triangles/types/). Prefix tb4-. The steps: qt-geo-kit.css,
+   qt-geo-tap.css, qt-sort.css, qt-tile-step.css; the frame: qt-st-run.css */
+@layer page {
+  html[data-page="triangles"] #root .tb4-story { margin-bottom: 8px; }
+  html[data-page="triangles"] #root .tb4-note { margin: 0 0 4px; font-size: .95rem; font-weight: 600; line-height: 1.5; color: var(--ink-2); }
+  /* the count beside the title on one line on every phone, so nothing moves when an exercise is solved */
+  @media (max-width: 419.98px) { html[data-page="triangles"] #root .tb4 .srn-top { flex-wrap: nowrap; align-items: center; } html[data-page="triangles"] #root .tb4 .srn-tag { font-size: .98rem; line-height: 1.3; } html[data-page="triangles"] #root .tb4 .srn-count { flex: none; padding: 2px 7px; font-size: .78rem; } }
+  @media (max-width: 359.98px) { html[data-page="triangles"] #root .tb4 .srn-tag { font-size: .9rem; } html[data-page="triangles"] #root .tb4 .srn-count { padding-inline: 6px; font-size: .7rem; } }
+
+  /* tri-2-1-f: a finished round keeps "אין כאן כזה" only when that was the answer, so the drawing stays close to the round of now */
+  html[data-page="triangles"] #root .tb4-hunt .gk-step:is(.done, .gk-was-shown) .gk-gt-none:not(.is-ok, .is-on) { display: none; }
+
+  /* tri-3-6-f: a card of two lines */
+  html[data-page="triangles"] #root :is(.tb4-head, .tb4-tail) { display: block; }
+  html[data-page="triangles"] #root .tb4-head { font-size: .84rem; font-weight: 600; color: var(--ink-2); }
+  html[data-page="triangles"] #root .tb4-tail { font-size: .95rem; font-weight: 700; color: var(--ink); }
+  @media (max-width: 374px) { html[data-page="triangles"] #root .tb4-tail { font-size: .86rem; } }
+
+  /* tri-3-3-e: four boxes, the short title beside the cards, so the whole exercise fits one phone screen */
+  @media (max-width: 559.98px) {
+    html[data-page="triangles"] #root .tb4-pairs .is-stack .gk-bn-head { align-items: center; padding: 0 12px; font-size: .95rem; }
+    html[data-page="triangles"] #root .tb4-pairs .is-stack .gk-bn-head > span:first-child { max-width: 74px; line-height: 1.3; text-align: start; }
+    html[data-page="triangles"] #root .tb4-pairs .is-stack .gk-bn-zone:not(.gk-bn-tray) .gk-bn-cards { margin-top: 0; margin-inline-start: 82px; gap: 14px 11px; }
+  }
+  /* tri-3-3-e: the line with the time and the mistakes */
+  html[data-page="triangles"] #root .tb4-time { margin: 10px 0 0; text-align: center; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+
+  /* tri-1-1-f: three places, a found triangle is drawn in each one; the row of ways of the step itself says the same, so it is hidden */
+  html[data-page="triangles"] #root .tb4-close .tls-ways { display: none; }
+  html[data-page="triangles"] #root .tb4-close .tls .srn-ask { display: none; }
+  html[data-page="triangles"] #root .tb4-tris { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+  html[data-page="triangles"] #root .tb4-tris li { box-sizing: border-box; display: grid; align-content: center; justify-items: center; gap: 2px; min-width: 0; height: 104px; padding: 4px 2px; border: 1.5px dashed var(--line-strong); border-radius: 14px; }
+  html[data-page="triangles"] #root .tb4-tris li.is-found { border: 1.5px solid var(--ok-500); background: var(--ok-50); }
+  html[data-page="triangles"] #root .tb4-tris li.is-shown { border: 1.5px solid var(--line-strong); background: var(--surface-2); }
+  html[data-page="triangles"] #root .tb4-no { font-size: .88rem; font-weight: 600; color: var(--ink-3); }
+  html[data-page="triangles"] #root .tb4-angs { font-size: .84rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  @media (max-width: 419.98px) { html[data-page="triangles"] #root .tb4-angs { font-size: .78rem; } }
+  @media (max-width: 359.98px) {   /* three angles up to 25°, 50°, 105° in a third of a small phone */
+    html[data-page="triangles"] #root .tb4-close .srn-card { padding-inline: 12px; }
+    html[data-page="triangles"] #root .tb4-close .srn-tag { font-size: .84rem; white-space: nowrap; }
+    html[data-page="triangles"] #root .tb4-tris { gap: 5px; }
+    html[data-page="triangles"] #root .tb4-angs { font-size: .72rem; letter-spacing: -.02em; }
+  }
+  html[data-page="triangles"] #root .tb4-angs :is(.nw-m, .nw-v) { color: inherit; }
+
+  /* tri-3-10-f: six figures in two columns, each over its name */
+  html[data-page="triangles"] #root .tb4-alt .gk-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html[data-page="triangles"] #root .tb4-alt .gk-opt { flex-wrap: wrap; align-content: center; justify-content: center; gap: 4px 8px; padding: 8px 4px 6px; }
+  html[data-page="triangles"] #root .tb4-alt .gk-opt-fig { order: -1; flex: 0 0 100%; width: 100%; }
+  html[data-page="triangles"] #root .tb4-alt .gk-opt-fig .gk-mf { width: 132px; height: 88px; margin-inline: auto; }
+  html[data-page="triangles"] #root .tb4-alt .gk-opt-t { flex: 0 1 auto; font-weight: 700; line-height: 1.3; }
+  /* the page is as wide from the start as the kit makes it when the drawing of step 2 comes, so the figures do not move */
+  @media (max-width: 359.98px) { html[data-page="triangles"] #root .content:has(:is(.tb4-alt, .tb4-close)) { padding-inline: 10px; } html[data-page="triangles"] #root .tb4-alt .srn-card { padding-inline: 12px; } html[data-page="triangles"] #root .tb4-alt .step-card { padding-inline: 10px; } }   /* the figures get the room */
+  @media (min-width: 640px) { html[data-page="triangles"] #root .tb4-alt .gk-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+}
