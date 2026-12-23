@@ -1,0 +1,54 @@
+/* The triangles "equation" types and tri-3-11-g (qtypes batch A4; src/topics/triangles/types/a4-kit.jsx). Prefix te-. The frame is
+   qt-st-run.css, the number boxes qt-st-num.css, drawings and steps qt-geo-kit.css; here only what these types add.
+   The equation part looks like the quadrilaterals' one (qt-qd-eq.css). */
+@layer page {
+  html[data-page="triangles"] #root .te-story { margin-bottom: 8px; text-wrap: pretty; }
+  html[data-page="triangles"] #root .te .srn-card .gk-stage { margin-bottom: 12px; }
+  html[data-page="triangles"] #root .te .srn-card .te-after { margin-block: 12px 2px; }
+  html[data-page="triangles"] #root .te :is(.nw-m, .nw-v) { color: inherit !important; }
+  /* four equations, two in a row; once the right one is picked it stays alone over the tool, so the drawing stays near */
+  html[data-page="triangles"] #root .te .gk-eqpick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-page="triangles"] #root .te .gk-eq { min-width: 0; padding: 4px 1px; white-space: nowrap; font-size: 1.04rem; }
+  html[data-page="triangles"] #root .te .gk-eq:disabled:not(.is-ok) { display: none; }
+  html[data-page="triangles"] #root .te .gk-eq.is-ok { grid-column: 1 / -1; }
+  /* the numbers that took the place of the expressions: found, like every found number */
+  html[data-page="triangles"] #root .te-over .gk-t--expr { fill: var(--ok-700); }
+  /* a finished step is one short line and its closing sum */
+  html[data-page="triangles"] #root .te-done { margin: 0; line-height: 1.6; }
+  html[data-page="triangles"] #root .te-line { margin: 2px 0 0; text-align: center; font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+  html[data-page="triangles"] #root .te .stn-solved .te-line { flex-basis: 100%; }
+  html[data-page="triangles"] #root .te .stn-name { white-space: nowrap; }
+  html[data-page="triangles"] #root .te:not(.te-deg) .stn-row { grid-template-columns: auto 112px auto; gap: 8px; }
+  html[data-page="triangles"] #root .te .stn-go.has-show { flex-wrap: nowrap; }
+  html[data-page="triangles"] #root .te .stn-go.has-show .btn { flex: 1 1 0; min-width: 0; padding-inline: 6px; }
+  /* a number reads 55°: the sign stands on the RIGHT of the box (the row runs right to left: name, sign, box) */
+  html[data-page="triangles"] #root .te-deg .stn-row { grid-template-columns: auto .7em 100px; column-gap: 4px; }
+  html[data-page="triangles"] #root .te-deg .stn-row .stn-unit { order: 1; text-align: end; }
+  html[data-page="triangles"] #root .te-deg .stn-row .stn-in { order: 2; width: 100px; }
+  /* tri-2-1-h: the three sides as tiles, before there is a drawing */
+  html[data-page="triangles"] #root .te-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 440px; margin: 0 auto 14px; direction: ltr; }
+  html[data-page="triangles"] #root .te-tile { display: grid; justify-items: center; gap: 2px; padding: 10px 4px 12px; border-radius: 14px; background: var(--a-50); }
+  html[data-page="triangles"] #root .te-tile-n { color: var(--a-800); font-size: .95rem; font-weight: 700; }
+  html[data-page="triangles"] #root .te-tile-v { color: var(--ink); font-size: 1.25rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+  html[data-page="triangles"] #root .te-tile.is-found .te-tile-v { color: var(--ok-700); }
+  /* tri-3-11-g: two cases, each with its three corners */
+  html[data-page="triangles"] #root .te-case { margin: 0 0 4px; font-weight: 700; text-align: center; }
+  @media (min-width: 768px) { html[data-page="triangles"] #root .te-cases.is-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } }
+  /* the boxes of the three sides stand in one column */
+  @media (max-width: 639.98px) { html[data-page="triangles"] #root .te-rows .stn-name { min-width: 6em; } }
+  /* the count beside the title on one line on every phone, so nothing moves when an exercise is solved */
+  @media (max-width: 419.98px) { html[data-page="triangles"] #root .te .srn-top { flex-wrap: nowrap; align-items: center; min-height: 36px; } html[data-page="triangles"] #root .te .srn-tag { font-size: .98rem; line-height: 1.3; } html[data-page="triangles"] #root .te .gk-eq { font-size: .95rem; } html[data-page="triangles"] #root .te .srn-count { flex: none; padding: 2px 7px; font-size: .74rem; } }
+  @media (max-width: 359.98px) {
+    html[data-page="triangles"] .content:has(.te) { padding-inline: 10px; }
+    html[data-page="triangles"] #root .te .srn-tag { font-size: .9rem; line-height: 1.2; } html[data-page="triangles"] #root .te-long .srn-top { min-height: 44px; } html[data-page="triangles"] #root .te .srn-count { padding-inline: 6px; font-size: .7rem; }
+    /* boxes, button and the text together over the keypad of the smallest phone (320 x 568) */
+    html[data-page="triangles"] #root .te .stn-rows { gap: 6px; } html[data-page="triangles"] #root .te .stn-ask .stn-in { height: 44px; min-height: 44px; }
+    html[data-page="triangles"] #root .te .stn-ask .stn-check { min-height: 44px; }
+    html[data-page="triangles"] #root .te .stn-go.has-show .btn { min-height: 44px; padding-inline: 2px; font-size: .84rem; white-space: nowrap; }
+    html[data-page="triangles"] #root .te .gk-eqpick { gap: 6px; } html[data-page="triangles"] #root .te .gk-eq { font-size: .86rem; }
+    html[data-page="triangles"] #root .te:not(.te-deg) .stn-row { grid-template-columns: auto 84px auto; gap: 6px; }
+    html[data-page="triangles"] #root .te:not(.te-deg) .stn-in { width: 84px; }
+    html[data-page="triangles"] #root .te-deg .stn-row { grid-template-columns: auto .7em 84px; }
+    html[data-page="triangles"] #root .te-deg .stn-row .stn-in { width: 84px; }
+  }
+}

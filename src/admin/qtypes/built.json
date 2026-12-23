@@ -5690,6 +5690,81 @@
       "ref": "src/topics/triangles/types/TwoHalves.jsx, two-halves.js, cev.js"
     },
     {
+      "id": "tri-2-1-h",
+      "date": "2026-12-23",
+      "tab": "2. סוגי משולשים › תרגול נוסף › צלעות עם נעלם",
+      "href": "/topics/triangles?ch=2.%20%D7%A1%D7%95%D7%92%D7%99%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-2-1-h",
+      "type": "צלעות עם נעלם",
+      "desc": "שלוש הצלעות הן ביטויים עם x וההיקף נתון. בוחרים משוואה ופותרים אותה, מחשבים את שלוש הצלעות וקובעים איזה משולש זה.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-numbers",
+        "choice"
+      ],
+      "level": "hard",
+      "ref": "src/topics/triangles/types/SidesKind.jsx, sides-kind.js, a4-kit.js; src/components/geo/; src/components/eqbox/"
+    },
+    {
+      "id": "tri-3-8-g",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › סכום של 90",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-8-g",
+      "type": "סכום של 90",
+      "desc": "זווית הבסיס גדולה או קטנה מהזווית שבין הגובה לשוק. בונים משוואה במשולש הקטן, פותרים, ומוצאים את זווית הבסיס ואת זווית הראש.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/SumNinety.jsx, sum-ninety.js, a4-kit.js; src/components/geo/; src/components/eqbox/"
+    },
+    {
+      "id": "tri-3-10-i",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › שני חצאים עם נעלם",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-10-i",
+      "type": "שני חצאים עם נעלם",
+      "desc": "חצאי הבסיס, או חצי והבסיס כולו, הם ביטויים עם x. בוחרים משוואה, פותרים ומוצאים את אורך הבסיס.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/HalvesX.jsx, halves-x.js, a4-kit.js; src/components/geo/; src/components/eqbox/"
+    },
+    {
+      "id": "tri-3-11-h",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה צלעות › תרגול נוסף › היקף נתון",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-11-h",
+      "type": "היקף נתון",
+      "desc": "צלע של משולש שווה צלעות היא ביטוי עם x וההיקף נתון. בוחרים משוואה עם סוגריים, פותרים ומוצאים את הצלע.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/SidePerimeter.jsx, side-perimeter.js, a4-kit.js; src/components/geo/; src/components/eqbox/"
+    },
+    {
+      "id": "tri-3-11-g",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה צלעות › תרגול נוסף › שתי צלעות שוות וזווית אחת",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-11-g",
+      "type": "שתי צלעות שוות וזווית אחת",
+      "desc": "שתי צלעות שוות וזווית אחת נתונה, לפעמים בלי לדעת איזו. מוצאים את הזוויות האחרות וקובעים אם המשולש שווה צלעות.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/Sixty.jsx, sixty.js, a2-kit.jsx; src/components/geo/"
+    },
+    {
       "id": "qd-2-1-f",
       "date": "2026-12-23",
       "tab": "2. מלבן › תרגול נוסף › שטח או היקף?",
