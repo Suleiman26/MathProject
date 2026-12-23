@@ -63,14 +63,14 @@ export function makeCard(r, kind, key) {
     const one = sides.length === 2 ? angs[0].el : sides.length === 1 ? sides[0].el : null, opp = one && facing(one);
     const [x, y] = (sides.length === 2 ? sides : angs).map((f) => N(f.el));
     const size = right === NO ? 'הקטנה' : 'הגדולה';
-    const place = sides.length === 2 ? (right === SAS ? `[[${N(one)}]] נמצאת בין [[${x}]] ל-[[${y}]]` : `[[${N(one)}]] נמצאת מול [[${N(opp)}]], ${size} מבין שתי הצלעות`)
-      : sides.length === 1 ? (right === ASA ? `[[${N(one)}]] נמצאת בין [[${x}]] ל-[[${y}]]` : `[[${N(one)}]] לא נמצאת בין [[${x}]] ל-[[${y}]]`) : null;
+    const place = sides.length === 2 ? (right === SAS ? `[[${N(one)}]] כלואה בין [[${x}]] ל-[[${y}]]` : `[[${N(one)}]] נמצאת מול [[${N(opp)}]], ${size} מבין שתי הצלעות`)
+      : sides.length === 1 ? (right === ASA ? `[[${N(one)}]] כלואה בין [[${x}]] ל-[[${y}]]` : `[[${N(one)}]] לא כלואה בין [[${x}]] ל-[[${y}]]`) : null;
     const fit = { [SSS]: 'שלוש צלעות שוות מספיקות לחפיפה', [SAS]: place, [ASA]: place, [AAS]: place, [SSA]: place, [NO]: sides.length ? `${place}. לכן אפשר לבנות שני משולשים שונים` : 'יש רק זוויות. אפשר לבנות משולש גדול ומשולש קטן עם אותן זוויות' }[right];
     const wrong = (k) => {
       if (k === NO) return `${right === SSS ? 'כאן יש שלוש צלעות' : place}, ויש משפט חפיפה שמתאים לזה`;      // never which one
       if (NEED[k] !== HAVE[sides.length]) return `${k} דורש ${NEED[k]}, וכאן יש ${HAVE[sides.length]}`;
-      if (k === SAS) return `[[${N(one)}]] לא נמצאת בין שתי הצלעות. היא נמצאת מול [[${N(opp)}]]`;
-      if (k === SSA) return right === NO ? `${place}. ${SSA} דורש זווית מול הגדולה` : `[[${N(one)}]] נמצאת בין שתי הצלעות, ולא מול אחת מהן`;
+      if (k === SAS) return `[[${N(one)}]] לא כלואה בין שתי הצלעות. היא נמצאת מול [[${N(opp)}]]`;
+      if (k === SSA) return right === NO ? `${place}. ${SSA} דורש זווית מול הגדולה` : `[[${N(one)}]] כלואה בין שתי הצלעות, ולא מול אחת מהן`;
       return k === ASA ? `${place}, ולכן זה לא ${ASA}` : `${place}, ולכן זה לא ${AAS}`;
     };
     return { label: TEXT.labels[n], ask: TEXT.ask, opts: OPTS, right, why: fit, wrong, add: fact(add), base: base.map(fact), all };
