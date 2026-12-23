@@ -8,6 +8,36 @@
   html[data-page="triangles"] #root .tb7 .gk-figstep:is(.done, .gk-was-shown) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-block: 10px; }
   html[data-page="triangles"] #root .tb7 .gk-figstep:is(.done, .gk-was-shown) :is(.gk-step-label, .gk-solved) { margin: 0; }
   html[data-page="triangles"] #root .tb7 .gk-figstep:is(.done, .gk-was-shown) :is(.gk-ask, .qsl) { display: none; }
+
+  /* tri-4-1-d: the piece and its letters go to their next place in one calm move; under the finger nothing lags */
+  .tb7-go { transform-box: view-box; transform-origin: 0 0; transition: transform 300ms cubic-bezier(.35, .05, .2, 1); }
+  .tb7-pc.is-held .tb7-go { transition: none; }
+  .tb7-pc:focus-visible .gk-pc-shape { stroke: var(--a-600); stroke-width: 3.6; }
+  .tb7-under { fill: #fff; }
+  .tb7-line { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
+  .tb7-from { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 4 5; pointer-events: none; }
+  .tb7-in, .tb7-top { pointer-events: none; }
+  .tb7-in { fill: var(--a-700); }
+  .tb7-pair .gk-pc-shape { stroke: var(--a-700); }
+  html[data-page="triangles"] #root .tb7-tools { align-items: center; margin: 2px 0 12px; }
+  html[data-page="triangles"] #root .tb7-tools .gk-pc-btn { padding: 0 12px; }
+  .tb7-word { font-size: .95rem; font-weight: 700; color: var(--ink); }
+  html[data-page="triangles"] #root .tb7-tools .tb7-flip { margin-inline-start: 10px; }
+  html[data-page="triangles"] #root .tb7-lay .tb7-none { margin-top: 2px; }
+  html[data-page="triangles"] #root .tb7-pair { margin: 14px auto 12px; }
+  /* △ABC ≅ △ and its three places: always one line */
+  .tb7-eq { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 4px 0 14px; font-size: 1.2rem; font-weight: 800; white-space: nowrap; }
+  .tb7-slot, .tb7-tile { flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
+  .tb7-slot { box-shadow: inset 0 0 0 2px var(--line-strong); }
+  .tb7-slot.is-next { box-shadow: inset 0 0 0 2px var(--a-600); }
+  .tb7-slot.is-full { background: var(--a-50); }
+  .tb7-slot.is-bad { background: var(--bad-50); box-shadow: inset 0 0 0 2px var(--bad-500); }
+  .tb7-tray { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; }
+  .tb7-tile { box-shadow: inset 0 0 0 1.5px var(--line-strong), 0 2px 0 var(--line-strong); }
+  .tb7-tile:disabled { opacity: .3; cursor: default; }
+  :is(.tb7-slot, .tb7-tile):focus-visible { outline: 2px solid var(--a-600); outline-offset: 2px; }
+  @media (max-width: 350px) { .tb7-eq { gap: 4px; font-size: 1.05rem; } .tb7-slot { width: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .tb7-go { transition: none; } }
   @media (max-width: 419.98px) {
     html[data-page="triangles"] #root .tb7 .srn-top { flex-wrap: nowrap; align-items: center; }
     html[data-page="triangles"] #root .tb7 .srn-tag { font-size: .98rem; line-height: 1.3; }
