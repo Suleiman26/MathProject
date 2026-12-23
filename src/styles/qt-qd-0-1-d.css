@@ -1,8 +1,6 @@
 /* qtype qd-0-1-d "מרובע לפי הזמנה" (src/topics/quadrilaterals/types/QuadByOrder.jsx). Prefix qbo-. The drag step: qt-geo-drag.css, the frame:
    qt-st-run.css. Nothing turns green before "בדיקה" */
 @layer page {
-  /* Chrome holds the page still by what stands in the screen; a half-visible drawing whose parts move up would scroll the page under the finger */
-  html[data-page="quadrilaterals"] #root .qbo-run .gk-gd { overflow-anchor: none; }
   html[data-page="quadrilaterals"] #root .qbo-body { fill: var(--ink); fill-opacity: .045; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
   html[data-page="quadrilaterals"] #root .qbo.is-cut .qbo-body { fill: none; stroke: var(--ink-3); stroke-dasharray: 6 5; }
   html[data-page="quadrilaterals"] #root .qbo-arc { fill: none; stroke: var(--a-600); stroke-width: 2; stroke-linecap: round; }

@@ -32,7 +32,7 @@ test('60,000 places: the printed angles are the drawn ones (1°), they add to 36
     const t = res.msg, top = Math.max(...v), big = g[0] > 180, num = [...t.matchAll(/(\d+)°/g)].map((x) => +x[1]); textOk(t); said.add(t.replace(/\d+/g, '#'));
     if (/^כדי/.test(t)) assert.ok(big && top <= 180);
     else if (/הזווית הגדולה/.test(t)) assert.ok(top > 180 && num[0] === top && num[1] === g[0] && Math.abs(top - g[0]) > NEAR);
-    else { const have = v.filter((x) => Math.abs(x - num[0]) <= NEAR).length, want = g.filter((x) => x === num[0]).length; assert.ok(want); assert.equal(have, /אין כאן/.test(t) ? 0 : /אחת/.test(t) ? 1 : 2, `${t} ${v} ${g}`); assert.ok(have < want); }
+    else { const a = /אין כאן/.test(t) ? num[1] : num[0], have = v.filter((x) => Math.abs(x - a) <= NEAR).length, want = g.filter((x) => x === a).length; assert.ok(want); assert.equal(have, /אין כאן/.test(t) ? 0 : /אחת/.test(t) ? 1 : 2, `${t} ${v} ${g}`); assert.ok(have < want); }
   }
   console.log('sides cross', cut, 'right by chance', right, 'kinds of messages', said.size);
 });
@@ -45,7 +45,26 @@ test('every goal: the shown place is reached exactly, its angles add up, the las
     for (const s of STARTS) { const w = angles(s); assert.ok(accept(s) && w && Math.max(...w) < 170); }
     if (goal[0] < 180) assert.ok(startsFor(goal).length >= 4, `${goal}: ${startsFor(goal).length} starts`);
   }
-  assert.equal(new Set(GOALS.map((g) => String(g.goal))).size, GOALS.length); textOk(TEXT.title, ...TEXT.labels, TEXT.over, TEXT.hint, TEXT.still, TEXT.crossed, TEXT.lesson);
+  for (const { goal, at } of DENT) { const v = angles({ B: at[0], C: at[1] }), k = v.findIndex((x) => x > 180); assert.ok([v[(k + 1) % 4], v[(k + 3) % 4]].every((x) => goal.slice(1).includes(x)), `${goal}: the shown place keeps the hint`); }
+  const c = makeDeck(seeded(1))(), p = dragProps(c); assert.deepEqual(p.rounds.map((x) => x.hint), [undefined, TEXT.hint2]);
+  assert.equal(new Set(GOALS.map((g) => String(g.goal))).size, GOALS.length); textOk(TEXT.title, ...TEXT.labels, TEXT.over, TEXT.hint, TEXT.hint2, TEXT.still, TEXT.crossed, TEXT.lesson);
+});
+
+test('around the shown place of every goal: the green line says "up to 2° from the goal" exactly when the printed angles are not the goal, and its fourth angle is a printed one', () => {
+  let near = 0, same = 0;
+  for (const { goal, at: [b, c] } of GOALS) {
+    let n = 0, e = 0; const w = 4;
+    for (let i = -w; i <= w; i++) for (let j = -w; j <= w; j++) for (let k = -w; k <= w; k++) for (let l = -w; l <= w; l++) {
+      const at = { B: [b[0] + i, b[1] + j], C: [c[0] + k, c[1] + l] };
+      if (![at.B, at.C].every((p) => p.every((v, d) => v >= BOX[0][d] && v <= BOX[1][d])) || !accept(at) || check(at, goal) !== true) continue;
+      const v = angles(at), t = solved(at, goal), all = goal.every((g) => v.filter((x) => x === g).length >= goal.filter((x) => x === g).length);
+      assert.equal(/^הזוויות כאן במרחק של עד \[\[2°\]\] מהיעד\. /.test(t), !all, `${goal}: ${v} ${t}`);
+      const four = t.match(/הרביעית היא \[\[(\d+)°/); assert.equal(!!four, goal.length === 3); if (four) assert.ok(v.includes(+four[1]));
+      if (all) e += 1; else { n += 1; if (n === 1) textOk(t); }
+    }
+    assert.ok(n >= 10 && e >= 1, `${goal}: near ${n}, exact ${e}`); near += n; same += e;
+  }
+  console.log('accepted places: near', near, 'exact', same);
 });
 
 test('the goal can be reached in two drags by thinking: B on its line from A, then C along its line from D; and one point alone leaves room', () => {

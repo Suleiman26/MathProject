@@ -14,6 +14,7 @@ export const TEXT = {
   title: 'מרובע לפי הזמנה', labels: ['יעד 1', 'יעד 2'],
   over: `הקודקודים ${N('A')} ו-${N('D')} קבועים. גררו את ${N('B')} ואת ${N('C')}`,
   hint: `גררו, ואחר כך לחצו על "בדיקה". מספיק להגיע עד ${deg(2)} מהיעד`,
+  hint2: `קל יותר כששתי הזוויות הקטנות נמצאות ליד הזווית הגדולה. מספיק להגיע עד ${deg(2)} מהיעד`,
   still: `קודם גררו את ${N('B')} או את ${N('C')}`, crossed: 'הצלעות נחתכות, ולכן זה לא מרובע',
   lesson: `בכל מרובע סכום הזוויות הוא ${deg(360)}, גם כשאחת מהן גדולה מ-${deg(180)}`,
 };
@@ -42,7 +43,7 @@ export function message(shown, goal) {
   if (big && top <= 180) return `כדי שתהיה זווית גדולה מ-${deg(180)}, הכניסו את ${N('B')} או את ${N('C')} פנימה`;
   if (missing.includes(big)) return `הזווית הגדולה כאן היא ${deg(top)}, ולא ${deg(big)}`;
   const v = missing[0], want = goal.filter((x) => x === v).length, have = want - missing.filter((x) => x === v).length;
-  if (!have) return `אין כאן זווית של ${deg(v)} בערך`;
+  if (!have) return `אין כאן זווית במרחק של עד ${deg(NEAR)} מ-${deg(v)}`;
   return have === 1 ? `יש כאן רק זווית אחת של ${deg(v)} בערך` : `יש כאן רק שתי זוויות של ${deg(v)} בערך`;
 }
 export function check(at, goal) {
@@ -50,10 +51,13 @@ export function check(at, goal) {
   if (!shown) return { empty: true, note: TEXT.crossed };
   return !match(shown, goal).missing.length || { ok: false, msg: message(shown, goal) };
 }
+/** the printed angles are the goal's own, not only near them */
+export const exact = (shown, goal) => { const left = [...shown]; return goal.every((v) => { const k = left.indexOf(v); return k >= 0 && left.splice(k, 1); }); };
+/** the green line; a place that is only near the goal says so first */
 export function solved(at, goal) {
-  const { rest } = match(angles(at), goal);
-  if (!rest.length) return `סכום ארבע הזוויות הוא ${deg(360)}`;
-  return `הזווית הרביעית היא ${deg(rest[0])}, ${goal[0] > 180 ? 'וגם כאן סכום הזוויות הוא' : 'וסכום הזוויות הוא'} ${deg(360)}`;
+  const shown = angles(at), { rest } = match(shown, goal), near = exact(shown, goal) ? '' : `הזוויות כאן במרחק של עד ${deg(NEAR)} מהיעד. `;
+  if (!rest.length) return `${near}סכום ארבע הזוויות הוא ${deg(360)}`;
+  return `${near}הזווית הרביעית היא ${deg(rest[0])}, ${goal[0] > 180 ? 'וגם כאן סכום הזוויות הוא' : 'וסכום הזוויות הוא'} ${deg(360)}`;
 }
 export function askOf(goal) {
   const [a, b, c] = goal;
@@ -73,15 +77,14 @@ export const PLAIN = [
   { goal: [75, 75, 105, 105], at: [[43, 14], [7, 14]] },
   { goal: [80, 80, 100, 100], at: [[47, 16], [11, 16]] },
 ];
+/** two small angles far from the large one are nearly impossible to reach by hand (hint2 says where they go); 190/55/40 and 200/50/30 were too hard even so */
 export const DENT = [
   { goal: [200, 40, 30], at: [[33, 34], [17, 6]] },
   { goal: [190, 35, 30], at: [[29, 34], [6, 11]] },
   { goal: [190, 40, 35], at: [[33, 37], [14, 18]] },
   { goal: [190, 45, 30], at: [[30, 28], [13, 4]] },
-  { goal: [190, 55, 40], at: [[38, 30], [28, 9]] },
   { goal: [200, 35, 30], at: [[30, 38], [14, 19]] },
   { goal: [200, 45, 35], at: [[35, 33], [24, 10]] },
-  { goal: [200, 50, 30], at: [[33, 27], [25, 5]] },
   { goal: [210, 35, 30], at: [[32, 39], [20, 18]] },
   { goal: [210, 45, 30], at: [[36, 34], [29, 7]] },
   { goal: [210, 40, 35], at: [[35, 36], [27, 14]] },
@@ -94,7 +97,7 @@ export const STARTS = [{ B: [60, 18], C: [22, 10] }, { B: [48, 10], C: [8, 20] }
 export const startsFor = (goal) => STARTS.filter((s) => match(angles(s), goal).missing.length >= 2);
 
 export const rowsOf = (at) => { const v = angles(at), x = (n, i) => ({ name: `∢${n}`, value: v ? `${v[i]}°` : '–' }); return [[x('D', 3), x('A', 0)], [x('C', 2), x('B', 1)]]; };
-const round = (g, i) => ({ label: TEXT.labels[i], ask: askOf(g.goal), check: (at) => check(at, g.goal), answer: { B: g.at[0], C: g.at[1] }, solved: (at) => solved(at, g.goal) });
+const round = (g, i) => ({ label: TEXT.labels[i], ask: askOf(g.goal), check: (at) => check(at, g.goal), answer: { B: g.at[0], C: g.at[1] }, solved: (at) => solved(at, g.goal), ...(i ? { hint: TEXT.hint2 } : {}) });
 export const dragProps = (c) => ({
   fig: { points: { A, D }, hide: ['A', 'D'], frame: FRAME }, figLabel: 'מרובע ABCD', h: H, pad: PAD, start: c.start, move: { B: { kind: 'lattice', box: BOX }, C: { kind: 'lattice', box: BOX } },
   accept, grip: { B: [0, 0], C: [0, 0] }, names: { B: 'הקודקוד B', C: 'הקודקוד C' }, over: TEXT.over, hint: TEXT.hint, still: TEXT.still,

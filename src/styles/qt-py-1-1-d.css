@@ -1,8 +1,6 @@
 /* qtype py-1-1-d "מאזנים את הריבועים" (src/topics/pythagoras/types/BalanceSquares.jsx). Prefix pbs-. The drag step: qt-geo-drag.css, the frame:
    qt-st-run.css. The two squares that move have the topic's colour, the one that stands still is neutral; green only after "בדיקה" */
 @layer page {
-  /* Chrome holds the page still by what stands in the screen; a half-visible drawing whose parts move up would scroll the page under the finger */
-  html[data-page="pythagoras"] #root .pbs .gk-gd { overflow-anchor: none; }
   html[data-page="pythagoras"] #root .pbs-sq { fill: var(--a-500); fill-opacity: .14; stroke: var(--a-600); stroke-width: 1.8; stroke-linejoin: round; }
   html[data-page="pythagoras"] #root .pbs-sq.is-still { fill: var(--ink); fill-opacity: .06; stroke: var(--ink-3); }
   html[data-page="pythagoras"] #root .pbs-tri { fill: #fff; stroke: var(--ink); stroke-width: 2.8; stroke-linejoin: round; }

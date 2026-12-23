@@ -14,7 +14,7 @@ const same = (p, q) => p[0] === q[0] && p[1] === q[1];
 test('every place of C on all 32 boards: the areas printed are the areas drawn, the angle says the same as the numbers, every message is true', () => {
   let right = 0, all = 0;
   for (const b of BOARDS) {
-    assert.ok(b.right.length >= 2 && starts(b).length >= 3, `${b.i} ${b.t}`);
+    assert.ok(b.right.length >= 2 && starts(b).length >= 2 && starts(b).every((C) => b.right.every((q) => (q[0] - C[0]) ** 2 + (q[1] - C[1]) ** 2 > 2)), `${b.i} ${b.t}`);
     for (const C of b.places) {
       const sc = scene(b, C), num = Object.fromEntries(sc.squares.map((q) => [q.id, q.area])), deg = angleDeg(b.A, C, b.B), r = check(b, C); all += 1;
       for (const q of sc.squares) {

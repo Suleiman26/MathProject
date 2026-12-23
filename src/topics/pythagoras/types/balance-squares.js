@@ -50,8 +50,8 @@ export function board(i, t = 0) {
   return b;
 }
 export const has = (b, C) => b.places.some((p) => p[0] === C[0] && p[1] === C[1]);
-/** a start: a real triangle, never one step beside a right place, the two areas at least 4 off */
-export const starts = (b) => b.places.filter((C) => { const s = areas(b, C); return !isFlat(b, C) && Math.abs(s.AC + s.BC - s.AB) >= 4 && b.right.every((q) => sqLen(q, C) >= 2); });
+/** a start: a real triangle, never one step (a diagonal one too) beside a right place, the two areas at least 4 off */
+export const starts = (b) => b.places.filter((C) => { const s = areas(b, C); return !isFlat(b, C) && Math.abs(s.AC + s.BC - s.AB) >= 4 && b.right.every((q) => sqLen(q, C) > 2); });
 
 export function message(b, C) {
   const s = areas(b, C);
