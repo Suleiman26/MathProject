@@ -6121,6 +6121,86 @@
       ],
       "level": "medium",
       "ref": "src/topics/triangles/types/Joined.jsx, joined.js; src/components/geo/steps.jsx"
+    },
+    {
+      "id": "tri-1-1-g",
+      "date": "2026-12-23",
+      "tab": "1. זוויות › תרגול נוסף › משולש בין מקבילים",
+      "href": "/topics/triangles?ch=1.%20%D7%96%D7%95%D7%95%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-1-1-g",
+      "type": "משולש בין מקבילים",
+      "desc": "שני ישרים מקבילים ומשולש ביניהם. מוצאים שתי זוויות של המשולש בעזרת זוויות מתחלפות, ואז את הזווית השלישית.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/BetweenParallels.jsx, between-parallels.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-2-1-g",
+      "date": "2026-12-23",
+      "tab": "2. סוגי משולשים › תרגול נוסף › שלושה משולשים בשרטוט",
+      "href": "/topics/triangles?ch=2.%20%D7%A1%D7%95%D7%92%D7%99%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-2-1-g",
+      "type": "שלושה משולשים בשרטוט",
+      "desc": "קטע מחלק משולש לשניים. מחשבים את הזוויות החסרות, קובעים איזה משולש הוא הגדול, ובוחרים מי מהשלושה קהה זווית או חד זווית.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/ThreeInOne.jsx, three-in-one.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-3-6-a",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › שרשרת שווי שוקיים",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-6-a",
+      "type": "שרשרת שווי שוקיים",
+      "desc": "שני משולשים שווי שוקיים עם צלע משותפת. מזווית נתונה אחת מגיעים בשני צעדים לזווית רחוקה.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/IsoChain.jsx, iso-chain.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-3-1-c",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › מי היתר בסיפור?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-1-c",
+      "type": "מי היתר בסיפור?",
+      "desc": "כבל, סולם, רמפה, חצר, אומגה או שבילים בפארק. בוחרים מי היתר או מי הניצבים, ואז איזה אורך מתאים למה.",
+      "answer": [
+        "choice"
+      ],
+      "level": "easy",
+      "ref": "src/topics/triangles/types/WhoIsHyp.jsx, who-is-hyp.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-3-2-c",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › כמה שקיות דשן?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-2-c",
+      "type": "כמה שקיות דשן?",
+      "desc": "שטח של גינה, דשא או קיר בצורת משולש ישר זווית, ואז כמה שקיות, גלילים או פחיות צריך לקנות. מעגלים למעלה.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/GardenBags.jsx, garden-bags.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-3-8-f",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › סולם כפול",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-8-f",
+      "type": "סולם כפול",
+      "desc": "סולם כפול שנפתח ונסגר. מחשבים את הזווית של הרגל עם הרצפה בשני מצבים, ואומרים מה קורה לה כשהסולם זז.",
+      "answer": [
+        "type-number",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/StepLadder.jsx, step-ladder.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
     }
   ]
 }
