@@ -16,6 +16,7 @@ test('the truth from the drawing: the four expressions make 360, and every angle
     const s = shows(c.fig, c.veil(0)), e = shows(c.fig, c.veil(2)), x = xOf(s); assert.equal(x, c.x); assert.ok(Number.isInteger(x) && x > 0);
     const a = Q.map((n) => valueOf(s[`a:${n}`], x));
     Q.forEach((n, i) => { assert.ok(/x/.test(s[`a:${n}`])); assert.equal(e[`a:${n}`], `${a[i]}°`); assert.ok(Math.abs(measure(c.fig, n) - a[i]) < 1e-6); });
+    for (const [i, j] of [[0, 1], [1, 2], [2, 3], [3, 0]]) assert.ok(Math.abs(a[i] + a[j] - 180) > 5, `sides that look parallel: ${a}`);
     assert.equal(new Set(a).size, 4); assert.deepEqual(c.check([String(Math.max(...a)), String(Math.min(...a))]).ok, [true, true]);
     assert.equal(c.line, `${a.join(' + ')} = 360`); optionsOk(c, x); knownOk(c, s, (n) => `a:${n}`); figOk(c.fig, c.h);
   }

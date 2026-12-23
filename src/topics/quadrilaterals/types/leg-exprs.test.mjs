@@ -17,7 +17,8 @@ test('the truth from the drawing: AD is parallel to BC, the two expressions stan
     const a = [p, q].map((n) => valueOf(s[`a:${n}`], x)), P = c.fig.points;
     assert.ok(Math.abs(P.A[1] - P.D[1]) < 1e-9 && Math.abs(P.B[1] - P.C[1]) < 1e-9);
     [p, q].forEach((n, i) => { assert.ok(a[i] > 0); assert.ok(Math.abs(measure(c.fig, n) - a[i]) < 1e-6); assert.equal(e[`a:${n}`], `${a[i]}°`); });
-    assert.ok(Math.abs(measure(c.fig, 'A') + measure(c.fig, 'D') - 180) > 1, 'a parallelogram');
+    const m = (n) => measure(c.fig, n);
+    assert.ok(Math.abs(m('A') + m('D') - 180) > 7 && Math.abs(m('A') - m('D')) > 7, 'looks like a parallelogram or like equal legs');
     assert.deepEqual(c.check(a.map(String)).ok, [true, true]); optionsOk(c, x); knownOk(c, s, (n) => `a:${n}`); figOk(c.fig, c.h);
   }
 });

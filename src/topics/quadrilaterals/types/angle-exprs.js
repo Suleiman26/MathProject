@@ -14,7 +14,7 @@ const COEFS = [1, 1, 2, 2, 3, 3], PLUS = [10, 20, 30, 40], MINUS = [-10, -20, -3
 /** the angles: [[coefficient, number] × 4] → x, or null */
 export function solve(E) { const K = E.reduce((s, e) => s + e[0], 0), C = E.reduce((s, e) => s + e[1], 0), x = (360 - C) / K; return x % 5 === 0 ? { K, C, x } : null; }
 function okAngles(a) {
-  return a.every((v) => calm(v, 45, 140)) && new Set(a).size === 4 && a[0] + a[1] !== 180 && a[0] + a[3] !== 180;   // no parallel sides by chance
+  return a.every((v) => calm(v, 45, 140)) && new Set(a).size === 4 && Math.abs(a[0] + a[1] - 180) > 5 && Math.abs(a[0] + a[3] - 180) > 5;   // no sides that are, or look, parallel
 }
 const SHAPES = [0.8, 1, 1.3, 1.7].flatMap((ab) => [1, 1.4, 1.8].flatMap((bc) => [-20, -5, 10, 25].map((tilt) => [ab, bc, tilt])));
 /** the four places: the expression, then the angle */
@@ -52,7 +52,8 @@ function numbers(r, kind) {
     if (fig) return { E, ...s, ...fig };
   }
 }
-export const HIS = [[1, 0], [1, 30], [2, 0], [2, 30]];
+/** his four expressions; his ∢C and ∢D change places, or AB and DC would be parallel with no mark */
+export const HIS = [[1, 0], [1, 30], [2, 30], [2, 0]];
 export function makeCard(r, kind, key) {
   const his = kind === 'his', q = his ? { E: HIS, ...solve(HIS), fig: figOf(HIS, 50, [1.9, 0.9, 55]), h: 200 } : numbers(r, kind);
   const { E, K, C, x, fig, h } = q, ang = E.map(([k, c]) => k * x + c), max = Math.max(...ang), min = Math.min(...ang), at = (v) => QUAD[ang.indexOf(v)];

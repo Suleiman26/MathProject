@@ -7,7 +7,7 @@ import { lin, cell, specs, veilOf, heightFor, grid, calm, fromExpr } from './eq-
 
 export const TEXT = {
   title: 'זוויות הדלתון כביטויים', label1: '1. בונים משוואה ופותרים', label2: '2. שתי הזוויות',
-  lesson: 'שתי זוויות הצד של הדלתון (בין הצלעות הלא-שוות) שוות, ולכן הביטוי של זווית הצד נכנס לסכום [[360°]] פעמיים',
+  lesson: 'שתי זוויות הצד של הדלתון (בין הצלעות הלא\u2011שוות) שוות, ולכן הביטוי של זווית הצד נכנס לסכום [[360°]] פעמיים',
 };
 /** the three places: the expression, then the angle */
 export const cellsOf = ({ a, p, b, c, q, x }) => ({ T: cell(lin(a, p), `${a * x + p}°`), B: cell(lin(b), `${b * x}°`), R: cell(lin(c, q), `${c * x + q}°`) });

@@ -28,7 +28,7 @@ function numbers(r, leg, sign) {
     const up = E[0][0] * x + p;
     if (!calm(up, 40, 140) || up === x || 180 - up === x) continue;
     for (let i = 0; i < 4; i++) {
-      const other = pick(r, OTHER), f = other !== up && other !== 180 - up && figOf(leg, E, up, other);
+      const other = pick(r, OTHER), f = Math.abs(other - up) > 7 && Math.abs(other - (180 - up)) > 7 && figOf(leg, E, up, other);
       const h = f && !honestyIssues(f, { allow: f.allow }).length && heightFor(f, H);
       if (h) return { E, K, C, x, up, fig: f, h };
     }

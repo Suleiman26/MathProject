@@ -6,11 +6,11 @@ import { pickOf } from './eq-kit.js';
 
 export const TEXT = {
   title: 'מהשטח לאלכסון', label1: '1. בונים משוואה ופותרים', label2: '2. הצלע וההיקף',
-  lesson: 'השטח הוא מכפלת האלכסונים חלקי [[2]]: כשאלכסון אחד חסר, אותה נוסחה היא משוואה',
+  lesson: 'השטח הוא מכפלת האלכסונים חלקי\u00a0[[2]]: כשאלכסון אחד חסר, אותה נוסחה היא משוואה',
 };
 export const H = 200;
 /** half diagonals [short, long] and the side */
-export const HALF = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25], [10, 24, 26], [12, 35, 37]];
+export const HALF = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25], [10, 24, 26], [12, 35, 37], [16, 30, 34], [18, 24, 30], [15, 36, 39]];
 /** his letters: A top, B right, C bottom, D left; the long diagonal BD lies across. The number of a diagonal stands beside its outer part
     (ids s:_ma_na of AC, s:_md_nd of BD), so it cannot belong to the other one */
 export const NUM = { AC: '|_ma_na', BD: '|_md_nd' };
