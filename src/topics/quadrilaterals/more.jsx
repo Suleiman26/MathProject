@@ -21,6 +21,7 @@ export const QD_MORE = {
     { id: 'qd-1-3-g', label: 'מהיקף לשטח ובחזרה', Comp: lazyType(() => import('./types/PerimeterArea.jsx')) },
     { id: 'qd-1-2-b', label: 'ריבועים בשורה', Comp: lazyType(() => import('./types/SquaresRow.jsx')) },
     { id: 'qd-1-1-b', label: 'ריצוף חדר', Comp: lazyType(() => import('./types/RoomTiles.jsx')) },
+    { id: 'qd-1-1-e', label: 'ריבוע מאריחים', Comp: lazyType(() => import('./types/TileSquare.jsx')) },
   ],
   'מלבן': [
     { id: 'qd-2-2-b', label: 'אותו שטח, היקף אחר', Comp: lazyType(() => import('./types/SameArea.jsx')) },
@@ -38,6 +39,7 @@ export const QD_MORE = {
     { id: 'qd-3-1-f', label: 'למה נגדיות שוות?', Comp: lazyType(() => import('./types/WhyOpposite.jsx')) },
     { id: 'qd-3-2-f', label: 'מה צריך בשביל זה?', Comp: lazyType(() => import('./types/NeededNumbers.jsx')) },
     { id: 'qd-3-1-e', label: 'מעוין או לא?', Comp: lazyType(() => import('./types/RhombusOrNot.jsx')) },
+    { id: 'qd-3-2-d', label: 'המלבן שסביב המעוין', Comp: lazyType(() => import('./types/AroundRhombus.jsx')) },
   ],
   'מקבילית': [
     { id: 'qd-4-1-g', label: 'מהמשך הצלע', Comp: lazyType(() => import('./types/PastSide.jsx')) },
@@ -47,6 +49,8 @@ export const QD_MORE = {
     { id: 'qd-4-1-e', label: 'ריצוף של מקביליות', Comp: lazyType(() => import('./types/TilingPoint.jsx')) },
     { id: 'qd-4-2-f', label: 'הגובה של איזו צלע?', Comp: lazyType(() => import('./types/WhoseHeight.jsx')) },
     { id: 'qd-4-2-b', label: 'מצאו את הטעות', Comp: lazyType(() => import('./types/WrongHeight.jsx')) },
+    { id: 'qd-4-1-f', label: 'מקבילית משני משולשים', Comp: lazyType(() => import('./types/TwoCopies.jsx')) },
+    { id: 'qd-4-2-d', label: 'חותכים ומעבירים', Comp: lazyType(() => import('./types/CutAndMove.jsx')) },
     { id: 'qd-4-2-e', label: 'מושכים את הצלע העליונה', Comp: lazyType(() => import('./types/TopSide.jsx')) },
   ],
   'טרפז': [
