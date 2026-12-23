@@ -46,7 +46,7 @@ const ptsOf = (p, v) => (p.toggle ? v.pts : v), upOf = (p, v) => (p.toggle ? v.u
 /** a whole check: → { empty, note } | { ok } | { msg, bad } */
 export function grade(p, v) {
   const pts = ptsOf(p, v), up = upOf(p, v), note = p.parabola ? noPara(pts) : missing(pts, need(p)) || (up === null ? NOTE.way(p.toggle) : null);
-  if (note) return { empty: true, note: p.look === 'dots' ? NOTE.peg : note };
+  if (note) return { empty: true, note: p.look === 'dots' ? (need(p) === 1 ? NOTE.peg : note.replace('על הגרף', 'על הרשת').replace('סימנתם 1 ', 'סימנתם נקודה אחת ')) : note };
   const r = p.check(pts, p.line ? lineFrom(pts, p.pin) : p.parabola ? paraFrom(pts) : up);
   return r.ok || r.empty || !r.more ? r : { ...r, msg: `${r.msg}\n${NOTE[p.clearNote || p.line ? 'moreThen' : 'more'](r.more)}` };
 }
