@@ -17,10 +17,12 @@ export const TRI_MORE = {
     { id: 'tri-1-1-c', label: 'תמיד, לפעמים או אף פעם', Comp: lazyType(() => import('./types/Always.jsx')) },
     { id: 'tri-1-1-e', label: 'ההוכחה בשלוש לחיצות', Comp: lazyType(() => import('./types/ProofTaps.jsx')) },
     { id: 'tri-1-1-f', label: 'שלישיות שנסגרות למשולש', Comp: lazyType(() => import('./types/CloseTriples.jsx')) },
+    { id: 'tri-1-1-d', label: 'אפשר או אי אפשר?', Comp: lazyType(() => import('./types/CanBuild.jsx')) },
   ],
   '2. סוגי משולשים': [
     { id: 'tri-2-1-f', label: 'ציד משולשים', Comp: lazyType(() => import('./types/TriangleHunt.jsx')) },
     { id: 'tri-2-1-h', label: 'צלעות עם נעלם', Comp: lazyType(() => import('./types/SidesKind.jsx')) },
+    { id: 'tri-2-1-e', label: 'הגבול בין הסוגים', Comp: lazyType(() => import('./types/KindEdge.jsx')) },
   ],
   '4. חפיפה': [
     { id: 'tri-4-1-f', label: 'הנתון שמקבלים בחינם', Comp: lazyType(() => import('./types/FreePart.jsx')) },
@@ -32,9 +34,11 @@ export const TRI_MORE = {
     { id: 'tri-3-1-f', group: 'ניצב או יתר?', label: 'בונים סביב קטע נתון', Comp: lazyType(() => import('./types/AroundSegment.jsx')) },
     { id: 'tri-3-2-a', group: 'שטח המשולש', label: 'הגובה ליתר', Comp: lazyType(() => import('./types/HypHeight.jsx')) },
     { id: 'tri-3-2-f', group: 'שטח המשולש', label: 'בסיס והגובה שלו', Comp: lazyType(() => import('./types/BaseHeight.jsx')) },
+    { id: 'tri-3-2-e', group: 'שטח המשולש', label: 'שלושה באותו שטח', Comp: lazyType(() => import('./types/ThreeAreas.jsx')) },
     { id: 'tri-3-3-g', group: 'משפט פיתגורס', label: 'המשפט באותיות אחרות', Comp: lazyType(() => import('./types/OtherLetters.jsx')) },
     { id: 'tri-3-3-i', group: 'משפט פיתגורס', label: 'צלע, היקף ושטח', Comp: lazyType(() => import('./types/SidePerArea.jsx')) },
     { id: 'tri-3-3-e', group: 'משפט פיתגורס', label: 'שלשות בזוגות', Comp: lazyType(() => import('./types/TriplePairs.jsx')) },
+    { id: 'tri-3-3-d', group: 'משפט פיתגורס', label: 'מנחשים על הציר', Comp: lazyType(() => import('./types/GuessLength.jsx')) },
   ],
   'הגדרות ותכונות': [
     { id: 'tri-3-4-a', label: 'זיהוי מהזוויות', group: 'זיהוי', Comp: lazyType(() => import('./types/FromAngles.jsx')) },
@@ -64,6 +68,7 @@ export const TRI_MORE = {
     { id: 'tri-3-10-g', group: 'אורך הבסיס', label: 'היקף מחצי בסיס', Comp: lazyType(() => import('./types/HalfBase.jsx')) },
     { id: 'tri-3-10-h', group: 'אורך הבסיס', label: 'שטח משני חצאים', Comp: lazyType(() => import('./types/TwoHalves.jsx')) },
     { id: 'tri-3-10-i', group: 'אורך הבסיס', label: 'שני חצאים עם נעלם', Comp: lazyType(() => import('./types/HalvesX.jsx')) },
+    { id: 'tri-3-10-e', group: 'אורך הבסיס', label: 'הבסיס על סרגל', Comp: lazyType(() => import('./types/BaseRuler.jsx')) },
   ],
   'שווה צלעות': [
     { id: 'tri-3-11-h', label: 'היקף נתון', Comp: lazyType(() => import('./types/SidePerimeter.jsx')) },
