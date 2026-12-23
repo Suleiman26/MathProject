@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { layout, textErrors, honestyIssues, rng, STAGE_H, toScreen, toMath, interiorAngles, sqLen, shoelace2, transformPt } from './geo-core.js';
 import {
   constrain, dragTo, keyStep, keyMove, liveAngles, liveTicks, latLen, hitParts, tapMeaning, clearSpot, quantize, nudge, numLine, nlRows,
-  binsMove, binsCheck, poseApply, fitSlot, dropPiece, foldAmount, HIT_R, HANDLE_KEYS,
+  binsMove, binsCheck, binsTap, binsTrail, binsBack, poseApply, fitSlot, dropPiece, foldAmount, HIT_R, HANDLE_KEYS,
 } from './interact-core.js';
 import { LAT, latOk, latFig, ISO_D, isoDFig, isoDRead, FOLD, foldFig, APEX, apexFig, APEX_SHOWN } from './live-samples.js';
 
@@ -222,6 +222,44 @@ test('bins: a full bin gives its card back; the check names every card', () => {
   assert.deepEqual(r.per, { a: 'empty', b: 'ok', c: 'bad' });
   assert.equal(r.ok, false); assert.equal(r.done, false);
   assert.equal(binsCheck({ a: 'y', b: 'x' }, { a: 'y', b: 'x' }).ok, true);
+});
+
+test('bins auto: a full hand puts its card into the box of the tapped card, an empty hand takes the card', () => {
+  const p = { a: 'x', b: 'y', c: null, d: null };
+  assert.deepEqual(binsTap(p, 'a', 'c', false), { put: 'x' }, 'the next card waits in the hand: the placed card is its box');
+  assert.deepEqual(binsTap(p, 'a', 'd', true), { put: 'x' }, 'the same for a card taken by hand');
+  assert.deepEqual(binsTap(p, 'd', 'c', false), { take: 'd' }, 'another card in the tray');
+  assert.deepEqual(binsTap(p, 'c', 'c', false), { take: 'c' });
+  assert.deepEqual(binsTap(p, 'c', 'c', true), { down: true });
+  assert.deepEqual(binsTap(p, 'a', null), { take: 'a' }, 'Esc: nothing in the hand');
+  const full = { a: 'x', b: 'y', c: 'x' };                             // the tray is empty
+  assert.deepEqual(binsTap(full, 'a', null), { take: 'a' });
+  assert.deepEqual(binsTap(full, 'b', 'a', true), { put: 'y' });
+  assert.deepEqual(binsTap(full, 'c', 'a', true), { put: 'x' }, 'a card of its own box: back in there');
+  assert.deepEqual(binsMove(full, 'a', 'x'), full);
+  assert.deepEqual(binsTap(full, 'a', 'a', true), { down: true });
+});
+
+test('bins auto, places for one card: a tap on the card in a full place swaps, "back" restores both', () => {
+  const bins = [{ id: '1', cap: 1 }, { id: '2', cap: 1 }, { id: '3', cap: 1 }], p0 = { a: null, b: null, c: null };
+  const p1 = binsMove(p0, 'a', '1', bins); let t = binsTrail([], p0, p1, 'a');
+  const { put } = binsTap(p1, 'a', 'b', false), p2 = binsMove(p1, 'b', put, bins);
+  assert.deepEqual(p2, { a: null, b: '1', c: null }); t = binsTrail(t, p1, p2, 'b');
+  assert.equal(binsBack(t, p2).before, p1); assert.equal(binsBack(t.slice(0, -1), p1).before, p0);
+  const all = { a: '2', b: '1', c: '3' }, sw = binsMove(all, 'a', binsTap(all, 'b', 'a', true).put, bins);
+  assert.deepEqual(sw, { a: '1', b: '2', c: '3' }, 'tray empty: the two cards change places');
+});
+
+test('bins auto, the way back: only while cards wait, never past a change from outside', () => {
+  const p0 = { a: null, b: null, c: null }, p1 = binsMove(p0, 'a', 'x'), p2 = binsMove(p1, 'b', 'x'), p3 = binsMove(p2, 'c', 'y');
+  let t = binsTrail([], p0, p1, 'a'); t = binsTrail(t, p1, p2, 'b');
+  assert.equal(t.length, 2); assert.equal(binsBack(t, p2).card, 'b');
+  assert.equal(binsBack(t, { ...p2 }), null, 'the places came from elsewhere (a new question, the answer)');
+  assert.equal(binsTrail(t, p2, binsMove(p2, 'b', 'x'), 'b'), t, 'dropped where it was: not a move');
+  assert.deepEqual(binsTrail(t, p2, p3, 'c'), [], 'the tray is empty');
+  assert.deepEqual(binsTrail(t, p2, binsMove(p2, 'a', null), 'a'), [], 'a card went back by itself');
+  assert.equal(binsTrail(t, { ...p2 }, binsMove(p2, 'b', 'y'), 'b').length, 1, 'an old trail does not go on');
+  assert.equal(binsBack([], p0), null);
 });
 
 test('pieces: turn 360 and flip twice change nothing; a piece snaps only when its corners ARE the slot (≤ tol)', () => {
