@@ -1,0 +1,34 @@
+/* The quadrilaterals "tap the drawing" types (qtypes batch T1: qd-3-1-f, 3-2-f, 4-1-e, 4-2-f, 5-2-f; src/topics/quadrilaterals/types/t1-ui.jsx).
+   Prefix qdp-. On top of qt-qd-kit.css, qt-qd-measures.css, qt-geo-kit.css, qt-geo-tap.css. */
+@layer page {
+  /* sectors around a point: the tinted ones can be tapped */
+  html[data-page="quadrilaterals"] #root .gk-region.is-qdp-body { fill: var(--ink); fill-opacity: .03; }
+  html[data-page="quadrilaterals"] #root .gk-region.is-qdp-tap { fill: var(--a-100); stroke: #fff; stroke-width: 2; }
+  html[data-page="quadrilaterals"] #root .gk-tp.is-locked .gk-region.is-qdp-tap { fill: transparent; stroke: none; }
+  /* a marked point before its angles can be tapped */
+  html[data-page="quadrilaterals"] #root .gk-region.is-qdp-ring { fill: none; stroke: var(--a-600); stroke-width: 2; }
+  /* where the second question starts from, when its first one was shown and not found */
+  html[data-page="quadrilaterals"] #root .gk-region.is-qdp-from { fill: var(--surface-3, #f2f1ee); stroke: var(--a-600); stroke-width: 2; }
+  html[data-page="quadrilaterals"] #root .qdp .gk-tp-key:focus-visible > * { stroke: var(--a-700); stroke-width: 3; }
+  html[data-page="quadrilaterals"] #root .qdp .gk-tp-key:focus-visible > line { stroke-width: 44; stroke-opacity: .18; }
+  /* the marked height */
+  html[data-page="quadrilaterals"] #root .gk-ln.is-qdp-on { stroke: var(--a-600); stroke-width: 4; }
+  /* the plot in its two parts */
+  html[data-page="quadrilaterals"] #root .gk-region.is-qdp-1 { fill: var(--a-100); fill-opacity: .7; }
+  html[data-page="quadrilaterals"] #root .gk-region.is-qdp-2 { fill: var(--ink); fill-opacity: .09; }
+
+  /* a finished tap keeps its name and its result, so the drawing and the next question share one phone screen */
+  html[data-page="quadrilaterals"] #root .qdp .gk-step:is(.done, .gk-was-shown) .gk-ask { display: none; }
+  html[data-page="quadrilaterals"] #root .qdp .gk-step .gk-solved { margin-top: 6px; }
+  html[data-page="quadrilaterals"] #root .qdp .srn-card > .gk-figstep-stage { margin-bottom: 0; }
+
+  /* qdp-late: a number first, then the tap. The tapped drawing stands where the head's drawing stood, over the finished number card */
+  html[data-page="quadrilaterals"] #root .qdp-late .srn-card { display: flex; flex-direction: column; }
+  html[data-page="quadrilaterals"] #root .qdp-late .srn-card > .srn-numwrap { order: 1; }
+  html[data-page="quadrilaterals"] #root .qdp-late .srn-card > .srn-numwrap:has(> .gk-figstep-stage) { display: contents; }
+  html[data-page="quadrilaterals"] #root .qdp-late .srn-card > .srn-numwrap > .gk-figstep-stage { order: 0; }
+  html[data-page="quadrilaterals"] #root .qdp-late .srn-card > .srn-numwrap > .gk-step { order: 2; }
+  html[data-page="quadrilaterals"] #root .qdp-late .srn-card :is(.gk-figstep-stage, .gk-step) { width: 100%; box-sizing: border-box; }
+  /* its question is answered: the drawing comes nearer to the next one */
+  html[data-page="quadrilaterals"] #root .qdp-late .srn-numwrap:has(> .stn-step):not(:has(.stn-ask)) > .qdm-tip { display: none; }
+}
