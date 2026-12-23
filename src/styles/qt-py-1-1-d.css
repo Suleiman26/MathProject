@@ -1,0 +1,24 @@
+/* qtype py-1-1-d "מאזנים את הריבועים" (src/topics/pythagoras/types/BalanceSquares.jsx). Prefix pbs-. The drag step: qt-geo-drag.css, the frame:
+   qt-st-run.css. The two squares that move have the topic's colour, the one that stands still is neutral; green only after "בדיקה" */
+@layer page {
+  html[data-page="pythagoras"] #root .pbs-sq { fill: var(--a-500); fill-opacity: .14; stroke: var(--a-600); stroke-width: 1.8; stroke-linejoin: round; }
+  html[data-page="pythagoras"] #root .pbs-sq.is-still { fill: var(--ink); fill-opacity: .06; stroke: var(--ink-3); }
+  html[data-page="pythagoras"] #root .pbs-tri { fill: #fff; stroke: var(--ink); stroke-width: 2.8; stroke-linejoin: round; }
+  html[data-page="pythagoras"] #root .pbs-num rect { fill: color-mix(in srgb, var(--a-500) 14%, #fff); }
+  html[data-page="pythagoras"] #root .pbs-num.is-still rect { fill: color-mix(in srgb, var(--ink) 6%, #fff); }
+  html[data-page="pythagoras"] #root .pbs-num text { font-size: 16px; font-weight: 800; fill: var(--a-800); font-variant-numeric: tabular-nums; }
+  html[data-page="pythagoras"] #root .pbs-num.is-still text { fill: var(--ink); }
+  html[data-page="pythagoras"] #root .pbs-letter { font-size: 14px; font-weight: 800; fill: var(--ink); }
+  html[data-page="pythagoras"] #root .pbs-mark { fill: none; stroke: var(--a-700); stroke-width: 2; stroke-linejoin: round; }
+  html[data-page="pythagoras"] #root .pbs-all.is-ok .pbs-sq { fill: var(--ok-600); stroke: var(--ok-600); }
+  html[data-page="pythagoras"] #root .pbs-all.is-ok .pbs-num rect { fill: color-mix(in srgb, var(--ok-600) 14%, #fff); }
+  html[data-page="pythagoras"] #root .pbs-all.is-ok .pbs-num.is-still rect { fill: color-mix(in srgb, var(--ok-600) 6%, #fff); }
+  html[data-page="pythagoras"] #root .pbs-all.is-ok .pbs-num text { fill: var(--ok-700); }
+  /* the three answers side by side: the drawing they ask about stays in sight */
+  html[data-page="pythagoras"] #root .pbs .srn-opts.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 440px; }
+  html[data-page="pythagoras"] #root .pbs .srn-opts .srn-opt { padding-inline: 4px; text-align: center; }
+  /* the finished drag is one short row, so the drawing and the question are on the screen together */
+  html[data-page="pythagoras"] #root .pbs .gk-step:is(.done, .gk-was-shown) { padding-block: 9px; }
+  html[data-page="pythagoras"] #root .pbs .gk-step:is(.done, .gk-was-shown) :is(.gk-step-label, .gk-ask) { display: none; }
+  html[data-page="pythagoras"] #root .pbs .gk-step:is(.done, .gk-was-shown) .gk-solved { margin: 0; }
+}
