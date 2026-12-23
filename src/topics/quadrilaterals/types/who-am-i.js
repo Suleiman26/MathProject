@@ -7,8 +7,8 @@ import { MATCH_NOTE } from '../../../components/sort/sort-core.js';
 import { para, rhomb, trap, kite, withAngles } from './qd-kit.js';
 
 export const TEXT = {
-  title: 'מי אני?', label1: '1. ארבעה שמות', label2: '2. עוד שלושה שמות',
-  text: 'בכל כרטיס מרובע אחר. קוראים רק את הסימונים: קווים זהים הם צלעות שוות, חצים זהים הם צלעות מקבילות, וריבוע קטן הוא זווית ישרה.',
+  title: 'מי אני?', label1: '1. ארבעה שמות', label2: '2. שלושה שמות',
+  text: 'בכל כרטיס מרובע אחר. קוראים רק את הסימונים: קווים זהים מסמנים צלעות שוות, חצים זהים מסמנים צלעות מקבילות, וריבוע קטן מסמן זווית ישרה.',
   ask: 'מה השם המדויק ביותר של כל מרובע לפי הסימונים?',
   lesson: 'השם המדויק ביותר הוא השם שמשתמש בכל הסימונים שבציור',
 };
@@ -31,7 +31,7 @@ export const MARKS = {
   },
   rh: {
     ticks: ['ארבע צלעות מסומנות כשוות', ([A, flat]) => rhomb({ A, pose: flat ? 'flat' : 'corner' })],
-    both: ['ארבע צלעות מסומנות כשוות ושני זוגות של צלעות מקבילות', ([A]) => { const f = para({ A, ab: 1, bc: 1 }, { marks: 'par' }); return { ...f, sides: f.sides.map((s) => ({ ...s, ticks: 1 })) }; }],
+    both: ['ארבע צלעות מסומנות כשוות, ושתיים מהן גם כמקבילות', ([A]) => { const f = four(para({ A, ab: 1, bc: 1 }, { marks: 'none' })); return { ...f, sides: f.sides.map((s) => (s.a + s.b === 'BC' || s.a + s.b === 'DA' ? { ...s, par: 1 } : s)) }; }],
   },
   pa: {
     par: ['שני זוגות של צלעות נגדיות מסומנות כמקבילות', ([A, k]) => para({ A, ab: 1, bc: k }, { marks: 'par' })],
@@ -44,7 +44,7 @@ export const MARKS = {
   },
   ki: {
     ticks: ['שתי צלעות סמוכות מסומנות כשוות, וגם שתי הצלעות האחרות מסומנות כשוות', ([up, down, half]) => kite({ up, down, half })],
-    right: ['שתי צלעות סמוכות מסומנות כשוות, גם שתי האחרות, ושתי זוויות ישרות', ([up, , half]) => right(kite({ up, down: (half * half) / up, half }), 'RL')],
+    right: ['שתי צלעות סמוכות מסומנות כשוות, גם שתי האחרות, ושתי זוויות ישרות', ([, , , k]) => right(kite({ up: 1, down: k * k, half: k }), 'RL')],
   },
 };
 /** the measures (the test checks every one of them with every way of marking, every tilt and both flips) */
@@ -52,8 +52,8 @@ export const SHAPE = {
   sq: [[1]], re: [[1.35], [1.5], [1.7]],
   rh: [[66, 1], [72, 1], [78, 1], [66, 0], [74, 0], [104, 1]],
   pa: [[62, 1.3], [68, 1.45], [75, 1.35], [75, 1.6], [112, 1.5]],
-  tr: [[0.8, 1.9, 0.9, 0.3], [0.7, 1.8, 0.9, 0.2], [0.7, 1.9, 1, 0.24]],
-  ki: [[0.5, 1.5, 0.62], [0.45, 1.2, 0.9], [0.55, 1.5, 0.66]],
+  tr: [[1.2, 1.9, 0.8, 0.17], [1.4, 2.3, 0.9, 0.18], [1.2, 2.4, 0.9, 0.24]],
+  ki: [[0.5, 1.5, 0.62, 1.5], [0.45, 1.2, 0.9, 1.6], [0.55, 1.5, 0.66, 1.7]],
 };
 export const TILTS = [0, 15, -20];
 export function figure(box, mark, shape, tilt, flip) {
@@ -101,13 +101,13 @@ export function why(c, said) {
     default: return 'לא מסומנות כאן שתי צלעות סמוכות שוות';                       // tr>ki
   }
 }
-export const spec = (it, k) => ({ cards: k ? it.two : it.one, boxes: BOXES[k], why, hint: MATCH_NOTE, layout: k ? 'stack' : 'grid' });
+export const spec = (it, k) => ({ cards: k ? it.two : it.one, boxes: BOXES[k], why, hint: k ? undefined : MATCH_NOTE, layout: k ? 'stack' : 'grid' });
 /** Sulaiman's three first: four equal sides without a right angle, adjacent equal sides, one pair of arrows */
 export function makeDeck(r = Math.random) {
   const deal = deckOf(r, () => null, make, 'wai'); let first = true;
   return () => {
     if (!first) return deal(); first = false;
     const g = (list, k) => list.map(([b, m], i) => ({ id: `s${k}c${i}`, ...card(r, b, m) }));
-    return { key: 'wai-his', sig: 'his', one: g([['rh', 'both'], ['re', 'ticks'], ['sq', 'one'], ['pa', 'par'], ['re', 'all']], 0), two: g([['tr', 'par'], ['ki', 'ticks'], ['pa', 'ticks'], ['tr', 'right']], 1) };
+    return { key: 'wai-his', sig: 'his', one: g([['rh', 'ticks'], ['re', 'ticks'], ['sq', 'one'], ['pa', 'par'], ['re', 'all']], 0), two: g([['tr', 'par'], ['ki', 'ticks'], ['pa', 'ticks'], ['tr', 'right']], 1) };
   };
 }

@@ -60,7 +60,7 @@ export function makeCard(r, kind, key) {
   } while (!fig);
   const { a, b, h } = x, S = b * h, lines = solution(kind, x, w), bad = Number(kind[0]), said = Number(lines[2].slice(4));
   const c = { key, kind, a, b, h, S, lines, bad, said, why: WHY[kind], fig, h0: fitH(fig, H), sig: `${a},${b},${h}`, answer: S };
-  c.text = `במקבילית הבסיס הוא [[b = ${b}]], הגובה אליו [[h = ${h}]] והצלע הנטויה [[a = ${a}]] (בס"מ). תלמיד חישב את השטח, ובדיוק באחת השורות יש טעות. השורות שאחריה ממשיכות ממנה. איפה הטעות?`;
+  c.text = `במקבילית הבסיס הוא [[b = ${b}]], הגובה אליו [[h = ${h}]] והצלע הנטויה [[a = ${a}]] (בס"מ). תלמיד חישב את השטח, ובדיוק באחת השורות יש טעות. השורות שאחריה ממשיכות ממנה.`;
   c.figLabel = `מקבילית, הבסיס ${b} סנטימטרים, הגובה אליו ${h} סנטימטרים והצלע הנטויה ${a} סנטימטרים`;
   c.check = checkNums(c, 2, {
     answers: [S], names: [{ t: 'שטח', m: true }],

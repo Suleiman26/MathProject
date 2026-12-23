@@ -12,7 +12,7 @@ export const TEXT = {
   title: 'פתרון עם טעות',
   lesson: 'בנוסחה מחלקים ב-[[2]], ולכן בדרך חזרה מהשטח לאלכסון כופלים ב-[[2]]',
 };
-export const MAX = 200;
+export const MAX = 176;
 const NONE = () => [];
 /** a lying kite, exact: p = the long diagonal (TB), q = the short one (RL), given = the one whose number is known ('p' or 'q') */
 export function figOf(p, q) {
@@ -33,8 +33,8 @@ export function drawing(p, q) {
 }
 export const PART = { p: diagId('T', 'B'), q: diagId('L', 'R') };
 
-/** the kinds: the line of the mistake + what the student did */
-export const KINDS = { '1half': 2, '1plus': 1, '2half': 2, '2plus': 1, '3same': 2, '3down': 1, '4minus': 1, '4times': 2 };
+/** the kinds: the line of the mistake + what the student did. 6 for every line; "the line where the 2 disappears" is right on half of the cards */
+export const KINDS = { '1half': 3, '1plus': 3, '2half': 3, '2plus': 3, '3same': 4, '3down': 2, '4minus': 2, '4times': 4 };
 const WHY = {
   '1half': 'בנוסחה של שטח דלתון מכפלת האלכסונים מחולקת ב-[[2]]',
   '1plus': 'בנוסחה של שטח דלתון כופלים את האלכסונים, וכאן הם חוברו',
@@ -69,7 +69,7 @@ export function makeCard(r, kind, key) {
   const S = (d * e) / 2, lines = solution(kind, S, d, e + pick(r, [1, -1])), bad = Number(kind[0]), said = Number(lines[3].slice(6)), mine = d > e ? ['p', 'q'] : ['q', 'p'];
   const c = { key, kind, d, e, S, lines, bad, said, answer: e, fig: pic.fig, h0: pic.h, sig: `${d},${e}` };
   c.why = kind === '4minus' ? `[[${d}·d_2]] הוא כפל, ולכן מחלקים ב-[[${d}]] ולא מחסרים` : WHY[kind];
-  c.text = `שטח הדלתון שבציור הוא ${cm2(S)}, והאלכסון [[d_1]] הוא ${cm(d)}. תלמיד חישב את האלכסון [[d_2]], ובדיוק באחת השורות יש טעות. השורות שאחריה ממשיכות ממנה. איפה הטעות?`;
+  c.text = `שטח הדלתון שבציור הוא ${cm2(S)}, והאלכסון [[d_1]] הוא ${cm(d)}. תלמיד חישב את האלכסון [[d_2]], ובדיוק באחת השורות יש טעות. השורות שאחריה ממשיכות ממנה.`;
   c.figLabel = `דלתון, אלכסון אחד ${d} סנטימטרים, ומחפשים את האלכסון השני`;
   c.veil = (over) => ({ [PART[mine[1]]]: over ? 'found' : 'ask' });
   c.check = checkNums(c, 2, {
