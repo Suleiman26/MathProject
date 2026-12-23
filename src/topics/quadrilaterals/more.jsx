@@ -15,6 +15,7 @@ import { lazyType } from '@/components/geo/GeoHost';
 export const QD_MORE = {
   'מהו מרובע': [
     { id: 'qd-0-1-g', label: 'מרובע משני משולשים', Comp: lazyType(() => import('./types/TwoTriangles.jsx')) },
+    { id: 'qd-0-1-a', label: 'זוויות כביטויים', Comp: lazyType(() => import('./types/AngleExprs.jsx')) },
   ],
   'ריבוע': [
     { id: 'qd-1-3-g', label: 'מהיקף לשטח ובחזרה', Comp: lazyType(() => import('./types/PerimeterArea.jsx')) },
@@ -23,14 +24,18 @@ export const QD_MORE = {
   ],
   'מלבן': [
     { id: 'qd-2-2-b', label: 'אותו שטח, היקף אחר', Comp: lazyType(() => import('./types/SameArea.jsx')) },
+    { id: 'qd-2-2-c', label: 'צלעות כביטויים', Comp: lazyType(() => import('./types/SideExprs.jsx')) },
     { id: 'qd-2-1-a', label: 'חדר בצורת ר׳', Comp: lazyType(() => import('./types/LRoom.jsx')) },
+    { id: 'qd-2-1-f', label: 'שטח או היקף?', Comp: lazyType(() => import('./types/AreaOrPerimeter.jsx')) },
   ],
   'מעוין': [
     { id: 'qd-3-1-c', label: 'המשולש שבתוך המעוין', Comp: lazyType(() => import('./types/RhombInside.jsx')) },
     { id: 'qd-3-2-a', label: 'שטח בשתי דרכים', Comp: lazyType(() => import('./types/TwoWays.jsx')) },
+    { id: 'qd-3-4-g', label: 'מהשטח לאלכסון', Comp: lazyType(() => import('./types/AreaToDiagonal.jsx')) },
     { id: 'qd-3-2-b', label: 'חלון בצורת מעוין', Comp: lazyType(() => import('./types/RhombWindow.jsx')) },
     { id: 'qd-3-1-f', label: 'למה נגדיות שוות?', Comp: lazyType(() => import('./types/WhyOpposite.jsx')) },
     { id: 'qd-3-2-f', label: 'מה צריך בשביל זה?', Comp: lazyType(() => import('./types/NeededNumbers.jsx')) },
+    { id: 'qd-3-1-e', label: 'מעוין או לא?', Comp: lazyType(() => import('./types/RhombusOrNot.jsx')) },
   ],
   'מקבילית': [
     { id: 'qd-4-1-g', label: 'מהמשך הצלע', Comp: lazyType(() => import('./types/PastSide.jsx')) },
@@ -38,19 +43,25 @@ export const QD_MORE = {
     { id: 'qd-4-2-a', label: 'שני גבהים', Comp: lazyType(() => import('./types/TwoHeights.jsx')) },
     { id: 'qd-4-1-e', label: 'ריצוף של מקביליות', Comp: lazyType(() => import('./types/TilingPoint.jsx')) },
     { id: 'qd-4-2-f', label: 'הגובה של איזו צלע?', Comp: lazyType(() => import('./types/WhoseHeight.jsx')) },
+    { id: 'qd-4-2-b', label: 'מצאו את הטעות', Comp: lazyType(() => import('./types/WrongHeight.jsx')) },
   ],
   'טרפז': [
     { id: 'qd-5-1-a', label: 'רק שתי זוויות', Comp: lazyType(() => import('./types/TwoAngles.jsx')) },
+    { id: 'qd-5-1-g', label: 'זוויות ליד שוק כביטויים', Comp: lazyType(() => import('./types/LegExprs.jsx')) },
     { id: 'qd-5-5-c', label: 'שלושה משולשים שווי-צלעות', Comp: lazyType(() => import('./types/ThreeEq.jsx')) },
     { id: 'qd-5-2-c', label: 'אלכסון חותך לשני משולשים', Comp: lazyType(() => import('./types/DiagonalCut.jsx')) },
     { id: 'qd-5-2-b', label: 'בונים טרפז בשטח נתון', Comp: lazyType(() => import('./types/BuildTrap.jsx')) },
     { id: 'qd-5-8-c', label: 'האם הטרפז קיים?', Comp: lazyType(() => import('./types/TrapExists.jsx')) },
     { id: 'qd-5-2-f', label: 'מגרש ליד הכביש', Comp: lazyType(() => import('./types/PlotByRoad.jsx')) },
+    { id: 'qd-5-1-f', label: 'איזה טרפז זה?', Comp: lazyType(() => import('./types/WhichTrapezoid.jsx')) },
   ],
   'דלתון': [
     { id: 'qd-6-1-a', label: 'זווית הראש והזווית שמולה', Comp: lazyType(() => import('./types/KiteHead.jsx')) },
     { id: 'qd-6-1-h', label: 'דלתון משני משולשים', Comp: lazyType(() => import('./types/KiteTriangles.jsx')) },
+    { id: 'qd-6-1-g', label: 'זוויות הדלתון כביטויים', Comp: lazyType(() => import('./types/KiteExprs.jsx')) },
     { id: 'qd-6-2-c', label: 'למי מתאימה הנוסחה?', Comp: lazyType(() => import('./types/WhichFit.jsx')) },
     { id: 'qd-6-2-a', label: 'עפיפון מנייר', Comp: lazyType(() => import('./types/PaperKite.jsx')) },
+    { id: 'qd-6-4-c', label: 'פתרון עם טעות', Comp: lazyType(() => import('./types/WrongDiagonal.jsx')) },
+    { id: 'qd-6-2-f', label: 'מי אני?', Comp: lazyType(() => import('./types/WhoAmI.jsx')) },
   ],
 };

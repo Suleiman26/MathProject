@@ -5688,6 +5688,386 @@
       ],
       "level": "medium",
       "ref": "src/topics/triangles/types/TwoHalves.jsx, two-halves.js, cev.js"
+    },
+    {
+      "id": "tri-2-1-h",
+      "date": "2026-12-23",
+      "tab": "2. סוגי משולשים › תרגול נוסף › צלעות עם נעלם",
+      "href": "/topics/triangles?ch=2.%20%D7%A1%D7%95%D7%92%D7%99%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-2-1-h",
+      "type": "צלעות עם נעלם",
+      "desc": "שלוש הצלעות הן ביטויים עם x וההיקף נתון. בוחרים משוואה ופותרים אותה, מחשבים את שלוש הצלעות וקובעים איזה משולש זה.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-numbers",
+        "choice"
+      ],
+      "level": "hard",
+      "ref": "src/topics/triangles/types/SidesKind.jsx, sides-kind.js, a4-kit.js; src/components/geo/; src/components/eqbox/"
+    },
+    {
+      "id": "tri-3-8-g",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › סכום של 90",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-8-g",
+      "type": "סכום של 90",
+      "desc": "זווית הבסיס גדולה או קטנה מהזווית שבין הגובה לשוק. בונים משוואה במשולש הקטן, פותרים, ומוצאים את זווית הבסיס ואת זווית הראש.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/SumNinety.jsx, sum-ninety.js, a4-kit.js; src/components/geo/; src/components/eqbox/"
+    },
+    {
+      "id": "tri-3-10-i",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › שני חצאים עם נעלם",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-10-i",
+      "type": "שני חצאים עם נעלם",
+      "desc": "חצאי הבסיס, או חצי והבסיס כולו, הם ביטויים עם x. בוחרים משוואה, פותרים ומוצאים את אורך הבסיס.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/HalvesX.jsx, halves-x.js, a4-kit.js; src/components/geo/; src/components/eqbox/"
+    },
+    {
+      "id": "tri-3-11-h",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה צלעות › תרגול נוסף › היקף נתון",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-11-h",
+      "type": "היקף נתון",
+      "desc": "צלע של משולש שווה צלעות היא ביטוי עם x וההיקף נתון. בוחרים משוואה עם סוגריים, פותרים ומוצאים את הצלע.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/SidePerimeter.jsx, side-perimeter.js, a4-kit.js; src/components/geo/; src/components/eqbox/"
+    },
+    {
+      "id": "tri-3-11-g",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה צלעות › תרגול נוסף › שתי צלעות שוות וזווית אחת",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-11-g",
+      "type": "שתי צלעות שוות וזווית אחת",
+      "desc": "שתי צלעות שוות וזווית אחת נתונה, לפעמים בלי לדעת איזו. מוצאים את הזוויות האחרות וקובעים אם המשולש שווה צלעות.",
+      "answer": [
+        "type-numbers",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/Sixty.jsx, sixty.js, a2-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "qd-0-1-a",
+      "date": "2026-12-23",
+      "tab": "0. מהו מרובע › תרגול נוסף › זוויות כביטויים",
+      "href": "/topics/quadrilaterals?ch=0.%20%D7%9E%D7%94%D7%95%20%D7%9E%D7%A8%D7%95%D7%91%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-0-1-a",
+      "type": "זוויות כביטויים",
+      "desc": "ארבע הזוויות של המרובע נתונות כביטויים. בוחרים את המשוואה של הסכום, פותרים אותה, ואז מוצאים את הזווית הגדולה ביותר ואת הקטנה ביותר.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/AngleExprs.jsx, angle-exprs.js"
+    },
+    {
+      "id": "qd-2-2-c",
+      "date": "2026-12-23",
+      "tab": "2. מלבן › תרגול נוסף › צלעות כביטויים",
+      "href": "/topics/quadrilaterals?ch=2.%20%D7%9E%D7%9C%D7%91%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-2-2-c",
+      "type": "צלעות כביטויים",
+      "desc": "צלעות המלבן נתונות כביטויים, וההיקף נתון. בוחרים את המשוואה, פותרים אותה, ואז מוצאים את הצלע הארוכה ואת השטח.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/SideExprs.jsx, side-exprs.js"
+    },
+    {
+      "id": "qd-3-4-g",
+      "date": "2026-12-23",
+      "tab": "3. מעוין › תרגול נוסף › מהשטח לאלכסון",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-4-g",
+      "type": "מהשטח לאלכסון",
+      "desc": "נתונים השטח של המעוין ואלכסון אחד. בוחרים את המשוואה, מוצאים את האלכסון השני, ואז את הצלע ואת ההיקף.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/AreaToDiagonal.jsx, area-to-diagonal.js"
+    },
+    {
+      "id": "qd-5-1-g",
+      "date": "2026-12-23",
+      "tab": "5. טרפז › תרגול נוסף › זוויות ליד שוק כביטויים",
+      "href": "/topics/quadrilaterals?ch=5.%20%D7%98%D7%A8%D7%A4%D7%96&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-5-1-g",
+      "type": "זוויות ליד שוק כביטויים",
+      "desc": "שתי הזוויות ליד אותה שוק נתונות כביטויים. בוחרים את המשוואה, פותרים אותה ומוצאים את שתי הזוויות.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/LegExprs.jsx, leg-exprs.js"
+    },
+    {
+      "id": "qd-6-1-g",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › זוויות הדלתון כביטויים",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-1-g",
+      "type": "זוויות הדלתון כביטויים",
+      "desc": "שלוש מזוויות הדלתון נתונות כביטויים, וזווית הצד הרביעית חסרה. בוחרים את המשוואה, פותרים אותה ומוצאים את זווית הראש ואת זווית הצד.",
+      "answer": [
+        "choice",
+        "eqbox",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/KiteExprs.jsx, kite-exprs.js"
+    },
+    {
+      "id": "tri-3-1-d",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › קטע אחד, שני תפקידים",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-1-d",
+      "type": "קטע אחד, שני תפקידים",
+      "desc": "הגובה ליתר מחלק משולש ישר זווית לשניים. לוחצים על היתר של המשולש הצבוע, ואז על היתר של משולש אחר, ובוחרים מה התפקיד של קטע אחד בשני משולשים.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/TwoRoles.jsx, two-roles.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-3-5-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › לחצו על הצלע השווה",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-5-e",
+      "type": "לחצו על הצלע השווה",
+      "desc": "משולש מסובב עם צלע מודגשת. לוחצים על הצלע ששווה לה, או על \"אף צלע אחרת\": פעם לפי זוויות מסומנות ופעם לפי מספרים.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/EqualSide.jsx, equal-side.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-3-2-f",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › בסיס והגובה שלו",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-2-f",
+      "type": "בסיס והגובה שלו",
+      "desc": "משולש ישר זווית מסובב עם הגובה ליתר. לוחצים על בסיס והגובה שלו, מוצאים זוג נוסף, ומחשבים את השטח.",
+      "answer": [
+        "tap-figure",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/BaseHeight.jsx, base-height-pair.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-1-1-e",
+      "date": "2026-12-23",
+      "tab": "1. זוויות › תרגול נוסף › ההוכחה בשלוש לחיצות",
+      "href": "/topics/triangles?ch=1.%20%D7%96%D7%95%D7%95%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-1-1-e",
+      "type": "ההוכחה בשלוש לחיצות",
+      "desc": "ישר מקביל לצלע עובר דרך הקודקוד. לוחצים על שתי הזוויות ששוות לזוויות המשולש, ובוחרים למה הסכום הוא 180°.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/ProofTaps.jsx, proof-taps.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-3-11-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה צלעות › תרגול נוסף › זוויות בתוך ריצוף",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-11-e",
+      "type": "זוויות בתוך ריצוף",
+      "desc": "ריצוף של משולשים שווי צלעות. לוחצים על שתי צלעות שיש ביניהן זווית בגודל מבוקש, ואז כותבים את הגודל של זווית מסומנת.",
+      "answer": [
+        "tap-figure",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/TilingAngles.jsx, tiling-angles.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-4-1-f",
+      "date": "2026-12-23",
+      "tab": "4. חפיפה › תרגול נוסף › הנתון שמקבלים בחינם",
+      "href": "/topics/triangles?ch=4.%20%D7%97%D7%A4%D7%99%D7%A4%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-4-1-f",
+      "type": "הנתון שמקבלים בחינם",
+      "desc": "נתונים שני שוויונות בין שני משולשים. לוחצים בציור על השוויון השלישי שלא כתוב בנתון, ואז בוחרים את משפט החפיפה.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/FreePart.jsx, free-part.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "qd-2-1-f",
+      "date": "2026-12-23",
+      "tab": "2. מלבן › תרגול נוסף › שטח או היקף?",
+      "href": "/topics/quadrilaterals?ch=2.%20%D7%9E%D7%9C%D7%91%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-2-1-f",
+      "type": "שטח או היקף?",
+      "desc": "ממיינים שישה כרטיסים קצרים לפי מה שצריך לחשב, שטח או היקף, ואז מחשבים את שניהם במספרים לדבר אחד (למשל גדר ודשא לאותה גינה).",
+      "answer": [
+        "drag-sort",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadrilaterals/types/AreaOrPerimeter.jsx, area-or-perimeter.js"
+    },
+    {
+      "id": "qd-3-1-e",
+      "date": "2026-12-23",
+      "tab": "3. מעוין › תרגול נוסף › מעוין או לא?",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-1-e",
+      "type": "מעוין או לא?",
+      "desc": "בכל כרטיס ארבע זוויות של מרובע לפי הסדר. ממיינים: יכול להיות מעוין או לא יכול.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/RhombusOrNot.jsx, rhombus-or-not.js"
+    },
+    {
+      "id": "qd-4-2-b",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › מצאו את הטעות",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-2-b",
+      "type": "מצאו את הטעות",
+      "desc": "פתרון של תלמיד לשטח מקבילית, ובשורה אחת בדיוק יש טעות. מוצאים אותה וכותבים את השטח הנכון.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WrongHeight.jsx, wrong-height.js"
+    },
+    {
+      "id": "qd-5-1-f",
+      "date": "2026-12-23",
+      "tab": "5. טרפז › תרגול נוסף › איזה טרפז זה?",
+      "href": "/topics/quadrilaterals?ch=5.%20%D7%98%D7%A8%D7%A4%D7%96&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-5-1-f",
+      "type": "איזה טרפז זה?",
+      "desc": "בכל כרטיס ארבע זוויות. ממיינים: טרפז כללי, שווה-שוקיים, ישר-זווית או לא טרפז.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WhichTrapezoid.jsx, which-trapezoid.js"
+    },
+    {
+      "id": "qd-6-4-c",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › פתרון עם טעות",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-4-c",
+      "type": "פתרון עם טעות",
+      "desc": "תלמיד חישב אלכסון של דלתון מהשטח בארבע שורות, ובאחת מהן יש טעות. מוצאים אותה וכותבים את האלכסון הנכון.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WrongDiagonal.jsx, wrong-diagonal.js"
+    },
+    {
+      "id": "qd-6-2-f",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › מי אני?",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-2-f",
+      "type": "מי אני?",
+      "desc": "ציורים קטנים עם סימונים בלבד (צלעות שוות, צלעות מקבילות, זוויות ישרות). ממיינים כל מרובע לשם המדויק ביותר, בשני שלבים.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WhoAmI.jsx, who-am-i.js"
+    },
+    {
+      "id": "tri-1-1-f",
+      "date": "2026-12-23",
+      "tab": "1. זוויות › תרגול נוסף › שלישיות שנסגרות למשולש",
+      "href": "/topics/triangles?ch=1.%20%D7%96%D7%95%D7%95%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-1-1-f",
+      "type": "שלישיות שנסגרות למשולש",
+      "desc": "מאריחים של זוויות בונים שלוש שלישיות שונות שסכומן 180°, ולפחות אחת מהן של משולש ישר זווית. כל שלישייה שנמצאה מצוירת כמשולש.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/CloseTriples.jsx, close-triples.js; src/components/geo/MiniFig.jsx"
+    },
+    {
+      "id": "tri-2-1-f",
+      "date": "2026-12-23",
+      "tab": "2. סוגי משולשים › תרגול נוסף › ציד משולשים",
+      "href": "/topics/triangles?ch=2.%20%D7%A1%D7%95%D7%92%D7%99%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-2-1-f",
+      "type": "ציד משולשים",
+      "desc": "רצועה מחולקת למשולשים. בכל סיבוב מחפשים משולש לפי שני השמות שלו (זווית וצלעות) ולוחצים עליו, או קובעים שאין כזה.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/TriangleHunt.jsx, triangle-hunt.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-3-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › שלשות בזוגות",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-3-e",
+      "type": "שלשות בזוגות",
+      "desc": "בכל כרטיס שני ניצבים. מתאימים לכל אחד את היתר שלו, גם כשאף יתר לא מתאים. בסוף רואים את הזמן ואת מספר הטעויות.",
+      "answer": [
+        "drag-match"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/TriplePairs.jsx, triple-pairs.js; src/components/sort/"
+    },
+    {
+      "id": "tri-3-6-f",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › איזו זווית נתונה?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-6-f",
+      "type": "איזו זווית נתונה?",
+      "desc": "במשולש שווה שוקיים ידועה זווית אחת, וכל כרטיס אומר איפה היא. ממיינים לפי שלוש הזוויות של המשולש, או קובעים שאי אפשר לדעת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/WhichAngle.jsx, which-angle.js; src/components/sort/"
+    },
+    {
+      "id": "tri-3-10-f",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › איזה גובה חוצה?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-10-f",
+      "type": "איזה גובה חוצה?",
+      "desc": "שישה משולשים שווי שוקיים, ובכל אחד גובה. מסמנים את אלה שבהם הגובה בטוח חוצה את הצלע, ואז מחשבים את הבסיס או חצי ממנו.",
+      "answer": [
+        "multi-choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/WhichAltitude.jsx, which-altitude.js; src/components/geo/"
     }
   ]
 }
