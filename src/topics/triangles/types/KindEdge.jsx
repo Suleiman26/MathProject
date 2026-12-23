@@ -7,10 +7,10 @@ import StepRun from '../../statistics/more-run';
 import { Glued } from '../../statistics/more-ui';
 import { onceCheck } from '../../statistics/once-check';
 import { onceStep } from '@/components/slide/OnceSlide';
-import { LivePic, WasKey, arriveNum } from './b5-kit';
+import { LivePic, WasKey, arriveNum } from './b5-kit.jsx';
 import { TEXT, makeDeck } from './kind-edge';
 
-const Angles = ({ list }) => <div className="tb5-read" dir="ltr">{list.map(([n, v]) => <span key={n}><Glued text={`[[∢${n}]]`} /><i>=</i><b>{v}°</b></span>)}</div>;
+const Angles = ({ list }) => <div className="tb5-read" dir="ltr">{list.map(([n, v]) => <span key={n}><em><Glued text={`[[∢${n}]]`} /></em><i>=</i><b>{v}°</b></span>)}</div>;
 const Ask = ({ text }) => <p className="srn-ask tb5-ask"><Glued text={text} /></p>;
 const view = (it) => {
   const [a] = it.l, num = (label, ask, name, unit, key, check, solved) => arriveNum({ label, rows: [{ name, unit }], check: (v) => onceCheck(it, key, v, check), solved: <p><Glued text={solved} /></p>, intro: <Ask text={ask} /> });

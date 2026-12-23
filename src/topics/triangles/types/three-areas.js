@@ -6,7 +6,7 @@ import { W, noRepeat, ring, square, text } from './b5-kit.js';
 
 export const MIN = 2, MAX = 20;
 export const TEXT = {
-  title: 'שלושה משולשים, שטח אחד', labels: ['1. משולש ראשון', '2. משולש שני', '3. משולש שלישי'], empty: 'עוד לא נמצא',
+  title: 'שלושה באותו שטח', labels: ['1. משולש ראשון', '2. משולש שני', '3. משולש שלישי'], empty: 'עוד לא נמצא',
   lesson: 'השטח של משולש ישר זווית תלוי רק במכפלת הניצבים. לכן משולשים שונים מאוד יכולים להיות שווים בשטח',
 };
 /** the pairs of whole legs with the area S, short leg first */
@@ -47,7 +47,7 @@ export function makeCard(r, S, key) {
   const flip = r() < 0.5, name = [...l].sort().join('');
   return {
     key, S, l, flip, order, start, sig: `${S}`,
-    text: `במשולש [[${name}]] הזווית [[∢${l[0]}]] ישרה. כוונו את הניצבים ומצאו שלושה משולשים שונים ששטחם [[${S}]] סמ"ר`,
+    text: `במשולש [[${name}]] הזווית [[∢${l[0]}]] ישרה. מצאו שלושה משולשים שונים ששטחם [[${S}]] סמ"ר`,
     solved: [0, 1].map(() => `השטח הוא [[${S}]] סמ"ר`).concat(`בכל שלושת המשולשים מכפלת הניצבים היא [[${2 * S}]], פי [[2]] מהשטח`),
   };
 }

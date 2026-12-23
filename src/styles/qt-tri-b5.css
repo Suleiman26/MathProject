@@ -18,20 +18,19 @@
 
   /* tri-3-2-e: three places for the triangles that were found; a finished step folds into its place */
   html[data-page="triangles"] #root .tb5-finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 400px; margin: 0 auto 8px; padding: 0; list-style: none; }
-  html[data-page="triangles"] #root .tb5-finds li { display: grid; place-items: center; box-sizing: border-box; height: 36px; border: 1.5px dashed var(--line-strong); border-radius: 12px; font-size: .98rem; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+  html[data-page="triangles"] #root .tb5-finds li { box-sizing: border-box; height: 36px; line-height: 33px; text-align: center; border: 1.5px dashed var(--line-strong); border-radius: 12px; font-size: .98rem; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
   html[data-page="triangles"] #root .tb5-finds li.is-found { border: 1.5px solid var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
   html[data-page="triangles"] #root .tb5-finds li.is-shown { border: 1.5px solid var(--line-strong); background: var(--surface-2); color: var(--ink); }
   html[data-page="triangles"] #root .tb5-three .srn-numwrap:has(~ .srn-numwrap) { display: none; }
 
   /* tri-2-1-e: the three angles in one row; every number has a width of its own */
-  html[data-page="triangles"] #root .tb5-read { display: flex; justify-content: center; gap: 14px; margin: 6px 0 2px; font-size: .98rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  html[data-page="triangles"] #root .tb5-read span { display: inline-flex; align-items: baseline; gap: 5px; }
-  html[data-page="triangles"] #root .tb5-read i { font-style: normal; color: var(--ink-3); }
-  html[data-page="triangles"] #root .tb5-read b { min-width: 4.4ch; text-align: left; font-weight: 800; color: var(--a-800); }
+  html[data-page="triangles"] #root .tb5-read { display: flex; justify-content: center; gap: 12px; margin: 6px 0 2px; font-size: .98rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  html[data-page="triangles"] #root .tb5-read > span { display: inline-flex; align-items: baseline; gap: 4px; }
+  html[data-page="triangles"] #root .tb5-read em { font-style: normal; } html[data-page="triangles"] #root .tb5-read i { font-style: normal; color: var(--ink-3); }
+  html[data-page="triangles"] #root .tb5-read b { min-width: 4ch; text-align: left; font-weight: 800; color: var(--a-800); }
 
   /* tri-3-3-d: the possible range, the exact length */
   html[data-page="triangles"] #root .tb5-range { stroke: var(--a-500); stroke-width: 9; stroke-opacity: .38; }
-  html[data-page="triangles"] #root .tb5-exact line { stroke: var(--ok-600); stroke-width: 2; }
   html[data-page="triangles"] #root .tb5-exact circle { fill: var(--ok-600); stroke: #fff; stroke-width: 1.6; }
   html[data-page="triangles"] #root .tb5-exact text { font-size: 14px; font-weight: 800; fill: var(--ok-700); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
   html[data-page="triangles"] #root .tb5-far { margin-top: 4px; font-weight: 700; }
@@ -42,5 +41,8 @@
   /* tri-3-10-e: the triangle over the axis */
   html[data-page="triangles"] #root .tb5-drop { stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 3 3; }
   html[data-page="triangles"] #root .tb5-dot { fill: var(--ink); }
+  html[data-page="triangles"] #root .tb5-dot.is-mine { fill: var(--ok-600); }
+  /* the number of the point is the bold one on the axis; over the point stands the altitude */
+  html[data-page="triangles"] #root .tb5-ruler :is(.qln-tag, .is-locked .qln-ring) { display: none; }
   html[data-page="triangles"] #root .tb5-letter { font-size: 15px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 }

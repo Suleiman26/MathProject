@@ -6,7 +6,7 @@ import '@/styles/qt-tri-b5.css';
 import StepRun from '../../statistics/more-run';
 import { Glued } from '../../statistics/more-ui';
 import { onceStep } from '@/components/slide/OnceSlide';
-import { LivePic, WasKey } from './b5-kit';
+import { LivePic, WasKey } from './b5-kit.jsx';
 import { TEXT, judge, makeDeck, nextOf, scene, slidersOf } from './three-areas';
 
 const Finds = ({ it, found, st }) => (

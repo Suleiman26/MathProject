@@ -7,7 +7,7 @@ import '@/styles/qt-tri-b5.css';
 import { Glued, NumStep } from '../../statistics/more-ui';
 import { ChoiceStep, RUN_TEXT } from '../../statistics/more-run';
 import { useArrive } from './a1-kit';
-import { W } from './b5-kit';
+import { W } from './b5-kit.js';
 
 const GLIDE = 110;
 const still = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };

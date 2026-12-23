@@ -5,7 +5,7 @@ import React from 'react';
 import '@/styles/qt-tri-b5.css';
 import StepRun from '../../statistics/more-run';
 import { geoDrags } from '@/components/geo/GeoDrag';
-import { arriveChoice } from './b5-kit';
+import { arriveChoice } from './b5-kit.jsx';
 import { TEXT, makeDeck, paint } from './can-build';
 
 const drawer = (l) => function Live(L, at, s) {

@@ -41,6 +41,8 @@ export function judge(c, g) {
   if (g <= c.lo) return { empty: true, note: `שני הניצבים יחד ארוכים מהיתר [[${c.c}]], וכאן [[${c.a} + ${g} = ${c.a + g}]]` };
   return { ok: true };
 }
+/** the place of the exact length's number, in the row of the guess (its circle has a radius of 9): beside the circle when the two are close */
+export const exactAt = (e, g) => (Math.abs(e - g) >= 23 ? e : e < g ? g - 23 : g + 23);
 /** the line of the end (Fable): how far the guess was */
 export const farLine = (c, g) => (eq(g, c.ans) ? 'הניחוש שלכם היה בדיוק התשובה' : `הניחוש שלכם היה רחוק [[${Math.abs(g - c.ans)}]] מהתשובה`);
 
@@ -69,7 +71,7 @@ export function makeCard(r, base, key) {
     figLabel: `משולש עם זווית ישרה ב-${R}. ${given.map(([n, v]) => `${n} שווה ${v}`).join(', ')}, ו-${miss} חסרה`,
     text: `במשולש [[${[R, p, q].sort().join('')}]] הזווית הישרה ב-[[${R}]], ונתון: ${given.map(([n, v]) => `[[${n} = ${v}]]`).join(' ו-')} (בס"מ)`,
     ask1: `נחשו בלי לחשב: מה האורך של ${word} [[${miss}]]? סמנו את הניחוש על הציר`,
-    line: { min, max, step: STEP, ends: 1, dots: 'full', parts: 'none', nudge: true, room: 20 },
+    line: { min, max, step: STEP, ends: 1, dots: 'full', parts: 'none', nudge: true },
     sample: pick(r, fair), solved1: `האורך של ${word} הוא בין [[${c.lo}]] ל-[[${c.hi}]]`,
     rows2: [{ name: word, unit: CM }], check2: (vals) => checkBoxes([c.ans], vals, (i, v) => m2(v), ['אורך']),
     solved2: `${word}: [[${miss} = ${c.ans}]] ${CM}`,
