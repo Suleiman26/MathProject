@@ -25,6 +25,7 @@ export const QD_MORE = {
   'מלבן': [
     { id: 'qd-2-2-b', label: 'אותו שטח, היקף אחר', Comp: lazyType(() => import('./types/SameArea.jsx')) },
     { id: 'qd-2-2-c', label: 'צלעות כביטויים', Comp: lazyType(() => import('./types/SideExprs.jsx')) },
+    { id: 'qd-2-1-e', label: 'מלבן לפי שני תנאים', Comp: lazyType(() => import('./types/TwoConditions.jsx')) },
     { id: 'qd-2-1-a', label: 'חדר בצורת ר׳', Comp: lazyType(() => import('./types/LRoom.jsx')) },
     { id: 'qd-2-1-f', label: 'שטח או היקף?', Comp: lazyType(() => import('./types/AreaOrPerimeter.jsx')) },
   ],
@@ -37,6 +38,7 @@ export const QD_MORE = {
   ],
   'מקבילית': [
     { id: 'qd-4-1-g', label: 'מהמשך הצלע', Comp: lazyType(() => import('./types/PastSide.jsx')) },
+    { id: 'qd-4-1-d', label: 'הקודקוד הרביעי', Comp: lazyType(() => import('./types/FourthCorner.jsx')) },
     { id: 'qd-4-3-a', label: 'צלע מתוך ההיקף', Comp: lazyType(() => import('./types/OtherSide.jsx')) },
     { id: 'qd-4-2-a', label: 'שני גבהים', Comp: lazyType(() => import('./types/TwoHeights.jsx')) },
     { id: 'qd-4-2-b', label: 'מצאו את הטעות', Comp: lazyType(() => import('./types/WrongHeight.jsx')) },
@@ -54,9 +56,11 @@ export const QD_MORE = {
     { id: 'qd-6-1-a', label: 'זווית הראש והזווית שמולה', Comp: lazyType(() => import('./types/KiteHead.jsx')) },
     { id: 'qd-6-1-h', label: 'דלתון משני משולשים', Comp: lazyType(() => import('./types/KiteTriangles.jsx')) },
     { id: 'qd-6-1-g', label: 'זוויות הדלתון כביטויים', Comp: lazyType(() => import('./types/KiteExprs.jsx')) },
+    { id: 'qd-6-1-e', label: 'משקפים חצי דלתון', Comp: lazyType(() => import('./types/MirrorKite.jsx')) },
     { id: 'qd-6-2-c', label: 'למי מתאימה הנוסחה?', Comp: lazyType(() => import('./types/WhichFit.jsx')) },
     { id: 'qd-6-2-a', label: 'עפיפון מנייר', Comp: lazyType(() => import('./types/PaperKite.jsx')) },
     { id: 'qd-6-4-c', label: 'פתרון עם טעות', Comp: lazyType(() => import('./types/WrongDiagonal.jsx')) },
+    { id: 'qd-6-2-e', label: 'דלתון בשטח מוזמן', Comp: lazyType(() => import('./types/OrderedKite.jsx')) },
     { id: 'qd-6-2-f', label: 'מי אני?', Comp: lazyType(() => import('./types/WhoAmI.jsx')) },
   ],
 };
