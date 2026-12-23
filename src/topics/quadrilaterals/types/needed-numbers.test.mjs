@@ -43,7 +43,7 @@ test('every set of numbers, in every question: right ones accepted, the others t
         short(v.msg); const t = v.msg, right = ok[0], more = s.filter((x) => !right.includes(x)).length;
         if (/מיותר/.test(t)) { assert.ok(right.every((x) => s.includes(x))); assert.equal(/אחד/.test(t), more === 1); }
         if (/פחות/.test(t)) assert.ok(s.length > 2);
-        if (/לא סימנתם אורך של צלע/.test(t)) assert.ok(!s.includes('side'));
+        if (/מה שסימנתם הוא לא צלע/.test(t)) assert.ok(!s.includes('side'));
         if (/הגובה הוא לא צלע/.test(t)) assert.ok(s.includes('h'));
         if (/מספר אחד לא מספיק/.test(t)) assert.equal(s.length, 1);
         if (/לא לאלכסון/.test(t)) assert.ok(s.includes('h') && (s.includes('AC') || s.includes('BD')) && s.length === 2);

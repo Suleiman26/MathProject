@@ -44,7 +44,7 @@ export function ask(q, c) {
       msg: (s) => {
         const extra = s.filter((x) => !right.includes(x)).length;
         if (has(s, ...right)) return extra === 1 ? 'אחד מהמספרים שסימנתם מיותר' : 'חלק מהמספרים שסימנתם מיותרים';
-        if (q === 'P') return 'היקף הוא סכום הצלעות. לא סימנתם אורך של צלע';
+        if (q === 'P') return 'היקף הוא סכום הצלעות, ומה שסימנתם הוא לא צלע';
         if (s.includes(off)) return `האלכסון [[${off}]] הוא לא צלע של המשולש [[${tri}]]`;
         if (s.includes('h')) return `הגובה הוא לא צלע של המשולש [[${tri}]]`;
         return s[0] === 'side' ? `רק שתיים מהצלעות של המשולש [[${tri}]] הן צלעות של המעוין` : `[[${d}]] היא רק צלע אחת של המשולש [[${tri}]]`;

@@ -85,8 +85,8 @@ export function makeCard(r, kind, key) {
   c.check3 = checkNums(c, 3, {
     answers: [S], names: [{ t: 'שטח', m: true }],
     msg: (i, v) => {
-      if (near(v, R1 - T1)) return 'המגרש בנוי משני החלקים יחד: מחברים, לא מחסרים';
       if (near(v, R1) || near(v, T1)) return 'זה השטח של חלק אחד בלבד';
+      if (near(v, R1 - T1)) return 'המגרש בנוי משני החלקים יחד: מחברים, לא מחסרים';
       if (near(v, b * h)) return 'זה השטח של מלבן שלם על כל הבסיס הארוך';
       if (near(v, S / 2)) return 'את החצי כבר לקחתם במשולש. עכשיו רק מחברים';
       return 'המגרש בנוי מהמלבן ומהמשולש יחד';
