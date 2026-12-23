@@ -1,6 +1,7 @@
 /* geoDrag (src/components/geo/GeoDrag.jsx). Prefix gk-gd-. The card, the message slot and the rounds: qt-geo-tap.css, qt-geo-kit.css. */
 @layer page {
-  .gk-gd { position: relative; }
+  /* no scroll anchoring: with the drawing half off screen, Chrome would scroll the page under the finger while its parts move */
+  .gk-gd { position: relative; overflow-anchor: none; }
   .gk-gd-over { --gk-w: clamp(288px, 100%, 400px); box-sizing: border-box; width: var(--gk-w); margin: 0 calc((100% - var(--gk-w)) / 2) 6px; font-weight: 600; line-height: 1.55; color: var(--ink); text-wrap: balance; }
   /* the message's own place (72px) holds two lines of a yellow note too: without its outer margin */
   .gk-figstep-stage:has(.gk-gd) ~ .gk-step .gk-figstep-slot > .gk-warn { margin: 0 !important; }

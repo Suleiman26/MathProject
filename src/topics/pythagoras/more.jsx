@@ -11,6 +11,7 @@ export const PY_MORE = {
   1: [
     { id: 'py-1-1-f', label: 'הסולם והחלון', Comp: lazyType(() => import('./types/LadderWindow.jsx')) },
     { id: 'py-1-1-b', label: 'האם המשולש ישר-\u2060זווית?', Comp: lazyType(() => import('./types/IsRight.jsx')) },
+    { id: 'py-1-1-d', label: 'מאזנים את הריבועים', Comp: lazyType(() => import('./types/BalanceSquares.jsx')) },
   ],
   2: [
     { id: 'py-2-1-c', label: 'קיצור דרך בפארק', Comp: lazyType(() => import('./types/ParkPath.jsx')) },

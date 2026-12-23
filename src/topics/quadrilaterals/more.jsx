@@ -16,6 +16,7 @@ export const QD_MORE = {
   'מהו מרובע': [
     { id: 'qd-0-1-g', label: 'מרובע משני משולשים', Comp: lazyType(() => import('./types/TwoTriangles.jsx')) },
     { id: 'qd-0-1-a', label: 'זוויות כביטויים', Comp: lazyType(() => import('./types/AngleExprs.jsx')) },
+    { id: 'qd-0-1-d', label: 'מרובע לפי הזמנה', Comp: lazyType(() => import('./types/QuadByOrder.jsx')) },
   ],
   'ריבוע': [
     { id: 'qd-1-3-g', label: 'מהיקף לשטח ובחזרה', Comp: lazyType(() => import('./types/PerimeterArea.jsx')) },

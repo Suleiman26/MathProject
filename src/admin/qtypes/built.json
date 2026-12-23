@@ -6535,6 +6535,33 @@
       "ref": "src/topics/triangles/types/BaseRuler.jsx, base-ruler.js, cev.js; src/components/line/"
     },
     {
+      "id": "py-1-1-d",
+      "date": "2026-12-23",
+      "tab": "פרק 1 — משולשים › תרגול נוסף › מאזנים את הריבועים",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%201%20%E2%80%94%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-1-1-d",
+      "type": "מאזנים את הריבועים",
+      "desc": "משולש על רשת נקודות עם ריבוע על כל צלע. גוררים את C עד ששני הריבועים שווים יחד לריבוע שעל AB, ואז בוחרים איזו זווית נוצרה ליד C.",
+      "answer": [
+        "drag-point",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/BalanceSquares.jsx, balance-squares.js"
+    },
+    {
+      "id": "qd-0-1-d",
+      "date": "2026-12-23",
+      "tab": "0. מהו מרובע › תרגול נוסף › מרובע לפי הזמנה",
+      "href": "/topics/quadrilaterals?ch=0.%20%D7%9E%D7%94%D7%95%20%D7%9E%D7%A8%D7%95%D7%91%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-0-1-d",
+      "type": "מרובע לפי הזמנה",
+      "desc": "גוררים שני קודקודים של מרובע וארבע הזוויות מתעדכנות. בונים מרובע לפי היעד, ואחר כך מרובע שאחת הזוויות שלו גדולה מ-180°.",
+      "answer": [
+        "drag-point"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/QuadByOrder.jsx, quad-by-order.js"
+    },
+    {
       "id": "tri-3-2-d",
       "date": "2026-12-23",
       "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › משלימים למלבן",
