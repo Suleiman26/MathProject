@@ -38,4 +38,5 @@ test('truth from the text; messages true and clean', () => {
   }
   textOk(TEXT.say0, TEXT.say1, TEXT.say2, TEXT.say3, TEXT.lesson);
 });
-test('cards', () => { cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); }); assert.equal(different(cards), LIST.length); console.log('cards', different(cards)); });
+test('cards', () => { cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); }); assert.equal(different(cards), LIST.length); assert.equal(LIST.length, 42);
+  for (const c of cards) for (const S of [c.S, c.S / 2]) assert.notEqual(S, 2 * (c.ac + c.bd), 'area = perimeter: a wrong method gives the right number'); console.log('cards', different(cards)); });

@@ -50,7 +50,8 @@ test('the truth from the drawing; messages true, clean and without the answer', 
 });
 test('cards and guesses', () => {
   cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); });
-  assert.equal(different(cards), LIST.length * 2); assert.ok(LIST.length * 2 > 40);
+  assert.equal(different(cards), LIST.length * 2); assert.equal(LIST.length, 28);
+  for (const c of cards) assert.notEqual(c.b * c.h, 2 * (c.b + c.h), 'area = perimeter: a wrong method gives the right number');
   const top = (f) => { const n = {}; for (const c of cards) n[f(c)] = (n[f(c)] || 0) + 1; return Math.max(...Object.values(n)) / cards.length; };
   console.log('cards', different(cards), 'blind: both sides', top((c) => `${c.b},${c.h}`).toFixed(2), 'area', top((c) => c.S).toFixed(2));
   assert.ok(top((c) => `${c.b},${c.h}`) < 0.2);

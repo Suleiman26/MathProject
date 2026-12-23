@@ -15,9 +15,10 @@ export const TEXT = {
   lesson: 'המשולש רק עבר צד, והשטח לא השתנה. לכן שטח מקבילית הוא בסיס כפול הגובה לאותו בסיס',
 };
 export const PAD = [30, 26];
-/** b = base, h = height, l = how far it leans (dots). Left out: a slanted side less than 8% from the base (it would look equal). */
+/** b = base, h = height, l = how far it leans (dots). Left out: a slanted side less than 8% from the base (it would look equal),
+    and base 6, height 3: there the area equals the perimeter of the rectangle, and a wrong method would give the right number. */
 export const LIST = [];
-for (let b = 5; b <= 8; b++) for (let h = 3; h <= 5; h++) for (let l = 1; l <= 3; l++) { const s = Math.hypot(l, h); if (h < b && Math.abs(s - b) / Math.max(s, b) >= 0.08) LIST.push({ b, h, l }); }
+for (let b = 5; b <= 8; b++) for (let h = 3; h <= 5; h++) for (let l = 1; l <= 3; l++) { const s = Math.hypot(l, h); if (h < b && b * h !== 2 * (b + h) && Math.abs(s - b) / Math.max(s, b) >= 0.08) LIST.push({ b, h, l }); }
 const LOW = LIST.filter((x) => x.h === 3), HIGH = LIST.filter((x) => x.h > 3);
 /** everything from the numbers: the parallelogram, the two parts after the cut, the place of the triangle, the rectangle */
 export function parts({ b, h, l }, lean) {

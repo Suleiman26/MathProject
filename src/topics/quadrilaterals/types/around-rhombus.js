@@ -18,9 +18,10 @@ export const TEXT = {
   lesson: 'ארבעת המשולשים מכסים בדיוק את המעוין. לכן שטח המעוין הוא חצי משטח המלבן: מכפלת האלכסונים חלקי [[2]]',
 };
 export const PAD = [28, 25];
-/** [AC (standing), BD (lying)]: 4-12, different, an even product; left out: a rhombus within 6° of a square, and a tall one over 1.5 : 1 */
+/** [AC (standing), BD (lying)]: 4-12, different, an even product; left out: a rhombus within 6° of a square, a tall one over 1.5 : 1,
+    and 6 with 12: there the area of the rhombus equals the perimeter of the rectangle */
 export const LIST = [];
-for (let ac = 4; ac <= 12; ac++) for (let bd = 4; bd <= 12; bd++) if (ac * bd % 2 === 0 && Math.max(ac, bd) / Math.min(ac, bd) > 1.111 && ac <= 1.5 * bd) LIST.push([ac, bd]);
+for (let ac = 4; ac <= 12; ac++) for (let bd = 4; bd <= 12; bd++) if (ac * bd % 2 === 0 && Math.max(ac, bd) / Math.min(ac, bd) > 1.111 && ac <= 1.5 * bd && ac * bd !== 4 * (ac + bd)) LIST.push([ac, bd]);
 const WIDE = LIST.filter(([ac, bd]) => ac < bd), TALL = LIST.filter(([ac, bd]) => ac > bd);
 const SIGNS = [[1, 1], [1, -1], [-1, -1], [-1, 1]];
 /** the corner triangle i (its right angle first), the quarter beside it, the opposite quarter; the middle of the rhombus is [0, 0] */

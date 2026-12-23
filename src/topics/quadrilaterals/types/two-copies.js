@@ -71,7 +71,7 @@ export function makeCard(r, kind, key) {
     },
   });
   c.intro = `זוויות המשולש: [[${t[0]}°]] ו-[[${t[1]}°]] ו-[[${t[2]}°]]`;     // with the keypad open the drawing is out of sight
-  c.done2 = `[[${parts[0]} + ${parts[1]} = ${big}]], והזוויות הנגדיות שוות`;
+  c.done2 = `הזווית [[${small}°]] נשארת לבד בקודקוד שלה. [[${parts[0]} + ${parts[1]} = ${big}]], והזוויות הנגדיות שוות`;
   c.line = sumLine([small, big, small, big]);
   return c;
 }
