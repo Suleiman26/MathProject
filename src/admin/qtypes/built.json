@@ -6353,6 +6353,63 @@
       ],
       "level": "medium",
       "ref": "src/topics/triangles/types/StepLadder.jsx, step-ladder.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-3-2-d",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › משלימים למלבן",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-2-d",
+      "type": "משלימים למלבן",
+      "desc": "מסובבים וגוררים עותק של משולש ישר זווית עד ששני המשולשים יוצרים מלבן, ואז סופרים משבצות במלבן ובמשולש.",
+      "answer": [
+        "drag-tiles",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/triangles/types/CompleteRect.jsx, complete-rect.js, b6-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-3-11-d",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה צלעות › תרגול נוסף › שישה סביב נקודה",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-11-d",
+      "type": "שישה סביב נקודה",
+      "desc": "שמים משולשים שווי צלעות סביב נקודה עד שלא נשאר רווח, מחשבים את הזווית, ואז בודקים כמה משולשים שווי שוקיים אחרים ממלאים את הסיבוב.",
+      "answer": [
+        "tap-build",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/SixAround.jsx, six-around.js, b6-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-3-8-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › מקפלים לאורך הגובה",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-8-e",
+      "type": "מקפלים לאורך הגובה",
+      "desc": "מקפלים משולש שווה שוקיים לאורך הגובה לבסיס, מסמנים את השוויונות שהקיפול מראה ומחשבים ערך אחד.",
+      "answer": [
+        "slider",
+        "multi-choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/FoldAltitude.jsx, fold-altitude.js, b6-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-2-1-d",
+      "date": "2026-12-23",
+      "tab": "2. סוגי משולשים › תרגול נוסף › טבלת תשעת הצירופים",
+      "href": "/topics/triangles?ch=2.%20%D7%A1%D7%95%D7%92%D7%99%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-2-1-d",
+      "type": "טבלת תשעת הצירופים",
+      "desc": "ממלאים טבלה של זוויות וצלעות במשולשים קטנים, מגלים אילו שני צירופים לא קיימים ומסבירים למה.",
+      "answer": [
+        "tap-sort",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/NineTypes.jsx, nine-types.js, b6-kit.jsx; src/components/geo/"
     }
   ]
 }
