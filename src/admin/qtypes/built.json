@@ -5763,6 +5763,72 @@
       ],
       "level": "medium",
       "ref": "src/topics/triangles/types/Sixty.jsx, sixty.js, a2-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-1-1-f",
+      "date": "2026-12-23",
+      "tab": "1. זוויות › תרגול נוסף › שלישיות שנסגרות למשולש",
+      "href": "/topics/triangles?ch=1.%20%D7%96%D7%95%D7%95%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-1-1-f",
+      "type": "שלישיות שנסגרות למשולש",
+      "desc": "מאריחים של זוויות בונים שלוש שלישיות שונות שסכומן 180°, ולפחות אחת מהן של משולש ישר זווית. כל שלישייה שנמצאה מצוירת כמשולש.",
+      "answer": [
+        "drag-tiles"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/CloseTriples.jsx, close-triples.js; src/components/geo/MiniFig.jsx"
+    },
+    {
+      "id": "tri-2-1-f",
+      "date": "2026-12-23",
+      "tab": "2. סוגי משולשים › תרגול נוסף › ציד משולשים",
+      "href": "/topics/triangles?ch=2.%20%D7%A1%D7%95%D7%92%D7%99%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-2-1-f",
+      "type": "ציד משולשים",
+      "desc": "רצועה מחולקת למשולשים. בכל סיבוב מחפשים משולש לפי שני השמות שלו (זווית וצלעות) ולוחצים עליו, או קובעים שאין כזה.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/TriangleHunt.jsx, triangle-hunt.js; src/components/geo/"
+    },
+    {
+      "id": "tri-3-3-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › שלשות בזוגות",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-3-e",
+      "type": "שלשות בזוגות",
+      "desc": "בכל כרטיס שני ניצבים. מתאימים לכל אחד את היתר שלו, גם כשאף יתר לא מתאים. בסוף רואים את הזמן ואת מספר הטעויות.",
+      "answer": [
+        "drag-match"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/TriplePairs.jsx, triple-pairs.js; src/components/sort/"
+    },
+    {
+      "id": "tri-3-6-f",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › איזו זווית נתונה?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-6-f",
+      "type": "איזו זווית נתונה?",
+      "desc": "במשולש שווה שוקיים ידועה זווית אחת, וכל כרטיס אומר איפה היא. ממיינים לפי שלוש הזוויות של המשולש, או קובעים שאי אפשר לדעת.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/WhichAngle.jsx, which-angle.js; src/components/sort/"
+    },
+    {
+      "id": "tri-3-10-f",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › איזה גובה חוצה?",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-10-f",
+      "type": "איזה גובה חוצה?",
+      "desc": "שישה משולשים שווי שוקיים, ובכל אחד גובה. מסמנים את אלה שבהם הגובה בטוח חוצה את הצלע, ואז מחשבים את הבסיס או חצי ממנו.",
+      "answer": [
+        "multi-choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/WhichAltitude.jsx, which-altitude.js; src/components/geo/"
     }
   ]
 }
