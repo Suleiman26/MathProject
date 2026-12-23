@@ -15,8 +15,11 @@ import { lazyType } from '@/components/geo/GeoHost';
 export const TRI_MORE = {
   '1. זוויות': [
     { id: 'tri-1-1-c', label: 'תמיד, לפעמים או אף פעם', Comp: lazyType(() => import('./types/Always.jsx')) },
+    { id: 'tri-1-1-f', label: 'שלישיות שנסגרות למשולש', Comp: lazyType(() => import('./types/CloseTriples.jsx')) },
   ],
-  '2. סוגי משולשים': [],
+  '2. סוגי משולשים': [
+    { id: 'tri-2-1-f', label: 'ציד משולשים', Comp: lazyType(() => import('./types/TriangleHunt.jsx')) },
+  ],
   '4. חפיפה': [],
   'ישר זווית': [
     { id: 'tri-3-1-a', label: 'איפה הזווית הישרה?', Comp: lazyType(() => import('./types/WhereRight.jsx')) },
@@ -25,6 +28,7 @@ export const TRI_MORE = {
     { id: 'tri-3-3-g', label: 'המשפט באותיות אחרות', Comp: lazyType(() => import('./types/OtherLetters.jsx')) },
     { id: 'tri-3-3-i', label: 'צלע, היקף ושטח', Comp: lazyType(() => import('./types/SidePerArea.jsx')) },
     { id: 'tri-3-1-f', label: 'בונים סביב קטע נתון', Comp: lazyType(() => import('./types/AroundSegment.jsx')) },
+    { id: 'tri-3-3-e', label: 'שלשות בזוגות', Comp: lazyType(() => import('./types/TriplePairs.jsx')) },
   ],
   'הגדרות ותכונות': [
     { id: 'tri-3-4-a', label: 'זיהוי מהזוויות', group: 'זיהוי', Comp: lazyType(() => import('./types/FromAngles.jsx')) },
@@ -37,12 +41,14 @@ export const TRI_MORE = {
     { id: 'tri-3-5-h', label: 'קודם מחשבים זווית', group: 'שוק חסר', Comp: lazyType(() => import('./types/AngleToSide.jsx')) },
     { id: 'tri-3-6-c', label: 'זווית הבסיס שנשכחה', group: 'זווית חסרה', Comp: lazyType(() => import('./types/ForgotBase.jsx')) },
     { id: 'tri-2-1-c', label: 'כל האפשרויות', group: 'זווית חסרה', Comp: lazyType(() => import('./types/AllValues.jsx')) },
+    { id: 'tri-3-6-f', label: 'איזו זווית נתונה?', group: 'זווית חסרה', Comp: lazyType(() => import('./types/WhichAngle.jsx')) },
   ],
   'הגובה לבסיס': [
     { id: 'tri-3-9-a', label: 'ממלאים את כל הציור', Comp: lazyType(() => import('./types/FillFigure.jsx')) },
     { id: 'tri-3-7-d', label: 'לחצו על הקטע הנכון', Comp: lazyType(() => import('./types/ThreeSegments.jsx')) },
     { id: 'tri-3-7-e', label: 'נקודה אחת, שלושה תפקידים', Comp: lazyType(() => import('./types/OnePoint.jsx')) },
     { id: 'tri-3-7-f', label: 'הגובה שבחוץ', Comp: lazyType(() => import('./types/HeightOutside.jsx')) },
+    { id: 'tri-3-10-f', label: 'איזה גובה חוצה?', Comp: lazyType(() => import('./types/WhichAltitude.jsx')) },
   ],
   'שווה צלעות': [],
 };
