@@ -155,11 +155,12 @@ export function makeCard(r, kind, key) {
     const need = pick(r, ['turn', 'flip']), pair = draw(() => stage(r, two(r, 'turn', 92), STEP * ri(r, need === 'flip' ? 0 : 1, 7), need === 'flip', ['K', 'L', 'M'], H2, false));
     const mine = around(pair.P, 'ABC', H2, pair.letters, edges(pair.T)), way = (Q) => (clockwise(Q) ? 'עם כיוון השעון' : 'נגד כיוון השעון');
     const why = need === 'turn' ? `גם הקודקודים [[ABC]] וגם [[KLM]] מסודרים ${way(pair.P)}, ולכן מספיק לסובב` : `הקודקודים [[ABC]] מסודרים ${way(pair.P)}, אבל [[KLM]] ${way(pair.T)}. לכן צריך גם להפוך`;
-    last = { P: pair.P, T: pair.T, letters: [...pair.letters, ...mine], step: { label: TEXT.label3, ask: 'גם כאן [[△ABC ≅ △KLM]] לפי הסדר. איך מניחים את [[ABC]] על [[KLM]]?', right: need, opts: [{ key: 'turn', text: 'מספיק לסובב' }, { key: 'flip', text: 'צריך גם להפוך' }], why, wrong: why } };
+    last = { P: pair.P, T: pair.T, letters: [...pair.letters, ...mine], step: { label: TEXT.label3, ask: 'גם כאן [[△ABC ≅ △KLM]] לפי הסדר. איך מניחים את [[ABC]] על [[KLM]]?', right: need, opts: [{ key: 'turn', text: 'מספיק לסובב' }, { key: 'flip', text: 'צריך גם להפוך' }], why, wrong: 'עברו באצבע לפי הסדר על הקודקודים [[ABC]] ואחר כך על [[KLM]] ובדקו: בשני המשולשים זה אותו כיוון סיבוב?' } };
   } else {
     const why = { long: '[[F]] נמצאת על [[AC]], לפני [[C]]', short: '[[C]] נמצאת על [[DF]], לפני [[F]]', wide: 'הצלע [[DF]] נמצאת בתוך [[∢A]], ולכן [[∢A]] גדולה יותר', narrow: 'הצלע [[AC]] נמצאת בתוך [[∢D]], ולכן [[∢A]] קטנה יותר' }[kind];
     const about = (k) => (k === 'long' || k === 'short'), other = about(kind) ? '[[AC]] ו-[[DF]] יוצאות מ-[[A]] באותו כיוון, ולכן הזוויות שוות' : '[[C]] ו-[[F]] באותו מרחק מ-[[A]], ולכן הצלעות שוות';
-    last = { step: { label: TEXT.label2b, ask: TEXT.ask2b, right: kind, opts: DIFF_OPTS, why, wrong: (k) => (about(k) === about(kind) ? why : other) } };
+    const seen = { wide: 'הצלע [[DF]] נמצאת בתוך [[∢A]]', narrow: 'הצלע [[AC]] נמצאת בתוך [[∢D]]' }[kind] || why;      // a wrong answer hears what to look at, not the conclusion
+    last = { step: { label: TEXT.label2b, ask: TEXT.ask2b, right: kind, opts: DIFF_OPTS, why, wrong: (k) => (about(k) === about(kind) ? seen : other) } };
   }
   return {
     key, kind, fit, P, T, names, letters: main.letters, over: main.over, lay, turn: main.turn, flip: main.flip, check, order, last, lesson: fit ? TEXT.yes : TEXT.no,

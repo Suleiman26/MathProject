@@ -71,6 +71,8 @@ test('the last step', () => {
       if (c.kind === 'wide' || c.kind === 'narrow') near(dist(A, C), dist(A, F));
     }
     [step.ask, step.why, ...step.opts.map((o) => o.text), ...step.opts.filter((o) => o.key !== step.right).map((o) => (typeof step.wrong === 'function' ? step.wrong(o.key) : step.wrong))].forEach((x) => lint(x));
+    // the message of a wrong answer does not state the right one
+    step.opts.filter((o) => o.key !== step.right).forEach((o) => { const m = typeof step.wrong === 'function' ? step.wrong(o.key) : step.wrong; assert.ok(!/מספיק לסובב|צריך גם להפוך|גדולה יותר|קטנה יותר/.test(m) && !m.includes(step.opts.find((x) => x.key === step.right).text), m); });
     lint(c.lesson); lint(c.order.solved);
     for (const v of ['DEF', 'DFE', 'EDF', 'EFD', 'FDE', 'FED']) { const q = c.order.check(v); if (v === c.order.right) assert.ok(q.ok); else { lint(q.msg); const [x, y] = maths(q.msg); assert.notEqual(c.order.right['ABC'.indexOf(x)], y); } }
     assert.ok(c.order.check('DE').empty);

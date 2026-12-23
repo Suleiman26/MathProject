@@ -74,6 +74,7 @@ test('texts', () => {
     const bad = c.last.opts.filter((o) => o.key !== c.last.right); assert.equal(bad.length, 2);
     const say = bad.map((o) => c.last.wrong(o.key)); say.forEach((x) => lint(x)); assert.notEqual(say[0], say[1]);
   }
+  assert.ok(!/ה(ארוכה|קצרה)/.test(JSON.stringify(cards.map((c) => [c.lesson, c.last.why, c.last.opts]))), 'the rule in the words of the lesson: the greater / the smaller side');
   Object.entries(TEXT).filter(([k, x]) => k !== 'slider' && typeof x === 'string').map(([, x]) => x).forEach((x) => lint(x));
 });
 test('the last step: true for its numbers', () => {
@@ -86,7 +87,7 @@ test('the last step: true for its numbers', () => {
       assert.ok(all[0] < g.BC && all[1] < g.AB && all[2] > g.AB, 'decided by what is on the screen');
       // not a near miss: clearly longer than the height
       assert.ok(all[1] >= 1.08 * g.AB * Math.sin(g.A * RAD));
-    } else { assert.equal(c.last.right, c.closed.length === 2 ? 'no' : 'ssa'); assert.ok(c.last.why.includes(g.BC > g.AB ? 'הארוכה' : 'הקצרה')); }
+    } else { assert.equal(c.last.right, c.closed.length === 2 ? 'no' : 'ssa'); assert.ok(c.last.why.includes(g.BC > g.AB ? 'הגדולה' : 'הקטנה')); }
   }
 });
 test('the deck: variety, the start, and what a blind tap gets', () => {
@@ -96,6 +97,9 @@ test('the deck: variety, the start, and what a blind tap gets', () => {
   about(share(three, (c) => c.kind === 'one'), 0.5); about(share(three, (c) => c.last.right === 'no'), 0.5); about(share(none, (c) => c.last.asked === 'one'), 0.5, 0.05);
   for (const c of cards) { assert.ok(c.online.every((x) => Math.abs(x - c.start) >= 3)); assert.ok(c.start > 0 && c.start < c.n - 1); assert.ok(c.check({ v: c.start, moved: true }, []).msg); }
   about(share(three, (c) => c.start < c.closed[0]), 0.5, 0.05);
+  // no triangle closes at an end of the slider; the same two sides close or not, by the angle
+  for (const c of three) assert.ok(c.online.every((i) => i >= 1 && i <= c.n - 2), c.sig);
+  assert.ok(SETS.none.filter(([c, a]) => SETS.two.some((x) => x[0] === c && x[1] === a)).length >= 2);
   const place = three.reduce((s, c) => s + c.closed.length / c.n, 0) / three.length; console.log('a blind place closes a triangle', place.toFixed(3)); assert.ok(place < 0.07);
   // no fixed place of the slider is right often
   const hits = {}; three.forEach((c) => c.closed.forEach((i) => { hits[i] = (hits[i] || 0) + 1; })); const top = Math.max(...Object.values(hits)) / three.length; console.log('the best fixed place', top.toFixed(3)); assert.ok(top < 0.2);

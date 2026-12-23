@@ -18,16 +18,16 @@ export const TEXT = {
   none1: 'לא נסגר משולש', none2: 'אין עוד משולש', ask2: 'יש עוד מקום שבו נסגר משולש?', move: 'הזיזו קודם את המחוון', again: 'את המשולש הזה כבר מצאתם',
   ask3: 'שני תלמידים בנו משולש עם שלושת הנתונים. המשולשים שלהם בטוח חופפים?',
   lesson: {
-    two: 'זווית מול הצלע הקצרה מבין השתיים לא מספיקה לחפיפה',
-    one: 'זווית מול הצלע הארוכה מבין השתיים מספיקה לחפיפה: צ.צ.ז',
+    two: 'זווית מול הצלע הקטנה מבין השתיים לא מספיקה לחפיפה',
+    one: 'זווית מול הצלע הגדולה מבין השתיים מספיקה לחפיפה: צ.צ.ז',
     none: 'צלע קצרה מדי לא סוגרת משולש, וצלע ארוכה מ-[[AB]] סוגרת משולש אחד בלבד',
   },
 };
-/** [AB, BC, ∢A] (no 50° with two triangles: the number of ∢A has no room in the narrow one); none: also three other lengths of BC: shorter still, one that closes two triangles, one that closes one */
+/** [AB, BC, ∢A] (no 50° with two triangles: the number of ∢A has no room in the narrow one); 10-6 and 9-6 close twice at 30° and never at 50°, so the angle decides too; none: also three other lengths of BC: shorter still, one that closes two triangles, one that closes one */
 export const SETS = {
   two: [[8, 5, 30], [10, 6, 30], [12, 7, 30], [9, 6, 30], [6, 4, 35], [9, 6, 35], [10, 7, 35], [7, 5, 40], [8, 6, 40], [10, 7, 40], [12, 9, 40], [9, 7, 45], [10, 8, 45], [7, 5, 35], [11, 7, 35], [11, 8, 40]],
   one: [[6, 8, 40], [5, 7, 40], [6, 9, 40], [8, 10, 40], [5, 7, 50], [6, 8, 50], [7, 9, 50], [5, 7, 45], [6, 8, 35], [8, 10, 50], [7, 10, 40], [5, 8, 50]],
-  none: [[8, 3, 30, [2, 6, 10]], [10, 4, 30, [3, 7, 12]], [12, 5, 30, [4, 8, 14]], [10, 5, 40, [3, 8, 12]], [8, 4, 40, [3, 6, 11]], [12, 6, 40, [5, 9, 15]], [10, 5, 45, [4, 8, 13]], [9, 5, 50, [3, 8, 11]]],
+  none: [[8, 3, 30, [2, 6, 10]], [10, 4, 30, [3, 7, 12]], [12, 5, 30, [4, 8, 14]], [10, 5, 40, [3, 8, 12]], [8, 4, 40, [3, 6, 11]], [12, 6, 40, [5, 9, 15]], [10, 5, 45, [4, 8, 13]], [9, 5, 50, [3, 8, 11]], [10, 6, 50, [4, 9, 13]], [9, 6, 50, [4, 8, 12]]],
 };
 
 /** where the arm can stand and how it is drawn, from the three numbers alone */
@@ -42,11 +42,14 @@ function measure([c, a, A]) {
   const frame = [{ a: P, b: end, k: 'helper' }, { a: P, b: [Math.max(6, Math.min(P[0] - 26, px(left, 0)[0] - 8)), base], k: 'ext' }, { a: P, b: B, k: 'main' }];
   const marks = [arc(P, B, end)], corner = [text(P[0] + (long ? 1 : -3), base + 14, 'A', 'letter'), text(B[0], B[1] - 13, 'B', 'letter'), wedgeText(P, B, end, `${A}°`)];
   /* the number of AB: outside the angle, as near to A as keeps it clear of the turning arm. An arm longer than AB sweeps both sides: there it stands on the side the arm is not on */
+  /* no triangle closes: at the end the whole way of C is drawn, and the number moves towards A until that way does not touch it */
+  const swept = (b) => { const d = [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]].map(([x, y]) => Math.hypot(x - B[0], y - B[1])); return hit === null && Math.min(...d) < R + 3 && Math.max(...d) > R - 3; };
   const wedge = boxOf(corner[2]), ab = (side) => {
     const f0 = long ? (side < 0 ? 0.5 : 0.68) : Math.min(0.5, Math.max(0.3, 0.92 - a / c)), n = [sin(A) * side, cos(A) * side];
-    for (let f = f0; f < 0.9; f += 0.02) for (let d = 9; d < 24; d += 0.5) {
+    for (const f of [...Array.from({ length: hit === null ? 8 : 1 }, (_, i) => f0 - 0.02 * i), ...Array.from({ length: 30 }, (_, i) => f0 + 0.02 * (i + 1))].filter((x) => x < 0.9)) for (let d = 9; d < 24; d += 0.5) {
       const q = text(P[0] + (B[0] - P[0]) * f + n[0] * d, P[1] + (B[1] - P[1]) * f + n[1] * d, c), b = boxOf(q);
       if (segBoxDist(P, B, b) < 3.4) continue;
+      if (swept(b)) break;
       if (b[0] - 3 >= wedge[2] || wedge[0] - 3 >= b[2] || b[1] - 2 >= wedge[3] || wedge[1] - 2 >= b[3]) return q;
       break;
     }
@@ -103,8 +106,8 @@ function measure([c, a, A]) {
 const PLAN = ['two', 'two', 'one', 'one', 'none'];
 export function makeCard(r, kind, key) {
   const set = pick(r, SETS[kind]), g = geometry(set), { c, a, A } = g;
-  /* a few places less at both ends, so a triangle does not close at the same number of the slider again and again */
-  const cut = ri(r, 0, 3), spots = g.spots.slice(cut, g.spots.length - ri(r, 0, 3)), n = spots.length;
+  /* a few places less at both ends, so a triangle does not close at the same number of the slider again and again; never so many that it closes at the end itself */
+  const cut = ri(r, 0, Math.min(3, g.spots.indexOf(g.line[0] ?? g.spots[4]) - 1)), spots = g.spots.slice(cut, g.spots.length - ri(r, 0, 3)), n = spots.length;
   const closed = g.onRay.map((t) => spots.indexOf(t)), online = g.line.map((t) => spots.indexOf(t));
   /* the start: away from every place on the line, as often on each side of the first closing place */
   const free = spots.map((_, i) => i).filter((i) => i > 0 && i < n - 1 && online.every((x) => Math.abs(x - i) >= 3));
@@ -132,7 +135,7 @@ export function makeCard(r, kind, key) {
     if (found.includes(x.v)) return { empty: true, note: TEXT.again };
     return left.includes(x.v) ? { ok: true } : { msg: say(x.v) };
   };
-  const short = a < c, faces = `[[∢A]] נמצאת מול [[BC]], הצלע ${short ? 'הקצרה' : 'הארוכה'} מבין השתיים`, count = kind === 'two' ? 'לכן נסגרו שני משולשים שונים' : 'לכן נסגר רק משולש אחד';
+  const short = a < c, faces = `[[∢A]] נמצאת מול [[BC]], הצלע ${short ? 'הקטנה' : 'הגדולה'} מבין השתיים`, count = kind === 'two' ? 'לכן נסגרו שני משולשים שונים' : 'לכן נסגר רק משולש אחד';
   let last;
   if (kind === 'none') {
     const [less, both, long] = set[3], ask = pick(r, ['one', 'both']);
@@ -145,7 +148,7 @@ export function makeCard(r, kind, key) {
   } else {
     last = {
       label: TEXT.label3, ask: TEXT.ask3, wide: true, right: kind === 'two' ? 'no' : 'ssa',
-      opts: [{ key: 'ssa', text: 'כן, לפי צ.צ.ז' }, { key: 'sas', text: 'כן, לפי צ.ז.צ' }, { key: 'no', text: 'לא, הזווית מול הצלע הקצרה' }],
+      opts: [{ key: 'ssa', text: 'כן, לפי צ.צ.ז' }, { key: 'sas', text: 'כן, לפי צ.ז.צ' }, { key: 'no', text: 'לא, הזווית מול הצלע הקטנה' }],
       why: `${faces}. ${count}`, wrong: (k) => (k === 'sas' ? '[[∢A]] לא כלואה בין [[AB]] ל-[[BC]]' : faces),
     };
   }
