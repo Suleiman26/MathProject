@@ -5608,6 +5608,89 @@
       ],
       "level": "medium",
       "ref": "src/topics/quadrilaterals/types/WhichFit.jsx, which-fit.js"
+    },
+    {
+      "id": "tri-3-1-d",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › קטע אחד, שני תפקידים",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-1-d",
+      "type": "קטע אחד, שני תפקידים",
+      "desc": "הגובה ליתר מחלק משולש ישר זווית לשניים. לוחצים על היתר של המשולש הצבוע, ואז על היתר של משולש אחר, ובוחרים מה התפקיד של קטע אחד בשני משולשים.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/TwoRoles.jsx, two-roles.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-3-5-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגדרות ותכונות › תרגול נוסף › לחצו על הצלע השווה",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%93%D7%A8%D7%95%D7%AA%20%D7%95%D7%AA%D7%9B%D7%95%D7%A0%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-5-e",
+      "type": "לחצו על הצלע השווה",
+      "desc": "משולש מסובב עם צלע מודגשת. לוחצים על הצלע ששווה לה, או על \"אף צלע אחרת\": פעם לפי זוויות מסומנות ופעם לפי מספרים.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/EqualSide.jsx, equal-side.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-3-2-f",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › בסיס והגובה שלו",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-2-f",
+      "type": "בסיס והגובה שלו",
+      "desc": "משולש ישר זווית מסובב עם הגובה ליתר. לוחצים על בסיס והגובה שלו, מוצאים זוג נוסף, ומחשבים את השטח.",
+      "answer": [
+        "tap-figure",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/BaseHeight.jsx, base-height-pair.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-1-1-e",
+      "date": "2026-12-23",
+      "tab": "1. זוויות › תרגול נוסף › ההוכחה בשלוש לחיצות",
+      "href": "/topics/triangles?ch=1.%20%D7%96%D7%95%D7%95%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-1-1-e",
+      "type": "ההוכחה בשלוש לחיצות",
+      "desc": "ישר מקביל לצלע עובר דרך הקודקוד. לוחצים על שתי הזוויות ששוות לזוויות המשולש, ובוחרים למה הסכום הוא 180°.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/ProofTaps.jsx, proof-taps.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-3-11-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה צלעות › תרגול נוסף › זוויות בתוך ריצוף",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-11-e",
+      "type": "זוויות בתוך ריצוף",
+      "desc": "ריצוף של משולשים שווי צלעות. לוחצים על שתי צלעות שיש ביניהן זווית בגודל מבוקש, ואז כותבים את הגודל של זווית מסומנת.",
+      "answer": [
+        "tap-figure",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/TilingAngles.jsx, tiling-angles.js; src/components/geo/GeoTap.jsx"
+    },
+    {
+      "id": "tri-4-1-f",
+      "date": "2026-12-23",
+      "tab": "4. חפיפה › תרגול נוסף › הנתון שמקבלים בחינם",
+      "href": "/topics/triangles?ch=4.%20%D7%97%D7%A4%D7%99%D7%A4%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-4-1-f",
+      "type": "הנתון שמקבלים בחינם",
+      "desc": "נתונים שני שוויונות בין שני משולשים. לוחצים בציור על השוויון השלישי שלא כתוב בנתון, ואז בוחרים את משפט החפיפה.",
+      "answer": [
+        "tap-figure",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/FreePart.jsx, free-part.js; src/components/geo/GeoTap.jsx"
     }
   ]
 }
