@@ -21,6 +21,7 @@ export const QD_MORE = {
     { id: 'qd-1-3-g', label: 'מהיקף לשטח ובחזרה', Comp: lazyType(() => import('./types/PerimeterArea.jsx')) },
     { id: 'qd-1-2-b', label: 'ריבועים בשורה', Comp: lazyType(() => import('./types/SquaresRow.jsx')) },
     { id: 'qd-1-1-b', label: 'ריצוף חדר', Comp: lazyType(() => import('./types/RoomTiles.jsx')) },
+    { id: 'qd-1-1-e', label: 'ריבוע מאריחים', Comp: lazyType(() => import('./types/TileSquare.jsx')) },
   ],
   'מלבן': [
     { id: 'qd-2-2-b', label: 'אותו שטח, היקף אחר', Comp: lazyType(() => import('./types/SameArea.jsx')) },
@@ -34,12 +35,15 @@ export const QD_MORE = {
     { id: 'qd-3-4-g', label: 'מהשטח לאלכסון', Comp: lazyType(() => import('./types/AreaToDiagonal.jsx')) },
     { id: 'qd-3-2-b', label: 'חלון בצורת מעוין', Comp: lazyType(() => import('./types/RhombWindow.jsx')) },
     { id: 'qd-3-1-e', label: 'מעוין או לא?', Comp: lazyType(() => import('./types/RhombusOrNot.jsx')) },
+    { id: 'qd-3-2-d', label: 'המלבן שסביב המעוין', Comp: lazyType(() => import('./types/AroundRhombus.jsx')) },
   ],
   'מקבילית': [
     { id: 'qd-4-1-g', label: 'מהמשך הצלע', Comp: lazyType(() => import('./types/PastSide.jsx')) },
     { id: 'qd-4-3-a', label: 'צלע מתוך ההיקף', Comp: lazyType(() => import('./types/OtherSide.jsx')) },
     { id: 'qd-4-2-a', label: 'שני גבהים', Comp: lazyType(() => import('./types/TwoHeights.jsx')) },
     { id: 'qd-4-2-b', label: 'מצאו את הטעות', Comp: lazyType(() => import('./types/WrongHeight.jsx')) },
+    { id: 'qd-4-1-f', label: 'מקבילית משני משולשים', Comp: lazyType(() => import('./types/TwoCopies.jsx')) },
+    { id: 'qd-4-2-d', label: 'חותכים ומעבירים', Comp: lazyType(() => import('./types/CutAndMove.jsx')) },
   ],
   'טרפז': [
     { id: 'qd-5-1-a', label: 'רק שתי זוויות', Comp: lazyType(() => import('./types/TwoAngles.jsx')) },
