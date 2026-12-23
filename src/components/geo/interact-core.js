@@ -310,6 +310,23 @@ export function binsMove(place, card, bin, bins = []) {
   }
   return out;
 }
+/** Bins `auto`: what a tap on a card does. hand = the card in the hand (null: none), byHand = the student took it themselves.
+    A full hand: a placed card is a part of its box, so the held card goes in there. An empty hand takes the card.
+    → { put: box } | { down: true } (the taken card, tapped again) | { take: card } */
+export function binsTap(place, card, hand = null, byHand = false) {
+  if (hand !== null && hand === card) return byHand ? { down: true } : { take: card };
+  const box = place[card] ?? null;
+  return hand !== null && box !== null ? { put: box } : { take: card };
+}
+/** Bins `auto`: the way back. trail = [{ card, before, after }], the moves into a box while cards still wait in the tray;
+    it is dropped once the tray is empty (then a tap takes any card) and when a card goes back to the tray. */
+export function binsTrail(trail, before, after, card) {
+  if ((before[card] ?? null) === (after[card] ?? null)) return trail;
+  if ((after[card] ?? null) === null || Object.values(after).every((b) => (b ?? null) !== null)) return [];
+  return [...(binsBack(trail, before) ? trail : []), { card, before, after }];
+}
+/** the move that can be taken back now: the last one, as long as nothing else changed the places since */
+export const binsBack = (trail, place) => { const t = trail[trail.length - 1]; return t && t.after === place ? t : null; };
 /** answer: { card: bin }. → { ok, done (all placed), per: { card: 'ok' | 'bad' | 'empty' } } */
 export function binsCheck(place, answer) {
   const per = {};
