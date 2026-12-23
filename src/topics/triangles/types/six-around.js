@@ -68,7 +68,7 @@ export function makeCard(r, pair, key) {
     ask3: `${first ? 'ועכשיו: כמה' : 'כמה'} משולשים שווי שוקיים זהים, עם זווית ראש של [[${apex}°]] ליד הנקודה, ממלאים את כל הסיבוב?`,
     rows3: [{ name: 'משולשים', unit: '' }], check3: (vals) => checkBoxes([n], vals, (i, v) => checkFit(apex, v), ['מספר']), solved3: `מספר המשולשים: [[360° : ${apex}° = ${n}]]`,
     ask4: `[[${m}]] משולשים שווי שוקיים זהים ממלאים את כל הסיבוב, וזווית הראש של כל אחד נמצאת ליד הנקודה. מה גודל זווית הראש?`,
-    rows4: [{ name: 'זווית הראש', unit: 'מעלות' }], check4: (vals) => checkBoxes([back], vals, (i, v) => checkBack(m, v), ['זווית']), solved4: `זווית הראש היא [[360° : ${m} = ${back}°]]`,
+    rows4: [{ name: 'הזווית', unit: 'מעלות' }], check4: (vals) => checkBoxes([back], vals, (i, v) => checkBack(m, v), ['זווית']), solved4: `זווית הראש היא [[360° : ${m} = ${back}°]]`,
   };
 }
 /** the nine angles by turns, each with every one of the other eight before a pair comes again; never the same one twice in a row, also where one round of nine meets the next */
