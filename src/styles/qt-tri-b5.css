@@ -29,6 +29,8 @@
   html[data-page="triangles"] #root .tb5-read em { font-style: normal; } html[data-page="triangles"] #root .tb5-read i { font-style: normal; color: var(--ink-3); }
   html[data-page="triangles"] #root .tb5-read b { min-width: 3.7ch; text-align: left; font-weight: 800; color: var(--a-800); }
 
+  html[data-page="triangles"] #root .tb5-edge .gk-sl-val { box-sizing: border-box; min-width: 3.5rem; font-size: 1.15rem; white-space: nowrap; }     /* 110° in its frame */
+
   /* tri-3-3-d: the possible range, the exact length */
   html[data-page="triangles"] #root .tb5-range { stroke: var(--a-500); stroke-width: 9; stroke-opacity: .38; }
   html[data-page="triangles"] #root .tb5-exact circle { fill: var(--ok-600); stroke: #fff; stroke-width: 1.6; }

@@ -23,6 +23,7 @@ export const TRI_MORE = {
   '2. סוגי משולשים': [
     { id: 'tri-2-1-f', label: 'ציד משולשים', Comp: lazyType(() => import('./types/TriangleHunt.jsx')) },
     { id: 'tri-2-1-h', label: 'צלעות עם נעלם', Comp: lazyType(() => import('./types/SidesKind.jsx')) },
+    { id: 'tri-2-1-d', label: 'טבלת תשעת הצירופים', Comp: lazyType(() => import('./types/NineTypes.jsx')) },
     { id: 'tri-2-1-g', label: 'שלושה משולשים בשרטוט', Comp: lazyType(() => import('./types/ThreeInOne.jsx')) },
     { id: 'tri-2-1-e', label: 'הגבול בין הסוגים', Comp: lazyType(() => import('./types/KindEdge.jsx')) },
   ],
@@ -42,6 +43,7 @@ export const TRI_MORE = {
     { id: 'tri-3-1-c', group: 'ניצב או יתר?', label: 'מי היתר בסיפור?', Comp: lazyType(() => import('./types/WhoIsHyp.jsx')) },
     { id: 'tri-3-2-a', group: 'שטח המשולש', label: 'הגובה ליתר', Comp: lazyType(() => import('./types/HypHeight.jsx')) },
     { id: 'tri-3-2-f', group: 'שטח המשולש', label: 'בסיס והגובה שלו', Comp: lazyType(() => import('./types/BaseHeight.jsx')) },
+    { id: 'tri-3-2-d', group: 'שטח המשולש', label: 'משלימים למלבן', Comp: lazyType(() => import('./types/CompleteRect.jsx')) },
     { id: 'tri-3-2-c', group: 'שטח המשולש', label: 'כמה שקיות דשן?', Comp: lazyType(() => import('./types/GardenBags.jsx')) },
     { id: 'tri-3-2-e', group: 'שטח המשולש', label: 'שלושה באותו שטח', Comp: lazyType(() => import('./types/ThreeAreas.jsx')) },
     { id: 'tri-3-3-g', group: 'משפט פיתגורס', label: 'המשפט באותיות אחרות', Comp: lazyType(() => import('./types/OtherLetters.jsx')) },
@@ -74,6 +76,7 @@ export const TRI_MORE = {
     { id: 'tri-3-9-a', group: 'זוויות עם הגובה', label: 'ממלאים את כל הציור', Comp: lazyType(() => import('./types/FillFigure.jsx')) },
     { id: 'tri-3-9-c', group: 'זוויות עם הגובה', label: 'חוצה זווית שאינו גובה', Comp: lazyType(() => import('./types/BisectorAltitude.jsx')) },
     { id: 'tri-3-8-g', group: 'זוויות עם הגובה', label: 'סכום של 90', Comp: lazyType(() => import('./types/SumNinety.jsx')) },
+    { id: 'tri-3-8-e', group: 'זוויות עם הגובה', label: 'מקפלים לאורך הגובה', Comp: lazyType(() => import('./types/FoldAltitude.jsx')) },
     { id: 'tri-3-8-f', group: 'זוויות עם הגובה', label: 'סולם כפול', Comp: lazyType(() => import('./types/StepLadder.jsx')) },
     { id: 'tri-3-10-f', group: 'אורך הבסיס', label: 'איזה גובה חוצה?', Comp: lazyType(() => import('./types/WhichAltitude.jsx')) },
     { id: 'tri-3-10-g', group: 'אורך הבסיס', label: 'היקף מחצי בסיס', Comp: lazyType(() => import('./types/HalfBase.jsx')) },
@@ -86,5 +89,6 @@ export const TRI_MORE = {
     { id: 'tri-3-11-g', label: 'שתי צלעות שוות וזווית אחת', Comp: lazyType(() => import('./types/Sixty.jsx')) },
     { id: 'tri-3-11-e', label: 'זוויות בתוך ריצוף', Comp: lazyType(() => import('./types/TilingAngles.jsx')) },
     { id: 'tri-3-11-c', label: 'משולשים צמודים', Comp: lazyType(() => import('./types/Joined.jsx')) },
+    { id: 'tri-3-11-d', label: 'שישה סביב נקודה', Comp: lazyType(() => import('./types/SixAround.jsx')) },
   ],
 };
