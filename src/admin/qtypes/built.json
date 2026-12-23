@@ -5688,6 +5688,87 @@
       ],
       "level": "medium",
       "ref": "src/topics/triangles/types/TwoHalves.jsx, two-halves.js, cev.js"
+    },
+    {
+      "id": "qd-2-1-f",
+      "date": "2026-12-23",
+      "tab": "2. מלבן › תרגול נוסף › שטח או היקף?",
+      "href": "/topics/quadrilaterals?ch=2.%20%D7%9E%D7%9C%D7%91%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-2-1-f",
+      "type": "שטח או היקף?",
+      "desc": "ממיינים שישה כרטיסים קצרים לפי מה שצריך לחשב, שטח או היקף, ואז מחשבים את שניהם במספרים לדבר אחד (למשל גדר ודשא לאותה גינה).",
+      "answer": [
+        "drag-sort",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadrilaterals/types/AreaOrPerimeter.jsx, area-or-perimeter.js"
+    },
+    {
+      "id": "qd-3-1-e",
+      "date": "2026-12-23",
+      "tab": "3. מעוין › תרגול נוסף › מעוין או לא?",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-1-e",
+      "type": "מעוין או לא?",
+      "desc": "בכל כרטיס ארבע זוויות של מרובע לפי הסדר. ממיינים: יכול להיות מעוין או לא יכול.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/RhombusOrNot.jsx, rhombus-or-not.js"
+    },
+    {
+      "id": "qd-4-2-b",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › מצאו את הטעות",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-2-b",
+      "type": "מצאו את הטעות",
+      "desc": "פתרון של תלמיד לשטח מקבילית, ובשורה אחת בדיוק יש טעות. מוצאים אותה וכותבים את השטח הנכון.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WrongHeight.jsx, wrong-height.js"
+    },
+    {
+      "id": "qd-5-1-f",
+      "date": "2026-12-23",
+      "tab": "5. טרפז › תרגול נוסף › איזה טרפז זה?",
+      "href": "/topics/quadrilaterals?ch=5.%20%D7%98%D7%A8%D7%A4%D7%96&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-5-1-f",
+      "type": "איזה טרפז זה?",
+      "desc": "בכל כרטיס ארבע זוויות. ממיינים: טרפז כללי, שווה-שוקיים, ישר-זווית או לא טרפז.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WhichTrapezoid.jsx, which-trapezoid.js"
+    },
+    {
+      "id": "qd-6-4-c",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › פתרון עם טעות",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-4-c",
+      "type": "פתרון עם טעות",
+      "desc": "תלמיד חישב אלכסון של דלתון מהשטח בארבע שורות, ובאחת מהן יש טעות. מוצאים אותה וכותבים את האלכסון הנכון.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WrongDiagonal.jsx, wrong-diagonal.js"
+    },
+    {
+      "id": "qd-6-2-f",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › מי אני?",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-2-f",
+      "type": "מי אני?",
+      "desc": "ציורים קטנים עם סימונים בלבד (צלעות שוות, צלעות מקבילות, זוויות ישרות). ממיינים כל מרובע לשם המדויק ביותר, בשני שלבים.",
+      "answer": [
+        "drag-sort"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WhoAmI.jsx, who-am-i.js"
     }
   ]
 }
