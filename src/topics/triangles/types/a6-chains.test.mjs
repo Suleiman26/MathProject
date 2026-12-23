@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { about, angle, deckRules, len, lint, maths, passes, places, refused, sample, share } from './tri-testkit.mjs';
-import { heightOf, ownCorner } from './a6-kit.js';
+import { ownCorner, squarePath } from './a6-kit.js';
 import { honestyIssues, layout } from '../../../components/geo/geo-core.js';
 import * as BP from './between-parallels.js';
 import * as IC from './iso-chain.js';
@@ -63,7 +63,7 @@ test('iso chain', () => {
       assert.ok(near(len(fig, A + B), len(fig, A + C)) && near(len(fig, B + D), len(fig, kind === 'near' ? B + C : A + D)) && near(len(fig, A + D) + len(fig, D + C), len(fig, A + C)));
     }
   }
-  const cards = sample(IC.makeDeck, seeded(2), 2400); console.log('3-6-a different', deckRules(cards, 10, (c) => `${c.kind}${c.given}`), 'with letters', new Set(cards.map((c) => c.sig + c.t3 + c.given)).size);
+  const cards = sample(IC.makeDeck, seeded(2), 2400); console.log('3-6-a different', deckRules(cards, 9, (c) => `${c.kind}${c.given}`), 'with letters', new Set(cards.map((c) => c.sig + c.t3 + c.given)).size);
   cards.slice(0, 260).forEach((c) => {
     c.steps.forEach((s) => stepOk(s, c.fig, seen)); lint(c.text);
     for (const e of maths(c.text).filter((p) => p.includes('='))) { const [x, y] = e.split(' = '); assert.ok(near(len(c.fig, x), len(c.fig, y)), e); }
@@ -79,7 +79,13 @@ test('three in one', () => {
   const seen = new Set();
   for (const big of Object.keys(TO.LIST)) for (const [b, c, d, turns] of TO.LIST[big]) {
     assert.ok(TO.good(big, b, c, d), `${b} ${c} ${d}`);
-    for (const turn of turns) for (const n of LETTERS) for (const swap of [false, true]) drawn({ fig: TO.figOf(b, c, d, n, turn, swap), h: TO.H }, { shown: big === 'right' ? [n[0]] : [] });
+    for (const turn of turns) for (const n of LETTERS) for (const swap of [false, true]) {
+      const fig = TO.figOf(b, c, d, n, turn, swap); drawn({ fig, h: TO.H }, { shown: big === 'right' ? [n[0]] : [] }); if (big !== 'right') continue;
+      // the larger square of a found right angle: its side, and no number under it
+      const L = layout(fig, { H: TO.H }), q = squarePath(L, ...n.slice(0, 3), TO.SQ).match(/-?[\d.]+/g).map(Number), V = L.pts[n[0]], pts = [[q[0], q[1]], [q[2], q[3]], [q[4], q[5]], V];
+      assert.ok(Math.abs(Math.hypot(q[0] - V[0], q[1] - V[1]) - TO.SQ) < 0.2);
+      for (const t of L.texts) assert.ok(pts.every(([x, y]) => Math.abs(x - t.x) > t.w / 2 + 1 || Math.abs(y - t.y) > t.h / 2 + 1), `${t.text} on the square`);
+    }
   }
   const cards = sample(TO.makeDeck, seeded(3), 3000); console.log('2-1-g different', deckRules(cards, 50), Object.entries(TO.LIST).map(([k, l]) => `${k} ${l.length}`).join(' '));
   const kind = (fig, t) => { const m = Math.max(...[0, 1, 2].map((i) => angle(fig, t[i], ...[...t].filter((_, j) => j !== i)))); return near(m, 90) ? 'right' : m > 90 ? 'obtuse' : 'acute'; };

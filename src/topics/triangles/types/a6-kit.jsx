@@ -25,10 +25,10 @@ export function veilOf(ids, st, extra = {}) {
   ids.forEach((l, i) => l.forEach((id) => { v[id] = st[i] ? (st[i] === 'done' ? 'found' : 'shown') : i === 0 || st[i - 1] ? 'ask' : 'hide'; }));
   return v;
 }
-export const ChainHead = ({ text, fig, h, veil, label }) => (
+export const ChainHead = ({ text, fig, h, veil, label, children }) => (
   <>
     <p className="srn-story th-text"><Glued text={text} /><br /><b><Glued text={ASK} /></b></p>
-    <GeoFig fig={fig} h={h} veil={veil} label={label} />
+    <GeoFig fig={fig} h={h} veil={veil} label={label}>{children}</GeoFig>
   </>
 );
 /* a row's name is drawn AND read aloud (aria-label): an array draws its maths and says its own words */

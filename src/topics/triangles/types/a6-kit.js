@@ -52,3 +52,9 @@ export function heightOf(fig, opt = {}, max = 200) {
   const H = snugH(fig, undefined, { max }), L = layout(fig, { H });
   return L.errors.length || !ownCorner(L, fig) ? null : H;
 }
+/** the square of side s in the right angle at v (between a and b), as a path over the laid-out drawing L */
+export function squarePath(L, v, a, b, s) {
+  const V = L.pts[v], u = (n) => { const d = [L.pts[n][0] - V[0], L.pts[n][1] - V[1]], l = Math.hypot(...d); return [(d[0] * s) / l, (d[1] * s) / l]; };
+  const p = u(a), q = u(b), f = (x, y) => `${(V[0] + x).toFixed(1)} ${(V[1] + y).toFixed(1)}`;
+  return `M${f(...p)}L${f(p[0] + q[0], p[1] + q[1])}L${f(...q)}`;
+}

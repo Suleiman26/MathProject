@@ -9,7 +9,7 @@ import { DEG, angleName, checker, deg, plainParts, turned } from './a6-kit.js';
 
 export const TEXT = {
   title: 'שרשרת שווי שוקיים', labels: ['1. מהשוקיים אל הזוויות', '2. ממשיכים בשרשרת'],
-  lesson: 'במשולש שווה שוקיים הזוויות ליד הבסיס שוות. בכל משולש בודקים קודם מי השוקיים',
+  lesson: 'במשולש שווה שוקיים זוויות הבסיס שוות. בכל משולש בודקים קודם מי השוקיים',
 };
 export const SETS = [['A', 'B', 'C', 'D'], ['K', 'L', 'M', 'N'], ['P', 'Q', 'R', 'S'], ['D', 'E', 'F', 'G']];
 /** the four angles of a card from the apex a */
@@ -19,8 +19,8 @@ const cutAt = (kind, a) => (kind === 'near' ? 1 - (2 * Math.sin(a / 2 / DEG)) **
 const base = (kind, a) => { const k = cutAt(kind, a), x = Math.sin(a / 2 / DEG), y = Math.cos(a / 2 / DEG); return { A: [0, y], B: [-x, 0], C: [x, 0], D: [k * x, y - k * y] }; };
 const EQUAL = { near: ['AB=AC', 'BC=BD'], far: ['AB=AC', 'AD=BD'] };
 /** the apex angles that may be drawn: no part looks like something it is not, every number has its place inside its own angle.
-    A fixed list: a search would lay out dozens of drawings on the phone (the test goes over all of them) */
-export const APEX = { near: [34, 38, 40, 42, 44, 46], far: [24, 28, 30, 32] };
+    Not 42: D would stand almost in the middle of AC. A fixed list: a search would lay out dozens of drawings on the phone (the test goes over all of them) */
+export const APEX = { near: [34, 38, 40, 44, 46], far: [24, 28, 30, 32] };
 /** [turn, mirrored]: the drawing lies on one of its long sides, as large as a phone allows */
 export const turnsOf = (a) => (a === 34 ? [[90, false], [90, true], [270, false], [270, true]] : [[90 - a / 2, true], [90 + a / 2, false], [270 - a / 2, true], [270 + a / 2, false]]);
 export const H = 200;
@@ -43,7 +43,7 @@ export function say(it) {
     : `במשולש [[${A}${B}${D}]] השוקיים הן [[${B}${D}]] ו-[[${A}${D}]], ולכן הזוויות השוות הן ליד [[${A}]] וליד [[${B}]]`;
   return {
     a: (v) => (v === 180 - w.c ? `גם הזווית ליד [[${B}]] שווה ל-[[${deg(w.c)}]], ומורידים את שתיהן מ-[[180°]]` : `במשולש [[${it.t3}]] הזוויות ליד [[${B}]] וליד [[${C}]] שוות, והסכום של כל השלוש הוא [[180°]]`),
-    c: (v) => (v === 180 - w.a ? 'זה הסכום של שתי הזוויות ליד הבסיס, והן שוות' : big),
+    c: (v) => (v === 180 - w.a ? 'זה הסכום של שתי זוויות הבסיס, והן שוות' : big),
     bdc: () => small,
     abd: (v) => (it.kind === 'far' ? small : v === w.c ? whole : split),
     dbc: (v) => (v === w.c ? whole : it.kind === 'near' ? `סכום הזוויות במשולש [[${B}${D}${C}]] הוא [[180°]]` : split),

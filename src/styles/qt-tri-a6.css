@@ -33,6 +33,9 @@
   html[data-page="triangles"] #root .th .nw-fr > span:first-child { border-bottom: 2px solid currentColor; padding-bottom: 1px; }
   html[data-page="triangles"] #root .th .nw-fr > span:last-child { padding-top: 1px; }
 
+  /* the square of a right angle that was found (2-1-g) */
+  html[data-page="triangles"] #root .th .th-sq { stroke-width: 2.4; }
+
   /* the ladder: the second drawing under the finished first one */
   html[data-page="triangles"] #root .th-part.is-next { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line, #e7e5e0); }
   /* a number reads 32°: the sign stands on the right of the box */

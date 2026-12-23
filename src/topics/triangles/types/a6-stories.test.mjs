@@ -43,6 +43,10 @@ test('garden bags', () => {
   console.log('3-2-c different', deckRules(cards, 60, (c) => c.story));
   for (const s of Object.keys(GB.STORIES)) console.log('  ', s, 'exact', GB.cardsOf(s, true).length, 'rounded', GB.cardsOf(s, false).length);
   about(share(cards, (c) => c.kind === 'exact'), 0.25, 0.02);
+  // step 2 by a rule without thinking: ordinary rounding (nearest), always down, always one more; in every deck, not only on average
+  const rule = { nearest: (q) => Math.round(q), down: (q) => Math.floor(q), 'one more': (q) => Math.floor(q) + 1 }, hit = (l, f) => share(l, (c) => f(c.area / c.k) === c.n);
+  console.log('  blind', Object.entries(rule).map(([k, f]) => `${k} ${Math.round(100 * hit(cards, f))}%`).join(', ')); about(hit(cards, rule.nearest), 0.5, 0.02); about(hit(cards, rule.down), 0.25, 0.02);
+  for (let s = 1; s <= 60; s++) { const next = GB.makeDeck(seeded(s)); next(); const l = Array.from({ length: 24 }, () => next()); assert.equal(hit(l, rule.nearest), 0.5, `deck ${s}`); }
   cards.forEach((c, i) => {
     if (i < 400) { drawn(c); assert.ok(near(len(c.fig, 'RP') / c.a, len(c.fig, 'RQ') / c.b)); assert.ok(near(angle(c.fig, 'R', 'P', 'Q'), 90)); }
     const k = nums(c.text)[0], area = (c.a * c.b) / 2; let n = 1; while (n * k < area) n++;
@@ -67,7 +71,7 @@ test('step ladder', () => {
   const cards = sample(SL.makeDeck, seeded(3), 2400), seen = new Set(); console.log('3-8-f different', deckRules(cards, 60, (c) => c.kind));
   cards.forEach((c, i) => {
     const t = nums(c.text)[0], g = nums(c.text2)[0]; assert.equal(c.open, g > 2 * t); assert.equal(c.text2.startsWith('פותחים'), c.open);
-    const more = c.three.ask.startsWith('פותחים'); assert.equal(c.to > c.u, more); assert.equal(c.three.right, more ? 'small' : 'big'); assert.ok(c.three.why.includes(more ? 'גדלה' : 'קטנה'));
+    const more = c.three.ask.startsWith('פותחים'); assert.ok(!/קצת|מעט|עוד/.test(c.text2), 'the change can be large'); assert.equal(/עוד/.test(c.three.ask), c.open && more, '"עוד" only after opening'); assert.equal(c.to > c.u, more); assert.equal(c.three.right, more ? 'small' : 'big'); assert.ok(c.three.why.includes(more ? 'גדלה' : 'קטנה'));
     if (i > 400) return;
     [c.text, c.text2, c.one.solved, c.two.solved, c.three.ask, c.three.why].forEach((x) => lint(x));
     for (const [s, ans, list] of [[c.one, 90 - t, [t, 180 - t, 180 - 2 * t, 1, 0]], [c.two, (180 - g) / 2, [90 - g, 180 - g, g, 90 - t, 1, 200]]]) {

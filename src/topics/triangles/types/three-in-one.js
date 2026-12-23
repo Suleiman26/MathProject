@@ -12,7 +12,7 @@ export const TEXT = {
   title: 'שלושה משולשים בשרטוט', labels: ['1. הזוויות החסרות', '2. המשולש הגדול', '3. שלושת המשולשים'],
   lesson: 'הזווית הגדולה ביותר במשולש קובעת אם הוא חד זווית, ישר זווית או קהה זווית',
 };
-export const H = 200;
+export const H = 200, SQ = 15;      // SQ: the side of the square at a right angle that was found
 export const KIND = { acute: 'חד זווית', right: 'ישר זווית', obtuse: 'קהה זווית' };
 export const kindOf = (max) => (Math.abs(max - 90) < 1e-9 ? 'right' : max > 90 ? 'obtuse' : 'acute');
 /** [kind of ABC, the kind step 3 asks for]: ABC itself is never a second right answer */
@@ -61,7 +61,7 @@ export function makeCard(r, [big, want], key) {
     const no = notAngle(v);
     if (no) return no;
     if (n === asked) return `[[${nHigh}]] ו-[[${nLow}]] צמודות, והסכום שלהן [[180°]]`;
-    if (v === b + c) return 'זה הסכום של שתי זוויות אחרות של המשולש הגדול. הזווית השלישית משלימה אותו ל-[[180°]]';
+    if (v === b + c) return 'זה הסכום של שתי הזוויות האחרות של המשולש הגדול. הזווית השלישית משלימה אותו ל-[[180°]]';
     if (v === dac || v === d - b) return `זה רק חלק מהזווית. [[${nBAC}]] היא כל הזווית ליד [[${A}]] במשולש [[${whole}]]`;
     return `סכום הזוויות במשולש [[${whole}]] הוא [[180°]]`;
   };

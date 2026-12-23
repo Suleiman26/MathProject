@@ -38,7 +38,7 @@ export function makeCard(r, last, key) {
   const it = { key, kind: last, t, u, g, side, floor1, floor2, open, to: u + (more ? 4 : -4), sig: `${t}|${u}` };
   const half = 'סכום הזוויות במשולש הוא [[180°]], והזוויות של שתי הרגליים עם הרצפה שוות';
   it.text = `סולם כפול עומד על הרצפה. קו אנכי יורד מראש הסולם ויוצר זווית של [[${deg(t)}]] עם כל רגל. מה הזווית בין הרגל לרצפה?`;
-  it.text2 = `${open ? 'פותחים את הסולם עוד קצת' : 'סוגרים מעט את הסולם'}. עכשיו יש זווית של [[${deg(g)}]] בין שתי הרגליים. מה הזווית בין כל רגל לרצפה?`;
+  it.text2 = `${open ? 'פותחים את הסולם יותר' : 'סוגרים את הסולם, אבל לא עד הסוף'}. עכשיו יש זווית של [[${deg(g)}]] בין שתי הרגליים. מה הזווית בין כל רגל לרצפה?`;
   it.figLabel = `סולם כפול על הרצפה. הזווית בין הקו האנכי לבין רגל אחת היא ${t} מעלות`;
   it.figLabel2 = `אותו סולם. הזווית בין שתי הרגליים היא ${g} מעלות`;
   it.one = { solved: `הזווית בין הרגל לרצפה היא [[${deg(floor1)}]]`, check: checker(it, 'one', { answers: [floor1], names: ['זווית'], msg: (_, v) => notAngle(v) || mistake(v, [
@@ -46,7 +46,7 @@ export function makeCard(r, last, key) {
   it.two = { solved: `הזווית בין כל רגל לרצפה היא [[${deg(floor2)}]]`, check: checker(it, 'two', { answers: [floor2], names: ['זווית'], msg: (_, v) => notAngle(v) || mistake(v, [
     [90 - g, `[[${deg(g)}]] היא כל הזווית בין שתי הרגליים, והקו האנכי מחלק אותה`], [180 - g, 'זה הסכום של שתי הזוויות עם הרצפה, והן שוות'], [g, `[[${deg(g)}]] היא הזווית בין שתי הרגליים, לא עם הרצפה`], [floor1, `הסולם ${open ? 'נפתח' : 'נסגר'}, ולכן גם הזווית עם הרצפה השתנתה`]], half) }) };
   const why = `סכום הזוויות נשאר [[180°]], והזווית למעלה ${more ? 'גדלה' : 'קטנה'}`;
-  it.three = { label: TEXT.labels[2], ask: `${more ? 'פותחים את הסולם עוד קצת' : 'סוגרים מעט את הסולם'}. מה קורה לזווית בין כל רגל לרצפה?`, opts: shuffle(r, Object.keys(OPTS)).map((k) => ({ key: k, text: OPTS[k] })), right: more ? 'small' : 'big', why, wrong: () => why };
+  it.three = { label: TEXT.labels[2], ask: `${more ? (open ? 'פותחים את הסולם עוד קצת' : 'פותחים שוב קצת את הסולם') : 'סוגרים מעט את הסולם'}. מה קורה לזווית בין כל רגל לרצפה?`, opts: shuffle(r, Object.keys(OPTS)).map((k) => ({ key: k, text: OPTS[k] })), right: more ? 'small' : 'big', why, wrong: () => why };
   return it;
 }
 export const makeDeck = (r = Math.random) => deckOf(r, bag(r, KINDS), makeCard, 'sl');

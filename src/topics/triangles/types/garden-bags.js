@@ -1,6 +1,6 @@
 /* qtype tri-3-2-c "כמה שקיות דשן?": 1. the area of a right triangle (its two legs, often the hypotenuse too)  2. how many bags to buy:
    always rounded up; one card in four divides exactly. Pure, no React. Tests: ./garden-bags.test.mjs */
-import { bag, deckOf, pick, shuffle } from '../../equations-advanced/more-kit.js';
+import { bag, deckOf, pick } from '../../equations-advanced/more-kit.js';
 import { ctx, fit, tufts } from '../../../components/geo/ctx.js';
 import { M2, NB, mistake } from '../../../components/geo/story-core.js';
 import { SAY, rightFig, turnsFor } from './right.js';
@@ -9,7 +9,7 @@ import { checker } from './a6-kit.js';
 /* one / many = the thing we buy, m = masculine; legs + the hypotenuse when it is a whole number */
 export const STORIES = {
   bags: { title: 'כמה שקיות דשן?', one: 'שקית', many: 'שקיות', per: [5, 10, 20], text: (k) => `גינה בצורת משולש ישר זווית, והמידות בציור הן במטרים. שקית דשן אחת מספיקה ל-[[${k}]]${NB}${M2}. כמה שקיות דשן צריך לקנות לכל הגינה?`, end: (n) => `לכל הגינה צריך לקנות ${n}`, legs: 'yard', grass: true },
-  rolls: { title: 'כמה גלילי דשא?', one: 'גליל', many: 'גלילים', m: true, per: [4, 5, 8], text: (k) => `מרצפים בדשא סינתטי חצר בצורת משולש ישר זווית, והמידות בציור הן במטרים. גליל דשא אחד מכסה [[${k}]]${NB}${M2}. כמה גלילים צריך לקנות?`, end: (n) => `לכל החצר צריך לקנות ${n}`, legs: 'small', grass: true },
+  rolls: { title: 'כמה גלילי דשא?', one: 'גליל', many: 'גלילים', m: true, per: [4, 5, 8], text: (k) => `מכסים בדשא סינתטי חצר בצורת משולש ישר זווית, והמידות בציור הן במטרים. גליל דשא אחד מכסה [[${k}]]${NB}${M2}. כמה גלילים צריך לקנות?`, end: (n) => `לכל החצר צריך לקנות ${n}`, legs: 'small', grass: true },
   soil: { title: 'כמה שקי אדמה?', one: 'שק', many: 'שקים', m: true, per: [2, 4, 5], text: (k) => `ערוגת פרחים בצורת משולש ישר זווית, והמידות בציור הן במטרים. שק אדמה אחד מספיק ל-[[${k}]]${NB}${M2}. כמה שקי אדמה צריך לקנות?`, end: (n) => `לכל הערוגה צריך לקנות ${n}`, legs: 'small', grass: true },
   paint: { title: 'כמה פחיות צבע?', one: 'פחית', many: 'פחיות', per: [4, 5, 8], text: (k) => `צובעים קיר בצורת משולש ישר זווית, והמידות בציור הן במטרים. פחית צבע אחת מספיקה ל-[[${k}]]${NB}${M2}. כמה פחיות צריך לקנות?`, end: (n) => `לכל הקיר צריך לקנות ${n}`, legs: 'small', grass: false },
 };
@@ -25,7 +25,8 @@ export const cardsOf = (s, exact) => hit(STORIES[s].per.flatMap((k) => LEGS[STOR
 export const count = (S, n) => (n === 1 ? `${S.one} ${S.m ? 'אחד' : 'אחת'}` : `[[${n}]]${NB}${S.many}`);
 const cover = (S) => (S.m ? 'מכסים' : 'מכסות');
 
-/** half (rounding by the nearest would be wrong) or more: by turns */
+/** low: the part after the point is under a half, so ordinary rounding is wrong; high: over a half. Two low cards for one high and one exact:
+    ordinary rounding is right in half of the cards, in every deck */
 export function makeCard(r, [story, kind], key) {
   const S = STORIES[story], all = cardsOf(story, kind === 'exact'), part = (x) => { const n = (x[0] * x[1]) / 2 / x[2]; return n - Math.floor(n); };
   const [a0, b0, k, c] = pick(r, kind === 'exact' ? all : all.filter((x) => (part(x) < 0.5) === (kind === 'low')));
@@ -48,6 +49,6 @@ export function buyMsg({ area, k, n }, S, v) {
   return `זה מספיק, אבל גם פחות ${S.many} יספיקו לשטח של [[${area}]]${NB}${M2}`;
 }
 export function makeDeck(r = Math.random) {
-  const a = bag(r, Object.keys(STORIES)), b = bag(r, ['low', 'high', 'exact', shuffle(r, ['low', 'high'])[0]]); let n = 0;
+  const a = bag(r, Object.keys(STORIES)), b = bag(r, ['low', 'low', 'high', 'exact']); let n = 0;
   return deckOf(r, () => (n++ ? [a(), b()] : ['bags', 'exact']), makeCard, 'gb');
 }
