@@ -28,6 +28,7 @@
   .gk-ln--helper { stroke: var(--ink-2); stroke-width: 1.6; }
   .gk-ln--ext { stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 5 4; }
   .gk-ln.is-ask { stroke: var(--a-600); stroke-width: 3.6; }
+  :is(.gk-ln, .gk-square).is-later { display: none; }             /* laid out from the start, drawn from a later step (geo/height.js offHeight) */
 
   /* marks: all accent 700, never green / red */
   .gk-mark { fill: none; stroke: var(--a-700); stroke-linecap: round; stroke-linejoin: round; }
