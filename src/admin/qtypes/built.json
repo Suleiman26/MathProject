@@ -6410,6 +6410,62 @@
       "ref": "src/topics/quadrilaterals/types/OrderedKite.jsx, ordered-kite.js; src/components/graph/GraphStep.jsx"
     },
     {
+      "id": "qd-4-2-d",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › חותכים ומעבירים",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-2-d",
+      "type": "חותכים ומעבירים",
+      "desc": "חותכים משולש ממקבילית לאורך הגובה ומעבירים אותו לצד השני: מתקבל מלבן. מוצאים את הצלעות שלו ואת השטח של המקבילית.",
+      "answer": [
+        "build",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadrilaterals/types/CutAndMove.jsx, cut-and-move.js, pieces-kit.js, pieces-ui.jsx"
+    },
+    {
+      "id": "qd-4-1-f",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › מקבילית משני משולשים",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-1-f",
+      "type": "מקבילית משני משולשים",
+      "desc": "מסובבים עותק של משולש חצי סיבוב ומצמידים אותו לצלע המסומנת. מתקבלת מקבילית, ומוצאים את הזוויות שלה.",
+      "answer": [
+        "build",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TwoCopies.jsx, two-copies.js, pieces-kit.js, pieces-ui.jsx"
+    },
+    {
+      "id": "qd-3-2-d",
+      "date": "2026-12-23",
+      "tab": "3. מעוין › תרגול נוסף › המלבן שסביב המעוין",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-2-d",
+      "type": "המלבן שסביב המעוין",
+      "desc": "מעבירים את ארבעת המשולשים שבפינות המלבן אל תוך המעוין. מחשבים את שטח המלבן, ואז את שטח המעוין.",
+      "answer": [
+        "build",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/AroundRhombus.jsx, around-rhombus.js, pieces-kit.js, pieces-ui.jsx"
+    },
+    {
+      "id": "qd-1-1-e",
+      "date": "2026-12-23",
+      "tab": "1. ריבוע › תרגול נוסף › ריבוע מאריחים",
+      "href": "/topics/quadrilaterals?ch=1.%20%D7%A8%D7%99%D7%91%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-1-1-e",
+      "type": "ריבוע מאריחים",
+      "desc": "מסדרים אריחים לריבוע מלא בעזרת מחוון. אחר כך מוצאים את הריבוע הגדול ביותר ממספר אחר של אריחים, וכמה אריחים נשארים.",
+      "answer": [
+        "slider",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadrilaterals/types/TileSquare.jsx, tile-square.js"
+    },
+    {
       "id": "tri-3-2-e",
       "date": "2026-12-23",
       "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › שלושה באותו שטח",

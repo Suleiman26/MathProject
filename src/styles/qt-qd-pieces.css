@@ -1,0 +1,37 @@
+/* The quadrilaterals "pieces" types (qtypes qd-4-2-d, 4-1-f, 3-2-d; src/topics/quadrilaterals/types/pieces-ui.jsx) and qd-1-1-e. Prefix qdp-. */
+@layer page {
+  /* a piece: one colour from start to end; everything that is not under the finger is one calm glide */
+  .qdp-pc { transform-box: view-box; transform-origin: 0 0; transition: transform 520ms cubic-bezier(.35, .05, .2, 1); cursor: grab; outline: none; -webkit-tap-highlight-color: transparent; }
+  .qdp-pc.is-held { transition: none; cursor: grabbing; }
+  .qdp-pc.is-locked { cursor: default; pointer-events: none; }
+  .qdp-hit { fill: transparent; stroke: transparent; stroke-width: 24; stroke-linejoin: round; touch-action: none; }
+  .qdp-shape { fill: var(--a-100); stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; pointer-events: none; }
+  .qdp-pc.is-held .qdp-shape { fill: var(--a-200); stroke: var(--a-700); }
+  .qdp-pc:focus-visible .qdp-shape { stroke: var(--a-600); stroke-width: 3.6; }
+  .qdp-pc.is-ok .qdp-shape { stroke: var(--ok-600); }
+  .qdp-pc.is-bad .qdp-shape { stroke: var(--bad-600); }
+  .qdp-pc.is-calm .qdp-shape { fill: var(--a-50); }
+  .qdp-mark { stroke: var(--a-600); stroke-width: 5; stroke-linecap: round; pointer-events: none; }
+  /* a badge goes away while the finger moves: were it the thing that was touched, the drag would end there */
+  .qdp-pc .gk-badge, .qdp-top, .qdp-spot { pointer-events: none; }
+  .qdp-spot { fill: none; stroke: var(--a-600); stroke-width: 1.8; stroke-dasharray: 5 4; }
+  .qdp-side { stroke: transparent; stroke-width: 30; cursor: pointer; outline: none; }
+  .qdp-side:focus-visible { stroke: var(--a-600); stroke-opacity: .25; stroke-width: 12; }
+
+  html[data-page="quadrilaterals"] #root .qdp-bar { max-width: 440px; margin: 10px auto 4px; }
+  html[data-page="quadrilaterals"] #root .qdp-say { display: grid; align-content: center; min-height: 52px; margin: 0 0 8px; text-align: center; text-wrap: balance; font-weight: 600; line-height: 1.55; color: var(--ink); }
+  html[data-page="quadrilaterals"] #root .qdp-go { display: grid; gap: 8px; }
+  html[data-page="quadrilaterals"] #root .qdp-btn { width: 100%; min-height: 48px; margin: 0; }
+  html[data-page="quadrilaterals"] #root .qdp-turn { margin: 4px 0 10px; }
+
+  /* a finished first step is one short card, so the drawing stays near the boxes of the second */
+  html[data-page="quadrilaterals"] #root .qdp-two .gk-figstep:is(.done, .gk-was-shown) .gk-ask { display: none; }
+
+  /* qd-1-1-e: tiles */
+  .qdp-tile { fill: var(--a-200); stroke: var(--a-700); stroke-width: 1; }
+  .qdp-tile.is-out { fill: var(--surface); stroke: var(--ink-3); }
+  .qdp-glide { transition: transform 520ms cubic-bezier(.35, .05, .2, 1); }
+  .qdp-tiles.is-ok .qdp-tile { stroke: var(--ok-600); }
+  html[data-page="quadrilaterals"] #root .qdp-tiles { display: block; width: 100%; max-width: 400px; height: auto; margin: 4px auto 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  @media (prefers-reduced-motion: reduce) { .qdp-pc, .qdp-glide { transition: none; } }
+}
