@@ -88,7 +88,7 @@ function SortStep({ label, ask, hint, cards, boxes, why, pair, ends = [], ltr, l
     if (!open || samePlace(cards, p, place)) return;
     const c = cards.find((x) => p[x.id] !== place[x.id] && p[x.id]);
     const b = c && bins.find((x) => x.id === p[c.id]);
-    if (b) setSaid(`${drawn.find((x) => x.id === c.id).label}: ${b.name}`);
+    setSaid(b ? `${drawn.find((x) => x.id === c.id).label}: ${b.name}` : '');
     at.current.move = now();
     at.current.wrong = null;
     at.current.focus = !!wrap.current && wrap.current.contains(document.activeElement);

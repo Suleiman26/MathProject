@@ -25,7 +25,10 @@ export const TRI_MORE = {
     { id: 'tri-2-1-e', label: 'הגבול בין הסוגים', Comp: lazyType(() => import('./types/KindEdge.jsx')) },
   ],
   '4. חפיפה': [
+    { id: 'tri-4-1-a', label: 'מהחפיפה לערך חסר', Comp: lazyType(() => import('./types/MatchValue.jsx')) },
+    { id: 'tri-4-1-g', label: 'סדר הקודקודים', Comp: lazyType(() => import('./types/LetterOrder.jsx')) },
     { id: 'tri-4-1-f', label: 'הנתון שמקבלים בחינם', Comp: lazyType(() => import('./types/FreePart.jsx')) },
+    { id: 'tri-4-1-c', label: 'מה חסר לחפיפה?', Comp: lazyType(() => import('./types/WhatMissing.jsx')) },
   ],
   'ישר זווית': [
     { id: 'tri-3-1-a', group: 'ניצב או יתר?', label: 'איפה הזווית הישרה?', Comp: lazyType(() => import('./types/WhereRight.jsx')) },
@@ -74,5 +77,6 @@ export const TRI_MORE = {
     { id: 'tri-3-11-h', label: 'היקף נתון', Comp: lazyType(() => import('./types/SidePerimeter.jsx')) },
     { id: 'tri-3-11-g', label: 'שתי צלעות שוות וזווית אחת', Comp: lazyType(() => import('./types/Sixty.jsx')) },
     { id: 'tri-3-11-e', label: 'זוויות בתוך ריצוף', Comp: lazyType(() => import('./types/TilingAngles.jsx')) },
+    { id: 'tri-3-11-c', label: 'משולשים צמודים', Comp: lazyType(() => import('./types/Joined.jsx')) },
   ],
 };
