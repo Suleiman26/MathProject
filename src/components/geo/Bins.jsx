@@ -213,7 +213,7 @@ export default function Bins({ cards, bins, place, onPlace, per = {}, locked, lo
     if (!auto || dis || fixed.includes(c.id)) return {};
     const b = bins.find((x) => x.id === place[c.id]), name = b && (b.name ?? (typeof b.title === 'string' ? b.title : ''));
     const does = binsTap(place, c.id, lift, byHand !== null), at = name ? `${c.label}, ${name}` : c.label;
-    if (does.put) return { through: true, say: `${c.label}. ${name}: הניחו כאן` };
+    if (does.put) return { through: true, say: name ? `${c.label}. ${name}: הניחו כאן` : `${c.label}. הניחו כאן` };
     return { say: lift === c.id ? at : `${at}. קחו את הכרטיס` };
   };
   const inBin = (b) => cards.filter((c) => (place[c.id] ?? null) === b);
