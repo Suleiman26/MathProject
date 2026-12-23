@@ -5,6 +5,7 @@ import { seeded } from '../../equations-advanced/more-kit.js';
 import { layout } from '../../../components/geo/geo-core.js';
 import { about, angle, deckRules, len, lint, maths, places, sample, share } from './tri-testkit.mjs';
 import { drawingOk, rate, roomOf, short, tapStep } from './b3-testkit.mjs';
+import { insideSpot } from './b3-kit.js';
 import { CASES, KINDS, LETTERS, makeDeck, SHAPES, TEXT, THEOREMS } from './free-part.js';
 
 const cards = sample(makeDeck, seeded(41), 2700);
@@ -42,6 +43,33 @@ test('the free part is the only equality that is not given; the theorem follows 
     assert.ok(c.tap.targets.length >= 5);
   }
 });
+/** a triangle [corner 0 at the origin, corner 1 on the x axis] from random numbers, and one that shares only what is given with it */
+const rnd = seeded(77), ANG = [[1, 2], [0, 2], [0, 1]];
+const measures = (P) => { const d = (i, j) => Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]); return Object.fromEntries([...[[0, 1], [0, 2], [1, 2]].map(([i, j]) => [`${i}${j}`, d(i, j)]), ...[0, 1, 2].map((v) => { const [i, j] = ANG[v]; return [`${v}`, Math.acos((d(v, i) ** 2 + d(v, j) ** 2 - d(i, j) ** 2) / (2 * d(v, i) * d(v, j)))]; })]); };
+/** corners in order p, q, w: angle at p, the sides p-q and p-w */
+const tri = (order, a, x, y) => { const P = []; P[order[0]] = [0, 0]; P[order[1]] = [x, 0]; P[order[2]] = [y * Math.cos(a), y * Math.sin(a)]; return measures(P); };
+function twin(keys) {
+  const sides = keys.filter((k) => k.length === 2), angs = keys.filter((k) => k.length === 1), u = () => 1 + rnd(), g = () => 0.5 + rnd() * 1.2;
+  if (sides.length === 2) { const p = +[...sides[0]].find((x) => sides[1].includes(x)), o = sides.map((s) => +[...s].find((x) => +x !== p)), x = u(), y = u(); return [tri([p, ...o], g(), x, y), tri([p, ...o], g(), x, y)]; }
+  if (sides.length === 1) { const p = +angs[0], q = +[...sides[0]].find((x) => +x !== p), w = 3 - p - q, a = g(), x = u(); assert.ok(sides[0].includes(angs[0])); return [tri([p, q, w], a, x, u()), tri([p, q, w], a, x, u())]; }
+  const a = g(), x = u(), y = u(), k = 1.3 + rnd(); return [tri([0, 1, 2], a, x, y), tri([0, 1, 2], a, x * k, y * k)];
+}
+test('a part of one of the triangles that is refused does NOT follow from the two givens; any other refused part is of neither triangle', () => {
+  const kinds = {};
+  for (const c of cards.slice(0, 400)) {
+    const tris = c.tris, at = (t, n) => (n[0] === '∢' ? [n.length === 4 ? n[2] : n[1]] : [...n]).map((ch) => t.indexOf(ch)).sort().join(''), keys = c.eqs.map((e) => { const s = e.split(' = ').find((x) => inside(tris[0], x)); return at(tris[0], s); });
+    const pairs = Array.from({ length: 6 }, () => twin(keys));
+    for (const [a, b] of pairs) keys.forEach((k) => assert.ok(Math.abs(a[k] - b[k]) < 1e-9, `the twin keeps ${k}`));
+    for (const t of c.tap.targets.filter((x) => !c.tap.right.includes(x.id))) {
+      const m = c.tap.msg([t.id]), home = tris.find((x) => inside(x, t.name) && (t.name.length !== 4 || at(x, t.name).length === 1));
+      if (m.includes('כבר כתוב')) continue;
+      if (!home) { assert.ok(m.includes('היא לא'), m); continue; }
+      (kinds[c.kind] = kinds[c.kind] || new Set()).add(at(home, t.name));
+      assert.ok(pairs.some(([a, b]) => Math.abs(a[at(home, t.name)] - b[at(home, t.name)]) > 1e-3), `${c.kind}: ${t.name} follows from ${c.eqs} but is refused`);
+    }
+  }
+  console.log('refused, by kind', Object.entries(kinds).map(([k, v]) => `${k}: ${[...v].join(' ')}`).join(' · ')); assert.ok(Object.keys(kinds).length >= 7);
+});
 test('messages', () => {
   for (const c of cards) {
     for (const [id, m] of tapStep({ ...c.tap, fig: c.fig, h: c.h })) {
@@ -64,7 +92,7 @@ test('every drawing, and a clear spot for every part', () => {
     // equal sides that are not given are equal because of the theorem that is asked: allowed for matching sides only
     const [T, U] = c.tris, allow = [[0, 1], [1, 2], [0, 2]].flatMap(([i, j]) => [`${T[i]}${T[j]}=${U[i]}${U[j]}`, `${U[i]}${U[j]}=${T[i]}${T[j]}`]);
     drawingOk(key, c.fig, { h: c.h, allow, parts: c.tris.map((t) => [...t]) });
-    const L = layout(c.fig, { H: c.h }), ids = c.tap.targets.map((t) => t.id); if (n++ < 60) for (const id of ids) { const a = roomOf(L, id, ids); if (a < min[0]) min = [a, id, key]; if (c.tap.right.includes(id)) free = Math.min(free, a); }
+    const L = layout(c.fig, { H: c.h }), ids = c.tap.targets.map((t) => t.id); ids.filter((x) => x[0] === 'a').forEach((x) => assert.ok(insideSpot(L, x), `no place for the badge in ${x} ${key}`)); if (n++ < 60) for (const id of ids) { const a = roomOf(L, id, ids); if (a < min[0]) min = [a, id, key]; if (c.tap.right.includes(id)) free = Math.min(free, a); }
   }
   console.log('smallest clear area', min.join(' '), 'of a right part', free, 'heights', JSON.stringify(cards.reduce((o, c) => ({ ...o, [c.h]: (o[c.h] || 0) + 1 }), {}))); assert.ok(min[0] >= 60 && free >= 150);
 });

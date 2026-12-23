@@ -52,7 +52,8 @@ const HOLDS = { 60: 'בין הצלעות שבחרתם נמצא משולש אחד
 export const SIZES = [60, 120, 180];
 export const KINDS = SIZES.flatMap((a) => SIZES.filter((b) => b !== a).flatMap((b) => SIZES.map((c) => `${a}-${b}-${c}`)));
 export function makeCard(r, kind, key) {
-  const [a1, a2, a3] = kind.split('-').map(Number), letters = shuffle(r, pick(r, LETTERS).split('')), turn = pick(r, [0, 30]), turn3 = 30 - turn, mark = pick(r, MARKS[a3]);
+  // turn 0: every letter is clearly nearest to its own point
+  const [a1, a2, a3] = kind.split('-').map(Number), letters = shuffle(r, pick(r, LETTERS).split('')), turn = 0, turn3 = pick(r, [0, 30]), mark = pick(r, MARKS[a3]);
   const fig = figOf(letters, turn), sides = EDGES.filter(inner).map(([i, j]) => [letters[i], letters[j]].sort().join('')).sort();
   const pairs = (size) => sides.flatMap((s, i) => sides.slice(i + 1).filter((t) => between(letters, s, t) === size).map((t) => [segId(s), segId(t)]));
   const msg = (v) => { const x = between(letters, v[0].slice(2), v[1].slice(2)); return x === null ? 'שתי הצלעות לא יוצאות מאותה נקודה' : HOLDS[x]; };
@@ -63,7 +64,7 @@ export function makeCard(r, kind, key) {
   const n = a3 / 60, count = n === 1 ? 'משולש אחד' : n === 2 ? 'שני משולשים' : 'שלושה משולשים';
   const m3 = (v) => {
     if (v <= 0) return 'גודל של זווית הוא מספר גדול מ-[[0°]]';
-    if (v > 180) return 'הזווית המסומנת לא גדולה מזווית שטוחה';
+    if (v > 180) return 'הזווית המסומנת לא גדולה מ-[[180°]]';
     if (v === 60) return '[[60°]] זו הזווית של משולש אחד, וכאן יש יותר';
     if (n === 1) return 'בתוך הזווית המסומנת יש רק משולש אחד';
     return 'ספרו את המשולשים שבתוך הזווית. כל אחד מוסיף [[60°]]';

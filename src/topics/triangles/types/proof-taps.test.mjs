@@ -5,6 +5,7 @@ import { seeded } from '../../equations-advanced/more-kit.js';
 import { layout } from '../../../components/geo/geo-core.js';
 import { about, angle, deckRules, lint, places, sample, share } from './tri-testkit.mjs';
 import { drawingOk, rate, roomOf, short, tapStep } from './b3-testkit.mjs';
+import { insideSpot } from './b3-kit.js';
 import { AT, makeDeck, PAIRS, TEXT, WHY } from './proof-taps.js';
 
 const cards = sample(makeDeck, seeded(11), 2400);
@@ -30,6 +31,7 @@ test('messages, the reasons, no direction word', () => {
       for (const [id, m] of wrong) assert.ok(id === AT.A ? m.includes('[[∢BAC]]') : m.includes(`[[A${p.of === 'B' ? 'C' : 'B'}]]`), m);
     }
     assert.equal(c.choice.opts.length, 3); assert.notEqual(c.one.of, c.two.of); assert.notEqual(c.one.turn, c.two.turn);
+    assert.deepEqual([c.one.ang, c.one.flip], [c.two.ang, c.two.flip]);     // one triangle, turned
   }
   const c = cards[0].choice; [c.ask, c.why, ...WHY.map((w) => w.text), c.wrong('alt'), c.wrong('all')].forEach((t) => lint(t)); short(c.wrong('alt')); short(c.wrong('all'));
   places(cards, (x) => x.choice.opts.findIndex((o) => o.key === 'flat'), 3);
@@ -39,7 +41,8 @@ test('every drawing, and a clear spot for every angle', () => {
   let n = 0;
   for (const c of cards.slice(0, 1200)) for (const p of [c.one, c.two]) {
     assert.ok(p.h); drawingOk(`${p.of}${p.ang}${p.turn}${p.flip}`, p.fig, { h: p.h, parts: [['A', 'B', 'C']] });
-    const L = layout(p.fig, { H: p.h }); if (n++ < 60) for (const t of p.targets) assert.ok(roomOf(L, t.id, p.targets.map((x) => x.id)) >= 300, `${t.id} ${p.ang}`);
+    const L = layout(p.fig, { H: p.h }); for (const t of p.targets) assert.ok(insideSpot(L, t.id), `no place for the badge in ${t.id} ${p.ang}`);
+    if (n++ < 60) for (const t of p.targets) assert.ok(roomOf(L, t.id, p.targets.map((x) => x.id)) >= 300, `${t.id} ${p.ang}`);
   }
 });
 test('blind', () => {

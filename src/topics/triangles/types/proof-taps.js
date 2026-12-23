@@ -1,5 +1,5 @@
 /* qtype tri-1-1-e "ההוכחה בשלוש לחיצות": why the angles of a triangle make 180°. A line through A parallel to BC. Taps 1 and 2: the angle at A
-   that equals ∢B (∢C), each in a drawing of its own turn. Step 3: why the three together are 180°. The letters stay ABC, as in the lesson. Pure, no React. */
+   that equals ∢B (∢C), in ONE triangle, turned for the second tap. Step 3: why the three together are 180°. The letters stay ABC, as in the lesson. Pure, no React. */
 import { bag, deckOf, pick, shuffle } from '../../equations-advanced/more-kit.js';
 import { cornersOf, heightFor, plain, turned } from './b3-kit.js';
 
@@ -28,9 +28,10 @@ export function figOf([b, c], turn, flip, of) {
     angles: [{ v: 'A', a: 'D', b: 'B', wide: true }, { v: 'A', a: 'B', b: 'C', wide: true }, { v: 'A', a: 'C', b: 'E', wide: true }, { id: `a:${of}`, v: of, a: 'A', b: of === 'B' ? 'C' : 'B', arcs: 1 }],
   };
 }
-function part(r, of, but) {
+/** same = the first tap's part: the second one is the same triangle, turned */
+function part(r, of, same) {
   let fig, h = null, turn, flip, ang;
-  for (let t = 0; t < 60 && !h; t++) { ang = pick(r, PAIRS); turn = pick(r, TURNS.filter((x) => x !== but)); flip = r() < 0.5; fig = figOf(ang, turn, flip, of); h = heightFor([fig], { hs: [200, 240], parts: ['AB', 'AC', 'BC'], min: 64 }); }
+  for (let t = 0; t < 60 && !h; t++) { ang = same ? same.ang : pick(r, PAIRS); turn = pick(r, TURNS.filter((x) => !same || x !== same.turn)); flip = same ? same.flip : r() < 0.5; fig = figOf(ang, turn, flip, of); h = heightFor([fig], { hs: [200, 240], parts: ['AB', 'AC', 'BC'], min: 64 }); }
   const other = of === 'B' ? 'C' : 'B';
   return {
     of, ang, turn, flip, fig, h, ask: `לחצו על הזווית ליד [[A]] ששווה לזווית המסומנת, [[∢${of}]]`,
@@ -41,18 +42,18 @@ function part(r, of, but) {
   };
 }
 export const WHY = [
-  { key: 'flat', text: 'שלוש הזוויות ליד [[A]] יוצרות יחד זווית שטוחה' },
+  { key: 'flat', text: 'שלוש הזוויות ליד [[A]] יושבות יחד על ישר אחד' },
   { key: 'alt', text: 'זוויות מתחלפות בין ישרים מקבילים תמיד משלימות ל-[[180°]]' },
   { key: 'all', text: 'כך זה בכל משולש, ולכן זה נכון גם במשולש הזה' },
 ];
 const NO = { alt: 'זוויות מתחלפות בין ישרים מקבילים שוות זו לזו, לא משלימות', all: 'זה מה שרוצים להוכיח, אז אי אפשר להסתמך על זה' };
 export const KINDS = ['BC', 'CB'];
 export function makeCard(r, kind, key) {
-  const one = part(r, kind[0]), two = part(r, kind[1], one.turn);
+  const one = part(r, kind[0]), two = part(r, kind[1], one);
   return {
     key, kind, one: { ...one, label: TEXT.labels[0] }, two: { ...two, label: TEXT.labels[1] },
     choice: { label: TEXT.labels[2], ask: 'למה סכום שלוש הזוויות של המשולש הוא [[180°]]?', opts: shuffle(r, WHY), right: 'flat', why: 'אחת מהן היא [[∢BAC]], והשתיים האחרות שוות ל-[[∢B]] ול-[[∢C]]', wrong: (k) => NO[k] },
-    sig: `${kind}${one.ang}${one.turn}${one.flip}|${two.ang}${two.turn}${two.flip}`,
+    sig: `${kind}${one.ang}${one.turn}${one.flip}|${two.turn}`,
   };
 }
 export const makeDeck = (r = Math.random) => deckOf(r, bag(r, KINDS), makeCard, 'pt');

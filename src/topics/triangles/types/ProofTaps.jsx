@@ -6,9 +6,10 @@ import '@/styles/qt-tri-b3.css';
 import StepRun from '../../statistics/more-run';
 import { Glued } from '../../statistics/more-ui';
 import { geoTap } from '@/components/geo/GeoTap';
+import { angleBadge } from './AngleBadge';
 import { TEXT, makeDeck } from './proof-taps';
 
-const tap = ({ label, ask, fig, h, figLabel, targets, states, right, msg, solved }, bring) => geoTap({ label, ask, fig, h, figLabel, targets, states, right, msg, solved, bring, hint: TEXT.hint, empty: TEXT.empty });
+const tap = ({ label, ask, fig, h, figLabel, targets, states, right, msg, solved }, bring) => geoTap({ label, ask, fig, h, figLabel, targets, states, right, msg, solved, bring, draw: angleBadge, hint: TEXT.hint, empty: TEXT.empty });
 const view = (it) => ({
   title: TEXT.title, lesson: TEXT.lesson,
   head: <><p className="tb3-note"><Glued text={TEXT.note} /></p><p className="srn-story tb3-story"><Glued text={TEXT.given} /></p></>,

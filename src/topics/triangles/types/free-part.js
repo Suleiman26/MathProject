@@ -8,7 +8,7 @@ export const TEXT = {
   title: 'הנתון שמקבלים בחינם', labels: ['1. השוויון החסר', '2. משפט החפיפה'],
   ask1: 'יש עוד שוויון בין המשולשים, שלא כתוב בנתון. לחצו על הצלע או על הזווית שלו', ask2: 'לפי איזה משפט המשולשים חופפים?',
   hint: 'לחצו על צלע או על זווית, ואחר כך על "בדיקה"', empty: 'קודם לחצו על צלע או על זווית בציור',
-  lesson: 'צלע משותפת, זווית משותפת וזוויות קדקודיות נותנות שוויון גם כשהוא לא כתוב בנתון',
+  lesson: 'צלע משותפת, זווית משותפת וזוויות קודקודיות נותנות שוויון גם כשהוא לא כתוב בנתון',
 };
 export const THEOREMS = ['צ.צ.צ', 'צ.ז.צ', 'ז.צ.ז', 'צ.צ.ז', 'ז.ז.צ'];
 export const LETTERS = ['ABCDE', 'KLMNP', 'PQRST', 'DEFGH'];
@@ -48,8 +48,8 @@ export const CASES = {
 };
 /** each of the three theorems is right in a third of the cards */
 export const KINDS = Object.keys(CASES), WEIGHTS = KINDS.map((k) => ({ 0: 2, 1: 1, 2: 2 })[CASES[k].th]);
-const HAVE = ['שלוש צלעות', 'שתי צלעות והזווית שביניהן', 'שתי זוויות והצלע שביניהן'];
-const NEED = ['שלוש צלעות', 'זווית בין שתי צלעות', 'צלע בין שתי זוויות', 'זווית מול הצלע הגדולה מבין שתיים', 'צלע שלא נמצאת בין שתי הזוויות'];
+const HAVE = ['שלוש צלעות', 'שתי צלעות והזווית הכלואה', 'שתי זוויות והצלע הכלואה'];
+const NEED = ['שלוש צלעות', 'זווית כלואה בין שתי צלעות', 'צלע כלואה בין שתי זוויות', 'זווית מול הצלע הגדולה מבין שתיים', 'צלע לא כלואה'];
 const TURNS = Array.from({ length: 12 }, (_, i) => i * 30);
 
 export function makeCard(r, kind, key) {
@@ -61,7 +61,8 @@ export function makeCard(r, kind, key) {
   const id = (s) => (s[0] === 's' ? `s:${N(s)}` : `a:${bare(s).a[0]}${bare(s).v}${bare(s).a[1]}`);
   const name = (s) => { if (s[0] === 's') return N(s); const { a, v } = bare(s); return single(v) ? `∢${v}` : `∢${a[0]}${v}${a[1]}`; };
   const given = C.given.map((g) => shuffle(r, g)), gParts = C.given.flat();
-  const more = { kite: ['a012', 'a032'], para: ['a012', 'a230'], bow: ['a041', 'a243', 'a142', 'a340'], over: ['a102'] }[C.fig];
+  // two angles given (k3): the third ones are equal too (180°), so they are not there to be tapped and refused
+  const more = { kite: kind === 'k3' ? [] : ['a012', 'a032'], para: ['a012', 'a230'], bow: ['a041', 'a243', 'a142', 'a340'], over: ['a102'] }[C.fig];
   for (let t = 0; t < 80 && !h; t++) {
     shape = pick(r, pick(r, HALVES[C.fig])); turn = pick(r, TURNS); F = FIGS[C.fig](shape);
     const angs = [...new Set([...gParts.filter((s) => s[0] === 'a'), ...more])].map((s) => { const g = C.given.findIndex((x) => x.includes(s)), { a, v } = bare(s); return { id: id(s), v, a: a[0], b: a[1], ...(g >= 0 ? { arcs: g + 1 } : { wide: true }) }; });
@@ -85,7 +86,7 @@ export function makeCard(r, kind, key) {
     if (!inTri(s)) return s[0] === 's' ? `[[${name(s)}]] היא לא צלע שלמה של אחד המשולשים` : `[[${name(s)}]] היא לא זווית של אחד משני המשולשים`;
     return `על [[${name(s)}]] לא נתון כלום`;
   };
-  const what = C.fig === 'bow' ? `[[${name(F.free[0])} = ${name(F.free[1])}]] כי אלה זוויות קדקודיות` : C.fig === 'over' ? `[[${name(F.free[0])}]] היא זווית משותפת לשני המשולשים` : `[[${name(F.free[0])}]] היא צלע משותפת לשני המשולשים`;
+  const what = C.fig === 'bow' ? `[[${name(F.free[0])} = ${name(F.free[1])}]] כי אלה זוויות קודקודיות` : C.fig === 'over' ? `[[${name(F.free[0])}]] היא זווית משותפת לשני המשולשים` : `[[${name(F.free[0])}]] היא צלע משותפת לשני המשולשים`;
   return {
     key, kind, shape, turn, fig, h, tris: T, eqs, th: C.th, letters: l,
     intro: `נתון: [[${eqs[0]}]] ו-[[${eqs[1]}]]`, goal: `המשולשים: [[△${T[0]}]] ו-[[△${T[1]}]]`,

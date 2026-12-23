@@ -48,7 +48,10 @@ test('every drawing: a finger on the middle of a side means it', () => {
   for (const c of cards.slice(0, 250)) {
     drawingOk(`${c.letters.join('')}${c.turn}`, c.fig, { h: H, pad: PAD, targets: c.targets, need: 2, from: 0.38, to: 0.62, off: 3 });
     drawingOk(`m${c.turn}${c.marked.at}`, c.marked.fig, { h: H3, pad: PAD });
-    const L = layout(c.fig, { H, pad: PAD }); c.targets.forEach((t) => assert.ok(pxOf(L, t.name) >= 50));
+    const L = layout(c.fig, { H, pad: PAD });
+    // every letter: clearly nearest to its own point
+    for (const t of L.texts) { const d = (n) => Math.hypot(L.pts[n][0] - t.x, L.pts[n][1] - t.y), o = Object.keys(L.pts).filter((n) => n !== t.text).map(d); assert.ok(d(t.text) + 8 <= Math.min(...o), `${t.text} ${d(t.text)} ${Math.min(...o)}`); }
+    c.targets.forEach((t) => assert.ok(pxOf(L, t.name) >= 50));
   }
 });
 test('blind', () => {

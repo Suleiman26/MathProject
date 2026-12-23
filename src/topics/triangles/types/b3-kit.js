@@ -1,6 +1,6 @@
 /* Shared by the "tap the drawing" types of batch B3 (qtypes tri-3-1-d, 3-5-e, 3-2-f, 1-1-e, 3-11-e, 4-1-f). Pure, no React.
    The tap step: src/components/geo/GeoTap.jsx. Tests: ./b3-testkit.mjs */
-import { layout } from '../../../components/geo/geo-core.js';
+import { BADGE_R, badgeErrors, layout } from '../../../components/geo/geo-core.js';
 import { side } from './right.js';
 
 const DEG = 180 / Math.PI;
@@ -39,4 +39,17 @@ export function heightFor(figs, { hs = [168, 200, 240], pad, parts = [], min = 5
     const L = layout(f, { H, pad });
     return !L.errors.length && L.s >= share * big && parts.every((ab) => pxOf(L, ab) >= min) && (!also || also(L));
   })) || null;
+}
+
+/** the ✓ / ✕ of a tapped angle: INSIDE the angle, just past its arc (the kit puts it on the far side of the corner, where it
+    can stand beside another line or in another angle). null = no clear place, the kit's own one stays */
+export function insideSpot(L, id) {
+  const an = L.angles.find((a) => a.id === id);
+  if (!an) return null;
+  // on the bisector, or a little beside it (up to 14°: the narrowest half angle here is 18°)
+  for (const t of [0, 0.12, -0.12, 0.24, -0.24]) {
+    const c = Math.cos(t), s = Math.sin(t), u = [an.bis[0] * c - an.bis[1] * s, an.bis[0] * s + an.bis[1] * c];
+    for (let d = an.outer + BADGE_R + 2; d <= an.outer + 60; d += 2) { const p = [an.v[0] + u[0] * d, an.v[1] + u[1] * d]; if (!badgeErrors(L, p).length) return p; }
+  }
+  return null;
 }
