@@ -16,7 +16,7 @@ export const PAIRS = RECTS.flatMap((p) => RECTS.filter((q) => q !== p).flatMap((
 
 export const sides = ([p, q]) => [Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1])];
 export const corners = ([p, q]) => [p, [q[0], p[1]], q, [p[0], q[1]]];
-const area = (v) => `${N(v)} ${CM2}`, long = (v) => `${N(v)} ${CM}`;
+const area = (v) => `${N(v)}\u00a0${CM2}`, long = (v) => `${N(v)}\u00a0${CM}`;
 export function check([s, p], pts) {
   const q = sides(pts); if (!q[0] || !q[1]) return { empty: true, note: TEXT.flat };
   const okS = S(q) === s, okP = P(q) === p; if (okS && okP) return { ok: true };

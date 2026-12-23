@@ -6,7 +6,7 @@ import { checkNums } from './qd-kit.js';
 import { WIN, N, CM2, UNIT, area2, cuts, dash, onLine, poly, sq, whole, within, wrongShape } from './g1-kit.js';
 
 export const TEXT = {
-  title: 'דלתון בשטח מוזמן', label1: '1. בונים דלתון', label2: { more: '2. דלתון אחר, אותו שטח', times: '2. מכפלת האלכסונים' }, row: 'מכפלת האלכסונים', head: UNIT,
+  title: 'דלתון בשטח מוזמן', label1: '1. בונים דלתון', label2: { more: '2. עוד דלתון', times: '2. מכפלת האלכסונים' }, row: 'מכפלת האלכסונים', head: UNIT,
   line: 'שלוש נקודות על ישר אחד, ואין מרובע. הזיזו אחת מהן',
   lesson: 'שטח הדלתון הוא מכפלת האלכסונים חלקי [[2]], ולכן דלתונים שונים יכולים להיות באותו שטח',
 };
@@ -33,7 +33,7 @@ export function check(area, pts, first) {
   const q = quadOf(pts); if (!q) return { empty: true, note: TEXT.line };
   if (!isKite(q)) return whole(noKite(q));
   if (isRhomb(q)) return whole('כל הצלעות שוות: זה מעוין, וכאן מחפשים דלתון שאינו מעוין');
-  const a = area2(q) / 2; if (a !== area) return whole(`זה דלתון, אבל השטח שלו הוא ${N(num(a))} ${CM2}`);
+  const a = area2(q) / 2; if (a !== area) return whole(`זה דלתון, אבל השטח שלו הוא ${N(num(a))}\u00a0${CM2}`);
   if (first && String(diags(q)) === String(diags(quadOf(first)))) return whole('השטח נכון, אבל האלכסונים באותם אורכים כמו בדלתון הראשון');
   return { ok: true };
 }
@@ -57,12 +57,12 @@ const show = (r, s, not) => { const l = byArea(s).filter((q) => !not || String(d
 export function step1(it) {
   return {
     label: TEXT.label1, ask: it.ask1, look: 'dots', win: WIN, n: 4, clearNote: 'all', own: drawn('rect'), check: (pts) => check(it.area, pts), missed: (pts) => [wrongShape(quadOf(pts))], answer: it.show1, after: drawn('rect'),
-    onValue: (pts) => { it.first = pts; }, solved: (pts, gave) => (gave ? 'זה דלתון אחד שמתאים, ויש עוד הרבה' : `זה דלתון, והשטח שלו ${N(it.area)} ${CM2}`),
+    onValue: (pts) => { it.first = pts; }, solved: (pts, gave) => (gave ? 'זה דלתון אחד שמתאים, ויש עוד הרבה' : `זה דלתון, והשטח שלו ${N(it.area)}\u00a0${CM2}`),
   };
 }
 /** the line of a kite whose diagonals are whole numbers names them */
 export function said(q) {
-  const [a, b] = diags(q).map(Math.sqrt); return Number.isInteger(a) && Number.isInteger(b) ? `האלכסונים ${N(num(b))} ו-${N(num(a))}, והשטח ${N(`{${num(b)} * ${num(a)}|2} = ${num((a * b) / 2)}`)}` : `מכפלת האלכסונים היא ${N(num(a * b))}, והשטח הוא חצי ממנה`;
+  const [a, b] = diags(q).map(Math.sqrt); return Number.isInteger(a) && Number.isInteger(b) ? `האלכסונים ${N(num(b))} ו-${N(num(a))}, והשטח ${N(`${num(b)} * ${num(a)} : 2 = ${num((a * b) / 2)}`)}` : `מכפלת האלכסונים היא ${N(num(a * b))}, והשטח הוא חצי ממנה`;
 }
 export function step2(it) {
   const first = it.first || it.show1;
@@ -87,8 +87,8 @@ export function times(it) {
 }
 export function card(r, key, kind, area) {
   const show1 = show(r, area), it = { key, kind, area, show1, show2: kind === 'more' ? show(r, area, show1) : null, sig: `${kind}-${area}` };
-  it.ask1 = `בנו דלתון ששטחו ${N(area)} ${CM2}, ושאינו מעוין: סמנו את ארבעת הקודקודים שלו`;
-  it.ask2 = kind === 'more' ? `בנו עוד דלתון ששטחו ${N(area)} ${CM2}, אבל עם אלכסונים באורכים אחרים (גם הוא לא מעוין)` : 'מהי מכפלת האלכסונים של הדלתון שבציור?';
+  it.ask1 = `בנו דלתון ששטחו ${N(area)}\u00a0${CM2}, ושאינו מעוין: סמנו את ארבעת הקודקודים שלו`;
+  it.ask2 = kind === 'more' ? `בנו עוד דלתון לא מעוין ששטחו ${N(area)}\u00a0${CM2}, עם אלכסונים באורכים אחרים` : 'מהי מכפלת האלכסונים של הדלתון שבציור?';
   it.check2 = times(it);
   return it;
 }

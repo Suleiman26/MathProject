@@ -29,11 +29,11 @@ export const check = (it, D) => (isPara(it.A, it.B, it.C, D) ? { ok: true } : fa
 export const given = (it) => [poly('half', [it.A, it.B, it.C], false), point(it.A, 'A'), point(it.B, 'B'), point(it.C, 'C')];
 /** D joined to C and to A: exactly the sides the student's own point gives */
 export const own = (it, D) => (D ? [poly('own2', [it.C, D, it.A], false), point(D, 'D')] : []);
-/** the finished parallelogram; the same step twice (dashed), then the given angle and the asked ones */
+/** the finished parallelogram; the same step twice (dashed, unless a side lies on the rows and would be covered), then the given angle and the asked ones */
 export function drawn(it, k) {
   const turn = (p, q) => (it.turn ? [p[0], q[1]] : [q[0], p[1]]), { A, B, C, D } = it;
   return [
-    poly('para', [A, B, C, D]), ...(it.flat ? [] : [dash('walk', [B, turn(B, C), C]), dash('walk', [A, turn(A, D), D])]),
+    poly('para', [A, B, C, D]), ...(!it.steps ? [] : [dash('walk', [B, turn(B, C), C]), dash('walk', [A, turn(A, D), D])]),
     ...(k ? [arc(B, A, C), ...(k > 1 ? [arc(D, C, A), arc(A, B, D, 0.6)] : [])] : []), point(D, 'D'),
   ];
 }
@@ -56,7 +56,7 @@ export function angles(it) {
 }
 export function card(key, kind, A, B, C, turn = false) {
   const D = plus(A, vec(B, C)), b = Math.round(angleAt(B, A, C)), v = vec(B, C);
-  const it = { key, kind, A, B, C, D, b, turn, flat: !v[0] || !v[1], sig: `${A}-${B}-${C}` };
+  const w = vec(A, B), it = { key, kind, A, B, C, D, b, turn, flat: !v[0] || !v[1], steps: !!(v[0] && v[1] && w[0] && w[1]), sig: `${A}-${B}-${C}` };
   it.ask2 = `במקבילית הזאת [[∢B ≈ ${b}°]] (מעוגל למעלות שלמות). מצאו את [[∢D]] ואת [[∢A]]`;
   it.check2 = angles(it);
   it.solved2 = `[[∢D ≈ ${b}°]] כי היא נגדית ל-[[∢B]], והזווית הסמוכה היא [[∢A ≈ ${180 - b}°]]`;

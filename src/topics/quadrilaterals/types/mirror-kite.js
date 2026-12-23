@@ -23,7 +23,7 @@ export function check(it, L) {
   if (dot(vec(it.R, L), vec(it.T, it.B)) !== 0) return { msg: `${it.stand ? `${l} לא באותו גובה כמו ${r}` : `${l} לא בדיוק מול ${r}`}: הקטע ${N('RL')} לא חותך את ${tb} בזווית ישרה`, bad };
   return { msg: `${r} ו-${l} לא רחוקות מהישר ${tb} באותה מידה: מ-${r} אל הישר ${N(far(it, it.R))}, ומ-${l} אל הישר ${N(far(it, L))}`, bad };
 }
-export const given = (it) => [dash('axis', across(it.T, it.B)), poly('half', [it.T, it.R, it.B]), point(it.T, 'T'), point(it.R, 'R'), point(it.B, 'B')];
+export const given = (it) => [dash('axis', across(it.T, it.B)), poly('half', [it.T, it.R, it.B], false), point(it.T, 'T'), point(it.R, 'R'), point(it.B, 'B')];
 export const own = (it, L) => (L ? [...(onLine(L, it.T, it.B) ? [] : [poly('own2', [it.T, L, it.B], false)]), point(L, 'L')] : []);
 export function drawn(it, k) {
   const { T, R, B, L, M } = it;
@@ -31,7 +31,7 @@ export function drawn(it, k) {
 }
 export const step1 = (it, k = 0) => ({
   label: TEXT.label1, ask: `סמנו את ${N('L')}: השיקוף של ${N('R')} בישר ${N('TB')}, כמו במראה. כך יוצא הדלתון ${N('TRBL')}`, look: 'dots', win: WIN, n: 1, clearNote: 'all', given: given(it), own: ([L]) => own(it, L),
-  check: ([L]) => check(it, L), answer: [it.L], after: () => drawn(it, k), solved: `${N('L')} בדיוק מול ${N('R')}, במרחק ${N(it.half)} משבצות מהצד השני של הישר ${N('TB')}`,
+  check: ([L]) => check(it, L), answer: [it.L], after: () => drawn(it, k), solved: `${N('L')} נמצאת מול ${N('R')}, וגם היא במרחק ${N(it.half)} משבצות מ-${N('TB')}`,
 });
 
 const sign = (x) => (Math.abs(x - Math.round(x)) < 1e-9 ? '=' : '≈');

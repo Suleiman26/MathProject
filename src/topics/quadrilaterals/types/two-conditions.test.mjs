@@ -9,7 +9,7 @@ import { about, deckRules, inside, lint, look, share, texts3 } from './g1-testki
 const N = 3000, cards = []; { const d = makeDeck(seeded(5)); for (let i = 0; i < N; i++) cards.push(d()); }
 const all = PAIRS.map((p, i) => card(`k${i}`, p)), wh = (p, q) => [Math.abs(p[0] - q[0]), Math.abs(p[1] - q[1])];
 /** the area and the perimeter that the student reads in the question */
-const want = (t) => ({ s: Number(t.match(/\[\[(\d+)\]\] סמ"ר/)[1]), p: Number(t.match(/\[\[(\d+)\]\] ס"מ/)[1]) });
+const want = (t) => ({ s: Number(t.match(/\[\[(\d+)\]\]\sסמ"ר/)[1]), p: Number(t.match(/\[\[(\d+)\]\]\sס"מ/)[1]) });
 const pairs = SPOTS.flatMap((p, i) => SPOTS.slice(i + 1).map((q) => [p, q]));
 
 test('every card, every two crossings (4,851): judged as the text says, every message true', () => {
