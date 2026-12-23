@@ -43,7 +43,7 @@ export const turns = (b) => turnsOf(L4.slice(0, 3), angs(L4, b), 'BC');
 export function small(p) {
   const L = miniLayout(figure({ ...p, l: L4, bisected: true })), F = L.pts._M;
   const alt = L.lines.find((g) => g.kind === 'helper');
-  return L.marks.ticks.every((t) => (t.id.includes('_M') || distPointSeg([(t.x1 + t.x2) / 2, (t.y1 + t.y2) / 2], alt.a, alt.b) >= 9) && Math.hypot((t.x1 + t.x2) / 2 - F[0], (t.y1 + t.y2) / 2 - F[1]) >= (t.id.includes('_M') ? 11 : 14));
+  return L.marks.ticks.every((t) => (t.id.includes('_M') || distPointSeg([(t.x1 + t.x2) / 2, (t.y1 + t.y2) / 2], alt.a, alt.b) >= 9) && Math.hypot((t.x1 + t.x2) / 2 - F[0], (t.y1 + t.y2) / 2 - F[1]) >= (t.id.includes('_M') ? 16 : 14));
 }
 /** every small triangle: { b, to, turn }; `both`: a triangle and turn that can carry either altitude */
 export const SHAPES = BASES.flatMap((b) => turns(b).map((turn) => ({ b, turn }))).filter((s) => ['base', 'leg'].every((to) => small({ ...s, to })));
