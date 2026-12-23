@@ -19,7 +19,11 @@ export const TRI_MORE = {
   '2. סוגי משולשים': [
     { id: 'tri-2-1-h', label: 'צלעות עם נעלם', Comp: lazyType(() => import('./types/SidesKind.jsx')) },
   ],
-  '4. חפיפה': [],
+  '4. חפיפה': [
+    { id: 'tri-4-1-a', label: 'מהחפיפה לערך חסר', Comp: lazyType(() => import('./types/MatchValue.jsx')) },
+    { id: 'tri-4-1-g', label: 'סדר הקודקודים', Comp: lazyType(() => import('./types/LetterOrder.jsx')) },
+    { id: 'tri-4-1-c', label: 'מה חסר לחפיפה?', Comp: lazyType(() => import('./types/WhatMissing.jsx')) },
+  ],
   'ישר זווית': [
     { id: 'tri-3-1-a', label: 'איפה הזווית הישרה?', Comp: lazyType(() => import('./types/WhereRight.jsx')) },
     { id: 'tri-3-1-g', label: 'איזה אורך לא ייתכן?', Comp: lazyType(() => import('./types/NotPossible.jsx')) },
@@ -57,5 +61,6 @@ export const TRI_MORE = {
   'שווה צלעות': [
     { id: 'tri-3-11-h', label: 'היקף נתון', Comp: lazyType(() => import('./types/SidePerimeter.jsx')) },
     { id: 'tri-3-11-g', label: 'שתי צלעות שוות וזווית אחת', Comp: lazyType(() => import('./types/Sixty.jsx')) },
+    { id: 'tri-3-11-c', label: 'משולשים צמודים', Comp: lazyType(() => import('./types/Joined.jsx')) },
   ],
 };
