@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from './more-kit.js';
-import { makeDeck, KINDS, WEIGHTS, why1, wrong1, msg2, check2, solved2, lesson, OPTS, why3, ask3, rows3, check3, once3, EMPTY3, solved3 } from './undefined-at.js';
+import { makeDeck, KINDS, WEIGHTS, why1, wrong1, msg2, check2, solved2, lesson, OPTS, why3, ask3, rows3, check3, once3, EMPTY3, HALF3, solved3 } from './undefined-at.js';
 import { fx, clean, lintW } from './more-testkit.mjs';
 
 const cards = (seed, n) => { const d = makeDeck(seeded(seed)); return Array.from({ length: n }, d); };
@@ -90,7 +90,10 @@ test('step 3 comes exactly where a factor cancels: there, and only there, the fr
     // the right value, in every form
     const over = red.startsWith('{'), d = over ? Math.round(1 / R(at)) : 1, good = over ? [1, d] : [R(at), 1];
     assert.deepEqual(check3(it, typed(it, ...good)).ok, [true]);
-    if (rows3(it)[0].frac) { assert.deepEqual(check3(it, [['-2', String(-2 * d)]]).ok, [true]); assert.ok(check3(it, [['1', '']]).note); assert.ok(check3(it, [['1', '0']]).note); }
+    if (rows3(it)[0].frac) { assert.deepEqual(check3(it, [['-2', String(-2 * d)]]).ok, [true]); for (const v of [['1', ''], ['', '5']]) assert.deepEqual(check3(it, [v]), { missing: [0], note: HALF3 });
+      assert.match(check3(it, [['1', '0']]).note, /המכנה לא/);
+      // the sign: the minus may be missing or extra on top OR below, so the line asks for the value and blames neither
+      for (const v of [['-1', String(d)], ['1', String(-d)]]) { const m = check3(it, [v]).msgs[0]; assert.match(m, /^בדקו את הסימן: כמה יוצא/); assert.ok(!/של המכנה/.test(m)); } }
     const [l, r] = mathOf(solved3(it))[0].split(' = '); assert.ok(Math.abs(fx(l)(0) - R(at)) < 1e-9 && Math.abs(fx(r)(0) - R(at)) < 1e-9, solved3(it));
     const [u, w] = mathOf(lesson(it)).at(-1).split(' = '); assert.equal(u, red); assert.ok(Math.abs(fx(w)(0) - R(at)) < 1e-9, lesson(it));
     for (const t of [why3(it)]) assert.deepEqual(lintW(t, 32), []);

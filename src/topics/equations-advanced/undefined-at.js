@@ -108,7 +108,7 @@ export function msg3({ hole: h }, v) {
   if (v.n === 0) return `[[0]] יוצא במונה של השבר המקורי, אבל שם גם המכנה מתאפס. הציבו ${put} ב-[[${h.red}]]`;
   if (h.over) {
     if (is(h.d)) return `זה הערך של [[${h.lin}]] לבדו. מה כתוב מעליו?`;
-    if (is(-1, h.d)) return 'בדקו את הסימן של המכנה';
+    if (is(-1, h.d)) return `בדקו את הסימן: כמה יוצא [[${h.lin}]] כאשר ${put}?`;
     if (is(1, h.at)) return `המכנה הוא [[${h.lin}]], לא רק [[x]]`;
     if (is(1, m)) return `המכנה הוא [[${h.lin}]]: הציבו גם את ה-[[x]]`;
     if (is(1, -h.at + m)) return `בדקו את הסימן של ה-[[x]] שהצבתם: ${put}`;
@@ -123,9 +123,12 @@ export function msg3({ hole: h }, v) {
   return `הציבו ${put} ב-[[${h.red}]], ולא בשבר המקורי`;
 }
 export const EMPTY3 = 'עוד לא כתבתם תשובה: כתבו אותה, ואז לחצו על בדיקה';
+export const HALF3 = 'כתבו מספר שלם בכל אחת משתי התיבות';
 export function check3(it, vals) {
   const h = it.hole, f = frac3(h), r = checkMixed([f ? [1, h.d] : h.d], vals, (i, v) => msg3(it, f ? v : { n: v, d: 1 }), [TEXT.row3]);
-  return r.empty ? { missing: [0], note: EMPTY3 } : noStop(r);
+  if (r.empty) return { missing: [0], note: EMPTY3 };
+  if (f && r.missing && vals[0].some((s) => !String(s ?? '').trim())) return { missing: r.missing, note: HALF3 };
+  return noStop(r);
 }
 /** the same wrong value again: a yellow note, not a new try */
 export const once3 = (it, vals) => onceCheck(it, 'after', vals.map((v) => (Array.isArray(v) ? v.map((s) => String(s).trim()).join('/') : v)), () => check3(it, vals));
