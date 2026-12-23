@@ -79,11 +79,13 @@ export function valueFig(l, base, q) {
   const id = aid(x, v, f);
   return { fig: drawCev(P, l, { sides: legTicks(l), angles: [sq, { id, v, a: x, b: f, arcs: 1, ...(ask ? { ask: `${q.X}°` } : { value: `${q.G}°` }) }] }), part: ask ? id : null };
 }
+/** an angle at the apex is written close to its arc only where half of the apex is 33° or more */
+export const WIDE = BASES.filter((b) => b <= 57);
 export const KINDS = [2, 3, 4].flatMap((n) => ASKS.map((q) => `${n}-${q}`));
 export function makeCard(r, kind, key) {
   const [n, what] = [Number(kind[0]), kind.slice(2)], l = pick(r, ISO_LETTERS);
   let base, q, d;
-  do { base = pick(r, BASES); q = valueOf(r, what, l, base); d = valueFig(l, base, q); } while (!clean(d.fig));
+  do { base = pick(r, what.startsWith('apex') ? WIDE : BASES); q = valueOf(r, what, l, base); d = valueFig(l, base, q); } while (!clean(d.fig));
   const right = shuffle(r, Object.keys(TRUE)).slice(0, n), wrong = shuffle(r, Object.keys(FALSE)).slice(0, 6 - n);
   const opts = shuffle(r, [...right, ...wrong]).map((k) => ({ key: k, text: `[[${(TRUE[k] || FALSE[k])(l)}]]` })), [v, b, c, f] = l;
   return {

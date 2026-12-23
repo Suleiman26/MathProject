@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { textBox } from '../../../components/geo/geo-core.js';
+import { layout, snugH, textBox } from '../../../components/geo/geo-core.js';
 import { ISO_LETTERS, isoPoints, lookAlike } from './cev.js';
 import { about, angle, deckRules, figOk, len, lint, passes, places, refused, sample, share } from './tri-testkit.mjs';
 import { BASES, FALSE, TEXT, TRUE, W, WHY, foldAt, makeDeck } from './fold-altitude.js';
@@ -48,7 +48,7 @@ test('the fold: B goes straight to C; its letter never meets a line or another l
 test('step 3: the value fits the drawing, every message is true', () => {
   for (const c of cards) {
     const L = figOk(c.fig, { at: c.sig }), [, b, cc] = c.l, q = c.q; assert.ok(L);
-    if (!q.long) { const real = 90 - c.base; assert.equal(q.G, q.what === 'apexWhole' ? real : 2 * real); }
+    if (!q.long) { const P = layout(c.fig, { H: snugH(c.fig) }), t = P.texts.find((x) => /[°?]/.test(x.text)), a = P.pts[c.l[0]]; assert.ok(Math.hypot(t.x - a[0], t.y - a[1]) <= 68, c.sig); const real = 90 - c.base; assert.equal(q.G, q.what === 'apexWhole' ? real : 2 * real); }
     assert.equal(q.X, /Whole|whole/.test(q.what) ? 2 * q.G : q.G / 2); assert.ok(passes(q.check([String(q.X)])));
     for (const n of [0, q.G, 2 * q.G, q.G / 2, 90, q.X + 1]) if (n !== q.X) refused(q.check([String(n)]));
     assert.ok(c.fig.points[b][0] < c.fig.points[cc][0]);
