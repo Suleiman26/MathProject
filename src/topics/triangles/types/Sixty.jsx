@@ -26,4 +26,4 @@ const view = (it, st) => {
     ],
   };
 };
-export default function Sixty() { return <Run makeDeck={makeDeck} view={view} cls="te-deg" />; }
+export default function Sixty() { return <Run makeDeck={makeDeck} view={view} cls="te-deg te-long" />; }

@@ -50,3 +50,7 @@ export function multiText(picked, right, say) {
   const own = say && say(picked), { wrong } = checkMulti(picked, right);
   return own || (wrong.length ? (wrong.length === 1 ? 'אחד הסימונים לא נכון' : 'יש סימונים לא נכונים') : 'חסר עוד סימון');
 }
+
+/** FillStep: the class of one part in the list. `step-done` is a feedback class of mp-runtime (one "ok" row in the students' numbers),
+    so a part whose answer was SHOWN never carries it: a shown answer writes no row, as in every other step */
+export const fillItemClass = (how, now) => `gk-fill-it${how === 'shown' ? ' is-shown' : how ? ' step-done' : now ? ' is-now' : ''}`;
