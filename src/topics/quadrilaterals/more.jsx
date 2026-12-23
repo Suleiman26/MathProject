@@ -26,17 +26,20 @@ export const QD_MORE = {
     { id: 'qd-2-2-b', label: 'אותו שטח, היקף אחר', Comp: lazyType(() => import('./types/SameArea.jsx')) },
     { id: 'qd-2-2-c', label: 'צלעות כביטויים', Comp: lazyType(() => import('./types/SideExprs.jsx')) },
     { id: 'qd-2-1-a', label: 'חדר בצורת ר׳', Comp: lazyType(() => import('./types/LRoom.jsx')) },
+    { id: 'qd-2-1-f', label: 'שטח או היקף?', Comp: lazyType(() => import('./types/AreaOrPerimeter.jsx')) },
   ],
   'מעוין': [
     { id: 'qd-3-1-c', label: 'המשולש שבתוך המעוין', Comp: lazyType(() => import('./types/RhombInside.jsx')) },
     { id: 'qd-3-2-a', label: 'שטח בשתי דרכים', Comp: lazyType(() => import('./types/TwoWays.jsx')) },
     { id: 'qd-3-4-g', label: 'מהשטח לאלכסון', Comp: lazyType(() => import('./types/AreaToDiagonal.jsx')) },
     { id: 'qd-3-2-b', label: 'חלון בצורת מעוין', Comp: lazyType(() => import('./types/RhombWindow.jsx')) },
+    { id: 'qd-3-1-e', label: 'מעוין או לא?', Comp: lazyType(() => import('./types/RhombusOrNot.jsx')) },
   ],
   'מקבילית': [
     { id: 'qd-4-1-g', label: 'מהמשך הצלע', Comp: lazyType(() => import('./types/PastSide.jsx')) },
     { id: 'qd-4-3-a', label: 'צלע מתוך ההיקף', Comp: lazyType(() => import('./types/OtherSide.jsx')) },
     { id: 'qd-4-2-a', label: 'שני גבהים', Comp: lazyType(() => import('./types/TwoHeights.jsx')) },
+    { id: 'qd-4-2-b', label: 'מצאו את הטעות', Comp: lazyType(() => import('./types/WrongHeight.jsx')) },
   ],
   'טרפז': [
     { id: 'qd-5-1-a', label: 'רק שתי זוויות', Comp: lazyType(() => import('./types/TwoAngles.jsx')) },
@@ -45,6 +48,7 @@ export const QD_MORE = {
     { id: 'qd-5-2-c', label: 'אלכסון חותך לשני משולשים', Comp: lazyType(() => import('./types/DiagonalCut.jsx')) },
     { id: 'qd-5-2-b', label: 'בונים טרפז בשטח נתון', Comp: lazyType(() => import('./types/BuildTrap.jsx')) },
     { id: 'qd-5-8-c', label: 'האם הטרפז קיים?', Comp: lazyType(() => import('./types/TrapExists.jsx')) },
+    { id: 'qd-5-1-f', label: 'איזה טרפז זה?', Comp: lazyType(() => import('./types/WhichTrapezoid.jsx')) },
   ],
   'דלתון': [
     { id: 'qd-6-1-a', label: 'זווית הראש והזווית שמולה', Comp: lazyType(() => import('./types/KiteHead.jsx')) },
@@ -52,5 +56,7 @@ export const QD_MORE = {
     { id: 'qd-6-1-g', label: 'זוויות הדלתון כביטויים', Comp: lazyType(() => import('./types/KiteExprs.jsx')) },
     { id: 'qd-6-2-c', label: 'למי מתאימה הנוסחה?', Comp: lazyType(() => import('./types/WhichFit.jsx')) },
     { id: 'qd-6-2-a', label: 'עפיפון מנייר', Comp: lazyType(() => import('./types/PaperKite.jsx')) },
+    { id: 'qd-6-4-c', label: 'פתרון עם טעות', Comp: lazyType(() => import('./types/WrongDiagonal.jsx')) },
+    { id: 'qd-6-2-f', label: 'מי אני?', Comp: lazyType(() => import('./types/WhoAmI.jsx')) },
   ],
 };
