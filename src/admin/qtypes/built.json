@@ -6410,6 +6410,131 @@
       "ref": "src/topics/quadrilaterals/types/OrderedKite.jsx, ordered-kite.js; src/components/graph/GraphStep.jsx"
     },
     {
+      "id": "qd-4-2-d",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › חותכים ומעבירים",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-2-d",
+      "type": "חותכים ומעבירים",
+      "desc": "חותכים משולש ממקבילית לאורך הגובה ומעבירים אותו לצד השני: מתקבל מלבן. מוצאים את הצלעות שלו ואת השטח של המקבילית.",
+      "answer": [
+        "build",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadrilaterals/types/CutAndMove.jsx, cut-and-move.js, pieces-kit.js, pieces-ui.jsx"
+    },
+    {
+      "id": "qd-4-1-f",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › מקבילית משני משולשים",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-1-f",
+      "type": "מקבילית משני משולשים",
+      "desc": "מסובבים עותק של משולש חצי סיבוב ומצמידים אותו לצלע המסומנת. מתקבלת מקבילית, ומוצאים את הזוויות שלה.",
+      "answer": [
+        "build",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TwoCopies.jsx, two-copies.js, pieces-kit.js, pieces-ui.jsx"
+    },
+    {
+      "id": "qd-3-2-d",
+      "date": "2026-12-23",
+      "tab": "3. מעוין › תרגול נוסף › המלבן שסביב המעוין",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-2-d",
+      "type": "המלבן שסביב המעוין",
+      "desc": "מעבירים את ארבעת המשולשים שבפינות המלבן אל תוך המעוין. מחשבים את שטח המלבן, ואז את שטח המעוין.",
+      "answer": [
+        "build",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/AroundRhombus.jsx, around-rhombus.js, pieces-kit.js, pieces-ui.jsx"
+    },
+    {
+      "id": "qd-1-1-e",
+      "date": "2026-12-23",
+      "tab": "1. ריבוע › תרגול נוסף › ריבוע מאריחים",
+      "href": "/topics/quadrilaterals?ch=1.%20%D7%A8%D7%99%D7%91%D7%95%D7%A2&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-1-1-e",
+      "type": "ריבוע מאריחים",
+      "desc": "מסדרים אריחים לריבוע מלא בעזרת מחוון. אחר כך מוצאים את הריבוע הגדול ביותר ממספר אחר של אריחים, וכמה אריחים נשארים.",
+      "answer": [
+        "slider",
+        "type-numbers"
+      ],
+      "level": "easy",
+      "ref": "src/topics/quadrilaterals/types/TileSquare.jsx, tile-square.js"
+    },
+    {
+      "id": "tri-3-2-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › שלושה באותו שטח",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-2-e",
+      "type": "שלושה באותו שטח",
+      "desc": "שני מחוונים משנים את הניצבים. מוצאים שלושה משולשים ישרי זווית שונים עם השטח הנתון.",
+      "answer": [
+        "slider"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/ThreeAreas.jsx, three-areas.js, b5-kit.js; src/components/slide/"
+    },
+    {
+      "id": "tri-3-3-d",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › מנחשים על הציר",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%99%D7%A9%D7%A8%20%D7%96%D7%95%D7%95%D7%99%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-3-d",
+      "type": "מנחשים על הציר",
+      "desc": "מנחשים את אורך הצלע החסרה על ציר מספרים, רואים באיזה תחום היא חייבת להיות, ואז מחשבים ומגלים כמה הניחוש היה רחוק.",
+      "answer": [
+        "drag-point",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/GuessLength.jsx, guess-length.js, b5-kit.js; src/components/line/"
+    },
+    {
+      "id": "tri-1-1-d",
+      "date": "2026-12-23",
+      "tab": "1. זוויות › תרגול נוסף › אפשר או אי אפשר?",
+      "href": "/topics/triangles?ch=1.%20%D7%96%D7%95%D7%95%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-1-1-d",
+      "type": "אפשר או אי אפשר?",
+      "desc": "גוררים קודקוד ובונים משולש עם הזוויות המבוקשות, או קובעים שאין משולש כזה ובוחרים למה.",
+      "answer": [
+        "drag-point",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/CanBuild.jsx, can-build.js, b5-kit.js; src/components/geo/GeoDrag.jsx"
+    },
+    {
+      "id": "tri-2-1-e",
+      "date": "2026-12-23",
+      "tab": "2. סוגי משולשים › תרגול נוסף › הגבול בין הסוגים",
+      "href": "/topics/triangles?ch=2.%20%D7%A1%D7%95%D7%92%D7%99%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-2-1-e",
+      "type": "הגבול בין הסוגים",
+      "desc": "המחוון משנה זווית אחת. מוצאים את הערך שבו סוג המשולש מתחלף, את המעלה שלידו, וכמה ערכים שלמים נותנים משולש חד זווית.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/KindEdge.jsx, kind-edge.js, b5-kit.js; src/components/slide/"
+    },
+    {
+      "id": "tri-3-10-e",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה שוקיים › הגובה לבסיס › תרגול נוסף › הבסיס על סרגל",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A9%D7%95%D7%A7%D7%99%D7%99%D7%9D%20%E2%80%BA%20%D7%94%D7%92%D7%95%D7%91%D7%94%20%D7%9C%D7%91%D7%A1%D7%99%D7%A1%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-10-e",
+      "type": "הבסיס על סרגל",
+      "desc": "הבסיס של משולש שווה שוקיים מונח על ציר. מסמנים את האמצע M, אחר כך את הקצה השני, ומחשבים את אורך הבסיס.",
+      "answer": [
+        "drag-point",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/BaseRuler.jsx, base-ruler.js, cev.js; src/components/line/"
+    },
+    {
       "id": "tri-4-1-e",
       "date": "2026-12-23",
       "tab": "4. חפיפה › תרגול נוסף › הצלע שמתנדנדת",
