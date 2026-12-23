@@ -62,7 +62,7 @@ export function makeCard(r, k, key) {
   };
   return {
     key, kind: k, k, s, P, l, fig, fig2, parts, len: side(...len), turn, flip,
-    text: `${COUNT[k]} משולשים שווי צלעות, כולם זהים, צמודים זה לזה ויוצרים מרובע אחד. מה הגודל של כל זווית במרובע [[${set}]]?`,
+    text: `${COUNT[k]} משולשים שווי צלעות זהים, צמודים זה לזה ויוצרים מרובע אחד. מה הגודל של כל זווית במרובע [[${set}]]?`,
     text2: `אורך הצלע של כל משולש הוא [[${s}]] ${CM}`, ask2: `מה ההיקף של המרובע [[${set}]]?`,
     check: (vals) => checkBoxes([P], vals, (i, v) => msgP(v), ['היקף']),
     solved: `ההיקף: [[${k + 2} * ${s} = ${P}]] ${CM}`,

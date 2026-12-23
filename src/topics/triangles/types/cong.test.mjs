@@ -51,11 +51,11 @@ test('4-1-a: the letters carry the value over', () => {
     assert.ok(passes(c.check([String(c.answer)])));
     for (const v of new Set([0, 1, 7, 45, 90, 180, 200, 180 - c.answer, ...(c.len || c.angs)])) if (Math.abs(v - c.answer) > 1e-9) refused(c.check([String(v)])).forEach((m) => assert.ok(!nums(m).includes(c.answer), `${m} tells ${c.answer}`));
   }
-  about(share(cards, (c) => c.kind === 'third'), 0.4); about(share(cards, (c) => c.kind === 'side'), 0.4);
+  about(share(cards, (c) => c.kind === 'third'), 2 / 7); about(share(cards, (c) => c.kind === 'side'), 3 / 7);
   places(cards, (c) => c.one.opts.findIndex((o) => o.key === c.one.right), 3); for (const i of [0, 1, 2]) about(share(cards, (c) => c.i1 === i), 1 / 3);
   blind('4-1-a step 1', cards, (c) => c.one.right, { first: (c) => c.one.opts[0].key, 'same place in the alphabet': (c) => c.one.opts[[...c.L1].sort().indexOf(c.L1[c.i1])].key }, 0.4);
   const g = (c) => [c.answer], A = (c) => c.kind !== 'side';
-  blind('4-1-a angles', cards.filter(A), (c) => c.answer, { '180 minus the two': (c) => 180 - nums(c.text).reduce((a, b) => a + b, 0), 'first number': (c) => nums(c.text)[0] }, 0.68); void g;
+  blind('4-1-a angles', cards.filter(A), (c) => c.answer, { '180 minus the two': (c) => 180 - nums(c.text).reduce((a, b) => a + b, 0), 'first number': (c) => nums(c.text)[0] }, 0.55); void g;
   blind('4-1-a sides', cards.filter((c) => !A(c)), (c) => c.answer, { biggest: (c) => Math.max(...c.len), smallest: (c) => Math.min(...c.len) }, 0.4);
 });
 

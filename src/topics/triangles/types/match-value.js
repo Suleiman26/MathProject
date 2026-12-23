@@ -21,7 +21,7 @@ for (let a = 5; a <= 15; a++) for (let b = 5; b <= 15; b++) for (let c = 5; c <=
   if (g.every((x) => x >= 28 && Math.abs(x - 90) > 3) && Math.min(Math.abs(g[0] - g[1]), Math.abs(g[1] - g[2]), Math.abs(g[0] - g[2])) >= 4 && plain(g)) LENGTHS.push([a, b, c]);
 }
 /** third = the angle that matches the one nobody gave (180° first) · given = the one that matches a given one · side */
-export const KINDS = ['third', 'given', 'side'], WEIGHTS = [2, 1, 2];
+export const KINDS = ['third', 'given', 'side'], WEIGHTS = [2, 2, 3];
 const eq = (a, b) => Math.abs(a - b) < 1e-6;
 
 export function makeCard(r, kind, key) {
