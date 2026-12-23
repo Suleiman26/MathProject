@@ -6191,6 +6191,90 @@
       "ref": "src/topics/quadrilaterals/types/PlotByRoad.jsx, plot-by-road.js"
     },
     {
+      "id": "qd-2-1-d",
+      "date": "2026-12-23",
+      "tab": "2. מלבן › תרגול נוסף › חוט באורך קבוע",
+      "href": "/topics/quadrilaterals?ch=2.%20%D7%9E%D7%9C%D7%91%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-2-1-d",
+      "type": "חוט באורך קבוע",
+      "desc": "חוט באורך קבוע סוגר מלבן. מזיזים את האורך עד המלבן עם השטח הגדול ביותר, ואז מקלידים את השטח הגדול ביותר עם חוט אחר.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/FixedString.jsx, fixed-string.js"
+    },
+    {
+      "id": "qd-4-2-e",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › מושכים את הצלע העליונה",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-2-e",
+      "type": "מושכים את הצלע העליונה",
+      "desc": "הצלע העליונה של מקבילית זזה על ישר מקביל. מוצאים את המקום עם ההיקף הקטן ביותר, בוחרים מה משתנה בדרך, ומקלידים שטח של מלבן שהזיזו.",
+      "answer": [
+        "slider",
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TopSide.jsx, top-side.js"
+    },
+    {
+      "id": "qd-5-1-d",
+      "date": "2026-12-23",
+      "tab": "5. טרפז › תרגול נוסף › המשולש שמעל הטרפז",
+      "href": "/topics/quadrilaterals?ch=5.%20%D7%98%D7%A8%D7%A4%D7%96&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-5-1-d",
+      "type": "המשולש שמעל הטרפז",
+      "desc": "מקלידים את הזווית שבה ייפגשו המשכי השוקיים, מאריכים אותם במחוון ובודקים, ואז חוזרים מהזווית הזו אל זוויות הבסיס של טרפז שווה-שוקיים.",
+      "answer": [
+        "type-number",
+        "slider"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/Roof.jsx, roof.js"
+    },
+    {
+      "id": "qd-5-1-e",
+      "date": "2026-12-23",
+      "tab": "5. טרפז › תרגול נוסף › מזיזים את הבסיס העליון",
+      "href": "/topics/quadrilaterals?ch=5.%20%D7%98%D7%A8%D7%A4%D7%96&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-5-1-e",
+      "type": "מזיזים את הבסיס העליון",
+      "desc": "מזיזים את הבסיס הקצר עד שהטרפז שווה-שוקיים, ואז עד שיש בו זווית ישרה, ומקלידים את הזווית ליד השוק השנייה.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TopBase.jsx, top-base.js"
+    },
+    {
+      "id": "qd-6-1-d",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › מושכים את הזנב",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-1-d",
+      "type": "מושכים את הזנב",
+      "desc": "מזיזים את הקודקוד התחתון של דלתון עד שזווית הצד היא בגודל נתון, ואז עד שכל ארבע הצלעות שוות.",
+      "answer": [
+        "slider"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/KiteTail.jsx, kite-tail.js"
+    },
+    {
+      "id": "py-2-1-f",
+      "date": "2026-12-23",
+      "tab": "פרק 2 — יישום › תרגול נוסף › מסך לפי האלכסון",
+      "href": "/topics/pythagoras?ch=%D7%A4%D7%A8%D7%A7%202%20%E2%80%94%20%D7%99%D7%99%D7%A9%D7%95%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=py-2-1-f",
+      "type": "מסך לפי האלכסון",
+      "desc": "מגדילים מסך ביחס קבוע עד שהאלכסון שלו בגודל שהוזמן, ואז מקלידים את האלכסון של מסך אחר באותו יחס.",
+      "answer": [
+        "slider",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/pythagoras/types/ScreenSize.jsx, screen-size.js"
+    },
+    {
       "id": "tri-1-1-g",
       "date": "2026-12-23",
       "tab": "1. זוויות › תרגול נוסף › משולש בין מקבילים",
