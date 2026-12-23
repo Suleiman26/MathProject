@@ -5,4 +5,11 @@
   html[data-page="equations-advanced"] #root .q31c .srn-ask { text-align: center; }
   html[data-page="equations-advanced"] #root .q31c .stn-row { grid-template-columns: 2.6em 112px 0; }
   html[data-page="equations-advanced"] #root .q31c .stn-name { direction: ltr; text-align: end; font-weight: 700; }
+  /* step 3 (ea-3-1-e): the row's name is a Hebrew word; a fraction box on a phone: the message right under it, so it stays above the keypad */
+  html[data-page="equations-advanced"] #root .q31c .q31c-why { margin-bottom: 4px; }
+  @media (max-width: 480px) {
+    html[data-page="equations-advanced"] #root .q31c .stn-ask:has(.stn-row--fr) { display: flex; flex-direction: column; }
+    html[data-page="equations-advanced"] #root .q31c .stn-ask:has(.stn-row--fr) > :is(.stn-fb, .stn-warn) { order: 1; margin-top: 10px; padding-block: 8px; font-size: 15px; line-height: 1.55; }
+    html[data-page="equations-advanced"] #root .q31c .stn-ask:has(.stn-row--fr) > .stn-go { order: 2; }
+  }
 }

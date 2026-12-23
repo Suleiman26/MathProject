@@ -6646,6 +6646,33 @@
       ],
       "level": "medium",
       "ref": "src/topics/triangles/types/LayOver.jsx, lay-over.js; src/components/geo/"
+    },
+    {
+      "id": "pp-6-1-c",
+      "date": "2026-12-23",
+      "tab": "6. שרטוט חופשי › תרגול נוסף › הגדר הכי גדולה",
+      "href": "/topics/parabola-practice?ch=6.%20%D7%A9%D7%A8%D7%98%D7%95%D7%98%20%D7%97%D7%95%D7%A4%D7%A9%D7%99&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=pp-6-1-c",
+      "type": "הגדר הכי גדולה",
+      "desc": "גדר באורך קבוע סוגרת שלוש צלעות של מלבן, והצלע הרביעית היא קיר. מקלידים את פונקציית השטח, את ה-x של הקודקוד ואת השטח הגדול ביותר. במקום לשרטט: שלושה שלבים בהקלדה.",
+      "answer": [
+        "type-expr",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/parabola-practice/types/BigFence.jsx, big-fence.js; src/components/expr-step/"
+    },
+    {
+      "id": "ea-3-1-e",
+      "date": "2026-12-23",
+      "tab": "3 — שברים אלגבריים › תרגול נוסף › מתי לא מוגדר",
+      "href": "/topics/equations-advanced?ch=3%20%E2%80%94%20%D7%A9%D7%91%D7%A8%D7%99%D7%9D%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%99%D7%9D&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=ea-3-1-c",
+      "type": "שווים, חוץ ממקום אחד",
+      "desc": "שלב נוסף בסוף התרגיל \"מתי השבר לא מוגדר?\", רק כשגורם באמת מצטמצם: מקלידים את הערך של הצורה המצומצמת ב-x שבו השבר לא מוגדר, ורואים שהם שווים בכל מקום חוץ ממנו.",
+      "answer": [
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/equations-advanced/UndefinedAt.jsx, undefined-at.js"
     }
   ]
 }

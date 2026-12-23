@@ -44,6 +44,7 @@ export const PP_MORE = {
   'שרטוט חופשי': [
     { id: 'pp-6-1-a', label: 'איזו סקיצה?', Comp: lazyType(() => import('./types/WhichSketch.jsx')) },
     { id: 'pp-6-1-b', label: 'טבלה ואז ציור', Comp: lazyType(() => import('./types/TableDraw.jsx')) },
+    { id: 'pp-6-1-c', label: 'הגדר הכי גדולה', Comp: lazyType(() => import('./types/BigFence.jsx')) },
   ],
   // batch 3 (plan-parabola-practice-3.md): chapters 7, 9, 10, keys = SECTION_NAMES letter for letter (Latin y, slashes)
   'חיתוך ציר y': [
