@@ -30,7 +30,7 @@ test('60,000 places: the printed angles are the drawn ones (1°), they add to 36
     assert.equal(res === true, reached(v, g));
     if (res === true) { right += 1; continue; }
     const t = res.msg, top = Math.max(...v), big = g[0] > 180, num = [...t.matchAll(/(\d+)°/g)].map((x) => +x[1]); textOk(t); said.add(t.replace(/\d+/g, '#'));
-    if (/^כדי/.test(t)) assert.ok(big && top <= 180);
+    if (/^אין זווית מעל/.test(t)) assert.ok(big && top <= 180);
     else if (/הזווית הגדולה/.test(t)) assert.ok(top > 180 && num[0] === top && num[1] === g[0] && Math.abs(top - g[0]) > NEAR);
     else { const a = /אין כאן/.test(t) ? num[1] : num[0], have = v.filter((x) => Math.abs(x - a) <= NEAR).length, want = g.filter((x) => x === a).length; assert.ok(want); assert.equal(have, /אין כאן/.test(t) ? 0 : /אחת/.test(t) ? 1 : 2, `${t} ${v} ${g}`); assert.ok(have < want); }
   }

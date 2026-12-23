@@ -14,7 +14,7 @@ export const TEXT = {
   title: 'מרובע לפי הזמנה', labels: ['יעד 1', 'יעד 2'],
   over: `הקודקודים ${N('A')} ו-${N('D')} קבועים. גררו את ${N('B')} ואת ${N('C')}`,
   hint: `גררו, ואחר כך לחצו על "בדיקה". מספיק להגיע עד ${deg(2)} מהיעד`,
-  hint2: `קל יותר כששתי הזוויות הקטנות נמצאות ליד הזווית הגדולה. מספיק להגיע עד ${deg(2)} מהיעד`,
+  hint2: `קל יותר כששתי הזוויות הקטנות נמצאות ליד הזווית הגדולה`,
   still: `קודם גררו את ${N('B')} או את ${N('C')}`, crossed: 'הצלעות נחתכות, ולכן זה לא מרובע',
   lesson: `בכל מרובע סכום הזוויות הוא ${deg(360)}, גם כשאחת מהן גדולה מ-${deg(180)}`,
 };
@@ -40,7 +40,7 @@ export function match(shown, goal) {
 }
 export function message(shown, goal) {
   const { missing } = match(shown, goal), top = Math.max(...shown), big = goal.find((v) => v > 180);
-  if (big && top <= 180) return `כדי שתהיה זווית גדולה מ-${deg(180)}, הכניסו את ${N('B')} או את ${N('C')} פנימה`;
+  if (big && top <= 180) return `אין זווית מעל ${deg(180)}, הכניסו את ${N('B')} או את ${N('C')} פנימה`;
   if (missing.includes(big)) return `הזווית הגדולה כאן היא ${deg(top)}, ולא ${deg(big)}`;
   const v = missing[0], want = goal.filter((x) => x === v).length, have = want - missing.filter((x) => x === v).length;
   if (!have) return `אין כאן זווית במרחק של עד ${deg(NEAR)} מ-${deg(v)}`;
