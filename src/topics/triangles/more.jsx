@@ -50,6 +50,6 @@ export const TRI_MORE = {
   ],
   'שווה צלעות': [
     { id: 'tri-3-11-h', label: 'היקף נתון', Comp: lazyType(() => import('./types/SidePerimeter.jsx')) },
-    { id: 'tri-3-11-g', label: 'שווה שוקיים עם 60°', Comp: lazyType(() => import('./types/Sixty.jsx')) },
+    { id: 'tri-3-11-g', label: 'שתי צלעות שוות וזווית אחת', Comp: lazyType(() => import('./types/Sixty.jsx')) },
   ],
 };

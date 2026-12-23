@@ -21,7 +21,7 @@ test('3-11-g: the angles and the conclusion come out of the text; both cases are
     for (const p of c.parts(undefined)) assert.equal(p.filter((k) => k.d != null).length, 1);
     c.parts('done').forEach((p, i) => p.forEach((k, j) => { assert.equal(k.d, cases[i][N[j]]); lint(k.text); }));
     for (const t of [c.text, ...c.solved, ...c.caps, c.two.why, c.two.wrong('x')]) lint(t);
-    for (const v of [180 - g, 2 * g, g, 1, 200, 0]) { const w = want.map((x) => (x === v ? x + 1 : v)); { const k = c.check(w); refused(k, k.msgs.length); assert.ok(k.msgs.length === 1 || k.msgs[0] !== k.msgs[1]); assert.ok(k.ok.every((z) => !z)); } }
+    for (const v of [180 - g, 2 * g, g, 1, 200, 0]) { const w = want.map((x) => (x === v ? x + 1 : v)); { const k = c.check(w); refused(k); assert.ok(k.ok.every((z) => !z)); } }
   }
 });
 test('3-11-g: the drawings at the end are exact and clean', () => {

@@ -28,7 +28,7 @@ test('2-1-h: the wrong equations are the mistake their text names', () => {
       else if (/פעמיים/.test(t)) assert.ok(k.some((q, i) => K + q === k2 && N + n[i] === n2));
       else if (/כמה פעמים/.test(t)) assert.ok(k2 !== K && n2 === N); else assert.ok(k2 === K && n2 !== N);
     }
-    refused(c.check([x, x, x]), new Set(E).size).forEach((m) => assert.match(m, /הערך של/));
+    refused(c.check([x, x, x]), 1).forEach((m) => assert.match(m, /הוא \[\[x\]\]/));
     const s = read(c).s; refused(c.check([s[0] + 1, s[1], s[2]]));
   }
 });

@@ -1,5 +1,5 @@
 'use client';
-/* qtype tri-3-11-g "שווה שוקיים עם 60°" (chapter 3, equilateral): two equal sides and one angle → the other angles → the conclusion. Logic: ./sixty.js */
+/* qtype tri-3-11-g "שתי צלעות שוות וזווית אחת" (chapter 3, equilateral): two equal sides and one angle → the other angles → the conclusion. Logic: ./sixty.js */
 import React from 'react';
 import '@/styles/qt-tri-a2.css';
 import { onceCheck } from '../../statistics/once-check';

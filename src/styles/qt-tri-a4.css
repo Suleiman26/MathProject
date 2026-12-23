@@ -39,6 +39,10 @@
   @media (max-width: 359.98px) {
     html[data-page="triangles"] .content:has(.te) { padding-inline: 10px; }
     html[data-page="triangles"] #root .te .srn-tag { font-size: .9rem; line-height: 1.2; } html[data-page="triangles"] #root .te-long .srn-top { min-height: 44px; } html[data-page="triangles"] #root .te .srn-count { padding-inline: 6px; font-size: .7rem; }
+    /* boxes, button and the text together over the keypad of the smallest phone (320 x 568) */
+    html[data-page="triangles"] #root .te .stn-rows { gap: 6px; } html[data-page="triangles"] #root .te .stn-ask .stn-in { height: 44px; min-height: 44px; }
+    html[data-page="triangles"] #root .te .stn-ask .stn-check { min-height: 44px; }
+    html[data-page="triangles"] #root .te .stn-go.has-show .btn { min-height: 44px; padding-inline: 2px; font-size: .84rem; white-space: nowrap; }
     html[data-page="triangles"] #root .te .gk-eqpick { gap: 6px; } html[data-page="triangles"] #root .te .gk-eq { font-size: .86rem; }
     html[data-page="triangles"] #root .te:not(.te-deg) .stn-row { grid-template-columns: auto 84px auto; gap: 6px; }
     html[data-page="triangles"] #root .te:not(.te-deg) .stn-in { width: 84px; }

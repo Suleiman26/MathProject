@@ -14,7 +14,7 @@ test('3-8-g: the sentence gives the angles, the equation gives x, the drawing is
     // the two marks in the drawing are the two sides of the equation
     const v = c.veil(null), one = v['a:B'] ? 'B' : 'A', ex = c.fig.angles.find((a) => a.expr); assert.equal(at(ex.expr, x), one === 'B' ? 90 - base : base);
     assert.equal(at(c.line.replace(/°/g, '').split(' = ')[0], 0), 180); for (const t of [c.text, c.ask, c.solved]) lint(t); lint(`[[${c.line}]]`, 24);
-    refused(c.check([90 - base, 90 - base]), 2); refused(c.check([base, 180 - base])); refused(c.check([base, 2 * base === 180 - 2 * base ? 1 : 2 * base])); refused(c.check([base, base]));
+    refused(c.check([90 - base, 90 - base])); refused(c.check([base, 180 - base])); refused(c.check([base, 2 * base === 180 - 2 * base ? 1 : 2 * base])); refused(c.check([base, base]));
   }
 });
 test('3-8-g: wrong equations: the text is true for that equation', () => {
@@ -26,6 +26,10 @@ test('3-8-g: wrong equations: the text is true for that equation', () => {
   }
 });
 test('3-8-g: every drawing is clean, also with the numbers in it', () => { for (const c of cards.slice(0, 1200)) figOk(c.fig); });
+test('3-8-g: the note of an empty box is Hebrew; + and - equally often', () => {
+  const c = cards[0]; assert.match(c.check([read(c).base, '']).note, /השלימו גם את הגודל של זווית הראש/); assert.match(c.check(['', '90']).note, /הגודל של זווית הבסיס/);
+  about(share(cards, (k) => /x \+ x \+/.test(k.pick.right)), 0.5);
+});
 test('3-8-g: different cards, kinds, blind', () => {
   console.log('3-8-g different:', deckRules(cards, 36, (c) => c.kind)); blindPick('3-8-g', cards);
   const word = share(cards, (c) => /גדולה/.test(c.text) === c.pick.right.includes('+')); console.log('3-8-g "bigger = plus":', word.toFixed(2)); about(word, 0.5, 0.06);

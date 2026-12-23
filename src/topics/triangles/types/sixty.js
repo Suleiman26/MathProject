@@ -1,4 +1,4 @@
-/* qtype tri-3-11-g "שווה שוקיים עם 60°": two equal sides and ONE angle → the two other angles → is it equilateral? 60° always leads there,
+/* qtype tri-3-11-g "שתי צלעות שוות וזווית אחת": two equal sides and ONE angle → the two other angles → is it equilateral? 60° always leads there,
    as the apex angle and as a base angle; any other angle never does. The last kind does not say which angle is given: both cases are worked out.
    The texts say "two equal sides are given", so nothing here depends on whether an equilateral triangle is also called isosceles. The triangle is
    in loose corners until the end: an exact drawing would show the answer. */
@@ -9,7 +9,7 @@ import { ISO, across, ang, noDeg, sidesOf, triFig, turnsOf } from './a2-kit.js';
 import { boxes } from './a4-kit.js';
 
 export const TEXT = {
-  title: 'שווה שוקיים עם 60°', label1: '1. הזוויות החסרות', label2: '2. המסקנה', ask: 'איזה משולש זה?', askEither: 'מה בטוח לגבי המשולש?',
+  title: 'שתי צלעות שוות וזווית אחת', label1: '1. הזוויות החסרות', label2: '2. המסקנה', ask: 'איזה משולש זה?', askEither: 'מה בטוח לגבי המשולש?',
   lesson: 'כששתי צלעות שוות ואחת הזוויות היא [[60°]], כל הזוויות הן [[60°]] והמשולש שווה צלעות. עם זווית אחרת זה לא קורה',
 };
 export const NAMES = { all: 'שווה צלעות', two: 'שווה שוקיים, אבל לא שווה צלעות', unsure: 'אי אפשר לדעת אם הוא שווה צלעות' };

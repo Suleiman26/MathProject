@@ -15,7 +15,8 @@ export const KINDS = ['half-sign', 'half-miss', 'base-sign', 'base-miss'];
 /** "x - 16" between the altitude and the leg: far from the equal mark of the leg (beside it the mark reads as a minus), and it fits */
 export const WIDE = BASES.filter((b) => b <= 51 || b === 63 || b === 64);
 export function makeCard(r, kind, key) {
-  const [is, slip] = kind.split('-'), base = pick(r, is === 'half' ? BASES : WIDE), half = 90 - base, d = Math.abs(base - half);
+  // under or over 45° by a coin: the right equation has + and - equally often
+  const [is, slip] = kind.split('-'), low = r() < 0.5, base = pick(r, (is === 'half' ? BASES : WIDE).filter((b) => (b < 45) === low)), half = 90 - base, d = Math.abs(base - half);
   const x = is === 'half' ? half : base, other = 90 - x, k = other > x ? d : -d, big = other > x;
   const said = r() < 0.5 ? [BASE, HALF, base > half] : [HALF, BASE, half > base];   // the same fact from either side: "גדולה" does not mean "+"
   const e = lin(1, k), L = `x + ${e}`, L2 = slip === 'sign' ? `x + ${lin(1, -k)}` : e;
@@ -48,7 +49,7 @@ export function makeCard(r, kind, key) {
       if (v === 180 - base) return 'הורדתם רק זווית בסיס אחת, ובמשולש יש שתי זוויות בסיס שוות';
       if (v === 2 * base) return 'זה הסכום של שתי זוויות הבסיס. זווית הראש משלימה אותו ל-[[180°]]';
       return 'הגובה חוצה את זווית הראש: היא פעמיים הזווית שבין הגובה לשוק';
-    }, ['זווית הבסיס', 'זווית הראש']),
+    }, ['גודל של זווית הבסיס', 'גודל של זווית הראש']),
     solved: `זווית הבסיס היא [[${deg(base)}]], וזווית הראש היא [[${deg(apex)}]]`, line: `${deg(base)} + ${deg(base)} + ${deg(apex)} = 180°`,
     figLabel: `משולש שווה שוקיים ABC עם הגובה AM לבסיס BC. הזווית BAM מסומנת ${inFig(A).expr}, והזווית B מסומנת ${inFig(B).expr}`,
   };

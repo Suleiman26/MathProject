@@ -20,18 +20,19 @@ export function pickOf(r, right, wrong) { return { opts: shuffle(r, [right, ...O
 export function grid(r, [L, L2], [R, R2], sayL, sayR) {
   return pickOf(r, `${L} = ${R}`, { [`${L2} = ${R}`]: sayL, [`${L} = ${R2}`]: sayR, [`${L2} = ${R2}`]: sayR });
 }
-/** typed lengths; names without ה ('צלע [[AB]]'); msg(i, v) → text of a wrong box */
+/** One text a check: the first wrong box is explained, the others are only red (two or three texts ran under the keypad of a small phone).
+    Typed lengths; names without ה ('צלע [[AB]]'); msg(i, v) → text of a wrong box */
 export function boxes(answers, vals, msg, names) {
   const r = noStop(checkBoxes(answers, vals, msg, names));
-  return r.msgs ? { ...r, msgs: [...new Set(r.msgs)] } : r;      // the same text for two boxes is said once
+  return r.msgs ? { ...r, msgs: r.msgs.slice(0, 1) } : r;
 }
 export const POSITIVE = 'אורך הוא מספר גדול מ-[[0]]';
 /** a wrong length v that comes from the expression kx + c itself (x is known): the text, or null */
 export function fromExpr(v, x, k, c) {
   const e = lin(k, c);
   if (v <= 0) return POSITIVE;
-  if (v === x) return `[[${x}]] הוא הערך של [[x]], ועכשיו מציבים אותו בביטוי [[${e}]]`;
+  if (v === x) return `[[${x}]] הוא [[x]], ומציבים אותו בביטוי [[${e}]]`;
   if (c && k > 1 && v === k * x) return `זה רק [[${k}x]], ובביטוי [[${e}]] יש גם מספר`;
-  if (c && v === k * x - c) return `שימו לב לסימן שלפני המספר בביטוי [[${e}]]`;
+  if (c && v === k * x - c) return `בדקו את הסימן בביטוי [[${e}]]`;
   return null;
 }
