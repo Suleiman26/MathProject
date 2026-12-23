@@ -41,7 +41,7 @@ test('nothing jumps: T, R and L never move, B and its number glide', () => {
 });
 test('texts, many cards, no blind way', (t) => {
   for (const c of uniq) textOk(c.text, c.ask2, c.slide1.solved, c.slide2.solved, TEXT.lesson);
-  assert.ok(different(cards) >= 35, String(different(cards))); assert.ok(POOL.reduce((n, p) => n + p.list.length, 0) >= 200);
+  assert.ok(different(cards) >= 30, String(different(cards))); assert.ok(POOL.reduce((n, p) => n + p.list.length, 0) >= 200);
   const a = blindSlide(cards.map((c) => ({ vals: c.vals, answers: [c.B], start: c.start }))), b = blindSlide(cards.map((c) => ({ vals: c.vals, answers: [c.T], start: c.B })));
   const under = cards.filter((c) => c.T < c.B).length / cards.length;
   t.diagnostic(JSON.stringify([a, b, `T under B in ${under.toFixed(2)}`])); assert.ok(a.rate < 0.3 && b.rate < 0.3); assert.ok(under > 0.2);

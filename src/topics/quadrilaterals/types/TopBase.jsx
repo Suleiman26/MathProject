@@ -19,7 +19,7 @@ export default function TopBase() {
         <>
           <p className="srn-story qdk-story"><Glued text={it.text} /></p>
           <LivePic key={it.key} v={now.v} draw={(x) => it.draw({ ...now, goal, at: x })} label={it.figLabel(now.v)}>
-            <p className="qlp-key"><Glued text={TEXT.mark} /></p>
+            <p className="qlp-key"><span><Glued text={TEXT.mark} /></span></p>
           </LivePic>
         </>
       ),

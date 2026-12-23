@@ -26,7 +26,7 @@ export function picOf({ P, a, b }) {
   return ({ v, at = v, tested = null, over = false }) => {
     const pts = box(at), ok = over && v === P / 4;
     return {
-      h: H, fills: [{ pts, ok }], lines: [...ring(pts, 'main', { ok }), ...(tested !== null && !over ? ring(box(tested), 'was') : [])],
+      h: H, fills: [{ pts, ok }], lines: [...ring(pts, 'main', { ok }), ...(tested !== null && tested !== v && !over ? ring(box(tested), 'was') : [])],
       texts: [text(x0 + (at * u) / 2, base + 15, v), text(x0 - 15, base - ((m - at) * u) / 2, m - v)],
     };
   };

@@ -9,7 +9,7 @@ import { apart, share, evenly, span } from '../../../components/slide/slide-rang
 import { ring, text, ticks, square } from '../../../components/slide/live-pic.js';
 
 export const TEXT = {
-  title: 'מזיזים את הבסיס העליון', label1: '1. טרפז שווה-שוקיים', label2: '2. טרפז ישר-זווית', label3: '3. הזווית השנייה', slider: 'המקום של הבסיס העליון',
+  title: 'מזיזים את הבסיס העליון', label1: '1. טרפז שווה-שוקיים', label2: '2. טרפז ישר-זווית', label3: '3. הזווית השנייה', slider: 'המקום',
   mark: 'בין כל שני סימנים קטנים: [[1]] ס"מ',
   lesson: 'זוויות ליד אותה שוק משלימות ל-[[180°]], ולכן בטרפז ישר-זווית יש תמיד שתי זוויות ישרות, ליד אותה שוק',
 };
@@ -36,10 +36,10 @@ export function picOf({ big, small, h, lo, hi, d }) {
   const dash = [y1, y0].map((y) => { const segs = span(0, long).map((k) => [[X0 + k * u, y - 3.5], [X0 + k * u, y + 3.5]]); return { k: 'thin', segs, d: segs.map(([p, q]) => `M${p[0].toFixed(1)} ${p[1].toFixed(1)}V${q[1].toFixed(1)}`).join('') }; });
   return ({ v, at = v, over = false, goal = 1 }) => {
     const s = at - 1 + lo, k = v - 1 + lo, pA = [x(s + small), y1], pB = [x(big), y0], pC = [x(0), y0], pD = [x(s), y1], pts = [pA, pB, pC, pD];
-    const iso = over && goal === 1 && k === d / 2, left = over && goal === 2 && k === 0, right = over && goal === 2 && k === d, ok = iso || left || right;
+    const same = k === d / 2 && (over || goal === 2), iso = same && over && goal === 1, left = over && goal === 2 && k === 0, right = over && goal === 2 && k === d, ok = iso || left || right;
     return {
       h: H, fills: [{ pts, ok }], lines: [...ring(pts, 'main', { ok }), { a: [8, y1], b: [280, y1], k: 'rail' }, { a: [8, y0], b: [280, y0], k: 'rail' }],
-      marks: [...dash, ...(iso ? [ticks(pA, pB), ticks(pC, pD)] : []), ...(left ? [square(pC, pD, pB), square(pD, pC, pA)] : []), ...(right ? [square(pB, pA, pC), square(pA, pB, pD)] : [])],
+      marks: [...dash, ...(same ? [ticks(pA, pB), ticks(pC, pD)] : []), ...(left ? [square(pC, pD, pB), square(pD, pC, pA)] : []), ...(right ? [square(pB, pA, pC), square(pA, pB, pD)] : [])],
       texts: [text(pA[0], y1 - 17, 'A', 'letter'), text(pB[0], y0 + 18, 'B', 'letter'), text(pC[0], y0 + 18, 'C', 'letter'), text(pD[0], y1 - 17, 'D', 'letter'),
         text((pB[0] + pC[0]) / 2, y0 + 18, big), text((pA[0] + pD[0]) / 2, y1 - 17, small)],
     };
@@ -47,7 +47,7 @@ export function picOf({ big, small, h, lo, hi, d }) {
 }
 export function makeCard(r, kind, key) {
   const his = kind === 'his', low = kind !== 'up', sh = his ? SHAPES.find((x) => x.big === 12 && x.d === 6 && x.a === 50) : evenly(r, SHAPES, (x) => x.d), [lo, hi] = his ? [-2, 10] : evenly(r, sh.list, ([a, b]) => (sh.d / 2 - a) / (b - a)), { big, small, d, a, h } = sh;
-  const vals = span(1, hi - lo + 1), iso = 1 - lo + d / 2, L = 1 - lo, Rt = 1 - lo + d, far = vals.filter((v) => Math.abs(v - iso) >= 3 && v !== L && v !== Rt);
+  const vals = span(1, hi - lo + 1), iso = 1 - lo + d / 2, L = 1 - lo, Rt = 1 - lo + d, far = vals.slice(1, -1).filter((v) => Math.abs(v - iso) >= 2 && v !== L && v !== Rt);
   const lows = far.filter((v) => v < iso), highs = far.filter((v) => v > iso), showLeft = r() < 0.5;
   const c = { key, kind, big, small, d, a, h, lo, hi, vals, iso, L, Rt, sig: `${big},${d},${a},${lo}`, start: his ? 11 : pick(r, (r() < 0.5 && lows.length) || !highs.length ? lows : highs) };
   /** the angles at C and B when the short base stands at place v */

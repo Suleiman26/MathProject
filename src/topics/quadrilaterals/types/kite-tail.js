@@ -28,7 +28,7 @@ export function picOf({ T, a }) {
   };
 }
 /** every number is free of the others at every place, ∢R of a checked place too */
-const reads = (T, a, vals) => { const draw = picOf({ T, a }); return vals.every((v) => !sceneErrors(draw({ v, side: `${side(T, v)}°` })).length); };
+const reads = (T, a, vals) => { const draw = picOf({ T, a }); return vals.every((v) => !sceneErrors(draw({ v, side: `${side(T, v)}°` }), 8).length); };
 /** [T, B1 (the answer of step 1), from, to]; the answer of step 2 is T itself */
 export const POOL = [];
 for (let T = 50; T <= 130; T += 5) for (let R = 75; R <= 135; R += 5) {
@@ -42,7 +42,7 @@ for (let T = 50; T <= 130; T += 5) for (let R = 75; R <= 135; R += 5) {
 }
 export function makeCard(r, kind, key) {
   const his = kind === 'his', x = his ? { T: 80, R: 110, B: 60, list: POOL.find((p) => p.T === 80 && p.R === 110).list } : pick(r, POOL), [a, b] = his ? x.list[0] : pick(r, x.list), { T, R, B } = x, vals = span(a, b, 5);
-  const c = { key, kind, T, R, B, a, b, vals, start: his ? 95 : startFar(r, vals, [B, T], 2), sig: `${T},${R}` };
+  const c = { key, kind, T, R, B, a, b, vals, start: his ? 90 : startFar(r, vals, [B, T], 2), sig: `${T},${R}` };
   c.text = `בדלתון [[TRBL]] זווית הראש [[∢T]] היא [[${T}°]] והיא לא משתנה. הקודקוד [[B]] זז. כמה מעלות צריכה להיות [[∢B]] כדי שהזווית [[∢R]] תהיה [[${R}°]]?`;
   c.ask2 = 'ועכשיו: באיזו זווית [[∢B]] כל ארבע הצלעות שוות?';
   c.draw = picOf(c);
@@ -60,7 +60,7 @@ export function makeCard(r, kind, key) {
   };
   /** what the picture gets for the state of the two steps: now = { v, tested, over } of the step on the screen */
   c.see = (now, goal) => {
-    const good = now.v === (goal === 1 ? B : T), shown = now.over || (goal === 1 && now.tested === now.v);
+    const good = now.v === (goal === 1 ? B : T), shown = now.over || (goal === 1 ? now.tested === now.v : now.v === B);
     return { ...now, goal, ok: now.over && good, side: shown ? `${side(T, now.v)}°` : null };
   };
   return c;

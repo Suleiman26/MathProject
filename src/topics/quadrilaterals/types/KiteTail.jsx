@@ -20,5 +20,5 @@ export default function KiteTail() {
       steps: [live.step(it, 0, it.slide1), live.step(it, 1, { ...it.slide2, ask: it.ask2, free: !!st[1] })],
     };
   };
-  return <QdRun makeDeck={makeDeck} view={view} cls="qlp-two" />;
+  return <QdRun makeDeck={makeDeck} view={view} cls="qlp-two qlp-deg" />;
 }

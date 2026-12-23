@@ -10,7 +10,7 @@ import { text, ring, square, boxOf } from '../../../components/slide/live-pic.js
 
 export const INCH = 'אינץ׳', inch = (v) => `[[${v}]]\u00a0${INCH}`;
 export const TEXT = {
-  title: 'מסך לפי האלכסון', label1: '1. מכוונים את המסך', label2: '2. מסך אחר באותו יחס', slider: 'הרוחב', row: 'האלכסון',
+  title: 'מסך לפי האלכסון', label1: '1. מכוונים את המסך', label2: '2. מסך אחר', slider: 'הרוחב', row: 'האלכסון',
   lesson: 'כשכופלים את הרוחב ואת הגובה באותו מספר, גם האלכסון נכפל באותו מספר. כך מקבלים שלשות חדשות',
 };
 /** [width, height, diagonal] of one part of the ratio */
@@ -57,7 +57,7 @@ export function makeCard(r, kind, key) {
   const [goal, from, to] = his ? [10, 6, 18] : evenly(r, POOL[name], ([g, a, b]) => (g - a) / (b - a)), vals = span(from, to), D = goal * rd;
   let n = 6; if (!his) do { n = pick(r, name === 'four' ? span(2, 18) : span(2, 6)); } while (n === goal);
   const w2 = n * rw, h2 = n * rh, d2 = n * rd, given = side === 'w' ? w2 : h2, other = side === 'w' ? h2 : w2, ratio = `[[${rw} : ${rh}]]`, was = side === 'w' ? 'הרוחב' : 'הגובה', else2 = side === 'w' ? 'הגובה' : 'הרוחב';
-  const c = { key, kind, side, name, t, goal, from, to, vals, D, n, d2, given, other, start: his ? 14 : startFar(r, vals, [goal], 3), sig: `${name}${goal},${side}${n}` };
+  const c = { key, kind, side, name, t, goal, from, to, vals, D, n, d2, given, other, start: his ? 14 : startFar(r, vals, [goal]), sig: `${name}${goal},${side}${n}` };
   c.text = `גודל של מסך הוא אורך האלכסון שלו. במסך הזה היחס בין הרוחב לגובה הוא ${ratio}, והוא נשמר כשמגדילים. באיזה רוחב האלכסון הוא ${inch(D)}?`;
   const pic = picOf(t, from, to);
   c.draw = (now) => pic({ ...now, goal });

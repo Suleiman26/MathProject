@@ -50,13 +50,13 @@ export function wedgeText(v, a, b, t, k = 'value', { from = ARC_R + 4, more } = 
 }
 /** what is wrong with a scene: a text nearer than geo-core's 2.5 px to a line, a mark, a story part or another text, or anything outside the view */
 export const segsOf = (s) => [...(s.lines || []).map((l) => [l.a, l.b, l.k]), ...(s.marks || []).flatMap((m) => m.segs.map(([p, q]) => [p, q, 'mark'])), ...(s.under || []).flatMap((m) => m.segs.map(([p, q]) => [p, q, 'story']))];
-export function sceneErrors(s) {
+export function sceneErrors(s, gap = 2) {
   const out = [], segs = segsOf(s);
   s.texts.forEach((t, i) => {
     const b = boxOf(t);
     if (b[0] < 1 || b[1] < 1 || b[2] > W - 1 || b[3] > s.h - 1) out.push(`"${t.t}" leaves the view`);
     for (const [p, q, k] of segs) { const d = segBoxDist(p, q, b); if (d < CLEAR) out.push(`"${t.t}" is ${d.toFixed(1)} from a ${k} line`); }
-    for (const o of s.texts.slice(0, i)) { const c = boxOf(o); if (b[0] - 2 < c[2] && c[0] - 2 < b[2] && b[1] - 1 < c[3] && c[1] - 1 < b[3]) out.push(`"${t.t}" meets "${o.t}"`); }
+    for (const o of s.texts.slice(0, i)) { const c = boxOf(o); if (b[0] - gap < c[2] && c[0] - gap < b[2] && b[1] - gap / 2 < c[3] && c[1] - gap / 2 < b[3]) out.push(`"${t.t}" meets "${o.t}"`); }
   });
   for (const [p, q, k] of segs) for (const [x, y] of [p, q]) if (x < 1 || y < 1 || x > W - 1 || y > s.h - 1) out.push(`a ${k} line leaves the view`);
   return out;

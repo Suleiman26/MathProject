@@ -17,7 +17,7 @@ export default function FixedString() {
         <>
           <p className="srn-story qdk-story"><Glued text={it.text} /></p>
           <LivePic key={it.key} v={now.v} draw={(at) => it.draw({ ...now, at })} label={it.figLabel(now.v)}>
-            <p className="qlp-key">{was ? <><i aria-hidden="true" /><Glued text={it.area(now.tested)} /></> : '\u00a0'}</p>
+            <p className="qlp-key">{was ? <><i aria-hidden="true" /><span><Glued text={it.area(now.tested)} /></span></> : '\u00a0'}</p>
           </LivePic>
         </>
       ),

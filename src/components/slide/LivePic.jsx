@@ -40,8 +40,9 @@ export function Scene({ s, label }) {
       <svg className="gk-fig" viewBox={`0 0 ${W} ${s.h}`} width={W} height={s.h} role="img" aria-label={label} direction="ltr">
         {s.under && <g className="gk-under" aria-hidden="true">{s.under.map((u, i) => <path key={i} className={u.cls} d={u.d} />)}</g>}
         {(s.fills || []).map((f, i) => <polygon key={`f${i}`} className={`gk-fill is-body${f.ok ? ' is-ok' : ''}`} points={pts(f.pts)} />)}
-        {s.lines.map((l, i) => <line key={`l${i}`} className={`${KIND[l.k]}${l.ok ? ' is-ok' : ''}`} x1={l.a[0].toFixed(1)} y1={l.a[1].toFixed(1)} x2={l.b[0].toFixed(1)} y2={l.b[1].toFixed(1)} />)}
-        {(s.marks || []).map((m, i) => <path key={`m${i}`} className={m.k === 'thin' ? 'qlp-thin' : 'gk-mark gk-arc'} d={m.d} />)}
+        {(s.marks || []).map((m, i) => m.k === 'thin' && <path key={`q${i}`} className="qlp-thin" d={m.d} />)}
+        {[...s.lines].sort((a, b) => (b.k === 'rail') - (a.k === 'rail')).map((l, i) => <line key={`l${i}`} className={`${KIND[l.k]}${l.ok ? ' is-ok' : ''}`} x1={l.a[0].toFixed(1)} y1={l.a[1].toFixed(1)} x2={l.b[0].toFixed(1)} y2={l.b[1].toFixed(1)} />)}
+        {(s.marks || []).map((m, i) => m.k !== 'thin' && <path key={`m${i}`} className="gk-mark gk-arc" d={m.d} />)}
         {s.texts.map((t, i) => <text key={`t${i}`} className={`gk-t gk-t--${t.k}${t.ok ? ' is-found' : ''}`} x={t.x.toFixed(1)} y={t.y.toFixed(1)} textAnchor="middle" dominantBaseline="central">{t.t}</text>)}
       </svg>
     </div>

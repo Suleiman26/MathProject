@@ -25,6 +25,6 @@ test('the text of an angle keeps clear of its sides and arc, from 30° to 150°'
 });
 test('the place of an answer and of the start', () => {
   const v = span(1, 11); assert.equal(share(v, 6), 0.5); assert.ok(!apart(v, 6) && !apart(v, 1) && !apart(v, 11) && apart(v, 4) && apart(v, 9));
-  let low = 0; for (let i = 0; i < 400; i++) { const s = startFar(Math.random, v, [4], 3); assert.ok(Math.abs(s - 4) >= 3); if (s < 4) low++; }
+  let low = 0; for (let i = 0; i < 400; i++) { const s = startFar(Math.random, v, [4]); assert.ok(Math.abs(s - 4) >= 2 && s > 1 && s < 11); if (s < 4) low++; }
   assert.ok(low > 120 && low < 280, String(low));
 });

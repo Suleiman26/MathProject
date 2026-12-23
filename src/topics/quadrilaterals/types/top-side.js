@@ -10,7 +10,7 @@ import { apart, startFar, share, evenly, span } from '../../../components/slide/
 import { ring, text, square } from '../../../components/slide/live-pic.js';
 
 export const TEXT = {
-  title: 'מושכים את הצלע העליונה', label1: '1. ההיקף הקטן ביותר', label2: '2. מה משתנה?', label3: '3. מלבן שהזיזו', slider: 'המקום של הצלע העליונה',
+  title: 'מושכים את הצלע העליונה', label1: '1. ההיקף הקטן ביותר', label2: '2. מה משתנה?', label3: '3. מלבן שהזיזו', slider: 'המקום',
   lesson: 'השטח תלוי רק בבסיס ובגובה. כשמזיזים את הצלע העליונה משתנה ההיקף, והשטח נשאר אותו דבר',
 };
 const D1 = (n) => Math.round(n * 10) / 10;
@@ -47,7 +47,7 @@ export const PUSHED = TILTS.flatMap((t) => span(5, 14).filter((b) => b > t[1] + 
 const OPTS = { away: ['ההיקף גדל, והשטח לא משתנה', 'ההיקף קטן, והשטח לא משתנה', 'גם ההיקף וגם השטח גדלים', 'גם ההיקף וגם השטח קטנים'] };
 export function makeCard(r, kind, key) {
   const his = kind === 'his', back = his ? false : kind === 'back', [b, h, lo, hi] = his ? [7, 5, -3, 7] : evenly(r, POOL, (x) => -x[2] / (x[3] - x[2])), vals = span(1, hi - lo + 1), a = 1 - lo;
-  const c = { key, kind, b, h, lo, hi, vals, answer: a, start: his ? 9 : startFar(r, vals, [a], 3) };
+  const c = { key, kind, b, h, lo, hi, vals, answer: a, start: his ? 9 : startFar(r, vals, [a]) };
   const side = (v) => Math.hypot(v - a, h), per = (v) => 2 * (b + side(v));
   c.text = `במקבילית [[ABCD]] הבסיס הוא ${cm(b)} והגובה אליו ${cm(h)}. הצלע העליונה זזה על ישר שמקביל לבסיס. באיזה מקום ההיקף הוא הקטן ביותר?`;
   c.draw = picOf(c);
