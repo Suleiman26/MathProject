@@ -6355,6 +6355,61 @@
       "ref": "src/topics/triangles/types/StepLadder.jsx, step-ladder.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
     },
     {
+      "id": "qd-4-1-d",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › הקודקוד הרביעי",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-1-d",
+      "type": "הקודקוד הרביעי",
+      "desc": "על רשת נקודות נתונים שלושה קודקודים. מסמנים את הרביעי כך שתצא מקבילית בסדר הנתון, ואז מוצאים שתי זוויות.",
+      "answer": [
+        "drag-point",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/FourthCorner.jsx, fourth-corner.js; src/components/graph/GraphStep.jsx"
+    },
+    {
+      "id": "qd-6-1-e",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › משקפים חצי דלתון",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-1-e",
+      "type": "משקפים חצי דלתון",
+      "desc": "על רשת נקודות נתון חצי דלתון. מסמנים את השיקוף של הקודקוד בישר, כמו במראה, ואז מוצאים שתי זוויות.",
+      "answer": [
+        "drag-point",
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/MirrorKite.jsx, mirror-kite.js; src/components/graph/GraphStep.jsx"
+    },
+    {
+      "id": "qd-2-1-e",
+      "date": "2026-12-23",
+      "tab": "2. מלבן › תרגול נוסף › מלבן לפי שני תנאים",
+      "href": "/topics/quadrilaterals?ch=2.%20%D7%9E%D7%9C%D7%91%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-2-1-e",
+      "type": "מלבן לפי שני תנאים",
+      "desc": "על רשת נקודות בונים משתי פינות נגדיות מלבן עם שטח נתון וגם היקף נתון, ואז מלבן שני: אותו היקף ושטח אחר, או להפך.",
+      "answer": [
+        "build"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TwoConditions.jsx, two-conditions.js; src/components/graph/GraphStep.jsx"
+    },
+    {
+      "id": "qd-6-2-e",
+      "date": "2026-12-23",
+      "tab": "6. דלתון › תרגול נוסף › דלתון בשטח מוזמן",
+      "href": "/topics/quadrilaterals?ch=6.%20%D7%93%D7%9C%D7%AA%D7%95%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-6-2-e",
+      "type": "דלתון בשטח מוזמן",
+      "desc": "על רשת נקודות בונים דלתון שאינו מעוין בשטח נתון. אחר כך בונים עוד אחד עם אלכסונים אחרים, או מוצאים את מכפלת האלכסונים.",
+      "answer": [
+        "build",
+        "type-numbers"
+      ],
+      "level": "hard",
+      "ref": "src/topics/quadrilaterals/types/OrderedKite.jsx, ordered-kite.js; src/components/graph/GraphStep.jsx"
+    },
+    {
       "id": "tri-3-2-e",
       "date": "2026-12-23",
       "tab": "3. משולשים מיוחדים › ישר זווית › תרגול נוסף › שלושה באותו שטח",

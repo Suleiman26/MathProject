@@ -1,0 +1,17 @@
+/* Quadrilaterals, batch G1 on dot paper (qtypes qd-4-1-d, qd-6-1-e, qd-2-1-e, qd-6-2-e; src/topics/quadrilaterals/types/g1-ui.jsx). Prefix qg1-.
+   The dot paper itself: qt-graph.css, the frame: qt-st-run.css + qt-qd-kit.css. Here: the paper in the topic's own colour and the tones of the shapes. */
+@layer page {
+  html[data-page="quadrilaterals"] #root .qg1 .qgp-svg { --qgp-bg: #fff !important; --qgp-grid: #eef1f4 !important; --qgp-dot: var(--a-600) !important; --qgp-given: var(--ink) !important; }
+  html[data-page="quadrilaterals"] #root .qg1 .qgp-pegs circle { fill: #b6bfca; }
+  html[data-page="quadrilaterals"] #root .qg1 .is-half path { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+  html[data-page="quadrilaterals"] #root .qg1 .is-axis path { stroke: var(--a-600); stroke-width: 1.8; }
+  html[data-page="quadrilaterals"] #root .qg1 .is-own2 path { stroke: var(--a-600); stroke-width: 2.2; }
+  html[data-page="quadrilaterals"] #root .qg1 :is(.is-rect, .is-para, .is-kite) path { fill: color-mix(in srgb, var(--a-600) 11%, transparent); stroke: var(--a-600); stroke-width: 2.4; }
+  html[data-page="quadrilaterals"] #root .qg1 .is-walk path { stroke: var(--ink-3); stroke-width: 1.7; }
+  html[data-page="quadrilaterals"] #root .qg1 .is-mark path { stroke: var(--a-700); stroke-width: 2; }
+  html[data-page="quadrilaterals"] #root .qg1 .qgp-svg.is-ok :is(.is-rect, .is-para, .is-kite) path { fill: color-mix(in srgb, var(--ok-600) 13%, transparent); stroke: var(--ok-600); }
+  /* a finished step is one short line under its drawing, so the next question shares the screen with it */
+  html[data-page="quadrilaterals"] #root .qg1 .gk-step:is(.done, .gk-was-shown) { padding-block: 9px; }
+  html[data-page="quadrilaterals"] #root .qg1 .gk-step:is(.done, .gk-was-shown) .gk-step-label { display: none; }
+  html[data-page="quadrilaterals"] #root .qg1 .gk-step:is(.done, .gk-was-shown) .gk-solved { margin: 0; }
+}
