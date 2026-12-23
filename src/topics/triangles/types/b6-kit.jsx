@@ -10,10 +10,10 @@ export const r1 = (n) => Math.round(n * 10) / 10;
 export const pts = (P) => P.map((q) => q.map(r1).join(',')).join(' ');
 /** Enter on a moved piece presses the real "בדיקה" of its step (so a repeat is dropped before the page counts it) */
 export function pressCheck(el) { const st = el && el.closest('.gk-figstep-stage'), b = st && st.nextElementSibling && st.nextElementSibling.querySelector('.gk-check'); if (b) b.click(); }
-/** a number step under its own question; with a drawing: part = the id of what is asked (it shows the value once the step is over), over(L, how) = more drawing */
-export function NumFig({ label, ask, fig, h = 'snug', pad, figLabel, part, over, rows, check, solved, onEnd }) {
+/** a number step under its own question; with a drawing: part = the id of what is asked (it shows the value once the step is over), over(L, how) = more drawing; still = the first step of a card, so the page does not move to it */
+export function NumFig({ label, ask, fig, h = 'snug', pad, figLabel, part, over, still, rows, check, solved, onEnd }) {
   const [how, setHow] = useState(null);
-  const el = useArrive();
+  const el = useArrive(!still);
   return (
     <div ref={el} className={`tb6-part${how ? '' : ' is-open'}`}>
       <p className="tb6-ask"><Glued text={ask} /></p>

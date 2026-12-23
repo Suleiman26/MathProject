@@ -1,10 +1,11 @@
 'use client';
 /* qtype tri-2-1-d "טבלת תשעת הצירופים" (chapter 2): nine small triangles and a 3 × 3 table; a row a round, one "בדיקה" each. Logic: ./nine-types.js.
    Styles: src/styles/qt-tri-b6.css (tb6-). The table stays in one place while the steps change under it. */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import '@/styles/qt-tri-b6.css';
 import StepRun from '../../statistics/more-run';
+import { fine } from '../../statistics/more-ui';
 import { FigStep } from '@/components/geo/steps';
 import { COLS, NONE, ROWS, TEXT, checkRow, makeDeck, small } from './nine-types';
 import { pts, r1 } from './b6-kit';
@@ -67,6 +68,11 @@ function Board({ it, s, now, done }) {
 function Table({ it, onEnd }) {
   const [host, setHost] = useState(null), [ends, setEnds] = useState([]);           // ends: [{ row, cells, how }]
   const now = Math.min(ends.length, ROWS.length - 1);
+  // keyboard: the "בדיקה" that was pressed is gone, so the next row starts at the first triangle of the tray (mouse and keyboard only; a button, so no keypad)
+  useEffect(() => {
+    const a = document.activeElement;
+    if (now && ends.length < ROWS.length && host && fine() && (!a || a === document.body)) host.querySelector('.tb6-card:not([disabled])')?.focus({ preventScroll: true });
+  }, [now, host]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="tb6-nine">
       <div ref={setHost} className="tb6-host" />

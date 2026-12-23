@@ -57,10 +57,13 @@ const toSeg = (p, a, b) => { const d = [b[0] - a[0], b[1] - a[1]], t = Math.min(
 /** the least distance of two triangles that share no area */
 export const apart = (T, U) => Math.min(...[[T, U], [U, T]].flatMap(([X, Y]) => X.flatMap((p) => Y.map((q, i) => toSeg(p, q, Y[(i + 1) % 3])))));
 const id = (p) => p.join();
+/** an overlap below this (in squares) is thinner than the lines: the student sees two triangles that touch */
+export const SEEN_OVER = 0.25;
 /** what the two triangles make now: 'rect' · 'over' · 'gap' · 'slant' (a whole leg shared: a parallelogram) · 'touch' */
 export function madeOf(card, pose) {
   const T = cornersOf(card.a, card.b, card.corner), U = copyAt(card, pose);
-  if (shared(T, U) > 1e-9) return 'over';
+  const sh = shared(T, U);
+  if (sh > 1e-9) return sh > SEEN_OVER ? 'over' : 'touch';
   const both = T.filter((p) => U.some((q) => id(p) === id(q)));
   if (both.length === 2) return both.some((p) => id(p) === id(T[0])) ? 'slant' : 'rect';
   return apart(T, U) > 1e-9 ? 'gap' : 'touch';

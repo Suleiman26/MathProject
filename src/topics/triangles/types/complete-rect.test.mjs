@@ -21,14 +21,14 @@ test('the paper: squares ≥ 16px, inside the drawing, the start is free and is 
   }
 });
 test('every place of the copy: exactly one makes the rectangle, and every message is true', () => {
-  const seen = {};
+  const seen = {}; let tiny = 0;
   for (const c of cards.filter((x, i, l) => l.findIndex((y) => y.sig === x.sig) === i).slice(0, 120)) {
     const T = cornersOf(c.a, c.b, c.corner); let right = 0; const L = all(c);
     for (const pose of L) {
       const U = copyAt(c, pose), m = madeOf(c, pose); seen[m] = (seen[m] || 0) + 1;
       // the truth, by sampling points of the paper
       let over = false; for (let x = 0.13; x < c.a && !over; x += 0.31) for (let y = 0.17; y < c.b; y += 0.31) if (inTri([x, y], T) && inTri([x, y], U)) { over = true; break; }
-      if (over) assert.equal(m, 'over'); if (m === 'gap') assert.ok(!over);
+      const sh = shared(T, U); if (over) assert.ok(m === 'over' ? sh > 0.25 : m === 'touch' && sh <= 0.25, `${m} ${sh}`); if (m === 'gap') assert.ok(!over && sh < 1e-9); if (sh > 1e-9 && sh <= 0.25) { tiny++; assert.equal(checkPose(c, pose).msg, TEXT.touch); }
       const corners = new Set([...T, ...U].map((p) => p.join())), box = [[0, 0], [c.a, 0], [c.a, c.b], [0, c.b]].map((p) => p.join());
       const rect = !over && corners.size === 4 && box.every((p) => corners.has(p)); assert.equal(m === 'rect', rect); if (rect) { right++; assert.equal(keyOf(pose), keyOf(c.answer)); }
       if (m === 'slant') assert.equal(corners.size, 4);
@@ -36,7 +36,7 @@ test('every place of the copy: exactly one makes the rectangle, and every messag
     }
     assert.equal(right, 1, c.kind);
   }
-  console.log('places', seen);
+  assert.ok(tiny > 100); console.log('places', seen, 'overlap too thin to see:', tiny);
 });
 test('wherever a finger lets go, the copy lands on corners; near the right place it lands there', () => {
   const r = seeded(5);

@@ -15,24 +15,27 @@ export const TEXT = {
   lesson: 'הגובה לבסיס מחלק משולש שווה שוקיים לשני חלקים שנופלים זה על זה, ולכן הוא גם תיכון וגם חוצה זווית הראש',
 };
 export { BASES };
-/** the equalities; [v, b, c, f] = apex, the two ends of the base, the foot */
+/** half of the base on the side of x, and the whole base: the same names everywhere (BM, MC, BC), also in a mirrored line */
+const bit = (x, l) => (x === [l[1], l[2]].sort()[0] ? `${x}${l[3]}` : `${l[3]}${x}`), all = (l) => [l[1], l[2]].sort().join('');
+/** the equalities; l = [v, b, c, f] = apex, the two ends of the base, the foot. The mirrored line = the same with b and c changed */
 export const TRUE = {
-  base: ([, b, c]) => `∢${b} = ∢${c}`, half: ([, b, c, f]) => `${b}${f} = ${f}${c}`, apex: ([v, b, c, f]) => `∢${b}${v}${f} = ∢${c}${v}${f}`,
+  base: ([, b, c]) => `∢${b} = ∢${c}`, half: (l) => `${bit(l[1], l)} = ${bit(l[2], l)}`, apex: ([v, b, c, f]) => `∢${b}${v}${f} = ∢${c}${v}${f}`,
   legs: ([v, b, c]) => `${v}${b} = ${v}${c}`, foot: ([v, b, c, f]) => `∢${v}${f}${b} = ∢${v}${f}${c}`,
 };
 export const FALSE = {
-  legBase: ([v, b, c]) => `${v}${b} = ${b}${c}`, altHalf: ([v, b, , f]) => `${v}${f} = ${b}${f}`, baseApex: ([v, b, , f]) => `∢${b} = ∢${b}${v}${f}`, sum: ([v, b, c]) => `${b}${c} = ${v}${b} + ${v}${c}`,
+  legBase: (l) => `${l[0]}${l[1]} = ${all(l)}`, altHalf: (l) => `${l[0]}${l[3]} = ${bit(l[1], l)}`, baseApex: ([v, b, , f]) => `∢${b} = ∢${b}${v}${f}`, cross: ([v, b, c, f]) => `∢${b} = ∢${c}${v}${f}`,
 };
-/** why a marked equality is not there */
+/** why a marked equality is not there; a reason never names an equality that is right */
 export const WHY = {
-  legBase: ([v, b, c]) => `בקיפול [[${v}${b}]] נופל על [[${v}${c}]], לא על [[${b}${c}]]`,
-  altHalf: ([v, b, c, f]) => `[[${v}${f}]] הוא קו הקיפול, ו-[[${b}${f}]] נופל על [[${f}${c}]]`,
-  baseApex: ([v, b, c, f]) => `בקיפול [[∢${b}]] נופלת על [[∢${c}]], לא על [[∢${b}${v}${f}]]`,
-  sum: ([, b, c]) => `[[${b}${c}]] היא הדרך הישרה מ-[[${b}]] ל-[[${c}]], ולכן היא קצרה יותר`,
+  legBase: (l) => `בקיפול [[${l[0]}${l[1]}]] לא נופל על [[${all(l)}]], כי [[${all(l)}]] מתקפל על עצמו`,
+  altHalf: (l) => `[[${l[0]}${l[3]}]] הוא קו הקיפול: הוא נשאר במקומו ולא נופל על [[${bit(l[1], l)}]]`,
+  baseApex: ([v, b, , f]) => `[[∢${b}]] ו-[[∢${b}${v}${f}]] נמצאות באותו חצי, ולכן הן לא נופלות זו על זו`,
+  cross: ([v, b, c, f]) => `[[∢${b}]] ו-[[∢${c}${v}${f}]] לא נופלות זו על זו: האחת ליד הבסיס, השנייה ליד הראש`,
 };
-export function message(l, picked, right) {
+/** of(k) = the letters of line k as it was written */
+export function message(of, picked, right) {
   const bad = Object.keys(FALSE).find((k) => picked.includes(k));
-  if (bad) return WHY[bad](l);
+  if (bad) return WHY[bad](of(bad));
   return right.length - picked.length === 1 ? TEXT.more1 : TEXT.more;
 }
 /** the fold on the screen (px), b on the left. u = 0 open … 1 folded. H = the height of the drawing, the same all along. The flap is the half with b, squashed towards the altitude
@@ -87,12 +90,13 @@ export function makeCard(r, kind, key) {
   let base, q, d;
   do { base = pick(r, what.startsWith('apex') ? WIDE : BASES); q = valueOf(r, what, l, base); d = valueFig(l, base, q); } while (!clean(d.fig));
   const right = shuffle(r, Object.keys(TRUE)).slice(0, n), wrong = shuffle(r, Object.keys(FALSE)).slice(0, 6 - n);
-  const opts = shuffle(r, [...right, ...wrong]).map((k) => ({ key: k, text: `[[${(TRUE[k] || FALSE[k])(l)}]]` })), [v, b, c, f] = l;
+  const [v, b, c, f] = l, flips = Object.fromEntries([...right, ...wrong].map((k) => [k, r() < 0.5])), of = (k) => (flips[k] ? [v, c, b, f] : l);
+  const opts = shuffle(r, [...right, ...wrong]).map((k) => ({ key: k, text: `[[${(TRUE[k] || FALSE[k])(of(k))}]]` }));
   return {
-    key, kind, base, l, right, opts, q, ...d, sig: `${base}${l[0]}${opts.map((o) => o.key)}${what}${q.G}`,
+    key, kind, base, l, right, flips, opts, q, ...d, sig: `${base}${l[0]}${opts.map((o) => o.text)}${what}${q.G}`,
     given: `במשולש [[${v}${b}${c}]] נתון [[${v}${b} = ${v}${c}]], ו-[[${v}${f}]] הוא הגובה לבסיס`,
     ask1: `קפלו את המשולש לאורך [[${v}${f}]], עד שהקודקוד [[${b}]] נופל על הקודקוד [[${c}]]`, early: `המשיכו לקפל: הקודקוד [[${b}]] עוד לא הגיע ל-[[${c}]]`,
-    msg: (picked) => message(l, picked, right),
+    msg: (picked) => message(of, picked, right),
     figLabel: `משולש שווה שוקיים ${v}${b}${c} והגובה ${v}${f} לבסיס`,
   };
 }

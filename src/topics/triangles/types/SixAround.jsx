@@ -42,16 +42,16 @@ const full = (it) => (L, how) => {
   const turn = (p, d) => { const t = d * Math.PI / 180, x = p[0] - o[0], y = p[1] - o[1]; return [o[0] + x * Math.cos(t) - y * Math.sin(t), o[1] + x * Math.sin(t) + y * Math.cos(t)]; };
   return <g className="tb6-rest">{Array.from({ length: it.n - 1 }, (_, i) => <polygon key={i} style={{ animationDelay: `${i * 60}ms` }} points={pts([o, turn(L.pts._p, (i + 1) * it.apex), turn(L.pts._q, (i + 1) * it.apex)])} />)}</g>;
 };
+const pile = (it) => ({
+  kind: 'own', Comp: FigStep,
+  props: { label: TEXT.label1, ask: TEXT.ask1, init: 0, answer: 6, check: checkCount, once: true, clearNote: 'all', slot: TEXT.hint, solved: TEXT.solved1, stage: (s) => <Around it={it} s={s} /> },
+});
+const sixty = (it) => numFig({ label: TEXT.label2, ask: TEXT.ask2, rows: it.rows2, check: (v) => onceCheck(it, 'angle', v, it.check2), solved: it.solved2 });
+const fit = (it) => numFig({ still: !it.first, label: it.first ? TEXT.label3 : TEXT.later1, ask: it.ask3, fig: it.fig, h: 200, pad: 14, figLabel: it.figLabel3, over: full(it), rows: it.rows3, check: (v) => onceCheck(it, 'fit', v, it.check3), solved: it.solved3 });
+const back = (it) => numFig({ label: TEXT.later2, ask: it.ask4, rows: it.rows4, check: (v) => onceCheck(it, 'back', v, it.check4), solved: it.solved4 });
 const view = (it) => ({
-  title: TEXT.title, lesson: TEXT.lesson,
-  head: <p className="tb6-note">{TEXT.given}</p>,
-  steps: [
-    {
-      kind: 'own', Comp: FigStep,
-      props: { label: TEXT.label1, ask: TEXT.ask1, init: 0, answer: 6, check: checkCount, once: true, clearNote: 'all', slot: TEXT.hint, solved: TEXT.solved1, stage: (s) => <Around it={it} s={s} /> },
-    },
-    numFig({ label: TEXT.label2, ask: TEXT.ask2, rows: it.rows2, check: (v) => onceCheck(it, 'angle', v, it.check2), solved: it.solved2 }),
-    numFig({ label: TEXT.label3, ask: it.ask3, fig: it.fig, h: 200, pad: 14, figLabel: it.figLabel3, over: full(it), rows: it.rows3, check: (v) => onceCheck(it, 'fit', v, it.check3), solved: it.solved3 }),
-  ],
+  title: TEXT.title, lesson: it.first ? TEXT.lesson : TEXT.lesson2,
+  head: it.first ? <p className="tb6-note">{TEXT.given}</p> : null,
+  steps: it.first ? [pile(it), sixty(it), fit(it)] : [fit(it), back(it)],
 });
 export default function SixAround() { return <StepRun makeDeck={makeDeck} view={view} cls="tb6 tb6-six" />; }
