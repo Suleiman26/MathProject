@@ -6408,6 +6408,35 @@
       ],
       "level": "hard",
       "ref": "src/topics/quadrilaterals/types/OrderedKite.jsx, ordered-kite.js; src/components/graph/GraphStep.jsx"
+    },
+    {
+      "id": "tri-4-1-e",
+      "date": "2026-12-23",
+      "tab": "4. חפיפה › תרגול נוסף › הצלע שמתנדנדת",
+      "href": "/topics/triangles?ch=4.%20%D7%97%D7%A4%D7%99%D7%A4%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-4-1-e",
+      "type": "הצלע שמתנדנדת",
+      "desc": "נתונות זווית ושתי צלעות. מסובבים את הצלע BC סביב B, מוצאים איפה נסגר משולש: פעמיים, פעם אחת או אף פעם, ואומרים אם זה מספיק לחפיפה.",
+      "answer": [
+        "slider",
+        "choice"
+      ],
+      "level": "hard",
+      "ref": "src/topics/triangles/types/SwingSide.jsx, swing-side.js; src/components/slide/, src/components/geo/"
+    },
+    {
+      "id": "tri-4-1-d",
+      "date": "2026-12-23",
+      "tab": "4. חפיפה › תרגול נוסף › מניחים משולש על משולש",
+      "href": "/topics/triangles?ch=4.%20%D7%97%D7%A4%D7%99%D7%A4%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-4-1-d",
+      "type": "מניחים משולש על משולש",
+      "desc": "גוררים, מסובבים והופכים משולש כדי לכסות משולש אחר בדיוק, או אומרים שהם לא חופפים. אחר כך כותבים את החפיפה לפי הסדר, או מוצאים מה שונה.",
+      "answer": [
+        "drag-tiles",
+        "tap-tiles",
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/LayOver.jsx, lay-over.js; src/components/geo/"
     }
   ]
 }

@@ -29,6 +29,8 @@ export const TRI_MORE = {
     { id: 'tri-4-1-g', label: 'סדר הקודקודים', Comp: lazyType(() => import('./types/LetterOrder.jsx')) },
     { id: 'tri-4-1-f', label: 'הנתון שמקבלים בחינם', Comp: lazyType(() => import('./types/FreePart.jsx')) },
     { id: 'tri-4-1-c', label: 'מה חסר לחפיפה?', Comp: lazyType(() => import('./types/WhatMissing.jsx')) },
+    { id: 'tri-4-1-e', label: 'הצלע שמתנדנדת', Comp: lazyType(() => import('./types/SwingSide.jsx')) },
+    { id: 'tri-4-1-d', label: 'מניחים משולש על משולש', Comp: lazyType(() => import('./types/LayOver.jsx')) },
   ],
   'ישר זווית': [
     { id: 'tri-3-1-a', group: 'ניצב או יתר?', label: 'איפה הזווית הישרה?', Comp: lazyType(() => import('./types/WhereRight.jsx')) },
