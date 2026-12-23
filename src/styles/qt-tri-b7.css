@@ -5,9 +5,9 @@
   html[data-page="triangles"] #root .tb7 .tb7-none { margin: 12px 0 14px; }
   html[data-page="triangles"] #root .tb7-swing .gk-ln.is-ask { stroke-width: 3.2; }
   /* a finished search is one short line, so the picture and the next search stay on one phone screen */
-  html[data-page="triangles"] #root .tb7 .gk-figstep:is(.done, .gk-was-shown) { padding-block: 9px; }
-  html[data-page="triangles"] #root .tb7 .gk-figstep:is(.done, .gk-was-shown) .gk-ask { display: none; }
-  html[data-page="triangles"] #root .tb7 .gk-solved { margin: 0; }
+  html[data-page="triangles"] #root .tb7 .gk-figstep:is(.done, .gk-was-shown) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding-block: 10px; }
+  html[data-page="triangles"] #root .tb7 .gk-figstep:is(.done, .gk-was-shown) :is(.gk-step-label, .gk-solved) { margin: 0; }
+  html[data-page="triangles"] #root .tb7 .gk-figstep:is(.done, .gk-was-shown) :is(.gk-ask, .qsl) { display: none; }
   @media (max-width: 419.98px) {
     html[data-page="triangles"] #root .tb7 .srn-top { flex-wrap: nowrap; align-items: center; }
     html[data-page="triangles"] #root .tb7 .srn-tag { font-size: .98rem; line-height: 1.3; }

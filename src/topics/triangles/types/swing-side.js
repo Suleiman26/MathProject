@@ -40,7 +40,7 @@ function measure([c, a, A]) {
   const tip = (t) => px(bx - a * cos(t), h - a * sin(t));
   const hit = h < a ? Math.asin(h / a) / RAD : null, line = hit === null ? [] : [hit, 180 - hit], long = a > c;
   const frame = [{ a: P, b: end, k: 'helper' }, { a: P, b: [Math.max(6, Math.min(P[0] - 26, px(left, 0)[0] - 8)), base], k: 'ext' }, { a: P, b: B, k: 'main' }];
-  const marks = [arc(P, B, end)], corner = [text(P[0] - 3, base + 14, 'A', 'letter'), text(B[0], B[1] - 13, 'B', 'letter'), wedgeText(P, B, end, `${A}°`)];
+  const marks = [arc(P, B, end)], corner = [text(P[0] + (long ? 1 : -3), base + 14, 'A', 'letter'), text(B[0], B[1] - 13, 'B', 'letter'), wedgeText(P, B, end, `${A}°`)];
   /* the number of AB: outside the angle, as near to A as keeps it clear of the turning arm. An arm longer than AB sweeps both sides: there it stands on the side the arm is not on */
   const wedge = boxOf(corner[2]), ab = (side) => {
     const f0 = long ? (side < 0 ? 0.5 : 0.68) : Math.min(0.5, Math.max(0.3, 0.92 - a / c)), n = [sin(A) * side, cos(A) * side];
@@ -58,19 +58,21 @@ function measure([c, a, A]) {
   const own = (t, { k, o }) => { const C = tip(t), d = [(C[0] - B[0]) / R, (C[1] - B[1]) / R], w = (half[0] * Math.abs(d[1]) + half[1] * Math.abs(d[0]) + 3.4) * o; return text(B[0] + d[0] * k * R - d[1] * w, B[1] + d[1] * k * R + d[0] * w, a); };
   const letter = (t, { dx, dy }) => { const C = tip(t); return text(C[0] + dx, C[1] + dy, 'C', 'letter'); };
   const found = (list) => list.map((t, i) => ({ q: tip(t), name: list.length > 1 ? `C${'₁₂'[i]}` : 'C' }));
-  const under = (list) => found(list).map(({ q, name }) => text(q[0], base + 14, name, 'letter', { ok: true }));
+  /* the way of C at the end of the exercise, from a little before the first place on the line to a little after the last */
+  const wayFrom = (k) => { const p = [k, 180 - k].map((x) => tip(x).map((n) => n.toFixed(1))); return { d: `M${p[0]}A${R.toFixed(1)} ${R.toFixed(1)} 0 0 0 ${p[1]}`, segs: Array.from({ length: 40 }, (_, i) => [k + ((180 - 2 * k) * i) / 40, k + ((180 - 2 * k) * (i + 1)) / 40].map(tip)) }; };
+  const ways = (line.length ? [7, 6, 5, 4, 3, 2, 1].map((e) => line[0] - e) : [2]).map(wayFrom), way = ways.find((w) => w.segs.every(([x, y]) => [corner[2], out].every((t) => segBoxDist(x, y, boxOf(t)) >= 2.6))) || ways[ways.length - 1];
+  /* a found place keeps its letter: under the line, moved outwards until that way does not touch it */
+  const under = (list) => found(list).map(({ q, name }) => { let t; for (let d = 0; d < 20; d += 1) { t = text(q[0] + (q[0] < B[0] ? -d : d), base + 14, name, 'letter', { ok: true }); const b = boxOf(t); if (way.segs.every(([x, y]) => segBoxDist(x, y, b) >= 2.6)) break; } return t; });
   const sides = (list) => found(list).flatMap(({ q }) => [{ a: B, b: q, k: 'main', ok: true }, { a: P, b: q, k: 'main', ok: true }]);
   const busy = (t, list) => list.some((x) => Math.hypot(tip(x)[0] - tip(t)[0], tip(x)[1] - tip(t)[1]) < 24);
   /** at = the places of the texts that move ({ k, o, dx, dy, ab }); no `at` = the exercise is over: no arm, and the thin line C went along */
   const scene = (t, at, list) => {
     const F = found(list), lines = [...frame, ...sides(list)], g = at ? at.ab : 1, num = text(inn.x + (out.x - inn.x) * g, inn.y + (out.y - inn.y) * g, c), texts = [...corner, num, ...under(list)], path = [];
-    if (at) { lines.push({ a: B, b: tip(t), k: 'ask' }); texts.push(own(t, at)); if (!busy(t, list)) texts.push(letter(t, at)); } else {
-      const k = line.length ? Math.max(2, line[0] - 7) : 2, p = [k, 180 - k].map((x) => tip(x).map((n) => n.toFixed(1)));
-      path.push({ k: 'thin', d: `M${p[0]}A${R.toFixed(1)} ${R.toFixed(1)} 0 0 0 ${p[1]}`, segs: [] });
-    }
+    if (at) { lines.push({ a: B, b: tip(t), k: 'ask' }); texts.push(own(t, at)); if (!busy(t, list)) texts.push(letter(t, at)); } else path.push({ k: 'thin', ...way });
     return { h: H, fills: F.map(({ q }) => ({ pts: [P, B, q], ok: true })), lines, marks: [...marks, ...path], texts };
   };
-  /* where the moving texts stand at a place: clear of everything, as near as can be to where they stood one place before */
+  /* where the moving texts stand at a place: clear of everything, as near as can be to where they stood one place before;
+     the arm's number rather on the side away from AB, so it is not read as AB's */
   const table = (spots, list) => {
     const near = under(list), seg = [...frame, ...sides(list)].map((l) => [l.a, l.b]).concat(marks[0].segs);
     let last = { k: 0.5, o: -1, dx: 0, dy: 15 };
@@ -85,7 +87,7 @@ function measure([c, a, A]) {
       const d = base - tip(t)[1], u = [(arm[1][0] - B[0]) / R, (arm[1][1] - B[1]) / R];
       const spot = [[0, 15], [0, d + 14], [u[0] * 14, u[1] * 14], [13, 2], [-13, 2], [12, -8], [-12, -8]].map(([dx, dy]) => ({ dx, dy })).sort((x, y) => Math.hypot(x.dx - last.dx, x.dy - last.dy) - Math.hypot(y.dx - last.dx, y.dy - last.dy));
       const letters = busy(t, list) ? [last] : spot.filter((x) => Math.hypot(x.dx, x.dy) < 26 && clear(letter(t, x)));
-      const off = (x) => Math.abs(x.k - last.k) + (x.o * last.o > 0 ? 0 : 0.5) + 0.3 * Math.abs(x.k - 0.5), nums = [0.5, 0.42, 0.58, 0.66, 0.34, 0.74, 0.8].flatMap((k) => [{ k, o: 1 }, { k, o: -1 }]).sort((x, y) => off(x) - off(y));
+      const off = (x) => Math.abs(x.k - last.k) + (x.o === (t < A ? 1 : -1) ? 0 : 0.6) + 0.3 * Math.abs(x.k - 0.5), nums = [0.5, 0.42, 0.58, 0.66, 0.34, 0.74, 0.8].flatMap((k) => [{ k, o: 1 }, { k, o: -1 }]).sort((x, y) => off(x) - off(y));
       let l, n; for (l of letters) { n = nums.find((x) => clear(own(t, x), busy(t, list) ? [] : [letter(t, l)])); if (n) break; }
       if (!n) return null;
       last = { k: n.k, o: n.o, dx: l.dx, dy: l.dy };
@@ -150,8 +152,8 @@ export function makeCard(r, kind, key) {
   return {
     key, kind, c, a, A, n, start, closed, online, draw, say, check, last, lesson: TEXT.lesson[kind],
     text: `במשולש [[ABC]] נתונות הזווית [[∢A = ${A}°]] והצלעות [[AB = ${c}]] ${CM} ו-[[BC = ${a}]] ${CM}. סובבו את [[BC]] סביב [[B]] ובדקו: באיזה מקום [[C]] נוגעת בקרן שיוצאת מ-[[A]], ונסגר משולש?`,
-    solved1: kind === 'none' ? 'הצלע [[BC]] קצרה מדי, ולא מגיעה אל הקרן' : 'כאן [[C]] על הקרן, ונסגר משולש',
-    solved2: kind === 'two' ? 'נסגרים שני משולשים שונים' : 'נסגר רק משולש אחד',
+    solved1: kind === 'none' ? 'הצלע [[BC]] קצרה מדי, ולא מגיעה אל הקרן' : 'כאן [[C]] על הקרן',
+    solved2: kind === 'two' ? 'נסגרו שני משולשים' : 'נסגר רק משולש אחד',
     answer1: { v: closed.length ? closed[0] : start, none: !closed.length, moved: true },
     /** step 2 after "place" was found: the other one, or none */
     answer2: (place) => { const o = closed.find((i) => i !== place); return { v: o ?? place, none: o === undefined, moved: true }; },
