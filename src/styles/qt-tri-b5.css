@@ -1,0 +1,48 @@
+/* Triangles, batch B5 (qtypes tri-3-2-e, 3-3-d, 1-1-d, 2-1-e, 3-10-e; src/topics/triangles/types/). Prefix tb5-. The steps: qt-slide.css,
+   qt-line.css, qt-geo-drag.css, qt-geo-kit.css; the frame: qt-st-run.css */
+@layer page {
+  html[data-page="triangles"] #root .tb5-story { margin-bottom: 8px; }
+  html[data-page="triangles"] #root .tb5-ask { margin: 12px 0 8px; }
+  /* the count beside the title on one line on every phone, so nothing moves when an exercise is solved */
+  @media (max-width: 419.98px) { html[data-page="triangles"] #root .tb5 .srn-top { flex-wrap: nowrap; align-items: center; } html[data-page="triangles"] #root .tb5 .srn-tag { font-size: .98rem; line-height: 1.3; } html[data-page="triangles"] #root .tb5 .srn-count { flex: none; padding: 2px 7px; font-size: .78rem; } }
+  @media (max-width: 359.98px) { html[data-page="triangles"] #root .tb5 .srn-tag { font-size: .9rem; } html[data-page="triangles"] #root .tb5 .srn-count { padding-inline: 6px; font-size: .7rem; } }
+
+  /* a picture that moves with a slider: the shape glides by itself */
+  html[data-page="triangles"] #root .tb5-stage { margin-block: 6px 4px; }
+  html[data-page="triangles"] #root .tb5-stage :is(.gk-ln, .gk-fill) { transition: none; }
+  html[data-page="triangles"] #root .tb5-rail { stroke: var(--line-strong); stroke-width: 1.6; stroke-dasharray: 3 4; }
+  html[data-page="triangles"] #root .tb5-was { stroke: var(--ink-3); stroke-width: 1.6; stroke-dasharray: 5 4; }
+  html[data-page="triangles"] #root .tb5-key { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 1.6em; margin: 0 0 6px; font-size: .92rem; font-weight: 700; color: var(--ink-2); }
+  html[data-page="triangles"] #root .tb5-key i { flex: none; width: 24px; border-top: 2px dashed var(--ink-3); }
+  html[data-page="triangles"] #root :is(.tb5-key, .tb5-finds, .tb5-read) :is(.nw-m, .nw-v) { color: inherit; }
+
+  /* tri-3-2-e: three places for the triangles that were found; a finished step folds into its place */
+  html[data-page="triangles"] #root .tb5-finds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 400px; margin: 0 auto 8px; padding: 0; list-style: none; }
+  html[data-page="triangles"] #root .tb5-finds li { box-sizing: border-box; height: 36px; line-height: 33px; text-align: center; border: 1.5px dashed var(--line-strong); border-radius: 12px; font-size: .98rem; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+  html[data-page="triangles"] #root .tb5-finds li.is-found { border: 1.5px solid var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="triangles"] #root .tb5-finds li.is-shown { border: 1.5px solid var(--line-strong); background: var(--surface-2); color: var(--ink); }
+  html[data-page="triangles"] #root .tb5-three .srn-numwrap:has(~ .srn-numwrap) { display: none; }
+
+  /* tri-2-1-e: the three angles in one row; every number has a width of its own */
+  html[data-page="triangles"] #root .tb5-read { display: flex; justify-content: center; gap: 10px; margin: 6px 0 2px; font-size: .98rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  html[data-page="triangles"] #root .tb5-read > span { display: inline-flex; align-items: baseline; gap: 4px; }
+  html[data-page="triangles"] #root .tb5-read em { font-style: normal; } html[data-page="triangles"] #root .tb5-read i { font-style: normal; color: var(--ink-3); }
+  html[data-page="triangles"] #root .tb5-read b { min-width: 3.7ch; text-align: left; font-weight: 800; color: var(--a-800); }
+
+  /* tri-3-3-d: the possible range, the exact length */
+  html[data-page="triangles"] #root .tb5-range { stroke: var(--a-500); stroke-width: 9; stroke-opacity: .38; }
+  html[data-page="triangles"] #root .tb5-exact circle { fill: var(--ok-600); stroke: #fff; stroke-width: 1.6; }
+  html[data-page="triangles"] #root .tb5-exact text { font-size: 14px; font-weight: 800; fill: var(--ok-700); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  html[data-page="triangles"] #root .tb5-far { margin-top: 4px; font-weight: 700; }
+
+  /* tri-1-1-d */
+  html[data-page="triangles"] #root .tb5-tri { fill: none; transition: none; }
+
+  /* tri-3-10-e: the triangle over the axis */
+  html[data-page="triangles"] #root .tb5-drop { stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 3 3; }
+  html[data-page="triangles"] #root .tb5-dot { fill: var(--ink); }
+  html[data-page="triangles"] #root .tb5-dot.is-mine { fill: var(--ok-600); }
+  /* the number of the point is the bold one on the axis; over the point stands the altitude */
+  html[data-page="triangles"] #root .tb5-ruler :is(.qln-tag, .is-locked .qln-ring) { display: none; }
+  html[data-page="triangles"] #root .tb5-letter { font-size: 15px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+}
