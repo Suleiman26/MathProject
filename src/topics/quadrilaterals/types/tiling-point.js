@@ -29,7 +29,7 @@ export function figOf(sharp, lean, long, point, mark) {
     angles: [{ id: 'given', v: c[k], a: c[(k + 1) % 4], b: c[(k + 3) % 4], value: `${mark.value}°` }],
   };
   const s = layout(fig, { H, pad: PAD }).s, E = p(x + 1, y), N = p(x, y + 1), W = p(x - 1, y), S = p(x, y - 1);
-  return { ...withSectors(fig, [['q0', [E, V, N]], ['q1', [N, V, W]], ['q2', [W, V, S]], ['q3', [S, V, E]]], 0.96 * s, H, PAD), at: V };
+  return { ...withSectors(fig, [['q0', [E, V, N]], ['q1', [N, V, W]], ['q2', [W, V, S]], ['q3', [S, V, E]]], 0.995 * Math.sin(sharp * R) * s, H, PAD), at: V };
 }
 /** the angle in the corner k of a tile */
 export const sizeAt = (sharp, lean, k) => ((k % 2 === 0) === (lean > 0) ? sharp : 180 - sharp);

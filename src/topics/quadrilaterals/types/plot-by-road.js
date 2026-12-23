@@ -65,7 +65,7 @@ export function makeCard(r, kind, key) {
     label: TEXT.label1, ask: 'גובה אחד חותך את המגרש למלבן ולמשולש. מאיזה קודקוד מורידים אותו? לחצו עליו', fig, h: H, figLabel: c.figLabel, states: later, hint: TEXT.hint, empty: TEXT.empty,
     targets: [...'ABCD'].map((n) => ({ id: `p:${n}`, name: n })), right: `p:${fig.from}`,
     msg: ([id]) => (id === `p:${twin}` ? `הגובה מ-[[${twin}]] הוא השוק הניצבת [[${fig.leg}]], והמגרש לא נחתך` : `[[${id.slice(2)}]] נמצא על הבסיס הארוך, והגובה יורד אל הבסיס הזה`),
-    solved: `הגובה מ-[[${fig.from}]] חותך את המגרש למלבן ולמשולש ישר-זווית`,
+    solved: `הגובה מ-[[${fig.from}]] יוצר מלבן ומשולש`,
   };
   c.check2 = checkNums(c, 2, {
     answers: [R1, T1], names: [{ t: 'שטח של המלבן', m: true }, { t: 'שטח של המשולש', m: true }],
@@ -74,12 +74,12 @@ export function makeCard(r, kind, key) {
         if (near(v, b * h)) return `הבסיס של המלבן הוא הבסיס הקצר, לא כל הבסיס הארוך`;
         if (near(v, R1 / 2)) return 'במלבן כופלים אורך ברוחב, בלי לחלק ב-[[2]]';
         if (near(v, 2 * (a + h))) return 'זה ההיקף של המלבן. מחפשים את השטח';
-        return 'שטח המלבן הוא הבסיס הקצר כפול הגובה';
+        return 'כופלים את הבסיס הקצר בגובה';
       }
       if (near(v, d * h)) return 'שכחתם לחלק ב-[[2]]: שטח משולש הוא חצי מהמכפלה של בסיס בגובה';
       if (near(v, b * h) || near(v, (b * h) / 2)) return 'בסיס המשולש הוא רק ההפרש בין הבסיסים, לא כל הבסיס הארוך';
       if (near(v, a * h) || near(v, (a * h) / 2)) return 'בסיס המשולש הוא ההפרש בין הבסיסים, לא הבסיס הקצר';
-      return 'בסיס המשולש הוא ההפרש בין הבסיסים, ובסוף מחלקים ב-[[2]]';
+      return 'הבסיס הוא ההפרש בין הבסיסים, ובסוף מחלקים ב-[[2]]';
     },
   });
   c.check3 = checkNums(c, 3, {

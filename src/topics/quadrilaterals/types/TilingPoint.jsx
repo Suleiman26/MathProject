@@ -4,12 +4,12 @@ import React from 'react';
 import { geoTap } from '@/components/geo/GeoTap';
 import { Done } from './qd-ui';
 import { heb, Tip } from './measures-ui';
-import { Stage, TapRun, Text } from './t1-ui';
+import { Back, Stage, TapRun, Text } from './t1-ui';
 import { TEXT, makeDeck } from './tiling-point';
 
 const view = (it, st) => ({
   title: TEXT.title, lesson: TEXT.lesson,
-  head: <><Text text={it.text} />{!st[0] && <Stage fig={it.fig} h={it.h} pad={it.pad} states={it.ring} label={it.figLabel} />}</>,
+  head: <><Text text={it.text} />{!st[0] && <Stage fig={it.fig} h={it.h} pad={it.pad} states={it.ring} label={it.figLabel} />}<Back on={!!st[0]} /></>,
   steps: [
     { kind: 'num', label: TEXT.label1, intro: <Tip text={it.intro} />, rows: [heb(TEXT.row, 'מעלות')], check: it.check1, solved: <Done text={it.done1} /> },
     geoTap({ ...it.tap, bring: true }),

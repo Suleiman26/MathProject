@@ -23,7 +23,7 @@ test('the drawing: true lengths, clean, still, every number has its own finger r
     c.rounds.forEach((r, k) => {
       assert.deepEqual(honestyIssues(r.fig), []); sidesTrue(r.fig);
       const L = Ls[k], at = PARTS.map((n) => { const id = idsOf(r, [n])[0], t = L.texts.find((x) => `t:${x.for}` === id); assert.equal(t.text, String(c.v[n])); return [t.x, t.y, id]; });
-      for (const [x, y, id] of at) { assert.equal(tapMeaning(L, [x, y], at.map((a) => a[2])).pick, id); assert.ok(x > 16 && x < 272, `edge ${x}`); for (const [x2, y2, i2] of at) assert.ok(i2 === id || Math.hypot(x - x2, y - y2) >= 40, `${Math.hypot(x - x2, y - y2)} ${c.sig}`); }
+      for (const [x, y, id] of at) { assert.equal(tapMeaning(L, [x, y], at.map((a) => a[2])).pick, id); assert.ok(x > 40 && x < 288 - 42, `edge ${x}`); for (const [x2, y2, i2] of at) assert.ok(i2 === id || Math.hypot(x - x2, y - y2) >= 40, `${Math.hypot(x - x2, y - y2)} ${c.sig}`); }
       assert.deepEqual(at.map((a) => a.slice(0, 2)), PARTS.map((n, i) => { const t = Ls[0].texts.find((x) => `t:${x.for}` === idsOf(c.rounds[0], [n])[0]); return [t.x, t.y, i].slice(0, 2); }));
       assert.deepEqual(tapOk({ ...r, targets: r.targets, h: c.h, pad: c.pad }).filter((x) => !/^need 0/.test(x)), []);
     });

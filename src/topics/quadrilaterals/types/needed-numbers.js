@@ -12,20 +12,24 @@ export const TEXT = {
   hint: 'לחצו על מספר אחד או יותר, ואחר כך על "בדיקה"', empty: 'קודם לחצו על מספר בציור', tip: 'מעוין הוא גם מקבילית',
   lesson: 'קודם מחליטים מה מחשבים, ואז בוחרים את המספרים. לשטח המעוין יש שתי דרכים: שני האלכסונים, או צלע והגובה אליה',
 };
-export const H = 240, PAD = 38;                              // the pad keeps the height's number off the edge
+export const H = 240, PAD = 30;
 /** the four numbers: side, diagonals, height */
 export const PARTS = ['side', 'AC', 'BD', 'h'];
 /** question k has names of its own for the four numbers (the same places), so a ✓ of one question does not stay on the next one */
 const own = (k) => Object.fromEntries([['side', 's'], ['h', 'h'], ['AC', 'a'], ['BD', 'b']].map(([n, x]) => [n, ['p', 'q'].map((e) => `_${x}${'xyz'[k]}${e}`)]));
 export const idsOf = (k) => Object.fromEntries(Object.entries(own(k)).map(([n, x]) => [n, `t:s:${x.join('')}`]));
-/** numbers on hidden pieces: [ends of the line, from, to, a hair to the side on which the number stands] */
+/** the side's number stands over the upper side: the ✓ of a number is at its top corner, and under a side it would cover the side.
+    Numbers on hidden pieces: [ends of the line, from, to, a hair to the side on which the number stands] */
 export function figOf(t, sharp, k = 0) {
   const base = rhombus(t, sharp), P = base.points, val = { side: 5 * t, AC: (sharp ? 8 : 6) * t, BD: (sharp ? 6 : 8) * t, h: 4.8 * t }, top = sharp ? 'A' : 'D', names = own(k), points = {}, sides = [];
   for (const n of ['A', 'B', 'C', 'D', '_H', '_ma', '_na', '_md', '_nd']) points[n] = P[n];
-  const from = { side: ['B', 'C'], h: [top, '_H'], AC: ['_ma', '_na'], BD: ['_md', '_nd'] };
+  const from = { side: ['D', 'A'], h: [top, '_H'], AC: ['_ma', '_na'], BD: ['_md', '_nd'] };
   for (const n of PARTS) { const [p, q] = names[n]; points[p] = P[from[n][0]]; points[q] = P[from[n][1]]; sides.push({ a: p, b: q, ...(n === 'side' || n === 'h' ? { value: String(n1(val[n])) } : { expr: String(n1(val[n])) }) }); }
+  // the height always stands on the right, with air beside it (_w): the ✓ at the top corner of its number is then off every line
+  points._w = [points._H[0] + (sharp ? 1 : -1) * 0.26 * Math.hypot(P.B[0] - P.C[0], P.B[1] - P.C[1]), points._H[1]];
+  if (!sharp) for (const n of Object.keys(points)) points[n] = [-points[n][0], points[n][1]];
   delete points._ma; delete points._na; delete points._md; delete points._nd;
-  return { ...base, points, hide: [...new Set([...base.hide.filter((x) => points[x]), ...Object.values(names).flat()])], sides: [...base.sides.map(({ value, expr, ...s }) => s).filter((s) => s.ticks), ...sides] };
+  return { ...base, points, hide: [...new Set(['_w', ...base.hide.filter((x) => points[x]), ...Object.values(names).flat()])], sides: [...base.sides.map(({ value, expr, ...s }) => s).filter((s) => s.ticks), ...sides] };
 }
 const has = (s, ...n) => n.every((x) => s.includes(x));
 const WAY = { d: ['AC', 'BD'], h: ['side', 'h'] };

@@ -22,14 +22,14 @@ export function makeCard(r, kind, key) {
   const line = [from, foot].sort().join(''), [side, hgt, side2, hgt2] = lying ? [b, hb, a, ha] : [a, ha, b, hb];
   const c = { key, kind, a, b, hb, ha, S, lying, lean, fig, open: openFig(fig), h: fitH(fig, H), right, on, foot, from, side, hgt, side2, hgt2, states: { [sid(line)]: 'qdp-on' }, sig: `${lying}${a},${b},${hb}` };
   c.text = 'במקבילית [[ABCD]] יש שני גבהים, ואחד מהם מודגש. לאיזו צלע הוא שייך, ומה שטח המקבילית?';
-  c.intro = `עכשיו האורכים כתובים בציור (ב${CM}). מה השטח?`;
+  c.intro = `מה השטח? האורכים בציור ב${CM}`;
   c.figLabel = `מקבילית ABCD ושני גבהים. הגובה שיורד מ-${from} אל הצלע ${on} מודגש`;
   c.label2 = `מקבילית ABCD. הצלע BC ${b} והגובה אליה ${hb}, הצלע AB ${a} והגובה אליה ${ha}`;
   c.tap = {
     label: TEXT.label1, ask: 'לאיזו צלע שייך הגובה המודגש? לחצו עליה', fig: c.open, h: c.h, figLabel: `מקבילית ABCD ושני גבהים. הגובה המודגש יורד מ-${from}`, states: c.states, hint: TEXT.hint, empty: TEXT.empty,
     targets: SIDES.map((n) => ({ id: sid(n), name: n })), right: right.map(sid),
     msg: ([id]) => `הגובה המודגש לא יוצר זווית ישרה עם הצלע [[${id.slice(2)}]]`,
-    solved: `הגובה המודגש יוצר זווית ישרה עם [[${right[0]}]] וגם עם [[${right[1]}]]`,
+    solved: `הגובה המודגש שייך ל-[[${right[0]}]] וגם ל-[[${right[1]}]]`,
   };
   c.check2 = checkNums(c, 2, {
     answers: [S], names: [{ t: 'שטח', m: true }],

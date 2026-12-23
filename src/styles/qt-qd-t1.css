@@ -22,6 +22,11 @@
   html[data-page="quadrilaterals"] #root .qdp .gk-step .gk-solved { margin-top: 6px; }
   html[data-page="quadrilaterals"] #root .qdp .srn-card > .gk-figstep-stage { margin-bottom: 0; }
 
+  /* one tap, then numbers to type: the finished tap is one line under the drawing, so the drawing stays on the screen over the open keypad */
+  html[data-page="quadrilaterals"] #root .qdp:not(.qdp-late) .srn-numwrap > .gk-step:is(.done, .gk-was-shown) { padding-block: 10px; }
+  html[data-page="quadrilaterals"] #root .qdp:not(.qdp-late) .srn-numwrap > .gk-step:is(.done, .gk-was-shown) .gk-step-label { display: none; }
+  html[data-page="quadrilaterals"] #root .qdp:not(.qdp-late) .srn-numwrap > .gk-step:is(.done, .gk-was-shown) .gk-solved { margin: 0; }
+
   /* qdp-late: a number first, then the tap. The tapped drawing stands where the head's drawing stood, over the finished number card */
   html[data-page="quadrilaterals"] #root .qdp-late .srn-card { display: flex; flex-direction: column; }
   html[data-page="quadrilaterals"] #root .qdp-late .srn-card > .srn-numwrap { order: 1; }
@@ -30,5 +35,5 @@
   html[data-page="quadrilaterals"] #root .qdp-late .srn-card > .srn-numwrap > .gk-step { order: 2; }
   html[data-page="quadrilaterals"] #root .qdp-late .srn-card :is(.gk-figstep-stage, .gk-step) { width: 100%; box-sizing: border-box; }
   /* its question is answered: the drawing comes nearer to the next one */
-  html[data-page="quadrilaterals"] #root .qdp-late .srn-numwrap:has(> .stn-step):not(:has(.stn-ask)) > .qdm-tip { display: none; }
+  html[data-page="quadrilaterals"] #root .qdp .srn-numwrap:has(> .stn-step):not(:has(.stn-ask)) > .qdm-tip { display: none; }
 }
