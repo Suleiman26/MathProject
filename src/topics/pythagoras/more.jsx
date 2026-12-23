@@ -17,5 +17,6 @@ export const PY_MORE = {
     { id: 'py-2-1-a', label: 'מרחק על רשת משבצות', Comp: lazyType(() => import('./types/GridDistance.jsx')) },
     { id: 'py-2-1-b', label: 'גובה ואז שטח', Comp: lazyType(() => import('./types/HeightArea.jsx')) },
     { id: 'py-2-1-e', label: 'שני משולשים בשרשרת', Comp: lazyType(() => import('./types/TwoTriangles.jsx')) },
+    { id: 'py-2-1-f', label: 'מסך לפי האלכסון', Comp: lazyType(() => import('./types/ScreenSize.jsx')) },
   ],
 };
