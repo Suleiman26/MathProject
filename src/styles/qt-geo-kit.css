@@ -142,7 +142,8 @@
   .gk-fill-it.is-now i { color: var(--a-700); font-weight: 800; }
   .gk-fill-it.step-done { background: var(--ok-50); box-shadow: inset 0 0 0 1px var(--ok-500); color: var(--ok-800); cursor: default; text-align: center; }
   .gk-fill-it.step-done::before { content: none; }
-  .gk-fill-it.step-done.is-shown { background: var(--surface-3, #f2f1ee); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); }
+  /* an answer that was shown: without .step-done (it would count as a right answer in the stats) */
+  .gk-fill-it.is-shown { background: var(--surface-3, #f2f1ee); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--ink); cursor: default; text-align: center; animation: mp-rise 260ms var(--ease-out) backwards; }
   .gk-fill-it:focus-visible { outline: 2px solid var(--a-600); outline-offset: 2px; }
   .gk-fill-ask { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; direction: ltr; }
   .gk-fill-slot { min-height: 72px; margin: 10px 0; }
