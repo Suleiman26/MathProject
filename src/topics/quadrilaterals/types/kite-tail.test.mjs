@@ -5,8 +5,9 @@ import { seeded } from '../../equations-advanced/more-kit.js';
 import { checkSlide } from '../../../components/slide/slide-testkit.mjs';
 import { checkMove, sceneErrors } from '../../../components/slide/live-pic-testkit.mjs';
 import { blindSlide } from '../../../components/slide/slide-blind.mjs';
+import { apart, span } from '../../../components/slide/slide-range.js';
 import { angleDeg } from '../../../components/geo/geo-core.js';
-import { makeDeck, TEXT, POOL, picOf } from './kite-tail.js';
+import { makeDeck, TEXT, POOL, picOf, sideOf } from './kite-tail.js';
 import { textOk, different } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(5)); for (let i = 0; i < 3000; i++) cards.push(d()); }
@@ -14,6 +15,24 @@ const uniq = [...new Map(cards.map((c) => [`${c.sig},${c.a},${c.b}`, c])).values
 const nums = (s) => [...s.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
 const drawn = (s) => { const [T, R, B, L] = s.fills[0].pts; return { T: angleDeg(L, T, R), R: angleDeg(T, R, B), B: angleDeg(R, B, L), up: Math.hypot(T[0] - R[0], T[1] - R[1]), down: Math.hypot(B[0] - R[0], B[1] - R[1]) }; };
 
+/** how the table POOL was made */
+function buildPool() {
+  const cot = (d) => 1 / Math.tan((d * Math.PI) / 180), out = [];
+  /** every number is free of the others at every place, ∢R of a checked place too */
+  const reads = (T, a, vals) => { const draw = picOf({ T, a }); return vals.every((v) => !sceneErrors(draw({ v, side: `${sideOf(T, v)}°` }), 8).length); };
+  for (let T = 50; T <= 130; T += 5) for (let R = 75; R <= 135; R += 5) {
+    const B = 360 - T - 2 * R; if (R === 90 || R === T || R === B || Math.abs(B - T) < 15) continue;
+    const list = [];
+    for (let a = 35; a <= 80; a += 5) for (let b = 95; b <= 145; b += 5) {
+      const v = span(a, b, 5); if (v.length < 10 || !v.includes(B) || !v.includes(T) || !apart(v, B, 0.1) || !apart(v, T, 0.1)) continue;
+      if (cot(T / 2) + cot(a / 2) <= 3.75 && reads(T, a, v)) list.push([a, b]);
+    }
+    if (list.length) out.push({ T, R, B, list });
+  }
+  return out;
+}
+test('the table is exactly what the rule gives', () => { assert.deepEqual(buildPool(), POOL); });
+test('the end line of step 1 leads to ∢B', () => { for (const c of uniq) { const [two, R, T, s, all, s2, B] = nums(c.slide1.solved); assert.ok(two === 2 && all === 360 && s === s2 && 2 * R + T === s && all - s === B && B === c.B && R === c.R && T === c.T, c.slide1.solved); } });
 test('both slider steps: one right place, true messages, the answer nowhere before the check', () => {
   const one = (c) => ({ ...c.slide1, line: undefined, pic: (now) => c.draw(c.see(now, 1)), other: { ...c, see: (n, g) => c.see(n, g) }, says: '∢B = ',
     truth: (v, msg) => { const d = drawn(c.draw({ v })), n = nums(msg); return n[0] === v && Math.abs(d.B - v) < 1e-6 && Math.abs(d.R - n[1]) < 1e-6 && n[1] !== c.R; } });

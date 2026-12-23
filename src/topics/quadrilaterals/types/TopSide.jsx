@@ -30,5 +30,5 @@ export default function TopSide() {
       ],
     };
   };
-  return <QdRun makeDeck={makeDeck} view={view} cls="qdk-long" />;
+  return <QdRun makeDeck={makeDeck} view={view} cls="qlp-run qdk-long" />;
 }

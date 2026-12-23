@@ -33,5 +33,5 @@ export default function TopBase() {
       ],
     };
   };
-  return <QdRun makeDeck={makeDeck} view={view} cls="qlp-two qdk-long" />;
+  return <QdRun makeDeck={makeDeck} view={view} cls="qlp-run qlp-two qdk-long" />;
 }

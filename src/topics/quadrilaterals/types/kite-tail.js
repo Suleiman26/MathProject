@@ -3,8 +3,8 @@
    ∢R is never live: only a checked place tells it. */
 import { pick } from '../../equations-advanced/more-kit.js';
 import { deck } from './qd-kit.js';
-import { apart, startFar, span } from '../../../components/slide/slide-range.js';
-import { ring, text, arc, ticks, wedgeText, sceneErrors } from '../../../components/slide/live-pic.js';
+import { startFar, span } from '../../../components/slide/slide-range.js';
+import { ring, text, arc, ticks, wedgeText } from '../../../components/slide/live-pic.js';
 
 export const TEXT = {
   title: 'מושכים את הזנב', label1: '1. זוויות הצד', label2: '2. ארבע צלעות שוות', slider: 'הזווית B',
@@ -27,19 +27,45 @@ export function picOf({ T, a }) {
     };
   };
 }
-/** every number is free of the others at every place, ∢R of a checked place too */
-const reads = (T, a, vals) => { const draw = picOf({ T, a }); return vals.every((v) => !sceneErrors(draw({ v, side: `${side(T, v)}°` }), 8).length); };
-/** [T, B1 (the answer of step 1), from, to]; the answer of step 2 is T itself */
-export const POOL = [];
-for (let T = 50; T <= 130; T += 5) for (let R = 75; R <= 135; R += 5) {
-  const B = 360 - T - 2 * R; if (R === 90 || R === T || R === B || Math.abs(B - T) < 15) continue;
-  const list = [];
-  for (let a = 35; a <= 80; a += 5) for (let b = 95; b <= 145; b += 5) {
-    const v = span(a, b, 5); if (v.length < 10 || !v.includes(B) || !v.includes(T) || !apart(v, B, 0.1) || !apart(v, T, 0.1)) continue;
-    if (cot(T / 2) + cot(a / 2) <= 3.75 && reads(T, a, v)) list.push([a, b]);
-  }
-  if (list.length) POOL.push({ T, R, B, list });
-}
+/** the finished table: R = the ∢R of step 1, B = its answer (the answer of step 2 is T itself), list = the slider's ranges [from, to] in
+    which every number stands free at every place. Built and proved by buildPool() in kite-tail.test.mjs: drawing every scene takes
+    seconds, so it never runs on the page. */
+export const POOL = [
+  { T: 60, R: 105, B: 90, list: [[55,100],[55,105]] },
+  { T: 65, R: 95, B: 105, list: [[60,110]] },
+  { T: 65, R: 100, B: 95, list: [[50,100],[55,100],[55,105],[55,110],[60,105],[60,110]] },
+  { T: 65, R: 105, B: 85, list: [[50,95],[50,100],[55,100],[55,105]] },
+  { T: 70, R: 95, B: 100, list: [[55,105],[60,105],[60,110],[60,115],[65,110],[65,115]] },
+  { T: 70, R: 100, B: 90, list: [[50,100],[50,105],[55,100],[55,105],[60,105],[60,110]] },
+  { T: 75, R: 85, B: 115, list: [[70,120]] },
+  { T: 75, R: 115, B: 55, list: [[45,95]] },
+  { T: 80, R: 85, B: 110, list: [[65,115],[70,115],[70,120],[75,120],[75,125]] },
+  { T: 80, R: 110, B: 60, list: [[45,95],[45,100],[50,95],[50,100]] },
+  { T: 80, R: 115, B: 50, list: [[45,95]] },
+  { T: 85, R: 75, B: 125, list: [[80,130]] },
+  { T: 85, R: 80, B: 115, list: [[65,125],[70,120],[70,125],[75,120],[75,125],[80,125],[80,130]] },
+  { T: 85, R: 105, B: 65, list: [[45,95],[45,100],[50,95],[50,100],[50,105],[55,100],[55,105]] },
+  { T: 85, R: 110, B: 55, list: [[45,95],[45,100],[50,95],[50,100]] },
+  { T: 90, R: 75, B: 120, list: [[70,130],[75,125],[75,130],[80,125],[80,130],[80,135],[80,140],[80,145]] },
+  { T: 90, R: 80, B: 110, list: [[70,120],[70,125],[70,130],[75,120],[75,125],[75,130],[80,125],[80,130]] },
+  { T: 90, R: 100, B: 70, list: [[50,100],[50,105],[55,100],[55,105],[55,110],[60,105],[60,110]] },
+  { T: 90, R: 105, B: 60, list: [[45,95],[45,100],[50,95],[50,100],[50,105],[55,100],[55,105]] },
+  { T: 90, R: 110, B: 50, list: [[45,95]] },
+  { T: 95, R: 75, B: 115, list: [[75,125],[75,130],[75,135],[75,140],[80,125],[80,130],[80,135],[80,140]] },
+  { T: 95, R: 100, B: 65, list: [[50,100],[50,105],[50,110],[55,100],[55,105],[55,110],[60,105],[60,110]] },
+  { T: 95, R: 105, B: 55, list: [[50,100]] },
+  { T: 100, R: 95, B: 70, list: [[50,110],[55,105],[55,110],[55,115],[60,105],[60,110],[60,115],[60,120],[65,110],[65,115]] },
+  { T: 105, R: 95, B: 65, list: [[55,115],[60,110]] },
+  { T: 110, R: 80, B: 90, list: [[65,125],[65,130],[70,120],[70,125],[70,130],[70,135],[75,120],[75,125],[75,130],[75,135],[80,125],[80,130]] },
+  { T: 110, R: 85, B: 80, list: [[55,120],[60,120],[65,115],[65,120],[65,125],[65,130],[70,115],[70,120],[70,125],[70,130],[70,135],[75,120],[75,125]] },
+  { T: 115, R: 75, B: 95, list: [[70,130],[70,135],[70,140],[70,145],[75,125],[75,130],[75,135],[75,140],[80,125],[80,130],[80,135],[80,140]] },
+  { T: 115, R: 80, B: 85, list: [[60,125],[65,125],[65,130],[65,135],[70,120],[70,125],[70,130],[70,135],[70,140],[70,145],[75,120],[75,125],[75,130],[75,135],[75,140],[80,125],[80,130]] },
+  { T: 115, R: 85, B: 75, list: [[60,125],[65,125],[65,130],[65,135],[70,120]] },
+  { T: 120, R: 75, B: 90, list: [[65,130],[65,135],[65,140],[70,130],[70,135],[70,140],[70,145],[75,125],[75,130],[75,135],[75,140],[75,145],[80,125],[80,130],[80,135],[80,140],[80,145]] },
+  { T: 125, R: 75, B: 85, list: [[65,135],[65,140],[65,145],[70,135],[70,140],[70,145],[75,135],[75,140],[75,145],[80,130]] },
+  { T: 125, R: 80, B: 75, list: [[65,135],[65,140],[65,145]] },
+  { T: 130, R: 75, B: 80, list: [[65,140],[70,140],[70,145]] },
+];
 export function makeCard(r, kind, key) {
   const his = kind === 'his', x = his ? { T: 80, R: 110, B: 60, list: POOL.find((p) => p.T === 80 && p.R === 110).list } : pick(r, POOL), [a, b] = his ? x.list[0] : pick(r, x.list), { T, R, B } = x, vals = span(a, b, 5);
   const c = { key, kind, T, R, B, a, b, vals, start: his ? 90 : startFar(r, vals, [B, T], 2), sig: `${T},${R}` };
@@ -51,7 +77,7 @@ export function makeCard(r, kind, key) {
   c.slide1 = {
     label: TEXT.label1, sliders: [{ ...set, start: c.start }], answer: B,
     check: (v) => (v === B ? { ok: true } : { msg: `כש-[[∢B]] היא [[${v}°]], הזווית [[∢R]] היא [[${side(T, v)}°]]` }),
-    solved: `[[360 - ${T + B} = ${2 * R}]], ולכן [[∢R = ∢L = ${R}°]]`,
+    solved: `[[2 * ${R} + ${T} = ${2 * R + T}]], ולכן [[∢B]] היא [[360 - ${2 * R + T} = ${B}]]`,
   };
   c.slide2 = {
     label: TEXT.label2, sliders: [{ ...set, start: B }], answer: T,

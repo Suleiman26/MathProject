@@ -17,7 +17,7 @@ function figOf(B, C, cut, iso) {
   const y = 1 / (cot(B) + cot(C)), E = [y * cot(C), y], on = (p) => [p[0] + (E[0] - p[0]) * cut, y * cut], top = 180 - B - C;
   const at = (v, a, b, n) => ({ v, a, b, id: `a:${v}`, ...(n === 90 ? { right: true, value: '90°' } : { value: `${n}°` }) });
   return {
-    points: { A: on([1, 0]), B: [1, 0], C: [0, 0], D: on([0, 0]), E }, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], hide: ['E'], allow: iso ? [] : [],
+    points: { A: on([1, 0]), B: [1, 0], C: [0, 0], D: on([0, 0]), E }, polys: [{ id: 'q', pts: ['A', 'B', 'C', 'D'] }], hide: ['E'], allow: [],
     segs: [{ a: 'A', b: 'E', kind: 'ext' }, { a: 'D', b: 'E', kind: 'ext' }],
     sides: [{ a: 'A', b: 'D', par: 1 }, { a: 'B', b: 'C', par: 1 }, ...(iso ? [{ a: 'A', b: 'B', ticks: 1 }, { a: 'C', b: 'D', ticks: 1 }] : [])],
     angles: [at('B', 'A', 'C', B), at('C', 'D', 'B', C), at('E', 'A', 'D', top)],
@@ -66,7 +66,7 @@ export function makeCard(r, kind, key) {
       return noAngle(v) || 'במשולש שנוצר סכום הזוויות הוא [[180°]], ושתי הזוויות ליד הבסיס שוות';
     },
   });
-  c.done3 = `[[180 - ${E2} = ${180 - E2}]], ולכן [[∢B = ∢C = ${b2}°]]`;
+  c.done3 = `[[180 - ${E2} = ${180 - E2}]], ו-[[${180 - E2} : 2 = ${b2}]], ולכן [[∢B = ∢C = ${b2}°]]`;
   return c;
 }
 export const makeDeck = (r = Math.random) => deck(r, { first: 'his', kinds: ['card'], make: makeCard, prefix: 'rf' });

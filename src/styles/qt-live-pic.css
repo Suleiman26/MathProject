@@ -11,9 +11,10 @@
   .qlp-key { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 1.6em; margin: -4px 0 8px; font-size: .92rem; font-weight: 700; color: var(--ink-2); text-align: center; }
   .qlp-key i { flex: none; width: 24px; border-top: 2px dashed var(--ink-3); }
   .qlp-key :is(.nw-m, .nw-v) { color: inherit !important; }
-  .srn .gk-figstep-stage:empty { display: none; }
+  /* qlp-run = a type whose slider steps show their picture in the head: the step's own place for a picture is empty */
+  .qlp-run .gk-figstep-stage:empty { display: none; }
   /* the question of a second slider step, over its card */
-  html[data-page] #root .srn .gk-figstep-stage .qsl-ask { margin: 12px 0 8px; padding-inline: 4px; }
+  html[data-page] #root .qlp-run .gk-figstep-stage .qsl-ask { margin: 12px 0 8px; padding-inline: 4px; }
   html[data-page] #root .qlp-deg .gk-sl-val { box-sizing: border-box; min-width: 3.5rem; font-size: 1.15rem; white-space: nowrap; }     /* 110° in its frame */
   /* two slider steps: the slider of the finished one goes, so the picture and the next slider share one phone screen */
   .qlp-two .srn-numwrap:has(~ .srn-numwrap) .qsl.is-over:not(.is-free) { display: none; }

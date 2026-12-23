@@ -27,5 +27,5 @@ export default function FixedString() {
       ],
     };
   };
-  return <QdRun makeDeck={makeDeck} view={view} />;
+  return <QdRun makeDeck={makeDeck} view={view} cls="qlp-run" />;
 }

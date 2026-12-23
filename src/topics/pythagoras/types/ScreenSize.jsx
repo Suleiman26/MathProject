@@ -29,5 +29,5 @@ export default function ScreenSize() {
       ],
     };
   };
-  return <StepRun makeDeck={makeDeck} view={view} cls="gst" />;
+  return <StepRun makeDeck={makeDeck} view={view} cls="gst qlp-run" />;
 }

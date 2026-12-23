@@ -1,5 +1,6 @@
 'use client';
 /* The picture of a slider step, once, in the card's head (qtypes geometry batch L1). Scenes: ./live-pic.js. Styles: qt-live-pic.css (qlp-).
+     The run of the type gets the class qlp-run (qt-live-pic.css).
      useLive()            → { step, of }: step(it, i, props) = onceStep(props) for step i, whose picture stands in the head and not in the
                             step; of(it, i, start) = what that step's slider shows now: { v, tested, over }.
                             So two slider steps share one picture, and nothing moves when one step ends and the next one comes.

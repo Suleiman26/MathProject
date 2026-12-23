@@ -23,6 +23,10 @@ test('the text of an angle keeps clear of its sides and arc, from 30° to 150°'
     assert.deepEqual(sceneErrors({ h: 200, lines: [{ a: v, b: a, k: 'main' }, { a: v, b, k: 'main' }], marks: [arc(v, a, b)], texts: [t] }), [], String(d));
   }
 });
+test('a start on a very short slider: it ends, and it is not the answer when there is another place', () => {
+  assert.equal(startFar(Math.random, [1, 2, 3], [2]), 1); assert.equal(startFar(Math.random, [1, 2, 3], [1, 2]), 3); assert.equal(startFar(Math.random, [1], [1]), 1);
+  for (let i = 0; i < 50; i++) assert.notEqual(startFar(Math.random, [1, 2, 3, 4], [2]), 2);
+});
 test('the place of an answer and of the start', () => {
   const v = span(1, 11); assert.equal(share(v, 6), 0.5); assert.ok(!apart(v, 6) && !apart(v, 1) && !apart(v, 11) && apart(v, 4) && apart(v, 9));
   let low = 0; for (let i = 0; i < 400; i++) { const s = startFar(Math.random, v, [4]); assert.ok(Math.abs(s - 4) >= 2 && s > 1 && s < 11); if (s < 4) low++; }

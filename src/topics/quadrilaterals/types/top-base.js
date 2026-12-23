@@ -3,7 +3,7 @@
    the student made. No angle is live: a checked place tells its angles. The slider counts places on the line; small marks, one
    centimetre apart, let the student measure what is left on each side. */
 import { pick } from '../../equations-advanced/more-kit.js';
-import { checkNums, deck, trap, withAngles, issues, fitH, veil } from './qd-kit.js';
+import { checkNums, deck, trap, withAngles, fitH, veil } from './qd-kit.js';
 import { cm } from './measures.js';
 import { apart, share, evenly, span } from '../../../components/slide/slide-range.js';
 import { ring, text, ticks, square } from '../../../components/slide/live-pic.js';
@@ -20,16 +20,35 @@ export const rightFig = ({ big, small, h, a }, left) => {
   const f = trap({ top: small, bottom: big, h, left: left ? 0 : big - small });
   return withAngles(f, left ? { C: { right: true }, D: { right: true }, B: a, A: 180 - a } : { B: { right: true }, A: { right: true }, C: a, D: 180 - a });
 };
-/** big = long base, small = short one, a = the angle that is left when the other leg stands upright (exact: it sets the height) */
-export const SHAPES = [];
-for (let big = 8; big <= 14; big++) for (const d of [4, 6, 8]) for (let a = 35; a <= 70; a += 5) {
-  const small = big - d, h = d * Math.tan(a * R), x = { big, small, d, a, h };
-  if (small < 3 || h < 4.5 || h > 9.8) continue;
+/** lo … hi = how far D can stand from C; the three places of interest are off the middle and off the ends (numbers only, no drawing) */
+export function rangesOf(big, d) {
   const list = [];
-  // lo … hi = how far D can stand from C; the three places of interest are off the middle and off the ends
-  for (let lo = -5; lo <= -1; lo++) for (let hi = d + 1; hi <= d + 6; hi++) { const v = span(lo, hi); if (v.length >= 11 && v.length <= 16 && apart(v, d / 2) && Math.max(big, hi + small) - lo <= 20) list.push([lo, hi]); }
-  if (list.length && [true, false].every((l) => !issues(rightFig(x, l), H3).length)) SHAPES.push({ ...x, list });
+  for (let lo = -5; lo <= -1; lo++) for (let hi = d + 1; hi <= d + 6; hi++) { const v = span(lo, hi); if (v.length >= 11 && v.length <= 16 && apart(v, d / 2) && Math.max(big, hi + big - d) - lo <= 20) list.push([lo, hi]); }
+  return list;
 }
+/** the finished table: [long base, difference of the bases, the angles that are left when the other leg stands upright]. Built and proved by
+    buildShapes() in top-base.test.mjs: it draws every trapezoid, so it never runs on the page. */
+export const TABLE = [
+  [8, 4, [50, 55]],
+  [9, 4, [55, 60]],
+  [9, 6, [40]],
+  [10, 4, [60]],
+  [10, 6, [40, 45]],
+  [11, 4, [50, 65]],
+  [11, 6, [45, 50]],
+  [11, 8, [35, 50]],
+  [12, 4, [50, 55]],
+  [12, 6, [40, 50, 55]],
+  [12, 8, [35, 40]],
+  [13, 4, [50, 55, 60]],
+  [13, 6, [40, 45, 55]],
+  [13, 8, [35, 40, 45]],
+  [14, 4, [50, 55, 60]],
+  [14, 6, [50]],
+  [14, 8, [40, 45, 50]],
+];
+/** small = the short base, a = the angle that is left (exact: it sets the height h) */
+export const SHAPES = TABLE.flatMap(([big, d, as]) => as.map((a) => ({ big, small: big - d, d, a, h: d * Math.tan(a * R) })));
 const X0 = 20, WIDE = 248, TOP = 32, LOW = 34;
 export function picOf({ big, small, h, lo, hi, d }) {
   const long = Math.max(big, hi + small) - lo, u = WIDE / long, H = Math.round(TOP + h * u + LOW), y0 = H - LOW, y1 = y0 - h * u, x = (k) => X0 + (k - lo) * u;
@@ -46,7 +65,7 @@ export function picOf({ big, small, h, lo, hi, d }) {
   };
 }
 export function makeCard(r, kind, key) {
-  const his = kind === 'his', low = kind !== 'up', sh = his ? SHAPES.find((x) => x.big === 12 && x.d === 6 && x.a === 50) : evenly(r, SHAPES, (x) => x.d), [lo, hi] = his ? [-2, 10] : evenly(r, sh.list, ([a, b]) => (sh.d / 2 - a) / (b - a)), { big, small, d, a, h } = sh;
+  const his = kind === 'his', low = kind !== 'up', sh = his ? SHAPES.find((x) => x.big === 12 && x.d === 6 && x.a === 50) : evenly(r, SHAPES, (x) => x.d), [lo, hi] = his ? [-2, 10] : evenly(r, rangesOf(sh.big, sh.d), ([a, b]) => (sh.d / 2 - a) / (b - a)), { big, small, d, a, h } = sh;
   const vals = span(1, hi - lo + 1), iso = 1 - lo + d / 2, L = 1 - lo, Rt = 1 - lo + d, far = vals.slice(1, -1).filter((v) => Math.abs(v - iso) >= 2 && v !== L && v !== Rt);
   const lows = far.filter((v) => v < iso), highs = far.filter((v) => v > iso), showLeft = r() < 0.5;
   const c = { key, kind, big, small, d, a, h, lo, hi, vals, iso, L, Rt, sig: `${big},${d},${a},${lo}`, start: his ? 11 : pick(r, (r() < 0.5 && lows.length) || !highs.length ? lows : highs) };
@@ -67,8 +86,8 @@ export function makeCard(r, kind, key) {
     label: TEXT.label2, sliders: [{ ...set, start: iso }], answer: showLeft ? L : Rt,
     check: (v) => {
       if (v === L || v === Rt) return { ok: true };
-      const all = base(v).flatMap((x) => [x, 180 - x]), n = all.reduce((p, x) => (Math.abs(x - 90) < Math.abs(p - 90) - 1e-9 ? x : p));
-      return { msg: `במקום [[${v}]] הזווית הקרובה ביותר לזווית ישרה היא [[${w(n)}°]] בערך` };
+      const [x, y] = base(v), n = Math.abs(x - 90) <= Math.abs(y - 90) ? x : y, s = w(Math.min(n, 180 - n));      // n and 180 − n stand at one leg: equally near
+      return { msg: `במקום [[${v}]] אין זווית ישרה, והקרובות ביותר לזווית ישרה הן [[${s}°]] ו-[[${180 - s}°]] בערך` };
     },
     solved: left ? 'גם [[∢C]] וגם [[∢D]] ישרות: הן ליד אותה שוק' : 'גם [[∢B]] וגם [[∢A]] ישרות: הן ליד אותה שוק',
   });
