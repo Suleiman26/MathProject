@@ -1,0 +1,26 @@
+/* qtype qd-0-1-d "מרובע לפי הזמנה" (src/topics/quadrilaterals/types/QuadByOrder.jsx). Prefix qbo-. The drag step: qt-geo-drag.css, the frame:
+   qt-st-run.css. Nothing turns green before "בדיקה" */
+@layer page {
+  /* Chrome holds the page still by what stands in the screen; a half-visible drawing whose parts move up would scroll the page under the finger */
+  html[data-page="quadrilaterals"] #root .qbo-run .gk-gd { overflow-anchor: none; }
+  html[data-page="quadrilaterals"] #root .qbo-body { fill: var(--ink); fill-opacity: .045; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; }
+  html[data-page="quadrilaterals"] #root .qbo.is-cut .qbo-body { fill: none; stroke: var(--ink-3); stroke-dasharray: 6 5; }
+  html[data-page="quadrilaterals"] #root .qbo-arc { fill: none; stroke: var(--a-600); stroke-width: 2; stroke-linecap: round; }
+  html[data-page="quadrilaterals"] #root .qbo-big { fill: var(--a-500); fill-opacity: .16; }
+  html[data-page="quadrilaterals"] #root .qbo-pin { fill: var(--ink); }
+  html[data-page="quadrilaterals"] #root .qbo-name { font-size: 15px; font-weight: 800; fill: var(--ink); }
+  html[data-page="quadrilaterals"] #root .qbo.is-ok .qbo-body { fill: var(--ok-600); fill-opacity: .1; stroke: var(--ok-600); }
+  html[data-page="quadrilaterals"] #root .qbo.is-ok :is(.qbo-arc, .qbo-pin) { stroke: var(--ok-600); }
+  /* the four numbers stand as the corners do: D A over C B */
+  html[data-page="quadrilaterals"] #root .qbo-run .gk-gd-bar { margin-block: 4px 4px; }
+  html[data-page="quadrilaterals"] #root .qbo-run .gk-gd-row { gap: 34px; }
+  html[data-page="quadrilaterals"] #root .qbo-run .gk-gd-num { font-size: 1.04rem; line-height: 1.6; }
+  html[data-page="quadrilaterals"] #root .qbo-run .gk-gd-num b { min-width: 4.4ch; }
+  /* a finished goal is one short row, so the drawing, the next goal and "בדיקה" fit on one phone screen */
+  html[data-page="quadrilaterals"] #root .qbo-run .gk-gt-rounds > .gk-step:is(.done, .gk-was-shown):not(:last-child) { padding-block: 9px; }
+  html[data-page="quadrilaterals"] #root .qbo-run .gk-gt-rounds > .gk-step:is(.done, .gk-was-shown):not(:last-child) .gk-step-label { display: none; }
+  html[data-page="quadrilaterals"] #root .qbo-run .gk-gt-rounds > .gk-step:is(.done, .gk-was-shown):not(:last-child) .gk-solved { margin: 0; }
+  html[data-page="quadrilaterals"] #root .qbo-run .gk-gt-rounds > .gk-figstep-stage { margin-top: 0; }
+  /* 320: the line over the drawing keeps clear of the card's edge */
+  @media (max-width: 340px) { html[data-page="quadrilaterals"] #root .qbo-run .gk-gd-over { font-size: 14px; } }
+}
