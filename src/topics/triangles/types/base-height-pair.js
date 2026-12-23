@@ -30,11 +30,11 @@ export function figOf([r, p, q, f], [a, b], turn, numbers) {
     angles: [{ v: r, a: p, b: q, right: true }, { v: f, a: r, b: q, right: true }],
   };
 }
-/** the turns in which all four lengths have a clear place, with one height for the drawing with and without them */
+/** the turns in which all four lengths have a clear place, with one height for the drawing with and without them (low: the numbers stay in sight above the keypad) */
 const WAYS = new Map();
 export function waysOf(l, legs) {
   const key = l.join('') + legs, b = Math.atan2(legs[1], legs[0]) * DEG;      // the angle at p
-  if (!WAYS.has(key)) WAYS.set(key, [0, 180, 90, 270, -b, 180 - b, 90 - b, 270 - b].map((turn) => ({ turn, h: heightFor([figOf(l, legs, turn), figOf(l, legs, turn, true)], { parts: [l[0] + l[1], l[0] + l[2], l[1] + l[2], l[0] + l[3]], min: 60 }) })).filter((w) => w.h));
+  if (!WAYS.has(key)) WAYS.set(key, [0, 180, 90, 270, -b, 180 - b, 90 - b, 270 - b].map((turn) => ({ turn, h: heightFor([figOf(l, legs, turn), figOf(l, legs, turn, true)], { parts: [l[0] + l[1], l[0] + l[2], l[1] + l[2], l[0] + l[3]], min: 56, share: 0.7, hs: [168, 200, 240] }) })).filter((w) => w.h));
   return WAYS.get(key);
 }
 export const KINDS = Array.from({ length: 10 }, (_, i) => i + 1).flatMap((k) => ['l', 'r'].map((s) => `${k}${s}`));

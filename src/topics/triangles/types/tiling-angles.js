@@ -14,6 +14,8 @@ export const TEXT = {
 /** seven letters: the middle, then the six around it */
 export const LETTERS = ['ABCDEFG', 'KLMNPQR'];
 export const H = 240, PAD = 12;
+/** the drawing of step 3: nothing to tap in it, and it stays in sight above the keypad */
+export const H3 = 200;
 const S3 = Math.sqrt(3) / 2;
 /** the points of the hexagon with side 2, by distance: 0 = the middle, 1-6 = the ring around it (every 60°), then the outer ring */
 export const POINTS = (() => {
@@ -62,14 +64,14 @@ export function makeCard(r, kind, key) {
   const m3 = (v) => {
     if (v <= 0) return 'גודל של זווית הוא מספר גדול מ-[[0°]]';
     if (v > 180) return 'הזווית המסומנת לא גדולה מזווית שטוחה';
-    if (v === 60) return '[[60°]] זו הזווית של משולש אחד. בתוך הזווית המסומנת יש יותר';
-    if (n === 1) return 'בתוך הזווית המסומנת יש משולש אחד, וכל הזוויות שלו שוות';
-    return 'ספרו כמה משולשים יש בתוך הזווית המסומנת. כל אחד מוסיף [[60°]]';
+    if (v === 60) return '[[60°]] זו הזווית של משולש אחד, וכאן יש יותר';
+    if (n === 1) return 'בתוך הזווית המסומנת יש רק משולש אחד';
+    return 'ספרו את המשולשים שבתוך הזווית. כל אחד מוסיף [[60°]]';
   };
   return {
     key, kind, letters, turn, fig, targets: byName(sides.map((s) => target(s))), rounds: [round(0, a1), round(1, a2)],
     marked: { fig: figOf(letters, turn3, { lettered: false, mark }), states: { mark: 'focus' }, size: a3, at: mark },
-    num: { label: TEXT.labels[2], rows: [{ name: 'הזווית', unit: '°' }], check: (vals) => checkBoxes([a3], vals, (i, v) => m3(v), ['זווית']), solved: `בתוך הזווית יש ${count}: [[${n === 1 ? '' : `${n} * 60° = `}${a3}°]]` },
+    num: { label: TEXT.labels[2], rows: [{ name: 'הזווית', unit: 'מעלות' }], check: (vals) => checkBoxes([a3], vals, (i, v) => m3(v), ['זווית']), solved: `בתוך הזווית יש ${count}: [[${n === 1 ? '' : `${n} * 60° = `}${a3}°]]` },
     figLabel: 'ריצוף של משולשים שווי צלעות. שתים עשרה הצלעות שסביב הנקודה האמצעית כהות', markLabel: 'ריצוף של משולשים שווי צלעות, ובו זווית אחת מסומנת',
     sig: `${kind}${letters.join('')}${turn}${mark}`,
   };

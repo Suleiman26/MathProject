@@ -8,7 +8,7 @@ import { Glued } from '../../statistics/more-ui';
 import { onceCheck } from '../../statistics/once-check';
 import GeoFig from '@/components/geo/GeoFig';
 import { geoTaps } from '@/components/geo/GeoTap';
-import { H, PAD, TEXT, makeDeck } from './tiling-angles';
+import { H, H3, PAD, TEXT, makeDeck } from './tiling-angles';
 
 const view = (it) => ({
   title: TEXT.title, lesson: TEXT.lesson,
@@ -17,7 +17,7 @@ const view = (it) => ({
     geoTaps({ fig: it.fig, h: H, pad: PAD, figLabel: it.figLabel, targets: it.targets, hint: TEXT.hint, empty: TEXT.empty, rounds: it.rounds }),
     {
       kind: 'num', label: it.num.label, rows: it.num.rows, check: (v) => onceCheck(it, 'angle', v, it.num.check),
-      intro: <div className="tb3-figure"><p className="tb3-ask">{TEXT.ask3}</p><GeoFig fig={it.marked.fig} h={H} pad={PAD} states={it.marked.states} label={it.markLabel} /></div>,
+      intro: <div className="tb3-figure"><p className="tb3-ask">{TEXT.ask3}</p><GeoFig fig={it.marked.fig} h={H3} pad={PAD} states={it.marked.states} label={it.markLabel} /></div>,
       solved: <Glued text={it.num.solved} />,
     },
   ],

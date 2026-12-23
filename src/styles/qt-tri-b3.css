@@ -32,6 +32,6 @@
     html[data-page="triangles"] #root .tb3 .srn-tag { font-size: .9rem; } html[data-page="triangles"] #root .tb3 .srn-count { padding-inline: 6px; font-size: .7rem; }
     html[data-page="triangles"] #root .tb3 .stn-row { grid-template-columns: auto 92px auto; gap: 8px; }
     html[data-page="triangles"] #root .tb3 .stn-in { width: 92px; }
-    html[data-page="triangles"] #root .tb3-area .stn-solved p { font-size: .9rem; white-space: nowrap; }
+    html[data-page="triangles"] #root .tb3-area .stn-solved p { font-size: .82rem; letter-spacing: -.01em; white-space: nowrap; }
   }
 }

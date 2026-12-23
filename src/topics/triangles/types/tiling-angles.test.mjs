@@ -7,7 +7,7 @@ import { tapCheck } from '../../../components/geo/geotap-core.js';
 import { tapOk } from '../../../components/geo/geotap-testkit.mjs';
 import { about, angle, deckRules, len, lint, passes, refused, sample, share } from './tri-testkit.mjs';
 import { drawingOk, rate, short } from './b3-testkit.mjs';
-import { EDGES, H, makeDeck, MARKS, PAD, POINTS, TEXT } from './tiling-angles.js';
+import { EDGES, H, H3, makeDeck, MARKS, PAD, POINTS, TEXT } from './tiling-angles.js';
 import { pxOf } from './b3-kit.js';
 
 const cards = sample(makeDeck, seeded(311), 2700);
@@ -47,7 +47,7 @@ test('step 3: the marked angle, measured', () => {
 test('every drawing: a finger on the middle of a side means it', () => {
   for (const c of cards.slice(0, 250)) {
     drawingOk(`${c.letters.join('')}${c.turn}`, c.fig, { h: H, pad: PAD, targets: c.targets, need: 2, from: 0.38, to: 0.62, off: 3 });
-    drawingOk(`m${c.turn}${c.marked.at}`, c.marked.fig, { h: H, pad: PAD });
+    drawingOk(`m${c.turn}${c.marked.at}`, c.marked.fig, { h: H3, pad: PAD });
     const L = layout(c.fig, { H, pad: PAD }); c.targets.forEach((t) => assert.ok(pxOf(L, t.name) >= 50));
   }
 });
