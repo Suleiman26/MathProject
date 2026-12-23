@@ -45,7 +45,7 @@ test('step 1, messages: true for what is ticked', () => {
   for (const c of cards.slice(0, 600)) for (let m = 1; m < 64; m++) {
     const p = c.list.filter((_, i) => m & (1 << i)).map((x) => x.key), legs = c.list.filter((x) => p.includes(x.key) && x.to === 'leg').length;
     if (p.join() === c.right.join()) continue;
-    const t = c.msg(p); assert.equal(t, legs > 1 ? TEXT.legsMany : legs ? TEXT.legs : TEXT.miss); if (!legs) assert.ok(p.length < c.right.length);
+    const t = c.msg(p); assert.equal(t, legs > 1 ? TEXT.legsMany : legs ? TEXT.legs : c.right.length - p.length > 1 ? TEXT.missMany : TEXT.miss); if (!legs) assert.ok(p.length < c.right.length);
   }
 });
 test('step 2: the answer from the text, the drawing exact and clear, messages', () => {
@@ -63,4 +63,4 @@ test('step 2: the answer from the text, the drawing exact and clear, messages', 
   about(share(cards, (c) => c.given === 'half'), 0.5);
   console.log(`different cards ${distinct(cards)} of ${N}, large drawings checked ${seen.size}`);
 });
-test('texts', () => { for (const t of [TEXT.ask, TEXT.why, TEXT.lesson, TEXT.legs, TEXT.legsMany, TEXT.miss]) lint(t); });
+test('texts', () => { for (const t of [TEXT.ask, TEXT.why, TEXT.lesson, TEXT.legs, TEXT.legsMany, TEXT.miss, TEXT.missMany]) lint(t); });

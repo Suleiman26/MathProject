@@ -19,6 +19,7 @@ export const TEXT = {
   legs: 'באחד המשולשים שסימנתם הגובה יורד לשוק, לא לבסיס',
   legsMany: 'בכמה מהמשולשים שסימנתם הגובה יורד לשוק, לא לבסיס',
   miss: 'חסר משולש: חפשו עוד גובה שיורד לבסיס',
+  missMany: 'חסרים משולשים: חפשו עוד גבהים שיורדים לבסיס',
 };
 const tan = (a) => Math.tan(a * Math.PI / 180), cos = (a) => Math.cos(a * Math.PI / 180);
 /** base angles whose triangle may carry either altitude: acute, honest (iso.js), the foot on the leg clearly not in its middle, and the two parts of
@@ -74,7 +75,7 @@ export function makeCard(r, kind, key) {
   };
   return {
     key, kind, list, right, big, l, h, given, fig, ans, partId: sideId(B, F),
-    msg: (picked) => { const k = picked.filter((x) => !right.includes(x)).length; return k > 1 ? TEXT.legsMany : k ? TEXT.legs : TEXT.miss; },
+    msg: (picked) => { const k = picked.filter((x) => !right.includes(x)).length; return k > 1 ? TEXT.legsMany : k ? TEXT.legs : right.filter((x) => !picked.includes(x)).length > 1 ? TEXT.missMany : TEXT.miss; },
     text: `אחד המשולשים מהציור הקודם: [[${side(A, F)}]] הוא הגובה לבסיס [[${base}]], ונתון [[${given === 'half' ? half : base} = ${given === 'half' ? h : w}]] (בס"מ). מה האורך של [[${given === 'half' ? base : half}]]?`,
     rows: [{ name: `אורך ${given === 'half' ? base : half}`, unit: CM }], check: (vals) => checkBoxes([ans], vals, (i, v) => m(v), ['אורך']),
     solved: given === 'half' ? `[[${base} = 2 * ${h} = ${w}]] ${CM}` : `[[${half} = ${w} : 2 = ${h}]] ${CM}`,
