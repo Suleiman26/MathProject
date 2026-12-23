@@ -6070,6 +6070,59 @@
       "ref": "src/topics/triangles/types/WhichAltitude.jsx, which-altitude.js; src/components/geo/"
     },
     {
+      "id": "tri-4-1-a",
+      "date": "2026-12-23",
+      "tab": "4. חפיפה › תרגול נוסף › מהחפיפה לערך חסר",
+      "href": "/topics/triangles?ch=4.%20%D7%97%D7%A4%D7%99%D7%A4%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-4-1-a",
+      "type": "מהחפיפה לערך חסר",
+      "desc": "נתונה חפיפה באותיות ומשולש אחד עם מידות. בוחרים איזה קודקוד מתאים, ואז כותבים זווית או צלע של המשולש השני.",
+      "answer": [
+        "choice",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/MatchValue.jsx, match-value.js, a5-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-4-1-g",
+      "date": "2026-12-23",
+      "tab": "4. חפיפה › תרגול נוסף › סדר הקודקודים",
+      "href": "/topics/triangles?ch=4.%20%D7%97%D7%A4%D7%99%D7%A4%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-4-1-g",
+      "type": "סדר הקודקודים",
+      "desc": "שני משולשים חופפים ושלושה שוויונות, כתובים או מסומנים בציור. בוחרים את הכתיבה הנכונה של החפיפה וקוראים ממנה עוד חלק שווה.",
+      "answer": [
+        "choice"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/LetterOrder.jsx, letter-order.js, a5-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-4-1-c",
+      "date": "2026-12-23",
+      "tab": "4. חפיפה › תרגול נוסף › מה חסר לחפיפה?",
+      "href": "/topics/triangles?ch=4.%20%D7%97%D7%A4%D7%99%D7%A4%D7%94&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-4-1-c",
+      "type": "מה חסר לחפיפה?",
+      "desc": "שני שוויונות נשארים, ובכל שלב מתווסף שלישי אחר. קובעים לפי איזה משפט יש חפיפה, או שזה לא מספיק ואז רואים שני משולשים שונים.",
+      "answer": [
+        "choice"
+      ],
+      "level": "hard",
+      "ref": "src/topics/triangles/types/WhatMissing.jsx, what-missing.js, a5-kit.jsx; src/components/geo/"
+    },
+    {
+      "id": "tri-3-11-c",
+      "date": "2026-12-23",
+      "tab": "3. משולשים מיוחדים › שווה צלעות › תרגול נוסף › משולשים צמודים",
+      "href": "/topics/triangles?ch=3.%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D&sub=%D7%A9%D7%95%D7%95%D7%94%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA%20%E2%80%BA%20%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=tri-3-11-c",
+      "type": "משולשים צמודים",
+      "desc": "שניים, שלושה או ארבעה משולשים שווי צלעות צמודים ויוצרים מרובע. כותבים את ארבע הזוויות בתוך הציור, ואז את ההיקף.",
+      "answer": [
+        "type-numbers"
+      ],
+      "level": "medium",
+      "ref": "src/topics/triangles/types/Joined.jsx, joined.js; src/components/geo/steps.jsx"
+    },
+    {
       "id": "qd-3-1-f",
       "date": "2026-12-23",
       "tab": "3. מעוין › תרגול נוסף › למה נגדיות שוות?",
