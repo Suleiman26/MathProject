@@ -27,12 +27,12 @@ export const nextOf = (it, found) => { const [a, b] = it.order.find((p) => !isFo
 const U = 8.5, TOP = 26, LOW = 28, SIDE = (W - MAX * U) / 2;
 export const H = Math.round(MAX * U + TOP + LOW);
 /** one scale for all legs; the right angle stays where it is */
-export function scene(it, [a, b], { was = null, over = false } = {}) {
+export function scene(it, [a, b], { was = null, over = false, ok = over } = {}) {
   const d = it.flip ? -1 : 1, x0 = it.flip ? W - SIDE : SIDE, y0 = H - LOW, R = [x0, y0], at = (p, q) => [[x0 + d * p * U, y0], [x0, y0 - q * U]], [X, Y] = at(a, b);
   const t = was && at(was.a, was.b);
   return {
-    h: H, fills: [{ pts: [R, X, Y], ok: over }], marks: [square(R, X, Y)],
-    lines: [...(t ? ring([R, ...t], 'was') : []), ...ring([R, X, Y], 'main', { ok: over })],
+    h: H, fills: [{ pts: [R, X, Y], ok }], marks: [square(R, X, Y)],
+    lines: [...(t ? ring([R, ...t], 'was') : []), ...ring([R, X, Y], 'main', { ok })],
     texts: [text(x0 - d * 13, y0 + 13, it.l[0], 'letter'), text(X[0] + d * 14, y0, it.l[1], 'letter'), text(x0, Y[1] - 13, it.l[2], 'letter'),
       text((x0 + X[0]) / 2, y0 + 14, Math.round(a)), text(x0 - d * 15, (y0 + Y[1]) / 2 - (b < 3.2 ? 3 : 0), Math.round(b))],
   };

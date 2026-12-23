@@ -30,7 +30,7 @@ export default function ThreeAreas() {
         check: (v) => { const res = judge(it, before, v); if (res.ok) mine.current[`${it.key}-${i}`] = v; return res; },
         stage: ({ v, tested, over }) => (
           <>
-            <LivePic at={[v.a, v.b]} draw={(at) => scene(it, at, { was: over ? null : tested, over })} label={`משולש ישר זווית, הניצבים ${v.a} ו-${v.b}`} />
+            <LivePic at={[v.a, v.b]} draw={(at) => scene(it, at, { was: over ? null : tested, over, ok: st[i] === 'done' })} label={`משולש ישר זווית, הניצבים ${v.a} ו-${v.b}`} />
             <WasKey text={!over && tested ? `המשולש שבדקתם: שטח [[${(tested.a * tested.b) / 2}]]` : null} />
           </>
         ),

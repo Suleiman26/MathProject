@@ -5,7 +5,7 @@ import { seeded } from '../../equations-advanced/more-kit.js';
 import { lint, deckRules, sample, nums, passes, share, about } from './tri-testkit.mjs';
 import { apart, sceneErrors, span } from './b5-kit.js';
 import { blindSlide, rulesOf } from './b5-testkit.mjs';
-import { POOL, TEXT, makeDeck } from './kind-edge.js';
+import { POOL, TEXT, goodRange, makeDeck } from './kind-edge.js';
 
 const cards = sample(makeDeck, seeded(8), 4001), rest = cards.slice(1);
 /** the kind, from the three angles alone */
@@ -29,6 +29,10 @@ function honest(msg, c, v) {
   const k = /(חד|קהה|ישר) זווית/.exec(msg); if (k) assert.equal(k[1], kind(x), msg);
   if (/זווית ישרה/.test(msg)) assert.equal(kind(x), 'ישר');
 }
+test('the frozen table: every range is good, every ∢B from 30 to 65 is there', () => {
+  for (const p of POOL) assert.ok(goodRange(p), `${p}`);
+  assert.equal(new Set(POOL.map(String)).size, POOL.length); assert.deepEqual([...new Set(POOL.map((p) => p[0]))], span(30, 65).filter((b) => b !== 46));
+});
 test('messages', () => {
   const seen = new Set();
   for (const c of cards) {

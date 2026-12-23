@@ -72,7 +72,7 @@ export function makeCard(r, base, key) {
     text: `במשולש [[${[R, p, q].sort().join('')}]] הזווית הישרה ב-[[${R}]], ונתון: ${given.map(([n, v]) => `[[${n} = ${v}]]`).join(' ו-')} (בס"מ)`,
     ask1: `נחשו בלי לחשב: מה האורך של ${word} [[${miss}]]? סמנו את הניחוש על הציר`,
     line: { min, max, step: STEP, ends: 1, dots: 'full', parts: 'none', nudge: true },
-    sample: pick(r, fair), solved1: `האורך של ${word} הוא בין [[${c.lo}]] ל-[[${c.hi}]]`,
+    sample: pick(r, fair), solved1: `האורך הוא בין [[${c.lo}]] ל-[[${c.hi}]]`,
     rows2: [{ name: word, unit: CM }], check2: (vals) => checkBoxes([c.ans], vals, (i, v) => m2(v), ['אורך']),
     solved2: `${word}: [[${miss} = ${c.ans}]] ${CM}`,
   };

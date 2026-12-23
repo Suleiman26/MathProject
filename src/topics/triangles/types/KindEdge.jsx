@@ -12,7 +12,7 @@ import { TEXT, makeDeck } from './kind-edge';
 
 const Angles = ({ list }) => <div className="tb5-read" dir="ltr">{list.map(([n, v]) => <span key={n}><em><Glued text={`[[∢${n}]]`} /></em><i>=</i><b>{v}°</b></span>)}</div>;
 const Ask = ({ text }) => <p className="srn-ask tb5-ask"><Glued text={text} /></p>;
-const view = (it) => {
+const view = (it, st) => {
   const [a] = it.l, num = (label, ask, name, unit, key, check, solved) => arriveNum({ label, rows: [{ name, unit }], check: (v) => onceCheck(it, key, v, check), solved: <p><Glued text={solved} /></p>, intro: <Ask text={ask} /> });
   return {
     title: TEXT.title, lesson: TEXT.lesson, head: <p className="srn-story tb5-story"><Glued text={it.text} /></p>,
@@ -21,7 +21,7 @@ const view = (it) => {
         label: TEXT.label1, ask: it.ask1, sliders: [{ label: it.slider, min: it.lo, max: it.hi, start: it.start, fmt: (v) => `${v}°` }], check: it.check1, answer: it.answer, solved: it.solved1,
         stage: ({ v, tested, over }) => (
           <>
-            <LivePic at={[v]} draw={([x]) => it.draw(x, { was: over ? null : tested, over })} label={`משולש. ${it.angles(v).map(([n, x]) => `הזווית ${n}: ${x} מעלות`).join(', ')}`} />
+            <LivePic at={[v]} draw={([x]) => it.draw(x, { was: over ? null : tested, over, ok: st[0] === 'done' })} label={`משולש. ${it.angles(v).map(([n, x]) => `הזווית ${n}: ${x} מעלות`).join(', ')}`} />
             <Angles list={it.angles(v)} />
             <WasKey text={!over && tested !== null ? `המשולש שבדקתם: [[∢${a} = ${tested}°]]` : null} />
           </>

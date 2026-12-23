@@ -23,12 +23,50 @@ export function fit(b, lo, hi) {
   const s = Math.min(210, 156 / top, 236 / (x1 - x0));
   return { s, x0, x1, h: Math.round(top * s) + TOP + LOW };
 }
-/** [∢B, from, to] of the slider: the answer 90 − ∢B neither in the middle nor near an end, the triangle never small */
-export const POOL = [];                                     // without 46: there the first value of the count is also its answer
-for (let b = 30; b <= 65; b++) for (let lo = 12; lo <= 40; lo += 2) for (let hi = 50; hi <= 120; hi += 5) {
-  if (b === 46 || hi - lo < 38 || hi + b > 150 || !apart(lo, hi, 90 - b, 0.18)) continue;
-  const f = fit(b, lo, hi); if (f.s >= 88 && f.h <= 212) POOL.push([b, lo, hi]);
+/** is [∢B, from, to] a good slider? The answer 90 − ∢B neither in the middle nor near an end, the triangle never small; not 46: there the
+    first value of the count is also its answer. The table below is frozen (nothing heavy when the page loads); the test proves every entry */
+export function goodRange([b, lo, hi]) {
+  if (b === 46 || hi - lo < 38 || hi + b > 150 || !apart(lo, hi, 90 - b, 0.18)) return false;
+  const f = fit(b, lo, hi); return f.s >= 88 && f.h <= 212;
 }
+const RANGES = {
+  30: '32-100 36-100 40-100 38-115 12-75 14-80 16-70 18-85 20-75',
+  31: '30-100 34-100 38-100 40-105 12-70 14-75 16-80 18-85 20-70',
+  32: '32-95 36-95 40-95 38-110 12-70 14-75 16-80 18-85 20-70',
+  33: '30-95 34-95 38-95 40-100 12-70 14-75 16-80 18-85 20-70',
+  34: '28-95 32-95 36-95 40-95 38-110 12-70 14-75 16-65 18-80 20-70',
+  35: '30-90 34-90 38-90 40-95 36-115 12-65 14-70 16-75 18-80 20-65',
+  36: '28-90 32-90 36-90 40-90 38-105 12-65 14-70 16-75 18-80 20-65',
+  37: '30-85 34-85 38-85 40-85 36-105 12-65 14-70 16-75 20-65 22-60',
+  38: '30-85 34-85 38-85 40-85 36-105 12-65 14-70 16-60 18-65 20-70',
+  39: '30-80 34-80 38-80 40-80 36-100 12-60 14-65 16-70 20-60 22-70',
+  40: '30-80 34-80 38-80 40-80 36-100 12-60 14-65 16-70 20-60 22-70',
+  41: '32-75 36-75 38-80 40-80 34-85 12-60 14-65 16-70 18-60 20-65',
+  42: '30-75 34-75 36-75 38-80 40-80 12-60 14-65 16-70 18-60',
+  43: '32-70 34-75 36-75 38-80 26-85 12-55 14-60 16-65 20-60 22-65',
+  44: '30-70 32-70 34-75 36-75 38-80 12-55 14-60 16-65 20-60',
+  45: '28-70 32-70 34-75 36-75 30-80 12-55 14-60 16-65 18-60',
+  47: '24-70 28-70 30-70 32-70 34-75 12-50 14-55 16-60',
+  48: '26-65 28-70 30-70 32-70 22-75 12-50 14-55 16-60',
+  49: '24-65 26-65 28-70 30-70 32-70 12-50 14-55',
+  50: '22-65 26-65 28-70 30-70 32-70 12-50 14-55',
+  51: '22-65 26-65 28-70 30-70 32-70 12-50 14-55',
+  52: '20-65 24-65 26-65 28-70 30-70 12-50 14-55',
+  53: '22-60 24-65 26-65 28-70 16-75 12-50',
+  54: '20-60 22-60 24-65 26-65 28-70 12-50',
+  55: '18-60 22-60 24-65 26-65 20-70 12-50',
+  56: '16-60 20-60 22-60 24-65 26-65',
+  57: '14-60 18-60 20-60 22-60 24-65',
+  58: '16-55 18-60 20-60 22-60 12-65',
+  59: '14-55 16-55 18-60 20-60 22-60',
+  60: '12-55 16-55 18-60 20-60 22-60',
+  61: '12-55 16-55 18-60 20-60 22-60',
+  62: '12-55 14-55 16-55 18-60 20-60',
+  63: '12-50 14-55 16-55 18-60',
+  64: '12-50 14-55 16-55 18-60',
+  65: '12-50 14-55 16-55',
+};
+export const POOL = Object.entries(RANGES).flatMap(([b, list]) => list.split(' ').map((x) => [Number(b), ...x.split('-').map(Number)]));
 const inLeft = ([b, lo, hi]) => (90 - b - lo) / (hi - lo) < 0.5;
 export function sceneTwo({ l: [a, b, c], b: B, lo, hi, flip }) {
   const f = fit(B, lo, hi), y0 = f.h - LOW, left = (288 - (f.x1 - f.x0) * f.s) / 2 - f.x0 * f.s;
@@ -36,11 +74,11 @@ export function sceneTwo({ l: [a, b, c], b: B, lo, hi, flip }) {
   const A0 = put([0, 0]), B0 = put([1, 0]), e = unit([put(cAt(60, B))[0] - B0[0], put(cAt(60, B))[1] - B0[1]]);
   const reach = Math.min((B0[1] - 2) / -e[1], e[0] < 0 ? (B0[0] - 2) / -e[0] : (286 - B0[0]) / e[0]), end = [B0[0] + e[0] * reach, B0[1] + e[1] * reach];
   const out = flip ? [e[1], -e[0]] : [-e[1], e[0]];        // away from the triangle, square to the ray: the letter of C never meets the ray
-  return (x, { was = null, over = false } = {}) => {
+  return (x, { was = null, over = false, ok = over } = {}) => {
     const C = put(cAt(x, B)), tri = [A0, B0, C], t = was === null ? null : put(cAt(was, B));
     return {
-      h: f.h, fills: [{ pts: tri, ok: over }], marks: [arc(A0, B0, C), arc(B0, A0, C), over ? square(C, A0, B0) : arc(C, A0, B0)],
-      lines: [{ a: B0, b: end, k: 'rail' }, ...(t ? ring([A0, B0, t], 'was') : []), ...ring(tri, 'main', { ok: over })],
+      h: f.h, fills: [{ pts: tri, ok }], marks: [arc(A0, B0, C), arc(B0, A0, C), over ? square(C, A0, B0) : arc(C, A0, B0)],
+      lines: [{ a: B0, b: end, k: 'rail' }, ...(t ? ring([A0, B0, t], 'was') : []), ...ring(tri, 'main', { ok })],
       texts: [text(A0[0], y0 + 15, a, 'letter'), text(B0[0], y0 + 15, b, 'letter'), text(C[0] + out[0] * 15, C[1] + out[1] * 15, c, 'letter')],
     };
   };
@@ -48,11 +86,11 @@ export function sceneTwo({ l: [a, b, c], b: B, lo, hi, flip }) {
 /** his card: the apex A on top, the legs swing */
 export function sceneIso({ l: [a, b, c], lo }) {
   const r = 138, h = Math.round(r * Math.cos((lo / 2) * RAD)) + TOP + LOW, V = [144, TOP], leg = (x, d) => [144 + d * r * Math.sin((x / 2) * RAD), TOP + r * Math.cos((x / 2) * RAD)];
-  return (x, { was = null, over = false } = {}) => {
+  return (x, { was = null, over = false, ok = over } = {}) => {
     const B = leg(x, -1), C = leg(x, 1);
     return {
-      h, fills: [{ pts: [V, B, C], ok: over }], marks: [over ? square(V, B, C) : arc(V, B, C), arc(B, V, C), arc(C, V, B), tick(V, B), tick(V, C)],
-      lines: [...(was === null ? [] : ring([V, leg(was, -1), leg(was, 1)], 'was')), ...ring([V, B, C], 'main', { ok: over })],
+      h, fills: [{ pts: [V, B, C], ok }], marks: [over ? square(V, B, C) : arc(V, B, C), arc(B, V, C), arc(C, V, B), tick(V, B), tick(V, C)],
+      lines: [...(was === null ? [] : ring([V, leg(was, -1), leg(was, 1)], 'was')), ...ring([V, B, C], 'main', { ok })],
       texts: [text(V[0], V[1] - 14, a, 'letter'), text(B[0], B[1] + 15, b, 'letter'), text(C[0], C[1] + 15, c, 'letter')],
     };
   };

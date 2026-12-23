@@ -76,7 +76,7 @@ export function makeCard(r, kinds, key) {
   const rounds = goals.map((g, i) => ({
     label: TEXT.labels[i], ask: g.ask, check: (at) => g.fits(say(at[a])), msg: (at) => `אצלכם הזוויות הן ${triple(say(at[a]))}`,
     ...(g.can ? { answer: { [a]: shown[i] } } : { answer: { [a]: i && shown[0] ? shown[0] : start } }), none: { text: NONE, right: !g.can, msg: g.none },
-    solved: (at, none) => (none ? 'אין משולש כזה' : `הזוויות של המשולש: ${triple(say(at[a]))}`),
+    solved: (at, none) => (none ? 'אין משולש כזה' : `הזוויות: ${triple(say(at[a]))}`),
     hint: g.list ? 'גררו ולחצו על "בדיקה". מותרת סטייה של [[2°]] בכל זווית' : 'גררו את הנקודה, ואחר כך לחצו על "בדיקה"',
   }));
   const no = goals.filter((g) => !g.can);

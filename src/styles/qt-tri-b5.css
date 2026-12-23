@@ -24,10 +24,10 @@
   html[data-page="triangles"] #root .tb5-three .srn-numwrap:has(~ .srn-numwrap) { display: none; }
 
   /* tri-2-1-e: the three angles in one row; every number has a width of its own */
-  html[data-page="triangles"] #root .tb5-read { display: flex; justify-content: center; gap: 12px; margin: 6px 0 2px; font-size: .98rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  html[data-page="triangles"] #root .tb5-read { display: flex; justify-content: center; gap: 10px; margin: 6px 0 2px; font-size: .98rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   html[data-page="triangles"] #root .tb5-read > span { display: inline-flex; align-items: baseline; gap: 4px; }
   html[data-page="triangles"] #root .tb5-read em { font-style: normal; } html[data-page="triangles"] #root .tb5-read i { font-style: normal; color: var(--ink-3); }
-  html[data-page="triangles"] #root .tb5-read b { min-width: 4ch; text-align: left; font-weight: 800; color: var(--a-800); }
+  html[data-page="triangles"] #root .tb5-read b { min-width: 3.7ch; text-align: left; font-weight: 800; color: var(--a-800); }
 
   /* tri-3-3-d: the possible range, the exact length */
   html[data-page="triangles"] #root .tb5-range { stroke: var(--a-500); stroke-width: 9; stroke-opacity: .38; }
