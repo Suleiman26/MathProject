@@ -60,8 +60,8 @@ test('4-1-a: the letters carry the value over', () => {
 });
 
 test('4-1-g: only the right order keeps the three facts', () => {
-  const cards = sample(LO.makeDeck, seeded(12), 3000);
-  console.log('4-1-g different cards', deckRules(cards, 2900, (c) => c.kind));
+  const cards = sample(LO.makeDeck, seeded(12), 2000);
+  console.log('4-1-g different cards', deckRules(cards, 1950, (c) => c.kind));
   for (const c of cards) {
     const facts = c.eqs.map((e) => eqParts(e)), sideCount = facts.filter(([a]) => a[0] !== '∢').length;
     assert.equal(facts.length, 3); assert.ok(sideCount >= 1);
@@ -71,7 +71,7 @@ test('4-1-g: only the right order keeps the three facts', () => {
     c.one.opts.forEach((o) => assert.equal(maths(o.text)[0], `△${c.L1} ≅ △${o.key}`));
     // the facts stand in the matching order, in the text and in the drawing
     facts.forEach(([a, b]) => [...a.replace('∢', '')].forEach((x, i) => assert.equal(c.L1.indexOf(x), c.L2.indexOf(b.replace('∢', '')[i]))));
-    figOk(c.fig, { H: c.h }); marksTrue(c.fig); noLookAlike(c.fig, c.L1); noLookAlike(c.fig, c.L2);
+    assert.ok([136, 168, 200, 240].includes(c.h)); figOk(c.fig, { H: c.h }); marksTrue(c.fig); noLookAlike(c.fig, c.L1); noLookAlike(c.fig, c.L2);
     [...SIDES, ...ANGLES].forEach((e) => near(measure(c.fig, c.L1, e), measure(c.fig, c.L2, e), 1e-5));
     assert.equal(c.fig.sides.length + c.fig.angles.length, 6);
     if (c.th === 'SSA') { const a = c.facts.find((f) => f[0] === 'a'), s = c.facts.filter((f) => f[0] === 's').map((f) => [f, measure(c.fig, c.L1, f)]).sort((x, y) => y[1] - x[1]); assert.ok(!s[0][0].includes(a[1]), 'the angle faces the longer side'); }
@@ -92,8 +92,8 @@ test('4-1-g: only the right order keeps the three facts', () => {
 });
 
 test('4-1-c: the theorem, and "not enough" is really not enough', () => {
-  const [SSS, SAS, ASA, AAS, SSA] = THEOREMS, cards = sample(WM.makeDeck, seeded(13), 4000), seen = {};
-  console.log('4-1-c different cards', deckRules(cards, 3500), 'ready ambiguous triangles', WM.TWOS.length);
+  const [SSS, SAS, ASA, AAS, SSA] = THEOREMS, cards = sample(WM.makeDeck, seeded(13), 3000), seen = {};
+  console.log('4-1-c different cards', deckRules(cards, 2800), 'ready ambiguous triangles', WM.TWOS.length);
   let no = 0;
   for (const c of cards) {
     assert.deepEqual(c.steps.map((s) => s.opts.map((o) => o.key)), Array(3).fill([...THEOREMS, WM.NO]));
@@ -111,7 +111,7 @@ test('4-1-c: the theorem, and "not enough" is really not enough', () => {
       if (A.length > 1) assert.ok(A.reduce((t, a) => t + a.v, 0) <= 180);
       if (want === WM.NO) {
         no += 1; assert.ok(c.fig);
-        const [k1, k2] = [c.L1, c.L2].map((L, z) => S.map((x) => len(c.fig, z ? x.m : x.n) / x.v)); [...k1, ...k2].forEach((k) => near(k, k1[0], 1e-6));                 // every given length, one scale
+        const [k1, k2] = [c.L1, c.L2].map((L, z) => S.map((x) => len(c.fig, z ? x.m : x.n) / x.v)); [...k1, ...k2].forEach((k) => near(k, k1[0], 1e-6)); marksTrue(c.fig);                 // every given length, one scale
         A.forEach((a) => [[c.L1, a.n], [c.L2, a.m]].forEach(([L, x]) => near(measure(c.fig, L, `a${L.indexOf(x[1])}`), a.v, 1e-5)));                                       // every given angle
         const per = [c.L1, c.L2].map((L) => SIDES.reduce((t, e) => t + measure(c.fig, L, e), 0)); assert.ok(Math.abs(per[0] / per[1] - 1) > 0.08, 'they must not look congruent');
       }

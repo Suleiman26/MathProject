@@ -2,7 +2,7 @@
    drawing) → its perimeter. Changed from his card (two triangles only): with two the four angles are always the same. */
 import { bag, deckOf, pick, ri, shuffle } from '../../equations-advanced/more-kit.js';
 import { checkBoxes } from '../../statistics/num-check.js';
-import { layout, snugH } from '../../../components/geo/geo-core.js';
+import { layout } from '../../../components/geo/geo-core.js';
 import { deg } from './iso.js';
 import { side } from './right.js';
 
@@ -21,8 +21,9 @@ const ROW = {
   3: { pts: [[0, 0], [2, 0], [1.5, UP], [0.5, UP]], mid: [[1, 0]], cuts: [['0', 3], ['0', 2]], n: [1, 1, 2, 2] },
   4: { pts: [[0, 0], [2, 0], [2.5, UP], [0.5, UP]], mid: [[1, 0], [1.5, UP]], cuts: [['0', 3], ['0', '1'], ['1', 1]], n: [1, 2, 1, 2] },
 };
-/** the rows of two may also stand on another side; the longer ones only lie down (or a little turned), so the drawing is large on a phone */
-const TURNS = { 2: [0, 60, -60, 90, 180], 3: [0, 180, 15, -15], 4: [0, 180, 12, -12] };
+/** laid down or a little turned, so the drawing is large on a phone and its stage low (H) */
+const TURNS = { 2: [0, 180, 12, -12, 168], 3: [0, 180], 4: [0, 180, 7, -7, 173] };
+export const H = 168;
 
 export function makeCard(r, k, key) {
   const R = ROW[k], turn = pick(r, TURNS[k]), flip = r() < 0.5, set = pick(r, SETS), from = ri(r, 0, 3), back = r() < 0.5, s = ri(r, 3, 12), P = (k + 2) * s;
@@ -69,4 +70,4 @@ export function makeCard(r, k, key) {
     sig: `${k}${turn}${flip}${set}${from}${back}${s}`,
   };
 }
-export const makeDeck = (r = Math.random) => deckOf(r, bag(r, KINDS), (q, kind, key) => { for (let t = 0; ; t++) { const c = makeCard(q, kind, key); if (t > 30 || [c.fig, c.fig2].every((f) => !layout(f, { H: snugH(f) }).errors.length)) return c; } }, 'jt');
+export const makeDeck = (r = Math.random) => deckOf(r, bag(r, KINDS), (q, kind, key) => { for (let t = 0; ; t++) { const c = makeCard(q, kind, key); if (t > 30 || [c.fig, c.fig2].every((f) => !layout(f, { H }).errors.length)) return c; } }, 'jt');

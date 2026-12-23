@@ -1,7 +1,7 @@
 /* qtype tri-4-1-c "מה חסר לחפיפה?": two equalities stay, and each of three steps adds ANOTHER third one: is it enough, and by which theorem?
    The six answers are the same in every step, in the same order. "Not enough" is shown: two triangles that fit and are not congruent. */
 import { bag, deckOf, pick, ri, shuffle } from '../../equations-advanced/more-kit.js';
-import { ANGLES, CM, PAIRS, SHAPES, SIDES, THEOREMS, anglesOf, eqOf, facing, nameOf, pairFig, sideBy } from './a5-kit.js';
+import { ANGLES, CM, PAIRS, SHAPES, SIDES, THEOREMS, anglesOf, eqOf, facing, marksOf, nameOf, pairFig, sideBy } from './a5-kit.js';
 import { plain } from './a2-kit.js';
 
 export const NO = 'לא מספיק';
@@ -81,10 +81,10 @@ export function makeCard(r, kind, key) {
     const f = steps.find((x) => x.right === NO).all, small = no.el[0] === 'a' && kind[0] === 'A';
     for (let t = 0; t < 12 && !P; t++) {
       if (small) {
-        const angs = ANGLES.map((el) => f.find((x) => x.el === el).v), m = Object.fromEntries(ANGLES.map((el, i) => [el, { arcs: i + 1 }]));
-        P = pairFig(r, [1, 0.6].map((size, i) => ({ L: [L1, L2][i], angs, size, marks: m })));
+        const angs = ANGLES.map((el) => f.find((x) => x.el === el).v), up = [...angs].sort((x, y) => y - x), m = Object.fromEntries(ANGLES.map((el, i) => [el, { arcs: up.indexOf(angs[i]) + 1 }]));      // three arcs at the smallest angle: the shortest side has room for the other two
+        P = pairFig(r, [1, 0.68].map((size, i) => ({ L: [L1, L2][i], angs, size, marks: m })));
       } else {
-        const ang = f.find((x) => x.el[0] === 'a'), [sh, lo] = f.filter((x) => x.el[0] === 's').sort((x, y) => x.v - y.v), m = Object.fromEntries(f.map((x) => [x.el, { value: x.el[0] === 'a' ? `${x.v}°` : String(x.v) }]));
+        const ang = f.find((x) => x.el[0] === 'a'), [sh, lo] = f.filter((x) => x.el[0] === 's').sort((x, y) => x.v - y.v), m = marksOf(f.map((x) => x.el));      // the numbers stand on the tiles above
         P = pairFig(r, shuffle(r, T.two).map((mid, i) => {                                                  // the corner between the two sides has the angle mid
           const at = {}; at[ang.el] = ang.v; at[facing(sh.el) === ang.el ? facing(lo.el) : ang.el] = 180 - ang.v - mid; at[ANGLES.find((el) => !at[el])] = mid;
           return { L: [L1, L2][i], angs: ANGLES.map((el) => at[el]), size: sh.v / Math.sin(ang.v * RAD), marks: m };

@@ -35,8 +35,8 @@ function cornersOf([a, b, c], size, turn, mirror) {
 const flat = (angs, mirror) => { const P = cornersOf(angs, 1, 0, mirror); return [[0, 1], [1, 2], [0, 2]].map(([i, j]) => -Math.atan2(P[j][1] - P[i][1], P[j][0] - P[i][0]) / RAD); };
 /** a drawing of two triangles. tris: [{ L: 'ABC', angs: [three, by place], size, marks: { s01: { ticks | value }, a1: { arcs | value } } }] × 2.
     Each lies on one of its sides or a little turned, the second one never as the first; the largest drawing of a handful is taken.
-    → { fig, h } (h: 200, or 240 when it is needed) */
-export function pairFig(r, tris, { tilt = [0, 0, 20, -20, 35], hs = [200, 240], least = 0.8 } = {}) {
+    → { fig, h } (h: one of the heights GeoFig takes, as low as the drawing allows) */
+export function pairFig(r, tris, { tilt = [0, 0, 20, -20, 35], hs = [136, 168, 200, 240], least = 0.8 } = {}) {
   const make = () => {
     const how = tris.map((t, k) => { const mirror = k ? r() < 0.5 : false; return { mirror, turn: pick(r, flat(t.angs, mirror)) + pick(r, [0, 180]) + (k ? pick(r, tilt) : 0) }; });
     const P = tris.map((t, k) => cornersOf(t.angs, t.size || 1, how[k].turn, how[k].mirror)), B = P.map(box), w = B.map((b) => b[0][1] - b[0][0]), hh = B.map((b) => b[1][1] - b[1][0]);
@@ -45,7 +45,7 @@ export function pairFig(r, tris, { tilt = [0, 0, 20, -20, 35], hs = [200, 240], 
   };
   const all = Array.from({ length: 24 }, make).sort((a, b) => b.s - a.s), best = all[0].s, L1 = [...tris[0].L, ...tris[1].L];
   const good = shuffle(r, all.filter((x) => x.s >= least * best)), rest = all.filter((x) => x.s < least * best);
-  for (const h of hs) for (const x of [...good, ...rest]) {
+  for (const x of [...good, ...rest]) for (const h of hs) {
     const pts = {}, inner = tris.map((t, k) => { const at = k ? x.w[0] + x.gap : 0, up = -(x.B[k][1][0] + x.B[k][1][1]) / 2; return x.P[k].map((p, i) => { const q = [r9(p[0] - x.B[k][0][0] + at), r9(p[1] + up)]; pts[t.L[i]] = q; return q; }); });
     const cen = [0, 1].map((k) => L1.reduce((n, l) => n + pts[l][k], 0) / 6);
     const fig = {
@@ -57,7 +57,10 @@ export function pairFig(r, tris, { tilt = [0, 0, 20, -20, 35], hs = [200, 240], 
       })),
       angles: tris.flatMap((t) => Object.entries(t.marks || {}).filter(([el]) => el[0] === 'a').map(([el, m]) => { const i = +el[1], [j, k] = [0, 1, 2].filter((z) => z !== i); return { v: t.L[i], a: t.L[j], b: t.L[k], ...m }; })),
     };
-    if (!layout(fig, { H: h }).errors.length) return { fig, h };
+    const L = layout(fig, { H: h });
+    if (L.errors.length) continue;
+    const X = Object.values(L.pts).map((p) => p[0]), wide = Math.max(...X) - Math.min(...X);
+    if (h === hs.at(-1) || wide >= Math.min(214, 0.97 * x.s * (x.w[0] + x.w[1] + x.gap))) return { fig, h };      // a low stage never makes the drawing smaller
   }
   return null;
 }

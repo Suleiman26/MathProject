@@ -11,6 +11,9 @@
   html[data-page="triangles"] #root .tg-bit { display: block; max-width: 100%; margin-bottom: 2px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
   html[data-page="triangles"] #root .tg-bit circle { fill: var(--ink); stroke: none; }
   html[data-page="triangles"] #root .tg-bit .tg-arc { stroke: var(--a-700); stroke-width: 1.8; }
+  /* red and yellow messages of the number step in one size, short enough to stay above the keypad */
+  html[data-page="triangles"] #root .tg .stn-ask > :is(.stn-fb, .stn-warn) { padding-block: 9px; font-size: .96rem; font-weight: 600; line-height: 1.55; }
+  html[data-page="triangles"] #root .tg .stn-ask .stn-fb-ln { margin: 0; font-size: inherit; line-height: inherit; }
   /* a drawing that comes with the answer */
   html[data-page="triangles"] #root .tg-fig { margin: 12px 0 2px; }
   html[data-page="triangles"] #root .tg .tg-fig .gk-stage { margin-bottom: 4px; }
@@ -19,9 +22,18 @@
   html[data-page="triangles"] #root :is(.tg-three, .tg-six, .tg-order) .srn-opts.is-many { max-width: 460px; }
   html[data-page="triangles"] #root :is(.tg-three, .tg-six) .srn-opts.is-many, html[data-page="triangles"] #root .tg-order .srn-numwrap .srn-opts.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   html[data-page="triangles"] #root :is(.tg-three, .tg-six) .srn-opts .srn-opt { min-height: 48px; padding: 6px 2px; text-align: center; font-size: 1.08rem; font-weight: 700; white-space: nowrap; }
+  @media (min-width: 560px) { html[data-page="triangles"] #root .tg-join .gk-fill-it { flex-basis: calc((100% - 18px) / 4); } }   /* four angles in one row */
+  @media (max-width: 419.98px) {
+    html[data-page="triangles"] #root .tg-six .tg-facts { gap: 6px; margin-inline: -6px; }
+    html[data-page="triangles"] #root .tg-six .tg-eq { font-size: .96rem; letter-spacing: -.02em; }
+    html[data-page="triangles"] #root .tg-six .srn-opts .srn-opt { font-size: 1rem; }
+  }
   @media (max-width: 359.98px) {
     html[data-page="triangles"] #root .tg-six .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     html[data-page="triangles"] #root .tg-eq { font-size: .95rem; }
     html[data-page="triangles"] #root .tg-facts { gap: 5px; }
+    html[data-page="triangles"] #root .tg-six .tg-facts { gap: 4px; margin-inline: -8px; }
+    html[data-page="triangles"] #root .tg-six .tg-eq { font-size: .86rem; }
+    html[data-page="triangles"] #root .tg-six .tg-fact { padding-inline: 0; }
   }
 }

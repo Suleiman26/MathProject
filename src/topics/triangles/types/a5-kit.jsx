@@ -14,7 +14,7 @@ import GeoFig from '@/components/geo/GeoFig';
 const r1 = (v) => Math.round(v * 10) / 10;
 function Bit({ el, v }) {
   const W = 72, H = 36;
-  if (el[0] === 's') { const w = 16 + 3 * v; return <svg className="tg-bit" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><line x1={(W - w) / 2} y1={H / 2} x2={(W + w) / 2} y2={H / 2} /><circle cx={(W - w) / 2} cy={H / 2} r="3" /><circle cx={(W + w) / 2} cy={H / 2} r="3" /></svg>; }
+  if (el[0] === 's') { const w = 12 + 2.3 * v; return <svg className="tg-bit" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true"><line x1={(W - w) / 2} y1={H / 2} x2={(W + w) / 2} y2={H / 2} /><circle cx={(W - w) / 2} cy={H / 2} r="3" /><circle cx={(W + w) / 2} cy={H / 2} r="3" /></svg>; }
   const t = (v * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t), R = Math.min(30, 30 / s), x = W / 2 - (R * (1 + Math.min(c, 0))) / 2 - Math.min(c, 0) * R * 0.5, y = H - 3, k = 11;
   return (
     <svg className="tg-bit" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">

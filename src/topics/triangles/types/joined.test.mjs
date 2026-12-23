@@ -5,7 +5,7 @@ import { seeded } from '../../equations-advanced/more-kit.js';
 import { honestyIssues, layout, snugH, textErrors } from '../../../components/geo/geo-core.js';
 import { about, angle, deckRules, len, lint, nums, passes, refused, sample, share } from './tri-testkit.mjs';
 import { blind } from './a2-testkit.mjs';
-import { KINDS, TEXT, makeDeck } from './joined.js';
+import { H, KINDS, TEXT, makeDeck } from './joined.js';
 
 const D = (fig, a, b) => Math.hypot(fig.points[a][0] - fig.points[b][0], fig.points[a][1] - fig.points[b][1]);
 test('3-11-c: angles and perimeter read back from the drawing', () => {
@@ -19,7 +19,7 @@ test('3-11-c: angles and perimeter read back from the drawing', () => {
     assert.equal(f.sides.length, 2 * c.k + 1);
     const around = order.reduce((n, v, i) => n + len(f, v + order[(i + 1) % 4]), 0); assert.equal(c.P, Math.round(around * 1e6) / 1e6 * c.s);
     for (const g of [c.fig, c.fig2]) {
-      const L = layout(g, { H: snugH(g) }); assert.deepEqual([...L.errors, ...textErrors(L)], []); hs[c.k] = Math.max(hs[c.k] || 0, snugH(g));
+      for (const h of [H, snugH(g)]) { const L = layout(g, { H: h }); assert.deepEqual([...L.errors, ...textErrors(L)], [], `${c.k} ${h}`); } hs[c.k] = Math.max(hs[c.k] || 0, snugH(g));
       // the angle of a corner where two triangles meet is meant to run over the line that splits it (one arc); all sides that look equal are marked
       assert.deepEqual(honestyIssues(g).filter((m) => !/split/i.test(m) && !/≈/.test(m)), []);
     }
