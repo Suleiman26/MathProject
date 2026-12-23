@@ -28,6 +28,7 @@ export const QD_MORE = {
     { id: 'qd-2-1-e', label: 'מלבן לפי שני תנאים', Comp: lazyType(() => import('./types/TwoConditions.jsx')) },
     { id: 'qd-2-1-a', label: 'חדר בצורת ר׳', Comp: lazyType(() => import('./types/LRoom.jsx')) },
     { id: 'qd-2-1-f', label: 'שטח או היקף?', Comp: lazyType(() => import('./types/AreaOrPerimeter.jsx')) },
+    { id: 'qd-2-1-d', label: 'חוט באורך קבוע', Comp: lazyType(() => import('./types/FixedString.jsx')) },
   ],
   'מעוין': [
     { id: 'qd-3-1-c', label: 'המשולש שבתוך המעוין', Comp: lazyType(() => import('./types/RhombInside.jsx')) },
@@ -46,6 +47,7 @@ export const QD_MORE = {
     { id: 'qd-4-1-e', label: 'ריצוף של מקביליות', Comp: lazyType(() => import('./types/TilingPoint.jsx')) },
     { id: 'qd-4-2-f', label: 'הגובה של איזו צלע?', Comp: lazyType(() => import('./types/WhoseHeight.jsx')) },
     { id: 'qd-4-2-b', label: 'מצאו את הטעות', Comp: lazyType(() => import('./types/WrongHeight.jsx')) },
+    { id: 'qd-4-2-e', label: 'מושכים את הצלע העליונה', Comp: lazyType(() => import('./types/TopSide.jsx')) },
   ],
   'טרפז': [
     { id: 'qd-5-1-a', label: 'רק שתי זוויות', Comp: lazyType(() => import('./types/TwoAngles.jsx')) },
@@ -56,6 +58,8 @@ export const QD_MORE = {
     { id: 'qd-5-8-c', label: 'האם הטרפז קיים?', Comp: lazyType(() => import('./types/TrapExists.jsx')) },
     { id: 'qd-5-2-f', label: 'מגרש ליד הכביש', Comp: lazyType(() => import('./types/PlotByRoad.jsx')) },
     { id: 'qd-5-1-f', label: 'איזה טרפז זה?', Comp: lazyType(() => import('./types/WhichTrapezoid.jsx')) },
+    { id: 'qd-5-1-d', label: 'המשולש שמעל הטרפז', Comp: lazyType(() => import('./types/Roof.jsx')) },
+    { id: 'qd-5-1-e', label: 'מזיזים את הבסיס העליון', Comp: lazyType(() => import('./types/TopBase.jsx')) },
   ],
   'דלתון': [
     { id: 'qd-6-1-a', label: 'זווית הראש והזווית שמולה', Comp: lazyType(() => import('./types/KiteHead.jsx')) },
@@ -67,5 +71,6 @@ export const QD_MORE = {
     { id: 'qd-6-4-c', label: 'פתרון עם טעות', Comp: lazyType(() => import('./types/WrongDiagonal.jsx')) },
     { id: 'qd-6-2-e', label: 'דלתון בשטח מוזמן', Comp: lazyType(() => import('./types/OrderedKite.jsx')) },
     { id: 'qd-6-2-f', label: 'מי אני?', Comp: lazyType(() => import('./types/WhoAmI.jsx')) },
+    { id: 'qd-6-1-d', label: 'מושכים את הזנב', Comp: lazyType(() => import('./types/KiteTail.jsx')) },
   ],
 };
