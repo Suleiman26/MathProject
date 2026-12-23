@@ -5,7 +5,7 @@ import { seeded } from '../../equations-advanced/more-kit.js';
 import { layout, textBox, segBoxDist } from '../../../components/geo/geo-core.js';
 import { dragOk } from '../../../components/geo/geodrag-testkit.mjs';
 import { lint, deckRules, sample, nums, places, share, about, maths } from './tri-testkit.mjs';
-import { B, BOX, C, CAN, OFF, PAD, PLACES, STAGE, TEXT, anglesAt, makeDeck, paint } from './can-build.js';
+import { B, BOX, C, CAN, OFF, PAD, PLACES, STAGE, TEXT, WORDS, anglesAt, makeDeck, paint } from './can-build.js';
 
 const cards = sample(makeDeck, seeded(9), 3000), R = Math.PI / 180;
 /** can it be built, and do these angles fit? Read from the words and numbers of the question alone */
@@ -51,6 +51,27 @@ test('cards: judged from the text alone, true messages', () => {
     lint(c.drag.over);
   }
   lint(TEXT.lesson);
+});
+test('the green line is honest: the numbers on the screen, and "up to 2°" only when they are not the asked ones', () => {
+  const seen = new Set(), near = new Map(), sorted = (x) => [...x].sort((p, q) => p - q);
+  for (const c of cards) c.drag.rounds.forEach((r, i) => {
+    const [a] = c.l, g = c.goals[i]; if (!g.can) { assert.equal(r.solved({}, true), 'אין משולש כזה'); return; }
+    const want = maths(r.ask).filter((p) => /,/.test(p)).flatMap((p) => p.match(/\d+/g).map(Number));
+    // "הצגת התשובה" stands on an exact place whenever one is left that is not also right for the second goal
+    const shown = anglesAt(r.answer[a]); assert.ok(r.check(r.answer));
+    if (want.length) { const free = PLACES.filter((p) => p.at[1] >= 4 && (i || !c.goals[1].fits(p.a)) && String(sorted(p.a)) === String(sorted(want))); assert.equal(String(sorted(shown)) === String(sorted(want)), free.length > 0, `${want} shown ${shown}`); near.set(String(want), free.length > 0); }
+    if (seen.has(r.ask)) return; seen.add(r.ask);
+    for (const p of PLACES) {
+      if (!r.check({ [a]: p.at })) continue; const line = r.solved({ [a]: p.at }, false), n = nums(line); lint(line); assert.deepEqual(n.slice(0, 3), p.a);
+      const off = want.length ? Math.max(...sorted(want).map((v, k) => Math.abs(v - sorted(p.a)[k]))) : 0;
+      assert.ok(off <= 2); assert.deepEqual(n.slice(3), off ? [2] : [], line); assert.equal(/מהמטרה/.test(line), off > 0);
+    }
+  });
+  console.log(`tasks ${seen.size}, tasks shown exactly ${[...near.values()].filter(Boolean).length} of ${near.size} orders`);
+});
+test('chapter 1 only: no kind of triangle is named, in any text; the examples add up', () => {
+  const texts = [...Object.values(TEXT).flat(), ...Object.values(WORDS).flatMap((w) => [w.text, w.ok, w.pair]), ...cards.flatMap((c) => [c.drag.over, ...c.drag.rounds.flatMap((r) => [r.ask, r.hint, r.none.msg]), ...c.whys.flatMap((w) => [w.ask, w.why, ...w.opts.map((o) => o.text), w.wrong('mir'), w.wrong('eq')])])].filter(Boolean);
+  for (const t of new Set(texts)) { assert.ok(!/שוקיים|צלעות|(חד|קהה|ישר) זווית/.test(t), t); const m = /למשל \[\[([^\]]+)/.exec(t); if (m) assert.equal(m[1].match(/\d+/g).reduce((s, x) => s + Number(x), 0), 180, t); }
 });
 test('the drag step keeps the kit\'s rules (but for the 8 px net: a goal is a patch of places here, not one place)', () => {
   for (const c of cards.slice(0, 25)) assert.deepEqual(dragOk({ ...c.drag, rounds: c.drag.rounds }).filter((x) => !/places 4\.0px apart/.test(x)), [], c.sig);

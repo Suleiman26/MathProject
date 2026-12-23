@@ -23,13 +23,15 @@ export const CAN = fives(180);
 /** 170 or 190: one angle of a triangle is 10° off, so the numbers look like all the others */
 export const OFF = [...fives(170), ...fives(190)].filter((t) => t[0] <= 120);
 export const WORDS = {
-  one: { text: 'זווית קהה אחת', fits: (a) => a.filter((x) => x > 90).length === 1, ok: 'אפשר לבנות: למשולש קהה זווית יש זווית קהה אחת' },
-  three: { text: 'שלוש זוויות חדות', fits: (a) => a.every((x) => x < 90), ok: 'אפשר לבנות: במשולש חד זווית כל הזוויות חדות' },
-  right: { text: 'זווית ישרה ושתי זוויות חדות', fits: (a) => a.includes(90), ok: 'אפשר לבנות: במשולש ישר זווית יש זווית ישרה ושתי זוויות חדות' },
+  one: { text: 'זווית קהה אחת', fits: (a) => a.filter((x) => x > 90).length === 1, ok: 'אפשר לבנות: אחרי זווית קהה אחת נשאר מקום לשתי זוויות חדות' },
+  three: { text: 'שלוש זוויות חדות', fits: (a) => a.every((x) => x < 90), ok: 'אפשר לבנות: שלוש זוויות חדות יכולות להגיע יחד ל-[[180°]]' },
+  right: { text: 'זווית ישרה ושתי זוויות חדות', fits: (a) => a.includes(90), ok: 'אפשר לבנות: אחרי זווית ישרה נשארות [[90°]] לשתי הזוויות האחרות' },
   two: { text: 'שתי זוויות קהות', no: true, pair: 'שתי זוויות קהות' },
   mix: { text: 'זווית ישרה וזווית קהה', no: true, pair: 'זווית ישרה וזווית קהה' },
 };
 const near = (got, want) => { const g = [...got].sort((x, y) => y - x), w = [...want].sort((x, y) => y - x); return g.every((x, i) => Math.abs(x - w[i]) <= TOL); };
+/** the built angles are exactly the asked ones, in any order */
+export const exact = (g, a) => [...a].sort((x, y) => x - y).join() === [...g.list].sort((x, y) => x - y).join();
 const triple = (t) => `[[${t.map(deg).join(', ')}]]`;
 /** kind: 'can' numbers that fit · 'word' words that fit · 'off' numbers with another sum · 'no' words that cannot be */
 export function goalOf(r, kind) {
@@ -47,14 +49,14 @@ export function whyOf(r, g, label) {
     return {
       label, ask: `למה אי אפשר לבנות משולש עם הזוויות ${g.name}?`, right: 'sum', why: `הסכום של שלושתן הוא [[${deg(g.sum)}]], ולא [[180°]]`,
       opts: shuffle(r, [{ key: 'sum', text: `הסכום שלהן הוא [[${deg(g.sum)}]]` }, { key: 'mir', text: `הסכום שלהן הוא [[${deg(360 - g.sum)}]]` }, { key: 'eq', text: equal ? 'יש כאן שתי זוויות שוות' : 'אין כאן שתי זוויות שוות' }]),
-      wrong: (k) => (k === 'mir' ? `הסכום של שלושתן הוא [[${deg(g.sum)}]]` : equal ? 'במשולש שווה שוקיים יש שתי זוויות שוות, ולכן זו לא הסיבה' : 'במשולש שונה צלעות כל הזוויות שונות, ולכן זו לא הסיבה'),
+      wrong: (k) => (k === 'mir' ? `הסכום של שלושתן הוא [[${deg(g.sum)}]]` : equal ? 'יש משולשים עם שתי זוויות שוות, למשל [[70°, 70°, 40°]], ולכן זו לא הסיבה' : 'יש משולשים שכל הזוויות שלהם שונות, למשל [[80°, 60°, 40°]], ולכן זו לא הסיבה'),
     };
   }
   const mix = g.id === 'mix';
   return {
     label, ask: `למה אי אפשר לבנות משולש עם ${g.name}?`, right: 'sum', why: `${mix ? '[[90°]] ועוד יותר מ-[[90°]]' : 'כל אחת מהן גדולה מ-[[90°]]'}, ולזווית השלישית לא נשאר מקום`,
     opts: shuffle(r, [{ key: 'sum', text: 'שתיהן יחד גדולות מ-[[180°]]' }, { key: 'mir', text: 'שתיהן יחד קטנות מ-[[180°]]' }, { key: 'eq', text: mix ? 'במשולש אין זווית ישרה' : 'במשולש אין זווית קהה' }]),
-    wrong: (k) => (k === 'mir' ? 'זווית קהה גדולה מ-[[90°]], ולכן שתיהן יחד גדולות מ-[[180°]]' : mix ? 'במשולש ישר זווית יש זווית ישרה, ולכן זו לא הסיבה' : 'במשולש קהה זווית יש זווית קהה אחת, ולכן זו לא הסיבה'),
+    wrong: (k) => (k === 'mir' ? 'זווית קהה גדולה מ-[[90°]], ולכן שתיהן יחד גדולות מ-[[180°]]' : mix ? 'יש משולשים עם זווית ישרה, למשל [[90°, 50°, 40°]], ולכן זו לא הסיבה' : 'יש משולשים עם זווית קהה, למשל [[100°, 50°, 30°]], ולכן זו לא הסיבה'),
   };
 }
 
@@ -68,15 +70,16 @@ export function makeCard(r, kinds, key) {
   for (;;) {
     goals = [goalOf(r, k1), goalOf(r, k2)]; if (goals[0].id === goals[1].id) continue;
     from = starts(goals); if (!from.length) continue;
-    // the place shown for a goal: in the middle of its places; the first one is not right for the second goal
-    shown = goals.map((g, i) => { const ok = g.can ? PLACES.filter((p) => g.fits(p.a) && (i || !goals[1].fits(p.a)) && p.at[1] >= 4) : []; return ok.length ? pick(r, ok).at : null; });
+    // the place shown for a goal: exactly the asked angles where the net has such a place; the first one is not right for the second goal
+    shown = goals.map((g, i) => { const ok = g.can ? PLACES.filter((p) => g.fits(p.a) && (i || !goals[1].fits(p.a)) && p.at[1] >= 4) : []; const ex = ok.filter((p) => g.list && exact(g, p.a)); return ok.length ? pick(r, ex.length ? ex : ok).at : null; });
     if (goals.every((g, i) => !g.can || shown[i])) break;
   }
   const start = pick(r, from).at, say = (A) => anglesAt(A), names = [a, b, c].map((n) => `∢${n}`), two = [side(b, c)];
   const rounds = goals.map((g, i) => ({
     label: TEXT.labels[i], ask: g.ask, check: (at) => g.fits(say(at[a])), msg: (at) => `אצלכם הזוויות הן ${triple(say(at[a]))}`,
     ...(g.can ? { answer: { [a]: shown[i] } } : { answer: { [a]: i && shown[0] ? shown[0] : start } }), none: { text: NONE, right: !g.can, msg: g.none },
-    solved: (at, none) => (none ? 'אין משולש כזה' : `הזוויות: ${triple(say(at[a]))}`),
+    // honest: a place near the asked angles is right too, and then the line says so
+    solved: (at, none) => { if (none) return 'אין משולש כזה'; const v = say(at[a]); return !g.list || exact(g, v) ? `הזוויות: ${triple(v)}` : `הזוויות כאן הן ${triple(v)}, כל אחת במרחק של עד [[2°]] מהמטרה`; },
     hint: g.list ? 'גררו ולחצו על "בדיקה". מותרת סטייה של [[2°]] בכל זווית' : 'גררו את הנקודה, ואחר כך לחצו על "בדיקה"',
   }));
   const no = goals.filter((g) => !g.can);

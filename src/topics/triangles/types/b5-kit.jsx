@@ -41,10 +41,10 @@ export function Scene({ s }) {
     </>
   );
 }
-/** at = [numbers] of now, draw(numbers) → scene */
+/** at = [numbers] of now, draw(numbers) → scene. data-mp-keep: the page's runtime must not slide the picture to the middle (mp-runtime centerShapes) */
 export function LivePic({ at, draw, label }) {
   const s = draw(useGlide(at));
-  return <div className="gk-stage tb5-stage"><svg className="gk-fig" viewBox={`0 0 ${W} ${s.h}`} width={W} height={s.h} role="img" aria-label={label} direction="ltr"><Scene s={s} /></svg></div>;
+  return <div className="gk-stage tb5-stage" data-mp-keep=""><svg className="gk-fig" viewBox={`0 0 ${W} ${s.h}`} width={W} height={s.h} role="img" aria-label={label} direction="ltr"><Scene s={s} /></svg></div>;
 }
 /** what the dashed shape is; its line is kept from the start, so nothing moves when it comes */
 export const WasKey = ({ text }) => <p className="tb5-key">{text && <><i aria-hidden="true" /><span><Glued text={text} /></span></>}</p>;
