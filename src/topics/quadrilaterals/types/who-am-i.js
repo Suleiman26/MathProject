@@ -101,7 +101,7 @@ export function why(c, said) {
     default: return 'לא מסומנות כאן שתי צלעות סמוכות שוות';                       // tr>ki
   }
 }
-export const spec = (it, k) => ({ cards: k ? it.two : it.one, boxes: BOXES[k], why, hint: k ? undefined : MATCH_NOTE, layout: k ? 'stack' : 'grid' });
+export const spec = (it, k) => ({ cards: k ? it.two : it.one, boxes: BOXES[k], why, hint: MATCH_NOTE, layout: k ? 'stack' : 'grid' });
 /** Sulaiman's three first: four equal sides without a right angle, adjacent equal sides, one pair of arrows */
 export function makeDeck(r = Math.random) {
   const deal = deckOf(r, () => null, make, 'wai'); let first = true;

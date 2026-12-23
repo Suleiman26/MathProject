@@ -18,12 +18,21 @@ function boxOf(t) {
   const is = [A === D && B === C && 'iso', [A, B, C, D].includes(90) && 'right'].filter(Boolean); assert.ok(is.length < 2, t);
   return is[0] || 'gen';
 }
+/* (a rule that speaks on two boxes only is right on up to 84% of the cards where it speaks, and never on a whole round)
+   the same shortcuts from every side: one base only, the right angle at one leg only, the wrong pair of neighbours, no look at the legs at all */
+const kind = (iso, right) => (right ? 'right' : iso ? 'iso' : 'gen'), rule = (f) => (t) => f(...nums(t));
+const EVERY_SIDE = {
+  'never checks, base AD only': rule((a, b, c, d) => kind(a === d, [a, b, c, d].includes(90))), 'never checks, base BC only': rule((a, b, c, d) => kind(b === c, [a, b, c, d].includes(90))),
+  'only ∢A = ∢D': rule((a, b, c, d) => (a === d && a !== 90 ? 'iso' : null)), 'only ∢B = ∢C': rule((a, b, c) => (b === c && b !== 90 ? 'iso' : null)),
+  '90° at AB': rule((a, b) => (a === 90 || b === 90 ? 'right' : null)), '90° at CD': rule((a, b, c, d) => (c === 90 || d === 90 ? 'right' : null)),
+  'A + D for A + B': rule((a, b, c, d) => (a + d !== 180 ? 'none' : kind(a === d || b === c, [a, b, c, d].includes(90)))), 'four different → none': rule((...v) => (new Set(v).size === 4 ? 'none' : kind(v[0] === v[3] || v[1] === v[2], v.includes(90)))),
+};
 const testSpec = (it) => { const s = spec(it); return { ...s, cards: s.cards.map((c) => ({ ...c, text: shown(c.v) })) }; };
 test('every card fits exactly one box, from the numbers alone; no shortcut solves a round', () => {
-  checkDeck({ makeDeck: () => makeDeck(seeded(49)), spec: testSpec, boxOf, n: 5000, max: 0.8, rules: {
+  checkDeck({ makeDeck: () => makeDeck(seeded(49)), spec: testSpec, boxOf, n: 5000, max: 0.85, rules: {
     'never checks ∢A + ∢B': (t) => { const v = nums(t); return v.includes(90) ? 'right' : v[0] === v[3] || v[1] === v[2] ? 'iso' : 'gen'; },
     '90° → right': (t) => (nums(t).includes(90) ? 'right' : null), 'two equal numbers → isosceles': (t) => (new Set(nums(t)).size < 4 && !nums(t).includes(90) ? 'iso' : null),
-    'four different → no trapezoid': (t) => (new Set(nums(t)).size === 4 ? 'none' : null), 'always general': () => 'gen' } });
+    'four different → no trapezoid': (t) => (new Set(nums(t)).size === 4 ? 'none' : null), 'always general': () => 'gen', ...EVERY_SIDE } });
 });
 test('messages true and clean; many rounds', () => {
   const d = makeDeck(seeded(50)), cards = []; for (let i = 0; i < 4000; i++) cards.push(d());

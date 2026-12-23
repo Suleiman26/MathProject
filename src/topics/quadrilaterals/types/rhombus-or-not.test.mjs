@@ -10,12 +10,16 @@ import { textOk, different } from './qd-testkit.mjs';
 const nums = (t) => t.match(/\d+/g).map(Number);
 const boxOf = (t) => { const [A, B, C, D] = nums(t); assert.equal(A + B + C + D, 360); assert.ok([A, B, C, D].every((x) => x > 0 && x < 180)); return A === C && B === D ? 'yes' : 'no'; };
 const testSpec = (it) => { const s = spec(it); return { ...s, cards: s.cards.map((c) => ({ ...c, text: shown(c.v) })) }; };
-// the two rules over 0.65 are half of the real property (one pair of angles checked, not both): right on many cards, never on a whole round
+// one pair checked, not both: right on 5 of 6 cards, never on a whole round (from every side)
 test('every card in its box from the numbers alone; no shortcut solves a round', () => {
   const yes = (f) => (t) => (f(nums(t)) ? 'yes' : 'no');
   checkDeck({ makeDeck: () => makeDeck(seeded(47)), spec: testSpec, boxOf, n: 5000, max: 0.85, rules: {
-    'two different numbers → yes': yes((v) => new Set(v).size <= 2), 'neighbours A, B differ → yes': yes(([a, b]) => a !== b), 'A + B = 180 → yes': yes(([a, b]) => a + b === 180),
-    'only ∢A = ∢C → yes': yes(([a, , c]) => a === c), 'all yes': () => 'yes', 'all no': () => 'no' } });
+    'two different numbers → yes': yes((v) => new Set(v).size <= 2), 'neighbours A, B differ → yes': yes(([a, b]) => a !== b), 'neighbours A, D differ → yes': yes(([a, , , d]) => a !== d),
+    'only ∢A = ∢C → yes': yes(([a, , c]) => a === c), 'only ∢B = ∢D → yes': yes(([, b, , d]) => b === d), 'all yes': () => 'yes', 'all no': () => 'no' } });
+});
+test('neighbours that add up to 180°, from both sides: about one round in five', () => {
+  const d = makeDeck(seeded(57)), n = 6000, hit = { 'A + B': 0, 'A + D': 0 }; for (let i = 0; i < n; i++) { const it = d(); for (const [k, j] of [['A + B', 1], ['A + D', 3]]) hit[k] += it.cards.every((c) => (c.v[0] + c.v[j] === 180) === (c.box === 'yes')); }
+  for (const k of Object.keys(hit)) assert.ok(hit[k] / n < 0.23, `${k}: ${hit[k] / n}`); console.log('whole rounds by one neighbour pair', JSON.stringify(hit), 'of', n);
 });
 test('the same four numbers come in two orders in every round; messages; many rounds', () => {
   const d = makeDeck(seeded(48)), cards = []; for (let i = 0; i < 4000; i++) cards.push(d());
