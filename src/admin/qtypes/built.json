@@ -6121,6 +6121,74 @@
       ],
       "level": "medium",
       "ref": "src/topics/triangles/types/Joined.jsx, joined.js; src/components/geo/steps.jsx"
+    },
+    {
+      "id": "qd-3-1-f",
+      "date": "2026-12-23",
+      "tab": "3. מעוין › תרגול נוסף › למה נגדיות שוות?",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-1-f",
+      "type": "למה נגדיות שוות?",
+      "desc": "ממשיכים שתי צלעות של מעוין ולוחצים על הזווית המתאימה ועל הזווית המתחלפת: כך רואים למה זוויות נגדיות שוות.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WhyOpposite.jsx, why-opposite.js"
+    },
+    {
+      "id": "qd-3-2-f",
+      "date": "2026-12-23",
+      "tab": "3. מעוין › תרגול נוסף › מה צריך בשביל זה?",
+      "href": "/topics/quadrilaterals?ch=3.%20%D7%9E%D7%A2%D7%95%D7%99%D7%9F&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-3-2-f",
+      "type": "מה צריך בשביל זה?",
+      "desc": "מעוין עם צלע, שני אלכסונים וגובה. לוחצים רק על המספרים שצריך להיקף, לשטח ולשטח בדרך אחרת.",
+      "answer": [
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/NeededNumbers.jsx, needed-numbers.js"
+    },
+    {
+      "id": "qd-4-1-e",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › ריצוף של מקביליות",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-1-e",
+      "type": "ריצוף של מקביליות",
+      "desc": "ריצוף של תשע מקביליות זהות וזווית אחת כתובה. מוצאים את הזווית השנייה ולוחצים על הזוויות המתאימות סביב נקודת מפגש.",
+      "answer": [
+        "type-number",
+        "tap-figure"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/TilingPoint.jsx, tiling-point.js"
+    },
+    {
+      "id": "qd-4-2-f",
+      "date": "2026-12-23",
+      "tab": "4. מקבילית › תרגול נוסף › הגובה של איזו צלע?",
+      "href": "/topics/quadrilaterals?ch=4.%20%D7%9E%D7%A7%D7%91%D7%99%D7%9C%D7%99%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-4-2-f",
+      "type": "הגובה של איזו צלע?",
+      "desc": "במקבילית שני גבהים ואחד מודגש. לוחצים על הצלע שהוא שייך לה, ואז מחשבים את השטח.",
+      "answer": [
+        "tap-figure",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/WhoseHeight.jsx, whose-height.js"
+    },
+    {
+      "id": "qd-5-2-f",
+      "date": "2026-12-23",
+      "tab": "5. טרפז › תרגול נוסף › מגרש ליד הכביש",
+      "href": "/topics/quadrilaterals?ch=5.%20%D7%98%D7%A8%D7%A4%D7%96&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=qd-5-2-f",
+      "type": "מגרש ליד הכביש",
+      "desc": "מגרש בצורת טרפז ישר-זווית. בוחרים מאיפה מורידים גובה, ומחשבים את שטח המלבן, המשולש והמגרש.",
+      "answer": [
+        "tap-figure",
+        "type-number"
+      ],
+      "level": "medium",
+      "ref": "src/topics/quadrilaterals/types/PlotByRoad.jsx, plot-by-road.js"
     }
   ]
 }
