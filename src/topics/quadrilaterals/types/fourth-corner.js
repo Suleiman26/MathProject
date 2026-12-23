@@ -62,11 +62,11 @@ export function card(key, kind, A, B, C, turn = false) {
   it.solved2 = `[[∢D ≈ ${b}°]] כי היא נגדית ל-[[∢B]], והזווית הסמוכה היא [[∢A ≈ ${180 - b}°]]`;
   return it;
 }
-/** a parallelogram that is easy to read, with every letter in a clear place */
+/** a parallelogram that is easy to read, with every letter in a clear place; no exact 45° / 135°, because the text says "≈" */
 export function okCard(it) {
   const { A, B, C, D } = it, ab = sq(A, B), bc = sq(B, C), t = Math.sqrt(ab / bc), g = angleAt(B, A, C);
   if (![A, B, C, D].every((p) => within(p, 1)) || Math.min(ab, bc) < 4 || Math.abs(cross(vec(B, A), vec(B, C))) < 6) return false;
-  if (g < 32 || g > 148 || !clear90(g) || (ab !== bc && Math.abs(t - 1) < 0.06)) return false;
+  if (g < 32 || g > 148 || !clear90(g) || Math.abs(g - 45) < 1e-6 || Math.abs(g - 135) < 1e-6 || (ab !== bc && Math.abs(t - 1) < 0.06)) return false;
   return fits(given(it)) && [0, 1, 2].every((k) => fits([...given(it), ...drawn(it, k)], [D])) && fits([...given(it), ...own(it, D)], [D]);
 }
 export const HIS = [[1, 3], [4, 1], [8, 4]];                       // from B to C: 4 to the right and 3 up

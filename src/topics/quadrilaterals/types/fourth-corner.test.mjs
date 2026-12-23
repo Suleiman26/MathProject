@@ -37,7 +37,7 @@ test('step 2: the angles follow from the drawing; every wrong number gets a true
   let n = 0;
   for (const it of some) {
     const b = Math.round(deg(it.B, it.A, it.C)), d = Math.round(deg(it.D, it.A, it.C)), a = Math.round(deg(it.A, it.B, it.D));
-    assert.ok(b === d && a === 180 - b); assert.ok(it.ask2.includes(`[[∢B ≈ ${b}°]]`)); assert.ok(Math.abs(b - 90) >= 7);
+    assert.ok(b === d && a === 180 - b); assert.ok(it.ask2.includes(`[[∢B ≈ ${b}°]]`)); assert.ok(Math.abs(b - 90) >= 7); assert.ok(Math.abs(deg(it.B, it.A, it.C) - b) > 1e-6, 'an exact angle with ≈');
     lint(it.ask2); lint(it.solved2);
     n += boxes(it.check2, [d, a], [a, d, 0, 90, 180, 200, b + 1, 360 - b], (i, v, t) => (/נגדיות, לא סמוכות/.test(t) ? i === 0 && v === a : /סמוכות, לא נגדיות/.test(t) ? i === 1 && v === b : /גדולה מ/.test(t) ? v <= 0 || v >= 180 : i === 0 ? /מול \[\[∢B/.test(t) : /סמוכות במקבילית/.test(t)));
   }

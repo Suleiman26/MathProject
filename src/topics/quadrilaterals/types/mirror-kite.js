@@ -16,12 +16,12 @@ const side = (it, p) => Math.sign(cross(vec(it.T, it.B), vec(it.T, p)));
 export const far = (it, p) => Math.abs(cross(vec(it.T, it.B), vec(it.T, p))) / Math.sqrt(sq(it.T, it.B));
 
 export function check(it, L) {
-  const tb = N('TB'), l = N('L'), r = N('R'), bad = { p: L, i: 0 };
+  const d = far(it, L), tb = N('TB'), l = N('L'), r = N('R'), bad = { p: L, i: 0 };
   if (isMirror(it, L)) return { ok: true };
   if (onLine(L, it.T, it.B)) return { empty: true, note: `${l} נמצאת על הישר ${tb}, ואז אין מרובע. הזיזו אותה` };
   if (side(it, L) === side(it, it.R)) return { msg: `${l} ו-${r} נמצאות באותו צד של הישר ${tb}`, bad };
   if (dot(vec(it.R, L), vec(it.T, it.B)) !== 0) return { msg: `${it.stand ? `${l} לא באותו גובה כמו ${r}` : `${l} לא בדיוק מול ${r}`}: הקטע ${N('RL')} לא חותך את ${tb} בזווית ישרה`, bad };
-  return { msg: `${r} ו-${l} לא רחוקות מהישר ${tb} באותה מידה: מ-${r} אל הישר ${N(far(it, it.R))}, ומ-${l} אל הישר ${N(far(it, L))}`, bad };
+  return { msg: `${l} מול ${r}, אבל לא באותו מרחק מהישר ${tb}: מ-${l} אל הישר ${d === 1 ? 'משבצת אחת' : `${N(d)} משבצות`}. ספרו גם מ-${r}`, bad };
 }
 export const given = (it) => [dash('axis', across(it.T, it.B)), poly('half', [it.T, it.R, it.B], false), point(it.T, 'T'), point(it.R, 'R'), point(it.B, 'B')];
 export const own = (it, L) => (L ? [...(onLine(L, it.T, it.B) ? [] : [poly('own2', [it.T, L, it.B], false)]), point(L, 'L')] : []);
@@ -41,7 +41,7 @@ export function angles(it) {
     answers: [r, b], names: ['זווית [[L]]', 'זווית [[B]]'],
     msg: (i, v) => {
       if (noAngle(v)) return 'בדלתון הזה כל זווית גדולה מ-[[0°]] וקטנה מ-[[180°]]';
-      if (i === 0) return v === t ? 'זו הזווית [[∢T]], וצריך את השיקוף של [[∢L]]' : v === b ? 'זו הזווית [[∢B]], וצריך את השיקוף של [[∢L]]' : '[[∢L]] היא השיקוף של [[∢R]] בישר [[TB]]';
+      if (i === 0) return v === t ? 'זו הזווית [[∢T]], אבל [[∢L]] היא השיקוף של [[∢R]] בישר [[TB]]' : v === b ? 'זו הזווית [[∢B]], אבל [[∢L]] היא השיקוף של [[∢R]] בישר [[TB]]' : '[[∢L]] היא השיקוף של [[∢R]] בישר [[TB]]';
       if (v === t) return '[[∢B]] לא שווה ל-[[∢T]]: רק זוויות הצד שוות';
       if (v === 360 - r - t) return 'החסרתם מ-[[360°]] רק את [[∢R]] ואת [[∢T]], ובמרובע יש עוד זווית';
       if ((v === 180 - t || v === 180 - r) && [r + r, r + t, r + b, t + b].every((x) => x !== 180)) return 'שתי זוויות של הדלתון הזה לא משלימות זו את זו ל-[[180°]]';

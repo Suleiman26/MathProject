@@ -59,6 +59,17 @@ test('step 2: other diagonals; the product of the diagonals of the kite that was
   }
   console.log(`${again} same kites again, ${other} pairs of kites, ${typed} wrong numbers`);
 });
+test('every "another kite" area has two kites with whole diagonals of different lengths; the shown ones have whole diagonals', () => {
+  const by = {}, whole = (v) => near(v, Math.round(v));      // every axis on the paper and every point beside it, with its mirror image
+  for (const T of SPOTS) for (const B of SPOTS) { const d = [B[0] - T[0], B[1] - T[1]], q = d[0] ** 2 + d[1] ** 2; if (!q || !whole(Math.sqrt(q))) continue;
+    for (const X of SPOTS) { const k = Math.abs(d[0] * (X[1] - T[1]) - d[1] * (X[0] - T[0])), t = (X[0] - T[0]) * d[0] + (X[1] - T[1]) * d[1]; if (!k || t === 0 || 2 * t === q || t === q) continue;
+      const Y = [0, 1].map((i) => 2 * (T[i] + (t / q) * d[i]) - X[i]); if (!Y.every(whole) || Y[0] < -1e-9 || Y[0] > 10 + 1e-9 || Y[1] < -1e-9 || Y[1] > 8 + 1e-9 || !whole(2 * k / Math.sqrt(q))) continue;
+      (by[k] ??= new Set()).add([Math.round(Math.sqrt(q)), Math.round(2 * k / Math.sqrt(q))].sort((a, b) => a - b).join('x')); } }
+  for (const s of MORE) assert.ok(by[s] && by[s].size >= 2, `area ${s}: ${[...(by[s] || [])]}`);
+  for (const c of cards) for (const v of [c.show1, c.show2].filter(Boolean)) assert.ok(read(v).find((x) => x.kite && !x.rhomb).d.every(whole), `${c.sig}: ${JSON.stringify(v)}`);
+  for (const c of cards.filter((x) => x.show2)) assert.notEqual(String(read(c.show1).find((x) => x.kite).d), String(read(c.show2).find((x) => x.kite).d));
+  console.log([...MORE, 16, 24].map((s) => `${s}: ${[...by[s]].join(' ')}`).join(' | '));
+});
 test('the shown answers, pictures and texts', () => {
   for (const it of cards.slice(0, 600)) {
     const p = step1(it); texts3(p); assert.ok(p.check(p.answer).ok); look(p.after(p.answer), p.answer, it.sig); lint(it.ask1); lint(it.ask2);

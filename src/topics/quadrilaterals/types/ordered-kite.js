@@ -43,16 +43,18 @@ export const drawn = (tone) => (pts) => { const q = pts.filter(Boolean).length =
 /* ── kites to show: the diagonals along the rows (`lie`: the axis lies), or both along the slants of the paper ── */
 const mid = (pts) => { const at = [0, 1].map((i) => { const l = pts.map((p) => p[i]), lo = Math.min(...l), hi = Math.max(...l); return Math.floor(((i ? 8 : 10) - (hi - lo)) / 2) - lo; }); return pts.map((p) => [p[0] + at[0], p[1] + at[1]]); };
 const R = (n) => Array.from({ length: n }, (_, i) => i + 1);
+const longer = (q) => Math.sqrt(Math.max(...sidesOf(q)) / Math.min(...sidesOf(q)));
 export const KITES = R(7).flatMap((u) => R(7).flatMap((d) => R(4).flatMap((h) => {
   if (u >= d) return [];
   const a = [[0, 0], [h, -u], [0, -u - d], [-h, -u]], turn = a.map(([x, y]) => [-y, x]), tilt = [[0, 0], [u + h, u - h], [u + d, u + d], [u - h, u + h]];
   return [a, turn, tilt].map(mid);
-}))).filter((q) => q.every((p) => within(p, 1)) && Math.sqrt(Math.max(...sidesOf(q)) / Math.min(...sidesOf(q))) >= 1.2 && diags(q)[0] >= 4);
+}))).filter((q) => q.every((p) => within(p)) && longer(q) >= 1.08 && diags(q)[0] >= 4);
 const byArea = (s) => KITES.filter((q) => area2(q) / 2 === s);
-/** areas with two different pairs of diagonals to show, and areas for the product */
-export const MORE = [6, 8, 10, 12, 16, 20, 24], TIMES = [5, 7, 10, 14, 15, 18, 20, 21];
-/** a kite to show, along the rows where there is one (the plainest) */
-const show = (r, s, not) => { const l = byArea(s).filter((q) => !not || String(diags(q)) !== String(diags(not))), flat = l.filter((q) => q[0][0] === q[2][0] || q[0][1] === q[2][1]); return pick(r, flat.length ? flat : l); };
+/** areas with two kites on this paper whose diagonals are whole numbers of different lengths (16 and 24 have only one, the others lie on the slants), and
+    areas for the product */
+export const MORE = [6, 8, 10, 12, 20], TIMES = [5, 7, 10, 14, 15, 16, 18, 20, 21, 24];
+/** a kite to show: along the rows where there is one, and there with clearly different sides where there is one */
+const show = (r, s, not) => { const l = byArea(s).filter((q) => !not || String(diags(q)) !== String(diags(not))), flat = l.filter((q) => q[0][0] === q[2][0] || q[0][1] === q[2][1]); const clear = flat.filter((q) => longer(q) >= 1.2); return pick(r, clear.length ? clear : flat.length ? flat : l); };
 
 export function step1(it) {
   return {

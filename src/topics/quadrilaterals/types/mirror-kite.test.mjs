@@ -20,7 +20,7 @@ test('every card, every crossing: only the mirror image passes, every message is
       const one = sgn(T, B, L) === sgn(T, B, R), flat = T[0] === B[0] ? L[1] === R[1] : L[0] === R[0];
       if (/באותו צד/.test(t)) { n.side++; assert.ok(one); }
       else if (/בזווית ישרה/.test(t)) { n.level++; assert.ok(!one && !flat); assert.equal(/באותו גובה/.test(t), T[0] === B[0]); }
-      else { n.far++; assert.ok(!one && flat); const v = inside(t).filter((x) => /^\d+$/.test(x)).map(Number); assert.deepEqual(v, [far(T, B, R), far(T, B, L)]); assert.notEqual(v[0], v[1]); }
+      else { n.far++; assert.ok(!one && flat); const v = /משבצת אחת/.test(t) ? [1] : inside(t).filter((x) => /^\d+$/.test(x)).map(Number); assert.deepEqual(v, [far(T, B, L)]); assert.notEqual(v[0], far(T, B, R)); assert.ok(!inside(t).includes(String(far(T, B, R))), 'the place is given away'); }
     }
     assert.equal(ok, 1);
   }
@@ -34,7 +34,7 @@ test('step 2: the rounded angles are those of the drawing (∢B within one degre
     for (const [k, v, x] of [['R', r, a.R], ['T', t, a.T]]) { assert.ok(it.ask2.includes(`[[∢${k} ${near(v, x) ? '=' : '≈'} ${v}°]]`), it.ask2); assert.ok(near(x, 90) || Math.abs(x - 90) >= 7); }
     lint(it.ask2); lint(it.solved2); assert.equal(it.line, `${t} + ${r} + ${b} + ${r} = 360`);
     const pairs = [2 * r, r + t, r + b, t + b];
-    n += boxes(it.check2, [r, b], [t, r, b, 360 - r - t, 180 - t, 180 - r, 0, 180, 270, 10, b + 1], (i, v, m) => (/גדולה מ/.test(m) ? v <= 0 || v >= 180 : /זו הזווית \[\[∢T/.test(m) ? v === t : /זו הזווית \[\[∢B/.test(m) ? v === b : /השיקוף של \[\[∢R/.test(m) ? i === 0
+    n += boxes(it.check2, [r, b], [t, r, b, 360 - r - t, 180 - t, 180 - r, 0, 180, 270, 10, b + 1], (i, v, m) => (/גדולה מ/.test(m) ? v <= 0 || v >= 180 : /זו הזווית \[\[∢T/.test(m) ? v === t : /זו הזווית \[\[∢B/.test(m) ? v === b : /^\[\[∢L\]\] היא השיקוף של \[\[∢R/.test(m) ? i === 0
       : /לא שווה ל-\[\[∢T/.test(m) ? i === 1 && v === t && b !== t : /החסרתם/.test(m) ? v === 360 - r - t : /לא משלימות/.test(m) ? !pairs.includes(180) : i === 1 && /סכום ארבע/.test(m)));
   }
   console.log(`${n} wrong numbers`);
