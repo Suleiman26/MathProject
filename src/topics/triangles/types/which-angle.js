@@ -47,7 +47,7 @@ export function makeCard(r, split, key) {
   const known = shuffle(r, ['apex', 'base']).map((b) => ({ id: b, title: `הזוויות: [[${list(anglesOf(v, b))}]]` }));
   return {
     key, v, cards, boxes: [...known, { id: 'unk', title: 'אי אפשר לדעת' }],
-    ask: `במשולש שווה שוקיים יש זווית של [[${v}°]], וכל כרטיס אומר איפה היא. מהן שלוש הזוויות של המשולש?`,
+    ask: `במשולש שווה שוקיים יש זווית של [[${v}°]], וכל כרטיס אומר איפה היא. מהן שלוש הזוויות?`,
     sig: `${v}|${known[0].id}|${cards.map((c) => c.say).sort().join('|')}`,
   };
 }

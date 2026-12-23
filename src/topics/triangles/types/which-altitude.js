@@ -5,6 +5,7 @@ import { bag, deckOf, pick, ri, shuffle } from '../../equations-advanced/more-ki
 import { checkBoxes } from '../../statistics/num-check.js';
 import { layout, snugH } from '../../../components/geo/geo-core.js';
 import { miniLayout } from '../../../components/geo/mini-core.js';
+import { distPointSeg } from '../../new/chapters/geometry/geo.js';
 import { looksHonest } from './iso.js';
 import { triFig, turnsOf } from './a2-kit.js';
 import { side, sideId } from './right.js';
@@ -12,7 +13,7 @@ import { side, sideId } from './right.js';
 const CM = 'ס"מ';
 export const TEXT = {
   title: 'איזה גובה חוצה?', label1: '1. הגבהים שחוצים צלע', label2: '2. אורך בבסיס',
-  ask: 'בכל ציור יש משולש שווה שוקיים וגובה. סמנו את כל המשולשים שבהם הגובה חוצה בוודאות את הצלע שהוא יורד אליה',
+  ask: 'בכל משולש שווה שוקיים מצויר גובה. באילו משולשים הגובה חוצה בוודאות את הצלע שהוא יורד אליה? סמנו את כולם',
   why: 'במשולשים שסומנו הגובה יורד לבסיס, ולכן הוא גם תיכון',
   lesson: 'במשולש שווה שוקיים הגובה לבסיס חוצה את הבסיס. לפני שמחלקים בשתיים בודקים לאיזו צלע הגובה יורד',
   legs: 'באחד המשולשים שסימנתם הגובה יורד לשוק, לא לבסיס',
@@ -33,15 +34,16 @@ export function figure({ l, b, to, turn, bisected = false, more = [] }) {
   return {
     ...f, points: { ...P, [F]: [P[p][0] + (P[q][0] - P[p][0]) * t, P[p][1] + (P[q][1] - P[p][1]) * t] },
     segs: [{ a: from, b: F, kind: 'helper' }], sides: [...f.sides, ...(bisected && mid ? [{ a: B, b: F, ticks: 2 }, { a: F, b: C, ticks: 2 }] : []), ...more],
-    angles: [{ v: F, a: from, b: q, right: true }],
+    angles: [{ v: F, a: from, b: !mid && k < 0.5 ? p : q, right: true }],   // the square on the side of the foot without the equal mark
   };
 }
 const L4 = ['A', 'B', 'C', '_M'], angs = (l, b) => ({ [l[0]]: 180 - 2 * b, [l[1]]: b, [l[2]]: b });
 export const turns = (b) => turnsOf(L4.slice(0, 3), angs(L4, b), 'BC');
-/** on the small drawing no equal mark of a leg stands on the foot or on the right-angle square */
+/** on the small drawing the equal mark of a leg is far from the altitude, its foot and its square, and the marks of the two halves (after the check) do not touch it */
 export function small(p) {
   const L = miniLayout(figure({ ...p, l: L4, bisected: true })), F = L.pts._M;
-  return L.marks.ticks.every((t) => Math.hypot((t.x1 + t.x2) / 2 - F[0], (t.y1 + t.y2) / 2 - F[1]) >= 15);
+  const alt = L.lines.find((g) => g.kind === 'helper');
+  return L.marks.ticks.every((t) => (t.id.includes('_M') || distPointSeg([(t.x1 + t.x2) / 2, (t.y1 + t.y2) / 2], alt.a, alt.b) >= 9) && Math.hypot((t.x1 + t.x2) / 2 - F[0], (t.y1 + t.y2) / 2 - F[1]) >= (t.id.includes('_M') ? 11 : 14));
 }
 /** every small triangle: { b, to, turn }; `both`: a triangle and turn that can carry either altitude */
 export const SHAPES = BASES.flatMap((b) => turns(b).map((turn) => ({ b, turn }))).filter((s) => ['base', 'leg'].every((to) => small({ ...s, to })));
@@ -74,8 +76,8 @@ export function makeCard(r, kind, key) {
     key, kind, list, right, big, l, h, given, fig, ans, partId: sideId(B, F),
     msg: (picked) => { const k = picked.filter((x) => !right.includes(x)).length; return k > 1 ? TEXT.legsMany : k ? TEXT.legs : TEXT.miss; },
     text: `אחד המשולשים מהציור הקודם: [[${side(A, F)}]] הוא הגובה לבסיס [[${base}]], ונתון [[${given === 'half' ? half : base} = ${given === 'half' ? h : w}]] (בס"מ). מה האורך של [[${given === 'half' ? base : half}]]?`,
-    rows: [{ name: 'האורך', unit: CM }], check: (vals) => checkBoxes([ans], vals, (i, v) => m(v), ['אורך']),
-    solved: given === 'half' ? `[[${base} = 2 * ${h} = ${w}]] ${CM}` : `[[${half} = {${w}|2} = ${h}]] ${CM}`,
+    rows: [{ name: `אורך ${given === 'half' ? base : half}`, unit: CM }], check: (vals) => checkBoxes([ans], vals, (i, v) => m(v), ['אורך']),
+    solved: given === 'half' ? `[[${base} = 2 * ${h} = ${w}]] ${CM}` : `[[${half} = ${w} : 2 = ${h}]] ${CM}`,
     figLabel: `משולש שווה שוקיים ${A}${b1}${c1} והגובה ${A}${F} לבסיס ${b1}${c1}`,
     sig: `${kind}|${h}|${list.map((x) => `${x.b}${x.to[0]}${Math.round(x.turn)}`).join()}`,
   };

@@ -50,4 +50,4 @@ test('the drawings are exact, readable and look like what they are', () => {
   }
   console.log(`different triangles ${all.size}`);
 });
-test('texts', () => { for (const t of [TEXT.ask, TEXT.lesson, TEXT.near, TEXT.dup]) lint(t); });
+test('texts', () => { for (const t of [TEXT.ask, TEXT.lesson, TEXT.near, TEXT.dup, TEXT.shown]) lint(t); });

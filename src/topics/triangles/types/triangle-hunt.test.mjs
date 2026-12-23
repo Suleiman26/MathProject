@@ -7,7 +7,7 @@ import { tapMeaning } from '../../../components/geo/interact-core.js';
 import { tapOk } from '../../../components/geo/geotap-testkit.mjs';
 import { tapCheck } from '../../../components/geo/geotap-core.js';
 import { sample, share, about, distinct, lint, angle, deckRules } from './tri-testkit.mjs';
-import { makeDeck, TEXT, ANGLE, SIDES, whyNot } from './triangle-hunt.js';
+import { makeDeck, PAD, TEXT, ANGLE, SIDES, whyNot } from './triangle-hunt.js';
 
 const N = 3000, cards = sample(makeDeck, seeded(61), N);
 const xy = (f, n) => f.points[n], d = (f, a, b) => Math.hypot(xy(f, a)[0] - xy(f, b)[0], xy(f, a)[1] - xy(f, b)[1]);
@@ -53,9 +53,9 @@ test('three rounds: the right set is every triangle that is read so, or "there i
 test('the drawing: honest in every triangle, marks apart, a finger in the middle of a triangle means it', () => {
   let low = 1e9; const seen = new Set();
   for (const c of cards) {
-    const f = c.fig; assert.deepEqual(tapOk({ fig: f, h: 'snug', targets: c.targets, rounds: c.rounds }), []);
+    const f = c.fig; assert.deepEqual(tapOk({ fig: f, h: 'snug', pad: PAD, targets: c.targets, rounds: c.rounds }), []);
     if (seen.has(c.sig)) continue; seen.add(c.sig);
-    const H = snugH(f), L = layout(f, { H }); assert.deepEqual(L.errors, []); assert.ok(H <= 200);
+    const H = snugH(f, undefined, { pad: PAD }), L = layout(f, { H, pad: PAD }); assert.deepEqual(L.errors, []); assert.ok(H <= 200);
     for (const g of f.regions) {
       const right = f.angles.filter((a) => g.pts.includes(a.v) && g.pts.includes(a.a) && g.pts.includes(a.b)), nm = Object.fromEntries(g.pts.map((x, i) => [x, 'ABC'[i]])), n = (x) => nm[x];
       const one = { points: Object.fromEntries(g.pts.map((x) => [n(x), f.points[x]])), polys: [{ id: 'x', pts: ['A', 'B', 'C'] }], segs: [], sides: f.sides.filter((s) => g.pts.includes(s.a) && g.pts.includes(s.b)).map((s) => ({ ...s, a: n(s.a), b: n(s.b) })), angles: right.map((a) => ({ ...a, v: n(a.v), a: n(a.a), b: n(a.b) })) };

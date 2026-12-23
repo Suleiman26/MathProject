@@ -15,6 +15,7 @@ export const TEXT = {
 export const ANGLE = { right: 'ישר זווית', wide: 'קהה זווית', sharp: 'חד זווית' };
 export const SIDES = { iso: 'שווה שוקיים', diff: 'שונה צלעות' };
 export const nameOf = (k) => { const [a, s] = k.split('-'); return `${ANGLE[a]} ו${SIDES[s]}`; };
+export const PAD = 18;   // nothing stands outside the strip but a tick
 const KINDS = Object.keys(ANGLE).flatMap((a) => Object.keys(SIDES).map((s) => `${a}-${s}`));
 
 const d = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), gap = (x, y) => Math.abs(x - y) / Math.max(x, y);
@@ -47,7 +48,7 @@ export function strip(r) {
     tris.push(t); kinds.push(k); last[w] = x;
   }
   const all = tris.flat().map((p) => p[0]), W = Math.max(...all) - Math.min(...all);
-  return W <= 3.1 ? { tris, kinds, W } : null;
+  return W <= 2.8 ? { tris, kinds, W } : null;
 }
 export const nearMiss = (kinds, k) => { const [a, s] = k.split('-'); return !kinds.includes(k) && kinds.some((x) => x.startsWith(a)) && kinds.some((x) => x.endsWith(s)); };
 /** the three questions of a strip. must = the kind this card is about: `gone` = it is not in the strip (its angles are there, its sides are there, not
@@ -102,7 +103,7 @@ export function makeCard(r, kind, key) {
         return {
           label: TEXT.labels[i], ask: `לחצו על משולש ${nameOf(k)}`, none: TEXT.none, right: right.length ? right : ['none'],
           msg: ([id]) => (id === 'none' ? TEXT.exists : whyNot(kinds[Number(id.slice(1)) - 1], k)),
-          solved: right.length ? `מצאתם משולש ${nameOf(k)}` : `אין בציור משולש ${nameOf(k)}`,
+          solved: right.length ? `משולש ${nameOf(k)}` : `אין בציור משולש ${nameOf(k)}`,
         };
       }),
     };

@@ -25,7 +25,7 @@ function Triples({ it, onEnd }) {
           </li>
         ))}
       </ol>
-      <TileStep it={it} rules={game.current.rules} text={step} onEnd={end} />
+      <TileStep it={it} rules={game.current.rules} text={step} foot={mine < NEED ? [TEXT.shown] : null} onEnd={end} />
     </>
   );
 }
