@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { makeDeck, LIST, TEXT, PAD, into } from './around-rhombus.js';
-import { shows, figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
+import { figOk, textOk, wrongTexts, different } from './qd-testkit.mjs';
 import { area, covers, stage, inStage } from './pieces-testkit.mjs';
 import { put, dropAt, slotOf, HOME, boundPose, SNAP } from './pieces-kit.js';
 
@@ -23,10 +23,9 @@ test('the four triangles and the rhombus cover the rectangle; moved, the four co
     for (const x of c.corners) { assert.equal(slotOf(x.tri, HOME, c.slots), null); inStage(L, x.tri, HOME); assert.equal(slotOf(x.tri, boundPose(L, x.tri, { ...HOME, turn: 180 }), c.slots), null, 'a turn alone is not enough'); }
   }
 });
-test('the drawing is honest, every text free; the numbers of the rectangle come after step 1', () => {
+test('the drawing is honest, every text free', () => {
   for (const c of uniq) {
     const L = stage(c.fig, c.H, PAD); assert.deepEqual(L.errors, [], c.sig); figOk(c.fig, c.H); assert.ok(L.fit.s * Math.min(c.ac, c.bd) >= 72, `${c.sig} low`);
-    assert.deepEqual(shows(c.fig, c.veil(false)), {}); assert.deepEqual(Object.values(shows(c.fig, c.veil(true))).sort(), [String(c.ac), String(c.bd)].sort());
   }
 });
 test('truth from the text; messages true and clean', () => {

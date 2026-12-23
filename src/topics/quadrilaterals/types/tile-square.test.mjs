@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { checkSlide } from '../../../components/slide/slide-testkit.mjs';
-import { makeDeck, OTHERS, SQUARES, TEXT, W, H1, H2, PAD, TILE, pic1, pic2 } from './tile-square.js';
+import { makeDeck, OTHERS, SQUARES, TEXT, W, H1, PAD, pic1, pic2, size2 } from './tile-square.js';
 import { textOk, wrongTexts, different } from './qd-testkit.mjs';
 
 const cards = []; { const d = makeDeck(seeded(44)); for (let i = 0; i < 6000; i++) cards.push(d()); }
@@ -24,7 +24,7 @@ test('the tiles: as many as the text says, all on whole places, none twice, insi
       for (const [x, y] of p.at) assert.ok(x >= PAD - 1e-6 && x + p.u <= W - PAD + 1e-6 && y >= 0 && y + p.u <= H1 - PAD + 1e-6);
     }
     for (const over of [false, true]) {
-      const t = pic2(c, over); assert.equal(t.length, c.n2); assert.equal(seen(t.map((x) => x.at)), c.n2); for (const { at: [x, y] } of t) assert.ok(x >= 4 && x + TILE <= W - 4 && y >= 0 && y + TILE <= H2, `${c.n2}: ${x},${y}`);
+      const t = pic2(c, over), { u: TILE, H: H2 } = size2(c); assert.ok(TILE >= 18); assert.equal(t.length, c.n2); assert.equal(seen(t.map((x) => x.at)), c.n2); for (const { at: [x, y] } of t) assert.ok(x >= 4 && x + TILE <= W - 4 && y >= 0 && y + TILE <= H2, `${c.n2}: ${x},${y}`);
       if (!over) continue;
       const sq = t.filter((x) => !x.out).map((x) => x.at), xs = sq.map((p) => p[0]), ys = sq.map((p) => p[1]);
       assert.equal(sq.length, c.m ** 2); assert.equal(t.length - sq.length, c.k); assert.equal(Math.max(...xs) - Math.min(...xs), (c.m - 1) * TILE); assert.equal(Math.max(...ys) - Math.min(...ys), (c.m - 1) * TILE);

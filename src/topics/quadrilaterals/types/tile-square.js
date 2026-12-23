@@ -8,7 +8,7 @@ export const TEXT = {
   title: 'ריבוע מאריחים', label1: '1. ריבוע מלא', label2: '2. הריבוע הגדול ביותר', slider: 'אריחים בכל שורה',
   lesson: 'רק מספר ששווה למספר שלם כפול עצמו מסתדר בריבוע מלא. בכל מספר אחר נשארים אריחים בחוץ',
 };
-export const W = 288, PAD = 10, H1 = 190, H2 = 132, TILE = 15;
+export const W = 288, PAD = 12, H1 = 194;
 export const SQUARES = [4, 5, 6, 7, 8, 9, 10], PLACES = 11;
 /** the numbers of step 2: 10-60, no square, at least 2 left out */
 export const OTHERS = [];
@@ -16,16 +16,20 @@ for (let n = 10; n <= 60; n++) { const m = Math.floor(Math.sqrt(n)); if (n - m *
 
 /** where the tiles stand: n tiles, v in a row, filled from the top right (as one writes) → [[column from the right, row], …] */
 export const rowsOf = (n, v) => Array.from({ length: n }, (_, i) => [i % v, Math.floor(i / v)]);
-/** the picture of step 1: one tile size for every place of the slider, so nothing is rescaled */
+/** the picture of step 1: one tile size for every place of the slider, so nothing is rescaled; in the middle of the frame */
 export function pic1(c, { v, over }) {
-  const u = Math.min((W - 2 * PAD) / (c.lo + PLACES - 1), (H1 - 2 * PAD) / Math.ceil(c.n / c.lo)), wide = v * u;
-  return { u, at: rowsOf(c.n, v).map(([x, y]) => [W / 2 + wide / 2 - (x + 1) * u, PAD + y * u]), ok: over && v * v === c.n };
+  const u = Math.min((W - 2 * PAD) / (c.lo + PLACES - 1), (H1 - 2 * PAD) / Math.ceil(c.n / c.lo)), wide = v * u, y0 = (H1 - Math.ceil(c.n / v) * u) / 2;
+  return { u, at: rowsOf(c.n, v).map(([x, y]) => [W / 2 + wide / 2 - (x + 1) * u, y0 + y * u]), ok: over && v * v === c.n };
 }
-/** the picture of step 2: a heap in rows of ten; after the step the m × m square on the right and the tiles left out beside it */
+/** the picture of step 2: a heap in rows of ten; after the step the m × m square on the right, the tiles left out beside it. One tile size and one height for both */
+export function size2({ n2, m }) { const rows = Math.max(m, Math.ceil(n2 / 10)), u = Math.min(24, Math.floor(128 / rows)); return { u, H: rows * u + 2 * PAD }; }
 export function pic2(c, over) {
-  const { n2, m } = c, left = W / 2 + 5 * TILE + 8, pt = (x, y) => [left - (x + 1) * TILE, PAD + y * TILE];
-  if (!over) return rowsOf(n2, 10).map(([x, y]) => ({ at: pt(x, y), out: false }));
-  return rowsOf(n2, 10).map((_, i) => (i < m * m ? { at: pt(i % m, Math.floor(i / m)), out: false } : { at: pt(m + 1 + Math.floor((i - m * m) / m), (i - m * m) % m), out: true }));
+  const { n2, m, k } = c, { u, H } = size2(c), cols = over ? m + 1 + Math.ceil(k / m) : 10, rows = over ? m : Math.ceil(n2 / 10);
+  const pt = (x, y) => [(W + cols * u) / 2 - (x + 1) * u, (H - rows * u) / 2 + y * u];
+  return Array.from({ length: n2 }, (_, i) => {
+    if (!over) return { at: pt(i % 10, Math.floor(i / 10)), out: false };
+    const j = i - m * m; return j < 0 ? { at: pt(i % m, Math.floor(i / m)), out: false } : { at: pt(m + 1 + Math.floor(j / m), j % m), out: true };
+  });
 }
 const tiles = (k) => (k === 1 ? 'אריח אחד' : `[[${k}]] אריחים`);
 export function makeCard(r, kind, key) {
@@ -40,8 +44,8 @@ export function makeCard(r, kind, key) {
     const rows = Math.floor(n / v), rest = n - rows * v;
     return { msg: rest ? `[[${v}]] בכל שורה: השורה האחרונה לא מלאה, יש בה רק ${tiles(rest)}` : `[[${v}]] בכל שורה נותנים [[${rows}]] שורות. זה מלבן, לא ריבוע` };
   };
-  c.solved1 = `[[${s} · ${s} = ${n}]], ולכן מתקבל ריבוע מלא`;
-  c.ask2 = `עכשיו יש [[${n2}]] אריחים, והם לא מסתדרים בריבוע מלא. בונים מהם את הריבוע הגדול ביותר`;
+  c.solved1 = `[[${s} · ${s} = ${n}]], והריבוע מלא`;
+  c.ask2 = `עכשיו יש [[${n2}]] אריחים. בונים מהם את הריבוע הגדול ביותר שאפשר`;
   c.check2 = checkNums(c, 2, {
     answers: [m, k], names: ['צלע של הריבוע', 'כמות שנשארה'],
     msg: (i, v) => {

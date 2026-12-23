@@ -52,9 +52,9 @@ test('messages true and clean', () => {
     for (const [i, v, t] of wrongTexts(c.check2, [c.small, c.big], [...c.parts, c.small, c.big, c.parts[0] + c.small, c.parts[1] + c.small, 90, 0, 180, 200, 10], [...c.t])) {
       if (/חדה קטנה/.test(t)) assert.ok(v >= 90); if (/קהה גדולה/.test(t)) assert.ok(v <= 90); if (/מחברים אותן/.test(t)) assert.equal(i, 1);
     }
-    textOk(c.done2);
+    textOk(c.done2, c.intro);
   }
-  textOk(TEXT.text, TEXT.ask1, TEXT.solved, TEXT.lesson, TEXT.other, TEXT.flat, TEXT.still, TEXT.loose);
+  textOk(TEXT.text, TEXT.ask1, TEXT.hint, TEXT.solved, TEXT.lesson, TEXT.other, TEXT.flat, TEXT.still, TEXT.loose);
 });
 test('cards and guesses', () => {
   cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); });

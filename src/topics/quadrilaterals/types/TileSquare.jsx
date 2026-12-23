@@ -6,7 +6,7 @@ import '@/styles/qt-qd-pieces.css';
 import { onceStep } from '@/components/slide/OnceSlide';
 import { QdRun, Done, Glued } from './qd-ui';
 import { heb, Tip } from './measures-ui';
-import { TEXT, W, H1, H2, TILE, pic1, pic2, makeDeck } from './tile-square';
+import { TEXT, W, H1, pic1, pic2, size2, makeDeck } from './tile-square';
 
 const r1 = (n) => Math.round(n * 10) / 10;
 function Rows({ it, view }) {
@@ -18,9 +18,10 @@ function Rows({ it, view }) {
   );
 }
 function Heap({ it, over }) {
+  const { u, H } = size2(it);
   return (
-    <svg className="qdp-tiles" viewBox={`0 0 ${W} ${H2}`} role="img" aria-label={over ? `ריבוע של ${it.m} על ${it.m}, ועוד ${it.k} אריחים בחוץ` : `${it.n2} אריחים`} data-mp-keep="">
-      {pic2(it, over).map((t, i) => <rect key={i} className={`qdp-tile qdp-glide${t.out ? ' is-out' : ''}`} style={{ transform: `translate(${r1(t.at[0] + 0.75)}px, ${r1(t.at[1] + 0.75)}px)` }} width={TILE - 1.5} height={TILE - 1.5} rx="1.5" />)}
+    <svg className="qdp-tiles" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={over ? `ריבוע של ${it.m} על ${it.m}, ועוד ${it.k} אריחים בחוץ` : `${it.n2} אריחים`} data-mp-keep="">
+      {pic2(it, over).map((t, i) => <rect key={i} className={`qdp-tile qdp-glide${t.out ? ' is-out' : ''}`} style={{ transform: `translate(${r1(t.at[0] + 0.75)}px, ${r1(t.at[1] + 0.75)}px)` }} width={u - 1.5} height={u - 1.5} rx="1.5" />)}
     </svg>
   );
 }
@@ -28,7 +29,7 @@ const view = (it, st) => ({
   title: TEXT.title, lesson: TEXT.lesson, head: null,
   steps: [
     onceStep({ label: TEXT.label1, ask: it.ask1, sliders: it.sliders, stage: (v) => <Rows it={it} view={v} />, check: it.checkS, answer: it.s, solved: it.solved1 }),
-    { kind: 'num', label: TEXT.label2, intro: <><Tip text={it.ask2} /><Heap it={it} over={!!st[1]} /></>, rows: [heb('צלע הריבוע', 'אריחים'), heb('נשארים בחוץ', 'אריחים')], check: it.check2, solved: <Done text={it.done2} /> },
+    { kind: 'num', label: TEXT.label2, intro: <><Tip text={it.ask2} /><Heap it={it} over={!!st[1]} /></>, rows: [heb('צלע הריבוע', '', 'צלע הריבוע, באריחים'), heb('נשארים בחוץ', '', 'כמה אריחים נשארים בחוץ')], check: it.check2, solved: <Done text={it.done2} /> },
   ],
 });
 export default function TileSquare() { return <QdRun makeDeck={makeDeck} view={view} />; }

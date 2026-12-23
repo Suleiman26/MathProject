@@ -65,7 +65,7 @@ export function MovePiece({ L, pts, pose, onPose, locked, label, right, arcs, to
 /** where a piece belongs (after a first miss): a dashed outline */
 export const Spot = ({ L, pts }) => <polygon className="qdp-spot" points={pts.map((p) => [r1(L.fit.ox + (p[0] - L.fit.x0) * L.fit.s), r1(L.fit.oy + (L.fit.y1 - p[1]) * L.fit.s)].join(',')).join(' ')} />;
 
-export const TopTexts = ({ L }) => L.texts.filter((t) => t.kind === 'value').map((t) => <text key={t.for} className="gk-t gk-t--value" x={r1(t.x)} y={r1(t.y)} textAnchor="middle" dominantBaseline="central" aria-hidden="true">{t.text}</text>);
+export const TopTexts = ({ L }) => L.texts.filter((t) => t.kind === 'value').map((t) => <text key={t.for} className="gk-t gk-t--value qdp-top" x={r1(t.x)} y={r1(t.y)} textAnchor="middle" dominantBaseline="central" aria-hidden="true">{t.text}</text>);
 
 export function Bar({ text, buttons }) {
   const box = useRef(null), born = useRef(-1e9), key = buttons.map((b) => b.text).join('|');

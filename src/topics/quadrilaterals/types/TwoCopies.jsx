@@ -5,7 +5,7 @@ import React from 'react';
 import GeoFig from '@/components/geo/GeoFig';
 import { FigStep } from '@/components/geo/steps';
 import { QdRun, Done, Glued } from './qd-ui';
-import { heb } from './measures-ui';
+import { heb, Tip } from './measures-ui';
 import { TEXT, H, PAD, ARCS, makeDeck } from './two-copies';
 import { dropAt } from './pieces-kit';
 import { MovePiece, TopTexts } from './pieces-ui';
@@ -46,10 +46,10 @@ const view = (it) => ({
   head: <p className="srn-story qdk-story"><Glued text={TEXT.text} /></p>,
   steps: [
     { kind: 'own', Comp: FigStep, props: {
-      label: TEXT.label1, ask: TEXT.ask1, init: it.home0, answer: it.to(it.k), check: it.check1, keyOf: it.keyOf, once: true, clearNote: 'all', solved: TEXT.solved,
+      label: TEXT.label1, ask: TEXT.ask1, init: it.home0, answer: it.to(it.k), check: it.check1, keyOf: it.keyOf, once: true, clearNote: 'all', slot: TEXT.hint, solved: TEXT.solved,
       stage: (s) => <Stage it={it} s={s} />, render: (s) => <Turn it={it} s={s} />,
     } },
-    { kind: 'num', label: TEXT.label2, rows: [{ ...heb('הזווית החדה', ''), unit: '°' }, { ...heb('הזווית הקהה', ''), unit: '°' }], check: it.check2, solved: <Done text={it.done2} line={it.line} /> },
+    { kind: 'num', label: TEXT.label2, intro: <Tip text={it.intro} />, rows: [{ ...heb('הזווית החדה', ''), unit: '°' }, { ...heb('הזווית הקהה', ''), unit: '°' }], check: it.check2, solved: <Done text={it.done2} line={it.line} /> },
   ],
 });
-export default function TwoCopies() { return <QdRun makeDeck={makeDeck} view={view} cls="qdk-long" />; }
+export default function TwoCopies() { return <QdRun makeDeck={makeDeck} view={view} cls="qdk-long qdp-two" />; }
