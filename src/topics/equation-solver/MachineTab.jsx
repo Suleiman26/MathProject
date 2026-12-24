@@ -3,7 +3,8 @@
    "1. ביטוי אלגברי" (src/components/MoreTab.jsx; link ?ch=1. ביטוי אלגברי&sub=תרגול נוסף&type=machine).
    A machine takes x (a whole number 0–10) and gives a number by a secret rule. The student changes x
    (slider, − / +, arrow keys), every x tried goes into the table "מה כבר ניסיתם", then step by step:
-   1. by how much the output changes when x goes up by 1, 2. the rule, checked by value (any equivalent form).
+   1. by how much the output changes when x goes up by 1, 2. what comes out when x = 0 (board #178),
+   3. the rule, checked by value (any equivalent form).
    Before the rule is found or shown, the rule and its numbers are nowhere in the page.
    Logic: ./machine.js. Styles: src/styles/qt-machine.css (classes mc-*), plus CheckTab's ox-* step cards
    and the chapter's wx-*. Feedback uses the site's shared classes (.fb.err, .feedback-warn, .step-card.done,
@@ -12,7 +13,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-machine.css';
 import { Ex } from './WordsChapter';
 import {
-  X_MIN, X_MAX, INTRO, ASK_RULE, machineDeck, outAt, askRate, rateFact, explain, checkRate, checkRule,
+  X_MIN, X_MAX, INTRO, ASK_RULE, ASK_START, machineDeck, outAt, askRate, rateFact, startFact, ruleTip, explain,
+  checkRate, checkStart, checkRule,
 } from './machine';
 
 /* math that may hold "=" ("x=4"): one left-to-right run */
@@ -176,8 +178,8 @@ export default function MachineTab() {
   const [mc, setMc] = useState(() => deck.current());
   const [x, setX] = useState(mc.start);
   const [log, setLog] = useState([mc.start]);    // every x tried (the table)
-  const [step, setStep] = useState(0);            // 0 the rate, 1 the rule, 2 finished
-  const [vals, setVals] = useState(['', '']);
+  const [step, setStep] = useState(0);            // 0 the rate, 1 the output at x = 0, 2 the rule, 3 finished
+  const [vals, setVals] = useState(['', '', '']);
   const [msg, setMsg] = useState(null);           // { kind: 'err' | 'warn', text } of the current step
   const [tries, setTries] = useState(0);          // wrong tries in the current step
   const [shown, setShown] = useState([]);         // steps whose answer was shown
@@ -190,7 +192,7 @@ export default function MachineTab() {
   const first = useRef(true);
 
   const done = (s) => step > s;
-  const finished = step === 2;
+  const finished = step === 3;
   const anyShown = shown.length > 0;
 
   function set(v) {
@@ -241,13 +243,13 @@ export default function MachineTab() {
     setMsg(null); setTries(0);
     const next = step + 1;
     setStep(next);
-    if (next === 2) { setGlow(true); if (!anyShown) setCount((n) => n + 1); }
+    if (next === 3) { setGlow(true); if (!anyShown) setCount((n) => n + 1); }
   }
   function verify() {
     if (finished) return;
     const v = vals[step];
     if (!v.trim()) return;                       // nothing typed: the runtime points at the empty box
-    const res = step === 0 ? checkRate(v, mc, x, log) : checkRule(v, mc, x);
+    const res = step === 0 ? checkRate(v, mc, x, log) : step === 1 ? checkStart(v, mc, x) : checkRule(v, mc, x);
     if (res.ok) { advance(); return; }
     if (res.format) {
       setMsg({ kind: 'warn', text: res.msg });
@@ -258,7 +260,7 @@ export default function MachineTab() {
     setMsg({ kind: 'err', text: res.msg });
   }
   function reveal() {
-    const value = step === 0 ? String(mc.m) : mc.rule;
+    const value = step === 0 ? String(mc.m) : step === 1 ? num(mc.c) : mc.rule;
     setVals((vs) => vs.map((s, k) => (k === step ? value : s)));
     setShown((s) => [...s, step]);
     setMsg(null); setTries(0); // no success glow when the answer was shown (advisor)
@@ -266,7 +268,7 @@ export default function MachineTab() {
   }
   function fresh() {
     const m = deck.current();
-    setMc(m); setX(m.start); setLog([m.start]); setStep(0); setVals(['', '']); setMsg(null); setTries(0); setShown([]); setGlow(false);
+    setMc(m); setX(m.start); setLog([m.start]); setStep(0); setVals(['', '', '']); setMsg(null); setTries(0); setShown([]); setGlow(false);
     first.current = true;
     // the new exercise on screen: its card just under the top bar (scrolling to the page top hid it on phones, advisor)
     setTimeout(() => { try { const p = document.querySelector('#root [role="tabpanel"]'); const y = p ? p.getBoundingClientRect().top + window.scrollY - 68 : 0; window.scrollTo({ top: Math.max(0, y), behavior: 'instant' }); } catch (err) {} }, 80);
@@ -296,7 +298,7 @@ export default function MachineTab() {
       <span className="mc-mini-out"><span className="mc-lbl">יוצא</span><span key={x} className="mc-x">{num(outAt(mc, x))}</span></span>
     </div>
   );
-  const ruleShown = shown.includes(1) ? mc.rule : vals[1];
+  const ruleShown = shown.includes(2) ? mc.rule : vals[2];
   const sign = mc.rate < 0 ? '−' : '+';
 
   return (
@@ -310,6 +312,7 @@ export default function MachineTab() {
         <Machine mc={mc} x={x} open={finished} glow={glow} />
         <Controls x={x} set={set} />
         {step > 0 && <p className="mc-fact"><span className="mc-fact-i" aria-hidden="true">{sign}</span>{rateFact(mc)}</p>}
+        {step > 1 && <p className="mc-fact"><span className="mc-fact-i" aria-hidden="true">0</span><span><T text={startFact(mc)} /></span></p>}
         <Log mc={mc} log={log} x={x} />
       </div>
 
@@ -341,25 +344,52 @@ export default function MachineTab() {
 
         {step >= 1 && (
           <div className={stepClass(1)} ref={(el) => { cards.current[1] = el; }}>
-            {head(1, 'הכלל של המכונה', done(1) ? <Ex s={ruleShown} /> : null)}
+            {head(1, <T text="מה יוצא כש-[[x=0]]" />, done(1) ? <span className="mc-rate" dir="ltr">{num(mc.c)}</span> : null)}
             {!done(1) && (
+              <>
+                {mini}
+                <p className="ox-q"><T text={ASK_START} /></p>
+                <div className="ans-row ox-row" data-kp-scope="">
+                  <span className="ox-field">
+                    <input
+                      {...BOX} ref={(el) => { inputs.current[1] = el; }}
+                      className="ox-in ox-num" value={vals[1]} maxLength={12}
+                      onChange={(e) => type(1, e.target.value)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); verify(); } }}
+                      placeholder="מספר" aria-label="מה יוצא כש-x שווה 0" data-kp-mode="num"
+                    />
+                  </span>
+                  <button className="btn bp ox-check" data-kp-ok="" onClick={verify}>בדיקה</button>
+                </div>
+                {feedback(1)}
+                {showBtn(1)}
+              </>
+            )}
+          </div>
+        )}
+
+        {step >= 2 && (
+          <div className={stepClass(2)} ref={(el) => { cards.current[2] = el; }}>
+            {head(2, 'הכלל של המכונה', done(2) ? <Ex s={ruleShown} /> : null)}
+            {!done(2) && (
               <>
                 {mini}
                 <p className="ox-q"><T text={ASK_RULE} /></p>
                 <div className="ans-row ox-row" data-kp-scope="">
                   <input
-                    {...BOX} ref={(el) => { inputs.current[1] = el; }}
-                    className="ox-in ox-expr-in" value={vals[1]} maxLength={30}
-                    onChange={(e) => type(1, e.target.value)}
+                    {...BOX} ref={(el) => { inputs.current[2] = el; }}
+                    className="ox-in ox-expr-in" value={vals[2]} maxLength={30}
+                    onChange={(e) => type(2, e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); verify(); } }}
                     placeholder="ביטוי עם x" aria-label="הכלל של המכונה"
                     data-kp-mode="math" data-kp-extras="× ÷"
                   />
                   <button className="btn bp ox-check" data-kp-ok="" onClick={verify}>בדיקה</button>
                 </div>
-                {feedback(1)}
+                {feedback(2)}
+                {!msg && <p className="ox-tip"><T text={ruleTip(mc)} /></p>}
                 {!msg && <p className="ox-tip"><T text="כדי לבדוק את עצמכם: הציבו בכלל שלכם את המספרים שבטבלה, וראו אם יוצא מה שהמכונה הוציאה." /></p>}
-                {showBtn(1)}
+                {showBtn(2)}
               </>
             )}
           </div>

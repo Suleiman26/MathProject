@@ -1,7 +1,8 @@
 /* "מכונת הכלל" in tab "תרגול נוסף" of chapter "1. ביטוי אלגברי" (qtypes es-1-2-e, "מכונת הכלל הנסתר").
    A machine takes a whole number x (0–10) and gives a number by a secret rule. The student changes x,
    sees what comes out, and then: (1) by how much the output changes when x goes up by 1,
-   (2) the rule as an expression in x, checked by value (any equivalent form).
+   (2) what comes out when x = 0, the starting value, also when it is 0 (board #178),
+   (3) the rule as an expression in x, checked by value (any equivalent form).
    Pure logic, no React. Tests: node --test src/topics/equation-solver/machine.test.mjs
 
    The five rule families (rate = how much the output changes per +1 of x, c = the output at x = 0):
@@ -87,7 +88,15 @@ export const askRate = (mc) => (down(mc)
   : 'בכל פעם ש-[[x]] גדל ב-1, בכמה גדל המספר שיוצא?');
 /** the fact line under the machine once step 1 is right */
 export const rateFact = (mc) => (down(mc) ? `בכל צעד המכונה מורידה ${mc.m}.` : `בכל צעד המכונה מוסיפה ${mc.m}.`);
-/** the general hint of step 2 (used only when no x in 0–10 shows the difference) */
+/** step 2's question (board #178): the starting value */
+export const ASK_START = 'שנו את [[x]] ל-0. איזה מספר המכונה מוציאה?';
+/** the fact line under the machine once step 2 is right: the free number, or why there is none */
+export const startFact = (mc) => (mc.c === 0
+  ? 'כש-[[x=0]] יוצא 0, ולכן אין מספר חופשי.'
+  : `כש-[[x=0]] יוצא [[${mc.c}]]. זה המספר החופשי.`);
+/** the guiding line of step 3: the rule is made of the two things already found */
+export const ruleTip = (mc) => `הכלל בנוי משני הדברים שגיליתם: כמה המכונה ${down(mc) ? 'מורידה' : 'מוסיפה'} בכל צעד, ומה יוצא כש-[[x=0]]`;
+/** the general hint of step 3 (used only when no x in 0–10 shows the difference) */
 export const ruleHint = (mc) => (down(mc)
   ? 'בדקו שוב: כמה המכונה מורידה בכל צעד, ומה היא מוציאה כש-[[x=0]]?'
   : 'בדקו שוב: כמה המכונה מוסיפה בכל צעד, ומה היא מוציאה כש-[[x=0]]?');
@@ -124,7 +133,20 @@ export function checkRate(input, mc, k, log = [k]) {
   return { ok: false, msg: `שנו את [[x]] צעד אחד, עם הכפתור ${k >= X_MAX ? '−' : '+'}, ובדקו בכמה השתנה המספר שיוצא.` };
 }
 
-/* ── Step 2: the rule ──────────────────────────────────────────────────── */
+/* ── Step 2: what comes out when x = 0 ─────────────────────────────────── */
+/** input = what was typed, k = the x the machine shows now. Same results as checkRate. */
+export function checkStart(input, mc, k) {
+  const r = readNumber(String(input == null ? '' : input).trim().replace(/^\+\s*/, ''));
+  if (r.err) return { ok: false, format: true, msg: r.err === 'calc' ? 'כתבו כאן רק מספר אחד, בלי פעולות חשבון.' : NUM_ERR[r.err] };
+  const v = r.v;
+  if (same(v, mc.c)) return { ok: true };
+  if (mc.c < 0 && same(v, -mc.c)) return { ok: false, msg: 'בדקו את הסימן: כש-[[x=0]] יוצא מספר שלילי.' };
+  if (k !== 0 && same(v, outAt(mc, k))) return { ok: false, msg: `זה המספר שיוצא כש-[[x=${k}]]. שנו את [[x]] ל-0 ובדקו מה יוצא.` };
+  if (same(v, mc.m)) return { ok: false, msg: `${mc.m} הוא כמה המכונה ${down(mc) ? 'מורידה' : 'מוסיפה'} בכל צעד. כאן שואלים מה יוצא כש-[[x=0]]` };
+  return { ok: false, msg: k === 0 ? 'עכשיו [[x=0]]. הסתכלו במכונה: איזה מספר יוצא?' : 'הזיזו את [[x]] עד 0, והסתכלו איזה מספר יוצא מהמכונה.' };
+}
+
+/* ── Step 3: the rule ──────────────────────────────────────────────────── */
 const ast = (s) => { const p = parse(s); if (!p.ok) throw new Error('bad expression: ' + s); return p.ast; };
 
 /** The usual mistakes of each family, each with its own message. A trap equal (by value) to the
@@ -187,7 +209,7 @@ export function differAt(node, mc, k) {
   return null;
 }
 
-/** Step 2: input = the typed rule, k = the x the machine shows now. */
+/** Step 3: input = the typed rule, k = the x the machine shows now. */
 export function checkRule(input, mc, k) {
   const p = parse(input);
   if (!p.ok) return { ok: false, format: true, msg: errText(p.err) };

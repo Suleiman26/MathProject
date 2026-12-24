@@ -8,10 +8,13 @@
    <DistributeArrows expr="(a + b)(c + d)" result="ac + ad + bc + bd" />
    <DistributeArrows expr="(x + 3)(x + 5) = x^2 + 5x + 3x + 15" />      (expr may carry " = result")
 
+   One multiplier before a bracket (board #181): "a(b + c) = ab + ac" gets two arrows, from the multiplier
+   to each term, above the expression.
+
    Math strings use the rich-math syntax of src/topics/new/rich.jsx. The arrows are measured from the
    real term positions (ResizeObserver), so they follow any font size and screen width. They draw in
-   once when first seen (not with prefers-reduced-motion). Anything that is not "two terms times two
-   terms" is shown as plain math. Styles: src/styles/distribute-arrows.css (prefix da-). */
+   once when first seen (not with prefers-reduced-motion). Anything that is not one of these
+   two forms is shown as plain math. Styles: src/styles/distribute-arrows.css (prefix da-). */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import '@/styles/distribute-arrows.css';
 import { M, MathBits } from '@/topics/new/rich';
@@ -38,21 +41,23 @@ function split(s) {
   return { terms: out, ops };
 }
 
-/** "(a + b)(c + d) = ac + ad + bc + bd" → the parts, or null when it is not 2 × 2 (→ 4 products). */
+/** "(a + b)(c + d) = ac + ad + bc + bd" → the parts, or null when it is not 2 × 2 (→ 4 products)
+    or one multiplier × 2 terms ("4(2x + 5) = 8x + 20", "-(3x + 4)" → 2 products). */
 export function parseDistribute(expr, result) {
   let lhs = String(expr).trim();
   let rhs = result;
   const eq = lhs.indexOf(' = ');
   if (eq >= 0) { rhs = lhs.slice(eq + 3); lhs = lhs.slice(0, eq).trim(); }
   const m = /^\((.+)\)\((.+)\)$/.exec(lhs);
-  if (!m) return null;
-  const L = split(m[1]);
-  const R = split(m[2]);
-  if (L.terms.length !== 2 || R.terms.length !== 2) return null;
+  const one = m ? null : /^(-|-?\d*[a-z]?)\(([^()]+)\)$/.exec(lhs);
+  if (!m && !(one && one[1])) return null;
+  const L = m ? split(m[1]) : { terms: [one[1]], ops: [] };
+  const R = split(m ? m[2] : one[2]);
+  if ((m && L.terms.length !== 2) || R.terms.length !== 2) return null;
   let P = null;
   if (rhs != null) {
     P = split(rhs);
-    if (P.terms.length !== 4) return null;
+    if (P.terms.length !== L.terms.length * 2) return null;
   }
   return { L, R, P };
 }
@@ -79,19 +84,20 @@ export default function DistributeArrows({ expr, result, className = '' }) {
         const br = box.getBoundingClientRect();
         if (!br.width) return;
         const fs = parseFloat(getComputedStyle(box).fontSize) || 16;
-        const pts = termRefs.current.map((el) => {
+        const nL = parts.L.terms.length;   // 1 = one multiplier, 2 = brackets × brackets
+        const pts = termRefs.current.slice(0, nL + 2).filter(Boolean).map((el) => {
           const r = el.getBoundingClientRect();
           return { x: r.left + r.width / 2 - br.left, t: r.top - br.top, b: r.bottom - br.top };
         });
-        if (pts.length !== 4) return;
+        if (pts.length !== nL + 2) return;
         // clear of the tallest glyph (digits, d, b) above and of the descender room below
         const top = Math.min(...pts.map((p) => p.t)) - 0.04 * fs;
         const bot = Math.max(...pts.map((p) => p.b)) - 0.02 * fs;
         const lean = 0.05 * fs;                                             // italic letters lean right: aim at the glyph, not the box
         const off = 0.12 * fs;                                              // the two arrows of one term leave side by side
-        const arcs = ARCS.map(([i, j, side], k) => {
+        const arcs = ARCS.slice(0, nL * 2).map(([i, j, side], k) => {
           const from = pts[i];
-          const to = pts[2 + j];
+          const to = pts[nL + j];
           const outer = j === 1;
           const sx = from.x + (outer ? -off : off) + (side === 'up' ? lean : -lean * 0.4);
           const ex = to.x + (side === 'up' ? lean : -lean * 0.4);
@@ -132,18 +138,16 @@ export default function DistributeArrows({ expr, result, className = '' }) {
     return <span className={'da da--plain' + (className ? ' ' + className : '')}><M s={s} /></span>;
   }
   const { L, R, P } = parts;
+  const one = L.terms.length === 1;
   const T = (i, s) => <span className="da-t" ref={(el) => { termRefs.current[i] = el; }}><MathBits s={s} /></span>;
   const op = (o) => <span className="da-op">{o === '-' ? ' − ' : ' + '}</span>;
 
   return (
-    <span ref={rootRef} className={'da' + (seen ? ' da--go' : '') + (className ? ' ' + className : '')} dir="ltr">
+    <span ref={rootRef} className={'da' + (one ? ' da--one' : '') + (seen ? ' da--go' : '') + (className ? ' ' + className : '')} dir="ltr">
       <span className="da-box" ref={boxRef}>
         <span className="nw-m da-m">
-          (
-          {T(0, L.terms[0])}{op(L.ops[0])}{T(1, L.terms[1])}
-          )(
-          {T(2, R.terms[0])}{op(R.ops[0])}{T(3, R.terms[1])}
-          )
+          {one ? T(0, L.terms[0]) : <>({T(0, L.terms[0])}{op(L.ops[0])}{T(1, L.terms[1])})</>}
+          ({T(L.terms.length, R.terms[0])}{op(R.ops[0])}{T(L.terms.length + 1, R.terms[1])})
         </span>
         {geo && (
           <svg className="da-svg" width={geo.w} height={geo.h} viewBox={`0 0 ${geo.w} ${geo.h}`} aria-hidden="true" focusable="false">

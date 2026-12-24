@@ -14,7 +14,6 @@ import TwoLettersTab from './TwoLettersTab';
 import CoefTab from './CoefTab';
 import RightOrNotTab from './RightOrNotTab';
 import SortCollectTab from './SortCollectTab';
-import TilesTab from './TilesTab';
 import FactorTab from './FactorTab';
 import MentalTab from './MentalTab';
 import RectTab from './RectTab';
@@ -40,7 +39,7 @@ const MORE = {
     { id: 'coef', label: 'מה המקדם?', Comp: CoefTab },
     { id: 'right-or-not', label: 'כינוס נכון או לא?', Comp: RightOrNotTab },
     { id: 'sort', label: 'ממיינים ומכנסים', Comp: SortCollectTab },
-    { id: 'tiles', label: 'אריחים', Comp: TilesTab },
+    // 'tiles' (אריחים, ./TilesTab.jsx) was taken off at Sulaiman's request (board #180); its files stay, not loaded
   ],
   // "3. חוק הפילוג" (link: ?ch=3. חוק הפילוג&sub=תרגול נוסף&type=factor)
   distributive: [

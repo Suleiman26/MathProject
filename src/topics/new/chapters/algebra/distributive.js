@@ -1,5 +1,6 @@
 /* חוק הפילוג (כיתה ז׳) — board #84 */
 import { sum, term, num } from '../../core.js';
+import { parse, evalAst } from '../../../equation-solver/words.js';
 
 const par = (v) => (v < 0 ? `(${num(v)})` : num(v));
 /** k(m·v + n) as math text; k = -1 → "-(…)" */
@@ -68,7 +69,8 @@ const openNeg = {
   },
 };
 
-/* a(x + b) ± c(x + d) = ?x ± ? */
+/* a(x + b) ± c(x + d), in two written steps (board #182): every term of the opened brackets, then like terms
+   collected. q.expand is drawn by ../../ExpandWork.jsx, like the grade 9 chapter (short-mult.js). */
 const openCollect = {
   id: 'open-collect',
   make(R) {
@@ -79,7 +81,7 @@ const openCollect = {
     return {
       tag: 'פתיחת סוגריים וכינוס',
       text: 'פתחו סוגריים וכנסו איברים דומים.',
-      rows: [{ parts: [`${expr} =`, { ans: A }, `x ${B < 0 ? '-' : '+'}`, { ans: Math.abs(B) }] }],
+      expand: { expr, terms: [[a, 1], [a * b, 0], [c, 1], [c * d, 0]], result: [0, A, B] },
       hint: c < 0
         ? `פותחים כל סוגריים בנפרד. בסוגריים השניים כופלים ב-[[${num(c)}]], כולל הסימן.`
         : 'פותחים כל סוגריים בנפרד, ורק אחר כך מחברים איברים דומים.',
@@ -94,10 +96,18 @@ const openCollect = {
   },
   verify(q) {
     const { a, b, c, d } = q.data;
-    const p = q.rows[0].parts;
-    const A = p[1].ans, B = (p[2].trim().endsWith('-') ? -1 : 1) * p[3].ans;
-    if (!(p[3].ans > 0) || A < 2) return 'degenerate boxes';
-    for (const x of XS) if (a * (x + b) + c * (x + d) !== A * x + B) return `value differs at ${x}`;
+    const { expr, terms, result: [sq, A, B] } = q.expand;
+    if (sq !== 0 || B === 0 || A < 2) return 'degenerate result';
+    if (terms.length !== 4 || terms.some(([k]) => k === 0)) return 'needs four terms';
+    // the expression as shown is read back by the equation solver's own parser
+    const shown = parse(expr);
+    if (!shown.ok) return `expression does not parse: ${expr}`;
+    for (const x of XS) {
+      const want = a * (x + b) + c * (x + d);
+      if (evalAst(shown.ast, x) !== want) return `shown expression differs at ${x}`;
+      if (terms.reduce((s, [k, p]) => s + k * x ** p, 0) !== want) return `terms differ at ${x}`;
+      if (A * x + B !== want) return `value differs at ${x}`;
+    }
     return true;
   },
 };
@@ -143,15 +153,15 @@ export default {
   lesson: [
     { t: 'מהו חוק הפילוג?', items: [
       'כשמספר כופל סוגריים, הוא כופל כל אחד מהאיברים שבתוך הסוגריים.',
-      { f: 'a(b + c) = ab + ac' },
+      { f: 'a(b + c) = ab + ac', arrows: true },   // board #181: an arrow from the multiplier to each term
       'אפשר לראות את זה במספרים: [[3 * (10 + 2) = 3 * 10 + 3 * 2 = 36]], וגם [[3 * 12 = 36]]',
-      { ex: 'פתחו סוגריים: [[4(2x + 5)]]', sol: ['[[4 * 2x = 8x]]', '[[4 * 5 = 20]]', 'התשובה: [[8x + 20]]'] },
+      { ex: 'פתחו סוגריים: [[4(2x + 5)]]', arrows: '4(2x + 5) = 8x + 20', sol: ['[[4 * 2x = 8x]]', '[[4 * 5 = 20]]', 'התשובה: [[8x + 20]]'] },
       { note: 'טעות נפוצה: לכפול רק את האיבר הראשון. [[3(x + 4)]] שווה ל-[[3x + 12]], ולא ל-[[3x + 4]]' },
     ] },
     { t: 'מספר שלילי לפני הסוגריים', items: [
       'כשהמספר שלפני הסוגריים שלילי, כופלים בו כולל הסימן. הסימן של כל איבר בסוגריים מתהפך.',
-      { f: '-2(x - 5) = -2x + 10' },
-      { f: '-(3x + 4) = -3x - 4' },
+      { f: '-2(x - 5) = -2x + 10', arrows: true },
+      { f: '-(3x + 4) = -3x - 4', arrows: true },
       { note: 'מינוס כפול מינוס נותן פלוס: [[-2 * (-5) = 10]]' },
     ] },
     { t: 'פותחים סוגריים ומכנסים', items: [

@@ -114,3 +114,17 @@ test('step 2: wrong collecting is a mistake that names the kind of term', () => 
   assert.equal(checkCombine('5x + 6', [0, 5, 6]).ok, true);
   assert.equal(checkCombine('x² − x² + 5x + 6', [0, 5, 6]).format, true);
 });
+
+test('board #182: a number before each bracket (no x²): the messages speak of that, never of x² or of brackets × brackets', () => {
+  // 2(x − 3) + 3(x − 5) = 2x − 6 + 3x − 15 = 5x − 21
+  const terms = [[2, 1], [-6, 0], [3, 1], [-15, 0]], res = [0, 5, -21], expr = '2(x - 3) + 3(x - 5)';
+  assert.equal(checkExpand('2x − 6 + 3x − 15', terms, expr).ok, true);
+  assert.equal(checkExpand('5x − 21', terms, expr).format, true);
+  const miss = checkExpand('2x + 3x − 15', terms, expr);
+  assert.ok(!miss.ok && !miss.format); assert.match(miss.msg, /המספר שלפני הסוגריים/);
+  assert.equal(checkExpand('2x − 3 + 3x − 5', terms, expr).ok, false);   // only the first term multiplied
+  assert.equal(checkCombine('5x − 21', res, true).ok, true);
+  const note = checkCombine('5x − 6 − 15', res, true);
+  assert.equal(note.format, true); assert.doesNotMatch(note.msg, /x\^2/);
+  assert.equal(checkCombine('5x + 21', res, true).ok, false);
+});

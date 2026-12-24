@@ -31,6 +31,7 @@
      text: 'the story / question, rich',
      fig: { type: 'bars' | 'table' | 'grid' | …, … }      // optional, see figs*.jsx
      rows: [ { label: 'rich', parts: [ 'math', { ans: 12 }, { t: 'ס״מ' }, … ] }, … ]
+       // a row with one: true stays on one line on a phone too: smaller type and boxes (board #179)
        // OR
      choices: { options: ['rich', …], correct: 0 },
        // OR several multiple-choice questions on one card (board #102), answered in any order:

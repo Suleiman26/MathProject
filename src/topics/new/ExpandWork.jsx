@@ -8,7 +8,7 @@
    data-kp-mode="math": the phone keypad offers x, ², brackets. data-kp-scope / data-kp-ok: its ✓ presses this
    step's own check button. */
 import React, { useEffect, useRef, useState } from 'react';
-import { checkExpand, checkCombine, readTerms, termsText } from './expand-work';
+import { checkExpand, checkCombine, isLinear, readTerms, termsText } from './expand-work';
 import { M, Rich } from './rich';
 
 const BOX = { type: 'text', autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellCheck: false, 'data-kp-mode': 'math', dir: 'ltr', maxLength: 80 };
@@ -17,6 +17,7 @@ const STEPS = [
     help: <>כל מכפלה היא איבר נפרד, ועוד לא מכנסים. את <M s="x^2" /> אפשר להקליד גם כך: <bdi dir="ltr" className="nw-xp-code">x^2</bdi></> },
   { t: 'כנסו איברים דומים', help: null },
 ];
+const HELP_LINEAR = 'כל מכפלה היא איבר נפרד, ועוד לא מכנסים.';   // no x² in the question (board #182)
 
 function Msg({ m }) {
   if (!m) return null;
@@ -29,6 +30,7 @@ export default function ExpandWork({ xp, hint, locked, onWin, onMiss }) {
   const [msg, setMsg] = useState(null);
   const [done, setDone] = useState([null, null]);     // the accepted lines, as math text
   const box = useRef(null);
+  const linear = isLinear(xp.terms);
   // step 2 opens right under step 1: on a computer the cursor moves there (a phone keeps its keypad flow)
   useEffect(() => {
     if (stage !== 1 || !box.current) return;
@@ -39,7 +41,7 @@ export default function ExpandWork({ xp, hint, locked, onWin, onMiss }) {
     if (locked || stage > 1) return;
     const s = src[stage];
     if (!s.trim()) { setMsg({ warn: stage === 0 ? 'כתבו כאן את כל האיברים שמתקבלים מפתיחת הסוגריים.' : 'כתבו כאן את הביטוי אחרי כינוס איברים דומים.' }); return; }
-    const r = stage === 0 ? checkExpand(s, xp.terms, xp.expr) : checkCombine(s, xp.result);
+    const r = stage === 0 ? checkExpand(s, xp.terms, xp.expr) : checkCombine(s, xp.result, linear);
     if (r.ok) {
       setDone((d) => d.map((v, i) => (i === stage ? termsText(r.terms) : v)));
       setMsg(null);
@@ -72,7 +74,7 @@ export default function ExpandWork({ xp, hint, locked, onWin, onMiss }) {
                   onChange={(e) => type(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); check(); } }} />}
           </div>
           {i === stage && typed && typed.ok && <div className="nw-xp-show" aria-hidden="true"><M s={termsText(typed.terms)} /></div>}
-          {i === stage && STEPS[i].help && <p className="nw-xp-help">{STEPS[i].help}</p>}
+          {i === stage && STEPS[i].help && <p className="nw-xp-help">{linear ? HELP_LINEAR : STEPS[i].help}</p>}
           {i === stage && !locked && <div className="nw-qi-act"><button type="button" className="btn bp nw-qi-go" data-kp-ok="" onClick={check}>בדיקה</button></div>}
           {i === stage && !locked && <Msg m={msg} />}
         </div>

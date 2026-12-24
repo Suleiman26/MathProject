@@ -62,6 +62,8 @@ function minus(a, b) {
   const left = b.map(key);
   return a.filter((t) => { const i = left.indexOf(key(t)); if (i < 0) return true; left.splice(i, 1); return false; });
 }
+/** no x² anywhere: the brackets have only a number in front of them */
+export const isLinear = (terms) => terms.every(([, p]) => p < 2);
 const sameCoefs = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
 const NAME = ['האיברים עם [[x^2]]', 'האיברים עם [[x]]', 'המספרים'];
 
@@ -88,6 +90,8 @@ export function checkExpand(src, want, expr = '') {
     return { ok: false, msg: `בדקו את הסימן של [[${termsText([extra[0]])}]]. כופלים גם את הסימנים: פלוס כפול מינוס נותן מינוס, ומינוס כפול מינוס נותן פלוס.${before}` };
   }
   if (!extra.length) {
+    // a number before each bracket (grade 7, board #182), or brackets × brackets
+    if (isLinear(want)) return { ok: false, msg: 'חסרים כאן איברים. המספר שלפני הסוגריים כופל כל אחד מהאיברים שבתוך הסוגריים.' };
     return { ok: false, msg: 'חסרים כאן איברים. כל איבר בסוגריים הראשונים כופל כל איבר בסוגריים השניים, ואיבר שעומד מחוץ לסוגריים מעתיקים כמו שהוא.' };
   }
   if (got.length < want.length) {
@@ -97,10 +101,10 @@ export function checkExpand(src, want, expr = '') {
 }
 
 /**
- * Step 2: like terms collected. result = the coefficients [x², x, number] of the answer.
+ * Step 2: like terms collected. result = the coefficients [x², x, number] of the answer. linear = no x² in the question.
  * → { ok: true, terms } | { ok: false, format: true, msg } | { ok: false, msg }
  */
-export function checkCombine(src, result) {
+export function checkCombine(src, result, linear = false) {
   const r = readTerms(src);
   if (!r.ok) return { ok: false, format: true, msg: r.msg };
   const got = r.terms, c = coefsOf(got);
@@ -108,12 +112,12 @@ export function checkCombine(src, result) {
     const count = [0, 0, 0];
     got.forEach(([k, p]) => { count[p]++; });
     if (count.some((n) => n > 1) || got.some(([k]) => k === 0)) {
-      return { ok: false, format: true, msg: 'הביטוי שווה, אבל עוד יש בו איברים דומים. כנסו אותם, כך שיישאר איבר אחד מכל סוג: [[x^2]], [[x]] ומספר.' };
+      return { ok: false, format: true, msg: 'הביטוי שווה, אבל עוד יש בו איברים דומים. כנסו אותם, כך שיישאר ' + (linear ? 'איבר אחד עם [[x]] ומספר אחד.' : 'איבר אחד מכל סוג: [[x^2]], [[x]] ומספר.') };
     }
     return { ok: true, terms: got };
   }
   const bad = [0, 1, 2].filter((i) => Math.abs(c[i] - result[i]) > 1e-9);
-  if (bad.length === 1 && bad[0] === 0 && result[0] === 0) {
+  if (!linear && bad.length === 1 && bad[0] === 0 && result[0] === 0) {
     return { ok: false, msg: 'בדקו את האיברים עם [[x^2]]: כשמחברים אותם עם הסימנים שלהם, הם מבטלים זה את זה.' };
   }
   const names = bad.map((i) => NAME[i]);

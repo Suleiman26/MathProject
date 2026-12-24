@@ -124,6 +124,18 @@ export const NW_CSS = `/* ── math ── */
 #root .nw-in.ok{border-color:var(--ok-500);background:var(--ok-50);color:var(--ok-800)}
 #root .nw-frin{display:inline-flex;flex-direction:column;align-items:center;gap:5px;vertical-align:middle;position:relative}
 #root .nw-frin::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;margin-top:-1px;background:var(--a-900);border-radius:2px}
+/* a row that must stay on one line, also on a narrow phone (board #179): the boxes are a little smaller, the type follows the width */
+#root .nw-row--one :is(.nw-line,.nw-grp){flex-wrap:nowrap}
+#root .nw-row--one .nw-grp .nw-m{white-space:nowrap}
+@media (max-width:480px){
+#root .nw-row--one{grid-template-columns:minmax(0,1fr)}
+#root .nw-row--one .nw-line{width:auto;max-width:none;margin-inline:-10px;padding-inline:4px;justify-self:stretch;font-size:4.05vw}
+#root .nw-row--one .nw-grp{max-width:none}
+#root .nw-row--one .nw-grp .nw-m{flex:none}
+#root .nw-row--one .nw-grp{gap:0 4px}
+#root .nw-row--one .nw-in{width:46px;min-width:0;flex:none;height:44px;padding:0 2px;font-size:1.05rem;border-radius:10px}
+}
+@media (max-width:350px){#root .nw-row--one .nw-in{width:38px}#root .nw-row--one .nw-grp{gap:0 3px}}
 #root .nw-in--fr{height:40px;min-width:60px;width:60px;font-size:1.1rem}
 #root .nw-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 #root .nw-choice{min-height:56px;padding:8px 10px;border-radius:14px;font-size:1.05rem;line-height:1.5;white-space:normal}

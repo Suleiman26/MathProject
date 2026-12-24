@@ -12,6 +12,9 @@
   column-gap: .32em; row-gap: 0; direction: ltr; unicode-bidi: isolate; max-width: 100%;
 }
 .da-box { position: relative; display: inline-block; padding: 1.3em .2em 1.3em; line-height: 1.25; }
+/* one multiplier (board #181): both arrows are above, so no room is kept below */
+.da--one { align-items: baseline; }
+.da--one .da-box { padding-bottom: .15em; }
 .da .da-m { white-space: nowrap; line-height: 1.25; }
 .da-op { white-space: pre; }
 .da-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }

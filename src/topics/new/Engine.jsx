@@ -179,7 +179,7 @@ export function Practice({ ch, part = null, count = 0, onWin = () => {}, onNextP
             {/* tableHead: the rows are drawn as a two-column table to fill in (board #94) */}
             {q.tableHead && q.tableHead.map((h, hi) => <span className="nw-th" key={'h' + hi}><Rich text={h} /></span>)}
             {q.rows.map((row, ri) => (
-              <div className="nw-row" key={ri}>
+              <div className={`nw-row${row.one ? ' nw-row--one' : ''}`} key={ri}>
                 {row.label && <span className="nw-lbl"><Rich text={row.label} /></span>}
                 {/* Hebrew reading order for the line; every run of maths + boxes inside it stays left-to-right,
                     so "x = [ ] ס״מ" reads like in a Hebrew textbook (the unit after the number) */}

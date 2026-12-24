@@ -24,7 +24,8 @@ function Columns({ ex, x, eqNow }) {
   // one scale for the whole slider, so a column's height means the same at every x
   const top = Math.max(...TICKS.map((t) => Math.max(val(ex.L, t), val(ex.R, t))), 1);
   return (
-    <div className={`sds-chart${eqNow ? ' is-eq' : ''}`} aria-hidden="true">
+    // dir=ltr: the columns stand in the order of the equation, each above its own side's name (board #187)
+    <div className={`sds-chart${eqNow ? ' is-eq' : ''}`} dir="ltr" aria-hidden="true">
       {vals.map((v, i) => (
         <div key={i} className={`sds-col sds-c${i}`}>
           <span className="sds-val" dir="ltr">{v}</span>

@@ -8,7 +8,7 @@ import { parse, evalAst, sameValue, ERR } from "./words.js";
 import { NUM_ERR } from "./checkExpr.js";
 import {
   FAMILY_IDS, machineOf, makeMachine, outAt, machineDeck, ruleTraps, differAt,
-  checkRate, checkRule, askRate, rateFact, explain, NO_X, INTRO,
+  checkRate, checkStart, checkRule, askRate, rateFact, startFact, ruleTip, explain, NO_X, INTRO,
 } from "./machine.js";
 
 function seeded(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -225,4 +225,29 @@ test("advisor fixes: a calculation gets the step-1 text, + at x=10 is never sugg
   assert.match(checkRate('5', a, 10, [10]).msg, /הכפתור −/);
   assert.match(checkRate('5', a, 3, [3]).msg, /הכפתור \+/);
   assert.equal(checkRate('+4', a, 3).ok, true);
+});
+
+test("board #178, step 2: the output at x = 0 is accepted for every family, also when it is 0; anything else gets a hint", () => {
+  for (const fam of FAMILY_IDS) {
+    const r = seeded(fam.charCodeAt(1) * 31);
+    for (let i = 0; i < 2000; i++) {
+      const mc = makeMachine(fam, r), k = i % 11, where = `${mc.rule} at ${k}`;
+      assert.equal(mc.c, evalAst(ast(mc.rule), 0), where);
+      assert.ok(checkStart(String(mc.c), mc, k).ok, where);
+      if (mc.c < 0) assert.ok(checkStart(`\u2212${-mc.c}`, mc, k).ok, `a real minus: ${where}`);
+      for (const v of new Set([mc.c + 1, mc.c - 1, mc.m, outAt(mc, 1), outAt(mc, k), -mc.c])) {
+        if (v === mc.c || Object.is(v, -0)) continue;
+        const res = checkStart(String(v), mc, k);
+        assert.ok(!res.ok && !res.format && res.msg.length > 10, `${v} for ${where}`);
+      }
+      if (fam === 'R1') assert.match(startFact(mc), /יוצא 0, ולכן אין מספר חופשי/);
+      else assert.ok(startFact(mc).includes(`[[${mc.c}]]`) && mc.c !== 0, where);
+      assert.match(ruleTip(mc), fam === 'R5' ? /מורידה/ : /מוסיפה/);
+    }
+  }
+  const mc = machineOf('R2', 6, 3, 3);
+  assert.equal(checkStart('', mc, 3).format, true);
+  assert.equal(checkStart('6*0', mc, 3).format, true);
+  assert.match(checkStart('21', mc, 3).msg, /x=3/);
+  assert.match(checkStart('6', mc, 3).msg, /בכל צעד/);
 });
