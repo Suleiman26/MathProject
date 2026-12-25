@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { chainOk, lineLen, lineShares, toJs } from '../../equations-advanced/more-testkit.mjs';
+import { chainOk, lineLen, lineShares, lineDeckRules, toJs } from '../../equations-advanced/more-testkit.mjs';
 import { layout, honestyIssues } from '../../../components/geo/geo-core.js';
 import { diagIssues, diagId } from '../../../components/geo/ctx.js';
 import { makeDeck, TEXT, PART, PAIRS, drawing } from './wrong-diagonal.js';
@@ -59,5 +59,5 @@ test('the wrong line stands in every place equally often; blind rates', () => {
   const gone = (c) => { const i = c.lines.findIndex((l) => !/\|2\}/.test(l)); return i < 0 ? 4 : i + 1; }, big = (c) => { const m = c.lines.map((l) => Math.max(0, ...(l.replace(/d_\d/g, '').match(/\d+/g) || []).map(Number))); return m.indexOf(Math.max(...m)) + 1; };
   console.log(`cards ${different(cards)} pairs, ${uniq.length} solutions; shares ${s.map((x) => x.toFixed(2))}; longest ${rate((c) => { const l = c.lines.map(lineLen); return l.indexOf(Math.max(...l)) + 1; })}; the line where ":2" disappears ${rate(gone)}; the first line with the biggest number ${rate(big)}`);
   assert.ok(different(cards) >= 50);
-  cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); });
+  lineDeckRules(makeDeck, seeded, (c) => c.kind === '3same' && c.d === 12 && c.e === 8, 600);
 });

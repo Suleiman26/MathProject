@@ -8,13 +8,14 @@ import '@/styles/qt-ea-b5.css';
 import StepRun from '../statistics/more-run';
 import { Glued } from '../statistics/more-ui';
 import { Eq, Solved } from './b5-ui';
-import { LINE_TEXT, lineStep } from './more-kit';
+import { LINE_TEXT, lineStep, oneDeck } from './more-kit';
 import { makeDeck, TEXT, check2, solved2, lesson } from './frac-slip';
 
+const deck = oneDeck(makeDeck);
 export default function FracSlip() {
   return (
     <StepRun
-      makeDeck={makeDeck}
+      makeDeck={deck}
       cls="qea qeb"
       view={(it) => ({
         title: TEXT.title,

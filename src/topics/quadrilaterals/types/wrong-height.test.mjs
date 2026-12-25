@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { chainOk, lineLen, lineShares, toJs } from '../../equations-advanced/more-testkit.mjs';
+import { chainOk, lineLen, lineShares, lineDeckRules, toJs } from '../../equations-advanced/more-testkit.mjs';
 import { makeDeck, TEXT } from './wrong-height.js';
 import { shows, figOk, textOk, wrongTexts, different, long } from './qd-testkit.mjs';
 
@@ -53,5 +53,5 @@ test('the wrong line stands in every place equally often; blind rates', () => {
   const rate = (f) => (cards.filter((c) => f(c) === c.bad).length / cards.length).toFixed(2), most = (c, g) => { const l = c.lines.map(g); return l.indexOf(Math.max(...l)) + 1; };
   console.log(`cards ${different(cards)} number sets, ${uniq.length} solutions; shares ${s.map((x) => x.toFixed(2))}; longest ${rate((c) => most(c, lineLen))}; a fraction → line 1, else 2 ${rate((c) => (/\|/.test(c.lines[0]) ? 1 : 2))}; else 3 ${rate((c) => (/\|/.test(c.lines[0]) ? 1 : 3))}`);
   assert.ok(different(cards) >= 100);
-  cards.forEach((c, i) => { if (i) assert.notEqual(c.sig, cards[i - 1].sig); });
+  lineDeckRules(makeDeck, seeded, (c) => c.kind === '2side' && c.a === 5 && c.b === 8 && c.h === 4, 600);
 });

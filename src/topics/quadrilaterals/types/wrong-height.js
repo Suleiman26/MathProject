@@ -1,8 +1,8 @@
 /* qtype qd-4-2-b "מצאו את הטעות": a student's solution for the area of a parallelogram, three lines, exactly one of them wrong. Tap it, then
    type the right area. The slanted side in the height's place (Sulaiman's mistake) stands in line 1 (the formula) or in line 2 (the numbers);
-   the wrong line is 1, 2 or 3 equally often. Pure, no React. Screen: ./WrongHeight.jsx */
-import { pick, LINE_TEXT } from '../../equations-advanced/more-kit.js';
-import { para, withSides, height, checkNums, deck, fitH, issues } from './qd-kit.js';
+   the wrong line is 1, 2 or 3 equally often, on the first card too (lineDeck). Pure, no React. Screen: ./WrongHeight.jsx */
+import { pick, lineDeck, LINE_TEXT } from '../../equations-advanced/more-kit.js';
+import { para, withSides, height, checkNums, fitH, issues } from './qd-kit.js';
 import { cm2, heightClear } from './measures.js';
 import { mistake } from '../../../components/geo/story-core.js';
 
@@ -12,7 +12,7 @@ export const TEXT = {
 };
 export const H = 168;
 /** the kinds: the line of the mistake + what the student did */
-export const KINDS = { '1side': 1, '1half': 1, '2side': 1, '2base': 1, '3sum': 1, '3times': 1 };
+export const LINES = { 1: { '1side': 1, '1half': 1 }, 2: { '2side': 1, '2base': 1 }, 3: { '3sum': 1, '3times': 1 } };
 
 /** b = the base (lying), h = the height to it, a = the slanted side */
 export function figOf({ a, b, h }, lean) {
@@ -76,4 +76,4 @@ export function makeCard(r, kind, key) {
   c.done = `[[${b} · ${h} = ${S}]], והשטח הוא ${cm2(S)}`;
   return c;
 }
-export const makeDeck = (r = Math.random) => deck(r, { first: 'his', kinds: Object.keys(KINDS), weights: Object.values(KINDS), make: makeCard, prefix: 'wh' });
+export const makeDeck = (r = Math.random) => lineDeck(r, LINES, makeCard, 'wh', { line: 2, card: (key) => makeCard(r, 'his', key) });

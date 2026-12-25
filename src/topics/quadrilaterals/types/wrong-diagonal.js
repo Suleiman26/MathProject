@@ -1,10 +1,10 @@
 /* qtype qd-6-4-c "פתרון עם טעות": the area of a kite and one diagonal are given; a student looks for the other one, four lines, exactly one of
    them wrong. Tap it, then type the right diagonal. The forgotten 2 (Sulaiman's mistake) stands in line 1 (formula), 2 (numbers) or 3 (both
-   sides times 2); the wrong line is 1, 2, 3 or 4 equally often. Pure, no React. Screen: ./WrongDiagonal.jsx */
-import { pick, LINE_TEXT } from '../../equations-advanced/more-kit.js';
+   sides times 2); the wrong line is 1, 2, 3 or 4 equally often, on the first card too (lineDeck). Pure, no React. Screen: ./WrongDiagonal.jsx */
+import { pick, lineDeck, LINE_TEXT } from '../../equations-advanced/more-kit.js';
 import { honestyIssues } from '../../../components/geo/geo-core.js';
 import { diagId } from '../../../components/geo/ctx.js';
-import { checkNums, deck } from './qd-kit.js';
+import { checkNums } from './qd-kit.js';
 import { cm, cm2, near } from './measures.js';
 import { withDiags } from './story-kit.js';
 
@@ -33,8 +33,8 @@ export function drawing(p, q) {
 }
 export const PART = { p: diagId('T', 'B'), q: diagId('L', 'R') };
 
-/** the kinds: the line of the mistake + what the student did. 6 for every line; "the line where the 2 disappears" is right on half of the cards */
-export const KINDS = { '1half': 3, '1plus': 3, '2half': 3, '2plus': 3, '3same': 4, '3down': 2, '4minus': 2, '4times': 4 };
+/** the kinds: the line of the mistake + what the student did. "the line where the 2 disappears" is right on half of the cards */
+export const LINES = { 1: { '1half': 1, '1plus': 1 }, 2: { '2half': 1, '2plus': 1 }, 3: { '3same': 2, '3down': 1 }, 4: { '4minus': 1, '4times': 2 } };
 const WHY = {
   '1half': 'בנוסחה של שטח דלתון מכפלת האלכסונים מחולקת ב-[[2]]',
   '1plus': 'בנוסחה של שטח דלתון כופלים את האלכסונים, וכאן הם חוברו',
@@ -87,4 +87,4 @@ export function makeCard(r, kind, key) {
   c.done = `[[${2 * S} : ${d} = ${e}]], והאלכסון השני הוא ${cm(e)}`;
   return c;
 }
-export const makeDeck = (r = Math.random) => deck(r, { first: 'his', kinds: Object.keys(KINDS), weights: Object.values(KINDS), make: makeCard, prefix: 'wd' });
+export const makeDeck = (r = Math.random) => lineDeck(r, LINES, makeCard, 'wd', { line: 3, card: (key) => makeCard(r, 'his', key) });

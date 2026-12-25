@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 /* test helpers of the equations-advanced qtypes (not shipped to the page): math text → a JS function of x, so the
    tests check the SHOWN text independently of the generators' coefficients. */
 export function toJs(s) {
@@ -48,4 +49,23 @@ export function lineShares(cards) {
   const out = cards[0].lines.map(() => 0);
   for (const c of cards) out[c.bad - 1] += 1 / cards.length;
   return out;
+}
+/** the rules of lineDeck, on many visits of 24 cards: every place equally often, on the first card too; never the same place
+    three times running; no card back within 5 cards; keys differ; own (a test of a card) = the first card of its line */
+export function lineDeckRules(makeDeck, seeded, own = null, runs = 1500) {
+  const all = {}, first = {}; let n = 0, missing = 0;
+  for (let s = 1; s <= runs; s++) {
+    const d = makeDeck(seeded(s * 7919)), cs = Array.from({ length: 24 }, d);
+    first[cs[0].bad] = (first[cs[0].bad] || 0) + 1 / runs;
+    cs.forEach((c, i) => {
+      all[c.bad] = (all[c.bad] || 0) + 1; n += 1;
+      if (i > 1) assert.ok(!(c.bad === cs[i - 1].bad && c.bad === cs[i - 2].bad), 'the same place three times running');
+      for (let k = Math.max(0, i - 5); k < i; k++) assert.notEqual(c.sig, cs[k].sig, `back after ${i - k}: ${c.sig}`);
+    });
+    assert.equal(new Set(cs.map((c) => c.key)).size, cs.length);
+    if (own) { const at = cs.findIndex(own); if (at < 0) missing += 1; else assert.equal(cs.findIndex((c) => c.bad === cs[at].bad), at); }
+  }
+  assert.ok(missing / runs < 0.01, `his card is missing in ${missing} visits`);   // only when its line never came up: (3/4)^24
+  const L = makeDeck(seeded(1))().lines.length;
+  for (let k = 1; k <= L; k++) { assert.ok(Math.abs(all[k] / n - 1 / L) < 0.01, `line ${k}: ${all[k] / n}`); assert.ok(Math.abs(first[k] - 1 / L) < 0.04, `line ${k} first: ${first[k]}`); }
 }

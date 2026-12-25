@@ -5,12 +5,14 @@
 import React from 'react';
 import { QsRun, EqHead, Solved, Glued } from './qs-ui';
 import { LINE_TEXT, lineStep } from './qs-kit';
+import { oneDeck } from '../../equations-advanced/more-kit';
 import { makeDeck, TEXT, rows2, check2, solved2, lesson } from './formula-slip';
 
+const deck = oneDeck(makeDeck);
 export default function FormulaSlip() {
   return (
     <QsRun
-      makeDeck={makeDeck}
+      makeDeck={deck}
       cls="is-x"
       view={(it) => ({
         title: TEXT.title,

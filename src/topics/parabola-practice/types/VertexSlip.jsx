@@ -4,13 +4,14 @@
    lineStep of equations-advanced/more-kit.js), step 2 the right vertex. Frame: PPRun (./pp-ui.jsx). Logic: ./vertex-slip.js */
 import React from 'react';
 import { PPRun, Glued } from './pp-ui';
-import { LINE_TEXT, lineStep } from '../../equations-advanced/more-kit';
+import { LINE_TEXT, lineStep, oneDeck } from '../../equations-advanced/more-kit';
 import { makeDeck, TEXT, rows2, check2, solved2, lesson } from './vertex-slip';
 
+const deck = oneDeck(makeDeck);
 export default function VertexSlip() {
   return (
     <PPRun
-      makeDeck={makeDeck}
+      makeDeck={deck}
       cls="ppk-slip"
       view={(it) => ({
         title: TEXT.title,

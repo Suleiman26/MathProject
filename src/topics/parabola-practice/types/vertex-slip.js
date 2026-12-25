@@ -2,44 +2,52 @@
    A student looks for the vertex, four lines, exactly one wrong: 1 x = {-b|2a} with the numbers (written as in his lesson:
    {-(-8)|2*2}), 2 its value, 3 y with that x put in, 4 its value. Step 1 tap the wrong line, step 2 type the right x and y.
    y = ax^2 + bx + c: a ∈ ±1..±3, h whole ≠ 0, |h| ≤ 6, |b| ≤ 12, |c| ≤ 9 (Fable: line 3 stays on one line at 320px), |k| ≤ 30.
-   Kinds (bag 10):
-     MINUS 4    line 1: b instead of -b (his own mistake)    A2 1       line 1: a instead of 2a (|a| > 1)
-     NEGSQ 3    line 4: (-2)^2 worked out as negative        DIVSIGN 2  line 2: the sign of the quotient turned
-   Line 3 is never wrong. NEGSQ needs a negative x, so the other kinds show a negative x on ~61% of their cards (NEG_X, weighed
-   so that neither "the x is negative → line 4, else 1" nor "a and b have the same sign → 4, else 1" passes 50%, test). b is positive and negative equally inside every kind (a minus on line 1 says
-   nothing). Pure logic, no React. Tests: ./vertex-slip.test.mjs */
-import { fq, ltr, pick, deckOf, readRows } from './pp-kit.js';
-import { bag, withFixed, par, LINE_TEXT } from '../../equations-advanced/more-kit.js';
+   Every line is the wrong one equally often (lineDeck). Kinds, with their weights inside the line:
+     1  MINUS 3    b instead of -b (his own mistake)         A2 1       a instead of 2a (|a| > 1)
+     2  DIVSIGN    the sign of the quotient turned
+     3  NOSQ 1     the square forgotten: 2*3 - 8*3 + 1       LOSTNEG 1  x = -2 put in the second place without its minus
+     4  NEGSQ 2    (-2)^2 worked out as negative             ORDER 1    2*3^2 worked out as (2*3)^2 (|a| > 1)
+   A2, LOSTNEG and NEGSQ need a negative x, so the other kinds are weighed (NEG_X) until every line shows a negative x on
+   ~2/3 of its cards: the sign of x says nothing about the line. b is positive and negative equally inside every kind (a minus on
+   line 1 says nothing). Pure logic, no React. Tests: ./vertex-slip.test.mjs */
+import { fq, ltr, pick, readRows } from './pp-kit.js';
+import { lineDeck, par, LINE_TEXT } from '../../equations-advanced/more-kit.js';
 import { same } from '../../statistics/num-check.js';
 import { num } from '../../new/core.js';
 
 export const TEXT = { title: 'איפה הטעות?', ask2: 'מהו הקודקוד הנכון?' };
-export const KINDS = ['MINUS', 'A2', 'NEGSQ', 'DIVSIGN'];
-export const WEIGHTS = [4, 1, 3, 2];
-const BAD = { MINUS: 1, A2: 1, DIVSIGN: 2, NEGSQ: 4 };
-const NEG_X = { MINUS: 0.5, A2: 1, NEGSQ: 1, DIVSIGN: 0.65 };
+export const LINES = { 1: { MINUS: 3, A2: 1 }, 2: { DIVSIGN: 1 }, 3: { NOSQ: 1, LOSTNEG: 1 }, 4: { NEGSQ: 2, ORDER: 1 } };
+const BAD = { MINUS: 1, A2: 1, DIVSIGN: 2, NOSQ: 3, LOSTNEG: 3, NEGSQ: 4, ORDER: 4 };
+const NEG_X = { MINUS: 0.55, A2: 1, DIVSIGN: 0.66, NOSQ: 0.33, LOSTNEG: 1, NEGSQ: 1, ORDER: 0 };
+const X_RIGHT = ['NOSQ', 'LOSTNEG', 'NEGSQ', 'ORDER'];                      // the student's x is still the right one
 
 const y0 = (a, b, c, x) => a * x * x + b * x + c;
-/** the substitution line: 2*(-2)^2 - 8*(-2) + 1 */
-export function putIn(a, b, c, x) {
+/** the substitution line: 2*(-2)^2 - 8*(-2) + 1; slip NOSQ: 2*(-2) - 8*(-2) + 1, LOSTNEG: 2*(-2)^2 - 8*2 + 1 */
+export function putIn(a, b, c, x, slip) {
   const A = a === 1 ? '' : a === -1 ? '-' : `${a}*`;
-  return `${A}${par(x)}^2 ${b < 0 ? '-' : '+'} ${Math.abs(b)}*${par(x)}${c ? ` ${c < 0 ? '-' : '+'} ${Math.abs(c)}` : ''}`;
+  return `${A}${par(x)}${slip === 'NOSQ' ? '' : '^2'} ${b < 0 ? '-' : '+'} ${Math.abs(b)}*${par(slip === 'LOSTNEG' ? -x : x)}${c ? ` ${c < 0 ? '-' : '+'} ${Math.abs(c)}` : ''}`;
 }
 function build(kind, a, h, c, key) {
   const b = -2 * a * h, k = y0(a, b, c, h);
-  const x = kind === 'A2' ? 2 * h : kind === 'NEGSQ' ? h : -h;             // the student's x
-  const y = kind === 'NEGSQ' ? -a * h * h + b * h + c : y0(a, b, c, x);    // and y
+  const x = kind === 'A2' ? 2 * h : X_RIGHT.includes(kind) ? h : -h;       // the student's x
+  const y = {                                                              // and y
+    NOSQ: a * h + b * h + c, LOSTNEG: a * h * h - b * h + c, NEGSQ: -a * h * h + b * h + c, ORDER: a * a * h * h + b * h + c,
+  }[kind] ?? y0(a, b, c, x);
   if (Math.abs(b) > 12 || Math.abs(k) > 30 || Math.abs(y) > 60) return null;
-  if ((kind === 'A2' && Math.abs(a) === 1) || (kind === 'NEGSQ' && h > 0)) return null;
+  if ((kind === 'A2' && Math.abs(a) === 1) || (['NEGSQ', 'LOSTNEG'].includes(kind) && h > 0)) return null;
+  if ((kind === 'ORDER' && Math.abs(a) === 1) || (x === h && y === k)) return null;
   const top = kind === 'MINUS' ? num(b) : b < 0 ? `-(${b})` : `-${b}`;
   return {
     key, kind, a, b, c, h, k, x, y, bad: BAD[kind], sig: `${kind}|${a}|${b}|${c}`, eq: `y = ${fq(a, b, c)}`,
-    lines: [`x = {${top}|${kind === 'A2' ? a : `2*${par(a)}`}}`, `x = ${num(x)}`, `y = ${putIn(a, b, c, x)}`, `y = ${num(y)}`],
+    lines: [`x = {${top}|${kind === 'A2' ? a : `2*${par(a)}`}}`, `x = ${num(x)}`, `y = ${putIn(a, b, c, x, kind)}`, `y = ${num(y)}`],
     why: {
       MINUS: 'בנוסחה כתוב [[-b]], אבל כאן כתבו את [[b]] עצמו',
       A2: 'במכנה של הנוסחה כתוב [[2a]], אבל כאן כתבו רק [[a]]',
       DIVSIGN: 'הסימן של תוצאת החילוק לא נכון',
+      NOSQ: 'במשוואה כתוב [[x^2]], אבל בהצבה הריבוע נשכח',
+      LOSTNEG: 'את [[x]] מציבים בשני המקומות עם המינוס שלו, ובאחד מהם המינוס נשכח',
       NEGSQ: 'מספר שלילי בריבוע הוא מספר חיובי',
+      ORDER: 'קודם מעלים בריבוע, ורק אחר כך כופלים במספר שלפניו',
     }[kind],
   };
 }
@@ -58,11 +66,7 @@ export function make(r = Math.random, kind = 'MINUS', key = 's1') {
   const cell = `${r() < NEG_X[kind] ? 'n' : 'p'}${r() < 0.5 ? 'n' : 'p'}`;
   return build(kind, ...pick(r, p[cell]), key);
 }
-export const FIXED = [(key) => build('MINUS', 2, 2, 1, key)];
-export function makeDeck(r = Math.random) {
-  const next = bag(r, KINDS, WEIGHTS);
-  return withFixed(r, deckOf((q, key) => make(q, next(), key), r, 's'), FIXED);
-}
+export const makeDeck = (r = Math.random) => lineDeck(r, LINES, make, 's', { line: 1, card: (key) => build('MINUS', 2, 2, 1, key) });
 
 /* step 2 */
 export const rows2 = [{ name: ltr('x =') }, { name: ltr('y =') }];

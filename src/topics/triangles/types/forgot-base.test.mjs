@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { lintW, chainOk, lineLen } from '../../equations-advanced/more-testkit.mjs';
+import { lintW, chainOk, lineLen, lineDeckRules } from '../../equations-advanced/more-testkit.mjs';
 import { layout, honestyIssues, angleDeg, snugH } from '../../../components/geo/geo-core.js';
 import { makeDeck, TEXT } from './forgot-base.js';
 
@@ -46,6 +46,5 @@ test('messages and texts: clean, true, never the right number', () => {
 });
 test('the drawing and the deck', () => {
   for (const c of new Map(cards.map((x) => [x.base, x])).values()) { assert.deepEqual(honestyIssues(c.fig), []); assert.deepEqual(layout(c.fig, { H: snugH(c.fig) }).errors, []); }
-  const share = [0, 0, 0]; cards.forEach((c, i) => { share[c.bad - 1] += 1 / 3000; if (i) assert.notEqual(c.sig, cards[i - 1].sig); });
-  for (const s of share) assert.ok(Math.abs(s - 1 / 3) < 0.01);
+  lineDeckRules(makeDeck, seeded);
 });

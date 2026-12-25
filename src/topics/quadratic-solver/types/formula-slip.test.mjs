@@ -1,11 +1,12 @@
 // qtypes qs-4-1-c "טעות בנוסחה": node --test src/topics/quadratic-solver/types/formula-slip.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeDeck, pool, KINDS, TEXT, check2, solved2, lesson, rightX, last } from './formula-slip.js';
-import { LINE_TEXT, lineStep } from './qs-kit.js';
-import { chainOk, lineLen, lineShares } from '../../equations-advanced/more-testkit.mjs';
-import { deal, okText, fx, pieces, nums, share, near, noRepeat, keysUnique, fixedDealt, sidesOf, srt, pct } from './qs-testkit.mjs';
+import { makeDeck, pool, LINES, TEXT, check2, solved2, lesson, rightX, last } from './formula-slip.js';
+import { LINE_TEXT, lineStep, seeded } from './qs-kit.js';
+import { chainOk, lineLen, lineShares, lineDeckRules } from '../../equations-advanced/more-testkit.mjs';
+import { deal, okText, fx, pieces, nums, share, near, noRepeat, keysUnique, sidesOf, srt, pct } from './qs-testkit.mjs';
 
+const KINDS = Object.values(LINES).flatMap(Object.keys);
 const cs = deal(makeDeck, 41, 4000);
 const val = (s) => fx(s)(0), eqs = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
 /** the four lines read back from what is SHOWN */
@@ -40,22 +41,24 @@ test('4000 cards from the SHOWN text: exactly one wrong line, every later line f
     for (const t of [`[[${it.eq}]]`, solved2(it), lesson(it), TEXT.ask2]) okText(t);
     assert.equal(lineStep(it).right, String(it.bad)); assert.ok(eqs([1, -1].map((g) => val(rightX(it).slice(4).replace('± ', g > 0 ? '+ ' : '- '))), right));
   }
-  noRepeat(cs); keysUnique(cs); fixedDealt(makeDeck, (c) => c.eq === '2x^2 + 3x - 2 = 0' && c.lines[2] === 'x = {-3 ± 5|2}' && c.lines[3] === '[[x = 1]] או [[x = -4]]' && c.bad === 3);
+  noRepeat(cs); keysUnique(cs); lineDeckRules(makeDeck, seeded, (c) => c.eq === '2x^2 + 3x - 2 = 0' && c.lines[2] === 'x = {-3 ± 5|2}' && c.lines[3] === '[[x = 1]] או [[x = -4]]' && c.bad === 3);
 });
 test('why is true for its card', () => {
   for (const it of cs) {
     const z = read(it);
     if (it.kind === 'DIV2') assert.ok(z.den === 2 && it.a !== 1); if (it.kind === 'MINUSB') assert.equal(z.m, it.b); if (it.kind === 'NOA') assert.equal(z.a1, undefined);
     if (it.kind === 'LAST') { const [e] = pieces(it.why); assert.ok(val(e) / z.den !== z.xs[1] && val(e) === -it.b - it.s, it.why); }
+    if (it.kind === 'CSIGN') assert.ok(it.c < 0 && z.c1 === -it.c && z.a1 === String(it.a));
+    if (it.kind === 'DROPC') assert.ok(z.sub === -4 * it.a && z.c1 === it.c);
     if (it.kind === 'DSIGN') assert.ok(/שלילי/.test(it.why) ? it.c < 0 && z.sub < 0 : it.c > 0 && z.sub > 0);
   }
   assert.deepEqual([last(3, 5), last(5, 3), last(-3, 5), last(-5, 3)], [-2, 8, 2, null]);
 });
 test('shares, pools, and what the look alone gives', () => {
   const ls = lineShares(cs), best = (f) => { const g = {}; for (const c of cs) { const k = f(c); (g[k] = g[k] || [0, 0, 0, 0])[c.bad - 1] += 1 / cs.length; } return Object.values(g).reduce((s, v) => s + Math.max(...v), 0); };
-  KINDS.forEach((k, i) => near(share(cs, (c) => c.kind === k), [0.35, 0.1, 0.3, 0.15, 0.1][i], 0.02, k));
-  assert.ok(Math.max(...ls) <= 0.5 && ls.filter((v) => v < 0.095).length === 0, ls);
+  KINDS.forEach((k, i) => near(share(cs, (c) => c.kind === k), [1 / 6, 1 / 12, 1 / 6, 1 / 12, 3 / 16, 1 / 16, 1 / 4][i], 0.02, k));
+  ls.forEach((v) => near(v, 0.25, 0.02));
   const looks = { sign_c: best((c) => c.c > 0), sign_b: best((c) => c.b > 0), a: best((c) => c.a), signs: best((c) => `${c.b > 0}${c.c > 0}`) };
   console.log(`  qs-4-1-c: lines ${ls.map(pct).join(' ')}; best by ${Object.entries(looks).map(([k, v]) => `${k} ${pct(v)}`).join(', ')}; pools ${KINDS.map((k) => `${k} ${pool(k).length}`).join(', ')}`);
-  for (const v of Object.values(looks)) assert.ok(v < 0.55, JSON.stringify(looks));
+  for (const v of Object.values(looks)) assert.ok(v < 0.45, JSON.stringify(looks));
 });

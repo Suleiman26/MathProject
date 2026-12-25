@@ -268,7 +268,7 @@ export const tooPlain = (r, x, L) => x === L && r() < 0.7;
    step with `lines: true` (../statistics/more-run.jsx). Tests: chainOk in ./more-testkit.mjs. */
 export const LINE_TEXT = {
   head: 'לפניכם פתרון של תלמיד. בדיוק באחת השורות יש טעות, והשורות שאחריה ממשיכות ממנה',
-  label: '1. איפה הטעות?', ask: 'לחצו על השורה שבה הטעות', label2: '2. התשובה הנכונה',
+  label: '1. איפה הטעות?', ask: 'השוו כל שורה למה שכתוב מעליה, ולחצו על השורה שבה הטעות', label2: '2. התשובה הנכונה',
   early: 'השורה הזאת נכונה. הטעות מופיעה אחר כך',
   late: 'השורה הזאת ממשיכה נכון מהשורה שלפניה. הטעות מופיעה קודם',
   same: 'זו התוצאה של הפתרון עם הטעות',
@@ -282,3 +282,32 @@ export const lineStep = (it) => ({
   kind: 'choice', lines: true, label: LINE_TEXT.label, ask: LINE_TEXT.ask,
   opts: lineOpts(it.lines), right: String(it.bad), why: it.why, wrong: lineWrong(it.bad),
 });
+/**
+ * The deck of such cards (boards #188, #205: "the mistake is always in the same place"): the place of the mistake is
+ * drawn evenly for every card, the first one too, and is never the same three times running.
+ * lines = { 1: { KIND: weight, … }, 2: … } (the kinds of every line; within a line each kind gets exactly its weight);
+ * make(r, kind, key) → card with .sig and .bad; own = { line, card: (key) => card }: Sulaiman's own example, dealt as the
+ * first card whose mistake is in that line (so it does not decide where the first mistake is). A card does not come
+ * back within 5 cards.
+ */
+export function lineDeck(r, lines, make, prefix, own = null) {
+  const nos = Object.keys(lines).map(Number);
+  const kinds = Object.fromEntries(nos.map((k) => [k, bag(r, Object.keys(lines[k]), Object.values(lines[k]))]));
+  let mine = own, ahead = own ? own.card('probe').sig : null, n = 0;
+  const places = [], sigs = [];
+  return () => {
+    let line;
+    do line = pick(r, nos); while (places.length === 2 && places.every((x) => x === line));
+    n += 1;
+    let it;
+    if (mine && mine.line === line) { it = mine.card(`${prefix}${n}`); mine = null; ahead = null; } else {
+      const kind = kinds[line]();
+      for (let t = 0; t < 60; t++) { it = make(r, kind, `${prefix}${n}`); if (it.sig !== ahead && !sigs.includes(it.sig)) break; }
+    }
+    places.push(line); if (places.length > 2) places.shift();
+    sigs.push(it.sig); if (sigs.length > 5) sigs.shift();
+    return it;
+  };
+}
+/** one deck while the page is open: leaving the tab and coming back goes on with it (the places stay even) */
+export const oneDeck = (makeDeck) => { let d = null; return () => d || (d = makeDeck()); };

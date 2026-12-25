@@ -44,12 +44,6 @@
     html[data-page="circle"] #root .qcir .stn-in:not(.stn-in--fr) { width: 92px; }
   }
 
-  /* cir-4-1-b: the students' solution, numbered lines */
-  html[data-page="circle"] #root .qcir-lines { margin: 0 auto 14px; padding: 4px 14px; max-width: 420px; list-style: none; border-radius: 14px; background: var(--surface-2, #f7f6f3); border: 1px solid var(--line, #e7e5e0); }
-  html[data-page="circle"] #root .qcir-lines li { display: flex; align-items: center; gap: 14px; min-height: 44px; }
-  html[data-page="circle"] #root .qcir-lines li + li { border-top: 1px solid var(--line, #e7e5e0); }
-  html[data-page="circle"] #root .qcir-ln { flex: none; font-size: .92rem; font-weight: 700; color: var(--ink-2, #44423d); }
-  html[data-page="circle"] #root .qcir-lm { flex: 1; text-align: center; font-size: 1.15rem; }
 
   /* cir-2-1-e: a circle cut into equal parts (his CircleSVG colours), its caption under it */
   .qcir-cut { margin: 0 auto; width: 100%; }

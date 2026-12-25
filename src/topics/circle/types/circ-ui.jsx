@@ -3,7 +3,7 @@
    CircRun   the statistics StepRun frame (imported, not copied) + the math styles of the "חדש" module (not on this page).
    Pic       Sulaiman's own CircleSVG (../Topic.jsx, read-only): showDiam + dVal, or rVal.
    PI / DEG  the unit of a number box: drawn right after the number, left to right ("26 π"), see qt-circ-more.css.
-   Head / Solved / Lines: one text line above the steps, a finished step's line, numbered solution lines.
+   Head / Solved: one text line above the steps, a finished step's line.
    Styles: src/styles/qt-circ-more.css (prefix qcir-), loaded by ../more.jsx. Logic: ./circ-kit.js */
 import React from 'react';
 import StepRun from '../../statistics/more-run';
@@ -33,10 +33,3 @@ export const Head = ({ text }) => <p className="srn-story qcir-q"><Txt text={tex
 export const Note = ({ text }) => <p className="qcir-note"><Glued text={text} /></p>;
 export const Ask = ({ text }) => <p className="srn-ask"><Glued text={text} /></p>;
 export const Solved = ({ text }) => <p className="srn-solved-ln"><Txt text={text} /></p>;
-export function Lines({ items, name = 'שורה' }) {
-  return (
-    <ol className="qcir-lines">
-      {items.map((t, i) => <li key={i}><span className="qcir-ln">{name} {i + 1}</span><span className="qcir-lm"><Glued text={`[[${t}]]`} /></span></li>)}
-    </ol>
-  );
-}

@@ -1,9 +1,11 @@
 // node --test src/topics/circle/types/area-error.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeDeck, TEXT, OPTS, head, lines, right, reason, check, msg, shown, solved } from './area-error.js';
+import { makeDeck, TEXT, head, lines, reason, check, msg, shown, solved } from './area-error.js';
+import { lineStep } from '../../equations-advanced/more-kit.js';
+import { lineDeckRules } from '../../equations-advanced/more-testkit.mjs';
 import { seeded } from './circ-kit.js';
-import { lint, noStop, sample, deckRules, share, about, maths, passes } from './circ-testkit.mjs';
+import { lint, noStop, sample, share, about, maths, passes } from './circ-testkit.mjs';
 
 const cards = sample(makeDeck, seeded(42), 3500);
 /** which shown lines do not follow from the line before them (line 1: from the diameter; line 2: S = π·r², from line 1) */
@@ -14,20 +16,21 @@ function badLines(it) {
   const v = m[2] === '^2' ? Number(m[1]) ** 2 : 2 * Number(m[1]); if (c !== `S = ${v}π`) bad.push('3');
   return bad;
 }
-test('exactly one wrong line (or none), and it is the right option', () => {
-  deckRules(makeDeck, seeded, 1);
+test('exactly one wrong line, and it is the right one to tap', () => {
+  lineDeckRules(makeDeck, seeded, (c) => c.kind === 'FORMULA' && c.r === 6);
   for (const it of cards) {
     const bad = badLines(it);
-    assert.deepEqual(bad, right(it) === '0' ? [] : [right(it)], JSON.stringify(it));
-    assert.equal(OPTS.filter((o) => o.key === right(it)).length, 1);
+    const step = lineStep(it);
+    assert.deepEqual(bad, [step.right], JSON.stringify(it));
+    assert.deepEqual(step.opts.map((o) => o.text), lines(it).map((l) => `[[${l}]]`));
     const r = Number(maths(head(it))[0]) / 2;
     assert.ok(passes(check(it, [String(r * r)])));
-    if (it.kind !== 'NONE') assert.notEqual(shown(it), r * r);
-    if (right(it) !== '0') assert.match(reason(it), new RegExp(`בשורה ${right(it)}`));
+    assert.notEqual(shown(it), r * r);
+    assert.doesNotMatch(`${head(it)}${reason(it)}`, /בשורה \d/);
   }
 });
 test('messages of step 2; nothing before step 2 prints the right area', () => {
-  for (const it of cards.filter((c) => c.kind !== 'NONE')) {
+  for (const it of cards) {
     const m = (v) => { const z = check(it, [String(v)]); assert.deepEqual(z.ok, [false]); return z.msgs[0]; };
     assert.match(m(shown(it)), /עם הטעות/); assert.match(m(it.r), /צריך את הרדיוס/); assert.match(m(1), /בעצמו/);
     if (it.kind === 'DIAM') assert.match(m(2 * it.r), /ההיקף/); else assert.match(m(4 * it.r ** 2), /הקוטר בריבוע/);
@@ -43,7 +46,7 @@ test('texts', () => {
   }
 });
 test('rates', () => {
-  const by = OPTS.map((o) => share(cards, (it) => right(it) === o.key));
-  by.slice(0, 3).forEach((x) => about(x, 2 / 7)); about(by[3], 1 / 7);
+  const by = [1, 2, 3].map((k) => share(cards, (it) => it.bad === k));
+  by.forEach((x) => about(x, 1 / 3));
   console.log(`cir-4-1-b: best blind guess ${Math.max(...by).toFixed(3)}`);
 });

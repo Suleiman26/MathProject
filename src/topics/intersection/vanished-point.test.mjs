@@ -1,11 +1,12 @@
 // qtypes ix-2-1-c "נקודה שנעלמה": node --test src/topics/intersection/vanished-point.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeDeck, KINDS, TEXT, check2, solved2, lesson, graphOf } from './vanished-point.js';
-import { LINE_TEXT, lineStep } from '../equations-advanced/more-kit.js';
-import { chainOk, lineLen, lineShares } from '../equations-advanced/more-testkit.mjs';
-import { yOf, fx, ok, cards, deckRules, pieces } from './more-testkit.mjs';
+import { makeDeck, LINES, TEXT, check2, solved2, lesson, graphOf } from './vanished-point.js';
+import { LINE_TEXT, lineStep, seeded } from '../equations-advanced/more-kit.js';
+import { chainOk, lineLen, lineShares, lineDeckRules } from '../equations-advanced/more-testkit.mjs';
+import { yOf, fx, ok, cards, pieces } from './more-testkit.mjs';
 
+const KINDS = Object.values(LINES).flatMap(Object.keys);
 const N = 4000, cs = cards(makeDeck, 21, N), share = (f) => cs.filter(f).length / N, near = (v, w, t = 0.03) => assert.ok(Math.abs(v - w) <= t, `${v} vs ${w}`), pct = (v) => `${(100 * v).toFixed(1)}%`;
 const xsOf = (l) => (l.includes('[[') ? pieces(l) : [l]).map((p) => Number(p.slice(4)));
 const ptsOf = (l) => (l.includes('[[') ? pieces(l) : [l]).map((p) => p.slice(1, -1).split(', ').map(Number));
@@ -47,14 +48,13 @@ test('4000 cards from the SHOWN text: exactly one wrong line, every later line f
   assert.match(check2(cs[0], ['0', '', '', '']).note, /השלימו גם את ה-/);
 });
 test('shares, and what the look alone gives', () => {
-  [0.4, 0.1, 0.25, 0.25].forEach((w, i) => near(share((c) => c.kind === KINDS[i]), w, 0.02));
-  const ls = lineShares(cs); assert.ok(Math.max(...ls) <= 0.5 && Math.min(...ls) >= 0.095, ls);
-  near(share((c) => c.b === 0), 0.5); near(share((c) => c.k !== 0), 0.5); near(cs.filter((c) => c.kind === 'YVAL' && c.slip).length / cs.filter((c) => c.kind === 'YVAL').length, 0.5, 0.06);
+  const ls = lineShares(cs); assert.equal(KINDS.length, 4); ls.forEach((v) => near(v, 0.25, 0.02));
+  near(share((c) => c.b === 0), 0.3); near(share((c) => c.k !== 0), 0.5); near(cs.filter((c) => c.kind === 'YVAL' && c.slip).length / cs.filter((c) => c.kind === 'YVAL').length, 0.5, 0.06);
   const best = (f) => { const g = {}; for (const c of cs) { const k = f(c); (g[k] = g[k] || [0, 0, 0, 0])[c.bad - 1] += 1 / N; } return Object.values(g).reduce((s, v) => s + Math.max(...v), 0); };
   console.log(`  ix-2-1-c: lines ${ls.map(pct).join(' ')}; "a fraction on line 2 → 2, else the best other line" ${pct(best((c) => c.lines[1].includes('{')))}; best by b = 0 ${pct(best((c) => c.b === 0))}, by the signs of a, m ${pct(best((c) => `${c.a > 0}${c.m > 0}`))}; cards ${new Set(cs.map((c) => c.sig)).size}`);
-  assert.ok(best((c) => c.b === 0) < 0.5);
+  assert.ok(best((c) => c.b === 0) < 0.4);
 });
-test('his own card early; no card twice in a row; keys differ', () => {
-  deckRules(makeDeck, ['LOST|1|0|0|3|0']); const c = cs.find((x) => x.sig === 'LOST|1|0|0|3|0');
+test('his own card is the first one of line 2; the rules of the deck', () => {
+  lineDeckRules(makeDeck, seeded, (c) => c.sig === 'LOST|1|0|0|3|0'); const c = cs.find((x) => x.sig === 'LOST|1|0|0|3|0');
   assert.deepEqual([c.eqs, c.lines], [['y = x^2', 'y = 3x'], ['x^2 = 3x', '{x^2|x} = {3x|x}', 'x = 3', '(3, 9)']]); assert.equal(solved2(c), 'נקודות החיתוך: [[(0, 0)]] וגם [[(3, 9)]]');
 });

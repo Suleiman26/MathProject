@@ -2,19 +2,19 @@
    A student's solution with the root formula, four lines, exactly one wrong: 1 Δ with the numbers, 2 Δ worked out,
    3 x = {-b ± s|2a}, 4 the two solutions. Step 1 tap the wrong line, step 2 type the two right solutions.
    a ∈ {2, 4, 5}, |b| ≤ 13, |c| ≤ 15, no common factor, Δ > 0 a square, right and wrong solutions ≤ 2 decimals.
-   Kinds (bag 20):
-     DIV2 7   line 3: divided by 2, not by 2a (his own mistake)       MINUSB 2  line 3: b instead of -b
-     LAST 6   line 4: the numerator with the minus worked out wrong (see last())
-     NOA 3    line 1: the a of 4ac left out (same habit as his)      DSIGN 2   line 2: the sign of 4ac turned
-   (Fable 2026-12-22: lines 1 and 2 get a share, so only the maths tells. NOA and DSIGN need TWO square numbers under the
-   root: 16 and 12 cards. DIV2 / MINUSB cards whose wrong pair shares a solution with the right one are left out.)
+   Every line is the wrong one equally often (lineDeck). Kinds, with their weights inside the line:
+     1  NOA 2    the a of 4ac left out                        CSIGN 1   c = -3 put in without its minus
+     2  DSIGN 2  the sign of 4ac turned                       DROPC 1   4ac worked out without the c
+     3  DIV2 3   divided by 2, not by 2a (his own mistake)    MINUSB 1  b instead of -b
+     4  LAST     the numerator with the minus worked out wrong (see last())
+   (Lines 1 and 2 need TWO square numbers under the root: 16, 6, 12 and 16 cards. DIV2 / MINUSB cards whose wrong pair shares a solution with the right one are left out.)
    Pure logic, no React. Tests: formula-slip.test.mjs */
-import { num, poly, par, gcd, bag, deckOf, withFixed, pick, solBoxes, X2, LINE_TEXT } from './qs-kit.js';
+import { num, poly, par, gcd, pick, solBoxes, X2, LINE_TEXT } from './qs-kit.js';
+import { lineDeck } from '../../equations-advanced/more-kit.js';
 
 export const TEXT = { title: 'טעות בנוסחה', ask2: 'פתרו נכון, וכתבו את שני הפתרונות' };
-export const KINDS = ['DIV2', 'MINUSB', 'LAST', 'NOA', 'DSIGN'];
-export const WEIGHTS = [7, 2, 6, 3, 2];
-const BAD = { DIV2: 3, MINUSB: 3, LAST: 4, NOA: 1, DSIGN: 2 };
+export const LINES = { 1: { NOA: 2, CSIGN: 1 }, 2: { DSIGN: 2, DROPC: 1 }, 3: { DIV2: 3, MINUSB: 1 }, 4: { LAST: 1 } };
+const BAD = { NOA: 1, CSIGN: 1, DSIGN: 2, DROPC: 2, DIV2: 3, MINUSB: 3, LAST: 4 };
 
 const r9 = (v) => Math.round(v * 1e9) / 1e9;
 const ends2 = (v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-7;
@@ -35,7 +35,8 @@ function build(kind, a, b, c, key) {
   if (s === null || gcd(gcd(a, b), c) !== 1) return null;
   const roots = [r9((-b + s) / (2 * a)), r9((-b - s) / (2 * a))];
   // the student's own numbers: q = what is subtracted from b², t = its root, m = the number before ±, d = the denominator
-  const q = kind === 'NOA' ? 4 * c : 4 * a * c, D2 = kind === 'DSIGN' ? b * b + q : b * b - q, t = root(D2);
+  if (kind === 'CSIGN' && c > 0) return null;
+  const q = kind === 'NOA' ? 4 * c : kind === 'CSIGN' ? -4 * a * c : kind === 'DROPC' ? 4 * a : 4 * a * c, D2 = kind === 'DSIGN' ? b * b + q : b * b - q, t = root(D2);
   if (t === null) return null;
   const m = kind === 'MINUSB' ? b : -b, d = kind === 'DIV2' ? 2 : 2 * a, low = kind === 'LAST' ? last(b, s) : m - t;
   if (low === null) return null;
@@ -44,9 +45,9 @@ function build(kind, a, b, c, key) {
   if (kind !== 'LAST' && wrong.some((x) => roots.includes(x))) return null;
   const minus = kind === 'DSIGN' ? q < 0 : q > 0;
   return {
-    key, kind, a, b, c, D, s, roots, wrong, bad: BAD[kind], sig: `${kind}|${a}|${b}|${c}`, eq: `${poly([a, b, c])} = 0`,
+    key, kind, a, b, c, D, s, roots, wrong, bad: BAD[kind], sig: `${a}|${b}|${c}`, eq: `${poly([a, b, c])} = 0`,
     lines: [
-      `Δ = ${b * b} - 4${kind === 'NOA' ? '' : `*${a}`}*${par(c)}`,
+      `Δ = ${b * b} - 4${kind === 'NOA' ? '' : `*${a}`}*${par(kind === 'CSIGN' ? -c : c)}`,
       `Δ = ${b * b} ${minus ? '-' : '+'} ${Math.abs(q)} = ${D2}`,
       `x = {${num(m)} ± ${t}|${d}}`,
       or(wrong),
@@ -56,6 +57,8 @@ function build(kind, a, b, c, key) {
       MINUSB: 'לפני [[±]] כותבים [[-b]], ולא את [[b]] עצמו',
       LAST: `החישוב של [[${num(m)} - ${t}]] לא נכון`,
       NOA: 'בנוסחה כתוב [[4ac]], וכאן ה-[[a]] חסר',
+      CSIGN: 'כאן [[c]] שלילי, ובהצבה המינוס שלו נשכח',
+      DROPC: 'במכפלה [[4ac]] שכחו לכפול ב-[[c]]',
       DSIGN: c < 0 ? 'כאן [[c]] שלילי, ולכן מחסרים מספר שלילי' : 'מחסרים את [[4ac]], לא מוסיפים',
     }[kind],
   };
@@ -68,8 +71,7 @@ export function pool(kind) {
 }
 const pools = {};
 export function make(r = Math.random, kind = 'DIV2', key = 'l1') { return build(kind, ...pick(r, pools[kind] || (pools[kind] = pool(kind))), key); }
-export const FIXED = [(key) => build('DIV2', 2, 3, -2, key)];
-export function makeDeck(r = Math.random) { return withFixed(r, deckOf(r, bag(r, KINDS, WEIGHTS), make, 'l'), FIXED); }
+export const makeDeck = (r = Math.random) => lineDeck(r, LINES, make, 'l', { line: 3, card: (key) => build('DIV2', 2, 3, -2, key) });
 
 /* step 2: the two right solutions, any order */
 export const rows2 = X2;

@@ -1,6 +1,7 @@
 /* qtype tri-3-6-c "זווית הבסיס שנשכחה": a student's solution that forgot the second base angle. Tap the wrong line, then
-   type the right angle. Two directions: base angle → apex, apex → base angle; the wrong line is 1, 2 or 3, equally often. */
-import { bag, deckOf, pick, LINE_TEXT } from '../../equations-advanced/more-kit.js';
+   type the right angle. Two directions: base angle → apex, apex → base angle; the wrong line is 1, 2, 3 or 4, equally often (lineDeck;
+   line 4 since 2026-12-25: both base angles are there, and one is forgotten in the last calculation). */
+import { lineDeck, pick, LINE_TEXT } from '../../equations-advanced/more-kit.js';
 import { checkBoxes } from '../../statistics/num-check.js';
 import { BASES, isoFig, deg, notAngle } from './iso.js';
 
@@ -16,14 +17,16 @@ const STYLES = {
     1: (b, s) => [['∢A + ∢B = 180°', `∢A + ${b}° = 180°`, `∢A = 180° - ${b}°`, `∢A = ${s}°`], ['∢A + ∢B = 180°', '∢A = 180° - ∢B', `∢A = 180° - ${b}°`, `∢A = ${s}°`]],
     2: (b, s) => [[SUM, `∢A + ${b}° = 180°`, `∢A = 180° - ${b}°`, `∢A = ${s}°`], ['∢B = ∢C', '∢A + ∢B = 180°', `∢A + ${b}° = 180°`, `∢A = ${s}°`]],
     3: (b, s) => [[`∢B = ∢C = ${b}°`, SUM, `∢A + ${b}° = 180°`, `∢A = ${s}°`], [SUM, `∢B = ∢C = ${b}°`, `∢A = 180° - ${b}°`, `∢A = ${s}°`]],
+    4: (b, s) => [[`∢B = ∢C = ${b}°`, SUM, `∢A + ${b}° + ${b}° = 180°`, `∢A = ${s}°`], [SUM, `∢B = ∢C = ${b}°`, `∢A + ${b}° + ${b}° = 180°`, `∢A = ${s}°`]],
   },
   base: {
     1: (a, s) => [['∢A + ∢B = 180°', `${a}° + ∢B = 180°`, `∢B = 180° - ${a}°`, `∢B = ${s}°`], ['∢A + ∢B = 180°', '∢B = 180° - ∢A', `∢B = 180° - ${a}°`, `∢B = ${s}°`]],
     2: (a, s) => [[SUM, `${a}° + ∢B = 180°`, `∢B = 180° - ${a}°`, `∢B = ${s}°`], ['∢B = ∢C', '∢A + ∢B = 180°', `${a}° + ∢B = 180°`, `∢B = ${s}°`]],
     3: (a, s) => [['∢B = ∢C', SUM, `${a}° + ∢B = 180°`, `∢B = ${s}°`], [SUM, `∢B + ∢C = 180° - ${a}°`, `∢B = 180° - ${a}°`, `∢B = ${s}°`]],
+    4: (a, s) => [[SUM, `∢B + ∢C = 180° - ${a}°`, `∢B + ∢C = ${s}°`, `∢B = ${s}°`], ['∢B = ∢C', SUM, `${a}° + ∢B + ∢B = 180°`, `∢B = ${s}°`]],
   },
 };
-export const KINDS = ['apex1', 'apex2', 'apex3', 'base1', 'base2', 'base3'];
+export const LINES = Object.fromEntries([1, 2, 3, 4].map((k) => [k, { [`apex${k}`]: 1, [`base${k}`]: 1 }]));
 
 export function figOf(base) {
   const v = (x) => ({ value: deg(x) });
@@ -57,4 +60,4 @@ export function makeCard(r, kind, key) {
   c.veil = (over) => ({ [dir === 'apex' ? 'a:A' : 'a:B']: over ? 'found' : 'ask', 'a:C': over ? 'found' : 'hide' });
   return c;
 }
-export const makeDeck = (r = Math.random) => deckOf(r, bag(r, KINDS), makeCard, 'fb');
+export const makeDeck = (r = Math.random) => lineDeck(r, LINES, makeCard, 'fb');

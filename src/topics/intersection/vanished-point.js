@@ -2,17 +2,17 @@
    y = ax^2 + bx + k and y = mx + k meet where x = 0 and where x = r = (m - b)/a. A student's solution, four lines, exactly
    one wrong: 1 ax^2 = nx, 2 the way on, 3 x, 4 the points (y from the STRAIGHT LINE). Step 1 tap the wrong line, step 2
    type both points, then the graph. a ∈ ±1, ±2, 3; |b| ≤ 4; |m| ≤ 8; r whole ≠ 0; every y shown |y| ≤ 24.
-   Kinds (bag 20):
-     LOST 8      line 2: both sides divided by x, so one point is lost (his own mistake)
-     MOVE 2      line 1: bx moved without turning its sign (b ≠ 0)
-     ROOTSIGN 5  line 3: the second x with the opposite sign       YVAL 5  line 4: one y worked out wrong
-   (Fable 2026-12-22: LOST 40%, MOVE gives line 1 a share; k ≠ 0 on half of the cards, so the lost point is not always
-   (0, 0).) Half of the cards b = 0, as in his example. "Divided by x" can be seen: that is the lesson itself.
+   Every line is the wrong one equally often (lineDeck):
+     1 MOVE      bx moved without turning its sign (b ≠ 0)
+     2 LOST      both sides divided by x, so one point is lost (his own mistake)
+     3 ROOTSIGN  the second x with the opposite sign       4 YVAL  one y worked out wrong
+   k ≠ 0 on half of the cards, so the lost point is not always (0, 0). b = 0, as in his example, on 40% of the other kinds
+   (30% of all: with more of them, b ≠ 0 would point at line 1). "Divided by x" can be seen: that is the lesson itself.
    Pure logic. Tests: ./vanished-point.test.mjs */
 import { num, poly, factor } from '../new/core.js';
-import { ri, nz, pick, LINE_TEXT } from '../equations-advanced/more-kit.js';
+import { ri, nz, pick, lineDeck, LINE_TEXT } from '../equations-advanced/more-kit.js';
 import { checkNums } from '../linear-function/more-kit.js';
-import { makeDeckOf, at } from './more-kit.js';
+import { at } from './more-kit.js';
 import { graphOf as twoGraphs } from './who-above.js';
 
 export const TEXT = {
@@ -21,8 +21,7 @@ export const TEXT = {
   lost: 'כשמחלקים ב-[[x]] מאבדים את הפתרון [[x = 0]], ולכן מעבירים הכול לאגף אחד ומוציאים גורם משותף',
   check: 'בודקים בסוף: כל נקודת חיתוך נמצאת גם על הישר וגם על הפרבולה',
 };
-export const KINDS = ['LOST', 'MOVE', 'ROOTSIGN', 'YVAL'];
-export const WEIGHTS = [8, 2, 5, 5];
+export const LINES = { 1: { MOVE: 1 }, 2: { LOST: 1 }, 3: { ROOTSIGN: 1 }, 4: { YVAL: 1 } };
 const BAD = { LOST: 2, MOVE: 1, ROOTSIGN: 3, YVAL: 4 };
 const MAXY = 24;
 const p2 = ([x, y]) => `(${num(x)}, ${num(y)})`;
@@ -59,14 +58,13 @@ function build(kind, a, b, k, m, slip, key) {
   };
 }
 export function make(r = Math.random, kind = 'LOST', key = 'v1') {
-  const flat = kind !== 'MOVE' && r() < 0.5 / 0.9, k0 = r() < 0.5, slip = kind === 'YVAL' && r() < 0.5 ? 1 : 0;
+  const flat = kind !== 'MOVE' && r() < 0.4, k0 = r() < 0.5, slip = kind === 'YVAL' && r() < 0.5 ? 1 : 0;
   for (;;) {
     const it = build(kind, pick(r, [1, 1, -1, 2, 3, -2]), flat ? 0 : nz(r, -4, 4), k0 ? 0 : nz(r, -6, 6), ri(r, -8, 8), slip, key);
     if (it) return it;
   }
 }
-export const FIXED = [(key) => build('LOST', 1, 0, 0, 3, 0, key)];
-export const makeDeck = (r = Math.random) => makeDeckOf(r, KINDS, WEIGHTS, make, 'vp', FIXED);
+export const makeDeck = (r = Math.random) => lineDeck(r, LINES, make, 'vp', { line: 2, card: (key) => build('LOST', 1, 0, 0, 3, 0, key) });
 
 /* step 2: both points, in any order; a y is right only together with its x */
 export const rows2 = [{ name: 'x =' }, { name: 'y =' }, { name: 'x =' }, { name: 'y =' }];
