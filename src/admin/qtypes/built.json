@@ -320,20 +320,6 @@
       "ref": "src/topics/equation-solver/RectTab.jsx, rect.js"
     },
     {
-      "id": "es-3-2-d",
-      "date": "2026-12-12",
-      "tab": "3. חוק הפילוג › תרגול נוסף › מכונות מתחלפות",
-      "href": "/topics/equation-solver?ch=3.%20%D7%97%D7%95%D7%A7%20%D7%94%D7%A4%D7%99%D7%9C%D7%95%D7%92&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=machines",
-      "type": "מכונות מתחלפות",
-      "desc": "שתי מכונות: אחת מוסיפה ואז כופלת, השנייה כופלת ואז מוסיפה. מוצאים את המספר שגורם לשתיהן להוציא את אותה תוצאה בכל x, ובודקים עם המחוון.",
-      "answer": [
-        "type-number",
-        "slider"
-      ],
-      "level": "medium",
-      "ref": "src/topics/equation-solver/SwapMachinesTab.jsx, swapMachines.js"
-    },
-    {
       "id": "pr-2-1-f",
       "date": "2026-12-17",
       "tab": "2. חוקי חזקות › תרגול נוסף › אפשר לחבר מעריכים?",
@@ -1565,20 +1551,6 @@
       ],
       "level": "mid",
       "ref": "src/topics/equation-solver/WrongLineTab.jsx, wrongLine.js"
-    },
-    {
-      "id": "es-5-2-d",
-      "date": "2026-12-18",
-      "tab": "5. שאלות מילוליות › תרגול נוסף › מודל פסים לסיפור",
-      "href": "/topics/equation-solver?ch=5.%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9E%D7%99%D7%9C%D7%95%D7%9C%D7%99%D7%95%D7%AA&sub=%D7%AA%D7%A8%D7%92%D7%95%D7%9C%20%D7%A0%D7%95%D7%A1%D7%A3&type=bar-model",
-      "type": "מודל פסים לסיפור",
-      "desc": "סיפור על שתיים או שלוש דמויות (פי k, או חצי/שליש/רבע/חמישית) והסכום שלהן. גוררים פסים שווים לשורה של כל דמות (או לוחצים +), גוררים את הסכום לסוגר של כל הפסים, ומקלידים כמה שווה פס אחד. בסוף: הכמות של כל אחד והמשוואה.",
-      "answer": [
-        "build",
-        "type-number"
-      ],
-      "level": "mid",
-      "ref": "src/topics/equation-solver/BarModelTab.jsx, barModel.js"
     },
     {
       "id": "pr-3-7-d",

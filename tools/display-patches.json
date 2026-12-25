@@ -1273,6 +1273,12 @@
       "old": "        </div>\n        {eqTab==='learn'?<EqLesson onStart={()=>setEqTab('practice')}/>:<>\n",
       "new": "          <button className={`sub-tab ${eqTab==='more'?'active':''}`} onClick={()=>setEqTab('more')}>תרגול נוסף</button>\n        </div>\n        {eqTab==='learn'?<EqLesson onStart={()=>setEqTab('practice')}/>:eqTab==='more'?<ChapterMore chId=\"solve\"/>:<>\n",
       "count": 1
+    },
+    {
+      "why": "Fixes board item #185: 'start over' is gone once the equation is solved (only 'new equation' stays)",
+      "old": "          <button className=\"btn\" onClick={resetEq}>התחל מחדש ↺</button>\n",
+      "new": "          {solved===null&&<button className=\"btn\" onClick={resetEq}>התחל מחדש ↺</button>}\n",
+      "count": 1
     }
   ],
   "triangles": [
@@ -7916,6 +7922,12 @@
       "why": "eqbox: proportion and percent-change steps solved in the shared EqBox",
       "old": "          {!crossed?<>\n            <div className=\"ans-row\" style={{fontSize:20}}>x · {ex.mult} = {ex.final}</div>\n            <p style={{fontSize:13,color:'#64748b',textAlign:'center',margin:'6px 0'}}>\n              כדי להימנע ממספר עשרוני, מכפילים את שני האגפים ב-100:\n            </p>\n            <div className=\"center\" style={{marginTop:6}}>\n              <button className=\"btn bg\" onClick={clearDecimal}>✕ הכפילו ב-100</button>\n            </div>\n          </>:<>\n            <div className=\"solve-grid\">\n              {solved===null&&<>\n                <div className=\"g-left\"><PqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n                <div className=\"g-mid\"></div>\n                <div className=\"g-right\"><PqOpBox opType={opType} opVal={opVal} opIsX={opIsX} onOpType={setOpTypeClean} onOpVal={setOpValClean} onToggleX={toggleOpIsX}/></div>\n              </>}\n              <div className=\"g-left side-zone\">{renderTerms(cur.left)}</div>\n              <span className=\"g-mid eq-sign\">=</span>\n              <div className=\"g-right side-zone\">{renderTerms(cur.right)}</div>\n            </div>\n            {opErr&&<div className=\"fb err\">{opErr}</div>}\n            {solved===null?\n              <div className=\"ans-row\">\n                <button className=\"btn bg\" onClick={applyOp}>✓ אישור</button>\n                <button className=\"btn\" style={{background:'#e5e7eb',color:'#374151'}} disabled={!canSimpAny} onClick={handleSimplify}>פשט</button>\n              </div>\n            :<>\n              <div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>\n              <div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finish}>המשך ›</button></div>\n            </>}\n",
       "new": "          <EqBox key={`${ex.mult}|${ex.final}`} equation={`x*${ex.mult}=${ex.final}`} numbers=\"decimal\" bare tone=\"topic\" showDone={false}\n            hint=\"כדי להימנע ממספר עשרוני, מכפילים את שני האגפים ב-100:\"\n            onSolved={r=>{if(r.kind==='value')setSolved(r.value);}}/>\n          {solved!==null&&<>\n            <div className=\"ans-row\" style={{color:'#16a34a',fontWeight:700,fontSize:18}}>✓ x = {solved}</div>\n            <div className=\"center\" style={{marginTop:8}}><button className=\"btn bg\" onClick={finish}>המשך ›</button></div>\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #194: a worked example of a ratio with arrows from each word to its number (RatioExample.jsx)",
+      "old": "    <div className=\"info\">\n      <b>יחס</b> מבטא את היחס בין שתי כמויות. למשל 2:3 אומר שעל כל 2 מהראשון יש 3 מהשני.\n",
+      "new": "    <div className=\"info\" data-mp-nofold=\"\">\n      <b>יחס</b> מבטא את היחס בין שתי כמויות. למשל 2:3 אומר שעל כל 2 מהראשון יש 3 מהשני.\n      <RatioExample at={at}/>\n",
       "count": 1
     }
   ],

@@ -6,6 +6,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import EqBox from '@/components/eqbox/EqBox';
+import RatioExample from './RatioExample';
 // ===== BEGIN ORIGINAL =====
 
 const {useState, useEffect, useRef, useCallback, useMemo} = React;
@@ -496,8 +497,9 @@ function Ch1Ratio(){
   const cur = chain.length?chain[chain.length-1]:null;
 
   return <div className="content">
-    <div className="info">
+    <div className="info" data-mp-nofold="">
       <b>יחס</b> מבטא את היחס בין שתי כמויות. למשל 2:3 אומר שעל כל 2 מהראשון יש 3 מהשני.
+      <RatioExample at={at}/>
     </div>
     <div className="card">
       <div className="card-t">יחס</div>

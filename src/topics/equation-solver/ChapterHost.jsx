@@ -17,7 +17,6 @@ import SortCollectTab from './SortCollectTab';
 import FactorTab from './FactorTab';
 import MentalTab from './MentalTab';
 import RectTab from './RectTab';
-import SwapMachinesTab from './SwapMachinesTab';
 import NegMulTab from './NegMulTab';
 import NoSolutionTab from './NoSolutionTab';
 import BackwardTab from './BackwardTab';
@@ -28,7 +27,6 @@ import SidesTab from './SidesTab';
 import DataTab from './DataTab';
 import RoadTab from './RoadTab';
 import WrongLineTab from './WrongLineTab';
-import BarModelTab from './BarModelTab';
 import BalanceTab from './BalanceTab';
 import WhereFromTab from './WhereFromTab';
 
@@ -46,7 +44,6 @@ const MORE = {
     { id: 'factor', label: 'הוציאו גורם משותף', Comp: FactorTab },
     { id: 'mental', label: 'חשבון בראש', Comp: MentalTab },
     { id: 'rectangle', label: 'מלבן מחולק', Comp: RectTab },
-    { id: 'machines', label: 'מכונות מתחלפות', Comp: SwapMachinesTab },
     { id: 'multiplier', label: 'המכפיל נכנס פנימה', Comp: NegMulTab },
   ],
   // "4. פתרון משוואות": Topic.jsx's own chapter (not an engine chapter), shown by ChapterMore below
@@ -65,7 +62,6 @@ const MORE = {
     { id: 'ages', label: 'גילים: עכשיו ובעוד כמה שנים', Comp: AgesTab },
     { id: 'data', label: 'חבילת הגלישה', Comp: DataTab },
     { id: 'road', label: 'המפגש על הכביש', Comp: RoadTab },
-    { id: 'bar-model', label: 'מודל פסים לסיפור', Comp: BarModelTab },
     { id: 'where-from', label: 'מאיפה הגיע כל חלק?', Comp: WhereFromTab },
   ],
 };

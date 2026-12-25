@@ -20,6 +20,8 @@ export const FAMS = ['R1', 'R2', 'R3'];
 export const TAG = 'מלבן מחולק';
 export const LABELS = { 1: 'שלב 1: השטח של כל חלק', 2: 'שלב 2: השטח של המלבן כולו' };
 export const Q2 = 'כתבו את השטח של המלבן כולו, בלי סוגריים.';
+// board #183 (Sulaiman): the reminder a student needs in both steps; shown in the open step only
+export const REMIND = 'תזכורת: שטח מלבן הוא אורך כפול רוחב.';
 export const WIN = 'כל הכבוד! תשובה נכונה';
 export const FIN = 'השטח נכון.';
 export const ARIA_W = 'השטח של המלבן כולו';

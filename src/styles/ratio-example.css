@@ -1,0 +1,38 @@
+/* "דוגמה: איך כותבים יחס?" (fixes board #194). Component: src/topics/ratio-percent/RatioExample.jsx.
+   It sits inside the topic's own .info panel. Unlayered on purpose: it must beat the panel's own b / p colours.
+   Colours: not green or red (those mean right and wrong on this site). */
+#root .rxe { --rxe-1: #1d4ed8; --rxe-1b: #dbeafe; --rxe-2: #c2410c; --rxe-2b: #ffedd5; margin: 10px auto 0; max-width: 420px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px var(--a-200); text-align: center; }
+#root .rxe-t { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin: 0; padding: 8px 14px; border: 0; border-radius: 14px; background: transparent; box-shadow: none; color: var(--a-800); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; }
+#root .rxe-t svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 180ms ease; }
+#root .rxe.is-open .rxe-t svg { transform: rotate(180deg); }
+#root .rxe-body { padding: 0 12px 14px; }
+#root .rxe-body p { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ink); }
+#root .rxe-body b { white-space: nowrap; }
+#root .rxe-body .rxe-1 { color: var(--rxe-1); }
+#root .rxe-body .rxe-2 { color: var(--rxe-2); }
+
+/* "היחס בין" on the right; beside it the two words with the ratio right under them */
+#root .rxe-draw { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: 8px; margin: 10px 0 12px; font-size: 1.12rem; font-weight: 600; line-height: 30px; color: var(--ink); white-space: nowrap; }
+#root .rxe-words { display: flex; justify-content: center; gap: 22px; }
+#root .rxe-words b { padding: 0 10px; border-radius: 10px; }
+#root .rxe-ratio { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 54px; font-size: 1.7rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+#root .rxe-ratio b { display: grid; place-items: center; width: 50px; height: 44px; border-radius: 12px; }
+#root .rxe-draw b.rxe-1 { background: var(--rxe-1b); }
+#root .rxe-draw b.rxe-2 { background: var(--rxe-2b); }
+#root .rxe-svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+#root .rxe-a { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#root .rxe-a1 { stroke: var(--rxe-1); }
+#root .rxe-a2 { stroke: var(--rxe-2); }
+#root .rxe-halo { stroke: #fff; stroke-width: 8; stroke-linecap: butt; }
+#root .rxe-body .rxe-rule { font-weight: 600; }
+#root .rxe-body .rxe-rev { margin-top: 6px; font-size: .95rem; color: var(--ink-2); }
+#root .rxe-mini { display: inline-block; unicode-bidi: isolate; white-space: nowrap; font-weight: 700; color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  #root .rxe-arc { stroke-dasharray: 1; animation: rxe-draw .6s cubic-bezier(.45, 0, .2, 1) both; }
+  #root .rxe-head, #root .rxe-halo { animation: rxe-show .2s ease-out .5s both; }
+  #root .rxe-a2 .rxe-arc { animation-delay: .6s; }
+  #root .rxe-a2 :is(.rxe-head, .rxe-halo) { animation-delay: 1.1s; }
+  @keyframes rxe-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes rxe-show { from { opacity: 0; } to { opacity: 1; } }
+}

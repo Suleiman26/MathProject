@@ -15,7 +15,7 @@
    Logic: ./rect.js. Styles: src/styles/qt-es-3-1-a.css (classes rct-*). */
 import React, { useEffect, useRef, useState } from 'react';
 import { M, Rich } from '../new/rich';
-import { rectDeck, check1, check2, numShare, TAG, LABELS, Q2, WIN, FIN, ARIA_W, ariaPart } from './rect';
+import { rectDeck, check1, check2, numShare, TAG, LABELS, Q2, REMIND, WIN, FIN, ARIA_W, ariaPart } from './rect';
 import '@/styles/qt-es-3-1-a.css';
 
 const fine = () => { try { return window.matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };
@@ -313,6 +313,7 @@ export default function RectTab() {
           {/* the keypad's scope: the drawing with its boxes, the message and the buttons of this step, so
               "הצגת התשובה" works in one tap with the site keypad open */}
           <div className="rct-work" data-kp-scope="">
+            {!res[1] && <p className="rct-remind">{REMIND}</p>}
             <div className="rct-stage">
               <div className="rct-fig" dir="ltr" role="group" aria-label={ex.fig} key={ex.n}>
                 <div className="rct-top" aria-hidden="true">{ex.order.map(dim)}</div>
@@ -331,6 +332,7 @@ export default function RectTab() {
             <div className="rct-work" data-kp-scope="">
               <p className="rct-q">{Q2}</p>
               <p className="rct-recap"><Rich text={ex.recap} /></p>
+              {!res[2] && <p className="rct-remind">{REMIND}</p>}
               <div className="rct-line" dir="ltr">
                 <span className="rct-pre"><M s={ex.line2} /></span>
                 {slot('W')}

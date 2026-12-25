@@ -601,6 +601,12 @@ html[data-page="equation-solver"] #root .eqx-op b { flex: 0 0 auto; min-width: 7
 html[data-page="equation-solver"] #root .eqx-steps .eqx-work { flex-basis: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0 2px; font-size: 1.2rem; }
 html[data-page="equation-solver"] #root .eqx-steps .eqx-work .eqx-eq.hot { padding: 2px 14px; border-radius: 12px; background: var(--surface, #fff); box-shadow: inset 0 0 0 1.5px var(--a-200, #99f6e4); }
 html[data-page="equation-solver"] #root .eqx-steps .eqx-work .eqx-eq.hot .eqx-is { transform: none; }
+/* how many solutions an equation has (board #186) */
+html[data-page="equation-solver"] #root .eqx-case-t { display: block; font-size: 1.08rem; font-weight: 700; color: var(--a-800, #115e59); margin-bottom: 4px; }
+html[data-page="equation-solver"] #root .eqx-case .eqx-work { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 8px 0; font-size: 1.2rem; }
+html[data-page="equation-solver"] #root .eqx-case .eqx-work .eqx-eq.hot { padding: 4px 14px; border-radius: 12px; background: var(--surface, #fff); box-shadow: inset 0 0 0 1.5px var(--a-200, #99f6e4); }
+html[data-page="equation-solver"] #root .eqx-case .eqx-work .eqx-eq.hot .eqx-is { transform: none; }
+html[data-page="equation-solver"] #root .eqx-case + .wx-result b { flex: 0 0 auto; min-width: 84px; }
 @media (max-width: 420px) {
   html[data-page="equation-solver"] #root .eqx-vs > div, html[data-page="equation-solver"] #root .eqx-op { flex-direction: column; align-items: stretch; text-align: center; gap: 6px; }
   html[data-page="equation-solver"] #root .eqx-op b { min-width: 0; }

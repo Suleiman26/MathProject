@@ -205,6 +205,11 @@ test('word problems: the linear and the quadratic half make the whole chapter', 
   assert.deepEqual([...wordsLinear.gens, ...wordsQuadratic.gens].map((g) => g.id).sort(), wordProblems.gens.map((g) => g.id).sort());
   assert.ok(wordsQuadratic.gens.every((g) => g.id === 'quadratic-story'));
   assert.ok(wordsLinear.lesson.every((card) => !wordsQuadratic.lesson.slice(1).includes(card)));
+  // every card is in one of the halves, in order; "what is a word problem" (board #189) opens the linear one only
+  assert.deepEqual(wordProblems.lesson.filter((c) => wordsLinear.lesson.includes(c) || wordsQuadratic.lesson.includes(c)), wordProblems.lesson);
+  const four = 'ארבעה שלבים לכל שאלה';
+  assert.deepEqual(wordsLinear.lesson.slice(0, 2).map((c) => c.t), ['מהי שאלה מילולית?', four]);
+  assert.equal(wordsQuadratic.lesson[0].t, four);
 });
 
 test('home list of chapters (src/home/chapters.js, chapterInfo.js) matches the chapter buttons', async () => {

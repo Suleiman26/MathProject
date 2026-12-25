@@ -3,6 +3,8 @@
    what an equation is (two expressions with the same value, the "=" between them),
    two everyday examples, the balance, "what you do on one side you do on the other",
    isolating the unknown with the opposite operation, and one full worked example.
+   Then how many solutions an equation can have (board #186): one, none, every number; the practice asks
+   it in "תרגול נוסף" › "אין פתרון או כל מספר" (NoSolutionTab.jsx, same words).
    Styles: src/styles/topic-fixes.css (classes wx-* shared with chapter 1, eqx-* here). */
 import React from 'react';
 import { Ex, Rich } from './WordsChapter';
@@ -111,6 +113,40 @@ export default function EqLesson({ onStart }) {
           <div><span>יצא 20, כמו באגף הימני. הפתרון נכון:</span><b><Eq s="x=5" /></b></div>
         </div>
         <p className="wx-note">בתרגול בוחרים פעולה ומספר בתיבה שמעל האגפים, והאתר עושה את הפעולה על שני האגפים יחד.</p>
+      </div>
+
+      <div className="card wx-lesson">
+        <div className="card-t">כמה פתרונות יש למשוואה?</div>
+        <p><Rich text="פתרון של משוואה הוא מספר שכותבים במקום [[x]], ואז שני האגפים שווים. לא לכל משוואה יש בדיוק פתרון אחד. פותרים כרגיל, והשורה האחרונה מגלה מה קרה." /></p>
+        <div className="wx-say eqx-case">
+          <span className="eqx-case-t">פתרון אחד</span>
+          <p className="eqx-line"><Eq s="2x+1=x+4" /></p>
+          <p><Rich text="מחסירים [[x]] משני האגפים, ואז מחסירים 1:" /></p>
+          <div className="eqx-work"><Eq s="x+1=4" /><Eq s="x=3" hot /></div>
+          <p><Rich text="רק המספר 3 מתאים: כשמציבים אותו, יוצא 7 בשני האגפים. במספר אחר, למשל 5, יוצא 11 באגף אחד ו-9 באגף השני." /></p>
+        </div>
+        <div className="wx-say eqx-case">
+          <span className="eqx-case-t">אין פתרון</span>
+          <p><Rich text="לדנה ולרון יש אותו מספר מדבקות, [[x]]. דנה קיבלה עוד 3, ורון קיבל עוד 5. האם עכשיו יכול להיות להם אותו מספר?" /></p>
+          <p className="eqx-line"><Eq s="x+3=x+5" /></p>
+          <p><Rich text="מחסירים [[x]] משני האגפים, וה-[[x]] נעלם:" /></p>
+          <div className="eqx-work"><Eq s="3=5" hot /></div>
+          <p><Rich text="השורה הזאת לא נכונה, ואין בה [[x]] שאפשר לשנות. אף מספר לא מתאים: לרון תמיד יהיו 2 מדבקות יותר." /></p>
+        </div>
+        <div className="wx-say eqx-case">
+          <span className="eqx-case-t">כל מספר הוא פתרון</span>
+          <p><Rich text="בשני קלמרים יש [[x]] עפרונות בכל אחד, ועל השולחן יש עוד 4. את אותה כמות אפשר לכתוב בשתי דרכים:" /></p>
+          <p className="eqx-line"><Eq s="x+x+4=2x+4" /></p>
+          <p><Rich text="מכנסים את [[x+x]] ל-[[2x]], מחסירים [[2x]] משני האגפים, וה-[[x]] נעלם:" /></p>
+          <div className="eqx-work"><Eq s="2x+4=2x+4" /><Eq s="4=4" hot /></div>
+          <p>השורה הזאת תמיד נכונה, ולכן כל מספר מתאים. אומרים גם: למשוואה יש <b>אינסוף פתרונות</b>.</p>
+        </div>
+        <div className="wx-result">
+          <div><span>נשאר <i className="wx-x">x</i> ששווה למספר: פתרון אחד</span><b><Eq s="x=3" /></b></div>
+          <div><span>ה-<i className="wx-x">x</i> נעלם, והשורה לא נכונה: אין פתרון</span><b><Eq s="3=5" /></b></div>
+          <div><span>ה-<i className="wx-x">x</i> נעלם, והשורה נכונה: כל מספר הוא פתרון</span><b><Eq s="4=4" /></b></div>
+        </div>
+        <p className="wx-note">מתרגלים את זה ב״תרגול נוסף״, בתרגיל ״אין פתרון או כל מספר״.</p>
       </div>
 
       <div className="center wx-go">

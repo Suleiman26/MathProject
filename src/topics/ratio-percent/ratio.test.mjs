@@ -214,3 +214,16 @@ test('#88 1ב (ratio to amounts): no fruit, numbers right, pack pictures right',
   }
   assert.ok(ctxs.size >= 8);
 });
+
+/* ---------- #194: the worked example gives no exercise away ---------- */
+test('#194: the example (3 : 8, drink) is never an exercise, reduced or not, and has no story of the practice', () => {
+  const ex = readFileSync(here + 'RatioExample.jsx', 'utf8');
+  assert.ok(ex.includes('3 כוסות תרכיז') && ex.includes('8 כוסות מים'));
+  const next = T.makeRatioSeq();
+  for (let i = 0; i < N; i++) {
+    const { a, b, simA, simB, ctx } = next(i);
+    assert.notEqual(a * 8, b * 3); assert.notEqual(a * 3, b * 8);
+    assert.notEqual(simA * 8, simB * 3); assert.notEqual(simA * 3, simB * 8);
+    assert.ok(!/ (תרכיז|מים)( |$)/.test(` ${ctx.label1} ${ctx.label2}`));
+  }
+});

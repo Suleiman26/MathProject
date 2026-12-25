@@ -346,6 +346,14 @@ const full = {
   about: 'הופכים סיפור למשוואה, פותרים אותה ועונים במילים: מספרים, גיאומטריה, אחוזים ותנועה',
   place: 'הנושא "משוואות ליניאריות" ← פרק חדש אחרי "2. פתרון משוואות" (שם "1. ביטוי אלגברי" עוצר בביטוי, וכאן ממשיכים עד הפתרון). השאלות שמובילות למשוואה ריבועית (כיתה ט׳) מתאימות לנושא "משוואות ריבועיות" ← אחרי "5. סיכום ותרגול"',
   lesson: [
+    { t: 'מהי שאלה מילולית?', items: [   // board #189 (Sulaiman): the information comes as text, and we turn it into an equation
+      'שאלה מילולית היא סיפור קצר שיש בו מידע: מה ידוע, ומה צריך למצוא. אנחנו לוקחים את המידע שכתוב במילים, ומתרגמים אותו למשוואה. ומשוואה אנחנו כבר יודעים לפתור! למשל:',
+      { fig: { type: 'table', head: ['מה כתוב בסיפור', 'איך כותבים במתמטיקה'], rows: [
+        ['לדני יש גולות, ולא יודעים כמה', '[[x]]'],
+        ['לנועה יש 3 גולות יותר מלדני', '[[x + 3]]'],
+        ['לשניהם יחד יש 15 גולות', '[[x + x + 3 = 15]]'],
+      ] } },
+    ] },
     { t: 'ארבעה שלבים לכל שאלה', items: [
       'בשאלה מילולית הסיפור מסתיר משוואה. פותרים תמיד באותה דרך:',
       { list: [
@@ -417,7 +425,7 @@ const withWork = (g) => ({ ...g, make: (R) => { const q = g.make(R); return { ..
 export const wordsLinear = {
   ...full,
   grade: 'ז׳–ח׳',
-  lesson: full.lesson.slice(0, 3),
+  lesson: full.lesson.slice(0, 4),
   gens: [linear, geometry, percent, motion].map(withWork),
 };
 export const wordsQuadratic = {
@@ -425,6 +433,6 @@ export const wordsQuadratic = {
   id: 'word-problems-quad',
   grade: 'ט׳',
   about: 'סיפורים על שטח ועל מכפלה שמובילים למשוואה ריבועית: פותרים ובודקים איזה פתרון מתאים לסיפור',
-  lesson: [full.lesson[0], full.lesson[3]],
+  lesson: [full.lesson[1], full.lesson[4]],   // the four steps, and the quadratic card
   gens: [quadratic],
 };

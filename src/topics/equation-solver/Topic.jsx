@@ -158,7 +158,7 @@ function App(){
 
         <div className="bottom">
           <button className="btn bp" onClick={newEq}>משוואה חדשה 🎲</button>
-          <button className="btn" onClick={resetEq}>התחל מחדש ↺</button>
+          {solved===null&&<button className="btn" onClick={resetEq}>התחל מחדש ↺</button>}
         </div>
         </>}
       </div>}
