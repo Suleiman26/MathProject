@@ -5,8 +5,9 @@ import '@/styles/qt-py-story.css';
 import '@/styles/qt-py-y1.css';
 import StepRun from '../../statistics/more-run';
 import { Glued } from '../../statistics/more-ui';
+import PythSteps from '@/components/eqbox/PythSteps';
 import GeoFig from '@/components/geo/GeoFig';
-import { TEXT, makeDeck, check } from './height-area';
+import { TEXT, makeDeck, check, eqSpec } from './height-area';
 import { CM, CM2 } from './y1-kit';
 
 const UNITS = [CM, CM2];
@@ -22,6 +23,7 @@ const view = (it, st) => ({
   ),
   steps: TEXT.labels.map((label, k) => ({
     kind: 'num', label, rows: [{ name: TEXT.rows[k], unit: UNITS[k] }], check: (v) => check(it, k, v),
+    tool: k === 0 ? (box) => <PythSteps spec={eqSpec(it)} {...box} /> : undefined,
     solved: it.solved[k].map((s) => <p className="pst-eq" dir="ltr" key={s}><Glued text={`[[${s}]]`} /></p>),
   })),
 });

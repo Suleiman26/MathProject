@@ -6,8 +6,9 @@ import '@/styles/qt-py-story.css';
 import StepRun from '../../statistics/more-run';
 import { Glued } from '../../statistics/more-ui';
 import { readNum } from '../../statistics/num-check';
+import PythSteps from '@/components/eqbox/PythSteps';
 import GeoFig from '@/components/geo/GeoFig';
-import { TEXT, PAD, makeDeck, check, canStand, standing } from './ladder-window';
+import { TEXT, PAD, makeDeck, check, canStand, standing, eqSpec } from './ladder-window';
 
 const MOVE_MS = 520;
 const still = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };
@@ -53,6 +54,7 @@ export default function LadderWindow() {
       ),
       steps: [{
         kind: 'num', label: TEXT.label[it.kind], rows: [{ name: TEXT.row[it.kind], unit: 'מטר' }],
+        tool: (box) => <PythSteps spec={eqSpec(it)} {...box} />,
         check: (v) => {
           const res = check(it, v), x = readNum(v[0]);
           if (x !== null) setStand({ key: it.key, x: canStand(it, x) ? x : null });

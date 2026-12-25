@@ -82,4 +82,6 @@ export function standing(it, x) {
   const fig = ladderFig({ x, L: it.L, h: it.h, flip: it.flip, foot: { value: String(x).length < 7 ? String(x) : th(x) }, side: { value: String(it.h) }, len: { value: String(it.L) } });
   return { fig, under: scene(fig, it.h) };
 }
+/** the student's own equation (components/eqbox/PythSteps.jsx, fixes board #209): the ladder is the hypotenuse */
+export const eqSpec = (it) => ({ kind: 'leg', known: [it.given, it.L], what: it.kind === 'foot' ? 'המרחק של הסולם מהקיר' : 'הגובה שהסולם מגיע אליו' });
 export const makeDeck = (r = Math.random) => deckOf(r, bag(r, KINDS), makeCard, 'lw');

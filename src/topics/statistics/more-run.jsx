@@ -2,8 +2,9 @@
 /* The exercise frame shared by the statistics "תרגול נוסף" types of chapters 1, 3 and 4 (qtypes st-1-1-g, st-3-1-g,
    st-3-1-b, st-3-1-c, st-4-1-c; list: ./more.jsx). One card: the type's title (+ "פתרתם …"), its own head (story,
    table, picture) and its STEPS, one after the other (a step shows once the one before it is over):
-     { kind: 'num', label, rows, check, solved, intro? } → NumStep (./more-ui.jsx): number / fraction boxes, one
-       "בדיקה"; `intro` (optional) is drawn just above its card (e.g. the table of sums that comes with step 2).
+     { kind: 'num', label, rows, check, solved, intro?, tool? } → NumStep (./more-ui.jsx): number / fraction boxes, one
+       "בדיקה"; `intro` (optional) is drawn just above its card (e.g. the table of sums that comes with step 2);
+       `tool` (optional) = a helper of the step's box, inside its card (e.g. "מוסיפים משוואה").
      { kind: 'choice', label, ask, opts: [{ key, text }], right, why, wrong, intro? } → ChoiceStep below: one tap answers it;
        `intro` (optional) is a node above the question, inside the card (e.g. the two equations it asks about).
      { kind: 'own', Comp, props } → the type's own step (qtypes st-2-3-f: a slider): it renders its own .step-card with
@@ -147,7 +148,7 @@ export default function StepRun({ makeDeck, view, cls = '' }) {
         ) : s.kind === 'num' ? (
           <div className="srn-numwrap" key={`${it.key}-${i}`} ref={(el) => { stepEls.current[i] = el; }}>
             {s.intro}
-            <NumStep label={s.label} rows={s.rows} check={s.check} solved={s.solved} texts={RUN_TEXT} onEnd={(x) => finish(i, x)} />
+            <NumStep label={s.label} rows={s.rows} check={s.check} solved={s.solved} tool={s.tool} texts={RUN_TEXT} onEnd={(x) => finish(i, x)} />
           </div>
         ) : (
           <ChoiceStep key={`${it.key}-${i}`} step={s} res={st[i]} last={i === n - 1} allGood={allGood}

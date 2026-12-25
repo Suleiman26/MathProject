@@ -56,6 +56,12 @@ export function wrongMsg(it, k, v) {
   return 'השטח הוא הבסיס כפול הגובה, חלקי [[2]]';
 }
 export const check = (it, k, vals) => onceCheck(it, `s${k}`, vals, (x) => checkBoxes([it.answers[k]], x, (i, v) => wrongMsg(it, k, v), [TEXT.rows[k]]));
+/** the student's own equation for the height (components/eqbox/PythSteps.jsx, fixes board #209). Half the base is for the student to see */
+export const eqSpec = (it) => ({
+  kind: 'leg', known: [it.m, it.L], hidden: [it.m], what: 'הגובה',
+  other: (v) => (same(v, it.base) ? 'הגובה חוצה את הבסיס: בניצב יש רק חצי בסיס' : null),
+  miss: (v) => (same(v, it.m) ? 'חסר במשוואה הניצב השני: חצי הבסיס' : null),
+});
 export function makeDeck(r = Math.random) {
   const next = bag(r, KINDS); let last = '', held = null;                   // all 22 before one comes again, none twice in a row
   const draw = () => { let k = held || next(); held = null; if (k === last) { held = k; k = next(); } last = k; return k; };

@@ -90,6 +90,8 @@ export function wrongDist(it, v) {
 const roughlyRounded = (v, d) => same(v * 10, Math.round(v * 10)) && Math.abs(v - d) <= (Number.isInteger(v) ? 0.5 : 0.1);
 export const check2 = (it, vals) => onceCheck(it, 'dist', vals, (x) => checkBoxes([it.d], x.map((s) => (near(it, readNum(s)) ? String(it.d) : s)), (i, v) => wrongDist(it, v), [TEXT.row2]));
 /** what the drawing shows: k = 0 only the points, 1 the triangle with its "?", 2 all found */
+/** the student's own equation for the distance (components/eqbox/PythSteps.jsx, fixes board #209) */
+export const eqSpec = (it) => ({ kind: 'hyp', known: [it.dx, it.dy], what: 'המרחק בין [[A]] ל-[[B]]', name: 'AB', near: it.whole ? undefined : (v) => near(it, v) });
 export const light = (k, st = []) => (k === 0
   ? { veil: { [LEG_X]: 'hide', [LEG_Y]: 'hide', [DIST]: 'hide' } }
   : { veil: { [LEG_X]: st[0] === 'shown' ? 'shown' : 'found', [LEG_Y]: st[0] === 'shown' ? 'shown' : 'found', [DIST]: k === 1 ? 'ask' : st[1] === 'shown' ? 'shown' : 'found' }, states: st[1] === 'done' ? { [DIST]: 'ok' } : {} });

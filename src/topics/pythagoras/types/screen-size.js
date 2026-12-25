@@ -90,6 +90,15 @@ export function makeCard(r, kind, key) {
   c.say2 = `${else2} הוא [[${other}]] לפי היחס`;
   return c;
 }
+/** the student's own equation for the diagonal (components/eqbox/PythSteps.jsx, fixes board #209). The other side comes from the ratio */
+export const eqSpec = (c) => {
+  const [rw, rh] = RATIOS[c.name], find = `קודם מוצאים את ${c.side === 'w' ? 'הגובה' : 'הרוחב'} לפי היחס, ואז כותבים את המשוואה`;
+  return {
+    kind: 'hyp', known: [c.given, c.other], hidden: [c.other], what: 'אורך האלכסון',
+    other: (v, sq) => (same(v, rw) || same(v, rh) ? `[[${v}]] הוא מספר מהיחס, ולא אורך של צלע. ${find}` : sq || v < c.given ? find : null),
+    miss: (v) => (same(v, c.other) ? find : null),
+  };
+};
 export const spot = (c) => share(c.vals, c.goal);
 /** 4 : 3 in three cards of four; the given side turns */
 const KINDS = ['wfour', 'hfour', 'wfour', 'hfour', 'wfour', 'hfour', 'wtwelve', 'hfifteen'], KINDS2 = ['wfour', 'hfour', 'wfour', 'hfour', 'wfour', 'hfour', 'htwelve', 'wfifteen'];

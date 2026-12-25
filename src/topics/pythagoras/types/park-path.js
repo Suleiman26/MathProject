@@ -77,6 +77,11 @@ export function wrongMsg(it, k, v) {
 }
 export const check = (it, k, vals) => onceCheck(it, `s${k}`, vals, (x) => checkBoxes([it.answers[k]], x, (i, v) => wrongMsg(it, k, v), [TEXT.rows[k]]));
 /** what is lit in the figure at step k (3 = all done): states + veil of GeoFig */
+/** the student's own equation for the path (components/eqbox/PythSteps.jsx, fixes board #208) */
+export const eqSpec = (it) => ({
+  kind: 'hyp', known: [it.w, it.h], what: 'אורך השביל', name: 'AC',
+  other: (v) => (same(v, it.around) ? `[[${it.around}]] היא הדרך מסביב. במשוואה כותבים את שתי צלעות הפארק, כל אחת לבד` : null),
+});
 export const light = (k, st = []) => ({
   states: k === 0 ? { 's:AB': 'focus', 's:BC': 'focus' } : k === 1 ? { 's:AC': 'ask' } : {},
   veil: { [DIAG]: k === 0 ? 'wait' : k === 1 ? 'ask' : st[1] === 'shown' ? 'shown' : 'found' },
