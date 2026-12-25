@@ -33,31 +33,43 @@
   html[data-page="powers-roots"] #root .c1o-eq { display: inline-flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: 700; }
   html[data-page="powers-roots"] #root .oxk .c1o-eq .oxk-in { width: 100px; }
 
-  /* #202 */
-  html[data-page="powers-roots"] #root .msx-stage { display: flex; align-items: center; justify-content: center; min-height: 104px; padding: 12px 6px; font-family: var(--font); font-size: clamp(1.5rem, 7.6vw, 2.1rem); }
+  /* #202: every part of the expression is a button; the box of the chosen part hangs under it */
+  html[data-page="powers-roots"] #root .msx-stage { display: flex; align-items: center; justify-content: center; min-height: 104px; padding: 12px 6px; font-family: var(--font); font-size: clamp(1.5rem, 7.2vw, 2rem); }
   html[data-page="powers-roots"] #root .msx-stage.is-done { background: var(--ok-50); border-color: var(--ok-200); color: var(--ok-800); }
-  html[data-page="powers-roots"] #root .msx-now { display: inline-flex; align-items: center; gap: .3em; animation: oxk-in 260ms var(--ease-out, ease-out) both; }
-  html[data-page="powers-roots"] #root .msx-line { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; direction: ltr; }
+  html[data-page="powers-roots"] #root .msx-now { display: inline-flex; flex: none; align-items: center; gap: .25em; animation: oxk-in 260ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .msx-line { display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; direction: ltr; }
   html[data-page="powers-roots"] #root .msx-frac { display: inline-flex; flex-direction: column; align-items: stretch; }
-  html[data-page="powers-roots"] #root .msx-frac > .msx-line:first-child { border-bottom: 2.5px solid currentColor; padding: 0 4px 4px; }
-  html[data-page="powers-roots"] #root .msx-frac > .msx-line:last-child { padding: 6px 4px 0; }
+  html[data-page="powers-roots"] #root .msx-bar { display: block; position: relative; box-sizing: border-box; height: 12px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+  html[data-page="powers-roots"] #root .msx-bar::after { content: ""; position: absolute; inset: 50% 0 auto; height: 2.5px; margin-top: -1.25px; border-radius: 2px; background: currentColor; }
+  html[data-page="powers-roots"] #root .msx-frac.is-tap .msx-bar { height: 26px; color: inherit; cursor: pointer; }
+  html[data-page="powers-roots"] #root .msx-frac.is-tap .msx-bar.is-on { color: var(--a-600); }
+  html[data-page="powers-roots"] #root .msx-frac.is-tap .msx-bar.is-on::after { height: 4px; margin-top: -2px; }
   html[data-page="powers-roots"] #root .msx-f { display: inline-flex; align-items: center; justify-content: center; padding: .14em 0 .02em; border-radius: 8px; line-height: 1.3; color: inherit; }
   html[data-page="powers-roots"] #root .msx-dot { margin: 0 .16em; }
-  html[data-page="powers-roots"] #root .msx-f.is-on { background: var(--a-100); box-shadow: 0 0 0 3px var(--a-100); color: var(--a-800); }
-  html[data-page="powers-roots"] #root .msx-f.is-tap { min-width: 48px; min-height: 48px; margin: 2px; padding: .1em .3em 0; font: inherit; font-weight: 700; background: var(--surface); color: var(--a-800); border: 2px dashed var(--a-500); cursor: pointer; }
-  html[data-page="powers-roots"] #root .msx-f.is-tap:active { transform: scale(.97); background: var(--a-100); }
-  html[data-page="powers-roots"] #root .msx-ask { margin: 14px 0 10px; text-align: center; font-size: 1.08rem; font-weight: 700; line-height: 1.6; color: var(--ink); text-wrap: balance; }
-  html[data-page="powers-roots"] #root .msx-laws { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 520px; margin: 0 auto; }
-  html[data-page="powers-roots"] #root .msx-laws.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html[data-page="powers-roots"] #root .msx-law { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 92px; margin: 0; padding: 12px 4px 10px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--a-300); color: var(--ink); box-shadow: var(--sh-1); white-space: normal; }
-  html[data-page="powers-roots"] #root .msx-law > .msx-form { flex: 1; display: flex; align-items: center; justify-content: center; direction: ltr; font-size: 1.25rem; line-height: 1.3; color: var(--a-700); }
-  html[data-page="powers-roots"] #root .msx-law > span:last-child { font-size: .98rem; font-weight: 700; line-height: 1.25; }
-  html[data-page="powers-roots"] #root .msx-law:active { transform: scale(.97); background: var(--a-50); }
-  @media (hover: hover) { html[data-page="powers-roots"] #root :is(.msx-law, .msx-f.is-tap):hover { border-color: var(--a-600); background: var(--a-50); } }
-  html[data-page="powers-roots"] #root .msx-back { min-height: 44px; margin-top: 4px; background: transparent; border: 0; box-shadow: none; color: var(--ink-3); font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; }
+  html[data-page="powers-roots"] #root .msx-first .msx-line { gap: 0; }
+  html[data-page="powers-roots"] #root .msx-stage.is-done .msx-line { gap: 0; }
+  html[data-page="powers-roots"] #root .msx-f.is-tap { box-sizing: border-box; min-width: 44px; min-height: 52px; margin: 0; padding: .16em .22em 0; border-radius: 12px; font: inherit; font-weight: 700; background: var(--a-50); color: var(--ink); border: 1.5px solid var(--a-200); box-shadow: 0 2px 0 var(--a-200); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 140ms var(--ease-out, ease-out), border-color 140ms var(--ease-out, ease-out), transform 100ms var(--ease-out, ease-out); }
+  html[data-page="powers-roots"] #root .msx-dot.is-tap { box-sizing: border-box; min-width: 26px; min-height: 52px; margin: 0; padding: 0 6px; border: 0; border-radius: 10px; background: none; box-shadow: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  html[data-page="powers-roots"] #root .msx-f.is-tap:active { transform: translateY(2px); box-shadow: 0 0 0 var(--a-200); }
+  html[data-page="powers-roots"] #root .msx-f.is-tap.is-on { background: var(--a-600); border-color: var(--a-700); box-shadow: 0 2px 0 var(--a-700); color: #fff; }
+  html[data-page="powers-roots"] #root .msx-f.is-tap.is-on :is(.nw-m, .nw-v) { color: inherit; }
+  html[data-page="powers-roots"] #root .msx-dot.is-tap.is-on { color: var(--a-700); }
+  html[data-page="powers-roots"] #root :is(.msx-f, .msx-dot, .msx-bar):focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+  html[data-page="powers-roots"] #root .msx-ask { margin: 14px 0 0; text-align: center; font-size: 1.08rem; font-weight: 700; line-height: 1.6; color: var(--ink); text-wrap: balance; }
+  html[data-page="powers-roots"] #root .msx-ask.is-next { color: var(--a-700); }
+  html[data-page="powers-roots"] #root .msx-call { position: relative; margin-top: 14px; padding: 16px 12px 14px; border: 2px solid var(--a-500); border-radius: 18px; background: var(--surface); animation: oxk-in 200ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .msx-call::before { content: ""; position: absolute; top: -9px; left: calc(var(--msx-x, 50%) - 9px); width: 14px; height: 14px; border: solid var(--a-500); border-width: 2px 0 0 2px; border-top-left-radius: 4px; background: var(--surface); transform: rotate(45deg); }
+  html[data-page="powers-roots"] #root .msx-go { display: flex; align-items: center; gap: 8px; margin: 14px auto 0; max-width: 360px; }
+  html[data-page="powers-roots"] #root .msx-go .btn { min-height: 48px; margin: 0; }
+  html[data-page="powers-roots"] #root .msx-go .oxk-check { flex: 1; }
+  html[data-page="powers-roots"] #root .msx-go .msx-x { flex: none; width: 48px; padding: 0; background: var(--surface); border: 1.5px solid var(--line-strong); box-shadow: none; color: var(--ink-3); font-size: 1.05rem; }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-page="powers-roots"] #root .msx-f.is-tap:not(.is-on):hover { background: var(--a-100); border-color: var(--a-500); }
+    html[data-page="powers-roots"] #root :is(.msx-dot, .msx-bar):not(.is-on):is(.is-tap, button):hover { color: var(--a-600); }
+  }
   html[data-page="powers-roots"] #root .msx-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 8px; font-size: clamp(1.35rem, 6.6vw, 1.7rem); font-weight: 700; color: var(--ink); }
   html[data-page="powers-roots"] #root :is(.msx-part, .msx-new) { display: inline-flex; align-items: center; gap: 8px; }
-  html[data-page="powers-roots"] #root .msx-pow { display: inline-flex; align-items: flex-start; gap: 2px; margin-top: -.35em; }
+  html[data-page="powers-roots"] #root .msx-pow { display: inline-flex; align-items: flex-start; gap: 7px; margin-top: -.35em; }
   html[data-page="powers-roots"] #root .msx-pow > .nw-m { padding-top: .5em; line-height: 1.2; }
   html[data-page="powers-roots"] #root .oxk .msx-exp { width: 58px; height: 46px; font-size: 1.15rem; }
   html[data-page="powers-roots"] #root .oxk .msx-num { width: 72px; }
@@ -66,6 +78,23 @@
   html[data-page="powers-roots"] #root .msx-done .step-label { margin: 0; font-size: .95rem; }
   html[data-page="powers-roots"] #root .msx-done > .nw-m { margin-inline-start: auto; }
   html[data-page="powers-roots"] #root .msx-sol + .msx-stage { margin-top: 12px; }
+  /* a narrow phone: the longest expression (brackets and two powers in one row) still fits */
+  @media (max-width: 359px) {
+    html[data-page="powers-roots"] #root .msx-stage { margin-inline: -10px; padding-inline: 4px; }
+    html[data-page="powers-roots"] #root .msx-stage .msx-line { gap: 2px; }
+    html[data-page="powers-roots"] #root .msx-f.is-tap { padding-inline: .12em; }
+    html[data-page="powers-roots"] #root .msx-dot.is-tap { min-width: 14px; padding: 0 2px; }
+    html[data-page="powers-roots"] #root .msx-call { margin-inline: -10px; }
+  }
+  /* a short phone with the keypad open: the lit part, the box and the check button together */
+  @media (max-height: 620px) {
+    html[data-page="powers-roots"] #root .msx-stage { min-height: 0; padding-block: 8px; }
+    html[data-page="powers-roots"] #root .msx-frac.is-tap .msx-bar { height: 18px; }
+    html[data-page="powers-roots"] #root :is(.msx-f, .msx-dot).is-tap { min-height: 46px; }
+    html[data-page="powers-roots"] #root .msx-call { margin-top: 10px; padding-block: 10px 8px; }
+    html[data-page="powers-roots"] #root .msx-go { margin-top: 8px; }
+    html[data-page="powers-roots"] #root .msx-go .btn { min-height: 44px; }
+  }
   html[data-page="powers-roots"] #root .msx-other { margin: 8px 0 0; font-size: 1rem; font-weight: 600; line-height: 1.7; }
-  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root :is(.oxk-in, .msx-now) { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root :is(.oxk-in, .msx-now, .msx-call) { animation: none !important; } }
 }

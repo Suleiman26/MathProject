@@ -215,6 +215,7 @@
 
 /* a quiet 3-key toolbar: icon over a short word, one row even at 320px */
 .eqb-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: min(100%, 330px); margin: 10px auto 0; }
+.eqb-tools[data-two] { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 240px); }
 .eqb-tool {
   display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   min-height: 52px; padding: 4px 6px;

@@ -89,7 +89,7 @@ function App(){
   const introSeen=useRef(done>=X_ROUNDS);
   /* The solving tool is the shared EqBox (Abed + Sulaiman 2026-12-07, design/eq-tools/eqbox-spec.md):
      this chapter's own op box, made shared, so later improvements show here too.
-     run: a new EqBox (new equation or "התחל מחדש"); val: the solved value (banner + counter). */
+     run: a new EqBox (new equation); val: the solved value (banner + counter). */
   const[app,setApp]=useState(()=>{const eq=genEq();return{initial:eq,v:pickLetter(done,null),counted:false,intro:false,val:null,run:0}});
 
   const{initial:init,v}=app;
@@ -108,7 +108,6 @@ function App(){
     if(intro)introSeen.current=true;
     setApp(s=>({initial:eq,v:pickLetter(done,s.v),counted:false,intro,val:null,run:s.run+1}));
   }
-  function resetEq(){setApp(s=>({...s,val:null,run:s.run+1}))}
 
   return(
     <div>
@@ -151,14 +150,13 @@ function App(){
 
         <div className="card">
           {!app.intro&&v!=='x'&&<div className="var-line">הנעלם במשוואה הזו הוא <span dir="ltr" className="var-letter">{v}</span> — האות היא רק סימון, פותרים בדיוק כמו עם x</div>}
-          <EqBox key={app.run} equation={eqText} bare showDone={false}
+          <EqBox key={app.run} equation={eqText} bare showDone={false} restart={false}
             hint={`בצעו את אותה פעולה על שני אגפי המשוואה — בחיבור/חיסור ניתן גם להוסיף כפולת ${v} (כפתור ${v})`}
             onSolved={r=>setApp(s=>({...s,val:r.value}))}/>
         </div>
 
         <div className="bottom">
-          <button className="btn bp" onClick={newEq}>משוואה חדשה 🎲</button>
-          {solved===null&&<button className="btn" onClick={resetEq}>התחל מחדש ↺</button>}
+          <button className="btn bp" onClick={newEq}>משוואה חדשה</button>
         </div>
         </>}
       </div>}
