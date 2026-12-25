@@ -19,8 +19,8 @@ const cutAt = (kind, a) => (kind === 'near' ? 1 - (2 * Math.sin(a / 2 / DEG)) **
 const base = (kind, a) => { const k = cutAt(kind, a), x = Math.sin(a / 2 / DEG), y = Math.cos(a / 2 / DEG); return { A: [0, y], B: [-x, 0], C: [x, 0], D: [k * x, y - k * y] }; };
 const EQUAL = { near: ['AB=AC', 'BC=BD'], far: ['AB=AC', 'AD=BD'] };
 /** the apex angles that may be drawn: no part looks like something it is not, every number has its place inside its own angle.
-    Not 42: D would stand almost in the middle of AC; not 34: two "?" would touch. A fixed list: a search would lay out dozens of drawings on the phone (the test goes over all of them) */
-export const APEX = { near: [38, 40, 44, 46], far: [24, 28, 30, 32] };
+    Not 42: D would stand almost in the middle of AC; not 34: two "?" would touch; not 30: every angle would be a multiple of 15, and an equation that fits by chance would pass. A fixed list: a search would lay out dozens of drawings on the phone (the test goes over all of them) */
+export const APEX = { near: [38, 40, 44, 46], far: [24, 28, 32] };
 /** [turn, mirrored]: the drawing lies on one of its long sides, as large as a phone allows */
 export const turnsOf = (a) => [[90 - a / 2, true], [90 + a / 2, false], [270 - a / 2, true], [270 + a / 2, false]];
 export const H = 200;
@@ -55,14 +55,14 @@ export function partsOf(it) {
     bdc: (has) => ({
       rule: (f) => (has('c', f) ? `במשולש [[${small}]] השוקיים הן [[${B}${D}]] ו-[[${B}${C}]], ולכן הזוויות השוות הן ליד [[${D}]] וליד [[${C}]]` : `${first('c')}, כי במשולש [[${small}]] היא שווה ל-${q('bdc')}`),
       wrong: [{ x: (p) => 180 - G('c')(p), msg: `זה הגודל של הזווית הצמודה, [[∢${A}${D}${B}]]` }],
-      eq: `2x + ${w.dbc} = 180`, way: `${N.bdc} = ${N.c} = ${w.c}°`, why: equal(small),
+      eq: `x + ${180 - w.c} = 180`, way: `${N.bdc} = ${N.c} = ${w.c}°`, why: equal(small),
     }),
     abd: (has) => (near ? {
       rule: (f) => (has('dbc', f) ? split : first('dbc')), wrong: [whole],
       eq: `x + ${w.dbc} = ${w.c}`, way: `${N.abd} = ${w.c}° - ${w.dbc}° = ${w.abd}°`, why: `חלק מ-[[${abc}]]`,
     } : {
       rule: (f) => (has('a', f) ? `במשולש [[${A}${B}${D}]] השוקיים הן [[${B}${D}]] ו-[[${A}${D}]], ולכן הזוויות השוות הן ליד [[${A}]] וליד [[${B}]]` : `${first('a')}, כי במשולש [[${A}${B}${D}]] היא שווה ל-${q('abd')}`),
-      wrong: [whole], eq: `x + ${w.dbc} = ${w.c}`, way: `${N.abd} = ${N.a} = ${w.a}°`, why: equal(`${A}${B}${D}`),
+      wrong: [whole], eq: `x + x + ${180 - 2 * w.a} = 180`, way: `${N.abd} = ${N.a} = ${w.a}°`, why: equal(`${A}${B}${D}`),
     }),
     dbc: (has) => (near ? {
       rule: (f) => (has('c', f) || has('bdc', f) ? `סכום הזוויות במשולש [[${small}]] הוא [[180°]]` : first('c')), wrong: [whole],

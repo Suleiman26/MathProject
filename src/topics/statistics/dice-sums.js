@@ -1,7 +1,7 @@
 /* "איזה סכום סביר יותר?" (qtypes st-4-1-c), tab "תרגול נוסף" of chapter "4. הסתברות: מאורע משלים ודו-שלבי"
    (no sub-units). Two fair dice; two sums s1, s2. Step 1: which is more likely (סכום s1 / סכום s2 / לשניהם אותו
    סיכוי), a prediction before counting. Step 2: the 6 × 6 table of sums appears with the cells of each
-   sum marked and counted (fixes board #218); type both probabilities (two fraction boxes, any equal fraction is right).
+   sum marked (fixes board #218); type both probabilities (two fraction boxes, any equal fraction is right).
    About a quarter of the pairs have the same chance (s1 + s2 = 14, e.g. 5 and 9), so neither "the bigger sum" nor
    "the same chance" wins far above a third. Pure logic, no React. Tests: node --test src/topics/statistics/dice-sums.test.mjs */
 import { checkMixed, sameQ } from './num-check.js';
@@ -44,13 +44,13 @@ export const opts = (it) => [
   { key: 'b', text: `סכום [[${it.s2}]]` },
   { key: 'eq', text: 'לשניהם אותו סיכוי' },
 ];
-/* the reason, read off the table that comes in below it, where the cells of both sums are marked (fixes board #218) */
+/* the reason, read off the table that comes in below it, where the cells of both sums are marked (fixes board #218).
+   The student counts them: the numbers of cells come only in the solved lines of step 2 */
 export const cellsN = (w) => (w === 1 ? 'משבצת אחת' : `[[${w}]] משבצות`);
-const inCells = (w) => (w === 1 ? 'במשבצת אחת' : `ב-[[${w}]] משבצות`);
-export function reason({ s1, s2, w1, w2 }) {
-  if (w1 === w2) return `רואים זאת בטבלה: סכום [[${s1}]] וסכום [[${s2}]] מופיעים כל אחד ${inCells(w1)}. לכל המשבצות אותו סיכוי, ולכן גם לשני הסכומים אותו סיכוי.`;
-  const [hi, wh, lo, wl] = w1 > w2 ? [s1, w1, s2, w2] : [s2, w2, s1, w1];
-  return `רואים זאת בטבלה: סכום [[${hi}]] מופיע ${inCells(wh)}, וסכום [[${lo}]] רק ${inCells(wl)}. לכל המשבצות אותו סיכוי, ולכן סכום [[${hi}]] סביר יותר.`;
+export function reason({ w1, w2 }) {
+  const see = 'רואים זאת בטבלה: ספרו את המשבצות של כל סכום.';
+  if (w1 === w2) return `${see} שני הסכומים מופיעים באותו מספר משבצות, ולכל המשבצות אותו סיכוי. לכן גם לשני הסכומים אותו סיכוי.`;
+  return `${see} לכל המשבצות אותו סיכוי, ולכן הסכום שמופיע ביותר משבצות סביר יותר.`;
 }
 export const why1 = (it) => `נכון! ${reason(it)}`;
 export const wrong1 = (it) => `לא בדיוק. ${reason(it)}`;

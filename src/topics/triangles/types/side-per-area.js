@@ -1,10 +1,10 @@
-/* qtype tri-3-3-i "צלע, היקף ושטח": two sides of a right triangle → the third, then the perimeter and the area. */
+/* qtype tri-3-3-i "צלע, היקף ושטח": two sides of a right triangle → the third, then the perimeter, then the area (one question at a time). */
 import { bag, deckOf, pick, shuffle } from '../../equations-advanced/more-kit.js';
 import { checkBoxes } from '../../statistics/num-check.js';
 import { SETS, TRIPLES, CLEAR_TRIPLES, SAY, areaMsg, rightFig, side, sideId, turnsFor } from './right.js';
 
 export const TEXT = {
-  title: 'צלע, היקף ושטח', label1: '1. הצלע החסרה', label2: '2. ההיקף והשטח',
+  title: 'צלע, היקף ושטח', label1: '1. הצלע החסרה', label2: '2. ההיקף', label3: '3. השטח',
   lesson: 'קודם משלימים את הצלע החסרה. ההיקף הוא סכום שלוש הצלעות, והשטח הוא מכפלת הניצבים חלקי [[2]]',
 };
 const CM = 'ס"מ', CM2 = 'סמ"ר';
@@ -40,13 +40,15 @@ export function makeCard(r, kind, key) {
     key, kind, fig, ans, P, S, missId: sideId(miss[0], miss[1]), miss,
     text: `במשולש [[${name}]] הזווית הישרה ב-[[${R}]], ונתון: ${given.map(([n, v]) => `[[${n} = ${v}]]`).join(' ו-')} (בס"מ)`,
     check1: (vals) => checkBoxes([ans], vals, (i, v) => m1(v), ['אורך של הצלע']),
-    check2: (vals) => checkBoxes([P, S], vals, (i, v) => (i ? areaMsg(v, [a, b, c]) : mP(v)), ['היקף', 'שטח']),
-    rows1: [{ name: 'האורך', unit: CM }], rows2: [{ name: 'ההיקף', unit: CM }, { name: 'השטח', unit: CM2 }],
+    check2: (vals) => checkBoxes([P], vals, (i, v) => mP(v), ['היקף']),
+    check3: (vals) => checkBoxes([S], vals, (i, v) => areaMsg(v, [a, b, c]), ['שטח']),
+    rows1: [{ name: 'האורך', unit: CM }], rows2: [{ name: 'ההיקף', unit: CM }], rows3: [{ name: 'השטח', unit: CM2 }],
     // the helper "מוסיפים משוואה" of the missing side (board #231): src/components/eqbox/pyth-core.js
     eqSpec: { kind, known: kind === 'hyp' ? [a, b] : [a, c], what: 'הצלע החסרה', name: miss },
-    ask2: `מצאו את ההיקף ואת השטח של המשולש [[${name}]]`,
+    ask2: `מצאו את היקף המשולש [[${name}]]`, ask3: `מצאו את שטח המשולש [[${name}]]`,
     solved1: [kind === 'hyp' ? `[[${a}^2 + ${b}^2 = x^2]]` : `[[x^2 + ${a}^2 = ${c}^2]]`, `הצלע החסרה: [[${miss} = ${ans}]] ${CM}`],
-    solved2: [`ההיקף: [[${a} + ${b} + ${c} = ${P}]] ${CM}`, `שטח המשולש [[${name}]] הוא [[{${a} * ${b}|2} = ${S}]] ${CM2}`],
+    solved2: [`היקף המשולש [[${name}]] הוא [[${a} + ${b} + ${c} = ${P}]] ${CM}`],
+    solved3: [`שטח המשולש [[${name}]] הוא [[{${a} * ${b}|2} = ${S}]] ${CM2}`],
     figLabel: `משולש ${name} עם זווית ישרה ב-${R}. ${given.map(([n, v]) => `${n} שווה ${v}`).join(', ')}, ו-${miss} חסרה`,
     sig: `${kind}${kind === 'hyp' ? triple : `${a}-${c}`}`,
   };

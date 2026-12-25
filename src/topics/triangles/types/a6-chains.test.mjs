@@ -70,7 +70,7 @@ test('iso chain', () => {
       assert.ok(near(len(fig, A + B), len(fig, A + C)) && near(len(fig, B + D), len(fig, kind === 'near' ? B + C : A + D)) && near(len(fig, A + D) + len(fig, D + C), len(fig, A + C)));
     }
   }
-  const cards = sample(IC.makeDeck, seeded(2), 2400); console.log('3-6-a different', deckRules(cards, 8, (c) => `${c.kind}${c.given}`), 'with letters', new Set(cards.map((c) => c.sig + c.t3 + c.given)).size);
+  const cards = sample(IC.makeDeck, seeded(2), 2400); console.log('3-6-a different', deckRules(cards, 7, (c) => `${c.kind}${c.given}`), 'with letters', new Set(cards.map((c) => c.sig + c.t3 + c.given)).size);
   cards.slice(0, 260).forEach((c) => {
     fillOk(c, 1); assert.equal(c.parts.length, c.kind === 'near' ? 4 : 3);
     for (const e of maths(c.text).filter((p) => p.includes('='))) { const [x, y] = e.split(' = '); assert.ok(near(len(c.fig, x), len(c.fig, y)), e); }

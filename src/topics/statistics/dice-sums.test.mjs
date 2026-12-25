@@ -53,21 +53,15 @@ test('checking: equal fractions right; 1/11, 1/36, /12 traps named', () => {
   for (let t = 0; t < 100; t++) { const it = d(); assert.ok(!(new Set([it.s1, it.s2, p.s1, p.s2]).size === 2)); p = it; }
 });
 
-test('board #218: the reason points at the table and names each sum with its own number of cells, counted here cell by cell', () => {
+test('board #218: the reason points at the table, says the true rule and leaves the counting to the student', () => {
   const count = (s) => { let c = 0; for (let x = 0; x < 36; x++) if ((x % 6) + 1 + Math.floor(x / 6) + 1 === s) c++; return c; };
   for (let a = 2; a <= 12; a++) for (let b = 2; b <= 12; b++) {
     if (a === b) continue;
     const it = { s1: a, s2: b, w1: count(a), w2: count(b) }, t = reason(it);
-    assert.match(t, /^רואים זאת בטבלה/);
+    assert.match(t, /^רואים זאת בטבלה: ספרו/);
     assert.ok(why1(it).endsWith(t) && wrong1(it).endsWith(t));
-    assert.ok(!/\]\]\./.test(t), t);
-    if (it.w1 === it.w2) {
-      assert.match(t, /אותו סיכוי\.$/); assert.ok(t.includes(it.w1 === 1 ? 'במשבצת אחת' : `ב-[[${it.w1}]] משבצות`));
-    } else {
-      const [hi, wh, lo, wl] = it.w1 > it.w2 ? [a, it.w1, b, it.w2] : [b, it.w2, a, it.w1];
-      assert.ok(t.includes(`סכום [[${hi}]] מופיע ב-[[${wh}]] משבצות`), t);
-      assert.ok(t.includes(`סכום [[${lo}]] רק ${wl === 1 ? 'במשבצת אחת' : `ב-[[${wl}]] משבצות`}`), t);
-      assert.ok(t.endsWith(`ולכן סכום [[${hi}]] סביר יותר.`));
-    }
+    assert.ok(!/\d/.test(t), t);   // the numbers of cells are the next question
+    assert.equal(/באותו מספר משבצות/.test(t), count(a) === count(b)); assert.equal(/ביותר משבצות סביר יותר\.$/.test(t), count(a) !== count(b));
+    const lines = solvedLines(it).join(' '); for (const w of [it.w1, it.w2]) assert.ok(lines.includes(w === 1 ? 'משבצת אחת' : `[[${w}]] משבצות`), lines);
   }
 });

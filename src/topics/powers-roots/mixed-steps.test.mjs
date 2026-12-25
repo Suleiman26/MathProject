@@ -39,7 +39,8 @@ function byTaps(x) {
     assert.deepEqual(r.sel, a);
     assert.deepEqual(tapFactor(x, a, a), {});                       // the same part again lets go
     for (const b of parts(x)) if (String(b) !== String(a)) {
-      const s = tapFactor(x, a, b);
+      const s = tapFactor(x, a, b), g = x[b[0]][b[1]];
+      if (g.t === 'g') { assert.equal(s.place.op, g.n === 0 ? 'zero' : 'pp'); assert.equal(id(s.place), id(tapFactor(x, null, b).place)); continue; }   // brackets open at one tap, also now
       if (legal(x, a, b)) { assert.equal(id(s.place), JSON.stringify([String(a), String(b)].sort())); add(s.place); }
       else { clean(s.note); assert.ok(!s.place); pairSays(x, a, b, s.note); }
     }
@@ -109,7 +110,7 @@ test('his example, ((x³)⁷ · x⁹) / x²⁸: brackets, or the quotient first;
   assert.equal(tapFactor(x, null, ['num', 0]).place.op, 'pp');
   assert.match(tapDot(x, 'num', 0).note, /בלי סוגריים/);
   assert.deepEqual(tapFactor(x, null, ['num', 1]).sel, ['num', 1]);
-  assert.match(tapFactor(x, ['num', 1], ['num', 0]).note, /בלי סוגריים/);
+  assert.equal(tapFactor(x, ['num', 1], ['num', 0]).place.op, 'pp'); // one tap opens brackets, also while a power is lit
   const d = tapFactor(x, ['num', 1], ['den', 0]).place; assert.equal(d.op, 'div');
   assert.equal(id(tapLine(x).place), id(d)); assert.equal(id(tapFactor(x, ['den', 0], ['num', 1]).place), id(d));
   const y = apply(x, d); assert.equal(exprStr(y), '(x^{3})^{7} · x^{−19}');

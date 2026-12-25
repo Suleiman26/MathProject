@@ -141,11 +141,11 @@ function pairNote(x, a, b) {
 export function tapFactor(x, sel, at) {
   if (sameAt(sel, at)) return {};
   const f = get(x, at);
+  if (f.t === 'g') return { place: groupPlace(x, at) };   // brackets always open at one tap, also while a power is lit
   if (sel) {
     const pl = pairPlace(x, sel, at);
     return pl ? { place: pl } : { note: pairNote(x, sel, at) };
   }
-  if (f.t === 'g') return { place: groupPlace(x, at) };
   return spots(x).some((b) => !sameAt(at, b) && pairPlace(x, at, b)) ? { sel: at } : { note: aloneNote(x, f) };
 }
 export function tapDot(x, side, i) {

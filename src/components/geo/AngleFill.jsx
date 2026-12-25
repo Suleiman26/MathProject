@@ -78,10 +78,10 @@ export default function AngleFill({ label, fig, h, figLabel, parts, sys, veil: m
     if (r.right.length) close(r.right, 'done');
     setBad(r.wrong.map((x) => x.id));
     if (!r.wrong.length) { setAt(null); setMsg(null); home(); return; }
-    const w = r.wrong[0], fresh = r.wrong.filter((x) => !x.again);
+    const fresh = r.wrong.filter((x) => !x.again), w = fresh[0] || r.wrong[0];   // the open box and the message are of the same angle
     setTries((t) => { const n = { ...t }; fresh.forEach((x) => { n[x.id] = (n[x.id] || 0) + 1; if (n[x.id] === 3) showAt.current = clock(); }); return n; });
     setAt(w.id); setBeen((b) => (b.includes(w.id) ? b : [...b, w.id]));
-    tell(!!fresh.length, fresh.length ? fresh[0].msg : `${SEEN}. ${w.msg}`);
+    tell(!!fresh.length, fresh.length ? w.msg : `${SEEN}. ${w.msg}`);
     if (fine()) setTimeout(() => { if (inp.current) { inp.current.focus({ preventScroll: true }); inp.current.select(); } }, 0);
   }
   function show() { if (clock() - showAt.current < AGAIN_MS) return; const id = at; setAt(null); setMsg(null); setBad((b) => b.filter((x) => x !== id)); close([id], 'shown'); home(); }
