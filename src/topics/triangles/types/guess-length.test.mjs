@@ -31,7 +31,7 @@ test('cards: the numbers fit Pythagoras, the drawing is honest, the axis has wro
     const t = read(c); assert.equal(c.ans ** 2, t.legs ? t.legs[0] ** 2 + t.legs[1] ** 2 : t.hyp ** 2 - t.leg ** 2);
     assert.ok(apart(c.min, c.max, c.ans, 0.12) && c.max - c.min <= 24 && c.min >= 0);
     const k = JSON.stringify(c.fig); if (seen.has(k)) continue; seen.add(k);
-    [c.text, c.ask1, c.solved1, c.solved2].forEach((x) => lint(x)); assert.ok(!nums(c.text + c.ask1).includes(c.ans));
+    [c.text, c.ask1, c.solved1, ...c.solved2].forEach((x) => lint(x)); assert.ok(!nums(c.text + c.ask1).includes(c.ans));
     figOk(c.fig, { shown: t.legs ? c.fig.sides.filter((s) => s.value).map((s) => s.a + s.b) : [], at: c.sig });
   }
   lint(TEXT.lesson);

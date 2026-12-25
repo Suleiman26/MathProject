@@ -42,8 +42,11 @@ export function makeCard(r, kind, key) {
     check1: (vals) => checkBoxes([ans], vals, (i, v) => m1(v), ['אורך של הצלע']),
     check2: (vals) => checkBoxes([P, S], vals, (i, v) => (i ? areaMsg(v, [a, b, c]) : mP(v)), ['היקף', 'שטח']),
     rows1: [{ name: 'האורך', unit: CM }], rows2: [{ name: 'ההיקף', unit: CM }, { name: 'השטח', unit: CM2 }],
-    solved1: `הצלע החסרה: [[${miss} = ${ans}]] ${CM}`,
-    solved2: [`ההיקף: [[${a} + ${b} + ${c} = ${P}]] ${CM}`, `השטח: [[{${a} * ${b}|2} = ${S}]] ${CM2}`],
+    // the helper "מוסיפים משוואה" of the missing side (board #231): src/components/eqbox/pyth-core.js
+    eqSpec: { kind, known: kind === 'hyp' ? [a, b] : [a, c], what: 'הצלע החסרה', name: miss },
+    ask2: `מצאו את ההיקף ואת השטח של המשולש [[${name}]]`,
+    solved1: [kind === 'hyp' ? `[[${a}^2 + ${b}^2 = x^2]]` : `[[x^2 + ${a}^2 = ${c}^2]]`, `הצלע החסרה: [[${miss} = ${ans}]] ${CM}`],
+    solved2: [`ההיקף: [[${a} + ${b} + ${c} = ${P}]] ${CM}`, `שטח המשולש [[${name}]] הוא [[{${a} * ${b}|2} = ${S}]] ${CM2}`],
     figLabel: `משולש ${name} עם זווית ישרה ב-${R}. ${given.map(([n, v]) => `${n} שווה ${v}`).join(', ')}, ו-${miss} חסרה`,
     sig: `${kind}${kind === 'hyp' ? triple : `${a}-${c}`}`,
   };

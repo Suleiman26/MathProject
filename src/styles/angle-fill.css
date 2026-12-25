@@ -1,0 +1,57 @@
+/* AngleFill (src/components/geo/AngleFill.jsx): the angles are typed on the drawing. Prefix af-. The drawing is qt-geo-kit.css. */
+@layer page {
+  #root .step-card.af { padding: 0; border: 0; background: none; box-shadow: none; }
+  #root .af .af-label { margin-bottom: 6px; }
+  #root .af-hint { margin: 0 0 4px; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+  .af-stage { --gk-w: clamp(288px, 100%, 400px); position: relative; width: var(--gk-w); margin: 6px calc((100% - var(--gk-w)) / 2) 10px; }
+  #root .srn-card .af-stage .gk-stage { width: 100%; margin: 0 !important; }
+  .af.is-live .af-stage { cursor: pointer; }
+  .af-stage :is(.gk-t--ask, .gk-t--wait) { display: none; }           /* the "?" is a button here */
+  .af-stage .gk-sector.is-ask { fill: var(--a-300); }                  /* the chosen angle, seen also when its box stands beside it */
+  .af-stage .gk-t.is-found { fill: var(--ink-2); animation: af-set 1.6s ease both; }
+  .af-over { position: absolute; inset: 0; pointer-events: none; }
+  #root .af-q {
+    position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; box-sizing: border-box; min-width: 25px; height: 25px; min-height: 0; margin: 0; padding: 0 4px;
+    border: 1.5px dashed var(--a-500); border-radius: 9px; background: #fff; color: var(--a-700); box-shadow: 0 1px 3px rgb(15 23 42 / .12);
+    font: 800 1rem/1 var(--font); font-variant-numeric: tabular-nums; cursor: pointer; pointer-events: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: background-color .16s ease, border-color .16s ease;
+  }
+  .af-q::before { content: ''; position: absolute; inset: 50% auto auto 50%; width: 46px; height: 46px; transform: translate(-50%, -50%); }   /* the finger's area */
+  @media (hover: hover) and (pointer: fine) { #root .af-q:hover { background: var(--a-50); border-color: var(--a-700); } }
+  #root .af-q:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+  #root .af-q.has-v { font-size: .9rem; color: var(--a-800); background: var(--a-50); }
+  #root .af-q.is-bad { border: 1.5px solid var(--bad-500); background: var(--bad-50); color: var(--bad-700); }
+  .af-box { position: absolute; transform: translate(-50%, -50%); width: 54px; height: 34px; pointer-events: auto; animation: af-open .18s ease both; }
+  .af-box i { position: absolute; right: 6px; top: 5px; font: 700 1rem/1 var(--font); color: var(--ink-3); pointer-events: none; }
+  #root input.af-in {
+    box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0 12px 0 3px; border: 2px solid var(--a-600); border-radius: 10px; background: #fff; color: var(--ink);
+    direction: ltr; text-align: center; font: 700 1.05rem/1 var(--font); font-variant-numeric: tabular-nums; box-shadow: 0 3px 12px rgb(15 23 42 / .16); -webkit-appearance: none; appearance: none;
+  }
+  #root input.af-in:focus { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-500) 24%, transparent), 0 3px 12px rgb(15 23 42 / .16); }
+  #root input.af-in.bad { border-color: var(--bad-500); background: var(--bad-50); }
+
+  .af-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 10px; }
+  .af-name { flex: 1 1 auto; text-align: center; font-size: 1.14rem; font-weight: 700; white-space: nowrap; }
+  #root .af-bar .btn { min-height: 46px; margin: 0; padding-inline: 14px; }
+  #root .af-bar .af-check { min-width: 108px; }
+  #root .af-fb { margin: 0 0 10px; line-height: 1.6; font-weight: 600; text-wrap: pretty; }
+  /* a helper is in use: the drawing and the helper are in sight together above the keypad */
+  .af.is-aiding:has(.af-aids:not([hidden]) .is-open) :is(.af-bar, .af-fb) { display: none; }
+  .af-aids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+  .af-aids[hidden] { display: none; }
+  .af-aids .sis { display: contents; }
+  #root .af-aids .sis-btn { justify-content: center; padding-inline: 8px; }
+  .af-aids .sis-body { grid-column: 1 / -1; grid-row: 2; margin: 0; padding: 12px 10px; min-width: 0; }
+  .af-aids .sis:last-child .sis-body { grid-row: 3; }
+
+  .af-found { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+  #root .af-ln { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; margin: 0; padding: 7px 12px; border: 0; border-radius: 12px; background: var(--surface-3, #f2f1ee);
+    box-shadow: none; color: var(--ink); font-size: 1.04rem; font-weight: 600; line-height: 1.6; text-align: start; }
+  #root .af-ln.step-done { background: var(--ok-50); }
+  #root .af-ln::before { content: none; }
+  .af-ln small { font-size: .88rem; font-weight: 500; color: var(--ink-3); }
+  @media (max-width: 359.98px) { #root .af-bar { gap: 7px; } #root .af-bar .btn { padding-inline: 9px; } #root .af-bar .af-check { min-width: 78px; } .af-name { font-size: 1.05rem; } #root .af-aids .sis-btn { font-size: .84rem; gap: 5px; padding-inline: 4px; } #root .af-ln { padding-inline: 9px; font-size: .97rem; } }
+  @keyframes af-set { 0%, 60% { fill: var(--ok-700); } }
+  @keyframes af-open { from { opacity: 0; scale: .8; } }
+  @media (prefers-reduced-motion: reduce) { .af-box, .af-stage .gk-t.is-found { animation: none; } }
+}

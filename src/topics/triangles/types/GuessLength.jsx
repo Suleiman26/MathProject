@@ -9,6 +9,7 @@ import { onceCheck } from '../../statistics/once-check';
 import { lineStep } from '@/components/line/LineStep';
 import MarkLine from '@/components/line/MarkLine';
 import { cfgOf } from '@/components/line/line-core';
+import PythSteps from '@/components/eqbox/PythSteps';
 import GeoFig from '@/components/geo/GeoFig';
 import { arriveNum } from './b5-kit.jsx';
 import { TEXT, answer1, exactAt, farLine, judge, makeDeck } from './guess-length';
@@ -34,8 +35,8 @@ export default function GuessLength() {
         check: (v) => { const g = v.ends[0].v, res = judge(it, g); if (res.ok) mine.current[it.key] = g; return res; },
         done: (v) => <MarkLine c={cfgOf(it.line)} value={v} scene={after(it, !!st[1])} locked label={`ציר המספרים: האורך בין ${it.lo} ל-${it.hi}`} />,
       }),
-      arriveNum({ label: TEXT.label2, rows: it.rows2, check: (v) => onceCheck(it, 'len', v, it.check2),
-        solved: <><p><Glued text={it.solved2} /></p>{st[0] === 'done' && <p className="tb5-far"><Glued text={farLine(it, mine.current[it.key])} /></p>}</> }),
+      arriveNum({ label: TEXT.label2, rows: it.rows2, check: (v) => onceCheck(it, 'len', v, it.check2), tool: (box) => <PythSteps spec={it.eqSpec} {...box} />,
+        solved: <>{it.solved2.map((t) => <p key={t}><Glued text={t} /></p>)}{st[0] === 'done' && <p className="tb5-far"><Glued text={farLine(it, mine.current[it.key])} /></p>}</> }),
     ],
   });
   return <StepRun makeDeck={makeDeck} view={view} cls="tb5 tb5-guess" />;

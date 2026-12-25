@@ -37,7 +37,7 @@ test('wrong values: the message fits the value, and never names the answer', () 
 test('drawings, texts, deck', () => {
   lint(TEXT.lesson);
   for (const c of cards.slice(0, 2000)) {
-    lint(c.text); lint(c.solved1); c.solved2.forEach((t) => lint(t, 22));
+    lint(c.text); c.solved1.forEach((t) => lint(t)); lint(c.ask2); c.solved2.forEach((t) => lint(t, 22));
     figOk(c.fig, { at: c.sig, shown: c.kind === 'hyp' ? read(c).g.map(([n]) => n) : [] });
   }
   const n = deckRules(cards, 31, (c) => c.kind); assert.equal(n, 31);

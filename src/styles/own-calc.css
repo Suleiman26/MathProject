@@ -1,0 +1,24 @@
+/* "מוסיפים חישוב" (src/components/eqbox/OwnCalc.jsx): the frame, the box and the button are solve-in-steps.css. Prefix ocl-. */
+.ocl-lines { list-style: none; margin: 0 0 12px; padding: 0 0 10px; border-bottom: 1px solid var(--line); text-align: center; font-size: 1.12rem; font-weight: 700; line-height: 1.7; }
+.ocl-lines li { margin: 0; }
+.ocl-lines li, .ocl-lines .nw-m { color: var(--ink) !important; }
+.ocl-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+#root .ocl-row .sis-go { margin: 0; min-width: 84px; padding: 0 14px; }
+.ocl-on { margin: 0 0 10px; font-size: .95rem; font-weight: 600; line-height: 1.65; color: var(--ok-800); }
+.ocl-on .nw-m { color: inherit !important; }
+#root .ocl-fb { margin: 10px 0 0; line-height: 1.65; font-weight: 600; text-wrap: pretty; }
+
+/* "מוסיפים משוואה" of one answer box (src/components/eqbox/OwnEq.jsx): its button stands on the line of the step's title, as in pyth-steps.css
+   (.has-tool), so the drawing keeps its place above the keypad. Prefix oeq. */
+#root .step-card.has-tool:has(> .oeq) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+#root .step-card.has-tool:has(> .oeq) > :not(.step-label) { grid-column: 1 / -1; }
+#root .step-card.has-tool:has(> .oeq) > .step-label { justify-self: start; }
+#root .step-card.has-tool > .oeq, .oeq > .sis { display: contents; }
+.oeq .sis-btn { grid-column: 2; grid-row: 1; justify-self: end; margin: 0 0 8px; }
+.oeq .sis-body { grid-column: 1 / -1; min-width: 0; margin: 0 0 14px; }
+@media (max-width: 419.98px) { #root .step-card.has-tool:has(> .oeq) > .step-label { white-space: nowrap; font-size: .86rem; padding-inline: 9px; } }
+@media (max-width: 359.98px) {
+  #root .step-card.has-tool:has(> .oeq) > .step-label { white-space: nowrap; font-size: .84rem; padding-inline: 8px; }
+  .oeq .sis-btn { padding: 0 9px; font-size: .84rem; }
+  .oeq .sis:not(.is-open) .sis-btn svg { display: none; }
+}

@@ -5,6 +5,7 @@ import '@/styles/qt-tri-a1.css';
 import StepRun from '../../statistics/more-run';
 import { Glued } from '../../statistics/more-ui';
 import { onceCheck } from '../../statistics/once-check';
+import PythSteps from '@/components/eqbox/PythSteps';
 import GeoFig from '@/components/geo/GeoFig';
 import { TEXT, makeDeck } from './side-per-area';
 
@@ -18,8 +19,8 @@ const view = (it, st) => ({
     </>
   ),
   steps: [
-    { kind: 'num', label: TEXT.label1, rows: it.rows1, check: (v) => onceCheck(it, 'side', v, it.check1), solved: <Lines lines={[it.solved1]} /> },
-    { kind: 'num', label: TEXT.label2, rows: it.rows2, check: (v) => onceCheck(it, 'pa', v, it.check2), solved: <Lines lines={it.solved2} /> },
+    { kind: 'num', label: TEXT.label1, rows: it.rows1, check: (v) => onceCheck(it, 'side', v, it.check1), tool: (box) => <PythSteps spec={it.eqSpec} {...box} />, solved: <Lines lines={it.solved1} /> },
+    { kind: 'num', label: TEXT.label2, intro: <p className="tr-ask2"><Glued text={it.ask2} /></p>, rows: it.rows2, check: (v) => onceCheck(it, 'pa', v, it.check2), solved: <Lines lines={it.solved2} /> },
   ],
 });
 export default function SidePerArea() { return <StepRun makeDeck={makeDeck} view={view} cls="tr" />; }

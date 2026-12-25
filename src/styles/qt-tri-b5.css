@@ -47,4 +47,6 @@
   /* the number of the point is the bold one on the axis; over the point stands the altitude */
   html[data-page="triangles"] #root .tb5-ruler :is(.qln-tag, .is-locked .qln-ring) { display: none; }
   html[data-page="triangles"] #root .tb5-letter { font-size: 15px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  /* "2. האורך המדויק" and "מוסיפים משוואה" in one line on a phone */
+  @media (max-width: 419.98px) { html[data-page="triangles"] #root .tb5-guess .has-tool .stn-label { padding-inline: 8px; font-size: .84rem; white-space: nowrap; } }
 }

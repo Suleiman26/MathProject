@@ -5,6 +5,7 @@ import '@/styles/qt-tri-a3.css';
 import StepRun from '../../statistics/more-run';
 import { Glued } from '../../statistics/more-ui';
 import { onceCheck } from '../../statistics/once-check';
+import OwnEq from '@/components/eqbox/OwnEq';
 import GeoFig from '@/components/geo/GeoFig';
 import { Lines } from './a3-kit';
 import { TEXT, makeDeck, areaVeil } from './two-halves';
@@ -20,7 +21,7 @@ const view = (it, st) => {
         <GeoFig fig={it.fig} h="snug" veil={veil} states={Object.fromEntries(tint.map((id) => [id, 'selected']))} label={it.figLabel} className="tc-area" />
       </>
     ),
-    steps: it.steps.map((s, k) => ({ kind: 'num', label: s.label, rows: s.rows, check: (v) => onceCheck(it, `s${k}`, v, s.check), solved: <Lines lines={s.solved} /> })),
+    steps: it.steps.map((s, k) => ({ kind: 'num', label: s.label, rows: s.rows, check: (v) => onceCheck(it, `s${k}`, v, s.check), tool: s.eq ? (box) => <OwnEq eq={s.eq} {...box} /> : undefined, solved: <Lines lines={s.solved} /> })),
   };
 };
 export default function TwoHalves() { return <StepRun makeDeck={makeDeck} view={view} cls="tc tc-num tc-sq" />; }

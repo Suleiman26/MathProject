@@ -42,16 +42,30 @@ export function makeCard(r, kind, key) {
     }
     return `היעזרו בשטח שמצאתם: [[{${base} * ${x}|2} = ${S}]]`;
   };
+  // the equation of step 2 (board #227): the same area, with the base and the length that is asked. Judged in every right triangle, not by its root
+  const name = [R, p, q].sort().join(''), hyp = (t) => Math.hypot(t.a, t.b), area = (t) => (t.a * t.b) / 2, high = (t) => (t.a * t.b) / hyp(t), sides = askH ? [(t) => t.a, (t) => t.b, hyp] : [(t) => t.a, hyp, high];
+  const equation = {
+    standard: `${base}*${x}/2 = ${S}`, ask: askH ? `כתבו משוואה לשטח המשולש [[${name}]], ובה הגובה ליתר הוא [[h]]` : `כתבו משוואה לשטח המשולש [[${name}]], ובה הניצב השני הוא [[x]]`,
+    spec: {
+      at: [{ a, b }, { a: a + 1.3, b: b + 0.4 }, { a: a + 0.7, b: b + 2.9 }], letter: x, what: askH ? 'הגובה ליתר' : 'הניצב השני', where: 'בתרגיל', done: 'זו כבר תשובה, ולא משוואה. אם מצאתם את האורך, כתבו אותו בתיבת התשובה',
+      x: askH ? high : (t) => t.b, known: [...sides, area, (t) => 2 * area(t), ...sides.map((f) => (t) => f(t) / 2)],
+      wrong: [
+        { x: (t) => area(t) / (askH ? hyp(t) : t.a), msg: `[[${base} * ${x}]] הוא פעמיים השטח, לא השטח` },
+        ...(askH ? [(t) => t.a, (t) => t.b].map((f) => ({ x: f, msg: 'הגובה [[h]] מאונך ליתר, ולכן כופלים אותו ביתר ולא בניצב' })) : [{ x: high, msg: 'הניצב [[x]] מאונך לניצב הנתון, ולא ליתר' }]),
+      ],
+      rule: `השטח של המשולש [[${name}]] הוא [[${S}]] ${CM2}. כתבו שהוא שווה ${askH ? 'ליתר כפול הגובה ליתר, חלקי [[2]]' : 'למכפלת הניצבים חלקי [[2]]'}`,
+    },
+  };
   return {
-    key, kind, k, fig, S, ans, partId: id, letter: x,
-    text: askH ? `נתונים הניצבים [[${a}]] ו-[[${b}]] והיתר [[${c}]] (בס"מ). מצאו את השטח, ואז את הגובה ליתר [[h]]`
-      : `נתונים היתר [[${c}]], הגובה ליתר [[${h}]] והניצב [[${a}]] (בס"מ). מצאו את השטח, ואז את הניצב השני [[x]]`,
+    key, kind, k, fig, S, ans, partId: id, letter: x, name, eq: equation,
+    text: askH ? `במשולש [[${name}]] נתונים הניצבים [[${a}]] ו-[[${b}]] והיתר [[${c}]] (בס"מ). מצאו את שטח המשולש [[${name}]], ואז את הגובה ליתר [[h]]`
+      : `במשולש [[${name}]] נתונים היתר [[${c}]], הגובה ליתר [[${h}]] והניצב [[${a}]] (בס"מ). מצאו את שטח המשולש [[${name}]], ואז את הניצב השני [[x]]`,
     label2: askH ? '2. הגובה ליתר' : '2. הניצב השני',
     rows1: [{ name: 'השטח', unit: CM2 }], rows2: [{ name: askH ? 'הגובה' : 'הניצב', unit: CM }],
     check1: (vals) => checkBoxes([S], vals, (i, v) => mS(v), ['שטח']),
     check2: (vals) => checkBoxes([ans], vals, (i, v) => mX(v), [askH ? 'גובה' : 'ניצב']),
     solved1: askH ? `[[S = {${a} * ${b}|2} = ${S}]] ${CM2}` : `[[S = {${c} * ${h}|2} = ${S}]] ${CM2}`,
-    solved2: [`${askH ? 'הגובה ליתר' : 'הניצב השני'}: [[${x} = ${ans}]] ${CM}`, `אותו שטח: [[{${base} * ${ans}|2} = ${S}]]`],
+    solved2: [`משוואה לשטח: [[{${base} * ${x}|2} = ${S}]]`, `${askH ? 'הגובה ליתר' : 'הניצב השני'}: [[${x} = ${ans}]] ${CM}`],
     figLabel: `משולש ישר זווית והגובה ליתר. ניצב ${a}, ${askH ? `ניצב ${b}, יתר ${c}, הגובה h` : `יתר ${c}, גובה ${h}, הניצב השני x`}`,
     sig: askH ? `h${k}` : `leg${k}-${a}`,
   };

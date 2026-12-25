@@ -46,6 +46,20 @@ export function makeCard(r, kind, key) {
     if (eq(n, 2 * ans)) return kind === 'whole' ? `זה אורך כל הבסיס [[${b}${c}]], ומחפשים רק את [[${half}]]` : `חישבתם עם השטח של כל המשולש, אבל [[${half}]] הוא רק חצי מהבסיס`;
     return `במשולש [[${tri}]] הניצבים הם [[${half}]] ו-[[${alt}]], והשטח שלו הוא [[${S}]]`;
   };
+  // the equation of the missing length (board #237): the area of the half (or of the whole) with that length as x. Judged for every such triangle
+  const base = kind === 'half', want = base ? alt : half, given = base ? B : H, X = base ? (t) => t.H : (t) => t.B, G = base ? (t) => t.B : (t) => t.H, oneS = (t) => (t.B * t.H) / 2;
+  const equation = kind === 'len' ? null : {
+    standard: `${given}*x/2 = ${S}`, ask: `כתבו משוואה לשטח המשולש [[${tri}]], ובה [[${want}]] הוא [[x]]`,
+    spec: {
+      at: [{ B, H }, { B: B + 1.3, H: H + 0.4 }, { B: B + 0.7, H: H + 2.9 }], names: [want, want[1] + want[0]], what: `[[${want}]]`, where: 'בתרגיל', done: 'זו כבר תשובה, ולא משוואה. אם מצאתם את האורך, כתבו אותו בתיבת התשובה',
+      x: X, known: [G, oneS, (t) => 2 * oneS(t), (t) => 4 * oneS(t), (t) => 2 * G(t), (t) => G(t) / 2],
+      wrong: [
+        { x: (t) => X(t) / 2, msg: `[[${given} * x]] הוא פעמיים השטח של [[${tri}]], לא השטח` },
+        { x: (t) => 2 * X(t), msg: `[[${W}]] הוא השטח של כל המשולש [[${name}]], אבל [[${half}]] הוא רק חצי מהבסיס` },
+      ],
+      rule: `השטח של [[${tri}]] הוא [[${S}]] ${CM2}. כתבו שהוא שווה למכפלת הניצבים [[${half}]] ו-[[${alt}]] חלקי [[2]]`,
+    },
+  };
   const box = (ans, msg, name1) => (vals) => checkBoxes([ans], vals, (i, n) => msg(n), [name1]);
   const area = (label, t) => ({ rows: [{ name: `שטח ${t}`, unit: CM2 }], label }), size = (t) => ({ rows: [{ name: t, unit: CM }], label: TEXT.len });
   const oneHalf = `שטח [[${tri}]]`, oneAll = `שטח [[${name}]]`, hx = 'rx';
@@ -55,10 +69,10 @@ export function makeCard(r, kind, key) {
       { ...area(TEXT.all2, name), check: box(W, mWhole, 'שטח'), solved: [`${oneAll} הוא [[2 * ${S} = ${W}]] ${CM2}`], tint: ['rx', 'ry'] }] },
     whole: { given: `[[${alt} = ${H}]] ס"מ, והשטח של [[${tri}]] הוא [[${S}]] ${CM2}`, steps: [
       { ...area(TEXT.all1, name), check: box(W, mWhole, 'שטח'), solved: [`${oneAll} הוא [[2 * ${S} = ${W}]] ${CM2}`], tint: ['rx', 'ry'] },
-      { ...size(half), check: box(B, mLen, 'אורך'), solved: [`[[${half} = ${B}]] ${CM}, כי [[{${B} * ${H}|2} = ${S}]]`], tint: [hx] }] },
+      { ...size(half), check: box(B, mLen, 'אורך'), solved: [`במשולש [[${tri}]] מתקיים [[{${H} * x|2} = ${S}]]`, `ולכן [[${half} = ${B}]] ${CM}`], eq: equation, tint: [hx] }] },
     half: { given: `[[${half} = ${B}]] ס"מ, והשטח של [[${name}]] הוא [[${W}]] ${CM2}`, steps: [
       { ...area(TEXT.half1, tri), check: box(S, mHalf, 'שטח'), solved: [`${oneHalf} הוא [[{${W}|2} = ${S}]] ${CM2}`], tint: [hx] },
-      { ...size(alt), check: box(H, mLen, 'אורך'), solved: [`[[${alt} = ${H}]] ${CM}, כי [[{${B} * ${H}|2} = ${S}]]`], tint: [hx] }] },
+      { ...size(alt), check: box(H, mLen, 'אורך'), solved: [`במשולש [[${tri}]] מתקיים [[{${B} * x|2} = ${S}]]`, `ולכן [[${alt} = ${H}]] ${CM}`], eq: equation, tint: [hx] }] },
   }[kind];
   return {
     key, kind, l, B, H, S, W, x, tri, half, alt, name, fig, steps: D.steps, partLen: kind === 'whole' ? sid(x, f) : kind === 'half' ? sid(v, f) : null,
