@@ -24,6 +24,28 @@
   html[data-page="triangles"] #root .tc .srn-ask { font-size: 1.12rem; }
   html[data-page="triangles"] #root .tc .srn-why { font-size: 1.05rem; line-height: 1.6; }
   html[data-page="triangles"] #root .tc .stn-solved { font-size: 1.08rem; }
+  /* the sketch pad (SketchPad.jsx, prefix tk-): its button looks like the other helpers (pys-open) */
+  html[data-page="triangles"] #root .tk { margin: -4px 0 14px; text-align: center; }
+  html[data-page="triangles"] #root .tk-open { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--a-200); border-radius: 13px; background: #fff; color: var(--a-700); font: 600 .95rem/1 var(--font); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  html[data-page="triangles"] #root .tk-open svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  html[data-page="triangles"] #root .tk-open:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+  html[data-page="triangles"] #root .tk.is-open .tk-open { border-color: transparent; background: transparent; color: var(--ink-3); font-weight: 500; }
+  html[data-page="triangles"] #root .tk-panel { display: grid; justify-items: center; gap: 8px; }
+  html[data-page="triangles"] #root .tk-line { display: grid; align-items: center; box-sizing: border-box; min-height: calc(3.2em + 4px); margin: 0; padding: 2px 10px; border-radius: 12px; color: var(--ink-2); font-size: .95rem; line-height: 1.6; text-align: center; text-wrap: balance; }
+  html[data-page="triangles"] #root .tk-line.is-note { background: var(--warn-50); color: var(--warn-800); }
+  html[data-page="triangles"] #root .tk-pad { display: block; box-sizing: border-box; width: 100%; max-width: 400px; height: auto; border: 1.5px dashed var(--a-300); border-radius: 16px; background: #fff; cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  html[data-page="triangles"] #root .tk.is-over { visibility: hidden; }
+  html[data-page="triangles"] #root .tk-pad:focus { outline: none; }
+  html[data-page="triangles"] #root .tk-pad:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+  html[data-page="triangles"] #root .tk-tri { fill: var(--a-50); fill-opacity: .6; }
+  html[data-page="triangles"] #root :is(.tk-ink, .tk-seg, .tk-cur) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  html[data-page="triangles"] #root .tk-ink { stroke: var(--a-700); stroke-width: 2.6; }
+  html[data-page="triangles"] #root .tk-ink.is-old { opacity: .35; }
+  html[data-page="triangles"] #root .tk-seg { stroke: var(--a-700); stroke-width: 2.4; }
+  html[data-page="triangles"] #root .tk-dot { fill: var(--a-700); }
+  html[data-page="triangles"] #root .tk-cur { stroke: var(--ink-2); stroke-width: 1.6; }
+  html[data-page="triangles"] #root .tk-tools { display: flex; justify-content: center; gap: 10px; }
+  @media (max-width: 359.98px) { html[data-page="triangles"] #root .tk-line { min-height: calc(4.8em + 4px); } }
   /* four short answers, two in a row */
   html[data-page="triangles"] #root .tc-two .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
   html[data-page="triangles"] #root .tc-two .srn-opts .srn-opt { min-height: 48px; padding: 6px 2px; text-align: center; font-size: clamp(.92rem, 3.9vw, 1.04rem); letter-spacing: -.01em; font-weight: 700; }

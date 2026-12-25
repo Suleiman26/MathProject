@@ -9,14 +9,14 @@ import { useArrive } from './a1-kit';
 
 export const Lines = ({ lines }) => lines.map((t, i) => <p key={i}><Glued text={t} /></p>);
 
-/** a choice step with something above its card (`head`) and a drawing that comes after the answer (`after`);
+/** a choice step with something above its card (`head`, or head(res) with the answer) and a drawing that comes after the answer (`after`);
     before = every step before it was right at the first tap (only the last step needs it); second = not the first step: brought into view */
 export function ChoiceFig({ step, head = null, after = null, last = false, before = false, second = false, onEnd }) {
   const [res, setRes] = useState(null);
   const el = useArrive(second);
   return (
     <div ref={el} className="tc-part">
-      {head}
+      {typeof head === 'function' ? head(res) : head}
       <ChoiceStep step={step} res={res} last={last} allGood={before && !!res && res.ok} onEnd={(x) => { setRes(x); onEnd(x); }} />
       {res && after}
     </div>

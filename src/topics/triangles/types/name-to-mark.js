@@ -1,5 +1,5 @@
 /* qtype tri-3-7-g "מהשם אל הסימון": the name of a segment → the equality that follows from it; then the way back in another triangle: an
-   equality → the name, or "cannot know". No drawing before the answer (it would give it away); the marked drawing comes after it. */
+   equality → the name, or "cannot know". No drawing before the answer (it would give it away): whoever wants to draws it on the sketch pad (SketchPad.jsx, board #235); the marked drawing comes after the answer. */
 import { bag, deckOf, pick, ri, shuffle } from '../../equations-advanced/more-kit.js';
 import { KINDS, NAMES, LETTERS, drawCev, markOf, pickScalene, isoPoints, clean, lookAlike } from './cev.js';
 import { claimOf, saysOf } from './one-gives-three.js';
