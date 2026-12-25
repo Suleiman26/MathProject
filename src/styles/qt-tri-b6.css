@@ -31,15 +31,24 @@
   html[data-page="triangles"] #root .tb6-piece.is-ok .tb6-shape { fill: color-mix(in srgb, var(--ok-500) 30%, transparent); stroke: var(--ok-600); }
   html[data-page="triangles"] #root .tb6-piece.is-bad .tb6-shape { fill: color-mix(in srgb, var(--bad-500) 20%, transparent); stroke: var(--bad-600); stroke-dasharray: 7 4; }
 
-  /* tri-3-11-d: a pile, a point, six triangles */
+  /* tri-3-11-d: a point, a pile, the triangle in the hand with its knob, the place it is about to take */
   html[data-page="triangles"] #root .tb6-ring { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 3 5; }
-  html[data-page="triangles"] #root .tb6-tri { transition: transform 420ms cubic-bezier(.3, .7, .2, 1); pointer-events: none; }
+  html[data-page="triangles"] #root .tb6-tri { transition: transform 340ms cubic-bezier(.3, .7, .2, 1); pointer-events: none; }
   html[data-page="triangles"] #root .tb6-tri polygon { fill: #fff; stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; transition: fill 200ms ease; }
   html[data-page="triangles"] #root .tb6-tri.is-in polygon { fill: var(--a-500); fill-opacity: .24; stroke: var(--a-800); }
-  html[data-page="triangles"] #root .tb6-dot { fill: var(--ink); stroke: #fff; stroke-width: 1.5; }
+  html[data-page="triangles"] #root .tb6-tri.is-cur { pointer-events: auto; cursor: grab; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
+  html[data-page="triangles"] #root .tb6-tri.is-cur polygon { fill: var(--a-50); stroke: var(--a-700); stroke-width: 2.6; }
+  html[data-page="triangles"] #root .tb6-tri.is-loose polygon { fill: var(--a-100); fill-opacity: .8; }
+  html[data-page="triangles"] #root .tb6-tri.is-held { cursor: grabbing; transition: none; }
+  html[data-page="triangles"] #root .tb6-tri.is-cur:focus-visible polygon { stroke-width: 4; }
+  html[data-page="triangles"] #root .tb6-to { fill: none; stroke: var(--a-700); stroke-width: 2.4; stroke-dasharray: 6 4; pointer-events: none; }
+  html[data-page="triangles"] #root .tb6-dot { fill: var(--ink); stroke: #fff; stroke-width: 1.5; pointer-events: none; }
   html[data-page="triangles"] #root .tb6-arc { fill: none; stroke: var(--a-800); stroke-width: 2; stroke-linecap: round; }
-  html[data-page="triangles"] #root .tb6-pile { fill: transparent; cursor: pointer; }
-  html[data-page="triangles"] #root .tb6-around .gk-pc-btn b { font-size: 1.3rem; line-height: 1; }
+  html[data-page="triangles"] #root .tb6-knob { cursor: grab; touch-action: none; }
+  html[data-page="triangles"] #root .tb6-knob-hit { fill: transparent; }
+  html[data-page="triangles"] #root .tb6-knob-face { fill: #fff; stroke: var(--a-600); stroke-width: 2; }
+  html[data-page="triangles"] #root .tb6-knob path { fill: none; stroke: var(--a-700); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+  html[data-page="triangles"] #root .tb6-six .gk-pc-tools { flex-wrap: nowrap; }
   html[data-page="triangles"] #root .tb6-rest polygon { fill: var(--a-500); fill-opacity: .16; stroke: var(--a-700); stroke-width: 1.8; stroke-linejoin: round; animation: tb6-in 260ms ease-out both; }
   @keyframes tb6-in { from { opacity: 0; } }
 
@@ -94,7 +103,8 @@
     html[data-page="triangles"] #root .tb6 .srn-tag { font-size: .9rem; } html[data-page="triangles"] #root .tb6 .srn-count { padding-inline: 6px; font-size: .7rem; }
     html[data-page="triangles"] #root .tb6 .stn-row { grid-template-columns: auto 88px auto; gap: 7px; }
     html[data-page="triangles"] #root .tb6-rect .stn-row { grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr); }
-    html[data-page="triangles"] #root .tb6-around .gk-pc-btn { padding-inline: 11px; font-size: .92rem; white-space: nowrap; }
+    html[data-page="triangles"] #root .tb6-around .gk-pc-tools { gap: 6px; }
+    html[data-page="triangles"] #root .tb6-around .gk-pc-btn { padding-inline: 10px; font-size: .9rem; white-space: nowrap; }
     html[data-page="triangles"] #root .tb6 .stn-in { width: 88px; }
     html[data-page="triangles"] #root .tb6 .gk-figstep-slot { min-height: 74px; }
   }
