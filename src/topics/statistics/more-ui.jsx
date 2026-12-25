@@ -1,6 +1,6 @@
 'use client';
 /* Shared screen parts of the statistics "תרגול נוסף" types (qtypes st-2-3-g, st-2-4-b, st-2-5-b; list: ./more.jsx).
-   Glued: Hebrew with [[math]] (a math piece stays on one line with its "ב-" / "ו-" … and the punctuation after it).
+   Glued: Hebrew with [[math]] and **key words** (bold, in the topic's colour; ../new/rich.jsx) (a math piece stays on one line with its "ב-" / "ו-" … and the punctuation after it).
    NumStep: ONE step-card of number boxes with ONE "בדיקה" (data-kp-ok, the site keypad: data-kp-scope + data-kp-mode).
      Its fixed .step-label names every stats row. A check with a box empty / not a number → a yellow note (not
      counted). Right boxes lock green (class "ok": mp-runtime keeps them); wrong boxes get "bad" and ONE new "fb err"
@@ -11,10 +11,11 @@
      listens on the document in the capture phase). Held Enter = one check.
    A row with `frac: true` (qtypes st-3-1-g, st-3-1-c, st-4-1-c) is a stacked fraction: two boxes (numerator over
    denominator, one bar); its value in `vals` is [n, d] (num-check.js checkMixed reads it).
+   showAfter (default 3): after how many wrong checks the answer button comes (0 = there from the start).
    Styles: src/styles/qt-st-num.css (classes stn-*). */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-st-num.css';
-import { M } from '../new/rich';
+import { M, keyWords } from '../new/rich';
 
 export const AGAIN_MS = 400;
 export const fine = () => { try { return window.matchMedia('(pointer: fine)').matches; } catch (e) { return false; } };
@@ -39,7 +40,7 @@ export function Glued({ text }) {
     if (post) seg[i + 1] = seg[i + 1].slice(post.length);
     out.push(<span className="stn-glue" key={i}>{pre}<M s={s.slice(2, -2).replace(/ /g, ' ')} />{post}</span>);
   }
-  return out.map((x, k) => (typeof x === 'string' ? <React.Fragment key={`t${k}`}>{x}</React.Fragment> : x));
+  return out.map((x, k) => (typeof x === 'string' ? <React.Fragment key={`t${k}`}>{keyWords(x)}</React.Fragment> : x));
 }
 
 /* no keypad: bring el fully on screen, keeping `keep` at least 70px from the top */
@@ -85,7 +86,7 @@ const BOX = { type: 'text', dir: 'ltr', autoComplete: 'off', autoCapitalize: 'of
 /** tool (optional; fixes board #209): (box) => a helper of the step's one box, drawn between the title and the box while the step is open;
     box.fill(text) writes into it. The helper carries data-mp-aid (src/lib/mp-runtime.js), e.g. components/eqbox/PythSteps.jsx.
     rows: [{ name, unit }]; check(vals) → { empty } | { missing, note } | { ok: [bool], msgs: [text] } */
-export function NumStep({ label, rows, check, solved, onEnd, texts, tool }) {
+export function NumStep({ label, rows, check, solved, onEnd, texts, tool, showAfter = 3 }) {
   const [vals, setVals] = useState(() => rows.map((r) => (r.frac ? ['', ''] : '')));
   const [oks, setOks] = useState(() => rows.map(() => false));
   const [bad, setBad] = useState(() => rows.map(() => false));
@@ -144,7 +145,7 @@ export function NumStep({ label, rows, check, solved, onEnd, texts, tool }) {
     setOks(r.ok);
     if (r.ok.every(Boolean)) { end('done'); return; }
     again.current = { at: now(), v: live.current };
-    if (tries + 1 === 3) showAt.current = now();
+    if (tries + 1 === showAfter) showAt.current = now();
     setTries((n) => n + 1);
     // the same wrong value again: the shake plays again
     r.ok.forEach((x, i) => {
@@ -204,9 +205,9 @@ export function NumStep({ label, rows, check, solved, onEnd, texts, tool }) {
               )
             ))}
           </div>
-          <div className={`stn-go${tries >= 3 ? ' has-show' : ''}`} ref={goRef}>
+          <div className={`stn-go${tries >= showAfter ? ' has-show' : ''}`} ref={goRef}>
             <button type="button" className="btn bp stn-check" data-kp-ok="" onClick={verify}>{texts.check}</button>
-            {tries >= 3 && <button type="button" className="btn stn-show" onClick={show}>{texts.show}</button>}
+            {tries >= showAfter && <button type="button" className="btn stn-show" onClick={show}>{texts.show}</button>}
           </div>
           {msg && (
             <div key={msg.seq} ref={msgRef} className={msg.kind === 'err' ? 'fb err stn-fb' : 'feedback-warn stn-warn'}>

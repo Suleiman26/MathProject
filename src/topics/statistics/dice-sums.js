@@ -1,7 +1,7 @@
 /* "איזה סכום סביר יותר?" (qtypes st-4-1-c), tab "תרגול נוסף" of chapter "4. הסתברות: מאורע משלים ודו-שלבי"
    (no sub-units). Two fair dice; two sums s1, s2. Step 1: which is more likely (סכום s1 / סכום s2 / לשניהם אותו
-   סיכוי), a prediction before counting. Step 2: the 6 × 6 table of sums appears; type both probabilities (two
-   fraction boxes, any equal fraction is right). Solved: the cells of each sum light up in its own colour.
+   סיכוי), a prediction before counting. Step 2: the 6 × 6 table of sums appears with the cells of each
+   sum marked and counted (fixes board #218); type both probabilities (two fraction boxes, any equal fraction is right).
    About a quarter of the pairs have the same chance (s1 + s2 = 14, e.g. 5 and 9), so neither "the bigger sum" nor
    "the same chance" wins far above a third. Pure logic, no React. Tests: node --test src/topics/statistics/dice-sums.test.mjs */
 import { checkMixed, sameQ } from './num-check.js';
@@ -44,8 +44,17 @@ export const opts = (it) => [
   { key: 'b', text: `סכום [[${it.s2}]]` },
   { key: 'eq', text: 'לשניהם אותו סיכוי' },
 ];
-export const why1 = 'נכון! בטבלה רואים למה: כל משבצת היא תוצאה, ולכל המשבצות אותו סיכוי.';
-export const wrong1 = 'לא בדיוק. בטבלה תראו כמה דרכים יש לקבל כל סכום: כל משבצת היא תוצאה, ולכל המשבצות אותו סיכוי.';
+/* the reason, read off the table that comes in below it, where the cells of both sums are marked (fixes board #218) */
+export const cellsN = (w) => (w === 1 ? 'משבצת אחת' : `[[${w}]] משבצות`);
+const inCells = (w) => (w === 1 ? 'במשבצת אחת' : `ב-[[${w}]] משבצות`);
+export function reason({ s1, s2, w1, w2 }) {
+  if (w1 === w2) return `רואים זאת בטבלה: סכום [[${s1}]] וסכום [[${s2}]] מופיעים כל אחד ${inCells(w1)}. לכל המשבצות אותו סיכוי, ולכן גם לשני הסכומים אותו סיכוי.`;
+  const [hi, wh, lo, wl] = w1 > w2 ? [s1, w1, s2, w2] : [s2, w2, s1, w1];
+  return `רואים זאת בטבלה: סכום [[${hi}]] מופיע ${inCells(wh)}, וסכום [[${lo}]] רק ${inCells(wl)}. לכל המשבצות אותו סיכוי, ולכן סכום [[${hi}]] סביר יותר.`;
+}
+export const why1 = (it) => `נכון! ${reason(it)}`;
+export const wrong1 = (it) => `לא בדיוק. ${reason(it)}`;
+export const caption = 'כל משבצת היא תוצאה אחת של שתי הקוביות. סימנו את המשבצות של שני הסכומים:';
 export const rows = (it) => [{ name: `סכום ${it.s1}`, frac: true }, { name: `סכום ${it.s2}`, frac: true }];
 
 /** the message for a wrong fraction f = { n, d } for the sum s */
@@ -60,7 +69,7 @@ export function msgFor(s, f) {
 export const check = (it, vals) => checkMixed([[it.w1, 36], [it.w2, 36]], vals, (i, f) => msgFor(i ? it.s2 : it.s1, f), [`ההסתברות לסכום ${it.s1}`, `ההסתברות לסכום ${it.s2}`]);
 export function solvedLines(it) {
   const { s1, s2, w1, w2 } = it;
-  const l = (s, w) => `סכום [[${s}]]: [[${w}]] ${w === 1 ? 'משבצת' : 'משבצות'}, ההסתברות [[${frEq(w, 36)}]]`;
+  const l = (s, w) => `סכום [[${s}]]: ${cellsN(w)}, ההסתברות [[${frEq(w, 36)}]]`;
   const verdict = w1 === w2 ? 'לשני הסכומים אותו סיכוי.' : `סכום [[${w1 > w2 ? s1 : s2}]] סביר יותר: [[${fr(Math.max(w1, w2), 36)}]] מול [[${fr(Math.min(w1, w2), 36)}]]`;
   return [l(s1, w1), l(s2, w2), verdict];
 }

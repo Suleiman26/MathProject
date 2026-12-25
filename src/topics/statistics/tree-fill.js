@@ -69,7 +69,7 @@ export const nameOf = (it, id) => (id.length === 1 ? `${col(it, id)} ראשון`
 export const TEXT = { title: 'השלימו את העץ', label1: 'הענפים החסרים', label2: 'ההסתברות של מסלול' };
 export function story(it) {
   const { a, b, pair, back } = it;
-  const how = back ? 'מוציאים כדור, מחזירים אותו לשקית, ומוציאים שוב כדור.' : 'מוציאים כדור, לא מחזירים אותו, ומוציאים עוד כדור.';
+  const how = back ? 'מוציאים כדור, **מחזירים** אותו לשקית, ומוציאים שוב כדור.' : 'מוציאים כדור, **לא מחזירים** אותו לשקית, ומוציאים עוד כדור.';
   return `בשקית ${N(a)} כדורים ${pair.As} ו-${N(b)} כדורים ${pair.Bs}. ${how} בעץ חסרים שלושה ענפים.`;
 }
 export const rows1 = (it) => it.miss.map((id, i) => ({ name: `${LETTERS[i]}. ${nameOf(it, id)}`, frac: true }));

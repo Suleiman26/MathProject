@@ -6,7 +6,8 @@ import { readNum } from './num-check.js';
 
 export const SEEN = 'כבר בדקתם את התשובה הזאת';
 const cards = new WeakMap();
-const keyOf = (vals) => vals.map((v) => readNum(v) ?? String(v ?? '').trim()).join('|');
+const one = (v) => readNum(v) ?? String(v ?? '').trim();
+const keyOf = (vals) => vals.map((v) => (Array.isArray(v) ? v.map(one).join('/') : one(v))).join('|');   // a fraction row is [n, d]
 
 export function onceCheck(it, step, vals, check) {
   const r = check(vals);

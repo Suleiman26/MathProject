@@ -1,12 +1,14 @@
 'use client';
 /* "כמה הטלות צריך?" (qtypes st-4-1-f): a chip of tab "תרגול נוסף" in chapter "4. הסתברות: מאורע משלים ודו-שלבי"
-   (no groups; list ./more.jsx; link …&type=st-4-1-f). Two own steps (frame kind 'own'):
+   (no groups; list ./more.jsx; link …&type=st-4-1-f). Two own steps (frame kind 'own') and then the tree (fixes board #220):
    1. The guess: one number box (site keypad: data-kp-scope / data-kp-mode / data-kp-ok) + "זה הניחוש שלי". NOT checked:
       the card never gets a done / err class, so no stats row; a box that is not a whole number 1–50 → a yellow note.
    2. The slider 1..15 grows a bar chart (one column per number of throws, the current one in the accent), a dashed
       target line across the plot, its value only in the legend ABOVE the plot (never on the line); − / + (44px) and
       "בדיקה" (one stats row per check): right → "done"; wrong → a NEW fb err; 3 wrong → "הצגת התשובה" (the slider
       jumps to the answer, nothing sent). After it the slider stays live (to keep looking).
+   3. Number steps (frame kind 'num') with one tree that grows (./GrowTree.jsx, drawn only in the step that is open or last):
+      one throw, two throws (never, at least once), n throws (never, at least once). "הראו לי את הדרך" from the start.
    Double taps: "בדיקה" again within 400ms at the same value = the same try; "הצגת התשובה" ignores taps for 400ms after
    it appears (window capture listener: mp-runtime listens on the document in the capture phase). Held Enter = one.
    Frame: ./more-run.jsx. Logic: ./how-many.js. Styles: src/styles/qt-st-4-1-f.css (shn-*). */
@@ -15,7 +17,9 @@ import '@/styles/qt-st-4-1-f.css';
 import StepRun, { RUN_TEXT } from './more-run';
 import { Glued, bringUp, now, fine, AGAIN_MS } from './more-ui';
 import { M } from '../new/rich';
-import { makeDeck, TEXT, N, prob, above, story, guessAsk, readGuess, guessNote, guessLine, readout, checkN, solvedLines, lesson, tText, tDec } from './how-many';
+import GrowTree from './GrowTree';
+import { onceCheck } from './once-check';
+import { makeDeck, TEXT, TREE, P, Q, N, prob, above, story, question, treeSteps, treeAsk, treeRows, treeCheck, treeSolved, yesName, noName, guessAsk, readGuess, guessNote, guessLine, readout, checkN, solvedLines, lesson, tText, tDec } from './how-many';
 
 const BOX = { type: 'text', dir: 'ltr', autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellCheck: false };
 const share = (a, n) => { const p = prob(a, n); return Number((p.num * 10000n) / p.den) / 10000; };
@@ -171,13 +175,42 @@ function SliderStep({ it, onEnd, guess }) {
 export default function HowMany() {
   return <StepRun makeDeck={makeDeck} cls="shn" view={View} />;
 }
-function View(it) {
+/* what the tree shows in each step */
+const DRAW = {
+  one: (it, open) => ({ rows: 1, gaps: open }),
+  two: () => ({ rows: 2, path: 'none' }),
+  some: () => ({ rows: 2, path: 'some' }),
+  many: (it) => ({ rows: 2, last: it.ans, path: 'none' }),
+  end: (it) => ({ rows: 2, last: it.ans, path: 'some' }),
+};
+function View(it, st) {
+  const ks = treeSteps(it);
   return {
     title: TEXT.title,
-    head: <p className="srn-q"><Glued text={story(it)} /></p>,
+    follow: true,
+    head: (
+      <>
+        <p className="srn-story"><Glued text={story(it)} /></p>
+        <p className="srn-q"><Glued text={question(it)} /></p>
+      </>
+    ),
     steps: [
       { kind: 'own', Comp: GuessHolder, props: { it, part: 1 } },
       { kind: 'own', Comp: GuessHolder, props: { it, part: 2 } },
+      ...ks.map((k, i) => {
+        const open = st[i + 2] === undefined;
+        return {
+          kind: 'num', label: TREE[k], rows: treeRows(it, k), check: (v) => onceCheck(it, k, v, (x) => treeCheck(it, k, x)),
+          showAfter: 0, showText: TREE.way,
+          intro: (open || i === ks.length - 1) ? (
+            <div className="shn-treebox">
+              <p className="srn-q"><Glued text={treeAsk(it, k)} /></p>
+              <GrowTree p={P(it)} q={Q(it)} yes={yesName(it)} no={noName(it)} {...DRAW[k](it, open)} />
+            </div>
+          ) : null,
+          solved: treeSolved(it, k).map((l, j) => <p className="srn-solved-ln" key={j}><Glued text={l} /></p>),
+        };
+      }),
     ],
     lesson: lesson(it),
   };

@@ -8,7 +8,8 @@
    After "check" (spec 2026-11-10 §5.5):
    - wrong → stays open, the box is focused and its value selected, so the next digit replaces it;
    - right → closes after 180 ms (the student sees the green box), and re-opens if a NEW empty box
-     of the same exercise shows up soon after (the next step; most topics show it after 600 ms);
+     of the same exercise shows up soon after (the next step; most topics show it after 600 ms); not for a box inside
+     [data-kp-wait]: that step starts with a question and a picture to read first, the keypad opens on a tap;
    - ✓ while the check button still waits for other boxes → moves to the next empty box;
    - a solved banner, or the box going away / turning disabled → closes.
    The verdict comes from mp-runtime's `mp:fb` event; until/unless it arrives, the keypad reads the
@@ -306,7 +307,7 @@ export default function Keypad({ page, calc }) {
       const nextBox = () => {
         if (kind === "win") return null;
         const inScope = scope && scope.isConnected ? (i) => scope.contains(i) : () => true;
-        return fields().find((i) => i !== from && inScope(i) && !before.has(i) && !String(i.value || "").trim()) || null;
+        return fields().find((i) => i !== from && inScope(i) && !before.has(i) && !i.closest("[data-kp-wait]") && !String(i.value || "").trim()) || null;
       };
       const go = (box) => { stopTimers(); focusBox(box); };
       closeT = setTimeout(() => {
