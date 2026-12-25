@@ -47,7 +47,9 @@ test('the equation (board #211): any right form, true messages, the way in the e
     const no = (s, re, format) => { const r = checkEq(it, s); assert.ok(!r.ok && !!r.format === !!format, `${s} ${JSON.stringify(r)}`); lint(r.msg, { fb: true }); assert.match(r.msg, re, s); seen.add(re.source); };
     if ((t * n0) / 100 !== to) no(`x=${t}/100*${n0}`, /הקודם/);
     no(`x=${t}/100*${R}`, /שתי העמודות האחרות/); no(`x=${to}`, /כבר התוצאה/, true); no('5=5', /הנעלם/, true); no('x+3', /סימן =/, true); no('', /כתבו/, true); no('x=x', /לכל/);
-    no(`x=${t}(x+${R})`, /ולא/); if (a !== 0) no(`x=${t}/100*(x+${n0})`, /כבר כלולים/); no(`${a}+x=${t}/100*(${n0}+x)`, /ולא רק כמה/, true); no(`${100 - t}/100*x=${R}`, /ולא הסך הכול/, true);
+    no(`x=${t}(x+${R})`, /ולא/); const tw = (t * n0) / (100 - t) === to + R;   // there two slips have one root: the general line
+    no(`x=${t}/100*(x+${n0})`, tw ? /ועוד \[\[x\]\]/ : /כבר כלולים/); no(`x/(x+${n0})=${t}/100`, tw ? /ועוד \[\[x\]\]/ : /כבר כלולים/); no(`(${a}+x)/(${n0}+x)=${t}/100`, /ולא רק כמה/, true);
+    const chance = checkEq(it, `x+${R}=${t}`); assert.ok(!chance.ok, 'a sum that has the right root by chance'); assert.match(chance.msg, to + R === t ? /ועוד \[\[x\]\]/ : /./); no(`${a}+x=${t}/100*(${n0}+x)`, /ולא רק כמה/, true); no(`${100 - t}/100*x=${R}`, /ולא הסך הכול/, true);
     const l = wayLines(it); [askEq(it), ...l].forEach((x) => lint(x));
     assert.deepEqual(inMaths(l[0]), [R, R]); assert.deepEqual(inMaths(l[1]), [t, t, 100, R]); assert.deepEqual(inMaths(l[2]), [100, 100, t, t * R]);
     const q = inMaths(l[3]); assert.deepEqual(q, [t, 100 - t, t * R, 100 - t, to]); assert.equal(q[2] / q[3], q[4]);

@@ -51,7 +51,9 @@ export function makeCard(r, kind, key) {
   const name = dir === 'apex' ? 'זווית הראש' : 'זווית הבסיס', ang = dir === 'apex' ? '∢A' : '∢B', known = dir === 'apex' ? '∢B' : '∢A';
   const c = { key, kind, dir, bad, base, apex, given, said, answer, lines, name, fig: figOf(base), sig: `${kind}${base}${lines[0]}` };
   c.text = `במשולש שווה שוקיים ([[AB = AC]]) נתון: [[${known} = ${deg(given)}]], ותלמיד חישב את [[${ang}]] כך. בדיוק באחת השורות יש טעות, והשורות שאחריה ממשיכות ממנה`;
-  c.why = /∢B \+ ∢C/.test(lines[bad - 2] || '') && /^∢B = \d/.test(lines[bad - 1])
+  c.why = bad === 4 && dir === 'apex' ? 'בשורה שמעל יש שתי זוויות בסיס, וכאן החסירו רק אחת מהן'
+    : bad === 4 && /∢B \+ ∢B/.test(lines[2]) ? 'בשורה שמעל [[∢B]] מופיעה פעמיים, ולכן אחרי החיסור מחלקים גם ב-[[2]]'
+    : /∢B \+ ∢C/.test(lines[bad - 2] || '') && /^∢B = \d/.test(lines[bad - 1])
     ? 'זה הסכום של שתי זוויות הבסיס יחד, לא זווית אחת'
     : 'כאן נשכחה זווית בסיס אחת: גם [[∢B]] וגם [[∢C]] נכנסות לסכום הזוויות';
   c.check = (vals) => checkBoxes([answer], vals.map((x) => String(x).replace('°', '')), (i, v) => msgFor(c, v), ['תשובה']);

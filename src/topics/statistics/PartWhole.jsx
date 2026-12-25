@@ -47,7 +47,7 @@ export default function PartWhole() {
         steps: [{
           kind: 'num', label: TEXT.label, rows: rows(it), check: (v) => check(it, v),
           tool: ({ fill }) => (
-            <SolveInSteps standard={standardEq(it)} tone="topic" openText="מוסיפים משוואה" doneText="מספר המשתתפים כבר כתוב למטה. עכשיו האחוז"
+            <SolveInSteps standard={standardEq(it)} tone="topic" openText="מוסיפים משוואה" doneText="מספר המשתתפים כבר כתוב למטה. עכשיו חשבו את האחוז"
               onSolved={fill} write={{ ask: askEq(it), check: (s) => checkEq(it, s), extras: '× ÷ %' }} />
           ),
           solved: [...solvedLines(it), eqLine(it)].map((l, i) => <p className="srn-solved-ln" key={i}><Glued text={l} /></p>),

@@ -57,8 +57,11 @@ export const solved1 = (it) => `[[${it.to}]] מתוך [[${after(it)}]] הם [[${
 
 /* "מוסיפים משוואה" (board #211): x = the height of the column after adding. Any right form is taken, judged by meaning. */
 export const others = (it) => it.b + it.c;
-export const askEq = (it) => `כתבו משוואה: [[x]] הוא הגובה של העמודה ${q(it.cats[it.ia])} אחרי ההוספה, ו-[[${it.t}%]] מכל המשתתפים`;
+export const askEq = (it) => `כתבו משוואה: [[x]] הוא הגובה של העמודה ${q(it.cats[it.ia])} אחרי ההוספה, והוא צריך להיות [[${it.t}%]] מכל המשתתפים`;
 export const standardEq = (it) => `100x = ${it.t}(x + ${others(it)})`;
+/** how many times x is written; and: only sums and differences, no part of anything */
+const countX = (n) => (n.t === 'x' ? 1 : 0) + (n.a ? countX(n.a) : 0) + (n.b ? countX(n.b) : 0);
+const onlySums = (n) => ['+', '-', 'n', 'x', 'grp', 'neg'].includes(n.t) && (!n.a || onlySums(n.a)) && (!n.b || onlySums(n.b));
 const bareX = (n) => n.t === 'x' || (n.t === 'grp' && bareX(n.a));
 /** → { ok, eq } | { ok: false, format?, msg } (format: a yellow note, not a mistake) */
 export function checkEq(it, src) {
@@ -70,18 +73,22 @@ export function checkEq(it, src) {
   if ([1.37, 5.11, 23.7].every(zero)) return { ok: false, msg: 'המשוואה נכונה לכל [[x]], ולכן אי אפשר למצוא ממנה את [[x]]' };
   const is = (x) => !zero(to) && zero(x);
   const added = { ok: false, format: true, msg: `כאן [[x]] הוא כל הגובה של העמודה אחרי ההוספה, ולא רק כמה ${it.who} הוספתם` };
-  if (is(to - a) && hasX(L) && hasX(R)) return added;
+  // on some cards two different slips have the same root: how often x is written tells them apart, and where it cannot, the general line
+  const two = countX(L) + countX(R) > 1, general = { ok: false, msg: `הסך הכול הוא שתי העמודות האחרות ועוד [[x]], ו-[[x]] צריך להיות [[${t}%]] מהסך הכול` };
+  if (is(to - a) && two) return added;
   if (is((t * before(it)) / 100)) return { ok: false, msg: `כך חישבתם לפי הסך הכול הקודם. גם הסך הכול גדל כשמוסיפים ${it.who}: כתבו אותו בעזרת [[x]]` };
   if (is((t * rest) / 100)) return { ok: false, msg: `[[${rest}]] הם רק שתי העמודות האחרות. הסך הכול כולל גם את העמודה ${q(it.cats[it.ia])}` };
   if ((bareX(L) && !hasX(R)) || (bareX(R) && !hasX(L))) return { ok: false, format: true, msg: 'זו כבר התוצאה. כתבו קודם את המשוואה שיוצאת מהסיפור' };
+  if (zero(to) && !two && onlySums(L) && onlySums(R)) return general;   // x + 21 = 30 with 30%: the root is right by chance
   if (zero(to)) return { ok: true, eq: s.replace(/[Xх]/g, 'x') };
   if (is(to - a)) return added;
   const twice = { ok: false, msg: `ב-[[x]] כבר כלולים [[${a}]] ה${it.who} שהיו בעמודה. אל תוסיפו אותם עוד פעם` };
-  if (is((t * before(it)) / (100 - t)) && hasX(L) && hasX(R)) return twice;
+  const tw = (t * before(it)) / (100 - t);
+  if (two && is(tw)) return Math.abs(tw - after(it)) < 1e-9 ? general : twice;
   if (is(after(it))) return { ok: false, format: true, msg: 'כאן [[x]] הוא הגובה של העמודה, ולא הסך הכול' };
-  if (is((t * before(it)) / (100 - t))) return twice;
+  if (is(tw)) return twice;
   if (is((t * rest) / (1 - t))) return { ok: false, msg: `[[${t}%]] הם [[{${t}|100}]], ולא [[${t}]]` };
-  return { ok: false, msg: `הסך הכול הוא שתי העמודות האחרות ועוד [[x]]. כתבו ש-[[x]] הוא [[${t}%]] ממנו` };
+  return general;
 }
 /** after the step, when the height was found without the equation: how to get there without guessing */
 export const WAY = 'כך מוצאים את הגובה בלי לנחש';
@@ -103,10 +110,10 @@ export const step1 = (it) => ({
 
 export const old2 = (it) => Math.round(pc(it.b, before(it)));
 export const answer2 = (it) => Math.round(pc(it.b, after(it)));
-export const ask2 = (it) => `לעמודה ${q(it.cats[it.ib])} לא הוספתם אף אחד. קודם היא הייתה [[${old2(it)}%]] מכולם. כמה אחוזים היא עכשיו?`;
+export const ask2 = (it) => `לעמודה ${q(it.cats[it.ib])} לא הוספתם אף אחד. קודם היא הייתה [[${old2(it)}%]] מכל המשתתפים. כמה אחוזים היא עכשיו?`;
 export function msg2(it, v) {
   if (v === old2(it)) return 'העמודה לא השתנתה, אבל הסך הכול גדל';
-  if (v === it.b) return `[[${it.b}]] הוא הגובה של העמודה. כמה זה באחוזים מכולם?`;
+  if (v === it.b) return `[[${it.b}]] הוא הגובה של העמודה. כמה זה באחוזים מכל המשתתפים?`;
   return 'חלקו את הגובה של העמודה בסך הכול החדש';
 }
 export const check2 = (it, vals) => checkBoxes([answer2(it)], vals, (i, v) => msg2(it, v), ['אחוזים']);

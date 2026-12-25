@@ -80,7 +80,7 @@ test('the equation (board #211): any right form, true messages; the story says t
     assert.match(story(it), /ושאר המשתתפים בחרו בתשובות אחרות/); assert.ok(!story(it).includes(`[[${N}]]`));
     [standardEq(it), `${p}/100*x=${k}`, `${p}%*x=${k}`, `${p / 100}X = ${k}`, `${k}:x=${p}:100`, `x:100=${k}:${p}`, `x = ${k}+${100 - p}%*x`].forEach((s) => assert.ok(checkEq(it, s).ok, `${s} ${JSON.stringify(checkEq(it, s))}`));
     const no = (s, re, format) => { const x = checkEq(it, s); assert.ok(!x.ok && !!x.format === !!format, `${s} ${JSON.stringify(x)}`); assert.match(x.msg, re, s); };
-    no(`x=${p}/100*${k}`, /כבר ה-/); no(`${p}x=${k}`, /ולא/); no(`${p}/100*x=${m}`, /שבחרו ב/); no(`x=${N}`, /כבר התוצאה/, true); no('4=4', /הנעלם/, true); no(`${p}/100*x=${k + 1000}`, /בעזרת/);
+    no(`x=${p}/100*${k}`, /כבר ה-/); [`${p}x=${k}`, `x/${k}=${p}/100`].forEach((s) => (p === 10 ? no(s, /בעזרת/) : 0)); if (p !== 10) no(`${p}x=${k}`, /ולא/); no(`${p}/100*x=${m}`, /שבחרו ב/); no(`x=${N}`, /כבר התוצאה/, true); no('4=4', /הנעלם/, true); no(`${p}/100*x=${k + 1000}`, /בעזרת/);
     const q = (eqLine(it).match(/\d+/g) || []).map(Number); assert.deepEqual(q, [p, 100, k, k, 100, p, N]); assert.equal((k * 100) / p, N);
     assert.match(askEq(it), /\[\[x\]\]/); assert.ok(pickEquation(standardEq(it), standardEq(it)).own);
   }

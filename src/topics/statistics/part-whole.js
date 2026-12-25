@@ -103,7 +103,7 @@ export function checkEq(it, src) {
   if (!zero(N)) {
     const bare = bareX(L) || bareX(R);
     if (zero((p * k) / 100) && (bare || p !== 10)) return { ok: false, msg: `כך חישבתם [[${p}%]] מתוך [[${k}]]. אבל [[${k}]] הם כבר ה-[[${p}%]], ו-[[x]] הוא כל המשתתפים` };
-    if (zero(k / p)) return { ok: false, msg: `[[${p}%]] הם [[${fr(p, 100)}]], ולא [[${p}]]` };
+    if (zero(k / p) && p !== 10) return { ok: false, msg: `[[${p}%]] הם [[${fr(p, 100)}]], ולא [[${p}]]` };
     if (zero((100 * m) / p)) return { ok: false, msg: `[[${m}]] הם ה${who} שבחרו ב${B}. [[${p}%]] הם ה${who} שבחרו ב${it.A}` };
     if (zero(k + m)) return { ok: false, msg: 'בסקר יש גם משתתפים שבחרו בתשובות אחרות. היעזרו באחוזים' };
   }

@@ -106,7 +106,7 @@ export default function SolveInSteps({ equation, standard, write, locked = false
       {!locked && (
         <button type="button" className="sis-btn" aria-expanded={open} aria-controls={id} onClick={toggle}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5h-9M20 12h-6M20 19h-3" /><path d="m4 9 3.5 3.5L11 9" transform={open ? 'rotate(180 7.5 10.8)' : undefined} /></svg>
-          {open ? TEXT.close : openText}
+          {!open ? openText : openText === TEXT.open ? TEXT.close : 'סוגרים'}
         </button>
       )}
       <div id={id} className="sis-body" hidden={!open}>

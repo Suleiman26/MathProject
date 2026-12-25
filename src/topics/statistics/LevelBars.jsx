@@ -2,7 +2,7 @@
 /* "מיישרים עמודות" (qtypes st-2-3-e): a chip of tab "תרגול נוסף" in chapter "2. מדדים סטטיסטיים" › ממוצע (list ./more.jsx; link
    ?ch=2. מדדים סטטיסטיים&sub=תרגול נוסף&type=st-2-3-e). While step 1 is open the cubes in the head move from column to column (board #212;
    src/components/data/CubeStep.jsx, never counted); after it they stand there as they were, for step 2, and the student levels a second
-   copy (already level when it was done in step 1). Step 3 has its own five columns to move. Every mean here is a whole number
+   copy (already level when it was done in step 1). Step 3 shows its five columns still: there the mean is calculated. Every mean here is a whole number
    (./level-bars.js), so the cubes can always be levelled. Frame: ./more-run.jsx */
 import React, { useRef } from 'react';
 import StepRun from './more-run';
@@ -36,7 +36,7 @@ export default function LevelBars() {
             num(TEXT.labels[1], TEXT.ask2, 'קוביות', (v) => check2(it, v), solved2(it)),
             { kind: 'own', Comp: CubeStep, props: { start: it.h, ask: TEXT.askCubes, over: (n) => overText(it, n), saved: flat.current.key === it.key ? flat.current.state : undefined } },
             num(TEXT.labels[2], ask3(it), 'הגובה', (v) => check3(it, v), solved3(it), calc3(it),
-              st[3] === undefined ? <CubePlay key={`${it.key}-5`} start={five} /> : <div className="qd qd-head"><CubesPic list={five} /></div>),
+              <div className="qd qd-head"><CubesPic list={five} /></div>),
           ],
           lesson: TEXT.lesson,
         };
