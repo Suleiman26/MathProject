@@ -1,6 +1,7 @@
 /* The sketch pad (board #235): what a finger drew → a clean triangle with straight sides, then the segment from one of its corners, straight too.
-   Pure, no React. Everything is in the pad's px (y down). Nothing here is right or wrong: it only straightens. Used by SketchPad.jsx */
-export const PAD = { W: 288, H: 208 };
+   Pure, no React. Everything is in the pad's px (y down). Nothing here is right or wrong: it only straightens. Used by SketchPad.jsx, and sketch-pair.js (two triangles, no segment) */
+/** the size of the pad, the smallest angle and side of a triangle. Another pad (sketch-pair.js) gives its own to add() */
+export const PAD = { W: 288, H: 208, angle: 14, side: 44 };
 export const TEXT = {
   open: 'משרטטים את המשולש', close: 'סגירת השרטוט', undo: 'ביטול', clear: 'ניקוי',
   start: 'שרטטו משולש, בקו אחד או בשלושה קווים. אפשר גם להקיש על שלושת הקודקודים', more: 'המשיכו עד שהמשולש נסגר', dots: 'הקישו על הקודקוד הבא',
@@ -59,8 +60,8 @@ export function fit(ink) {
   return { T, cover, off: rms(D.slice(0, Math.ceil(D.length * 0.92))) / size };
 }
 export const angles = (T) => T.map((v, i) => { const [a, b] = [T[(i + 1) % 3], T[(i + 2) % 3]]; return Math.abs(Math.atan2(cross(v, a, b), (a[0] - v[0]) * (b[0] - v[0]) + (a[1] - v[1]) * (b[1] - v[1]))) * 180 / Math.PI; });
-const ok = (T) => Math.min(...angles(T)) >= 14 && Math.min(...sidesOf(T).map(([a, b]) => far(a, b))) >= 44;
-const inside = (T) => T.map(([x, y]) => [Math.min(PAD.W - 20, Math.max(20, x)), Math.min(PAD.H - 20, Math.max(20, y))]);
+const ok = (T, pad) => Math.min(...angles(T)) >= pad.angle && Math.min(...sidesOf(T).map(([a, b]) => far(a, b))) >= pad.side;
+const inside = (T, pad) => T.map(([x, y]) => [Math.min(pad.W - 20, Math.max(20, x)), Math.min(pad.H - 20, Math.max(20, y))]);
 /** the corners in the order of the letters: the top one, then the other two from left to right */
 const order = (T) => { const [a, ...r] = [...T].sort((p, q) => p[1] - q[1]); return [a, ...r.sort((p, q) => p[0] - q[0])]; };
 /** letters: V stands at the corner the segment comes from */
@@ -70,7 +71,7 @@ const from = (T, i) => [T[i], ...T.filter((_, j) => j !== i).sort((p, q) => p[0]
     note = a key of TEXT; over = the ink says no, the next line starts a new triangle; raw = the ink that has just become straight */
 export const EMPTY = { ink: [], dots: [], tri: null, f: null, note: null, over: false, raw: null };
 export const isEmpty = (s) => !s.ink.length && !s.dots.length && !s.tri;
-const triangle = (T, raw) => (ok(T) ? { ...EMPTY, tri: order(inside(T)), raw } : { ...EMPTY, note: 'small', over: true, ink: raw.map((pts) => ({ pts })) });
+const triangle = (T, raw, pad) => (ok(T, pad) ? { ...EMPTY, tri: order(inside(T, pad)), raw } : { ...EMPTY, note: 'small', over: true, ink: raw.map((pts) => ({ pts })) });
 /** the foot on the side opposite corner i, on the way through p → { f, d } or null when it would be at a corner */
 function foot(T, i, p) {
   const [a, b] = [T[(i + 1) % 3], T[(i + 2) % 3]], v = T[i], n = far(p, v); if (n < 1) return null;
@@ -78,7 +79,7 @@ function foot(T, i, p) {
   const s = onSide(f, a, b); return s.d > 0.5 || s.t < 0.08 || s.t > 0.92 || (f[0] - v[0]) * (p[0] - v[0]) + (f[1] - v[1]) * (p[1] - v[1]) <= 0 ? null : { f, d: far(f, p) };
 }
 /** one line of the hand (or a tap: a line that goes nowhere) → the next state */
-export function add(s0, pts) {
+export function add(s0, pts, pad = PAD) {
   const s = s0.over ? EMPTY : s0, tap = Math.max(...pts.map((p) => far(p, pts[0]))) < 9;
   if (s.tri) {
     if (tap) {
@@ -92,11 +93,11 @@ export function add(s0, pts) {
   if (tap) {
     if (s.ink.length) return { ...s, note: null };
     const dots = [...s.dots, pts[0]]; if (dots.length < 3) return far(dots[0], pts[0]) < 9 && s.dots.length ? s : { ...EMPTY, dots };
-    return ok(dots) ? { ...EMPTY, tri: order(inside(dots)) } : { ...s, note: 'small' };
+    return ok(dots, pad) ? { ...EMPTY, tri: order(inside(dots, pad)) } : { ...s, note: 'small' };
   }
   // one or two straight sides are never a triangle yet
   const p = even(pts), ink = [...s.ink, { pts: p, line: asLine(p) }], g = ink.length < 3 && ink.every((x) => x.line) ? null : fit(ink.flatMap((x) => x.pts)), closed = far(p[0], p[p.length - 1]) < 0.22 * length(p);
-  if (g && g.cover >= 0.8 && g.off <= 0.068) return triangle(g.T, ink.map((x) => x.pts));
+  if (g && g.cover >= 0.8 && g.off <= 0.068) return triangle(g.T, ink.map((x) => x.pts), pad);
   if ((closed && ink.length === 1) || ink.length > 5) return { ...EMPTY, ink, note: 'not', over: true };
   return { ...EMPTY, ink };
 }

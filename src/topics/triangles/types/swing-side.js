@@ -1,5 +1,6 @@
 /* qtype tri-4-1-e "הצלע שמתנדנדת" (chapter "חפיפה"): ∢A, AB and BC are given. BC turns around B; where C meets the ray from A a triangle closes.
-   How many triangles close (two / one / none), and what that says about a congruence by two sides and an angle.
+   How many triangles close: two, one or none (then: which other length of BC closes one / two). The closing line says what that means for a congruence;
+   no question asks it (board #246).
    No React. Screen: ./SwingSide.jsx. Test: ./swing-side.test.mjs
 
    The turn t of the arm BC, in degrees: 0 = to the left, 90 = straight down, 180 = to the right. A at the origin, the ray to the right, B above it.
@@ -14,12 +15,11 @@ import { segBoxDist } from '../../../components/geo/geo-core.js';
 const RAD = Math.PI / 180, sin = (d) => Math.sin(d * RAD), cos = (d) => Math.cos(d * RAD), CM = 'ס"מ';
 export const OFF = 6;
 export const TEXT = {
-  title: 'הצלע שמתנדנדת', slider: 'המקום של BC', label1: '1. סוגרים משולש', label2: '2. עוד משולש?', label3: '3. חפיפה', label3b: '2. אורך אחר',
+  title: 'הצלע שמתנדנדת', slider: 'המקום של BC', label1: '1. סוגרים משולש', label2: '2. עוד משולש?', label3: '2. אורך אחר',
   none1: 'לא נסגר משולש', none2: 'אין עוד משולש', ask2: 'יש עוד מקום שבו נסגר משולש?', move: 'הזיזו קודם את המחוון', again: 'את המשולש הזה כבר מצאתם',
-  ask3: 'שני תלמידים בנו משולש עם שלושת הנתונים. המשולשים שלהם בטוח חופפים?',
   lesson: {
-    two: 'זווית מול הצלע הקטנה מבין השתיים לא מספיקה לחפיפה',
-    one: 'זווית מול הצלע הגדולה מבין השתיים מספיקה לחפיפה: צ.צ.ז',
+    two: 'אותם שלושה נתונים סגרו שני משולשים שונים. [[∢A]] נמצאת מול [[BC]], הצלע הקטנה מבין השתיים, ולכן הנתונים לא מספיקים לחפיפה',
+    one: 'שלושת הנתונים סוגרים רק משולש אחד. [[∢A]] נמצאת מול [[BC]], הצלע הגדולה מבין השתיים, ולכן הנתונים מספיקים לחפיפה לפי צ.צ.ז',
     none: 'צלע קצרה מדי לא סוגרת משולש, וצלע ארוכה מ-[[AB]] סוגרת משולש אחד בלבד',
   },
 };
@@ -135,21 +135,14 @@ export function makeCard(r, kind, key) {
     if (found.includes(x.v)) return { empty: true, note: TEXT.again };
     return left.includes(x.v) ? { ok: true } : { msg: say(x.v) };
   };
-  const short = a < c, faces = `[[∢A]] נמצאת מול [[BC]], הצלע ${short ? 'הקטנה' : 'הגדולה'} מבין השתיים`, count = kind === 'two' ? 'לכן נסגרו שני משולשים שונים' : 'לכן נסגר רק משולש אחד';
-  let last;
+  let last = null;
   if (kind === 'none') {
     const [less, both, long] = set[3], ask = pick(r, ['one', 'both']);
     last = {
-      label: TEXT.label3b, asked: ask, ask: ask === 'one' ? 'באיזה אורך של [[BC]] ייסגר בדיוק משולש אחד?' : 'באיזה אורך של [[BC]] ייסגרו שני משולשים שונים?', right: String(ask === 'one' ? long : both),
+      label: TEXT.label3, asked: ask, ask: ask === 'one' ? 'באיזה אורך של [[BC]] ייסגר בדיוק משולש אחד?' : 'באיזה אורך של [[BC]] ייסגרו שני משולשים שונים?', right: String(ask === 'one' ? long : both),
       opts: [less, both, long].map((x) => ({ key: String(x), text: `[[${x}]] ${CM}` })),
       why: ask === 'one' ? '[[BC]] ארוכה מ-[[AB]], ולכן היא נוגעת בקרן במקום אחד בלבד' : '[[BC]] מספיק ארוכה כדי להגיע אל הקרן, אבל קצרה מ-[[AB]], ולכן היא נוגעת בקרן בשני מקומות',
       wrong: (k) => (+k === less ? `האורך [[${less}]] קטן מ-[[${a}]], וגם [[${a}]] לא הספיק כדי להגיע אל הקרן` : +k === both ? '[[BC]] מגיעה אל הקרן אבל קצרה מ-[[AB]], ולכן נסגרים שני משולשים' : '[[BC]] ארוכה מ-[[AB]], ולכן נסגר רק משולש אחד'),
-    };
-  } else {
-    last = {
-      label: TEXT.label3, ask: TEXT.ask3, wide: true, right: kind === 'two' ? 'no' : 'ssa',
-      opts: [{ key: 'ssa', text: 'כן, לפי צ.צ.ז' }, { key: 'sas', text: 'כן, לפי צ.ז.צ' }, { key: 'no', text: 'לא, הזווית מול הצלע הקטנה' }],
-      why: `${faces}. ${count}`, wrong: (k) => (k === 'sas' ? '[[∢A]] לא כלואה בין [[AB]] ל-[[BC]]' : faces),
     };
   }
   return {
@@ -161,7 +154,7 @@ export function makeCard(r, kind, key) {
     /** step 2 after "place" was found: the other one, or none */
     answer2: (place) => { const o = closed.find((i) => i !== place); return { v: o ?? place, none: o === undefined, moved: true }; },
     figLabel: (v) => `זווית A, הצלע AB, והצלע BC במקום ${Math.round(v) + 1} מתוך ${n}: ${online.includes(Math.round(v)) ? 'C על הישר' : g.tip(spots[Math.round(v)])[1] < g.base ? 'C מעל הישר' : 'C מתחת לישר'}`,
-    sig: `${kind}${c}-${a}-${A}-${cut}-${start}${last.asked || ''}`,
+    sig: `${kind}${c}-${a}-${A}-${cut}-${start}${(last && last.asked) || ''}`,
   };
 }
 export const makeDeck = (r = Math.random) => deckOf(r, bag(r, PLAN), makeCard, 'sw');

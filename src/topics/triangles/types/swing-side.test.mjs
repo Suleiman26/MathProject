@@ -70,14 +70,16 @@ test('every slider place looks different from its neighbours', () => {
 });
 test('texts', () => {
   for (const c of cards) {
-    [c.text, c.solved1, c.solved2, c.lesson, c.last.ask, c.last.why, ...c.last.opts.map((o) => o.text)].forEach((x) => lint(x));
+    [c.text, c.solved1, c.solved2, c.lesson].forEach((x) => lint(x));
+    if (!c.last) continue;
+    [c.last.ask, c.last.why, ...c.last.opts.map((o) => o.text)].forEach((x) => lint(x));
     const bad = c.last.opts.filter((o) => o.key !== c.last.right); assert.equal(bad.length, 2);
     const say = bad.map((o) => c.last.wrong(o.key)); say.forEach((x) => lint(x)); assert.notEqual(say[0], say[1]);
   }
-  assert.ok(!/ה(ארוכה|קצרה)/.test(JSON.stringify(cards.map((c) => [c.lesson, c.last.why, c.last.opts]))), 'the rule in the words of the lesson: the greater / the smaller side');
+  assert.ok(!/ה(ארוכה|קצרה)/.test(JSON.stringify(cards.map((c) => [c.lesson, c.last && c.last.why, c.last && c.last.opts]))), 'the rule in the words of the lesson: the greater / the smaller side');
   Object.entries(TEXT).filter(([k, x]) => k !== 'slider' && typeof x === 'string').map(([, x]) => x).forEach((x) => lint(x));
 });
-test('the last step: true for its numbers', () => {
+test('the last step: only when no triangle closed; what closes the exercise is true for its numbers', () => {
   for (const c of cards) {
     const g = given(c);
     if (c.kind === 'none') {
@@ -87,14 +89,20 @@ test('the last step: true for its numbers', () => {
       assert.ok(all[0] < g.BC && all[1] < g.AB && all[2] > g.AB, 'decided by what is on the screen');
       // not a near miss: clearly longer than the height
       assert.ok(all[1] >= 1.08 * g.AB * Math.sin(g.A * RAD));
-    } else { assert.equal(c.last.right, c.closed.length === 2 ? 'no' : 'ssa'); assert.ok(c.last.why.includes(g.BC > g.AB ? 'הגדולה' : 'הקטנה')); }
+      assert.equal(c.lesson, TEXT.lesson.none);
+    } else {
+      // board #246: no question about the congruence; the closing line says it, and it is true
+      assert.equal(c.last, null); const n = sides(g).length, big = g.BC > g.AB;
+      assert.equal(c.lesson.includes('שני משולשים שונים') && c.lesson.endsWith('ולכן הנתונים לא מספיקים לחפיפה'), n === 2); assert.equal(c.lesson.includes('רק משולש אחד') && c.lesson.endsWith('ולכן הנתונים מספיקים לחפיפה לפי צ.צ.ז'), n === 1);
+      assert.ok(c.lesson.includes(`[[∢A]] נמצאת מול [[BC]], הצלע ${big ? 'הגדולה' : 'הקטנה'} מבין השתיים`));
+    }
   }
 });
 test('the deck: variety, the start, and what a blind tap gets', () => {
   console.log('4-1-e different cards', deckRules(cards, 250));
   about(share(cards, (c) => c.kind === 'two'), 0.4); about(share(cards, (c) => c.kind === 'one'), 0.4); about(share(cards, (c) => c.kind === 'none'), 0.2);
   const three = cards.filter((c) => c.kind !== 'none'), none = cards.filter((c) => c.kind === 'none');
-  about(share(three, (c) => c.kind === 'one'), 0.5); about(share(three, (c) => c.last.right === 'no'), 0.5); about(share(none, (c) => c.last.asked === 'one'), 0.5, 0.05);
+  about(share(three, (c) => c.kind === 'one'), 0.5); about(share(none, (c) => c.last.asked === 'one'), 0.5, 0.05);
   for (const c of cards) { assert.ok(c.online.every((x) => Math.abs(x - c.start) >= 3)); assert.ok(c.start > 0 && c.start < c.n - 1); assert.ok(c.check({ v: c.start, moved: true }, []).msg); }
   about(share(three, (c) => c.start < c.closed[0]), 0.5, 0.05);
   // no triangle closes at an end of the slider; the same two sides close or not, by the angle

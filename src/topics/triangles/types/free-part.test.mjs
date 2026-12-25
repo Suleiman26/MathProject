@@ -19,7 +19,7 @@ function theoremOf(t, parts) {
   if (S.length === 2) return [...S[0]].find((x) => S[1].includes(x)) === A[0] ? 'צ.ז.צ' : 'צ.צ.ז';
   return A.every((v) => S[0].includes(v)) ? 'ז.צ.ז' : 'ז.ז.צ';
 }
-test('deck', () => { console.log('cards', deckRules(cards, 1500), Object.entries(SHAPES).map(([k, v]) => `${k} ${v.length}`).join(' '), 'kinds', KINDS.length, LETTERS.length); [TEXT.ask1, TEXT.ask2, TEXT.hint, TEXT.empty, TEXT.lesson].forEach((t) => lint(t)); for (const i of [0, 1, 2]) about(share(cards, (c) => c.th === i), 1 / 3); });
+test('deck', () => { console.log('cards', deckRules(cards, 1500), Object.entries(SHAPES).map(([k, v]) => `${k} ${v.length}`).join(' '), 'kinds', KINDS.length, LETTERS.length); [TEXT.ask1, TEXT.goal, TEXT.hint, TEXT.empty, TEXT.lesson].forEach((t) => lint(t)); for (const i of [0, 1, 2]) about(share(cards, (c) => c.th === i), 1 / 3); });
 test('the two triangles really are congruent in the written order; what is given is true', () => {
   for (const c of cards) {
     const [T, U] = c.tris;
@@ -81,7 +81,11 @@ test('messages', () => {
     }
     [c.intro, c.goal, c.choice.why, c.tap.solved].forEach((t) => lint(t)); c.eqs.forEach((e) => assert.ok(e.length <= 14));
     for (const t of THEOREMS) if (t !== c.choice.right) { lint(c.choice.wrong(t)); short(c.choice.wrong(t), 90); }
-    assert.ok(maths(c.choice.why)[0].includes(`△${c.tris[0]} ≅ △${c.tris[1]}`));
+    // board #244: the head, the question and the solved line name the two triangles, and they are the ones whose congruence was proved above from the drawing
+    const say = `△${c.tris[0]} ≅ △${c.tris[1]}`; for (const t of [c.goal, c.choice.ask, c.choice.why]) { lint(t); assert.deepEqual(maths(t), [say]); }
+    assert.ok(c.choice.why.endsWith(`לפי ${c.choice.right}`)); assert.equal(new Set(c.tris.map((t) => [...t].sort().join(''))).size, 2);
+    // and they do not say the answer of step 1: neither does the text before it
+    const before = `${c.goal} ${c.intro} ${c.tap.ask} ${c.tap.hint}`; for (const id of c.tap.right) assert.ok(!maths(before).some((x) => x.split(' = ').includes(c.tap.targets.find((t) => t.id === id).name))); assert.ok(!/משותפת|קודקודיות/.test(before));
   }
   places(cards, (c) => c.choice.opts.findIndex((o) => o.key === c.choice.right), 5);
 });

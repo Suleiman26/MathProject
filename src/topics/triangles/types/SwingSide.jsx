@@ -1,6 +1,5 @@
 'use client';
-/* qtype tri-4-1-e "הצלע שמתנדנדת" (chapter "חפיפה"): the student turns BC around B with a slider until C meets the ray, finds one, two or no triangles,
-   and says whether two sides and this angle are enough for a congruence. Logic: ./swing-side.js. Styles: src/styles/qt-tri-b7.css (tb7-) */
+/* qtype tri-4-1-e "הצלע שמתנדנדת" (chapter "חפיפה"): the student turns BC around B with a slider until C meets the ray, finds one, two or no triangles. Logic: ./swing-side.js. Styles: src/styles/qt-tri-b7.css (tb7-) */
 import React, { useLayoutEffect, useState } from 'react';
 import '@/styles/qt-slide.css';
 import '@/styles/qt-geo-tap.css';
@@ -57,7 +56,7 @@ export default function SwingSide() {
       steps: [
         turn({ label: TEXT.label1, none: TEXT.none1, found: [], start: it.start, answer: it.answer1, solved: it.solved1 }),
         ...(three ? [turn({ label: TEXT.label2, ask: TEXT.ask2, none: TEXT.none2, found: first, start: first[0] ?? it.closed[0], answer: it.answer2(first[0]), solved: it.solved2 })] : []),
-        { kind: 'choice', ...it.last },
+        ...(it.last ? [{ kind: 'choice', ...it.last }] : []),
       ],
     };
   };

@@ -5,8 +5,8 @@ import { cornersOf, heightFor, plain, turned } from './b3-kit.js';
 import { side } from './right.js';
 
 export const TEXT = {
-  title: 'הנתון שמקבלים בחינם', labels: ['1. השוויון החסר', '2. משפט החפיפה'],
-  ask1: 'יש עוד שוויון בין המשולשים, שלא כתוב בנתון. לחצו על הצלע או על הזווית שלו', ask2: 'לפי איזה משפט המשולשים חופפים?',
+  title: 'הנתון שמקבלים בחינם', goal: 'רוצים להוכיח', labels: ['1. השוויון החסר', '2. משפט החפיפה'],
+  ask1: 'יש עוד שוויון בין המשולשים, שלא כתוב בנתון. לחצו על הצלע או על הזווית שלו',
   hint: 'לחצו על צלע או על זווית, ואחר כך על "בדיקה"', empty: 'קודם לחצו על צלע או על זווית בציור',
   lesson: 'צלע משותפת, זווית משותפת וזוויות קודקודיות נותנות שוויון גם כשהוא לא כתוב בנתון',
 };
@@ -89,11 +89,11 @@ export function makeCard(r, kind, key) {
   const what = C.fig === 'bow' ? `[[${name(F.free[0])} = ${name(F.free[1])}]] כי אלה זוויות קודקודיות` : C.fig === 'over' ? `[[${name(F.free[0])}]] היא זווית משותפת לשני המשולשים` : `[[${name(F.free[0])}]] היא צלע משותפת לשני המשולשים`;
   return {
     key, kind, shape, turn, fig, h, tris: T, eqs, th: C.th, letters: l,
-    intro: `נתון: [[${eqs[0]}]] ו-[[${eqs[1]}]]`, goal: `המשולשים: [[△${T[0]}]] ו-[[△${T[1]}]]`,
+    intro: `נתון: [[${eqs[0]}]] ו-[[${eqs[1]}]]`, goal: `[[△${T[0]} ≅ △${T[1]}]]`,
     tap: { label: TEXT.labels[0], ask: TEXT.ask1, targets, right: free, msg, solved: what, hint: TEXT.hint, empty: TEXT.empty },
     choice: {
-      label: TEXT.labels[1], ask: TEXT.ask2, opts: shuffle(r, THEOREMS).map((t) => ({ key: t, text: t })), right: THEOREMS[C.th],
-      why: `יש ${HAVE[C.th]}, ולכן [[△${T[0]} ≅ △${T[1]}]]`, wrong: (k) => `${k} דורש ${NEED[THEOREMS.indexOf(k)]}, וכאן יש ${HAVE[C.th]}`,
+      label: TEXT.labels[1], ask: `לפי איזה משפט [[△${T[0]} ≅ △${T[1]}]]?`, opts: shuffle(r, THEOREMS).map((t) => ({ key: t, text: t })), right: THEOREMS[C.th],
+      why: `יש ${HAVE[C.th]}, ולכן [[△${T[0]} ≅ △${T[1]}]] לפי ${THEOREMS[C.th]}`, wrong: (k) => `${k} דורש ${NEED[THEOREMS.indexOf(k)]}, וכאן יש ${HAVE[C.th]}`,
     },
     figLabel: `שני המשולשים ${T[0]} ו-${T[1]} בציור אחד. נתון: ${eqs.map((e) => e.replace(/∢/g, 'זווית ').replace('=', 'שווה ל-')).join(', ')}`,
     sig: `${kind}${shape}${turn}${l.join('')}`,

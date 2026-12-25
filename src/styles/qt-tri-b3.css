@@ -3,8 +3,6 @@
 @layer page {
   html[data-page="triangles"] #root .tb3-note { margin: 0 0 6px; color: var(--ink-3); font-size: .92rem; line-height: 1.5; text-wrap: balance; }
   html[data-page="triangles"] #root .tb3-story { margin-bottom: 8px; }
-  html[data-page="triangles"] #root .tb3-given { display: grid; gap: 2px; margin: 0 0 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface-2, #f7f6f3); font-weight: 600; line-height: 1.6; }
-  html[data-page="triangles"] #root .tb3-given p { margin: 0; }
   html[data-page="triangles"] #root .tb3-figure { margin-top: 14px; }
   html[data-page="triangles"] #root .tb3-ask { margin: 0 0 6px; font-weight: 600; line-height: 1.5; text-align: center; text-wrap: balance; }
   /* what the step starts from (the coloured triangle, the side or the angle in focus) is easy to see, in the kit's own colour */
@@ -28,6 +26,8 @@
   html[data-page="triangles"] #root .tb3 .stn-solved p + p { margin-top: 6px; }
   html[data-page="triangles"] #root .tb3 .stn-go.has-show { flex-wrap: nowrap; }
   html[data-page="triangles"] #root .tb3 .stn-go.has-show .btn { flex: 1 1 0; min-width: 0; padding-inline: 6px; }
+  /* the two givens under the congruence are what the exercise is solved with: as dark as the rest */
+  html[data-page="triangles"] #root .tb3-free .tc-given-s { color: var(--ink); font-weight: 600; }
   /* five theorem names: three in a row, two under them */
   html[data-page="triangles"] #root .tb3-free .srn-opts.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 440px; }
   html[data-page="triangles"] #root .tb3-free .srn-opts .srn-opt { padding-inline: 4px; text-align: center; font-size: 1.08rem; font-weight: 700; white-space: nowrap; }
