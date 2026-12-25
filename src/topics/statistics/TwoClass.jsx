@@ -8,7 +8,8 @@ import '@/styles/qt-st-2-3-c.css';
 import StepRun from './more-run';
 import { Glued } from './more-ui';
 import { M } from '../new/rich';
-import { makeDeck, TEXT, ROWS, story, tiles, ask1, check, solvedLines, ask2, why2, wrong2, lesson } from './two-class';
+import { makeDeck, TEXT, ROWS, story, tiles, ask1, check, solvedLines, ask2, why2, wrong2, calc, lesson } from './two-class';
+import MeanCalc from './MeanCalc';
 
 export default function TwoClass() {
   return (
@@ -35,7 +36,7 @@ export default function TwoClass() {
         ),
         steps: [
           {
-            kind: 'num', label: TEXT.label1, rows: ROWS, check: (v) => check(it, v),
+            kind: 'num', label: TEXT.label1, rows: ROWS, check: (v) => check(it, v), tool: (box) => <MeanCalc spec={calc(it)} {...box} />,
             solved: <>{solvedLines(it).map((l, i) => <p className="srn-solved-ln" key={i}><Glued text={l} /></p>)}</>,
           },
           { kind: 'choice', label: TEXT.label2, ask: ask2(it), opts: it.opts, right: 'right', why: why2(it), wrong: (said) => wrong2(it, said) },

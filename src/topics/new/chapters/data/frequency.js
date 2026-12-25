@@ -52,7 +52,7 @@ const readBars = {
     const N = f.reduce((s, v) => s + v, 0);
     return {
       tag: 'קריאת דיאגרמת עמודות',
-      text: `${ctx.ask}. התוצאות מוצגות בדיאגרמת העמודות.`,
+      text: `${ctx.ask}. בדיאגרמת העמודות מוצגות התשובות של כל ה${ctx.who} שהשתתפו בסקר.`,
       fig: { type: 'bars', bars: ctx.cats.map((c, n) => ({ label: c, value: f[n] })), max: 5 * k, hideValues: true, xLabel: ctx.head, yLabel: 'שכיחות', alt: 'דיאגרמת עמודות של תוצאות הסקר' },
       rows: [
         { label: `כמה ${ctx.who} השתתפו בסקר?`, parts: [{ ans: N }] },
@@ -166,7 +166,7 @@ const relative = {
     const pct = (100 * f[i]) / N, c = ctx.cats[i];
     return {
       tag: 'שכיחות יחסית',
-      text: `${ctx.ask}. התוצאות רשומות בטבלת השכיחויות. מהי השכיחות היחסית של ${c}?`,
+      text: `${ctx.ask}. בטבלת השכיחויות רשומות התשובות של כל ה${ctx.who} שהשתתפו בסקר. מהי השכיחות היחסית של ${c}?`,
       fig: { type: 'table', head: [ctx.head, 'שכיחות'], rows: ctx.cats.map((x, n) => [x, `[[${f[n]}]]`]) },
       rows: [
         { label: 'כשבר:', parts: [{ frac: [f[i], N] }] },

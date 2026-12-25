@@ -8,6 +8,8 @@
        max, xName, yName      the top of the axis (data-core topFor: always at least 2 over the answer) · the names of the axes
        check(list) → { ok } | { msg, marks: [columns with an ✕] }     msg = what the student's OWN picture gives
        notes { start, empty(i) }   yellow, no row: nothing moved yet · a column still at 0
+       tool (optional; board #211): (box) => a helper inside the card, above − / +: box.fill(v) sets the chosen column, box.locked = the step is over
+       after (optional): ({ helped }) => a node under the solved line; helped = the tool's own number is the one that was checked
        first (the column chosen at the start, default the first free one) · answer, solved (a text, or (list, shown) → text), stairs (true: once over, the steps between the columns, without numbers) })
      dataStep({ …, look: 'dots', dots: [places], min, max, facts(list) → { range, mean } (drawn once the step is over) })
    Never on the screen before a check: a percent, a total, a mean, a range, the size of a step.
@@ -37,12 +39,12 @@ export function grade(p, list) {
 }
 
 function DataStep(p) {
-  const { label, ask, look = 'bars', cols, dots, min = 0, max, answer, solved, onEnd } = p;
+  const { label, ask, look = 'bars', cols, dots, min = 0, max, answer, solved, onEnd, tool, after } = p;
   const isDots = look === 'dots', start = isDots ? dots : startOf(cols);
   const [sel, pick] = useState(isDots ? 0 : p.first ?? firstFree(cols));
   /* "בדיקה" again on the list just marked wrong: mp-runtime would count the message that still stands as one more wrong try, so the
      click stops here (window, before its document listener) and only the ✕ comes back */
-  const wrap = useRef(null), now = useRef(null);
+  const wrap = useRef(null), now = useRef(null), filled = useRef(null);
   useEffect(() => {
     const guard = (e) => {
       const t = e.target && e.target.closest && e.target.closest('.gk-check'), s = now.current;
@@ -72,6 +74,7 @@ function DataStep(p) {
       </div>
     );
   };
+  const fill = (s) => (v) => { const next = moved(s.value, sel, Number(v)); filled.current = next; put(s, next); };
   const line = (s) => (typeof solved === 'function' ? solved(s.value, s.shown) : solved);
   return (
     <div className="qd" ref={wrap}>
@@ -79,9 +82,15 @@ function DataStep(p) {
         label={label} init={start} answer={answer} onEnd={onEnd}
         check={(v) => grade(p, v)} sameNote={(v) => `${DATA_TEXT.seen}. ${grade(p, v).msg}`}
         stage={(s) => { now.current = s; return <>{ask && <p className="qd-ask"><Glued text={ask} /></p>}{pic(s)}</>; }}
-        render={(s) => (!s.locked ? nudge(s) : solved && (
-          <p className="gk-solved" dir="rtl">{s.ok && <span className="gk-tick" aria-hidden="true">✓</span>}<span><Glued text={line(s)} /></span></p>
-        ))}
+        render={(s) => (
+          <>
+            {tool && tool({ fill: fill(s), locked: s.locked })}
+            {!s.locked ? nudge(s) : solved && (
+              <p className="gk-solved" dir="rtl">{s.ok && <span className="gk-tick" aria-hidden="true">✓</span>}<span><Glued text={line(s)} /></span></p>
+            )}
+            {s.locked && after && after({ helped: s.ok && !!filled.current && sameList(filled.current, s.value) })}
+          </>
+        )}
       />
     </div>
   );

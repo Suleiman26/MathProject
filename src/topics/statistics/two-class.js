@@ -8,6 +8,7 @@
    (same size / "always the middle of the two means" / "class X has the higher mean").
    Pure logic, no React. Tests: node --test src/topics/statistics/two-class.test.mjs */
 import { checkExact, q, eqQ, show } from './exact.js';
+import { same as is } from './num-check.js';
 
 const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
 const pick = (r, a) => a[Math.floor(r() * a.length)];
@@ -69,6 +70,20 @@ export const story = (it) => `${it.test} נבחנו שתי כיתות:`;
 export const tiles = (it) => [{ name: it.names[0], n: it.n1, m: it.m1 }, { name: it.names[1], n: it.n2, m: it.m2 }];
 export const ask1 = 'מה הממוצע של כל התלמידים בשתי הכיתות יחד?';
 export const ROWS = [{ name: 'ממוצע' }];
+/** "כותבים חישוב" (./mean-calc.js): students times mean in each class, divided by all the students */
+export const calc = (it) => {
+  const { n1, n2, m1, m2, names } = it;
+  return {
+    what: 'הממוצע של כולם', sets: [[n1 * m1, n2 * m2]], list: false, n: n1 + n2, count: 'מחלקים במספר כל התלמידים. כמה תלמידים יש בשתי הכיתות יחד?',
+    sum: (v) => (is(v, m1 + m2) ? 'כל ממוצע מייצג כיתה שלמה: כופלים אותו במספר התלמידים בכיתה, ורק אז מחברים'
+      : is(v, n1 * m1) ? `זה סכום הציונים בכיתה ${names[0]} בלבד. מוסיפים גם את כיתה ${names[1]}`
+        : is(v, n2 * m2) ? `זה סכום הציונים בכיתה ${names[1]} בלבד. מוסיפים גם את כיתה ${names[0]}`
+          : is(v, n1 * m2 + n2 * m1) ? 'החלפתם בין הכיתות: כופלים כל ממוצע במספר התלמידים של אותה כיתה'
+            : is(v, n1 + n2) ? 'זה מספר התלמידים. הסכום הוא סכום הציונים: בכל כיתה מספר התלמידים כפול הממוצע'
+              : 'סכום הציונים בכל כיתה הוא מספר התלמידים כפול הממוצע. מחברים את שתי הכיתות'),
+    by: (d) => (is(d, 2) ? 'מחלקים במספר כל התלמידים, ולא במספר הכיתות' : is(d, n1) || is(d, n2) ? 'חילקתם במספר התלמידים של כיתה אחת. מחלקים במספר התלמידים בשתי הכיתות יחד' : null),
+  };
+};
 
 /** step 1: the message for a wrong mean v ({ n, d }) */
 export function msgFor(it, v) {

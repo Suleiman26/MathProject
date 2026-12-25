@@ -11,7 +11,8 @@ import { M } from '../new/rich';
 import StepRun from './more-run';
 import { Glued } from './more-ui';
 import { th } from './num-check';
-import { makeDeck, TEXT, story, question, rows, check, solvedLines, lesson } from './part-whole';
+import SolveInSteps from '@/components/eqbox/SolveInSteps';
+import { makeDeck, TEXT, story, question, rows, check, solvedLines, askEq, checkEq, standardEq, eqLine, lesson } from './part-whole';
 
 function Strip({ it, solved }) {
   return (
@@ -45,7 +46,11 @@ export default function PartWhole() {
         ),
         steps: [{
           kind: 'num', label: TEXT.label, rows: rows(it), check: (v) => check(it, v),
-          solved: solvedLines(it).map((l, i) => <p className="srn-solved-ln" key={i}><Glued text={l} /></p>),
+          tool: ({ fill }) => (
+            <SolveInSteps standard={standardEq(it)} tone="topic" openText="מוסיפים משוואה" doneText="מספר המשתתפים כבר כתוב למטה. עכשיו האחוז"
+              onSolved={fill} write={{ ask: askEq(it), check: (s) => checkEq(it, s), extras: '× ÷ %' }} />
+          ),
+          solved: [...solvedLines(it), eqLine(it)].map((l, i) => <p className="srn-solved-ln" key={i}><Glued text={l} /></p>),
         }],
         lesson: lesson(it),
       })}

@@ -6,6 +6,7 @@
    often, so "bigger than all" is no cue either. Pure logic, no React.
    Tests: node --test src/topics/statistics/guess-mean.test.mjs */
 import { checkExact, q, eqQ } from './exact.js';
+import { same } from './num-check.js';
 
 const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
 const pick = (r, a) => a[Math.floor(r() * a.length)];
@@ -78,6 +79,11 @@ export function msgFor(it, v) {
 }
 export const check = (it, vals) => checkExact([it.mean2], vals, (i, v) => msgFor(it, v), ['הממוצע']);
 export const ROWS = [{ name: 'ממוצע' }];
+/** "כותבים חישוב" (./mean-calc.js): the scores one by one, or the old mean times how many there were, and the new score */
+export const calc = (it) => ({
+  what: 'הממוצע החדש', sets: [[...it.list, it.x], [...it.list.map(() => it.m), it.x]], n: it.n + 1, count: 'מחלקים במספר כל הציונים, גם החדש. כמה ציונים יש עכשיו?',
+  sum: (v) => (same(v, it.n * it.m) ? `שכחתם את הציון החדש, ${N(it.x)}` : same(v, it.m + it.x) ? `הממוצע הישן ${N(it.m)} מייצג ${N(it.n)} ציונים, ולכן הוא נכנס לסכום ${N(it.n)} פעמים` : null),
+});
 const eq = (s) => N(s.replace(/ /g, ' '));
 export const solvedLines = (it) => [
   `הסכום הישן: ${eq(`${it.n} · ${it.m} = ${it.n * it.m}`)}`,
