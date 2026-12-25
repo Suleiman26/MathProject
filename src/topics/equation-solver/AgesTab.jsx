@@ -9,11 +9,15 @@
    draws the banner (one win). 3 wrong tries in a step → "הצגת הפתרון". Each step is its own keypad scope
    (data-kp-scope): the keypad's ✓ presses that step's "בדיקה". The table and inputs use the chapter's own
    work-table look (nw-wk-*, src/topics/new/engine-css.js, as WordWork.jsx).
+   Step 3: the student may also solve their own equation step by step (SolveInSteps, board #190); x is then written
+   into the answer box.
    Logic: ./ages.js. Styles: src/styles/qt-es-5-2-b.css (classes agt-*). Brief: design/qtypes-build/
    _night-build/brief-es-5-2-b.md. */
 import React, { useEffect, useRef, useState } from 'react';
 import { M, Rich } from '../new/rich';
 import { deck as makeDeck, checkTable, checkEq, checkX, TAG, LABELS, ASK } from './ages';
+import SolveInSteps from '@/components/eqbox/SolveInSteps';
+import { answerBox, stepHead } from '@/components/eqbox/solve-steps';
 import '@/styles/qt-es-5-2-b.css';
 
 const GUARD_MS = 350;
@@ -50,6 +54,7 @@ export default function AgesTab() {
   const stepRefs = useRef({});
   const boxes = useRef({});
   const lastAct = useRef(0);
+  const lastBad = useRef('');
   const over = won || shown;
 
   useEffect(() => {
@@ -85,15 +90,14 @@ export default function AgesTab() {
         const k = document.querySelector('.kp');
         if (k && kpOpen()) {
           const below = end.getBoundingClientRect().bottom + 12 - k.getBoundingClientRect().top;
-          const box = st.querySelector('input');
-          const room = (box ? box.getBoundingClientRect().top : st.getBoundingClientRect().top) - 70;
+          const room = (answerBox(st) || st).getBoundingClientRect().top - 70;
           const by = Math.min(below, room);
           if (by > 0) window.scrollBy(0, by);
           return;
         }
         const tb = document.querySelector('.mp-topbar');
         const bar = (tb ? tb.getBoundingClientRect().height : 0) + 8;
-        const by = Math.min(end.getBoundingClientRect().bottom - (window.innerHeight - 8), st.getBoundingClientRect().top - bar);
+        const by = Math.min(end.getBoundingClientRect().bottom - (window.innerHeight - 8), stepHead(st).getBoundingClientRect().top - bar);
         if (by > 1) window.scrollBy(0, by);
       } catch (e) {}
     }, 70);
@@ -116,7 +120,11 @@ export default function AgesTab() {
     if (fine() || kpOpen()) focus(s === 2 ? 'eq' : 'x');
     lift(s);
   }
-  function wrong(text) { setTries((n) => n + 1); say('err', text); }
+  // the same wrong answer again: its message as a yellow note, not a new try (the runtime counts a red one again)
+  function wrong(text, key) {
+    if (lastBad.current === key) { say('warn', text); return; }
+    lastBad.current = key; setTries((n) => n + 1); say('err', text);
+  }
 
   function verify1() {
     const r = checkTable(cells, ex);
@@ -128,14 +136,14 @@ export default function AgesTab() {
     if (r.ok) { setLock([true, true]); setBad([false, false]); next(2); return; }
     setLock(r.cells.map((c) => c === true));
     setBad(r.cells.map((c) => c === false));
-    wrong(r.msg);
+    wrong(r.msg, `1|${cells.join('|')}`);
     if (fine() || kpOpen()) focus(`c${r.at}`, true);
     lift(1);
   }
   function verify2() {
     const r = checkEq(eq, ex);
     if (r.ok) { next(3); return; }
-    if (r.format) say('warn', r.msg); else wrong(r.msg);
+    if (r.format) say('warn', r.msg); else wrong(r.msg, `2|${eq.trim()}`);
     if (fine() || kpOpen()) focus('eq', !r.format);
     lift(2);
   }
@@ -144,7 +152,7 @@ export default function AgesTab() {
     if (r.ok) {
       setMsg(null); setWon(true); setCount((n) => n + 1); blur(); showEnd(); return;
     }
-    if (r.format) say('warn', r.msg); else wrong(r.msg);
+    if (r.format) say('warn', r.msg); else wrong(r.msg, `3|${xv.trim()}`);
     if (fine() || kpOpen()) focus('x', !r.format);
     lift(3);
   }
@@ -168,7 +176,7 @@ export default function AgesTab() {
   function fresh() {
     lastAct.current = performance.now();
     setEx(deck.current()); setStep(1); setCells(['', '']); setLock([false, false]); setBad([false, false]);
-    setEq(''); setXv(''); setMsg(null); setTries(0); setWon(false); setShown(false);
+    setEq(''); setXv(''); setMsg(null); setTries(0); setWon(false); setShown(false); lastBad.current = '';
     setTimeout(() => {
       try {
         const p = cardRef.current && cardRef.current.closest('[role="tabpanel"]');
@@ -260,6 +268,7 @@ export default function AgesTab() {
           <div className={`step-card agt-step agt-in${won ? ' agt-won' : ''}`} key={`s3-${ex.n}`} ref={setRef(3)} data-kp-scope="">
             <span className="step-label agt-lbl">{LABELS[3]}</span>
             <p className="agt-ask"><Rich text={ex.ask3} /></p>
+            <SolveInSteps key={`${ex.n}-sis`} equation={eq} standard={ex.eq} locked={over} onSolved={(v) => { setXv(v); setMsg(null); }} />
             <div className="agt-xrow" dir="ltr">
               <span className="agt-xl"><M s="x =" /></span>
               <input {...BOX} key={`${ex.n}-x`} ref={(el) => { boxes.current.x = el; }} dir="ltr" inputMode="decimal"

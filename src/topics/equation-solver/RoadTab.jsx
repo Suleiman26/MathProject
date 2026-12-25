@@ -5,6 +5,8 @@
    2 "מזיזים את הזמן" (a time slider in half hours moves the two movers on an SVG road; a readout says how far
    each went and the gap; not a check; "ממשיכים לזמן המדויק" goes on, the slider stays live) and 3 "הזמן המדויק" (typed, a check: right → banner, wrong →
    fb err; 3 wrong tries → "הצגת הפתרון"). After the win the road shows the exact meeting time.
+   Step 3 may also be solved: the student writes the equation in t and solves it step by step (SolveInSteps, the same
+   wish as board #190); the time is then written into the answer box.
    Road: A starts at the right end (RTL reading), B at the left; each mover's travelled part is painted in its
    colour under the road; place names sit under those, never on a line.
    Logic: ./road.js. Styles: src/styles/qt-es-5-2-e.css (classes rd-*). Brief: design/qtypes-build/
@@ -12,7 +14,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { M, Rich } from '../new/rich';
 import { num } from '../new/core.js';
-import { deck as makeDeck, readGuess, checkT, at, STEP, TAG, ASK, ASK1, ASK2, ASK3, LABELS } from './road';
+import { deck as makeDeck, readGuess, checkT, checkEqT, at, STEP, TAG, ASK, ASK1, ASK2, ASK3, ASK_EQ, LABELS } from './road';
+import SolveInSteps from '@/components/eqbox/SolveInSteps';
+import { answerBox, stepHead } from '@/components/eqbox/solve-steps';
 import '@/styles/qt-es-5-2-e.css';
 
 const GUARD_MS = 350;
@@ -105,6 +109,7 @@ export default function RoadTab() {
   const s3Ref = useRef(null);
   const boxes = useRef({});
   const lastAct = useRef(0);
+  const lastBad = useRef('');
   const over = won || shown;
 
   useEffect(() => {
@@ -130,8 +135,7 @@ export default function RoadTab() {
         if (k && kpOpen()) {
           const end = el.querySelector('.rd-act') || el;
           const below = end.getBoundingClientRect().bottom + 12 - k.getBoundingClientRect().top;
-          const box = el.querySelector('input');
-          const room = (box ? box.getBoundingClientRect().top : el.getBoundingClientRect().top) - 70;
+          const room = (answerBox(el) || el).getBoundingClientRect().top - 70;
           const by = Math.min(below, room);
           if (by > 0) window.scrollBy(0, by);
           return;
@@ -139,7 +143,7 @@ export default function RoadTab() {
         const tb = document.querySelector('.mp-topbar');
         const bar = (tb ? tb.getBoundingClientRect().height : 0) + 8;
         const r = el.getBoundingClientRect();
-        const by = Math.min(r.bottom - (window.innerHeight - 12), r.top - bar);
+        const by = Math.min(r.bottom - (window.innerHeight - 12), stepHead(el).getBoundingClientRect().top - bar);
         if (by > 1) window.scrollBy({ top: by, behavior: smooth ? 'smooth' : 'auto' });
       } catch (e) {}
     }, 90);
@@ -167,7 +171,9 @@ export default function RoadTab() {
     lastAct.current = performance.now();
     const r = checkT(tv, ex);
     if (r.ok) { setMsg(null); setWon(true); setT(ex.t0); setCount((n) => n + 1); blur(); showEnd(); return; }
-    if (r.format) say('warn', r.msg, 3); else { setTries((n) => n + 1); say('err', r.msg, 3); }
+    // the same wrong answer again: its message as a yellow note, not a new try (the runtime counts a red one again)
+    if (r.format || lastBad.current === tv.trim()) say('warn', r.msg, 3);
+    else { lastBad.current = tv.trim(); setTries((n) => n + 1); say('err', r.msg, 3); }
     if (fine() || kpOpen()) focus('t', !r.format);
     lift(s3Ref.current, false);
   }
@@ -183,7 +189,7 @@ export default function RoadTab() {
   }
   function fresh() {
     lastAct.current = performance.now();
-    setEx(deck.current()); setStep(1); setGuessIn(''); setGuess(null); setT(0); setTv(''); setMsg(null); setTries(0); setWon(false); setShown(false);
+    setEx(deck.current()); setStep(1); setGuessIn(''); setGuess(null); setT(0); setTv(''); setMsg(null); setTries(0); setWon(false); setShown(false); lastBad.current = '';
     setTimeout(() => {
       try {
         const p = cardRef.current && cardRef.current.closest('[role="tabpanel"]');
@@ -275,7 +281,9 @@ export default function RoadTab() {
             <div className={`step-card rd-check rd-in${won ? ' rd-won' : ''}`} key={`s3-${ex.n}`} ref={s3Ref} data-kp-scope="">
               <span className="step-label rd-lbl">{LABELS[3]}</span>
               <p className="rd-ask"><Rich text={ASK3} /></p>
-              <div className="rd-row">
+              <SolveInSteps key={`${ex.n}-sis`} standard={ex.eq} locked={over} onSolved={(v) => { setTv(v); setMsg(null); }}
+                write={{ ask: ASK_EQ, check: (s) => checkEqT(s, ex), letter: 't', extras: '× ÷' }} />
+              <div className="rd-row" dir="ltr">
                 <span className="rd-tl" dir="ltr"><M s="t =" /></span>
                 <input type="text" inputMode="decimal" autoComplete="off" dir="ltr" className={`nw-wk-in rd-tin${won ? ' ok' : ''}`}
                   ref={(el) => { boxes.current.t = el; }} value={tv} readOnly={over} maxLength={8} aria-label="הזמן המדויק בשעות" data-kp-mode="num"

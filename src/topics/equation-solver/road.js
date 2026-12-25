@@ -9,6 +9,8 @@
    t0 = D / (v1 + v2), a multiple of 0.25 in 0.5…4; about half of the deck is NOT on the slider's half-hour grid,
    so reading the slider gives only "between"; the exact time needs the equation v1·t + v2·t = D.
    Math inside Hebrew is [[…]]; "*" is drawn "·". */
+import { hasX } from './words.js';
+import { parseEquation, linearOf } from '../new/work.js';
 import { makeR, num } from '../new/core.js';
 
 export const TAG = 'המפגש על הכביש';
@@ -17,6 +19,7 @@ export const LABELS = { 1: 'שלב 1: מנחשים', 2: 'שלב 2: מזיזים 
 export const ASK1 = 'בעוד כמה שעות ייפגשו? כתבו ניחוש';
 export const ASK2 = 'הזיזו את המחוון: כל צעד הוא חצי שעה';
 export const ASK3 = 'אחרי כמה שעות בדיוק ייפגשו? אפשר לכתוב מספר עשרוני, למשל [[1.25]]';
+export const ASK_EQ = 'כתבו משוואה: כמה ק״מ הם עוברים יחד ב-[[t]] שעות, וכמה זה צריך להיות?';
 export const STEP = 0.5;
 
 const GIRLS = ['נועה', 'מאיה', 'תמר', 'שירה', 'לילא', 'יסמין', 'דנה', 'נור'];
@@ -102,7 +105,8 @@ function build(e) {
   const win = `כל הכבוד! הם נפגשים אחרי ${time}: [[${num(d1)} + ${num(d2)} = ${D}]]`;
   const key = `${setting}:${v1}:${v2}:${D}`;
   const tMax = Math.min(5, Math.ceil(t0) + 1);
-  return { ...e, sum, story, steps, win, key, d1, d2, tMax };
+  const eq = `${v1}t + ${v2}t = ${D}`;
+  return { ...e, sum, eq, story, steps, win, key, d1, d2, tMax };
 }
 
 /** the idea's own example, first in every deck */
@@ -164,4 +168,27 @@ export function checkT(src, ex) {
   if (v1 !== v2 && close(v, D / Math.abs(v1 - v2))) return { ok: false, msg: `הם נוסעים זה לקראת זה, ולכן לא מחסירים את המהירויות: ${closer}` };
   const X = sum * v;
   return { ok: false, msg: `נציב [[t = ${num(v)}]]: יחד הם עוברים [[${v1} * ${num(v)} + ${v2} * ${num(v)} = ${num(X)}]] ק״מ, ${X < D ? 'פחות' : 'יותר'} מ-[[${D}]]` };
+}
+
+const bareX = (n) => n.t === 'x' || (n.t === 'grp' && bareX(n.a));
+
+/** "פותרים בשלבים": the equation the student writes before solving it, any equal form, the unknown t (or x)
+    → { ok, eq } | { ok: false, format?, msg } */
+export function checkEqT(src, ex) {
+  const s = String(src == null ? '' : src);
+  const p = parseEquation(s.replace(/[tT]/g, 'x'));
+  if (!p.ok) return { ok: false, format: true, msg: p.msg.replace(/\[\[x\]\]/g, '[[t]]').replace('[[2x]]', '[[2t]]').replace('x2', 't2') };
+  const { L, R } = p;
+  if (!hasX(L) && !hasX(R)) return { ok: false, format: true, msg: 'במשוואה צריך להופיע הנעלם [[t]]: מספר השעות' };
+  if ((bareX(L) && !hasX(R)) || (bareX(R) && !hasX(L))) return { ok: false, format: true, msg: 'זו כבר התוצאה. כתבו קודם את המשוואה שיוצאת מהסיפור' };
+  const { v1, v2, D, A, B, t0 } = ex;
+  const way = `אחרי [[t]] שעות ${A.n} ${passed(A)} [[${v1}t]] ק״מ, ו${B.n} ${passed(B)} [[${v2}t]] ק״מ`;
+  const lin = linearOf(L, R);
+  if (!lin) return { ok: false, msg: `זו לא משוואה כמו בסיפור. דרך = מהירות · זמן: ${way}` };
+  if (close(lin.a, 0)) return { ok: false, msg: `ה-[[t]] נעלם מהמשוואה. ${way}` };
+  const root = -lin.b / lin.a;
+  if (close(root, t0)) return { ok: true, eq: s.replace(/[xXT]/g, 't') };
+  if (close(root, D / v1) || close(root, D / v2)) return { ok: false, msg: 'כך רק אחד מהם נוסע. שניהם מתקדמים זה לקראת זה: חברו את שתי הדרכים' };
+  if (v1 !== v2 && close(Math.abs(root), D / Math.abs(v1 - v2))) return { ok: false, msg: 'הם מתקדמים זה לקראת זה, ולכן מחברים את שתי הדרכים ולא מחסירים' };
+  return { ok: false, msg: `המשוואה עוד לא מתאימה לסיפור. ${way}. כמה ק״מ זה צריך להיות יחד?` };
 }

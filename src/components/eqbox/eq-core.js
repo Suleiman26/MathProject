@@ -696,6 +696,10 @@ function makeParser(toks, opt) {
       const items = side(')', false);
       if (!peek() || peek().t !== ')') throw new EqError('p_paren');
       i++;
+      // one product in needless brackets, "(4(21 - x))": the same as without them
+      if (items.length === 1 && items[0].g && isInt(items[0].mul) && !(peek() && peek().t === 'pow')) {
+        return { mono: term(items[0].mul), polys: [items[0].inner] };
+      }
       if (items.some((it) => !isTerm(it))) throw new EqError('p_nested');
       if (peek() && peek().t === 'pow') {         // (x + 3)² = (x + 3)(x + 3)
         if (toks[i++].v !== 2) throw new EqError('p_pow');
@@ -708,7 +712,8 @@ function makeParser(toks, opt) {
   /* numerator/denominator accumulators: a monomial times the brackets, kept as written */
   const fresh = () => ({ mono: term(ONE), polys: [] });
   function times(acc, f) {
-    if (f.mono) { acc.mono = mulMono(acc.mono, f.mono); return; }
+    if (f.mono) acc.mono = mulMono(acc.mono, f.mono);
+    if (!f.polys) return;
     for (const P of f.polys) {
       if (P.length === 1) acc.mono = mulMono(acc.mono, P[0]);   // (2x) is just 2x
       else acc.polys.push(P);

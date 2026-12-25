@@ -459,7 +459,8 @@ export function initRuntime() {
         if (pendingCheck !== mine) return;
         pendingCheck = null;
         var box = t.closest(".step-card, .card, .eq-card, .section, .tri-box, .history") || doc.getElementById("root");
-        var bad = box && box.querySelector(SEL.bad);
+        // the equation tool (EqBox) and the answer box beside it: an old message of one is not the other's answer
+        var bad = box && [].filter.call(box.querySelectorAll(SEL.bad), function (x) { return x.closest(".eqb") === t.closest(".eqb"); })[0];
         if (bad && bad.offsetParent !== null && visibleText(bad)) {
           if (pendingTap) { clearTimeout(pendingTap); pendingTap = null; }
           if (nudgeEmpty(bad)) return;

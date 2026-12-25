@@ -6,12 +6,16 @@
    A step that passes turns .step-card.done (one ok); a wrong try shows fb err (one bad), a format problem
    feedback-warn (not a try); x right draws the banner (one win) and the meter fills to the answer. 3 wrong tries
    in a step → "הצגת הפתרון". Each step is its own keypad scope (data-kp-scope).
+   Step 2: the student may also solve their own equation step by step (SolveInSteps, board #191); x is then written
+   into the answer box.
    Logic: ./dataPlan.js. Styles: src/styles/qt-es-5-2-c.css (classes dpl-*). Brief: design/qtypes-build/
    _night-build/brief-es-5-2-c.md. */
 import React, { useEffect, useRef, useState } from 'react';
 import { M, Rich } from '../new/rich';
 import { num } from '../new/core.js';
 import { deck as makeDeck, checkEq, checkX, TAG, LABELS, ASK, ASK2 } from './dataPlan';
+import SolveInSteps from '@/components/eqbox/SolveInSteps';
+import { answerBox, stepHead } from '@/components/eqbox/solve-steps';
 import '@/styles/qt-es-5-2-c.css';
 
 const GUARD_MS = 350;
@@ -62,6 +66,7 @@ export default function DataTab() {
   const stepRefs = useRef({});
   const boxes = useRef({});
   const lastAct = useRef(0);
+  const lastBad = useRef('');
   const over = won || shown;
 
   useEffect(() => {
@@ -94,15 +99,14 @@ export default function DataTab() {
         const k = document.querySelector('.kp');
         if (k && kpOpen()) {
           const below = end.getBoundingClientRect().bottom + 12 - k.getBoundingClientRect().top;
-          const box = st.querySelector('input');
-          const room = (box ? box.getBoundingClientRect().top : st.getBoundingClientRect().top) - 70;
+          const room = (answerBox(st) || st).getBoundingClientRect().top - 70;
           const by = Math.min(below, room);
           if (by > 0) window.scrollBy(0, by);
           return;
         }
         const tb = document.querySelector('.mp-topbar');
         const bar = (tb ? tb.getBoundingClientRect().height : 0) + 8;
-        const by = Math.min(end.getBoundingClientRect().bottom - (window.innerHeight - 8), st.getBoundingClientRect().top - bar);
+        const by = Math.min(end.getBoundingClientRect().bottom - (window.innerHeight - 8), stepHead(st).getBoundingClientRect().top - bar);
         if (by > 1) window.scrollBy(0, by);
       } catch (e) {}
     }, 70);
@@ -118,7 +122,11 @@ export default function DataTab() {
     }, 120);
   }
   const blur = () => { try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {} };
-  function wrong(text) { setTries((n) => n + 1); say('err', text); }
+  // the same wrong answer again: its message as a yellow note, not a new try (the runtime counts a red one again)
+  function wrong(text, key) {
+    if (lastBad.current === key) { say('warn', text); return; }
+    lastBad.current = key; setTries((n) => n + 1); say('err', text);
+  }
 
   function verify(s) {
     if (over || s !== step) return;
@@ -126,13 +134,13 @@ export default function DataTab() {
     if (s === 1) {
       const r = checkEq(eq, ex);
       if (r.ok) { setStep(2); setMsg(null); setTries(0); if (fine() || kpOpen()) focus('x'); lift(2); return; }
-      if (r.format) say('warn', r.msg); else wrong(r.msg);
+      if (r.format) say('warn', r.msg); else wrong(r.msg, `1|${eq.trim()}`);
       if (fine() || kpOpen()) focus('eq', !r.format);
       lift(1); return;
     }
     const r = checkX(xv, ex);
     if (r.ok) { setMsg(null); setWon(true); setCount((n) => n + 1); blur(); showEnd(); return; }
-    if (r.format) say('warn', r.msg); else wrong(r.msg);
+    if (r.format) say('warn', r.msg); else wrong(r.msg, `2|${xv.trim()}`);
     if (fine() || kpOpen()) focus('x', !r.format);
     lift(2);
   }
@@ -145,7 +153,7 @@ export default function DataTab() {
   function reveal() { lastAct.current = performance.now(); setShown(true); setMsg(null); blur(); showEnd(); }
   function fresh() {
     lastAct.current = performance.now();
-    setEx(deck.current()); setStep(1); setEq(''); setXv(''); setMsg(null); setTries(0); setWon(false); setShown(false);
+    setEx(deck.current()); setStep(1); setEq(''); setXv(''); setMsg(null); setTries(0); setWon(false); setShown(false); lastBad.current = '';
     setTimeout(() => {
       try {
         const p = cardRef.current && cardRef.current.closest('[role="tabpanel"]');
@@ -201,6 +209,7 @@ export default function DataTab() {
           <div className={`step-card dpl-step dpl-in${won ? ' dpl-won' : ''}`} key={`s2-${ex.n}`} ref={setRef(2)} data-kp-scope="">
             <span className="step-label dpl-lbl">{LABELS[2]}</span>
             <p className="dpl-ask"><Rich text={ASK2} /></p>
+            <SolveInSteps key={`${ex.n}-sis`} equation={eq} standard={ex.eq} locked={over} onSolved={(v) => { setXv(v); setMsg(null); }} />
             <div className="dpl-xrow" dir="ltr">
               <span className="dpl-xl"><M s="x =" /></span>
               <input {...BOX} key={`${ex.n}-x`} ref={(el) => { boxes.current.x = el; }} dir="ltr" inputMode="decimal"

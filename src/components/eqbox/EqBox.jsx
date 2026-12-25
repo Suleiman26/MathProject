@@ -8,6 +8,8 @@
    under the equation. Model: ./eq-core.js (tests: node --test src/components/eqbox/eq-core.test.mjs).
    Styles: src/styles/eqbox.css (prefix eqb-, loaded on every topic page). Preview: /dev/eqbox.
 
+   Beside a bare answer box "x = ?": ./SolveInSteps.jsx (a quiet button that opens this tool and fills the box).
+
    USAGE (a topic only mounts it; a later improvement here shows up everywhere)
      import EqBox from '@/components/eqbox/EqBox';
 
