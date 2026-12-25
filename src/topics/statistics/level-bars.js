@@ -1,6 +1,7 @@
 /* "מיישרים עמודות" (qtypes st-2-3-e), chapter "2. מדדים סטטיסטיים", unit ממוצע; UI ./LevelBars.jsx; cubes:
    src/components/data/CubeStep.jsx. Four columns of 1…9 cubes, a whole mean of 3…7, 3…6 cubes to move. First the student says the
-   common height and how many cubes must move, then levels them (cannot go wrong: not counted), then a fifth column comes:
+   common height (while the cubes may be moved freely, board #212) and how many cubes must move, then levels them (cannot go wrong: not
+   counted; over at once when they were levelled in step 1), then a fifth column comes:
    equal to the mean, 5 over it, 5 under it or 10 over it, so the new mean is not always "one more" (Fable MUST).
    Pure logic. Tests: node --test src/topics/statistics/level-bars.test.mjs */
 import { deckOf, bag, pick } from '../equations-advanced/more-kit.js';
@@ -12,7 +13,7 @@ export const TEXT = {
   labels: ['1. הגובה המשותף', '2. כמה קוביות יעברו?', '3. עמודה חמישית'],
   ask1: 'אם מיישרים את כל העמודות לאותו גובה, מה יהיה הגובה?',
   ask2: 'כמה קוביות צריך להעביר, לפחות, כדי ליישר את העמודות?',
-  askCubes: 'עכשיו יישרו: לחצו על עמודה גבוהה ואז על עמודה נמוכה, וקובייה אחת תעבור',
+  askCubes: 'עכשיו יישרו: גררו קובייה מעמודה לעמודה, או לחצו על עמודה ואז על עמודה אחרת',
   lesson: 'הממוצע הוא הגובה המשותף: מה שיורד מהעמודות הגבוהות שווה למה שעולה בנמוכות',
 };
 export const CARDS = (() => {
@@ -52,6 +53,12 @@ const one = (right, msg) => (it, vals) => checkBoxes([right(it)], vals, (i, v) =
 export const check1 = one((it) => it.m, msg1);
 export const check2 = one((it) => it.k, msg2);
 export const check3 = one((it) => it.m5, msg3);
+/** "כותבים חישוב" (./mean-calc.js) of step 1 and of step 3 (the four level columns or the first ones, and the fifth) */
+export const calc1 = (it) => ({ what: 'הגובה', sets: [it.h], n: 4, count: 'מחלקים במספר העמודות. כמה עמודות יש?' });
+export const calc3 = (it) => ({
+  what: 'הגובה', sets: [[...it.h.map(() => it.m), it.five], [...it.h, it.five]], n: 5, count: 'מחלקים במספר העמודות. כמה עמודות יש עכשיו?',
+  sum: (v) => (v === 4 * it.m ? 'שכחתם את העמודה החמישית' : v === it.m + it.five ? `יש [[4]] עמודות בגובה [[${it.m}]], ולא אחת` : null),
+});
 export const ask3 = (it) => `מוסיפים לארבע העמודות המיושרות עמודה חמישית בגובה [[${it.five}]], ומיישרים שוב את כולן. מה יהיה הגובה?`;
 export const solved1 = (it) => `[[${sumOf(it.h)} : 4 = ${it.m}]]`;
 export const solved2 = (it) => `מעל הגובה [[${it.m}]] יש [[${it.h.filter((v) => v > it.m).map((v) => v - it.m).join(' + ')}${it.h.filter((v) => v > it.m).length > 1 ? ` = ${it.k}` : ''}]] קוביות`;

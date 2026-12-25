@@ -11,6 +11,9 @@
      standard   the exercise's own form (the same root): used when the tool cannot take `equation` as typed
      write      the page has no equation yet: { ask: 'rich', check: (src) => ({ ok, eq } | { ok: false, format?, msg }),
                 letter: 't' (default x), extras } → the student first writes it here, then solves it
+     openText   what the button says when the student writes the equation first (default "פותרים בשלבים")
+     doneText   the closing line, when the answer does not go into a box (a column, a slider)
+     tone       'topic': the tool in the topic's own colour (EqBox tone)
      locked     the exercise is over: an unfinished tool goes away, a finished one stays to be read
      onSolved   (text) => void: "6", "-3", "1.25"
    Everything in here is help (data-mp-aid, src/lib/mp-runtime.js): a refused move or a wrong equation gets its message
@@ -35,7 +38,7 @@ const media = (q) => { try { return window.matchMedia(q).matches; } catch (e) { 
 const moveBy = (by) => { if (Math.abs(by) > 2) window.scrollBy({ top: by, behavior: media('(prefers-reduced-motion: reduce)') ? 'auto' : 'smooth' }); };
 const topBar = () => { const b = document.querySelector('.mp-topbar'); return (b ? Math.max(0, b.getBoundingClientRect().bottom) : 0) + 10; };
 
-export default function SolveInSteps({ equation, standard, write, locked = false, onSolved }) {
+export default function SolveInSteps({ equation, standard, write, locked = false, onSolved, openText = TEXT.open, doneText = TEXT.done, tone }) {
   const [open, setOpen] = useState(false);
   const [born, setBorn] = useState(false);      // the tool stays mounted when it is closed: its steps are kept
   const [solved, setSolved] = useState(false);
@@ -103,7 +106,7 @@ export default function SolveInSteps({ equation, standard, write, locked = false
       {!locked && (
         <button type="button" className="sis-btn" aria-expanded={open} aria-controls={id} onClick={toggle}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5h-9M20 12h-6M20 19h-3" /><path d="m4 9 3.5 3.5L11 9" transform={open ? 'rotate(180 7.5 10.8)' : undefined} /></svg>
-          {open ? TEXT.close : TEXT.open}
+          {open ? TEXT.close : openText}
         </button>
       )}
       <div id={id} className="sis-body" hidden={!open}>
@@ -122,9 +125,9 @@ export default function SolveInSteps({ equation, standard, write, locked = false
         {born && eq && (
           <>
             {!eq.own && given && <p className="sis-note">{TEXT.other}</p>}
-            <EqBox key={eq.equation} bare equation={eq.equation} numbers={eq.decimal ? 'decimal' : 'fraction'} showGoal={false}
+            <EqBox key={eq.equation} bare equation={eq.equation} numbers={eq.decimal ? 'decimal' : 'fraction'} showGoal={false} tone={tone}
               hint={eq.brackets ? TEXT.brackets : undefined} onSolved={finish} />
-            {solved && !locked && <p className="sis-done">{TEXT.done}</p>}
+            {solved && !locked && <p className="sis-done">{doneText}</p>}
           </>
         )}
       </div>

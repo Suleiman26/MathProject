@@ -31,21 +31,17 @@ export const TOPS = [12, 16, 20, 24];
 export const topFor = (v) => TOPS.find((t) => t >= v + 2);
 
 /* ── cubes ── */
-export const canGive = (list, a, b) => list[a] - list[b] >= 2;
-export const givers = (list) => list.map((_, a) => list.some((x, b) => canGive(list, a, b)));
 export const isLevel = (list) => list.every((v) => v === list[0]);
-export const moveCube = (list, a, b) => (canGive(list, a, b) ? list.map((v, i) => (i === a ? v - 1 : i === b ? v + 1 : v)) : list);
+/** one cube from column a to column b (any two columns); the total never changes */
+export const moveCube = (list, a, b) => (a !== b && list[a] > 0 && b in list ? list.map((v, i) => (i === a ? v - 1 : i === b ? v + 1 : v)) : list);
 /** the fewest cubes that must move to level the columns */
 export const cubesOver = (list) => { const m = list.reduce((s, v) => s + v, 0) / list.length; return list.reduce((s, v) => s + Math.max(0, v - m), 0); };
-/** a tap on column i while `from` is chosen (−1 = none) → { from, list, moved?, shake? [columns] } */
+/** a tap on column i: the first lifts its top cube, the second puts it down (on the same column: back in its place)
+    → { from, list, moved?, shake? [columns] }; from = the column of the lifted cube, −1 = none */
 export function tapCube(list, from, i) {
-  const can = givers(list);
-  if (from < 0) return can[i] ? { from: i, list } : { from: -1, list, shake: [i] };
+  if (from < 0) return list[i] > 0 ? { from: i, list } : { from: -1, list, shake: [i] };
   if (i === from) return { from: -1, list };
-  if (list[i] > list[from]) return { from: i, list };
-  if (!canGive(list, from, i)) return { from, list, shake: [from, i] };
-  const next = moveCube(list, from, i);
-  return { from: givers(next)[from] ? from : -1, list: next, moved: true };
+  return { from: -1, list: moveCube(list, from, i), moved: true };
 }
 
 /* ── dots on an axis: they keep their order, at least one step apart ── */

@@ -50,6 +50,11 @@
   html[data-page] #root :is(.srn-end, .srn-banner) .btn { min-height: 48px; min-width: 160px; }
   html[data-page] #root .srn-skip { margin: 4px 0 14px; }
   html[data-page] #root .srn-other { background: transparent; border: 0; color: var(--ink-3, #8a877f); text-decoration: underline; text-underline-offset: 3px; box-shadow: none; min-height: 44px; }
+  /* the way with an equation, for whoever got there without it (board #211) */
+  html[data-page] #root .srn-way { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-2, #f7f6f3); }
+  html[data-page] #root .srn-way-t { margin: 0 0 4px; font-weight: 700; color: var(--a-800, var(--ink)); }
+  html[data-page] #root .srn-way ol { margin: 0; padding: 0; list-style: none; }
+  html[data-page] #root .srn-way li { margin: 0; padding: 3px 0; line-height: 1.85; text-wrap: pretty; }
   html[data-page] #root .srn-solved-ln { margin: 0 0 4px !important; font-weight: 600; line-height: 1.8; text-wrap: pretty; }
   @media (min-width: 640px) {
     html[data-page] #root .srn-opts.is-many.is-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 620px; }

@@ -1,7 +1,8 @@
 /* qtypes st-1-1-g "מהחלק לשלם": node --test src/topics/statistics/part-whole.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { make, makeDeck, check, msgFor, story, solvedLines, lesson, PCTS } from './part-whole.js';
+import { pickEquation } from '../../components/eqbox/solve-steps.js';
+import { make, makeDeck, check, msgFor, story, solvedLines, lesson, PCTS, askEq, checkEq, standardEq, eqLine } from './part-whole.js';
 
 const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
 
@@ -70,4 +71,17 @@ test('deck: the story changes from one exercise to the next', () => {
   const d = makeDeck(seeded(14));
   let prev = d();
   for (let t = 0; t < 200; t++) { const it = d(); assert.notEqual(it.ctx, prev.ctx); prev = it; }
+});
+
+test('the equation (board #211): any right form, true messages; the story says that the others chose other answers (#210)', () => {
+  const r = seeded(15);
+  for (let t = 0; t < 1500; t++) {
+    const it = make(r), { p, k, m, N } = it;
+    assert.match(story(it), /ושאר המשתתפים בחרו בתשובות אחרות/); assert.ok(!story(it).includes(`[[${N}]]`));
+    [standardEq(it), `${p}/100*x=${k}`, `${p}%*x=${k}`, `${p / 100}X = ${k}`, `${k}:x=${p}:100`, `x:100=${k}:${p}`, `x = ${k}+${100 - p}%*x`].forEach((s) => assert.ok(checkEq(it, s).ok, `${s} ${JSON.stringify(checkEq(it, s))}`));
+    const no = (s, re, format) => { const x = checkEq(it, s); assert.ok(!x.ok && !!x.format === !!format, `${s} ${JSON.stringify(x)}`); assert.match(x.msg, re, s); };
+    no(`x=${p}/100*${k}`, /כבר ה-/); no(`${p}x=${k}`, /ולא/); no(`${p}/100*x=${m}`, /שבחרו ב/); no(`x=${N}`, /כבר התוצאה/, true); no('4=4', /הנעלם/, true); no(`${p}/100*x=${k + 1000}`, /בעזרת/);
+    const q = (eqLine(it).match(/\d+/g) || []).map(Number); assert.deepEqual(q, [p, 100, k, k, 100, p, N]); assert.equal((k * 100) / p, N);
+    assert.match(askEq(it), /\[\[x\]\]/); assert.ok(pickEquation(standardEq(it), standardEq(it)).own);
+  }
 });

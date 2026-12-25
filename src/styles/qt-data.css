@@ -53,10 +53,18 @@
   .qd-cube { fill: var(--a-200); stroke: var(--a-600); stroke-width: 1.2; transition: transform 260ms cubic-bezier(.3, .8, .3, 1), fill 200ms ease; }
   .qd-cube.is-moved { fill: var(--a-600); }
   .qd-cube.is-up { stroke-width: 2.4; }
+  .qd-cube.is-held { transition: fill 200ms ease; opacity: .92; }
+  .qd-cube-grip { fill: transparent; cursor: grab; touch-action: none; }
+  .qd-cube-grip:active { cursor: grabbing; }
+  .qd-play-line { min-height: 3.1em; margin: 4px auto 10px; max-width: 400px; font-size: .92rem; font-weight: 500; line-height: 1.55; text-align: center; color: var(--ink-3); text-wrap: balance; }
+  .qd-play-line.is-level { min-height: 0; font-size: 1.02rem; font-weight: 700; color: var(--ok-800); }
+  .qd-play-line.is-level :is(.nw-m, .nw-v) { color: inherit !important; }
+  .qd-back { display: block; min-height: 44px; margin: -8px auto 4px; padding: 0 14px; border: 0; background: transparent; color: var(--a-700); font: 600 .92rem/1 var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .qd-back:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; border-radius: 10px; }
   .qd-cube.is-shake0 { animation: qd-shake0 280ms ease; }
   .qd-cube.is-shake1 { animation: qd-shake1 280ms ease; }
   .qd-mean { stroke: var(--ok-600); stroke-width: 2.4; stroke-dasharray: 6 4; }
-  .is-cubes .qd-hit { cursor: pointer; }
+  .is-cubes .qd-hit { cursor: pointer; touch-action: pan-y; }
   .is-cubes.is-locked .qd-h { fill: var(--ink); }
 
   .qd-nudge { display: flex; align-items: center; justify-content: center; gap: 8px; }

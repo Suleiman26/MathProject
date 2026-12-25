@@ -1,7 +1,8 @@
 // qtypes st-1-1-e "האחוזים זזים": node --test src/topics/statistics/moving-percents.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeDeck, step1, story, ask1, ask2, check2, solved2, TEXT, CARDS, MAX } from './moving-percents.js';
+import { makeDeck, step1, story, ask1, ask2, check2, solved2, askEq, checkEq, standardEq, wayLines, WAY, TEXT, CARDS, MAX } from './moving-percents.js';
+import { pickEquation } from '../../components/eqbox/solve-steps.js';
 import { checkData, inMaths, lint, seeded } from '../../components/data/data-testkit.mjs';
 
 const sum = (l) => l.reduce((s, v) => s + v, 0);
@@ -34,4 +35,23 @@ test('step 2 and the cards', () => {
   }
   console.log('cards', CARDS.length, 'targets', at, 'the old-total slip is possible on', (slip.n / N).toFixed(2), '"100 − t"', (slip.same / N).toFixed(3));
   assert.ok(slip.same === 0); Object.values(TEXT).forEach((x) => lint(x));
+});
+test('the equation (board #211): any right form, true messages, the way in the end; the story says who is in the diagram (#210)', () => {
+  const next = makeDeck(seeded(9)), seen = new Set();
+  for (let k = 0; k < 2500; k++) {
+    const it = next(), { t, a, to } = it, R = sum(it.f) - a, n0 = a + R;
+    assert.match(story(it), /כל ה\S+ שהשתתפו בסקר/); assert.ok(!inMaths(story(it)).length, 'the total is for the student');
+    assert.equal(100 * to, t * (to + R)); const root = (100 * 0 + t * R) / (100 - t); assert.ok(Math.abs(root - to) < 1e-9);
+    const ok = (s) => { const r = checkEq(it, s); assert.ok(r.ok && r.eq, `${s} ${JSON.stringify(r)}`); };
+    [standardEq(it), `x=${t}/100*(x+${R})`, `x = ${t}%·(x+${it.b}+${it.c})`, `x:(x+${R})=${t}:100`, `${t / 100}(X+${R})=x`, `${100 - t}/100*(x+${R})=${R}`, `${100 - t}x=${t}*${R}`].forEach(ok);
+    const no = (s, re, format) => { const r = checkEq(it, s); assert.ok(!r.ok && !!r.format === !!format, `${s} ${JSON.stringify(r)}`); lint(r.msg, { fb: true }); assert.match(r.msg, re, s); seen.add(re.source); };
+    if ((t * n0) / 100 !== to) no(`x=${t}/100*${n0}`, /הקודם/);
+    no(`x=${t}/100*${R}`, /שתי העמודות האחרות/); no(`x=${to}`, /כבר התוצאה/, true); no('5=5', /הנעלם/, true); no('x+3', /סימן =/, true); no('', /כתבו/, true); no('x=x', /לכל/);
+    no(`x=${t}(x+${R})`, /ולא/); if (a !== 0) no(`x=${t}/100*(x+${n0})`, /כבר כלולים/); no(`${a}+x=${t}/100*(${n0}+x)`, /ולא רק כמה/, true); no(`${100 - t}/100*x=${R}`, /ולא הסך הכול/, true);
+    const l = wayLines(it); [askEq(it), ...l].forEach((x) => lint(x));
+    assert.deepEqual(inMaths(l[0]), [R, R]); assert.deepEqual(inMaths(l[1]), [t, t, 100, R]); assert.deepEqual(inMaths(l[2]), [100, 100, t, t * R]);
+    const q = inMaths(l[3]); assert.deepEqual(q, [t, 100 - t, t * R, 100 - t, to]); assert.equal(q[2] / q[3], q[4]);
+    const p = pickEquation(`x = ${t / 100}(x + ${R})`, standardEq(it)); assert.ok(p && !p.own); assert.ok(pickEquation(standardEq(it), standardEq(it)).own);
+  }
+  assert.equal(seen.size, 11); lint(WAY);
 });

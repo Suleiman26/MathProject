@@ -91,6 +91,11 @@ export function msgFor(it, i, v) {
     : `חציון: לא מדויק. מסדרים את ${N(n)} המשכורות מהקטנה לגדולה, והחציון הוא הממוצע של שתי המשכורות האמצעיות.`;
 }
 
+/** "כותבים חישוב" (./mean-calc.js), for the box of the mean */
+export const calc = (it) => ({
+  what: 'הממוצע', sets: [it.people.map((p) => p.pay)], n: it.n, count: 'מחלקים במספר העובדים. כמה עובדים יש?', done: 'הממוצע כבר כתוב למטה. עכשיו מצאו את החציון',
+  sum: (v) => (same(v, it.sum - it.top) ? `שכחתם את המשכורת של ${it.place.boss}` : null),
+});
 export const check = (it, vals) => checkBoxes([it.mean, it.median], vals, (i, v) => msgFor(it, i, v), NAMES_OF_BOXES);
 
 export const story = (it) => `${it.place.at} עובדים ${N(it.n)} אנשים. אלה המשכורות שלהם בחודש אחד, בשקלים:`;

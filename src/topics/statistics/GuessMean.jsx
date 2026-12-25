@@ -8,7 +8,8 @@ import '@/styles/qt-st-2-3-a.css';
 import StepRun from './more-run';
 import { Glued } from './more-ui';
 import Vals from './more-list';
-import { makeDeck, TEXT, ROWS, story, story2, opts1, why1, wrong1, check, solvedLines, lesson } from './guess-mean';
+import { makeDeck, TEXT, ROWS, story, story2, opts1, why1, wrong1, check, solvedLines, calc, lesson } from './guess-mean';
+import MeanCalc from './MeanCalc';
 
 export default function GuessMean() {
   return (
@@ -27,7 +28,7 @@ export default function GuessMean() {
         steps: [
           { kind: 'choice', label: TEXT.label1, opts: opts1, right: it.dir, why: why1(it), wrong: wrong1(it), wide: true },
           {
-            kind: 'num', label: TEXT.label2, rows: ROWS, check: (v) => check(it, v),
+            kind: 'num', label: TEXT.label2, rows: ROWS, check: (v) => check(it, v), tool: (box) => <MeanCalc spec={calc(it)} {...box} />,
             solved: <>{solvedLines(it).map((l, i) => <p className="srn-solved-ln" key={i}><Glued text={l} /></p>)}</>,
           },
         ],

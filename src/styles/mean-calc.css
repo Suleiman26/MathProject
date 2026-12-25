@@ -1,0 +1,8 @@
+/* "כותבים חישוב" (src/topics/statistics/MeanCalc.jsx): the look is pyth-steps.css; a long sum takes two lines, and on phones the box has
+   the whole width. Prefix mcl-. */
+#root .mcl .pys-eq, #root .mcl .pys-eq .nw-m { white-space: normal; text-align: center; }
+#root .mcl .pys-row { max-width: 520px; }
+@media (max-width: 639.98px) {
+  #root .mcl .pys-row { grid-template-columns: minmax(0, 1fr); }
+  #root .mcl .btn.pys-ok { justify-self: center; min-width: 132px; }
+}

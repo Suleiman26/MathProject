@@ -11,7 +11,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-st-2-4-b.css';
 import { M } from '../new/rich';
-import { makeDeck, check, story, meanLine, medianLine, middle, optLabel, whyRight, whyWrong, TEXT, countLine } from './boss-pay';
+import { makeDeck, check, story, meanLine, medianLine, middle, optLabel, whyRight, whyWrong, TEXT, countLine, calc } from './boss-pay';
+import MeanCalc from './MeanCalc';
 import { th } from './num-check';
 import { Glued, NumStep, bringUp, toPanel, fine, now, AGAIN_MS } from './more-ui';
 
@@ -101,7 +102,7 @@ export default function BossPay() {
           ))}
         </ul>
 
-        <NumStep label={TEXT.label1} rows={ROWS} check={(v) => check(it, v)} onEnd={setS1} texts={TEXT}
+        <NumStep label={TEXT.label1} rows={ROWS} check={(v) => check(it, v)} onEnd={setS1} texts={TEXT} tool={(box) => <MeanCalc spec={calc(it)} {...box} />}
           solved={(
             <>
               <p className="sbp-sorted-t">{TEXT.sorted}</p>

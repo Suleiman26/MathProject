@@ -8,6 +8,8 @@
 import { checkMixed, same, th } from './num-check.js';
 import { SURVEYS } from '../new/chapters/data/frequency.js';
 import { reduce } from '../new/core.js';
+import { hasX, evalAst } from '../equation-solver/words.js';
+import { parseEquation } from '../new/work.js';
 
 const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
 const pick = (r, a) => a[Math.floor(r() * a.length)];
@@ -62,7 +64,7 @@ export function makeDeck(r = Math.random) {
   };
 }
 
-export const story = (it) => `${it.ctx.ask}. [[${it.k}]] ${it.who} בחרו ב${it.A}, והם [[${it.p}%]] מכל המשתתפים בסקר. [[${it.m}]] ${it.who} בחרו ב${it.B}.`;
+export const story = (it) => `${it.ctx.ask}. [[${it.k}]] ${it.who} בחרו ב${it.A}, והם [[${it.p}%]] מכל המשתתפים בסקר. [[${it.m}]] ${it.who} בחרו ב${it.B}, ושאר המשתתפים בחרו בתשובות אחרות.`;
 export const question = (it) => `כמה ${it.who} השתתפו בסקר? ומה האחוז של ה${it.who} שבחרו ב${it.B}?`;
 export const rows = (it) => [{ name: 'השתתפו', unit: '' }, { name: it.B, unit: '%' }];
 const names = (it) => ['מספר המשתתפים', `האחוז של ${it.B}`];
@@ -83,6 +85,31 @@ export function msgFor(it, i, v, all = []) {
   const n0 = all[0];
   if (typeof n0 === 'number' && n0 > 0 && !same(n0, N) && same(v, (100 * m) / n0)) return `חישבתם נכון לפי [[${th(n0)}]] משתתפים, אבל מספר המשתתפים לא נכון. תקנו אותו קודם.`;
   return `האחוז של ${B}: [[${m}]] מתוך כל המשתתפים, כפול [[100]]`;
+}
+
+/* "מוסיפים משוואה" (board #211): x = how many took part. Any right form is taken, judged by meaning. */
+export const askEq = (it) => `כתבו משוואה: [[x]] הוא מספר כל המשתתפים, ו-[[${it.p}%]] מהם הם [[${it.k}]] ${it.who}`;
+export const standardEq = (it) => `${it.p}x = ${100 * it.k}`;
+export const eqLine = (it) => `ובעזרת משוואה: [[x]] הוא מספר המשתתפים, [[${fr(it.p, 100)} * x = ${it.k}]], ולכן [[x = ${it.k} * 100 : ${it.p} = ${it.N}]]`;
+const bareX = (n) => n.t === 'x' || (n.t === 'grp' && bareX(n.a));
+/** → { ok, eq } | { ok: false, format?, msg } (format: a yellow note, not a mistake) */
+export function checkEq(it, src) {
+  const s = String(src == null ? '' : src), r = parseEquation(s.replace(/(\d+(?:\.\d+)?)\s*%/g, '($1/100)'));
+  if (!r.ok) return { ok: false, format: true, msg: r.msg };
+  const { L, R } = r, { p, k, m, N, who, B } = it;
+  if (!hasX(L) && !hasX(R)) return { ok: false, format: true, msg: 'במשוואה צריך להופיע הנעלם [[x]]: מספר כל המשתתפים' };
+  const zero = (x) => { const v = evalAst(L, x) - evalAst(R, x); return Number.isFinite(v) && Math.abs(v) <= 1e-7 * Math.max(1, Math.abs(evalAst(L, x))); };
+  if ([1.37, 5.11, 23.7].every(zero)) return { ok: false, msg: 'המשוואה נכונה לכל [[x]], ולכן אי אפשר למצוא ממנה את [[x]]' };
+  if (!zero(N)) {
+    const bare = bareX(L) || bareX(R);
+    if (zero((p * k) / 100) && (bare || p !== 10)) return { ok: false, msg: `כך חישבתם [[${p}%]] מתוך [[${k}]]. אבל [[${k}]] הם כבר ה-[[${p}%]], ו-[[x]] הוא כל המשתתפים` };
+    if (zero(k / p)) return { ok: false, msg: `[[${p}%]] הם [[${fr(p, 100)}]], ולא [[${p}]]` };
+    if (zero((100 * m) / p)) return { ok: false, msg: `[[${m}]] הם ה${who} שבחרו ב${B}. [[${p}%]] הם ה${who} שבחרו ב${it.A}` };
+    if (zero(k + m)) return { ok: false, msg: 'בסקר יש גם משתתפים שבחרו בתשובות אחרות. היעזרו באחוזים' };
+  }
+  if ((bareX(L) && !hasX(R)) || (bareX(R) && !hasX(L))) return { ok: false, format: true, msg: 'זו כבר התוצאה. כתבו קודם את המשוואה שיוצאת מהסיפור' };
+  if (zero(N)) return { ok: true, eq: s.replace(/[Xх]/g, 'x') };
+  return { ok: false, msg: `[[${p}%]] ממספר כל המשתתפים הם [[${k}]] ${who}. כתבו זאת בעזרת [[x]]` };
 }
 
 const noPct = (s) => String(s == null ? '' : s).replace(/%/g, '');
