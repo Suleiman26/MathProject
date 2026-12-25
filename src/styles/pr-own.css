@@ -1,0 +1,71 @@
+/* Exercises that replaced parts of powers-roots/Topic.jsx (fixes board #195, #197, #202): src/topics/powers-roots/own-kit.jsx,
+   Ch1Own.jsx (c1o-), MixedSteps.jsx (msx-). Shared: oxk-. Math inside Hebrew: qt-pr-2-kit.css (root class "pk"). */
+@layer page {
+  html[data-page="powers-roots"] #root .oxk .nw-v { font-style: normal; }
+  html[data-page="powers-roots"] #root .oxk .nw-fr > span:last-child:has(sup) { padding-top: .32em; }
+  html[data-page="powers-roots"] #root .oxk .oxk-in { box-sizing: border-box; width: 84px; min-width: 0; height: 52px; min-height: 0; margin: 0; padding: 0 4px; border-radius: 12px; direction: ltr; text-align: center; font-family: var(--font); font-size: 1.35rem; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+  html[data-page="powers-roots"] #root .oxk .oxk-in.bad { border-color: var(--bad-500); background: var(--bad-50); color: var(--bad-800); animation: oxk-shake 300ms ease; }
+  html[data-page="powers-roots"] #root .oxk .oxk-in.ok { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .oxk-go { display: flex; justify-content: center; margin-top: 14px; }
+  html[data-page="powers-roots"] #root .oxk-go .btn { width: 100%; max-width: 360px; min-height: 48px; margin: 0; }
+  html[data-page="powers-roots"] #root .oxk-fb { margin-top: 12px; font-size: 1rem; font-weight: 600; line-height: 1.75; text-align: start; text-wrap: pretty; }
+  html[data-page="powers-roots"] #root .oxk-next { margin-top: 12px; }
+  html[data-page="powers-roots"] #root .oxk-new { background: #fff; color: var(--ok-700); font-size: 1.06rem; min-height: 48px; }
+  html[data-page="powers-roots"] #root .oxk-solved { text-align: center; color: var(--ok-800); font-weight: 700; font-size: 1.1rem; line-height: 1.8; }
+  html[data-page="powers-roots"] #root .oxk-solved .nw-m { white-space: normal; text-wrap: balance; }
+  @keyframes oxk-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  @keyframes oxk-in { from { opacity: 0; transform: translateY(4px); } }
+
+  /* #195 / #197 */
+  html[data-page="powers-roots"] #root .c1o-q { font-size: clamp(1.6rem, 8vw, 2.1rem); font-weight: 700; }
+  html[data-page="powers-roots"] #root .c1o-tiles { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; direction: ltr; font-size: 1.35rem; font-weight: 700; }
+  html[data-page="powers-roots"] #root .c1o-tile { min-width: 34px; padding: 4px 6px; border-radius: 8px; background: var(--a-100); color: var(--a-700); text-align: center; line-height: 1.3; }
+  html[data-page="powers-roots"] #root .c1o-tiles.is-long { gap: 2px; font-size: 1.2rem; }
+  html[data-page="powers-roots"] #root .c1o-tiles.is-long .c1o-tile { min-width: 28px; padding-inline: 4px; }
+  html[data-page="powers-roots"] #root .c1o-dot { color: var(--a-500); }
+  html[data-page="powers-roots"] #root .c1o-two { display: flex; justify-content: center; gap: 24px; margin-top: 12px; }
+  html[data-page="powers-roots"] #root .c1o-ans { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 1.06rem; font-weight: 700; color: var(--ink); }
+  html[data-page="powers-roots"] #root .oxk .c1o-ans .oxk-in { width: 104px; }
+  html[data-page="powers-roots"] #root .c1o-fig { margin: 14px 0; text-align: center; }
+  html[data-page="powers-roots"] #root .c1o-sq { display: block; max-width: 100%; height: auto; margin: 0 auto 8px; fill: var(--a-600); }
+  html[data-page="powers-roots"] #root .c1o-fig figcaption { font-size: .98rem; font-weight: 600; color: var(--ink-2); }
+  html[data-page="powers-roots"] #root .c1o-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 10px; }
+  html[data-page="powers-roots"] #root .c1o-eq { display: inline-flex; align-items: center; gap: 10px; font-size: 1.4rem; font-weight: 700; }
+  html[data-page="powers-roots"] #root .oxk .c1o-eq .oxk-in { width: 100px; }
+
+  /* #202 */
+  html[data-page="powers-roots"] #root .msx-stage { display: flex; align-items: center; justify-content: center; min-height: 104px; padding: 12px 6px; font-family: var(--font); font-size: clamp(1.5rem, 7.6vw, 2.1rem); }
+  html[data-page="powers-roots"] #root .msx-stage.is-done { background: var(--ok-50); border-color: var(--ok-200); color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .msx-now { display: inline-flex; align-items: center; gap: .3em; animation: oxk-in 260ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .msx-line { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; direction: ltr; }
+  html[data-page="powers-roots"] #root .msx-frac { display: inline-flex; flex-direction: column; align-items: stretch; }
+  html[data-page="powers-roots"] #root .msx-frac > .msx-line:first-child { border-bottom: 2.5px solid currentColor; padding: 0 4px 4px; }
+  html[data-page="powers-roots"] #root .msx-frac > .msx-line:last-child { padding: 6px 4px 0; }
+  html[data-page="powers-roots"] #root .msx-f { display: inline-flex; align-items: center; justify-content: center; padding: .14em 0 .02em; border-radius: 8px; line-height: 1.3; color: inherit; }
+  html[data-page="powers-roots"] #root .msx-dot { margin: 0 .16em; }
+  html[data-page="powers-roots"] #root .msx-f.is-on { background: var(--a-100); box-shadow: 0 0 0 3px var(--a-100); color: var(--a-800); }
+  html[data-page="powers-roots"] #root .msx-f.is-tap { min-width: 48px; min-height: 48px; margin: 2px; padding: .1em .3em 0; font: inherit; font-weight: 700; background: var(--surface); color: var(--a-800); border: 2px dashed var(--a-500); cursor: pointer; }
+  html[data-page="powers-roots"] #root .msx-f.is-tap:active { transform: scale(.97); background: var(--a-100); }
+  html[data-page="powers-roots"] #root .msx-ask { margin: 14px 0 10px; text-align: center; font-size: 1.08rem; font-weight: 700; line-height: 1.6; color: var(--ink); text-wrap: balance; }
+  html[data-page="powers-roots"] #root .msx-laws { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 520px; margin: 0 auto; }
+  html[data-page="powers-roots"] #root .msx-laws.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-page="powers-roots"] #root .msx-law { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 92px; margin: 0; padding: 12px 4px 10px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--a-300); color: var(--ink); box-shadow: var(--sh-1); white-space: normal; }
+  html[data-page="powers-roots"] #root .msx-law > .msx-form { flex: 1; display: flex; align-items: center; justify-content: center; direction: ltr; font-size: 1.25rem; line-height: 1.3; color: var(--a-700); }
+  html[data-page="powers-roots"] #root .msx-law > span:last-child { font-size: .98rem; font-weight: 700; line-height: 1.25; }
+  html[data-page="powers-roots"] #root .msx-law:active { transform: scale(.97); background: var(--a-50); }
+  @media (hover: hover) { html[data-page="powers-roots"] #root :is(.msx-law, .msx-f.is-tap):hover { border-color: var(--a-600); background: var(--a-50); } }
+  html[data-page="powers-roots"] #root .msx-back { min-height: 44px; margin-top: 4px; background: transparent; border: 0; box-shadow: none; color: var(--ink-3); font-size: .95rem; text-decoration: underline; text-underline-offset: 3px; }
+  html[data-page="powers-roots"] #root .msx-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 8px; font-size: clamp(1.35rem, 6.6vw, 1.7rem); font-weight: 700; color: var(--ink); }
+  html[data-page="powers-roots"] #root :is(.msx-part, .msx-new) { display: inline-flex; align-items: center; gap: 8px; }
+  html[data-page="powers-roots"] #root .msx-pow { display: inline-flex; align-items: flex-start; gap: 2px; margin-top: -.35em; }
+  html[data-page="powers-roots"] #root .msx-pow > .nw-m { padding-top: .5em; line-height: 1.2; }
+  html[data-page="powers-roots"] #root .oxk .msx-exp { width: 58px; height: 46px; font-size: 1.15rem; }
+  html[data-page="powers-roots"] #root .oxk .msx-num { width: 72px; }
+  html[data-page="powers-roots"] #root .msx-first { display: flex; justify-content: center; padding: 4px 0 2px; font-size: 1.2rem; font-weight: 700; color: var(--ink-2); }
+  html[data-page="powers-roots"] #root .msx-done { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin-top: 8px; padding: 8px 14px; font-size: 1.15rem; color: var(--ok-800); }
+  html[data-page="powers-roots"] #root .msx-done .step-label { margin: 0; font-size: .95rem; }
+  html[data-page="powers-roots"] #root .msx-done > .nw-m { margin-inline-start: auto; }
+  html[data-page="powers-roots"] #root .msx-sol + .msx-stage { margin-top: 12px; }
+  html[data-page="powers-roots"] #root .msx-other { margin: 8px 0 0; font-size: 1rem; font-weight: 600; line-height: 1.7; }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root :is(.oxk-in, .msx-now) { animation: none !important; } }
+}
