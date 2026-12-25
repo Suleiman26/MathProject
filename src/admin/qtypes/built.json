@@ -5057,7 +5057,7 @@
         "type-number"
       ],
       "level": "medium",
-      "ref": "src/topics/triangles/types/HypHeight.jsx, hyp-height.js; src/components/geo/"
+      "ref": "src/topics/triangles/types/HypHeight.jsx, hyp-height.js; src/components/geo/; src/components/eqbox/OwnEq.jsx, own-eq.js"
     },
     {
       "id": "tri-3-3-g",
@@ -5580,7 +5580,7 @@
         "type-number"
       ],
       "level": "medium",
-      "ref": "src/topics/triangles/types/TwoHalves.jsx, two-halves.js, cev.js"
+      "ref": "src/topics/triangles/types/TwoHalves.jsx, two-halves.js, cev.js; src/components/eqbox/OwnEq.jsx, own-eq.js"
     },
     {
       "id": "tri-2-1-h",
@@ -6179,7 +6179,7 @@
         "choice"
       ],
       "level": "medium",
-      "ref": "src/topics/triangles/types/ThreeInOne.jsx, three-in-one.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+      "ref": "src/topics/triangles/types/ThreeInOne.jsx, three-in-one.js, a6-kit.js, a6-kit.jsx; src/components/geo/AngleFill.jsx, angle-fill.js"
     },
     {
       "id": "tri-3-6-a",
@@ -6192,7 +6192,7 @@
         "type-numbers"
       ],
       "level": "medium",
-      "ref": "src/topics/triangles/types/IsoChain.jsx, iso-chain.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+      "ref": "src/topics/triangles/types/IsoChain.jsx, iso-chain.js, a6-kit.js, a6-kit.jsx; src/components/geo/AngleFill.jsx, angle-fill.js"
     },
     {
       "id": "tri-3-1-c",
@@ -6205,7 +6205,7 @@
         "choice"
       ],
       "level": "easy",
-      "ref": "src/topics/triangles/types/WhoIsHyp.jsx, who-is-hyp.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+      "ref": "src/topics/triangles/types/WhoIsHyp.jsx, who-is-hyp.js, Scenes.jsx, scenes.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
     },
     {
       "id": "tri-3-2-c",
@@ -6218,7 +6218,7 @@
         "type-numbers"
       ],
       "level": "medium",
-      "ref": "src/topics/triangles/types/GardenBags.jsx, garden-bags.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
+      "ref": "src/topics/triangles/types/GardenBags.jsx, garden-bags.js, Scenes.jsx, scenes.js, a6-kit.js, a6-kit.jsx; src/components/geo/"
     },
     {
       "id": "tri-3-8-f",
