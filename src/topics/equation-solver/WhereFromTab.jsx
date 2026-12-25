@@ -7,7 +7,7 @@
    "בדיקה" with every part placed = one check: all right → .step-card.done (one ok); else the right parts lock, the
    wrong pills turn red and a SHORT fb err is counted (mp-runtime skips added nodes with more than 40 elements), with
    the reasons in a card under it. Not all placed → feedback-warn (not a try); the same places again → not a new try.
-   Step 2 "פותרים את המשוואה": type x; right → a short banner (the win) + the solution card beside it.
+   Step 2 "פותרים את המשוואה": type x, or solve step by step first (SolveInSteps, board #193); right → a short banner (the win) + the solution card beside it.
    3 wrong tries in a step → "הצגת התשובה" (end card, not counted).
    Logic: ./whereFrom.js. Styles: src/styles/qt-es-5-2-f.css (classes wf-*). Brief: design/qtypes-build/
    _night-build/brief-es-5-2-f.md. */
@@ -15,6 +15,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { M, Rich } from '../new/rich';
 import { useDragPlace, moveTo } from '../powers-roots/drag-place';
 import { deck as makeDeck, checkPlaces, checkX, win, TAG, ASK, LABELS, TEXT } from './whereFrom';
+import SolveInSteps from '@/components/eqbox/SolveInSteps';
+import { answerBox, stepHead } from '@/components/eqbox/solve-steps';
 import '@/styles/qt-es-5-2-f.css';
 
 const GUARD_MS = 400;
@@ -72,15 +74,14 @@ export default function WhereFromTab() {
         const k = document.querySelector('.kp');
         if (k && kpOpen()) {
           const below = end.getBoundingClientRect().bottom + 12 - k.getBoundingClientRect().top;
-          const inp = st.querySelector('input');
-          const room = (inp ? inp.getBoundingClientRect().top : st.getBoundingClientRect().top) - 70;
+          const room = (answerBox(st) || st).getBoundingClientRect().top - 70;
           const by = Math.min(below, room);
           if (by > 0) window.scrollBy(0, by);
           return;
         }
         const tb = document.querySelector('.mp-topbar');
         const bar = (tb ? tb.getBoundingClientRect().height : 0) + 8;
-        const by = Math.min(end.getBoundingClientRect().bottom - (window.innerHeight - 8), st.getBoundingClientRect().top - bar);
+        const by = Math.min(end.getBoundingClientRect().bottom - (window.innerHeight - 8), stepHead(st).getBoundingClientRect().top - bar);
         if (by > 1) window.scrollBy({ top: by, behavior: still() ? 'auto' : 'smooth' });
       } catch (e) {}
     }, 70);
@@ -127,8 +128,9 @@ export default function WhereFromTab() {
 
   function verify1() {
     const key = at.join('|');
-    if (lastBad.current === key) { lift(1); return; } // the same places as the last wrong check: not a new try
     const r = checkPlaces(ex, at);
+    // the same places as the last wrong check: its message as a yellow note, not a new try
+    if (lastBad.current === key) { say('warn', r.msg, r.lines); lift(1); return; }
     if (r.format) { say('warn', r.msg); setSel(free(at, -1)); lift(1); return; }
     setLock(lock.map((x, k) => x || r.right[k]));
     if (r.ok) {
@@ -147,8 +149,9 @@ export default function WhereFromTab() {
   function verify2() {
     const r = checkX(xv, ex);
     if (r.ok) { setMsg(null); setWon(true); setCount((c) => c + 1); blur(); showEnd(); return; }
-    if (r.format) say('warn', r.msg);
-    else if (lastBad.current !== xv.trim()) { lastBad.current = xv.trim(); setTries((t) => t + 1); say('err', r.msg); }
+    // the same wrong answer again: its message as a yellow note, not a new try (the runtime counts a red one again)
+    if (r.format || lastBad.current === xv.trim()) say('warn', r.msg);
+    else { lastBad.current = xv.trim(); setTries((t) => t + 1); say('err', r.msg); }
     if (fine() || kpOpen()) focusBox();
     lift(2);
   }
@@ -183,17 +186,17 @@ export default function WhereFromTab() {
   const setRef = (s) => (el) => { stepRefs.current[s] = el; };
   const msgOf = (s) => {
     if (!msg || step !== s || over) return null;
-    if (msg.kind === 'warn') return <div key={`w${msg.n}`} className="feedback-warn nw-warn wf-msg">{msg.text}</div>;
+    const cls = msg.kind === 'warn' ? 'feedback-warn nw-warn wf-msg' : 'fb err wf-msg';
     if (msg.lines) {
       /* the counted message stays short; the reasons (math) sit in the card right under it */
       return (
         <React.Fragment key={`e${msg.n}`}>
-          <div className="fb err wf-msg">{msg.text}</div>
+          <div className={cls}>{msg.text}</div>
           <ul className="wf-why">{msg.lines.map((ln, k) => <li key={k}><Rich text={ln} /></li>)}</ul>
         </React.Fragment>
       );
     }
-    return <div key={`e${msg.n}`} className="fb err wf-msg"><Rich text={msg.text} /></div>;
+    return <div key={`e${msg.n}`} className={cls}><Rich text={msg.text} /></div>;
   };
 
   const pill = (j) => {
@@ -274,6 +277,7 @@ export default function WhereFromTab() {
           <div className={`step-card wf-step wf-in${won ? ' wf-won' : ''}`} key={`s2-${ex.n}`} ref={setRef(2)} data-kp-scope="">
             <span className="step-label wf-lbl">{LABELS[2]}</span>
             {equation(false)}
+            <SolveInSteps key={`${ex.n}-sis`} equation={ex.eq} standard={ex.eq} locked={over} onSolved={(v) => { setXv(v); setMsg(null); }} />
             <div className="wf-xrow" dir="ltr">
               <span className="wf-xl"><M s="x =" /></span>
               <input {...BOX} key={`${ex.n}-x`} ref={box} dir="ltr" inputMode="decimal"

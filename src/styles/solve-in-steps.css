@@ -1,0 +1,41 @@
+/* "פותרים בשלבים" (src/components/eqbox/SolveInSteps.jsx): the quiet button beside an "x = ?" box and the frame the
+   shared EqBox opens in. Private prefix sis-. Unlayered like eqbox.css: the site's rules for plain buttons and
+   inputs never reach inside it. */
+.sis { margin: 0 0 14px; }
+.sis-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; margin: 0;
+  border: 1.5px solid var(--a-200, #99f6e4); border-radius: 13px; background: #fff; color: var(--a-700, #0f766e);
+  font: 600 .95rem/1 var(--font, "Rubik", system-ui, sans-serif); cursor: pointer; box-shadow: none;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color .16s ease, border-color .16s ease, transform .12s ease;
+}
+.sis-btn svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sis-btn:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .sis-btn:hover { background: var(--a-50, #f0fdfa); border-color: var(--a-300, #5eead4); } }
+.sis-btn:focus-visible, .sis-go:focus-visible { outline: 3px solid var(--a-300, #5eead4); outline-offset: 2px; }
+.sis.is-open .sis-btn { border-color: transparent; background: transparent; padding-inline: 4px; color: var(--ink-3, #6b6860); font-weight: 500; }
+
+.sis-body { margin-top: 8px; padding: 14px 10px; border-radius: 18px; background: #fff; border: 1.5px solid var(--a-100, #ccfbf1); }
+.sis-body[hidden] { display: none; }
+@media (min-width: 641px) { .sis-body { padding: 18px 20px; } }
+
+.sis-ask, .sis-note, .sis-done, .sis-msg { margin: 0 0 10px; line-height: 1.65; font-size: .95rem; }
+.sis-ask { font-weight: 600; color: var(--ink, #1c1b19); }
+.sis-note { text-align: center; color: var(--ink-3, #6b6860); font-size: .88rem; }
+.sis-done { margin: 8px 0 0; text-align: center; font-weight: 600; color: var(--ok-800, #166534); }
+.sis-in {
+  display: block; width: 100%; box-sizing: border-box; height: 50px; margin: 0; padding: 0 12px; text-align: center; direction: ltr;
+  border: 1.5px solid var(--line-strong, #d6d3cc); border-radius: 13px; background: #fff; color: var(--ink, #1c1b19);
+  font: 600 1.1rem/1 var(--font, "Rubik", system-ui, sans-serif); -webkit-appearance: none; appearance: none;
+}
+.sis-in:focus { outline: none; border-color: var(--a-500, #14b8a6); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-500, #14b8a6) 22%, transparent); }
+.sis-msg { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bad-50, #fef2f2); color: var(--bad-700, #b91c1c); font-weight: 600; }
+.sis-msg.is-warn { background: var(--warn-50, #fffbeb); color: var(--warn-800, #92400e); }
+.sis-msg :is(.nw-m, .nw-v) { color: inherit; }
+.sis-go {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 12px 0 0; padding: 0 20px;
+  border: 0; border-radius: 14px; background: var(--a-600, #0d9488); color: #fff; cursor: pointer;
+  font: 700 1rem/1 var(--font, "Rubik", system-ui, sans-serif); -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.sis-go:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .sis-btn, .sis-go { transition: none; } }

@@ -111,7 +111,9 @@ function checkButtonFor(el, evenDisabled) {
   // a panel with its own check (data-kp-scope + a button[data-kp-ok], board #93): ✓ presses that one, never the exercise's check
   const own = el.closest && el.closest("[data-kp-scope]");
   if (own) {
-    const b = own.querySelector("button[data-kp-ok]");
+    // a panel inside this one with its own ✓ (EqBox above an answer box) keeps it: this box presses its own panel's button
+    const oks = Array.from(own.querySelectorAll("button[data-kp-ok]"));
+    const b = oks.find((x) => x.closest("[data-kp-scope]") === own) || oks[0];
     return b && (evenDisabled || !b.disabled) && b.offsetParent ? b : null;
   }
   // the nearest "check / confirm" button around this box

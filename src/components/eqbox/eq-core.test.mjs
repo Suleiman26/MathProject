@@ -66,6 +66,8 @@ test('parser: more forms', () => {
   assert.equal(T(P('2(x+1) = 3x')), '2(x + 1) = 3x');
   assert.equal(T(P('-(x-2)/4 = 1')), '−(x − 2)/4 = 1');
   assert.equal(T(P('(x+1) = 3')), 'x + 1 = 3');
+  assert.equal(T(P('51-x = (4(21-x))')), '51 − x = 4(21 − x)');   // needless brackets around one product
+  assert.equal(T(P('-(4(21-x)) = x')), '−4(21 − x) = x');
   assert.equal(T(P('x(x+1) = 6')), 'x(x + 1) = 6');          // round 2: products stay as written
   assert.equal(T(P('2/3x = 4')), '2x/3 = 4');
   assert.equal(T(P('3·x − 4 × 2 = x')), '3x − 8 = x');

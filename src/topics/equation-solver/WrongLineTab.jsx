@@ -1,18 +1,21 @@
 'use client';
 /* "מצאו את הטעות בפתרון" (qtypes es-4-2-c): a chip of tab "תרגול נוסף" in chapter "4. פתרון משוואות"
    (ChapterHost.jsx's ChapterMore; link ?ch=4. פתרון משוואות&sub=תרגול נוסף&type=mistake).
-   A student's solution on a sheet, line by line, the operation written above each line. Three notebook steps,
-   each appears when the one above is done:
+   A student's solution on a sheet, line by line, the operation written above each line. Two notebook steps:
    1 "מוצאים את השורה השגויה": tap the line whose arithmetic is wrong (a right line tapped = one bad; it is then
-     marked as checked and cannot be tapped again), 2 "פותרים נכון": x, 3 "בודקים בהצבה": what both sides equal.
-   A step that passes turns .step-card.done (one ok); a wrong try shows fb err (one bad), a format problem
-   feedback-warn (not a try); step 3 right draws the banner. 3 wrong tries in step 2 or 3 → "הצגת הפתרון".
-   Steps 2 and 3 are keypad scopes (data-kp-scope).
+     marked as checked and cannot be tapped again), 2 "פותרים נכון": x, typed at once or after solving step by step
+     (SolveInSteps); right → the banner. The substitution step is gone and the mistake is in the first, a middle or
+     the last step (board #188).
+   A step that passes turns .step-card.done (one ok); a wrong try shows fb err (one bad; the same wrong x again is not
+   a new try), a format problem feedback-warn (not a try). 3 wrong tries in step 2 → "הצגת הפתרון".
+   Step 2 is a keypad scope (data-kp-scope).
    Logic: ./wrongLine.js. Styles: src/styles/qt-es-4-2-c.css (classes wln-*). Brief: design/qtypes-build/
    _night-build/brief-es-4-2-c.md. */
 import React, { useEffect, useRef, useState } from 'react';
 import { M, Rich } from '../new/rich';
-import { deck as makeDeck, checkLine, checkX, checkV, TAG, ASK, ASKS, LABELS } from './wrongLine';
+import { deck as makeDeck, checkLine, checkX, TAG, ASK, ASK1, LABELS } from './wrongLine';
+import SolveInSteps from '@/components/eqbox/SolveInSteps';
+import { answerBox, stepHead } from '@/components/eqbox/solve-steps';
 import '@/styles/qt-es-4-2-c.css';
 
 const GUARD_MS = 350;
@@ -29,14 +32,16 @@ function Steps({ steps }) {
   );
 }
 
+/* one deck while the page is open: leaving the tab and coming back goes on with it, so the place of the mistake
+   stays even and never repeats three times */
+let deck = null;
+const draw = () => { if (!deck) deck = makeDeck(); return deck(); };
+
 export default function WrongLineTab() {
-  const deck = useRef(null);
-  if (!deck.current) deck.current = makeDeck();
-  const [ex, setEx] = useState(() => deck.current());
+  const [ex, setEx] = useState(draw);
   const [step, setStep] = useState(1);
   const [checked, setChecked] = useState([]);   // right lines the student tapped
   const [xv, setXv] = useState('');
-  const [vv, setVv] = useState('');
   const [msg, setMsg] = useState(null);         // { kind: 'err' | 'warn', text, n }
   const [tries, setTries] = useState(0);
   const [won, setWon] = useState(false);
@@ -45,8 +50,9 @@ export default function WrongLineTab() {
   const seq = useRef(0);
   const cardRef = useRef(null);
   const stepRefs = useRef({});
-  const boxes = useRef({});
+  const box = useRef(null);
   const lastAct = useRef(0);
+  const lastBad = useRef('');
   const over = won || shown;
 
   useEffect(() => {
@@ -60,10 +66,10 @@ export default function WrongLineTab() {
   }, []);
 
   const say = (kind, text) => setMsg({ kind, text, n: ++seq.current });
-  const focus = (key, select) => {
+  const focus = (select) => {
     setTimeout(() => {
       try {
-        const el = boxes.current[key];
+        const el = box.current;
         if (!el || el.readOnly) return;
         el.focus({ preventScroll: true });
         if (select) el.select();
@@ -81,15 +87,14 @@ export default function WrongLineTab() {
         const k = document.querySelector('.kp');
         if (k && kpOpen()) {
           const below = end.getBoundingClientRect().bottom + 12 - k.getBoundingClientRect().top;
-          const box = st.querySelector('input');
-          const room = (box ? box.getBoundingClientRect().top : st.getBoundingClientRect().top) - 70;
+          const room = (answerBox(st) || st).getBoundingClientRect().top - 70;
           const by = Math.min(below, room);
           if (by > 0) window.scrollBy(0, by);
           return;
         }
         const tb = document.querySelector('.mp-topbar');
         const bar = (tb ? tb.getBoundingClientRect().height : 0) + 8;
-        const by = Math.min(end.getBoundingClientRect().bottom - (window.innerHeight - 8), st.getBoundingClientRect().top - bar);
+        const by = Math.min(end.getBoundingClientRect().bottom - (window.innerHeight - 8), stepHead(st).getBoundingClientRect().top - bar);
         if (by > 1) window.scrollBy(0, by);
       } catch (e) {}
     }, 70);
@@ -106,44 +111,30 @@ export default function WrongLineTab() {
   }
   const blur = () => { try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {} };
 
-  function next(s) {
-    setStep(s); setMsg(null); setTries(0);
-    if (fine() || kpOpen()) focus(s === 2 ? 'x' : 'v');
-    lift(s);
-  }
-  function wrong(text) { setTries((n) => n + 1); say('err', text); }
-
   function tapLine(i) {
     if (over || step !== 1 || checked.includes(i)) return;
     lastAct.current = performance.now();
     const r = checkLine(i, ex);
-    if (r.ok) { next(2); return; }
+    if (r.ok) {
+      setStep(2); setMsg(null); setTries(0);
+      if (fine() || kpOpen()) focus();
+      lift(2);
+      return;
+    }
     setChecked((c) => [...c, i]);
     say('err', r.msg);
     lift(1);
   }
-  function verify(s) {
-    if (over || s !== step) return;
+  function verify() {
+    if (over || step !== 2) return;
     lastAct.current = performance.now();
-    if (s === 2) {
-      const r = checkX(xv, ex);
-      if (r.ok) { next(3); return; }
-      if (r.format) say('warn', r.msg); else wrong(r.msg);
-      if (fine() || kpOpen()) focus('x', !r.format);
-      lift(2);
-      return;
-    }
-    const r = checkV(vv, ex);
+    const r = checkX(xv, ex);
     if (r.ok) { setMsg(null); setWon(true); setCount((n) => n + 1); blur(); showEnd(); return; }
-    if (r.format) say('warn', r.msg); else wrong(r.msg);
-    if (fine() || kpOpen()) focus('v', !r.format);
-    lift(3);
-  }
-  function onEnter(e, s) {
-    if (e.key !== 'Enter') return;
-    e.preventDefault();
-    if (e.repeat) return;
-    verify(s);
+    // the same wrong x again: its message as a yellow note, not a new try (the runtime counts a red one again)
+    if (r.format || lastBad.current === xv.trim()) say('warn', r.msg);
+    else { lastBad.current = xv.trim(); setTries((n) => n + 1); say('err', r.msg); }
+    if (fine() || kpOpen()) focus(!r.format);
+    lift(2);
   }
   function reveal() {
     lastAct.current = performance.now();
@@ -151,7 +142,7 @@ export default function WrongLineTab() {
   }
   function fresh() {
     lastAct.current = performance.now();
-    setEx(deck.current()); setStep(1); setChecked([]); setXv(''); setVv('');
+    setEx(draw()); setStep(1); setChecked([]); setXv(''); lastBad.current = '';
     setMsg(null); setTries(0); setWon(false); setShown(false);
     setTimeout(() => {
       try {
@@ -167,12 +158,6 @@ export default function WrongLineTab() {
   const msgOf = (s) => (msg && step === s && !over
     ? <div key={msg.n} className={msg.kind === 'err' ? 'fb err wln-msg' : 'feedback-warn nw-warn wln-msg'}><Rich text={msg.text} /></div>
     : null);
-  const actOf = (s) => (step === s && !over ? (
-    <div className="action-row wln-act">
-      <button type="button" className="btn bp wln-go" data-kp-ok="" onClick={() => verify(s)}>בדיקה</button>
-      {tries >= 3 && <button type="button" className="btn nw-show wln-show" onClick={reveal}>הצגת הפתרון</button>}
-    </div>
-  ) : null);
   const setRef = (s) => (el) => { stepRefs.current[s] = el; };
   const found = step > 1 || over;
 
@@ -188,7 +173,7 @@ export default function WrongLineTab() {
         {/* step 1: the student's sheet */}
         <div className={`step-card wln-step${step > 1 ? ' done' : ''}`} key={`s1-${ex.n}`} ref={setRef(1)}>
           <span className="step-label wln-lbl">{LABELS[1]}</span>
-          {!found && <p className="wln-ask">{ASKS[1]}</p>}
+          {!found && <p className="wln-ask">{ASK1}</p>}
           <div className="wln-sheet" role="group" aria-label="הפתרון של התלמיד">
             <div className="wln-row wln-eq"><span className="wln-s"><M s={ex.lines[0].s} /></span></div>
             {ex.lines.slice(1).map((l, j) => {
@@ -204,7 +189,7 @@ export default function WrongLineTab() {
                     <Rich text={l.op} />
                   </span>
                   <span className="wln-s"><M s={l.s} /></span>
-                  {ok && <span className="wln-tag wln-tag-ok">נכונה</span>}
+                  {ok && <span className="wln-tag wln-tag-ok">חשבון נכון</span>}
                   {bad && <span className="wln-tag wln-tag-bad">כאן הטעות</span>}
                 </button>
               );
@@ -215,37 +200,25 @@ export default function WrongLineTab() {
 
         {/* step 2: x */}
         {step >= 2 && (
-          <div className={`step-card wln-step wln-in${step > 2 ? ' done' : ''}`} key={`s2-${ex.n}`} ref={setRef(2)} data-kp-scope="">
+          <div className={`step-card wln-step wln-in${won ? ' wln-won' : ''}`} key={`s2-${ex.n}`} ref={setRef(2)} data-kp-scope="">
             <span className="step-label wln-lbl">{LABELS[2]}</span>
-            <p className="wln-ask">{ASKS[2]}</p>
+            <p className="wln-ask"><Rich text={ex.ask2} /></p>
+            <SolveInSteps key={`${ex.n}-sis`} equation={ex.eq} standard={ex.eq} locked={over} onSolved={(v) => { setXv(v); setMsg(null); }} />
             <div className="wln-xrow" dir="ltr">
               <span className="wln-xl"><M s="x =" /></span>
-              <input {...BOX} key={`${ex.n}-x`} ref={(el) => { boxes.current.x = el; }} dir="ltr" inputMode="decimal"
-                className={`nw-wk-in wln-x${step > 2 ? ' wln-good' : ''}`} value={xv} readOnly={over || step !== 2} maxLength={8}
+              <input {...BOX} key={`${ex.n}-x`} ref={box} dir="ltr" inputMode="decimal"
+                className={`nw-wk-in wln-x${won ? ' wln-good' : ''}`} value={xv} readOnly={over} maxLength={8}
                 aria-label="x" data-kp-mode="num"
                 onChange={(e) => { setXv(e.target.value); if (msg && msg.kind === 'warn') setMsg(null); }}
-                onKeyDown={(e) => onEnter(e, 2)} />
+                onKeyDown={(e) => { if (e.key !== 'Enter') return; e.preventDefault(); if (!e.repeat) verify(); }} />
             </div>
             {msgOf(2)}
-            {actOf(2)}
-          </div>
-        )}
-
-        {/* step 3: substitution */}
-        {step >= 3 && (
-          <div className={`step-card wln-step wln-in${won ? ' wln-won' : ''}`} key={`s3-${ex.n}`} ref={setRef(3)} data-kp-scope="">
-            <span className="step-label wln-lbl">{LABELS[3]}</span>
-            <p className="wln-ask"><Rich text={ex.ask3} /></p>
-            <div className="wln-xrow wln-vrow" dir="rtl">
-              <span className="wln-vl">בכל אגף יוצא</span>
-              <input {...BOX} key={`${ex.n}-v`} ref={(el) => { boxes.current.v = el; }} dir="ltr" inputMode="decimal"
-                className={`nw-wk-in wln-x${won ? ' wln-good' : ''}`} value={vv} readOnly={over || step !== 3} maxLength={8}
-                aria-label="כמה יוצא בכל אגף" data-kp-mode="num"
-                onChange={(e) => { setVv(e.target.value); if (msg && msg.kind === 'warn') setMsg(null); }}
-                onKeyDown={(e) => onEnter(e, 3)} />
-            </div>
-            {msgOf(3)}
-            {actOf(3)}
+            {!over && (
+              <div className="action-row wln-act">
+                <button type="button" className="btn bp wln-go" data-kp-ok="" onClick={verify}>בדיקה</button>
+                {tries >= 3 && <button type="button" className="btn nw-show wln-show" onClick={reveal}>הצגת הפתרון</button>}
+              </div>
+            )}
           </div>
         )}
 
@@ -261,7 +234,6 @@ export default function WrongLineTab() {
         <div className="banner nw-banner wln-win">
           <Rich text={ex.win} />
           <p className="wln-fix"><Rich text={ex.fix} /></p>
-          <p className="wln-fix"><Rich text={ex.check} /></p>
           <Steps steps={ex.steps} />
           <button type="button" className="btn bp wln-new" onClick={fresh}>תרגיל חדש</button>
         </div>
