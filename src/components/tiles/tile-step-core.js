@@ -1,4 +1,4 @@
-/* TileStep, the pure part (qtypes TL1: pr-3-1-d, pr-4-3-f, st-2-4-f, pr-3-7-f). The screen is ./TileStep.jsx.
+/* TileStep, the pure part (qtypes TL1: pr-3-1-d, pr-4-3-f, st-2-4-f). The screen is ./TileStep.jsx.
    A card (`it`): { key, tokens, tiles: [{ v, math, say, w }], slots, need, … } and one `rules` object per type:
      right(ts, it)   → is this filling true? (exact whole numbers; ts = the tile OBJECTS in slot order)
      same(ids)       → the key of a way: tile numbers with the order removed where it does not matter

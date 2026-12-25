@@ -1,5 +1,5 @@
 /* "שורש על הציר" (qtypes pr-4-1-d): src/topics/powers-roots/RootLine.jsx (+ the kit qt-pr-2-kit.css).
-   Prefix prl-. PowLine's look (qt-pr-2-6-d.css): the main axis 2…10 and, under a funnel, the chosen piece magnified
+   Prefix prl-. The main axis 2…10 and, under a funnel, the chosen piece magnified
    in tenths. Labels under the lines, roots placed above on stems: nothing written on a line. The magnified line is
    one wide drag/tap strip; − / + beside the chosen value. Powers-roots page only. */
 @layer page {

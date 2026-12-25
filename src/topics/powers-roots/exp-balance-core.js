@@ -1,4 +1,4 @@
-/* The exponent balance (qtypes pr-3-4-e, pr-3-6-d): shared pure logic, no React. View: ./ExpBalance.jsx.
+/* The exponent balance (qtypes pr-3-6-d): pure logic, no React. View: ./ExpBalance.jsx.
    A pan's weight = the sum of its exponents. The beam tilts by the difference (left − right).
    Math strings are for M (src/topics/new/rich.jsx): "^{…}" a raised exponent, "−" a real minus sign.
    Test: node --test src/topics/powers-roots/exp-balance-core.test.mjs */

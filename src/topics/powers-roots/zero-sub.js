@@ -42,11 +42,11 @@ export function solved2(it, v) {
   if (it.e === 1) return `${v} = ${it.c}`;
   return `${result(it, v)} = ${it.c}^${it.e} = ${it.val}`;
 }
-export const ask2 = (it, v) => `מה הערך כאשר [[${sp(`${v} = ${it.c}`)}]]?`;
+export const ask2 = (it, v) => `כמה יוצא כאשר [[${sp(`${v} = ${it.c}`)}]]?`;
 export const lesson = () => 'כל מספר (שאינו 0) בחזקת 0 שווה 1, ולכן הוא נעלם מהכפל. מפשטים קודם, ואז ההצבה קלה.';
 
 export const NOTE1 = 'כתבו בתיבה מספר שלם: המעריך.';
-export const NOTE2 = 'כתבו בתיבה מספר שלם: הערך.';
+export const NOTE2 = 'כתבו בתיבה מספר שלם: התוצאה.';
 
 /** step 1: the exponent of the simplified expression */
 export function check1(it, v, vals) {
@@ -70,7 +70,7 @@ export function check2(it, v, vals) {
   if (x === it.val) return { ok: true };
   const { c, e } = it;
   if (e === 0) return { msg: `[[${sp(`${c}^0`)}]] הוא [[1]]: כל מספר (שאינו 0) בחזקת 0 שווה 1.` };
-  if (e === 1) return { msg: `[[${sp(`${v}^1 = ${v}`)}]], ולכן הערך הוא הערך של [[${v}]]` };
+  if (e === 1) return { msg: `[[${sp(`${v}^1 = ${v}`)}]], ולכן התוצאה היא המספר שהצבתם במקום [[${v}]]` };
   if (x === c * e) return { msg: `[[${sp(`${c}^${e}`)}]] הוא [[${sp(Array(e).fill(c).join(' · '))}]], לא [[${sp(`${c} · ${e}`)}]]` };
   if (x === e ** c) return { msg: `הבסיס הוא [[${c}]] והמעריך [[${e}]]: [[${sp(`${c}^${e}`)}]], לא [[${sp(`${e}^${c}`)}]]` };
   if (x === c + e) return { msg: `חזקה היא כפל חוזר, לא חיבור: [[${sp(`${c}^${e}`)}]] הוא [[${e}]] פעמים [[${c}]] בכפל.` };
@@ -106,7 +106,7 @@ export function makeDeck(r = Math.random) {
         { label: TEXT.label1, row: [{ t: 'pow', base: v, aria: 'המעריך' }], check: (vals) => check1(it, v, vals), solved: solved1(it, v) },
         {
           label: TEXT.label2, ask: ask2(it, v),
-          row: [{ t: 'm', s: `${result(it, v)} =` }, { t: 'in', aria: 'הערך', ph: 'ערך', wide: true }],
+          row: [{ t: 'm', s: `${result(it, v)} =` }, { t: 'in', aria: 'התוצאה', ph: 'תוצאה', wide: true }],
           check: (vals) => check2(it, v, vals), solved: solved2(it, v),
         },
       ],

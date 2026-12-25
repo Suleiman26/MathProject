@@ -37,6 +37,17 @@
   html[data-page="powers-roots"] #root .prs-sq { text-align: center; font-size: 1rem; color: var(--ink-2); }
   html[data-page="powers-roots"] #root .prs-step.done .prs-place .prs-chip { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); box-shadow: none; }
 
+  /* phones: the cards in the row were wider than their places ("2√19" stood over its frame): the row takes the step's
+     side padding, and the math shrinks to its place */
+  @media (max-width: 480px) {
+    html[data-page="powers-roots"] #root .prs-board { margin-inline: -12px; padding-inline: 4px; }
+    html[data-page="powers-roots"] #root .prs-row { gap: 2px; }
+    html[data-page="powers-roots"] #root .prs-lt { width: 12px; font-size: 1.1rem; }
+    html[data-page="powers-roots"] #root .prs-lt.is-bad { font-size: .85rem; }
+    html[data-page="powers-roots"] #root .prs-place .prs-chip { padding-inline: 0; font-size: clamp(.78rem, 4.1vw, 1.1rem); }
+  }
+  @media (max-width: 350px) { html[data-page="powers-roots"] #root .prs-board { margin-inline: -7px; padding-inline: 1px; } }
+
   /* small → big */
   html[data-page="powers-roots"] #root .prs-ends { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 0 4px; font-size: .85rem; font-weight: 700; color: var(--ink-3); }
   html[data-page="powers-roots"] #root .prs-arrow { position: relative; flex: 1; height: 2px; background: var(--line-strong); border-radius: 2px; }

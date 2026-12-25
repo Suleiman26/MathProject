@@ -1,20 +1,21 @@
 /* "איפה השתבש?" (qtypes pr-3-7-b): src/topics/powers-roots/WhereWrong.jsx on the shared engine PowSteps (pps-*).
-   Prefix pww-. Display only, powers-roots page only. The written solution: four numbered lines read left to right,
-   lines 2–4 start with "="; after step 1 the wrong line is marked like a teacher's red pen. */
+   Prefix pww-. Display only, powers-roots page only. The written solution: three lines read left to right, each starts
+   with "=" and is itself the button; after step 1 they stay, the wrong line marked like a teacher's red pen. */
 @layer page {
-  html[data-page="powers-roots"] #root .pps--pr-3-7-b .pps-q { padding: 10px 8px; text-align: start; }
-  html[data-page="powers-roots"] #root .pww-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-  html[data-page="powers-roots"] #root .pww-line { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 8px; border-radius: 12px; transition: background-color 220ms var(--ease-out, ease-out); }
-  html[data-page="powers-roots"] #root .pww-line.is-first { border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; padding-bottom: 10px; margin-bottom: 4px; }
-  html[data-page="powers-roots"] #root .pww-no { flex: none; width: 26px; height: 26px; border-radius: 999px; display: grid; place-items: center; font-size: .8rem; font-weight: 700; line-height: 1; color: var(--ink-3); background: var(--surface-3); }
-  html[data-page="powers-roots"] #root .pww-m { flex: 1 1 auto; min-width: 0; text-align: left; direction: ltr; font-size: clamp(1rem, 4.9vw, 1.4rem); line-height: 1.25; color: var(--ink); }
-  html[data-page="powers-roots"] #root .pww-m .nw-fr { font-size: .9em; }
-  html[data-page="powers-roots"] #root .pww-eq { display: inline-block; margin-inline-end: .35em; color: var(--ink-3); font-weight: 600; }
-  html[data-page="powers-roots"] #root .pww-line.is-bad { background: var(--bad-50); animation: pww-in 320ms var(--ease-out, ease-out) both; }
-  html[data-page="powers-roots"] #root .pww-line.is-bad .pww-no { color: var(--surface); background: var(--bad-600); }
-  html[data-page="powers-roots"] #root .pww-line.is-bad .pww-m { color: var(--bad-800); }
+  html[data-page="powers-roots"] #root .pps--pr-3-7-b .pps-q { text-align: left; direction: ltr; padding: 14px 16px; font-size: clamp(1.15rem, 5.6vw, 1.6rem); }
+  html[data-page="powers-roots"] #root .pww-lines { display: grid; gap: 8px; margin-top: 10px; }
+  html[data-page="powers-roots"] #root .pps .pww-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; box-sizing: border-box; width: 100%; min-width: 0; min-height: 56px; margin: 0; padding: 8px 14px; border-radius: 14px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--ink); text-align: left; direction: ltr; font-size: clamp(1.05rem, 5.1vw, 1.45rem); font-weight: 700; line-height: 1.25; }
+  html[data-page="powers-roots"] #root .pps div.pww-line { border-color: var(--line); }
+  html[data-page="powers-roots"] #root .pww-m { flex: none; display: inline-flex; align-items: center; }
+  html[data-page="powers-roots"] #root .pww-m .nw-fr { font-size: .92em; }
+  html[data-page="powers-roots"] #root .pww-eq { margin-inline-end: .4em; color: var(--ink-3); font-weight: 600; }
+  html[data-page="powers-roots"] #root .pww-tag { flex: none; margin-inline-end: auto; padding: 3px 9px; border-radius: 999px; font-size: .82rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+  html[data-page="powers-roots"] #root .pps .pww-line.is-fine { opacity: 1; cursor: default; background: var(--ok-50); border-color: var(--ok-200, #bbf7d0); }
+  html[data-page="powers-roots"] #root .pww-line.is-fine .pww-tag { color: var(--ok-800); background: var(--surface); }
+  html[data-page="powers-roots"] #root .pps .pww-line.is-bad { background: var(--bad-50); border-color: var(--bad-500); color: var(--bad-800); animation: pww-in 320ms var(--ease-out, ease-out) both; }
+  html[data-page="powers-roots"] #root .pww-line.is-bad .pww-tag { color: #fff; background: var(--bad-600); }
   html[data-page="powers-roots"] #root .pww-line.is-bad .pww-m > .nw-m { text-decoration: underline wavy var(--bad-500) 1.5px; text-underline-offset: 6px; }
-  html[data-page="powers-roots"] #root .pww-lines :is(.nw-m, .nw-v) { color: inherit !important; }
+  html[data-page="powers-roots"] #root .pps--pr-3-7-b .pps-solved .pps-line-t { margin-top: 12px; }
   @keyframes pww-in { from { background-color: transparent; } }
-  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .pww-line.is-bad { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { html[data-page="powers-roots"] #root .pps .pww-line.is-bad { animation: none; } }
 }

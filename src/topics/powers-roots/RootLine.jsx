@@ -1,7 +1,7 @@
 'use client';
 /* "שורש על הציר" (qtypes pr-4-1-d): a chip of tab "תרגול נוסף" in chapter "4. שורשים", group "א. שורשים מדויקים"
    (src/components/MoreTab.jsx via ./more.jsx Ch4More; link ?ch=4. שורשים&sub=תרגול נוסף&type=pr-4-1-d).
-   PowLine's look (pr-2-6-d): the main axis 2…10 (labels under the line, placed roots above it on stems), a funnel
+   The main axis 2…10 (labels under the line, placed roots above it on stems), a funnel
    from the chosen piece [a, a+1] to the magnified line in tenths. ONE step-card "מקמו את השורש על הציר" (its
    .step-label names every stats row); two roots per card, one at a time. Tap a piece of the main axis → it opens in
    the magnifier (not a check). In the magnifier drag the point or tap the line (snaps to a tenth), − / + move it by

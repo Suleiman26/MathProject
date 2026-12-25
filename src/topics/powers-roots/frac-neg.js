@@ -84,8 +84,8 @@ export function check(it, vals) {
 export const TEXT = {
   ...BASE_TEXT,
   title: 'שבר בחזקה שלילית',
-  intro: 'שבר בחזקה שלילית: הופכים את השבר ומעלים בחזקה. כתבו את הערך.',
-  label: 'חשבו את הערך',
+  intro: 'שבר בחזקה שלילית: הופכים את השבר ומעלים בחזקה. כתבו את התוצאה.',
+  label: 'חשבו את התוצאה',
 };
 export { countLine };
 

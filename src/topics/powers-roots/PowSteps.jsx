@@ -18,10 +18,15 @@
    step before closed. step.solvedText (Hebrew with [[math]]) replaces the solved line of a choice step.
    Batch pr3-d (pr-3-2-b, pr-3-4-b, pr-3-4-c, pr-3-5-g, pr-3-6-a, pr-3-6-g) added the optional prop Fig: a component
    ({ card, text }) drawn inside the question box instead of card.q (pr-3-4-b: the rectangle).
-   Batch pr-m2 (pr-3-1-c, pr-3-7-b): Fig also gets `at`, the open step's index (steps before it are closed). */
+   Batch pr-m2 (pr-3-1-c): Fig also gets `at`, the open step's index (steps before it are closed).
+   Board 2026-12-25: the same wrong answer again = the yellow note SAME + its hint, not counted; check may return
+   `bad` (indexes of the wrong boxes); card.alt = a second way through the card (pr-2-5-g: the result at once), kept for
+   the next cards; the optional prop Picks ({ card, step, no, onPick, how }) draws a choice step itself, open and closed
+   (pr-3-7-b: the student taps the line; its buttons carry pps-pick). */
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-pr-3-typed.css';
 import { M } from '../new/rich';
+import { SAME } from './pow-typed';
 
 const BOX = { type: 'text', dir: 'ltr', autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellCheck: false, maxLength: 4 };
 const AGAIN_MS = 400;
@@ -66,14 +71,15 @@ function Chain({ s }) {
   );
 }
 
-export default function PowSteps({ mod, id, Fig }) {
+export default function PowSteps({ mod, id, Fig, Picks }) {
   const { makeDeck, TEXT, countLine } = mod;
   const deck = useRef(null);
   if (!deck.current) deck.current = makeDeck();
   const [card, setCard] = useState(() => deck.current());
   const [ends, setEnds] = useState([]);           // closed steps, in order: 'done' | 'shown'
   const [vals, setVals] = useState([]);
-  const [bad, setBad] = useState(false);
+  const [bad, setBad] = useState(false);          // true = every box, or the indexes of the wrong ones
+  const [alt, setAlt] = useState(false);          // card.alt chosen (stays for the next cards)
   const [msg, setMsg] = useState(null);           // { kind: 'err' | 'warn', text, seq }
   const [tries, setTries] = useState(0);
   const [no, setNo] = useState([]);               // a choice step: the keys picked wrong
@@ -95,7 +101,7 @@ export default function PowSteps({ mod, id, Fig }) {
   const next = useRef(null);
   live.current = vals;
 
-  const steps = card.steps;
+  const steps = alt && card.alt ? card.alt.steps : card.steps;
   const at = ends.length;                          // the open step (= steps.length when the card is over)
   const over = at === steps.length;
   const perfect = over && ends.every((e) => e === 'done');
@@ -155,15 +161,18 @@ export default function PowSteps({ mod, id, Fig }) {
   function verify() {
     if (over) return;
     const g = again.current;
-    if (g && now() - g.at < AGAIN_MS && g.v === vals.join('|')) return;
+    if (g && g.v === vals.join('|')) {
+      if (now() - g.at >= AGAIN_MS) say('warn', `${SAME} ${g.msg}`);
+      return;
+    }
     const r = steps[at].check(vals);
     if (r.empty) { if (msg) setMsg(null); return; }
     if (r.note) { say('warn', r.note); return; }
     if (r.ok) { close('done'); return; }
-    again.current = { at: now(), v: vals.join('|') };
+    again.current = { at: now(), v: vals.join('|'), msg: r.msg };
     if (tries + 1 === 3) showAt.current = now();
     setTries((n) => n + 1);
-    setBad(true);
+    setBad(r.bad || true);
     say('err', r.msg);
   }
   function pick(key) {
@@ -200,13 +209,19 @@ export default function PowSteps({ mod, id, Fig }) {
       } catch (e) {}
     }, 80);
   }
+  function swap() {
+    if (at || !card.alt) return;
+    setAlt((x) => !x);
+    setVals([]); setBad(false); setMsg(null); setTries(0); setNo([]);
+    again.current = null; showAt.current = -1e9;
+  }
   const onKey = (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) verify(); } };
 
   function Row({ row, from = 0 }) {
     let k = from - 1;
     const box = (i, p, aria, extra = '') => (
       <input {...BOX} maxLength={p.max || BOX.maxLength} value={vals[i] || ''}
-        className={`pps-in${p.coef ? ' pps-coef' : ''}${p.wide ? ' pps-wide' : ''}${p.cls ? ` ${p.cls}` : ''}${extra}${bad ? ' bad' : ''}`}
+        className={`pps-in${p.coef ? ' pps-coef' : ''}${p.wide ? ' pps-wide' : ''}${p.cls ? ` ${p.cls}` : ''}${extra}${bad === true || (bad && bad.includes(i)) ? ' bad' : bad ? ' ok' : ''}`}
         placeholder={p.ph || undefined} onChange={(e) => edit(i, e.target.value)} onKeyDown={onKey} aria-label={aria} data-kp-mode="num" />
     );
     return (
@@ -259,20 +274,20 @@ export default function PowSteps({ mod, id, Fig }) {
             const open = i === at;
             const how = ends[i];
             return (
-              <div key={`${card.key}|${i}`} ref={open ? stepRef : undefined}
+              <div key={`${card.key}|${alt ? "a" : ""}${i}`} ref={open ? stepRef : undefined}
                 className={`step-card pps-step${how === 'done' ? ' done' : ''}${how === 'shown' ? ' pps-was-shown' : ''}`}>
                 <div className="step-label pps-label">{s.label}</div>
                 {s.ask && <p className="pps-ask"><Glued text={s.ask} /></p>}
                 {open && s.choices ? (
                   <div className="pps-open pps-choose">
-                    <div className="pps-picks" ref={rows}>
+                    {Picks ? <div ref={rows}><Picks card={card} step={s} no={no} onPick={pick} /></div> : <div className="pps-picks" ref={rows}>
                       {s.choices.map((c) => (
                         <button type="button" key={c.key} disabled={no.includes(c.key)} onClick={() => pick(c.key)}
                           className={`btn pps-pick${no.includes(c.key) ? ' pps-pick-no' : ''}${c.text ? ' pps-pick-t' : ''}`}>
                           {c.text ? c.text : <M s={nb(c.s)} />}
                         </button>
                       ))}
-                    </div>
+                    </div>}
                     {tries >= 3 && <div className="pps-go"><button type="button" className="btn pps-show" onClick={show}>{TEXT.show}</button></div>}
                     {msg && (
                       <div key={msg.seq} ref={msgRef} className="fb err pps-fb"><Glued text={msg.text} /></div>
@@ -288,6 +303,7 @@ export default function PowSteps({ mod, id, Fig }) {
                       <button type="button" className="btn bp pps-check" data-kp-ok="" onClick={verify}>{TEXT.check}</button>
                       {tries >= 3 && <button type="button" className="btn pps-show" onClick={show}>{TEXT.show}</button>}
                     </div>
+                    {!at && card.alt && <button type="button" className="btn pps-swap" onClick={swap}>{alt ? card.alt.off : card.alt.on}</button>}
                     {msg && (
                       <div key={msg.seq} ref={msgRef} className={msg.kind === 'err' ? 'fb err pps-fb' : 'feedback-warn pps-warn'}>
                         <Glued text={msg.text} />
@@ -296,6 +312,7 @@ export default function PowSteps({ mod, id, Fig }) {
                   </div>
                 ) : (
                   <div className={how === 'done' ? 'pps-solved' : 'pps-solved is-shown'}>
+                    {Picks && s.choices && <Picks card={card} step={s} no={no} how={how} />}
                     {s.solvedText ? <p className="pps-line pps-line-t"><Glued text={s.solvedText} /></p>
                       : [].concat(s.solved).map((x, li) => <p className="pps-line" key={li}><Chain s={x} /></p>)}
                   </div>

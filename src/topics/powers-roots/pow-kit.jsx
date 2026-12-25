@@ -1,5 +1,5 @@
 'use client';
-/* Shared pieces of the chapter-2 "discover" types (qtypes pr-2-2-e, pr-2-3-d, pr-2-4-f, pr-2-6-d): Hebrew text
+/* Shared pieces of the chapter-2 "discover" types (qtypes pr-2-2-e, pr-2-3-d, pr-2-4-f): Hebrew text
    with [[math]] kept on one line, the − / slider / + control, scrolling helpers and the window click guard.
    Styles: src/styles/qt-pr-2-kit.css (classes pk-; the type's root carries class "pk"). Additive only:
    no older type uses it. */

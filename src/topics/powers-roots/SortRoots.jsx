@@ -6,8 +6,9 @@
    row). Input (./drag-place.js): drag a card to a place or back to the pile; or tap a card, then a place (a full
    place swaps; the next pile card is chosen by itself); keyboard = the same buttons, and ← / → on a card in the row
    moves it one place. "בדיקה" with all four placed = one try: right → step `done` + banner, under every card its one-
-   root form (√45); wrong → the "<" of every pair in the wrong order turns red and a NEW `fb err` names those pairs
-   (+ from the 2nd wrong try a hint with the two one-root forms). Not all placed → a yellow note (not counted).
+   root form (√45); wrong → the "<" of every pair in the wrong order turns red, a NEW `fb err`, and under it the hint
+   (1st: move the outside number into the root; from the 2nd on also a worked example that is not on the cards).
+   The same order again → a yellow note above the same hint, not counted. Not all placed → a yellow note (not counted).
    3 wrong → "הצגת התשובה" (end card, not counted). Roots only via the shared <Root> (M "3√5").
    Logic: ./sort-roots.js. Styles: src/styles/qt-pr-4-2-d.css (prs-) + the kit (pk-). */
 import React, { useEffect, useRef, useState } from 'react';
@@ -15,6 +16,7 @@ import '@/styles/qt-pr-4-2-d.css';
 import { M } from '../new/rich';
 import { AGAIN_MS, Glued, bringUp, countLine, fine, focusQuiet, now, showEnd, toPanel, useClickGuard } from './pow-kit';
 import { useDragPlace, moveTo } from './drag-place';
+import { SAME } from './pow-typed';
 import { makeDeck, check, lesson, asRoot, TEXT } from './sort-roots';
 
 const N = 4;
@@ -30,7 +32,7 @@ export default function SortRoots() {
   const [bad, setBad] = useState([]); // wrong pairs j (between place j and j + 1)
   const [status, setStatus] = useState('open'); // open | done | end
   const [tries, setTries] = useState(0);
-  const [msg, setMsg] = useState(null); // { kind: 'err' | 'warn', lines, seq }
+  const [msg, setMsg] = useState(null); // { kind: 'err' | 'warn', lines, note, seq }; warn: note = its text, lines = the hint kept under it
   const [count, setCount] = useState(0);
   const seq = useRef(0);
   const again = useRef(null);
@@ -66,7 +68,9 @@ export default function SortRoots() {
 
   const open = status === 'open';
   const done = status === 'done';
-  const say = (kind, lines) => { seq.current += 1; setMsg({ kind, lines, seq: seq.current }); };
+  const say = (kind, lines, note) => { seq.current += 1; setMsg({ kind, lines, note, seq: seq.current }); };
+  /* a yellow note goes at the next move; the hint under it stays */
+  const dropNote = () => { if (msg && msg.kind === 'warn' && msg.note) setMsg(msg.lines.length ? { ...msg, note: null } : null); };
   const free = (a, from) => { for (let d = 1; d <= N; d++) { const j = (from + d + N) % N; if (a[j] === null) return j; } return null; };
   const refocus = (i) => setTimeout(() => { const el = wrap.current && wrap.current.querySelector(`.prs-chip[data-item="${i}"]`); focusQuiet(el); }, 30);
 
@@ -75,7 +79,7 @@ export default function SortRoots() {
     const nx = moveTo(at, i, p);
     setAt(nx);
     setBad([]);
-    if (msg && msg.kind === 'warn') setMsg(null);
+    dropNote();
     setSel(p === null ? i : free(nx, i));
   }
   const drag = useDragPlace({ wrap, can: () => open, onDrop: (i, t) => place(i, t === 'pile' ? null : Number(t)) });
@@ -84,11 +88,11 @@ export default function SortRoots() {
     if (!drag.tapped() || !open) return;
     if (sel !== null && sel !== i && at[i] !== null) { place(sel, at[i]); return; }
     setSel(i); // a tap always chooses (the auto-chosen chip stays chosen when tapped)
-    if (msg && msg.kind === 'warn') setMsg(null);
+    dropNote();
   }
   function tapPlace(j) {
     if (!open) return;
-    if (sel === null) { say('warn', [TEXT.pickFirst]); return; }
+    if (sel === null) { say('warn', [], TEXT.pickFirst); return; }
     place(sel, j);
   }
   function tapPile(e) {
@@ -109,12 +113,12 @@ export default function SortRoots() {
   function verify() {
     if (!open) return;
     const g = again.current;
-    if (g && g.v === live.current) return; // the same placement as the last wrong check: not a new try
-    if (at.some((x) => x === null)) { say('warn', [TEXT.all]); setSel(free(at, -1)); return; }
+    if (g && g.v === live.current) { say('warn', g.msgs, SAME); return; } // the same placement as the last wrong check: not a new try
+    if (at.some((x) => x === null)) { say('warn', [], TEXT.all); setSel(free(at, -1)); return; }
     const slots = PLACES.map((j) => at.indexOf(j));
     const r = check(it, slots, tries);
     if (r.ok) { setMsg(null); setSel(null); endAt.current = now(); setStatus('done'); setCount((c) => c + 1); return; }
-    again.current = { at: now(), v: live.current };
+    again.current = { at: now(), v: live.current, msgs: r.msgs };
     if (tries + 1 === 3) showAt.current = now();
     setTries((x) => x + 1);
     setBad(r.bad);
@@ -191,7 +195,7 @@ export default function SortRoots() {
                         )}
                         {solved && i >= 0 && <span className="prs-sq"><M s={asRoot(it.items[i])} /></span>}
                       </div>
-                      {j < N - 1 && <span className={`prs-lt${bad.includes(j) ? ' is-bad' : ''}${done ? ' is-ok' : ''}`} aria-hidden="true">{bad.includes(j) ? '✕' : '<'}</span>}
+                      {j < N - 1 && <span className={`prs-lt${bad.includes(j) ? ' is-bad' : ''}${done ? ' is-ok' : ''}`} {...(bad.includes(j) ? { role: 'img', 'aria-label': TEXT.swapped } : { 'aria-hidden': true })}>{bad.includes(j) ? '✕' : '<'}</span>}
                     </React.Fragment>
                   );
                 })}
@@ -213,15 +217,14 @@ export default function SortRoots() {
                 {tries >= 3 && <button type="button" className="btn pk-show" onClick={show}>{TEXT.show}</button>}
               </div>
             )}
-            {msg && msg.kind === 'err' && open && (
+            {msg && open && (
               /* the counted message stays short (mp-runtime skips an added node with more than 40 elements, so the two are siblings);
                  the lines with roots sit in the card right under it */
               <React.Fragment>
-                <div key={`m${msg.seq}`} className="fb err pk-fb prs-fb" aria-live="polite">{TEXT.wrong}</div>
-                <div key={`w${msg.seq}`} ref={msgRef} className="prs-why">{msg.lines.map((ln, k) => <p className="prs-ln" key={k}><Glued text={ln} /></p>)}</div>
+                {(msg.kind === 'err' || msg.note) && <div key={`m${msg.seq}`} ref={msg.lines.length ? undefined : msgRef} className={msg.kind === 'err' ? 'fb err pk-fb prs-fb' : 'feedback-warn pk-warn'} aria-live="polite">{msg.kind === 'err' ? TEXT.wrong : msg.note}</div>}
+                {msg.lines.length > 0 && <div key={`w${msg.seq}`} ref={msgRef} className="prs-why">{msg.lines.map((ln, k) => <p className="prs-ln" key={k}><Glued text={ln} /></p>)}</div>}
               </React.Fragment>
             )}
-            {msg && msg.kind === 'warn' && open && <div key={`m${msg.seq}`} ref={msgRef} className="feedback-warn pk-warn" aria-live="polite">{msg.lines[0]}</div>}
           </div>
         </div>
       </div>

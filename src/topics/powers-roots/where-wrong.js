@@ -1,19 +1,24 @@
 /* "איפה השתבש?" (qtypes pr-3-7-b), tab "תרגול נוסף" of chapter "3. פרמטרי", group "ז. ביטוי מעורב".
-   A written solution in four lines (line 1 = the exercise); exactly one of lines 2–4 has a mistake, and the lines
-   after it follow correctly from it. Step 1: choose the wrong line; step 2: type the right result K·v^E.
-   Pure logic, no React. Screen: ./PowSteps.jsx with the solution drawing of ./WhereWrong.jsx (Fig).
+   The exercise and a written solution of three lines ("= …"); exactly one line has a mistake, and the lines after it
+   follow correctly from it. Step 1: tap the wrong line itself; step 2: type the right result K·v^E.
+   Board #205 (Sulaiman, 2026-12-25): the lines had numbers 1–4 with buttons "שורה 2 / 3 / 4" under them, and line 1 was
+   the exercise. For 8t⁴ · 4t² → 12t⁶ the slip 8 · 4 = 12 is made FROM line 3 and SHOWS in line 4, so "line 3" felt right
+   and was refused. Now nothing is numbered, the line is tapped, and the question says which line is meant: the one that
+   does not equal the line above it. (In the code lines still count from 1 = the exercise.)
+   Pure logic, no React. Screen: ./PowSteps.jsx with the lines of ./WhereWrong.jsx (Picks).
    Tests: node --test src/topics/powers-roots/where-wrong.test.mjs
      T1 (fraction)  {(c v^a)^n · d v^b | f v^g} → {c^n v^{an} · d v^b | f v^g} → {c^n d v^{an+b} | f v^g} → K v^E
      T2 (negative)  (c v^a)^n · v^{−b} · d v^g → c^n v^{an} · v^{−b} · d v^g → c^n v^{an−b} · d v^g → K v^E
    Mistakes: line 2 COEF (c not raised) / EXPADD (a+n) / COEFMUL (c·n); T1 line 3 MULEXP (exponents multiplied) /
-   ADDCOEF (coefficients added), line 4 DIVEXP (exponents added) / SUBCOEF (coefficients subtracted); T2 line 3
+   ADDCOEF (coefficients added), line 4 DIVEXP (exponents added) / DIVDIV (exponents
+   divided) / SUBCOEF (coefficients subtracted); T2 line 3
    NEGSIGN (an+b) / NEGDROP (v^{−b} dropped), line 4 MULEXP / ADDCOEF. T1/T2 half each, the wrong line 2/3/4 a third
-   each, the mistake even within its line. Every coefficient shown is a whole number ≥ 2, every exponent ≥ 1. */
+   each at random (never the same place three times running), the mistake even within its line. Every coefficient shown is a whole number ≥ 2, every exponent ≥ 1. */
 import { ri, pw, sp, readAll, deckOf, BASE_TEXT, countLine } from './pow-typed.js';
 
 export const LETTERS = ['x', 'y', 'a', 'b', 'm', 'n', 't'];
 export const ERRS = {
-  T1: { 2: ['COEF', 'EXPADD', 'COEFMUL'], 3: ['MULEXP', 'ADDCOEF'], 4: ['DIVEXP', 'SUBCOEF'] },
+  T1: { 2: ['COEF', 'EXPADD', 'COEFMUL'], 3: ['MULEXP', 'ADDCOEF'], 4: ['DIVEXP', 'DIVDIV', 'SUBCOEF'] },
   T2: { 2: ['COEF', 'EXPADD', 'COEFMUL'], 3: ['NEGSIGN', 'NEGDROP'], 4: ['MULEXP', 'ADDCOEF'] },
 };
 
@@ -29,7 +34,8 @@ export function chain(it, err) {
     const S3 = e(3, 'MULEXP') ? A2 * b : A2 + b;
     if (!e(4, 'SUBCOEF') && P3 % f) return null;
     const K4 = e(4, 'SUBCOEF') ? P3 - f : P3 / f;
-    const E4 = e(4, 'DIVEXP') ? S3 + g : S3 - g;
+    if (e(4, 'DIVDIV') && (g < 2 || S3 % g)) return null; // a student divides exponents only when it comes out whole
+    const E4 = e(4, 'DIVEXP') ? S3 + g : e(4, 'DIVDIV') ? S3 / g : S3 - g;
     if (K4 < 2 || E4 < 1) return null;
     return { C2, A2, P3, S3, K4, E4 };
   }
@@ -95,17 +101,19 @@ export const ITEMS = build();
 export const TEXT = {
   ...BASE_TEXT,
   title: 'איפה השתבש?',
-  intro: 'זה פתרון של תרגיל, ובאחת השורות יש טעות. מצאו אותה, ואז כתבו את התוצאה הנכונה.',
-  which: 'באיזו שורה הטעות?',
+  intro: 'מתחת לתרגיל כתוב פתרון, ובאחת השורות שלו יש טעות. מצאו אותה, ואז כתבו את התוצאה הנכונה.',
+  which: 'לחצו על השורה השגויה',
+  askWhich: 'איזו שורה לא שווה לשורה שמעליה? את השורה הראשונה משווים לתרגיל.',
   fix: 'התוצאה הנכונה',
-  askFix: 'כתבו את התוצאה הנכונה של התרגיל שבשורה הראשונה.',
-  line: 'שורה',
+  askFix: 'כתבו את התוצאה הנכונה של התרגיל.',
+  fine: 'נכונה',
+  wrongLine: 'כאן הטעות',
   lesson: 'בתרגיל ארוך בודקים כל שורה מול השורה שלפניה: טעות אחת מקלקלת את כל מה שאחריה.',
 };
 export { countLine };
 export const NOTE = 'כתבו בכל תיבה מספר שלם: המקדם והמעריך.';
 
-/** why a line that is NOT the wrong one is fine (its arithmetic, on the shown chain) */
+/** a line that is NOT the wrong one was tapped: why it equals the line above it (its arithmetic, on the shown chain) */
 export function fineText(it, w, k) {
   const { c, n, a, d, b, f, g } = it;
   let s;
@@ -114,15 +122,15 @@ export function fineText(it, w, k) {
   else if (it.T === 'T1') s = `[[${sp(`${w.P3} ÷ ${f} = ${w.K4}`)}]] ו-[[${sp(`${w.S3} − ${g} = ${w.E4}`)}]]`;
   else if (k === 3) s = `[[${sp(`${w.A2} − ${b} = ${w.A3}`)}]]`;
   else s = `[[${sp(`${w.C3} · ${d} = ${w.K4}`)}]] ו-[[${sp(`${w.A3} + ${g} = ${w.E4}`)}]]`;
-  return `בשורה ${k} אין טעות: ${s}`;
+  return `השורה שלחצתם עליה נכונה, היא שווה לשורה שמעליה: ${s}`;
 }
 
 /** what the mistake is (shown when step 1 closes) */
 export function mistakeText(it, ok, v) {
-  const { c, n, a, d, b, f, g, line, kind } = it;
+  const { c, n, a, d, b, f, g, kind } = it;
   const C = c ** n, A = a * n;
   const m = (x) => `[[${sp(x)}]]`;
-  const pre = `הטעות בשורה ${line}: `;
+  const pre = 'זו השורה השגויה: ';
   switch (kind) {
     case 'COEF': return `${pre}גם המקדם עולה בחזקה, ${m(`${c}^${n} = ${C}`)}`;
     case 'EXPADD': return `${pre}בחזקה של חזקה כופלים את המעריכים, ${m(`${a} · ${n} = ${A}`)}`;
@@ -132,6 +140,7 @@ export function mistakeText(it, ok, v) {
       : `${pre}בכפל מחברים את המעריכים, ${m(`${A - b} + ${g} = ${ok.E4}`)}`;
     case 'ADDCOEF': return `${pre}את המקדמים כופלים, ${m(`${C} · ${d} = ${C * d}`)}`;
     case 'DIVEXP': return `${pre}בחילוק מחסרים את המעריכים, ${m(`${ok.S3} − ${g} = ${ok.E4}`)}`;
+    case 'DIVDIV': return `${pre}בחילוק מחסרים את המעריכים ולא מחלקים אותם, ${m(`${ok.S3} − ${g} = ${ok.E4}`)}`;
     case 'SUBCOEF': return `${pre}את המקדמים מחלקים, ${m(`${ok.P3} ÷ ${f} = ${ok.K4}`)}`;
     case 'NEGSIGN': return `${pre}כופלים ב-${m(`${v}^{-${b}}`)}, ולכן מחסרים ${m(String(b))} מהמעריך: ${m(`${A} − ${b} = ${A - b}`)}`;
     default: return `${pre}${m(`${v}^{-${b}}`)} נעלם, אבל הוא חלק מהמכפלה: ${m(`${A} − ${b} = ${A - b}`)}`;
@@ -144,17 +153,20 @@ export function checkFix(it, ok, w, vals) {
   if (!r.nums) return r;
   const [k, e] = r.nums;
   if (k === ok.K4 && e === ok.E4) return { ok: true };
-  if (k === w.K4 && e === w.E4) return { msg: `זו התוצאה שבפתרון, והיא יוצאת מהשורה השגויה. תקנו את שורה ${it.line} והמשיכו ממנה.` };
+  if (k === w.K4 && e === w.E4) return { msg: `זו התוצאה שבפתרון, והיא יוצאת מהשורה השגויה. תקנו קודם את השורה המסומנת, והמשיכו ממנה.` };
   const { c, n, a, d, b, f, g } = it;
   if (k !== ok.K4) return { msg: `בדקו את המקדם: [[${sp(it.T === 'T1' ? `${c}^${n} · ${d} ÷ ${f}` : `${c}^${n} · ${d}`)}]]` };
   return { msg: `המקדם נכון. בדקו את המעריך: [[${sp(it.T === 'T1' ? `${a} · ${n} + ${b} − ${g}` : `${a} · ${n} − ${b} + ${g}`)}]]` };
 }
 
-const say = (s) => s.replace(/\{([^|{}]*)\|([^{}]*)\}/g, '$1 חלקי $2');
+/** the math as words for a screen reader */
+const say = (s) => s.replace(/\{([^|{}]*)\|([^{}]*)\}/g, '$1 חלקי $2').replace(/·/g, 'כפול').replace(/\^\{?-(\d+)\}?/g, ' בחזקת מינוס $1').replace(/\^\{?(\d+)\}?/g, ' בחזקת $1');
 export function makeDeck(r = Math.random) {
+  const lately = []; // the places of the last two mistakes
   const pick = deckOf((rr) => {
     const T = rr() < 0.5 ? 'T1' : 'T2';
-    const line = 2 + Math.floor(rr() * 3);
+    let line;
+    do line = 2 + Math.floor(rr() * 3); while (lately.length === 2 && lately.every((x) => x === line));
     const kinds = ERRS[T][line];
     const kind = kinds[Math.floor(rr() * kinds.length)];
     const list = ITEMS[T][line].filter((x) => x.kind === kind);
@@ -163,6 +175,7 @@ export function makeDeck(r = Math.random) {
   let lastV = null;
   return () => {
     const it = pick();
+    lately.push(it.line); if (lately.length > 2) lately.shift();
     let v;
     do v = LETTERS[ri(r, 0, LETTERS.length - 1)]; while (v === lastV);
     lastV = v;
@@ -173,12 +186,14 @@ export function makeDeck(r = Math.random) {
     return {
       key: `ww,${JSON.stringify(it)},${v},${r()}`,
       it, v, lines: shown, wrong: it.line,
-      qAria: `פתרון בארבע שורות. ${shown.map((s, i) => `שורה ${i + 1}: ${say(s)}`).join('. ')}`,
+      q: shown[0],
+      qAria: `התרגיל: ${say(shown[0])}`,
       lesson: TEXT.lesson,
       steps: [
         {
           label: TEXT.which,
-          choices: [2, 3, 4].map((k) => ({ key: k, text: `${TEXT.line} ${k}` })),
+          ask: TEXT.askWhich,
+          choices: [2, 3, 4].map((k) => ({ key: k, s: shown[k - 1], aria: say(shown[k - 1]) })),
           check: (key) => (key === it.line ? { ok: true } : { msg: fineText(it, w, key) }),
           solvedText: mistakeText(it, ok, v),
         },

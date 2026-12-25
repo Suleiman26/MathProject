@@ -102,8 +102,8 @@ export function check(it, vals) {
 export const TEXT = {
   ...BASE_TEXT,
   title: 'שבר וסימן מינוס',
-  intro: 'חזקה של שבר וחזקה של מכפלה עם מספר שלילי. שימו לב לסימן, וכתבו את הערך.',
-  label: 'חשבו את הערך',
+  intro: 'חזקה של שבר וחזקה של מכפלה עם מספר שלילי. שימו לב לסימן, וכתבו את התוצאה.',
+  label: 'חשבו את התוצאה',
 };
 export { countLine };
 
@@ -122,7 +122,7 @@ export function makeDeck(r = Math.random) {
     const it = next();
     const row = isFrac(it)
       ? [{ t: 'm', s: `${question(it)} =` }, { t: 'frac', aria: ['המונה', 'המכנה'] }]
-      : [{ t: 'm', s: `${question(it)} =` }, { t: 'in', aria: 'הערך', wide: true, max: 6 }];
+      : [{ t: 'm', s: `${question(it)} =` }, { t: 'in', aria: 'התוצאה', wide: true, max: 6 }];
     return {
       key: `fs,${it.kind},${it.a},${it.b},${it.n},${r()}`,
       it,

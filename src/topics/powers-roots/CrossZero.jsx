@@ -3,7 +3,7 @@
    (src/components/MoreTab.jsx via ./more.jsx Ch2More; link ?ch=2. חוקי חזקות&sub=תרגול נוסף&type=pr-2-6-f).
    Explore (no check): the slider lowers n in b^n from 3; a ladder of the eight steps (values appear as the slider
    passes them, "÷b" between rows) and a halving picture (the previous step as a ghost column, this step 1/b of it).
-   The slider waits at n = −1 until step 1 is answered. Step 1 "מה הערך?": type b^g (site keypad, "/" key; a
+   The slider waits at n = −1 until step 1 is answered. Step 1 "מה התוצאה?": type b^g (site keypad, "/" key; a
    fraction or a decimal, read exactly) → done, or a NEW fb err per try; 3 wrong → "הצגת התשובה" (not counted).
    Step 2 "הביאו את המחוון למטרה": rows below −1 stay "?"; "בדיקה" at the slider's n → done + banner in the same
    render, or fb err; 3 wrong → "הצגת התשובה" (end card, not counted).

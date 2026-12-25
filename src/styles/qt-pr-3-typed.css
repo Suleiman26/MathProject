@@ -29,6 +29,7 @@
   html[data-page="powers-roots"] #root .pps .pps-in { box-sizing: border-box; width: 56px; height: 46px; min-width: 0; min-height: 0; margin: 0; padding: 0 2px; direction: ltr; text-align: center; font-family: var(--font); font-size: 1.2rem; font-weight: 700; line-height: 1; font-variant-numeric: lining-nums tabular-nums; border-radius: 10px; }
   html[data-page="powers-roots"] #root .pps .pps-in.pps-wide { width: 64px; height: 50px; font-size: 1.3rem; }
   html[data-page="powers-roots"] #root .pps .pps-in.bad { border-color: var(--bad-500, #ef4444); background: var(--bad-50, #fef2f2); animation: pps-shake 300ms ease; }
+  html[data-page="powers-roots"] #root .pps .pps-in.ok { border-color: var(--ok-500, #22c55e); background: var(--ok-50, #f0fdf4); }
   html[data-page="powers-roots"] #root .pps-go { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; }
   html[data-page="powers-roots"] #root .pps-go .btn { min-height: 48px; min-width: 120px; margin: 0; }
   html[data-page="powers-roots"] #root .pps-show { background: var(--surface, #fff); border: 1.5px solid var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); box-shadow: none; }
@@ -80,4 +81,6 @@
   html[data-page="powers-roots"] #root .pps .pps-pick.pps-pick-no { opacity: .55; border-style: dashed; border-color: var(--bad-500, #ef4444); text-decoration: line-through; text-decoration-color: var(--bad-500, #ef4444); cursor: default; }
   html[data-page="powers-roots"] #root .pps-line-t { font-weight: 600; text-wrap: pretty; }
   html[data-page="powers-roots"] #root .pps-line + .pps-line { margin-top: 2px; }
+  /* card.alt: the quiet link to the other way through the card */
+  html[data-page="powers-roots"] #root .pps .pps-swap { display: block; min-height: 44px; margin: 6px auto 0; padding: 6px 12px; background: transparent; border: 0; box-shadow: none; color: var(--a-700, #6d28d9); font-size: .95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 }
