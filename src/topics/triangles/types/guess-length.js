@@ -74,7 +74,9 @@ export function makeCard(r, base, key) {
     line: { min, max, step: STEP, ends: 1, dots: 'full', parts: 'none', nudge: true },
     sample: pick(r, fair), solved1: `האורך הוא בין [[${c.lo}]] ל-[[${c.hi}]]`,
     rows2: [{ name: word, unit: CM }], check2: (vals) => checkBoxes([c.ans], vals, (i, v) => m2(v), ['אורך']),
-    solved2: `${word}: [[${miss} = ${c.ans}]] ${CM}`,
+    // the helper "מוסיפים משוואה" of the exact length (board #233): src/components/eqbox/pyth-core.js
+    eqSpec: { kind: c.kind, known: hyp ? [x, y] : [c.a, c.c], what: `${word} [[${miss}]]`, name: miss },
+    solved2: [hyp ? `[[${x}^2 + ${y}^2 = x^2]]` : `[[x^2 + ${c.a}^2 = ${c.c}^2]]`, `${word}: [[${miss} = ${c.ans}]] ${CM}`],
   };
 }
 export const answer1 = (it) => points(it.sample);

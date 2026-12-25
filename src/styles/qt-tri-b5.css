@@ -40,4 +40,7 @@
   /* tri-1-1-d */
   html[data-page="triangles"] #root .tb5-tri { fill: none; transition: none; }
   html[data-page="triangles"] #root .tb5-tri.is-held { stroke: var(--a-700); stroke-width: 3; }
+
+  /* "2. האורך המדויק" and "מוסיפים משוואה" in one line on a phone */
+  @media (max-width: 419.98px) { html[data-page="triangles"] #root .tb5-guess .has-tool .stn-label { padding-inline: 8px; font-size: .84rem; white-space: nowrap; } }
 }

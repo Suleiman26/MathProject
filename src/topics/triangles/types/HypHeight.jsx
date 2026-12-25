@@ -5,6 +5,7 @@ import '@/styles/qt-tri-a1.css';
 import StepRun from '../../statistics/more-run';
 import { Glued } from '../../statistics/more-ui';
 import { onceCheck } from '../../statistics/once-check';
+import OwnEq from '@/components/eqbox/OwnEq';
 import GeoFig from '@/components/geo/GeoFig';
 import { TEXT, makeDeck } from './hyp-height';
 
@@ -20,7 +21,7 @@ const view = (it, st) => ({
   ),
   steps: [
     { kind: 'num', label: TEXT.label1, rows: it.rows1, check: (v) => onceCheck(it, 'area', v, it.check1), solved: <Lines lines={[it.solved1]} /> },
-    { kind: 'num', label: it.label2, rows: it.rows2, check: (v) => onceCheck(it, 'len', v, it.check2), solved: <Lines lines={it.solved2} /> },
+    { kind: 'num', label: it.label2, rows: it.rows2, check: (v) => onceCheck(it, 'len', v, it.check2), tool: (box) => <OwnEq eq={it.eq} {...box} />, solved: <Lines lines={it.solved2} /> },
   ],
 });
 export default function HypHeight() { return <StepRun makeDeck={makeDeck} view={view} cls="tr" />; }

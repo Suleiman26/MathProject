@@ -33,6 +33,14 @@ function stepOk(s, fig, seen) {
   assert.ok(s.check(right.map(() => '')).empty); assert.ok(passes(s.check(right))); assert.ok(passes(s.check(right.map((x) => `${x}°`))));
 }
 const drawn = (c, opt) => { assert.deepEqual(honestyIssues(c.fig, opt), []); const L = layout(c.fig, { H: c.h }); assert.deepEqual(L.errors, []); assert.ok(ownCorner(L, c.fig)); printedTrue(c.fig); };
+/** a card whose angles are typed on the drawing: every answer is the measured angle, every asked part has its "?" and nothing else is hidden */
+function fillOk(c, given) {
+  lint(c.text); const names = c.fig.angles.filter((g) => !g.right).map((g) => g.id), asked = c.parts.map((p) => p.id);
+  assert.equal(names.length - asked.length, given); assert.equal(new Set(asked).size, asked.length);
+  for (const p of c.parts) { const g = c.fig.angles.find((x) => x.id === p.id); assert.ok(near(p.answer, angle(c.fig, g.v, g.a, g.b)), p.name); assert.equal(g.value, `${p.answer}°`); assert.ok(near(measure(c.fig, p.name), p.answer), p.name); }
+  // every printed number of the text for a screen reader is a given one
+  c.figLabel.match(/\d+(?= מעלות)/g).forEach((v) => assert.ok(c.fig.angles.some((g) => g.value === `${v}°` && !asked.includes(g.id)), v));
+}
 /** the asked parts and the given ones: never the same, together every angle of the drawing */
 const askedIds = (c) => c.ids.flat();
 
@@ -54,7 +62,6 @@ test('between parallels', () => {
 });
 
 test('iso chain', () => {
-  const seen = new Set();
   for (const kind of ['near', 'far']) for (const a of IC.APEX[kind]) {
     assert.ok(IC.honest(kind, a), `${kind} ${a} looks like something else`);
     for (const [turn, flip] of IC.turnsOf(a)) for (const n of IC.SETS) {
@@ -63,25 +70,22 @@ test('iso chain', () => {
       assert.ok(near(len(fig, A + B), len(fig, A + C)) && near(len(fig, B + D), len(fig, kind === 'near' ? B + C : A + D)) && near(len(fig, A + D) + len(fig, D + C), len(fig, A + C)));
     }
   }
-  const cards = sample(IC.makeDeck, seeded(2), 2400); console.log('3-6-a different', deckRules(cards, 9, (c) => `${c.kind}${c.given}`), 'with letters', new Set(cards.map((c) => c.sig + c.t3 + c.given)).size);
+  const cards = sample(IC.makeDeck, seeded(2), 2400); console.log('3-6-a different', deckRules(cards, 8, (c) => `${c.kind}${c.given}`), 'with letters', new Set(cards.map((c) => c.sig + c.t3 + c.given)).size);
   cards.slice(0, 260).forEach((c) => {
-    c.steps.forEach((s) => stepOk(s, c.fig, seen)); lint(c.text);
+    fillOk(c, 1); assert.equal(c.parts.length, c.kind === 'near' ? 4 : 3);
     for (const e of maths(c.text).filter((p) => p.includes('='))) { const [x, y] = e.split(' = '); assert.ok(near(len(c.fig, x), len(c.fig, y)), e); }
-    assert.ok(c.figLabel.includes(`היא ${c.g[c.given]} מעלות`)); assert.equal(c.fig.angles.length - askedIds(c).length, 1);
-    // copying the given number never passes a step
-    c.steps.forEach((s) => assert.ok(!passes(s.check(s.names.map(() => String(c.g[c.given])))) || c.plan.some((l) => l.length === 1 && c.g.dbc === c.g[c.given])));
+    assert.ok(c.figLabel.includes(`היא ${c.g[c.given]} מעלות`));
   });
   for (const f of ['near', 'far']) assert.ok(IC.APEX[f].every((a) => f === 'near' || IC.anglesOf(f, a).dbc !== a && IC.anglesOf(f, a).dbc !== IC.anglesOf(f, a).c));
-  console.log('  texts', [...seen]); Object.values(IC.TEXT).flat().forEach((t) => lint(t));
+  Object.values(IC.TEXT).flat().forEach((t) => lint(t));
 });
 
 test('three in one', () => {
-  const seen = new Set();
   for (const big of Object.keys(TO.LIST)) for (const [b, c, d, turns] of TO.LIST[big]) {
     assert.ok(TO.good(big, b, c, d), `${b} ${c} ${d}`);
     for (const turn of turns) for (const n of LETTERS) for (const swap of [false, true]) {
       const fig = TO.figOf(b, c, d, n, turn, swap); drawn({ fig, h: TO.H }, { shown: big === 'right' ? [n[0]] : [] }); if (big !== 'right') continue;
-      // the larger square of a found right angle: its side, and no number under it
+      // the larger square of the right angle after step 2: its side, and no number under it
       const L = layout(fig, { H: TO.H }), q = squarePath(L, ...n.slice(0, 3), TO.SQ).match(/-?[\d.]+/g).map(Number), V = L.pts[n[0]], pts = [[q[0], q[1]], [q[2], q[3]], [q[4], q[5]], V];
       assert.ok(Math.abs(Math.hypot(q[0] - V[0], q[1] - V[1]) - TO.SQ) < 0.2);
       for (const t of L.texts) assert.ok(pts.every(([x, y]) => Math.abs(x - t.x) > t.w / 2 + 1 || Math.abs(y - t.y) > t.h / 2 + 1), `${t.text} on the square`);
@@ -93,13 +97,14 @@ test('three in one', () => {
     assert.equal(kind(c.fig, c.whole), c.two.right);
     assert.deepEqual(c.three.opts.map((o) => o.key).filter((t) => kind(c.fig, t) === c.want), [c.three.right], 'exactly one right triangle');
     if (k > 240) return;
-    stepOk(c.one, c.fig, seen); [c.text, c.two.ask, c.two.why, c.three.ask, c.three.why, c.two.label, c.three.label].forEach((t) => lint(t, 22));
+    fillOk(c, 3); [c.text, c.two.ask, c.two.why, c.three.ask, c.three.why, c.two.label, c.three.label].forEach((t) => lint(t, 22));
     for (const e of maths(`${c.two.why}${c.three.why}`).filter((p) => p.includes('='))) { const [n, v] = e.split(' = '); assert.ok(near(measure(c.fig, n), parseFloat(v)), e); }
+    const sum = c.two.why.match(/הסכום של \[\[(\d+)°\]\] ו-\[\[(\d+)°/); if (sum) assert.equal(Number(sum[1]) + Number(sum[2]), c.bac);
   });
   places(cards, (c) => c.two.opts.findIndex((o) => o.key === c.two.right), 3); places(cards, (c) => c.three.opts.findIndex((o) => o.key === c.three.right), 3);
   for (const k of ['right', 'acute', 'obtuse']) about(share(cards, (c) => c.big === k), 1 / 3, 0.02);
   const rate = { whole: share(cards, (c) => c.three.right === c.whole), 'the first small name': share(cards, (c) => c.three.right === [c.acute, c.obtuse].sort()[0]), 'the small one with the given angle at D': share(cards, (c) => (c.low ? c.acute : c.obtuse) === c.three.right), 'the larger small one': share(cards, (c) => (c.d < 90 && len(c.fig, c.fig.segs[0].b + c.names[c.swap ? 2 : 1]) > len(c.fig, c.fig.segs[0].b + c.names[c.swap ? 1 : 2]) ? c.obtuse : c.acute) === c.three.right) };
   console.log('  blind step 3', Object.entries(rate).map(([k, v]) => `${k} ${Math.round(100 * v)}%`).join(', '));
   Object.values(rate).forEach((v) => assert.ok(v < 0.6));
-  console.log('  texts', [...seen]); Object.values(TO.TEXT).flat().forEach((t) => lint(t));
+  Object.values(TO.TEXT).flat().forEach((t) => lint(t));
 });
