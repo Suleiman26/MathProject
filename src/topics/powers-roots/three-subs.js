@@ -71,7 +71,7 @@ export const lesson = (v, n) => `מעריך שלילי הופך את המספר:
 export const TEXT = {
   ...BASE_TEXT,
   title: 'מציבים שלושה מספרים',
-  intro: 'הציבו כל מספר בביטוי וחשבו. כתבו כל ערך כמספר שלם או כשבר.',
+  intro: 'הציבו כל מספר בביטוי וחשבו. כתבו כל תוצאה כמספר שלם או כשבר.',
   label: 'הציבו וחשבו',
 };
 export { countLine };
@@ -95,7 +95,7 @@ export function makeDeck(r = Math.random) {
     lastV = v;
     const rows = shuffle([row('W', n, w), row('N', n, m)]);
     const inRows = rows.map((rw) => (whole(rw)
-      ? [{ t: 'm', s: `${power(rw)} =` }, { t: 'in', aria: `הערך עבור ${v} שווה ${rw.kind === 'N' ? 'מינוס ' : ''}${rw.k}`, wide: true, max: 5 }]
+      ? [{ t: 'm', s: `${power(rw)} =` }, { t: 'in', aria: `התוצאה עבור ${v} שווה ${rw.kind === 'N' ? 'מינוס ' : ''}${rw.k}`, wide: true, max: 5 }]
       : [{ t: 'm', s: `${power(rw)} =` }, { t: 'frac', aria: [`המונה, עבור ${v} שווה ${rw.kind === 'N' ? 'מינוס ' : ''}${rw.k}`, 'המכנה'], max: 5 }]));
     const list = rows.map((rw) => `[[${sp(`${v} = ${rw.x}`)}]]`);
     return {

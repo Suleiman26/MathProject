@@ -1,5 +1,5 @@
 'use client';
-/* The exponent balance (qtypes pr-3-4-e "מאזניים של שני צדדים", pr-3-6-d "משקולות ובלונים"): a drawn lab balance.
+/* The exponent balance (qtypes pr-3-6-d "משקולות ובלונים"): a drawn lab balance.
    A post on a foot, a beam on a pivot with a needle over a small dial, two pans on strings. The beam tilts by the
    difference `diff` (left − right, in exponent units; ./exp-balance-core.js tiltDeg) and the pans follow it
    (their shift is a share of the half-beam, in container units). `diff === null` = the beam is held level
@@ -56,16 +56,6 @@ export default function ExpBalance({ diff, tone = '', left, right, leftFoot, rig
         </div>
       )}
     </div>
-  );
-}
-
-/** an iron weight with the power on it; kind: '' | 'out' (divided: lifted off, ghost) ; q: the missing one */
-export function Weight({ children, out = false, q = false, picked = false }) {
-  return (
-    <span className={`peb-wt${out ? ' is-out' : ''}${q ? ' is-q' : ''}${picked ? ' is-pick' : ''}`}>
-      {out && <span className="peb-op">÷</span>}
-      <span className="peb-wl">{children}</span>
-    </span>
   );
 }
 

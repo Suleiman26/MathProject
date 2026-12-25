@@ -3,7 +3,7 @@
    "1. הבנת חזקות" (src/components/MoreTab.jsx via ./more.jsx;
    link ?ch=1. הבנת חזקות&sub=תרגול נוסף&type=pr-1-1-b).
    Two expressions that look almost the same, e.g. (−3)² and −3², both visible from the start.
-   For each one the student types the base and the value; card 2 opens after card 1 is solved.
+   For each one the student types the base and the result; card 2 opens after card 1 is solved.
    Only after a right answer: the base gets a soft tint inside the expression and an expansion line
    appears ((−3) · (−3) = 9 / −(3 · 3) = −9). Logic: ./base-sign.js. Styles: src/styles/qt-pr-1-1-b.css
    (classes prb-*). Feedback uses the site's shared classes (.fb.err, .feedback-warn, .step-card.done,
@@ -11,6 +11,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import '@/styles/qt-pr-1-1-b.css';
 import { M, Rich } from '../new/rich';
+import { SAME } from './pow-typed';
 import { baseDeck, checkCard, expansion, lesson, countLine } from './base-sign';
 
 const BOX = { type: 'text', dir: 'ltr', autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellCheck: false };
@@ -55,6 +56,7 @@ function Item({ e, state, onSolved, onShown, focusRef }) {
   const valRef = useRef(null);
   const baseRef = useRef(null);
   const msgRef = useRef(null);
+  const last = useRef(null); // the last wrong check { key, text }: the same two answers again are not a second mistake
   useEffect(() => { if (msg && msg.kind === 'warn') keepAboveKeypad(msgRef.current); }, [msg]);
   const open = state === 'open';
   const finished = state === 'done' || state === 'shown';
@@ -85,6 +87,9 @@ function Item({ e, state, onSolved, onShown, focusRef }) {
       return;
     }
     if (r.ok) { setMsg(null); setMarks({ base: 'ok', val: 'ok' }); onSolved(); return; }
+    const key = `${base.trim()}|${val.trim()}`;
+    if (last.current && last.current.key === key) { setMsg({ kind: 'warn', text: `${SAME} ${last.current.text}` }); return; }
+    last.current = { key, text: r.msg };
     setMarks({ base: r.baseOk ? 'ok' : 'bad', val: r.valueOk ? 'ok' : 'bad' });
     setTries((n) => n + 1);
     setMsg({ kind: 'err', text: r.msg });
@@ -115,13 +120,13 @@ function Item({ e, state, onSolved, onShown, focusRef }) {
 
   return (
     <div className={`step-card prb-step${state === 'done' ? ' done' : ''}${state === 'shown' ? ' prb-shown' : ''}${state === 'locked' ? ' prb-locked' : ''}`}>
-      <div className="step-label prb-label">מה הבסיס ומה הערך?</div>
+      <div className="step-label prb-label">מה הבסיס, ומה תוצאת החישוב?</div>
       <Expr e={e} on={finished} />
       {finished ? (
         <div className="prb-res">
           <div className="prb-vals">
             <span className="prb-val"><span className="prb-fl">הבסיס</span><M s={String(e.base)} /></span>
-            <span className="prb-val"><span className="prb-fl">הערך</span><M s={String(e.value)} /></span>
+            <span className="prb-val"><span className="prb-fl">התוצאה</span><M s={String(e.value)} /></span>
           </div>
           <p className="prb-exp"><Rich text={expansion(e)} /></p>
         </div>
@@ -133,7 +138,7 @@ function Item({ e, state, onSolved, onShown, focusRef }) {
               x.preventDefault();
               if (!val.trim() && valRef.current) valRef.current.focus(); else verify();
             })}
-            {box('val', val, valRef, 'הערך', (x) => { if (x.key === 'Enter') { x.preventDefault(); verify(); } })}
+            {box('val', val, valRef, 'התוצאה', (x) => { if (x.key === 'Enter') { x.preventDefault(); verify(); } })}
           </div>
           <div className="prb-go">
             <button className="btn bp prb-check" data-kp-ok="" onClick={verify} disabled={!open}>בדיקה</button>
@@ -191,7 +196,7 @@ export default function BaseSign() {
           <span className="card-t prb-tag">מי הבסיס? סוגריים ומינוס</span>
           {count > 0 && <span className="prb-count">{countLine(count)}</span>}
         </div>
-        <p className="prb-intro">שני ביטויים שנראים כמעט אותו דבר. לכל ביטוי כתבו מה הבסיס ומה הערך שלו.</p>
+        <p className="prb-intro">שני ביטויים שנראים כמעט אותו דבר. לכל ביטוי כתבו מה הבסיס, חשבו, וכתבו מה התוצאה.</p>
       </div>
 
       <div className="prb-pair">

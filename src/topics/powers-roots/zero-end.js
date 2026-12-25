@@ -59,10 +59,10 @@ export function solved2(it, v, c) {
   if (it.e === 1) return `${v} = ${c}`;
   return `${c}^${it.e} = ${c ** it.e}`;
 }
-export const ask2 = (v, c) => `מה ערך הביטוי כאשר [[${sp(`${v} = ${c}`)}]]?`;
+export const ask2 = (v, c) => `כמה שווה הביטוי כאשר [[${sp(`${v} = ${c}`)}]]?`;
 export function lesson(it, v) {
   if (it.e === 0) return `האפס לא היה כתוב בתרגיל, הוא יצא בסוף הפישוט. [[${sp(`${v}^0 = 1`)}]] לכל [[${v}]] שאינו 0, ולכן המספר שמציבים לא משנה.`;
-  return `מפשטים עד הסוף לפני שמציבים: קודם הסוגריים, אחר כך הכפל ובסוף החילוק. כאן נשאר [[${sp(pw(v, it.e))}]], ולכן הערך תלוי ב-[[${v}]]`;
+  return `מפשטים עד הסוף לפני שמציבים: קודם הסוגריים, אחר כך הכפל ובסוף החילוק. כאן נשאר [[${sp(pw(v, it.e))}]], ולכן התוצאה תלויה ב-[[${v}]]`;
 }
 
 /** the exponents a student gets with the usual slips (each is a counted mistake with its own message) */
@@ -87,7 +87,7 @@ export function slips(it) {
 }
 
 export const NOTE1 = 'כתבו בתיבה מספר שלם: המעריך.';
-export const NOTE2 = 'כתבו בתיבה מספר שלם: הערך.';
+export const NOTE2 = 'כתבו בתיבה מספר שלם: התוצאה.';
 
 /** step 1: the exponent after simplifying */
 export function check1(it, v, vals) {
@@ -117,9 +117,9 @@ export function check2(it, v, c, vals, before = 0) {
   const val = c ** e;
   if (x === val) return { ok: true };
   // e = 0: the value (1) only from the second wrong try; first the rule without it
-  if (e === 0 && !before) return { msg: `חזקה עם מעריך 0 אינה שווה 0 ואינה שווה לבסיס. מה הערך של [[${sp(`${c}^0`)}]]?` };
+  if (e === 0 && !before) return { msg: `חזקה עם מעריך 0 אינה שווה 0 ואינה שווה לבסיס. כמה זה [[${sp(`${c}^0`)}]]?` };
   if (e === 0) return { msg: `[[${sp(`${c}^0`)}]] הוא [[1]], לא [[${x}]]: כל מספר (שאינו 0) בחזקת 0 שווה 1.` };
-  if (e === 1) return { msg: `[[${sp(`${v}^1 = ${v}`)}]], ולכן הערך הוא הערך של [[${v}]]` };
+  if (e === 1) return { msg: `[[${sp(`${v}^1 = ${v}`)}]], ולכן התוצאה היא המספר שהצבתם במקום [[${v}]]` };
   if (x === c * e) return { msg: `[[${sp(`${c}^${e}`)}]] הוא [[${sp(Array(e).fill(c).join(' · '))}]], לא [[${sp(`${c} · ${e}`)}]]` };
   if (x === e ** c) return { msg: `הבסיס הוא [[${c}]] והמעריך [[${e}]]: [[${sp(`${c}^${e}`)}]], לא [[${sp(`${e}^${c}`)}]]` };
   if (x === c + e) return { msg: `חזקה היא כפל חוזר, לא חיבור: [[${sp(`${c}^${e}`)}]] הוא [[${e}]] פעמים [[${c}]] בכפל.` };
@@ -167,7 +167,7 @@ export function makeDeck(r = Math.random) {
         // e = 1: step 2 would only copy the x of the question, so the card ends after step 1
         ...(it.e === 1 ? [] : [{
           label: TEXT.label2, ask: ask2(v, c),
-          row: [{ t: 'm', s: `${v}^${it.e} =` }, { t: 'in', aria: 'הערך', ph: 'ערך', wide: true }],
+          row: [{ t: 'm', s: `${v}^${it.e} =` }, { t: 'in', aria: 'התוצאה', ph: 'תוצאה', wide: true }],
           check: (vals) => { const res = check2(it, v, c, vals, tries); if (res.msg) tries += 1; return res; }, solved: solved2(it, v, c),
         }]),
       ],

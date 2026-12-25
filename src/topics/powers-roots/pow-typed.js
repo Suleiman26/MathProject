@@ -3,7 +3,9 @@
    The screen is ./PowSteps.jsx; each type's own logic file builds its cards:
    card = { key, q, qAria, lesson, steps: [{ label, ask?, row: [piece], check(vals), solved }] }
    piece = { t: 'm', s } (fixed math) | { t: 'in', aria, ph } (a number box) | { t: 'pow', base, aria } (base^□).
-   check(vals) → { empty } | { note } (not counted) | { ok } | { msg } (a counted mistake). */
+   check(vals) → { empty } | { note } (not counted) | { ok } | { msg, bad? } (a counted mistake; bad = the indexes of the
+   wrong boxes, only they turn red; left out = all of them).
+   card.alt = { steps, on, off }: a second way through the same card (one tap, offered while its first step is open). */
 
 export const NB = ' ';
 export const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
@@ -48,6 +50,9 @@ export function weighted(r, pairs) {
   for (const [v, w] of pairs) { if ((x -= w) < 0) return v; }
   return pairs[pairs.length - 1][0];
 }
+
+/** the same wrong answer checked again: a note (not counted), followed by the hint it already got */
+export const SAME = 'כבר בדקתם את התשובה הזאת, שנו אותה ובדקו שוב.';
 
 export const BASE_TEXT = {
   check: 'בדיקה',

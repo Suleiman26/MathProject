@@ -1,6 +1,6 @@
 'use client';
-/* Shared step "fill the template from a tray of tiles, find several ways" (qtypes TL1: pr-3-1-d, pr-4-3-f, st-2-4-f,
-   pr-3-7-f), a StepRun step { kind: 'own', Comp: TileStep, props: { it, rules, text, lead?, aside?, foot? } }.
+/* Shared step "fill the template from a tray of tiles, find several ways" (qtypes TL1: pr-3-1-d, st-2-4-f,
+   pr-4-3-f), a StepRun step { kind: 'own', Comp: TileStep, props: { it, rules, text, lead?, aside?, foot? } }.
    Template + tray = the live tool src/topics/powers-roots/TileTemplate.jsx (tap tile → tap slot, drag, keyboard).
    Above it a row of `need` way-cards and "מצאתם 1 מתוך 3". Nothing moves before "בדיקה" (off until every place is
    full). A check = one stats row (the .step-label names it):

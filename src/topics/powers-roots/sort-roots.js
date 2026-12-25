@@ -53,17 +53,23 @@ export function makeDeck(rand = Math.random) {
 export const asRoot = (x) => `√${x.v}`;
 export const asEq = (x) => `${x.s} = ${asRoot(x)}`;
 
-/** slots[j] = the item in place j (left = small) → { ok, bad: [j: the pair j, j+1 is in the wrong order], msgs } */
+/* the worked example of the second hint: never one of the four cards, nor a number equal to one (√v), so it gives no
+   part of the order away; the whole-number example 4 = √16 is safe on every card (KS starts at 5) */
+export const EXAMPLES = [{ c: 3, n: 10 }, { c: 2, n: 7 }, { c: 4, n: 5 }, { c: 2, n: 15 }, { c: 3, n: 5 }];
+export const exampleFor = (card) => EXAMPLES.find((x) => card.items.every((y) => y.v !== x.c * x.c * x.n && !(y.c === x.c && y.n === x.n)));
+
+/** slots[j] = the item in place j (left = small) → { ok, bad: [j: the pair j, j+1 is in the wrong order], msgs }.
+    msgs (board #207, Sulaiman): the 1st wrong order gives the idea, from the 2nd on also a worked example. */
 export function check(card, slots, tries = 0) {
   const it = card.items;
   const bad = [];
   for (let j = 0; j + 1 < slots.length; j++) if (it[slots[j]].v > it[slots[j + 1]].v) bad.push(j);
   if (!bad.length) return { ok: true, bad, msgs: [] };
-  const msgs = bad.map((j) => `בין [[${it[slots[j]].s}]] ל-[[${it[slots[j + 1]].s}]] הסדר הפוך.`);
-  msgs.push(TEXT.how);
+  const msgs = [TEXT.how];
   if (tries >= 1) {
-    const a = it[slots[bad[0]]], b = it[slots[bad[0] + 1]];
-    msgs.push(`רמז: [[${asEq(b)}]] ו-[[${asEq(a)}]], ועכשיו קל להשוות.`);
+    const { c, n } = exampleFor(card);
+    msgs.push(`לדוגמה: [[${c} = √${c * c}]], ולכן [[${c}√${n} = √(${c * c} · ${n}) = √${c * c * n}]]`);
+    msgs.push('גם מספר שלם לבדו אפשר לכתוב כשורש: [[4 = √16]]');
   }
   return { ok: false, bad, msgs };
 }
@@ -79,13 +85,14 @@ export const TEXT = {
   small: 'הכי קטן',
   big: 'הכי גדול',
   slot: (j) => `מקום ${j + 1} מתוך 4, מהקטן לגדול`,
-  how: 'הכניסו כל מקדם לשורש, והשוו את המספרים שבתוך השורש.',
+  how: 'רמז: הכניסו את המספר שמחוץ לשורש אל תוך השורש. כשכל מספר כתוב כשורש אחד, משווים רק את מה שבתוך השורש.',
   all: 'שימו את כל ארבעת הכרטיסים בשורה, ואז לחצו בדיקה',
   pickFirst: 'לחצו קודם על כרטיס, ואז על המקום שלו',
   wrong: 'הסדר עוד לא נכון. איפה שהסימן אדום, שני המספרים בסדר הפוך.',
   win: 'כל הכבוד! הסדר נכון.',
   /* the win banner: no math (mp-runtime skips a feedback node with more than 40 elements; the one-root forms are under the cards) */
-  rule: 'מכניסים כל מקדם לשורש, וכך כל מספר נכתב כשורש אחד, כמו מתחת לכרטיסים. אחר כך משווים את המספרים שבתוך השורש.',
+  rule: 'מכניסים את המספר שמחוץ לשורש אל תוך השורש, וכך כל מספר נכתב כשורש אחד, כמו מתחת לכרטיסים. אחר כך משווים את המספרים שבתוך השורש.',
+  swapped: 'הסדר הפוך',
   check: 'בדיקה',
   show: 'הצגת התשובה',
   next: 'תרגיל חדש',

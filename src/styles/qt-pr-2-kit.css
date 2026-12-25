@@ -1,4 +1,4 @@
-/* Shared kit of the chapter-2 "discover" types (qtypes pr-2-2-e, pr-2-3-d, pr-2-4-f, pr-2-6-d):
+/* Shared kit of the chapter-2 "discover" types (qtypes pr-2-2-e, pr-2-3-d, pr-2-4-f):
    src/topics/powers-roots/pow-kit.jsx. Prefix pk-; the type's root carries class "pk". Powers-roots page only.
    The topic's legacy CSS sets input sizes, so the range input is drawn here from scratch. */
 @layer page {

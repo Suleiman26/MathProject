@@ -1,5 +1,5 @@
 /* "מי הבסיס? סוגריים ומינוס" (qtypes pr-1-1-b), tab "תרגול נוסף" of chapter "1. הבנת חזקות".
-   Two expressions that look almost the same; for each the student types the base and the value.
+   Two expressions that look almost the same; for each the student types the base and the result (the word "תוצאה", never "ערך": it looks like "מעריך", board #196).
    Pure logic, no React. Tests: node --test src/topics/powers-roots/base-sign.test.mjs
 
    Israeli school convention: a power binds tighter than a minus sign in front of it.
@@ -176,7 +176,7 @@ export function lesson(p) {
   const { a, n } = p;
   const v = pow(a, n);
   if (p.fam === 'E') return `[[(-${a})^${n} = ${v}]] אבל [[-${a}^${n} = -${v}]]. בלי סוגריים, המינוס לא שייך לבסיס.`;
-  if (p.fam === 'O') return `לשני הביטויים אותו ערך, [[-${v}]], אבל הבסיס שונה: ב-[[(-${a})^${n}]] הבסיס הוא [[-${a}]], וב-[[-${a}^${n}]] הבסיס הוא [[${a}]]`;
+  if (p.fam === 'O') return `לשני הביטויים אותה תוצאה, [[-${v}]], אבל הבסיס שונה: ב-[[(-${a})^${n}]] הבסיס הוא [[-${a}]], וב-[[-${a}^${n}]] הבסיס הוא [[${a}]]`;
   return `ב-[[(-${a}^${n})]] הסוגריים עוטפים את המינוס ואת החזקה יחד, ובכל זאת החזקה חלה רק על [[${a}]]`;
 }
 

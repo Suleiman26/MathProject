@@ -62,7 +62,17 @@ test('messages and lesson: true, clean, no full stop after math', () => {
       const res = check(c, slots, tries);
       if (res.ok) { assert.deepEqual(slots, c.order); continue; }
       for (const j of res.bad) assert.ok(less(c.items[slots[j + 1]].s, c.items[slots[j]].s));
-      assert.equal(res.msgs.length, res.bad.length + 1 + (tries ? 1 : 0));
+      // 1st: the idea only (no numbers); from the 2nd: a worked example that is on none of the four cards
+      assert.equal(res.msgs.length, tries ? 3 : 1);
+      assert.ok(!/\[\[/.test(res.msgs[0]) && /תוך השורש/.test(res.msgs[0]));
+      if (tries) {
+        const eqs = res.msgs.slice(1).flatMap((m) => [...m.matchAll(/\[\[([^\]]*)\]\]/g)].map((x) => x[1]));
+        assert.equal(eqs.length, 3);
+        for (const e of eqs) {
+          assert.ok(chainTrue(e), e);
+          for (const p of e.split(' = ')) for (const x of c.items) { const A = sq(p), B = sq(x.s); assert.ok(A[0] * B[1] !== B[0] * A[1], `${p} is on the card ${x.s}`); }
+        }
+      }
       for (const m of res.msgs) { textOk(assert, m); assert.ok(!/\]\]\./.test(m), m); }
     }
     const l = lesson(c); textOk(assert, l); assert.ok(!/\]\]\./.test(l));

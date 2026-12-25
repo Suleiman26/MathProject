@@ -88,7 +88,7 @@ export function makeDeck(r = Math.random) {
         },
         {
           label: TEXT.label2,
-          row: [{ t: 'm', s: `${it.c}^${it.n} =` }, { t: 'in', aria: 'הערך', max: 13, cls: 'pq2-long' }],
+          row: [{ t: 'm', s: `${it.c}^${it.n} =` }, { t: 'in', aria: 'התוצאה', max: 13, cls: 'pq2-long' }],
           check: (vals) => checkValue(it, vals),
           solved: valueSolved(it),
         },

@@ -199,7 +199,7 @@ test("expansion lines and the closing lines", () => {
   assert.equal(expansion(makeExpr("par", 2, 6)), "[[(-2)^6 = 64]]");
   assert.equal(expansion(makeExpr("neg", 3, 4)), "[[-3^4 = -81]]");
   assert.equal(lesson(makePair("E", 3, 2)), "[[(-3)^2 = 9]] אבל [[-3^2 = -9]]. בלי סוגריים, המינוס לא שייך לבסיס.");
-  assert.equal(lesson(makePair("O", 2, 3)), "לשני הביטויים אותו ערך, [[-8]], אבל הבסיס שונה: ב-[[(-2)^3]] הבסיס הוא [[-2]], וב-[[-2^3]] הבסיס הוא [[2]]");
+  assert.equal(lesson(makePair("O", 2, 3)), "לשני הביטויים אותה תוצאה, [[-8]], אבל הבסיס שונה: ב-[[(-2)^3]] הבסיס הוא [[-2]], וב-[[-2^3]] הבסיס הוא [[2]]");
   assert.equal(lesson(makePair("B", 3, 2)), "ב-[[(-3^2)]] הסוגריים עוטפים את המינוס ואת החזקה יחד, ובכל זאת החזקה חלה רק על [[3]]");
   assert.equal(countLine(1), "פתרתם תרגיל אחד");
   assert.equal(countLine(4), "פתרתם 4 תרגילים");

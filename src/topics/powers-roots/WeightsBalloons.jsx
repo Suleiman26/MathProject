@@ -1,10 +1,10 @@
 'use client';
 /* "משקולות ובלונים" (qtypes pr-3-6-d): a chip of tab "תרגול נוסף" in chapter "3. פרמטרי", group "ו. חזקה שלילית"
    (src/components/MoreTab.jsx via ./more.jsx Ch3More; link ?ch=3. פרמטרי&sub=תרגול נוסף&type=pr-3-6-d).
-   An exponent balance (./ExpBalance.jsx, shared with pr-3-4-e): a weight is x (it pulls the pan down), a balloon is
+   An exponent balance (./ExpBalance.jsx): a weight is x (it pulls the pan down), a balloon is
    x⁻¹ (it lifts it). The right pan holds the target power; the left pan a given power, and the student adds weights
-   and balloons to it (− / + for each, 0–10). The beam is LOCKED level while adding and "בדיקה" releases it (as in
-   pr-3-4-e): a live beam would give every card away by tapping until it is level. The sum under the left pan shows
+   and balloons to it (− / + for each, 0–10). The beam is LOCKED level while adding and "בדיקה" releases it:
+   a live beam would give every card away by tapping until it is level. The sum under the left pan shows
    its total only once the beam is released. Checked by value: any mix with the right total wins.
    Frame, banner, double taps: ../statistics/more-run.jsx (StepRun); check / show / messages: the shared FigStep
    (@/components/geo/steps). Logic: ./weights-balloons.js. Styles: src/styles/qt-pr-3-6-d.css (pwb-) + peb-. */

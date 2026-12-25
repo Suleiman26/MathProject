@@ -54,7 +54,7 @@ test('exact check of every shown solution (v = 2, 3, 7): right lines equal line 
     assert.ok(same(evalLine(`${ok.K4}x^{${ok.E4}}`, 'x', 5n), evalLine(R[0], 'x', 5n)));
     assert.deepEqual(checkFix(it, ok, w, [String(ok.K4), String(ok.E4)]), { ok: true });
     const shownBack = checkFix(it, ok, w, [String(w.K4), String(w.E4)]);
-    assert.ok(shownBack.msg && shownBack.msg.includes(`שורה ${it.line}`));
+    assert.ok(shownBack.msg && shownBack.msg.includes('השורה המסומנת'));
     for (const t of [fineText(it, w, it.line === 2 ? 3 : 2), mistakeText(it, ok, 'x'), checkFix(it, ok, w, [String(ok.K4 + 1), String(ok.E4)]).msg, checkFix(it, ok, w, [String(ok.K4), String(ok.E4 + 1)]).msg]) {
       assert.ok(t && !/undefined|NaN|  |\]\]\./.test(t), t);
       assert.equal((t.match(/\[\[/g) || []).length, (t.match(/\]\]/g) || []).length);
@@ -94,8 +94,40 @@ test('the deck: two steps, choices 2–4, no card twice within 10', () => {
     assert.ok(!seen.slice(-10).includes(k));
     seen.push(k);
     assert.deepEqual(c.steps[0].choices.map((x) => x.key), [2, 3, 4]);
+    // the button IS the line: the choice shows exactly the line it stands for, and the exercise is the question itself
+    assert.deepEqual([c.q, ...c.steps[0].choices.map((x) => x.s)], c.lines);
     assert.deepEqual(c.steps[0].check(c.wrong), { ok: true });
-    for (const k2 of [2, 3, 4].filter((x) => x !== c.wrong)) assert.ok(c.steps[0].check(k2).msg.startsWith(`בשורה ${k2} אין טעות`));
+    for (const k2 of [2, 3, 4].filter((x) => x !== c.wrong)) assert.match(c.steps[0].check(k2).msg, /^השורה שלחצתם עליה נכונה, היא שווה לשורה שמעליה/);
+    // no line numbers anywhere (board #205)
+    for (const t of [c.steps[0].solvedText, c.steps[1].ask, ...[2, 3, 4].filter((x) => x !== c.wrong).map((x) => c.steps[0].check(x).msg)]) assert.ok(!/שורה \d/.test(t), t);
     assert.ok(!/undefined|NaN/.test(c.qAria + c.steps[1].solved));
   }
+});
+
+test('the wrong line really is the only one that does not equal the line above it, on 4000 dealt cards', () => {
+  const d = makeDeck(seeded(21));
+  for (let i = 0; i < 4000; i++) {
+    const c = d();
+    const val = (x) => c.lines.map((l) => evalLine(l, c.v, x));
+    const [A, C] = [val(3n), val(7n)];
+    const differ = [2, 3, 4].filter((k) => !same(A[k - 1], A[k - 2]) || !same(C[k - 1], C[k - 2]));
+    assert.deepEqual(differ, [c.wrong], c.lines.join(' ; '));
+  }
+});
+
+test('the place is random: a third each, every ordered pair of places follows, never three times running', () => {
+  const d = makeDeck(seeded(5)); const N = 9000; const seen = []; const pairs = {}; const kinds = {};
+  for (let i = 0; i < N; i++) { const c = d(); seen.push(c.wrong); kinds[`${c.it.T} ${c.it.kind}`] = (kinds[`${c.it.T} ${c.it.kind}`] || 0) + 1; }
+  for (let i = 1; i < N; i++) { const k = `${seen[i - 1]}${seen[i]}`; pairs[k] = (pairs[k] || 0) + 1; }
+  for (const k of [2, 3, 4]) assert.ok(Math.abs(seen.filter((x) => x === k).length / N - 1 / 3) < 0.02);
+  for (const a of [2, 3, 4]) for (const b of [2, 3, 4]) assert.ok(pairs[`${a}${b}`] / N > 0.07, `${a}${b}`);
+  for (let i = 2; i < N; i++) assert.ok(!(seen[i] === seen[i - 1] && seen[i] === seen[i - 2]));
+  assert.equal(Object.keys(kinds).length, Object.values(ERRS).flatMap((x) => Object.values(x).flat()).length);
+});
+
+test("Sulaiman's own card: 8t^4 · 4t^2 = 12t^6 is the wrong line, and the line above it is explained", () => {
+  const it = ITEMS.T2[4].find((x) => x.c === 2 && x.n === 3 && x.a === 2 && x.b === 2 && x.d === 4 && x.g === 2 && x.kind === 'ADDCOEF');
+  const w = chain(it, { line: 4, kind: 'ADDCOEF' });
+  assert.deepEqual(lines(it, w, 't'), ['(2t^2)^3 · t^{-2} · 4t^2', '8t^6 · t^{-2} · 4t^2', '8t^4 · 4t^2', '12t^6']);
+  assert.match(mistakeText(it, chain(it, null), 't').replace(/\u00a0/g, ' '), /8 · 4 = 32/);
 });

@@ -27,7 +27,7 @@ export function leftSolved(it, e) { const [, , c] = inner(it, e); return `${e.L}
 export function rightSolved(it, e) { const [x, y] = inner(it, e); return `${e.R} = ${x ** it.n} ${e.op} ${y ** it.n} = ${e.rv}`; }
 export const isTrue = (e) => e.lv === e.rv;
 
-export const NOTE = 'כתבו בכל תיבה מספר שלם: הערך של כל אגף.';
+export const NOTE = 'כתבו בכל תיבה מספר שלם: התוצאה של כל אגף.';
 const VERB = { '·': 'כופלים', '+': 'מחברים', '-': 'מחסרים' };
 
 export function checkSides(it, e, vals) {

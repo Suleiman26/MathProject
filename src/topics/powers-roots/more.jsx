@@ -31,7 +31,6 @@ import RootOut from './RootOut';
 import RootSum from './RootSum';
 import BackCheck from './BackCheck';
 import MakeOne from './MakeOne';
-import WhoBigger from './WhoBigger';
 import RootPower from './RootPower';
 import NegCoef from './NegCoef';
 import CoefMul from './CoefMul';
@@ -62,7 +61,6 @@ import ThreeSubs from './ThreeSubs';
 import SameQuot from './SameQuot';
 import FactorGrid from './FactorGrid';
 import TenZeros from './TenZeros';
-import PowLine from './PowLine';
 import MulPyramid from './MulPyramid';
 import WhereWrong from './WhereWrong';
 import GardenFence from './GardenFence';
@@ -81,7 +79,6 @@ import RootFill from './RootFill';
 import BaseDisguise from './BaseDisguise';
 import SplitBase from './SplitBase';
 import { lazyType } from '@/components/geo/GeoHost';
-import TwoPans from './TwoPans';
 import WeightsBalloons from './WeightsBalloons';
 
 const MORE = [
@@ -127,7 +124,6 @@ const MORE2 = [
   { id: 'pr-2-6-b', label: 'שבר בחזקה שלילית', Comp: FracNeg, group: '6. חזקה שלילית' },
   { id: 'pr-2-6-c', label: 'מינוס במעריך או בבסיס?', Comp: MinusWhere, group: '6. חזקה שלילית' },
   { id: 'pr-2-6-g', label: 'עשרוני כחזקה של 10', Comp: DecTen, group: '6. חזקה שלילית' },
-  { id: 'pr-2-6-d', label: 'חזקות על הציר', Comp: PowLine, group: '6. חזקה שלילית' },
   { id: 'pr-2-6-f', label: 'חוצים את האפס', Comp: CrossZero, group: '6. חזקה שלילית' },
 ];
 
@@ -153,13 +149,11 @@ const MORE3 = [
   { id: 'pr-3-4-g', label: 'בודקים בכפל', Comp: BackCheck, group: 'ד. חילוק' },
   { id: 'pr-3-4-b', label: 'מהשטח לצלע', Comp: AreaSide, group: 'ד. חילוק' },
   { id: 'pr-3-4-c', label: 'שתי אותיות ומעריך סמוי', Comp: TwoLetDiv, group: 'ד. חילוק' },
-  { id: 'pr-3-4-e', label: 'מאזניים של שני צדדים', Comp: TwoPans, group: 'ד. חילוק' },
   { id: 'pr-3-5-b', label: 'השלימו כך שייצא 1', Comp: MakeOne, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-c', label: 'פשטו ואז הציבו', Comp: ZeroSub, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-g', label: 'אפס שמתגלה בסוף', Comp: ZeroEnd, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-d', label: 'ה-x שמקלקל', Comp: ZeroBreak, group: 'ה. חזקה אפס' },
   { id: 'pr-3-5-f', label: 'אחד או לא אחד?', Comp: OneOrNot, group: 'ה. חזקה אפס' },
-  { id: 'pr-3-6-h', label: 'מי גדול יותר?', Comp: WhoBigger, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-a', label: 'איזו כתיבה נכונה?', Comp: WhichWrite, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-g', label: 'מציבים שלושה מספרים', Comp: ThreeSubs, group: 'ו. חזקה שלילית' },
   { id: 'pr-3-6-e', label: 'ככל ש-x גדל', Comp: GrowShrink, group: 'ו. חזקה שלילית' },
@@ -168,7 +162,6 @@ const MORE3 = [
   { id: 'pr-3-7-b', label: 'איפה השתבש?', Comp: WhereWrong, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-d', label: 'התאמת ביטויים', Comp: MatchExpr, group: 'ז. ביטוי מעורב' },
   { id: 'pr-3-7-e', label: 'שתי דרכים', Comp: TwoWays, group: 'ז. ביטוי מעורב' },
-  { id: 'pr-3-7-f', label: 'ממציאים תרגיל', Comp: lazyType(() => import('./MakeExercise')), group: 'ז. ביטוי מעורב' },
 ];
 
 let lastType3 = null; // chapter 3: the chip chosen last, kept while the page is open
