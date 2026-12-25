@@ -44,6 +44,9 @@
   html[data-page="triangles"] #root .srn.gst.th-deg .stn-in { order: 2; }
 
   @media (max-width: 639.98px) {
+    /* 3-2-c: which triangle's area is asked stays readable on a phone, above its box (board 229) */
+    html[data-page="triangles"] #root .srn.gst.th-named .stn-step:not(.stn-step ~ .stn-step) .stn-name { position: static; width: auto; height: auto; overflow: visible; clip-path: none; grid-column: 1 / -1; }
+    html[data-page="triangles"] #root .srn.gst.th-named .stn-step:not(.stn-step ~ .stn-step) .stn-ask { align-items: end; }
     html[data-page="triangles"] #root .srn.gst.th-deg .stn-row { grid-template-columns: .7em 96px; }
   }
   @media (max-width: 419.98px) {

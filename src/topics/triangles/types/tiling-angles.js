@@ -58,7 +58,7 @@ export function makeCard(r, kind, key) {
   const pairs = (size) => sides.flatMap((s, i) => sides.slice(i + 1).filter((t) => between(letters, s, t) === size).map((t) => [segId(s), segId(t)]));
   const msg = (v) => { const x = between(letters, v[0].slice(2), v[1].slice(2)); return x === null ? 'שתי הצלעות לא יוצאות מאותה נקודה' : HOLDS[x]; };
   const round = (i, size) => ({
-    label: TEXT.labels[i], ask: `לחצו על שתי צלעות שיש ביניהן זווית של [[${size}°]]`, need: 2, size, right: shuffle(r, pairs(size)), msg,
+    label: TEXT.labels[i], ask: `לחצו על שתי צלעות שיש ביניהן זווית של [[${size}°]]`, need: 2, size, tone: ['a', 'b'][i], bead: `${i + 1}`, right: shuffle(r, pairs(size)), msg,
     solved: size === 60 ? 'בין הצלעות נמצא משולש אחד: [[60°]]' : size === 120 ? 'בין הצלעות נמצאים שני משולשים: [[2 * 60° = 120°]]' : 'הצלעות על ישר אחד, ובצד אחד שלו שלושה משולשים: [[3 * 60° = 180°]]',
   });
   const n = a3 / 60, count = n === 1 ? 'משולש אחד' : n === 2 ? 'שני משולשים' : 'שלושה משולשים';
@@ -71,7 +71,7 @@ export function makeCard(r, kind, key) {
   };
   return {
     key, kind, letters, turn, fig, targets: byName(sides.map((s) => target(s))), rounds: [round(0, a1), round(1, a2)],
-    marked: { fig: figOf(letters, turn3, { lettered: false, mark }), states: { mark: 'focus' }, size: a3, at: mark },
+    marked: { fig: figOf(letters, turn3, { lettered: false, mark }), states: { mark: 'tone-c', ...Object.fromEntries(mark.slice(1).map((p) => [`g:${[mark[0], p].sort((x, y) => x - y).join('-')}`, 'tone-c'])) }, size: a3, at: mark },
     num: { label: TEXT.labels[2], rows: [{ name: 'הזווית', unit: 'מעלות' }], check: (vals) => checkBoxes([a3], vals, (i, v) => m3(v), ['זווית']), solved: `בתוך הזווית יש ${count}: [[${n === 1 ? '' : `${n} * 60° = `}${a3}°]]` },
     figLabel: 'ריצוף של משולשים שווי צלעות. שתים עשרה הצלעות שסביב הנקודה האמצעית כהות', markLabel: 'ריצוף של משולשים שווי צלעות, ובו זווית אחת מסומנת',
     sig: `${kind}${letters.join('')}${turn}${mark}`,

@@ -10,7 +10,7 @@ export const TEXT = {
   labels: ['1. בסיס וגובה', '2. בסיס אחר והגובה שלו', '3. שטח המשולש'],
   ask1: 'לחצו על שני קטעים: בסיס והגובה שלו', ask2: 'יש עוד זוג כזה. לחצו על בסיס אחר ועל הגובה שלו',
   hint: 'לחצו על שני קטעים, ואחר כך על "בדיקה"', empty: 'קודם לחצו על שני קטעים בציור',
-  given: 'עכשיו נתונים כל האורכים, בס"מ. מה שטח המשולש?',
+  given: (name) => `עכשיו נתונים כל האורכים, בס"מ. מה שטח המשולש [[${name}]]?`,
   lesson: 'לכל בסיס יש גובה משלו, אבל השטח של המשולש הוא אותו שטח: בסיס כפול הגובה שלו, חלקי [[2]]',
 };
 /** [the corner with the right angle, the two others, the foot of the height] */
@@ -59,14 +59,16 @@ export function makeCard(rnd, kind, key) {
     rounds: (first) => {
       const one = first && pairOf(first), other = one === hypPair ? legsPair : hypPair;
       return [
-        { label: TEXT.labels[0], ask: TEXT.ask1, need: 2, right: [legsPair, hypPair], answer: rndFirst(kind) ? legsPair : hypPair, msg, solved: (v) => said[(pairOf(v) || legsPair).join()] },
+        { label: TEXT.labels[0], ask: TEXT.ask1, need: 2, tone: 'a', bead: '1', right: [legsPair, hypPair], answer: rndFirst(kind) ? legsPair : hypPair, msg, solved: (v) => said[(pairOf(v) || legsPair).join()] },
         {
-          label: TEXT.labels[1], ask: TEXT.ask2, need: 2, answer: other, solved: said[other.join()],
+          label: TEXT.labels[1], ask: TEXT.ask2, need: 2, tone: 'b', bead: '2', answer: other, solved: said[other.join()],
           check: (v) => (one && pairOf(v) === one ? { empty: true, note: 'את הזוג הזה כבר ראינו. חפשו זוג אחר' } : pairOf(v) === other ? { ok: true } : { ok: false, msg: msg(v) }),
         },
       ];
     },
-    area: { label: TEXT.labels[2], rows: [{ name: 'השטח', unit: CM2 }], check: (vals) => checkBoxes([S], vals, (i, v) => mS(v), ['שטח']), solved: areaOf },
+    /** the colours of step 3: each pair keeps the one of its round. → [the legs' tone, the other pair's tone] */
+    tones: (first) => (pairOf(first || legsPair) === hypPair ? ['b', 'a'] : ['a', 'b']),
+    area: { label: TEXT.labels[2], rows: [{ name: 'השטח', unit: CM2 }], ask: TEXT.given(abc(r + p + q)), check: (vals) => checkBoxes([S], vals, (i, v) => mS(v), ['שטח']), solved: areaOf },
     figLabel: `משולש ${abc(r + p + q)} עם זווית ישרה ליד ${r}, והגובה ${AD} ליתר`, numLabel: `אותו משולש: ${AB} שווה ${a}, ${AC} שווה ${b}, ${BC} שווה ${c}, ${AD} שווה ${h}`,
     sig: `${kind}${l.join('')}${Math.round(turn)}`,
   };

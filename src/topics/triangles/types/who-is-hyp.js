@@ -3,8 +3,9 @@
    always the slanted line. The square of the right angle comes with the answer of step 1, the lengths with that of step 2.
    Pure, no React. Tests: ./who-is-hyp.test.mjs */
 import { bag, deckOf, pick, shuffle } from '../../equations-advanced/more-kit.js';
-import { ctx, diagId, diagText, fit, block, ground, ladder, path, pole, trees, wall } from '../../../components/geo/ctx.js';
+import { diagId, diagText, fit } from '../../../components/geo/ctx.js';
 import { turned } from './a6-kit.js';
+import { sceneUnder } from './scenes.js';
 
 export const TEXT = {
   title: 'מי היתר בסיפור?', labels: ['1. מי זה מי?', '2. האורך המתאים'], hyp: 'מי היתר במשולש?', legs: 'מי שני הניצבים במשולש?',
@@ -71,10 +72,10 @@ export function figOf(kind, [up, base, hyp], { flip = false, turn = 0, names = [
   const len = (a, b, v) => ({ a, b, value: String(v) });
   if (kind === 'yard') {
     const S = 'S', f = { points: turned({ ...raw, [S]: [base, up] }, 0, flip), hide: [R, P, Q, S], polys: [{ id: 'q', pts: [R, P, S, Q] }], segs: [{ a: P, b: Q, kind: 'main' }], sides: [len(R, P, up), len(R, Q, base)], angles: [{ id: 'sq', v: R, a: P, b: Q, right: true }] };
-    return { fig: diagText(f, [P, Q], hyp, { at: [0.25, 0.6] }), under: ctx(trees([P, Q, S], [P, Q]), path([P, Q])), ids: { up: `s:${[R, P].sort().join('')}`, base: `s:${[R, Q].sort().join('')}`, hyp: diagId(P, Q) } };
+    return { fig: diagText(f, [P, Q], hyp, { at: [0.25, 0.6] }), under: sceneUnder('yard', [R, P, Q]), ids: { up: `s:${[R, P].sort().join('')}`, base: `s:${[R, Q].sort().join('')}`, hyp: diagId(P, Q) } };
   }
   const fig = { points: turned(raw, turn, flip), ...(kind === 'park' ? {} : { hide: [R, P, Q] }), polys: [{ id: 't', pts: [R, P, Q] }], segs: [], sides: [len(R, P, up), len(R, Q, base), len(P, Q, hyp)], angles: [{ id: 'sq', v: R, a: P, b: Q, right: true }] };
-  const under = { cable: () => ctx(pole([R, P]), ground([R, Q])), zip: () => ctx(pole([R, P]), ground([R, Q])), ladder: () => ctx(wall([R, P], { floor: { from: Q } }), ladder([Q, P])), ramp: () => ctx(block([R, P]), ground([Q, R], { ends: [Q] })), park: () => ctx(trees([R, P, Q], [P, Q])) }[kind]();
+  const under = sceneUnder(kind, names);
   return { fig, under, ids: Object.fromEntries([['up', R, P], ['base', R, Q], ['hyp', P, Q]].map(([k, a, b]) => [k, `s:${[a, b].sort().join('')}`])) };
 }
 const PAIR = { legs: ['up', 'base'], withUp: ['hyp', 'up'], withBase: ['hyp', 'base'] };
@@ -89,7 +90,7 @@ export function makeCard(r, [story, one, two], key) {
   const hint = two === 'hyp' ? '' : ` ${W.longer[big]}.`, end = `${W.end[ask]} ${m(val[ask])}`;
   const legWhy = two === 'long' ? 'הניצב הארוך' : 'הניצב הקצר';
   const it = {
-    key, story, one, two, size, flip, turn, fig, h, ok, under: raw.under, ids: raw.ids, ask, nums, end, sig: `${story}${size[0]}`, text: W.text,
+    key, story, one, two, size, flip, turn, fig, h, ok, under: raw.under, names: park ? [park.R, park.P, park.Q] : ['R', 'P', 'Q'], ids: raw.ids, ask, nums, end, sig: `${story}${size[0]}`, text: W.text,
     figLabel: `ציור של הסיפור: ${W.text.replace(/\[\[|\]\]/g, '')}`,
     first: one === 'hyp'
       ? { label: TEXT.labels[0], ask: TEXT.hyp, opts: shuffle(r, ['hyp', 'up', 'base'].map((k) => ({ key: k, text: W.name[k] }))), right: 'hyp', wrong: (k) => W.no[k] }

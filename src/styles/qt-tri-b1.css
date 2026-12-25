@@ -6,6 +6,7 @@
   html[data-page="triangles"] #root .tb1 .gk-ln--ext { display: none; }   /* drawn as two halves with a gap: marksOn */
   html[data-page="triangles"] #root .tb1-givens { display: grid; gap: 6px; margin: 0 0 4px; padding: 0; list-style: none; }
   html[data-page="triangles"] #root .tb1-givens li { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); direction: ltr; min-height: 34px; align-items: center; justify-items: center; border-radius: 10px; background: var(--surface-2, #f7f6f3); font-weight: 700; white-space: nowrap; }
+  html[data-page="triangles"] #root .tb1-other { padding: 1px 4px 2px; margin-inline: -1px; border-radius: 6px; background: var(--a-100); color: var(--a-900); font-weight: 800; white-space: nowrap; }
   /* tri-3-4-f: a card of two lines */
   html[data-page="triangles"] #root .tb1-head { display: block; font-size: .84rem; font-weight: 600; color: var(--ink-2); }
   html[data-page="triangles"] #root .tb1-nums { display: block; font-size: 1.04rem; font-weight: 700; color: var(--ink); white-space: nowrap; }

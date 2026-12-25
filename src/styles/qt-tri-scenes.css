@@ -1,0 +1,57 @@
+/* Painted story scenes of the right triangles (src/topics/triangles/types/Scenes.jsx). Prefix ths-. Pale on purpose: the figure's black lines,
+   its accent marks and the numbers always lead. Loaded only by the types that use it. */
+@layer page {
+  /* the picture IS the stage: no white strips beside it on a wide card */
+  html[data-page="triangles"] #root .gk-stage.gk-stage--scene { padding: 0; overflow: hidden; width: fit-content; max-width: 100%; margin-inline: auto; }
+  html[data-page="triangles"] #root .gk-stage--scene .gk-fig { display: block; }
+  .gk-stage--scene .gk-t { stroke-width: 4px; }
+  .ths-clear { display: none; }
+  .ths-shade { fill: #1f3b12; opacity: .16; }
+  .ths-lit { fill: #fff; fill-opacity: .5; }
+  .ths-lit.is-room { fill-opacity: .55; }
+
+  .ths-sky-a { stop-color: #cfeafc; } .ths-sky-b { stop-color: #f1faff; }
+  .ths-cloud { fill: #fff; opacity: .92; }
+  .ths-hill { fill: #cfeab8; }
+  .ths-grass-a { stop-color: #aedd84; } .ths-grass-b { stop-color: #c9eaa8; }
+  .ths-turf-edge { stroke: #7fbf52; stroke-width: 2.5; }
+
+  .ths-steel-a { stop-color: #aeb8c4; } .ths-steel-b { stop-color: #f4f7fa; } .ths-steel-c { stop-color: #8c98a6; }
+  .ths-foot { fill: #7d8895; }
+  .ths-gold { fill: #f6b93b; stroke: #c98a12; stroke-width: 1; }
+  .ths-flag-a { stop-color: #ff9a3d; } .ths-flag-b { stop-color: #f4761b; }
+  .ths-peg { fill: #b9783f; stroke: #7c4b22; stroke-width: 1; stroke-linejoin: round; }
+  .ths-peg-top { fill: #7b8794; }
+
+  .ths-room-a { stop-color: #fdf8ee; } .ths-room-b { stop-color: #f8eeda; }
+  .ths-mortar { fill: #fbeee4; }
+  .ths-brick { fill: #ecbfa4; } .ths-brick.is-1 { fill: #e8b497; } .ths-brick.is-2 { fill: #f0c9b1; }
+  .ths-floor { fill: #ecd6b4; }
+  .ths-floor-edge { stroke: #c59f68; stroke-width: 2.5; }
+  .ths-plank { stroke: #d9bd90; stroke-width: 1.2; }
+  .ths-rail { stroke: #b9762f; stroke-width: 5.4; stroke-linecap: round; }
+  .ths-rail-hi { stroke: #f0b567; stroke-width: 3; stroke-linecap: round; }
+  .ths-rung { stroke: #d08f41; stroke-width: 3.4; stroke-linecap: round; }
+
+  .ths-stage { fill: #b9c4d2; } .ths-stage-line { stroke: #a3b0c0; stroke-width: 1.4; }
+  .ths-deck { fill: #c98b4b; }
+  .ths-wood-a { stop-color: #fbe3bd; } .ths-wood-b { stop-color: #f5d29c; }
+  .ths-ramp-top { stroke: #d79a55; stroke-width: 13; }
+
+  .ths-post { stroke: #a86f38; stroke-width: 5; }
+  .ths-brace { fill: none; stroke: #cf9a5f; stroke-width: 2.6; }
+  .ths-bar { stroke: #a86f38; stroke-width: 2.6; stroke-linecap: round; } .ths-bar.is-thin { stroke-width: 1.6; }
+  .ths-mat { fill: #3b82f6; stroke: #1d5fd0; stroke-width: 1; }
+
+  .ths-lawn { fill: #d3edb9; }
+  .ths-lawn-lit { fill: #ebf8dc; }
+  .ths-way { fill: none; stroke: #f3ddb0; stroke-width: 9; stroke-linejoin: round; }
+  .ths-way-edge { fill: none; stroke: #d8b87c; stroke-width: 12; stroke-linejoin: round; }
+  .ths-pave { fill: #e7e0d2; } .ths-pave-lit { fill: #fffaf0; }
+  .ths-court { fill: #f0a35e; } .ths-court-line { fill: none; stroke: #fff; stroke-width: 1.3; }
+
+  .ths-soil { fill: #e6cba6; } .ths-soil-bits { fill: none; stroke: #c39a68; stroke-width: 2; stroke-linecap: round; }
+  .ths-stone { fill: #f1ede4; }
+  .ths-turf { fill: #a9dc7a; } .ths-turf-bits { fill: none; stroke: #7fc04c; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .ths-paint { fill: #dff1fd; } .ths-paint-brick { fill: #a9d9f8; }
+}

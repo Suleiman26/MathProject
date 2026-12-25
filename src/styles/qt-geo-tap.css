@@ -22,6 +22,22 @@
   .gk-gt-none.is-ok { background: var(--ok-50); box-shadow: inset 0 0 0 2px var(--ok-500); opacity: 1; }
   .gk-gt-none:focus-visible { outline: 2px solid var(--a-600); outline-offset: 2px; }
 
+  /* the colour of a finished question (GeoTap `tone`): violet, orange, teal. Never green / red (right / wrong) or the accent (what is chosen now) */
+  .is-tone-a { --gk-tone: #6d28d9; --gk-tone-soft: #ede9fe; }
+  .is-tone-b { --gk-tone: #c2410c; --gk-tone-soft: #ffedd5; }
+  .is-tone-c { --gk-tone: #0f766e; --gk-tone-soft: #ccfbf1; }
+  .gk-ln:is(.is-tone-a, .is-tone-b, .is-tone-c) { stroke: var(--gk-tone); stroke-width: 4; }
+  .gk-mark:is(.is-tone-a, .is-tone-b, .is-tone-c) { stroke: var(--gk-tone); stroke-width: 2.6; }
+  .gk-sector:is(.is-tone-a, .is-tone-b, .is-tone-c) { fill: var(--gk-tone-soft); }
+  .gk-t:is(.is-tone-a, .is-tone-b, .is-tone-c) { fill: var(--gk-tone); }
+  .gk-stripe { stroke: var(--gk-tone); stroke-width: 4; stroke-dasharray: 8 8; }
+  .gk-bead circle { fill: var(--gk-tone); stroke: #fff; stroke-width: 2; }
+  .gk-bead text { fill: #fff; font-size: 11.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .gk-bead { animation: gk-pop 240ms cubic-bezier(.2, .8, .2, 1) 1; transform-box: fill-box; transform-origin: center; }
+  /* its card says the parts in the same colour */
+  .gk-step.gk-toned:is(.done, .gk-was-shown) .gk-solved .stn-glue { color: var(--gk-tone); }
+  @media (prefers-reduced-motion: reduce) { .gk-bead { animation: none; } }
+
   /* the small figure of a card: 96 × 64 on the screen, drawn on 144 × 96 */
   .gk-mf { display: block; width: 96px; max-width: 100%; height: 64px; overflow: visible; }
   .gk-mf polygon { fill: var(--ink); fill-opacity: .04; stroke: none; }   /* the kit's quiet body: it also stands on a green or a red card */
