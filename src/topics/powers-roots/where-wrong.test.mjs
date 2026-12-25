@@ -97,7 +97,7 @@ test('the deck: two steps, choices 2–4, no card twice within 10', () => {
     // the button IS the line: the choice shows exactly the line it stands for, and the exercise is the question itself
     assert.deepEqual([c.q, ...c.steps[0].choices.map((x) => x.s)], c.lines);
     assert.deepEqual(c.steps[0].check(c.wrong), { ok: true });
-    for (const k2 of [2, 3, 4].filter((x) => x !== c.wrong)) assert.match(c.steps[0].check(k2).msg, /^השורה שלחצתם עליה נכונה, היא שווה לשורה שמעליה/);
+    for (const k2 of [2, 3, 4].filter((x) => x !== c.wrong)) assert.match(c.steps[0].check(k2).msg, /^בשורה שלחצתם עליה אין טעות: היא שווה לשורה שמעליה/);
     // no line numbers anywhere (board #205)
     for (const t of [c.steps[0].solvedText, c.steps[1].ask, ...[2, 3, 4].filter((x) => x !== c.wrong).map((x) => c.steps[0].check(x).msg)]) assert.ok(!/שורה \d/.test(t), t);
     assert.ok(!/undefined|NaN/.test(c.qAria + c.steps[1].solved));

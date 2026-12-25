@@ -131,7 +131,7 @@ export default function EqLesson({ onStart }) {
           <p className="eqx-line"><Eq s="x+3=x+5" /></p>
           <p><Rich text="מחסירים [[x]] משני האגפים, וה-[[x]] נעלם:" /></p>
           <div className="eqx-work"><Eq s="3=5" hot /></div>
-          <p><Rich text="השורה הזאת לא נכונה, ואין בה [[x]] שאפשר לשנות. אף מספר לא מתאים: לרון תמיד יהיו 2 מדבקות יותר." /></p>
+          <p><Rich text="השורה הזאת לא נכונה, ולא משנה איזה מספר נציב במקום [[x]]. אף מספר לא מתאים: לרון תמיד יהיו 2 מדבקות יותר." /></p>
         </div>
         <div className="wx-say eqx-case">
           <span className="eqx-case-t">כל מספר הוא פתרון</span>

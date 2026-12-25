@@ -217,10 +217,7 @@ export function alone(sq) {
   for (const [A, B] of [[sq.L, sq.R], [sq.R, sq.L]]) if (A.length === 1 && A[0].x && A[0].g > 0 && A[0].v === 1 && B.length === 1 && !B[0].x && B[0].g > 0) return B[0].v;
   return null;
 }
-/** x² stands alone and the numbers wait together on the other side: only joining them is left */
-export const onlyJoin = (sq) => [[sq.L, sq.R], [sq.R, sq.L]].some(([A, B]) => A.length === 1 && A[0].x && A[0].g > 0 && A[0].v === 1 && B.length > 1 && B.every((c) => !c.x));
-
-/** the same for a line as text (EqBox gives its lines so) */
+/** a line as text (EqBox gives its lines so): x² stands alone and the numbers wait together on the other side, only joining them is left */
 export const joinsNow = (line) => {
   const s = line.split('=').map((q) => q.trim()), i = s.findIndex((q) => /^[a-z]²$/.test(q));
   return s.length === 2 && i >= 0 && /^-?[\d.]+( [+−-] [\d.]+)+$/.test(s[1 - i]);

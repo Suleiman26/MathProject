@@ -30,6 +30,12 @@ const Eq = ({ s }) => <span className="pys-eq" dir="ltr"><M s={P.pretty(s)} /></
 const Plus = () => <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" /></svg>;
 const Shut = () => <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>;
 
+/** what was done, above its line. EqBox's note "מפשטים: 225 − 81" is plain text: its maths part is drawn left to right */
+function Did({ text }) {
+  const k = text.indexOf(': ');
+  return <span className="pys-did">{k < 0 ? text : <>{text.slice(0, k + 2)}<bdi dir="ltr">{text.slice(k + 2)}</bdi></>}</span>;
+}
+
 export default function PythSteps({ spec, fill }) {
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState('eq');        // eq → sq → iso → root → done
@@ -140,7 +146,7 @@ export default function PythSteps({ spec, fill }) {
             <ol className="pys-lines">
               {old.map((x, i) => (
                 <li key={`${i}${x.s}`} className={stage === 'done' && i === old.length - 1 ? 'is-end' : ''}>
-                  {x.d && <span className="pys-did">{x.d}</span>}
+                  {x.d && <Did text={x.d} />}
                   <Eq s={x.s} />
                 </li>
               ))}
@@ -162,7 +168,7 @@ export default function PythSteps({ spec, fill }) {
               </div>
             )}
             {stage === 'iso' && (
-              <div className={`pys-box-tool${P.onlyJoin(eq.sq) ? ' is-join' : ''}`}>
+              <div className={`pys-box-tool${joins ? ' is-join' : ''}`}>
                 <EqBox equation={P.plainText(eq.sq)} goal="square" chips={[`${eq.l}²`]} numbers="decimal" bare tone="topic" showDone={false}
                   hint={false} showGoal={false}
                   onStep={(s, all) => setIso(all.slice(1).map((x) => ({ s: P.decimals(x.eq), d: P.decimals(x.desc) })))}
