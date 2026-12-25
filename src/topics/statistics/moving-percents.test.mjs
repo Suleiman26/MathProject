@@ -55,5 +55,5 @@ test('the equation (board #211): any right form, true messages, the way in the e
     const q = inMaths(l[3]); assert.deepEqual(q, [t, 100 - t, t * R, 100 - t, to]); assert.equal(q[2] / q[3], q[4]);
     const p = pickEquation(`x = ${t / 100}(x + ${R})`, standardEq(it)); assert.ok(p && !p.own); assert.ok(pickEquation(standardEq(it), standardEq(it)).own);
   }
-  assert.equal(seen.size, 11); lint(WAY);
+  assert.equal(seen.size, 12); lint(WAY);
 });
