@@ -15,7 +15,7 @@ const square = (fig, s, t) => { const d = (x) => [0, 1].map((i) => fig.points[x[
 const same = (x, y) => [...x].sort().join() === [...y].sort().join();
 const allPairs = (c) => c.targets.flatMap((s, i) => c.targets.slice(i + 1).map((t) => [s.id, t.id]));
 
-test('deck', () => { console.log('cards', deckRules(cards, 1200), 'kinds', KINDS.length); [TEXT.note, TEXT.lesson, TEXT.given, TEXT.hint, TEXT.empty].forEach((t) => lint(t)); });
+test('deck', () => { console.log('cards', deckRules(cards, 1200), 'kinds', KINDS.length); [TEXT.note, TEXT.lesson, TEXT.given('KLM'), TEXT.hint, TEXT.empty].forEach((t) => lint(t)); });
 test('the right pairs are exactly the two that are perpendicular in the drawing', () => {
   for (const c of cards) {
     const sq = allPairs(c).filter(([s, t]) => square(c.fig, name(s), name(t)));
@@ -47,6 +47,15 @@ test('no length before step 3; then every printed length is true in the drawing,
     const [a, b] = c.legs, h = c.alt, wrong = [a * b, c.c * h, a * c.c, a * c.c / 2, a * h, b * h / 2, a + b + c.c, 0, c.S + 1];
     for (const x of wrong) if (Math.abs(x - c.S) > 1e-6) refused(c.area.check([String(Math.round(x * 100) / 100)])).forEach((m) => short(m));
     c.area.solved.forEach((s) => lint(s, 24));
+  }
+});
+test('the two pairs have two colours, the same ones in step 3; the question of the area names the triangle', () => {
+  for (const c of cards) {
+    const L = [...c.l.slice(0, 3)].sort().join(''); assert.ok(c.area.ask.includes(`המשולש [[${L}]]?`)); lint(c.area.ask);
+    for (const [i, first] of c.pairs.entries()) {
+      const rs = c.rounds(first), t = c.tones(first); assert.notEqual(rs[0].tone, rs[1].tone); assert.notEqual(rs[0].bead, rs[1].bead);
+      assert.equal(t[i], rs[0].tone); assert.equal(t[1 - i], rs[1].tone); assert.ok(same(rs[1].answer || rs[1].right[0], c.pairs[1 - i]) || tapCheck(c.pairs[1 - i], rs[1]).ok);
+    }
   }
 });
 test('every drawing', () => {

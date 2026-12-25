@@ -92,7 +92,7 @@ export function Shell({ label, ask, status, wrap, children, cls = '' }) {
   return (
     <div className={`step-card gk-step${status === 'done' ? ' done' : ''}${status === 'shown' ? ' gk-was-shown' : ''} ${cls}`} ref={wrap}>
       <div className="step-label gk-step-label">{label}</div>
-      {ask && <p className="gk-ask"><Glued text={ask} /></p>}
+      {ask && <p className="gk-ask">{typeof ask === 'string' ? <Glued text={ask} /> : ask}</p>}
       {children}
     </div>
   );
@@ -386,7 +386,7 @@ export function FillStep({ label, fig, h = 'snug', figLabel, parts, hint = FILL_
 }
 
 /* ── FigStep ─────────────────────────────────────────────────────────────── */
-export function FigStep({ label, ask, init = null, stage, render, check, answer, solved, sameNote, keyOf = JSON.stringify, clearNote, onValue, once, slot, onEnd }) {
+export function FigStep({ label, ask, init = null, stage, render, check, answer, solved, sameNote, keyOf = JSON.stringify, clearNote, onValue, once, slot, cls = '', onEnd }) {
   const [value, setValue] = useState(init);
   const [tries, setTries] = useState(0);
   const [msg, setMsg] = useState(null);
@@ -427,7 +427,7 @@ export function FigStep({ label, ask, init = null, stage, render, check, answer,
   return (
     <>
     {stage && <div className="gk-figstep-stage">{stage(state)}</div>}
-    <Shell label={label} ask={ask} status={status} wrap={wrap} cls="gk-figstep">
+    <Shell label={label} ask={ask} status={status} wrap={wrap} cls={`gk-figstep${cls ? ` ${cls}` : ''}`}>
       {render && render(state)}
       {slot && open && <div className="gk-figstep-slot">{msg ? (msg.warn ? <Note msg={msg} /> : <Fb msg={msg} />) : <p className="gk-fill-hint"><Glued text={typeof slot === 'function' ? slot(state) : slot} /></p>}</div>}
       <Go tries={tries} open={open} onCheck={verify} onShow={show} kpOk={false} />

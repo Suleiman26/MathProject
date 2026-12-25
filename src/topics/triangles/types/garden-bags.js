@@ -1,17 +1,18 @@
 /* qtype tri-3-2-c "כמה שקיות דשן?": 1. the area of a right triangle (its two legs, often the hypotenuse too)  2. how many bags to buy:
    always rounded up; one card in four divides exactly. Pure, no React. Tests: ./garden-bags.test.mjs */
-import { bag, deckOf, pick } from '../../equations-advanced/more-kit.js';
-import { ctx, fit, tufts } from '../../../components/geo/ctx.js';
+import { bag, deckOf, pick, shuffle } from '../../equations-advanced/more-kit.js';
+import { fit } from '../../../components/geo/ctx.js';
 import { M2, NB, mistake } from '../../../components/geo/story-core.js';
-import { SAY, rightFig, turnsFor } from './right.js';
+import { SAY, SETS, rightFig, turnsFor } from './right.js';
 import { checker } from './a6-kit.js';
+import { sceneUnder } from './scenes.js';
 
 /* one / many = the thing we buy, m = masculine; legs + the hypotenuse when it is a whole number */
 export const STORIES = {
-  bags: { title: 'כמה שקיות דשן?', one: 'שקית', many: 'שקיות', per: [5, 10, 20], text: (k) => `גינה בצורת משולש ישר זווית, והמידות בציור הן במטרים. שקית דשן אחת מספיקה ל-[[${k}]]${NB}${M2}. כמה שקיות דשן צריך לקנות לכל הגינה?`, end: (n) => `לכל הגינה צריך לקנות ${n}`, legs: 'yard', grass: true },
-  rolls: { title: 'כמה גלילי דשא?', one: 'גליל', many: 'גלילים', m: true, per: [4, 5, 8], text: (k) => `מכסים בדשא סינתטי חצר בצורת משולש ישר זווית, והמידות בציור הן במטרים. גליל דשא אחד מכסה [[${k}]]${NB}${M2}. כמה גלילים צריך לקנות?`, end: (n) => `לכל החצר צריך לקנות ${n}`, legs: 'small', grass: true },
-  soil: { title: 'כמה שקי אדמה?', one: 'שק', many: 'שקים', m: true, per: [2, 4, 5], text: (k) => `ערוגת פרחים בצורת משולש ישר זווית, והמידות בציור הן במטרים. שק אדמה אחד מספיק ל-[[${k}]]${NB}${M2}. כמה שקי אדמה צריך לקנות?`, end: (n) => `לכל הערוגה צריך לקנות ${n}`, legs: 'small', grass: true },
-  paint: { title: 'כמה פחיות צבע?', one: 'פחית', many: 'פחיות', per: [4, 5, 8], text: (k) => `צובעים קיר בצורת משולש ישר זווית, והמידות בציור הן במטרים. פחית צבע אחת מספיקה ל-[[${k}]]${NB}${M2}. כמה פחיות צריך לקנות?`, end: (n) => `לכל הקיר צריך לקנות ${n}`, legs: 'small', grass: false },
+  bags: { title: 'כמה שקיות דשן?', one: 'שקית', many: 'שקיות', per: [5, 10, 20], text: (k, name) => `גינה בצורת משולש ישר זווית [[${name}]], והמידות בציור הן במטרים. שקית דשן אחת מספיקה ל-[[${k}]]${NB}${M2}. כמה שקיות דשן צריך לקנות לכל הגינה?`, end: (n) => `לכל הגינה צריך לקנות ${n}`, legs: 'yard' },
+  rolls: { title: 'כמה גלילי דשא?', one: 'גליל', many: 'גלילים', m: true, per: [4, 5, 8], text: (k, name) => `מכסים בדשא סינתטי חצר בצורת משולש ישר זווית [[${name}]], והמידות בציור הן במטרים. גליל דשא אחד מכסה [[${k}]]${NB}${M2}. כמה גלילים צריך לקנות?`, end: (n) => `לכל החצר צריך לקנות ${n}`, legs: 'small' },
+  soil: { title: 'כמה שקי אדמה?', one: 'שק', many: 'שקים', m: true, per: [2, 4, 5], text: (k, name) => `ערוגת פרחים בצורת משולש ישר זווית [[${name}]], והמידות בציור הן במטרים. שק אדמה אחד מספיק ל-[[${k}]]${NB}${M2}. כמה שקי אדמה צריך לקנות?`, end: (n) => `לכל הערוגה צריך לקנות ${n}`, legs: 'small' },
+  paint: { title: 'כמה פחיות צבע?', one: 'פחית', many: 'פחיות', per: [4, 5, 8], text: (k, name) => `צובעים קיר בצורת משולש ישר זווית [[${name}]], והמידות בציור הן במטרים. פחית צבע אחת מספיקה ל-[[${k}]]${NB}${M2}. כמה פחיות צריך לקנות?`, end: (n) => `לכל הקיר צריך לקנות ${n}`, legs: 'small', floor: true },
 };
 export const LEGS = {
   yard: [[5, 12, 13], [6, 8, 10], [9, 12, 15], [8, 15, 17], [7, 24, 25], [10, 24, 26], [12, 16, 20], [6, 9], [7, 10], [8, 11], [10, 14], [9, 14], [6, 13], [8, 18], [11, 16], [12, 19]],
@@ -31,13 +32,15 @@ export function makeCard(r, [story, kind], key) {
   const S = STORIES[story], all = cardsOf(story, kind === 'exact'), part = (x) => { const n = (x[0] * x[1]) / 2 / x[2]; return n - Math.floor(n); };
   const [a0, b0, k, c] = pick(r, kind === 'exact' ? all : all.filter((x) => (part(x) < 0.5) === (kind === 'low')));
   const [a, b] = r() < 0.5 ? [a0, b0] : [b0, a0], area = (a * b) / 2, n = Math.ceil(area / k), low = Math.floor(area / k), q = area / k;
-  const raw = rightFig({ r: 'R', p: 'P', q: 'Q', legs: [a, b], turn: pick(r, turnsFor(a, b).filter((t) => t % 90 === 0)), marks: { rp: { value: String(a) }, rq: { value: String(b) }, ...(c ? { pq: { value: String(c) } } : {}) } });
-  const fig0 = { ...raw, hide: ['R', 'P', 'Q'] }, under = S.grass ? ctx(tufts(['R', 'P', 'Q'])) : ctx(), { fig, h, ok } = fit(fig0, under, { max: 200 });
-  const it = { key, story, kind, a, b, c: c || null, k, area, n, low, fig, h, ok, under, title: S.title, text: S.text(k), sig: `${story}${a0}|${b0}|${k}` };
-  it.figLabel = `משולש ישר זווית. אורכי הניצבים ${a} ו-${b} מטר${c ? `, ואורך היתר ${c} מטר` : ''}`;
+  // the plot has a name (board 229); its right angle is at any of the three letters. A wall stands on the floor, a plot lies in any direction
+  const [R, P, Q] = shuffle(r, [...pick(r, SETS)]), name = [R, P, Q].sort().join('');
+  const raw = rightFig({ r: R, p: P, q: Q, legs: [a, b], turn: pick(r, turnsFor(a, b).filter((t) => t % 90 === 0 && (S.floor ? t < 180 : true))), marks: { rp: { value: String(a) }, rq: { value: String(b) }, ...(c ? { pq: { value: String(c) } } : {}) } });
+  const under = sceneUnder(story, [R, P, Q]), { fig, h, ok } = fit(raw, under, { max: 200 });
+  const it = { key, story, kind, a, b, c: c || null, k, area, n, low, fig, h, ok, under, names: [R, P, Q], name, title: S.title, text: S.text(k, name), sig: `${story}${a0}|${b0}|${k}` };
+  it.figLabel = `משולש ישר זווית ${name}. אורכי הניצבים ${a} ו-${b} מטר${c ? `, ואורך היתר ${c} מטר` : ''}`;
   it.end = S.end(count(S, n));
   it.steps = [
-    { label: TEXT.labels[0], row: 'שטח', unit: M2, eq: [`{${a} * ${b}|2} = ${area}`], check: checker(it, 'area', { answers: [area], names: ['שטח'], msg: (_, v) => (v <= 0 ? SAY.positive : mistake(v, [[a * b, SAY.half], ...(c ? [[a * c, SAY.noHyp], [b * c, SAY.noHyp], [(a * c) / 2, SAY.noHyp], [(b * c) / 2, SAY.noHyp], [a + b + c, `זה ההיקף. ${SAY.area}`]] : [[a + b, SAY.area]])], SAY.area)) }) },
+    { label: TEXT.labels[0], row: `שטח המשולש ${name}`, unit: M2, eq: [`{${a} * ${b}|2} = ${area}`], check: checker(it, 'area', { answers: [area], names: ['שטח'], msg: (_, v) => (v <= 0 ? SAY.positive : mistake(v, [[a * b, SAY.half], ...(c ? [[a * c, SAY.noHyp], [b * c, SAY.noHyp], [(a * c) / 2, SAY.noHyp], [(b * c) / 2, SAY.noHyp], [a + b + c, `זה ההיקף. ${SAY.area}`]] : [[a + b, SAY.area]])], SAY.area)) }) },
     { label: TEXT.labels[1], row: S.many, unit: S.many, eq: [`${area} : ${k} = ${q}`], say: it.end, check: checker(it, 'buy', { answers: [n], names: ['כמות'], msg: (_, v) => buyMsg(it, S, v) }) },
   ];
   return it;

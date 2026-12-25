@@ -9,6 +9,8 @@ import { add, sub, mul, unit, dist } from '../../new/chapters/geometry/geo.js';
 export const KINDS = ['alt', 'med', 'bis'];
 export const NAMES = { alt: 'גובה', med: 'תיכון', bis: 'חוצה זווית' };
 export const THE = { alt: 'הגובה', med: 'התיכון', bis: 'חוצה הזווית' };
+/** the colour of each kind, the same in every drawing of the exercise (GeoTap `tone`) */
+export const TONES = { alt: 'a', med: 'b', bis: 'c' };
 export const TEXT = {
   title: 'לחצו על הקטע הנכון',
   lesson: 'במשולש שונה צלעות הגובה, התיכון וחוצה הזווית מאותו קודקוד הם שלושה קטעים שונים',
@@ -171,11 +173,11 @@ export function makeCard(r, order, key) {
   return {
     key, order: [k1, k2, k3], one, two, sig: `${one.tri.B}-${one.tri.C}-${order}-${two.tri.B}-${two.tri.C}-${turn}`,
     rounds: [k1, k2].map((k, i) => ({
-      label: `${i + 1}. ${THE[k]}`, right: one.id[k], msg: say(i ? null : k2), solved: isWhat(k, one, true),
+      label: `${i + 1}. ${THE[k]}`, tone: TONES[k], bead: `${i + 1}`, right: one.id[k], msg: say(i ? null : k2), solved: isWhat(k, one, true),
       ask: i ? `ועכשיו לחצו על ${THE[k]} מהקודקוד [[${la[0]}]]` : `מהקודקוד [[${la[0]}]] יוצאים שלושה קטעים. לחצו על ${THE[k]}`,
     })),
     third: {
-      label: `3. ${THE[k3]}, לפי מספרים`, right: two.id[k3], msg: ([id]) => fromNumbers(two.kind(id), two), solved: fromNumbers(k3, two),
+      label: `3. ${THE[k3]}, לפי מספרים`, tone: TONES[k3], bead: '3', right: two.id[k3], msg: ([id]) => fromNumbers(two.kind(id), two), solved: fromNumbers(k3, two),
       ask: `במשולש הזה אין סימונים. לחצו על ${THE[k3]} לפי הנתונים:`, givens: shuffle(r, KINDS).map((k) => two.givens[k]),
     },
   };

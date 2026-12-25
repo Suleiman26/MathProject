@@ -3,6 +3,7 @@
 import React from 'react';
 import GeoFig from '@/components/geo/GeoFig';
 import { Glued, Story, StoryRun } from './a6-kit';
+import { sceneOf } from './Scenes';
 import { TEXT, makeDeck } from './garden-bags';
 
 const step = (s) => ({
@@ -11,7 +12,7 @@ const step = (s) => ({
 });
 const view = (it) => ({
   title: it.title, lesson: `${it.end}. ${TEXT.lesson}`,
-  head: <><Story text={it.text} /><GeoFig fig={it.fig} h={it.h} under={it.under} label={it.figLabel} /></>,
+  head: <><Story text={it.text} /><GeoFig fig={it.fig} h={it.h} under={it.under} scene={sceneOf(it.story, it.names)} label={it.figLabel} /></>,
   steps: it.steps.map(step),
 });
-export default function GardenBags() { return <StoryRun makeDeck={makeDeck} view={view} />; }
+export default function GardenBags() { return <StoryRun makeDeck={makeDeck} view={view} cls="th-named" />; }

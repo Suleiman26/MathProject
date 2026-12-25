@@ -48,7 +48,9 @@ test('garden bags', () => {
   console.log('  blind', Object.entries(rule).map(([k, f]) => `${k} ${Math.round(100 * hit(cards, f))}%`).join(', ')); about(hit(cards, rule.nearest), 0.5, 0.02); about(hit(cards, rule.down), 0.25, 0.02);
   for (let s = 1; s <= 60; s++) { const next = GB.makeDeck(seeded(s)); next(); const l = Array.from({ length: 24 }, () => next()); assert.equal(hit(l, rule.nearest), 0.5, `deck ${s}`); }
   cards.forEach((c, i) => {
-    if (i < 400) { drawn(c); assert.ok(near(len(c.fig, 'RP') / c.a, len(c.fig, 'RQ') / c.b)); assert.ok(near(angle(c.fig, 'R', 'P', 'Q'), 90)); }
+    if (i < 400) { drawn(c); assert.ok(near(len(c.fig, c.names[0] + c.names[1]) / c.a, len(c.fig, c.names[0] + c.names[2]) / c.b)); assert.ok(near(angle(c.fig, ...c.names), 90)); }
+    // board 229: the plot and the question name the triangle, by the letters that stand at its corners
+    assert.equal([...c.names].sort().join(''), c.name); assert.ok(!c.fig.hide && c.text.includes(`[[${c.name}]]`)); assert.equal(c.steps[0].row, `שטח המשולש ${c.name}`); if (c.story === 'paint') { const y = c.names.map((n) => c.fig.points[n][1]); assert.ok(Math.min(...y) === y[0] && y.filter((v) => near(v, y[0])).length === 2, 'the wall stands on the floor'); }
     const k = nums(c.text)[0], area = (c.a * c.b) / 2; let n = 1; while (n * k < area) n++;
     assert.ok(n >= 2 && n <= 12); if (c.c) assert.ok(near(c.a ** 2 + c.b ** 2, c.c ** 2));
     lint(c.text); lint(c.end); assert.deepEqual(nums(c.end), [n]);

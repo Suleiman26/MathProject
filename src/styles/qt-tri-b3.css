@@ -13,6 +13,10 @@
   /* a tappable angle without a mark of its own (geo-core `wide`, r 30+): its big arc shows only while it is chosen, right or wrong, never
      beside others at the end (equal arcs would say "equal angles") */
   html[data-page="triangles"] #root .tb3 .gk-arc.is-plain[d*="A3"] { display: none; }
+  html[data-page="triangles"] #root .tb3-toned .stn-glue { color: var(--gk-tone); }
+  /* the proof (1-1-e): an angle's arcs show from the step that finds it; while it is only chosen, the hatched wedge says so */
+  html[data-page="triangles"] #root .tb3-proof .gk-arc:not(.is-focus, .is-tone-a, .is-tone-b, .is-tone-c) { display: none; }
+  html[data-page="triangles"] #root .tb3-proof .gk-sector:is(.is-ok, .is-bad) { stroke: currentColor; stroke-width: 0; }
   /* the tiling: the 12 sides to tap are dark, the rest of it is quiet */
   html[data-page="triangles"] #root .tb3-tiling .gk-ln--helper { stroke: var(--line-strong, #d6d3cc); }
   /* fractions {a|b} (rich.jsx): their engine CSS is not on this page */

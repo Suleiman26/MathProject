@@ -17,6 +17,7 @@
    obstacles for every text and badge; pass a stable function), pad (a live figure: a FIXED padding + fig.frame, so a drag never rescales the drawing). A story prop lives in the figure: fig.props =
    [{ src, along:['T','F'], w, tilt }] lays a picture along a segment (never carries a measure; its outline is an
    obstacle for the placer).
+   scene (optional, a function L → SVG): a painted picture that fills the stage behind everything (tri-3-1-c, 3-2-c: types/Scenes.jsx).
    veil (P0): the figure is laid out ONCE with its final values, and the veil says what shows now, so nothing moves when an
    answer is found: { partId: 'ask' (the "?" of now: accent, filled) | 'wait' (a quiet "?") | 'hide' (no arc, no text)
    | 'found' (the value, found by the student) | 'shown' (the value, plain: "הצגת התשובה") | { show: 'x' } (another text in the value's place) }.
@@ -34,7 +35,7 @@ export function stateOf(states, ...ids) {
   return '';
 }
 
-export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse, children, className = '', pad, under, veil = NONE, max = 200 }) {
+export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse, children, className = '', pad, under, veil = NONE, max = 200, scene }) {
   const H = useMemo(() => (h === 'auto' ? bestH(fig) : h === 'snug' ? snugH(fig, STAGE_W, { pad, under, max }) : [136, 168, 200, 240, 288].includes(h) ? h : 240), [fig, h, pad, under, max]);
   const hatch = `gkh${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const hfill = (s) => (s === 'selected' ? { fill: `url(#${hatch})` } : undefined);
@@ -60,7 +61,7 @@ export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse,
   }).filter(Boolean);
 
   return (
-    <div className={`gk-stage${paper === 'dots' || fig.grid ? ' gk-stage--dots' : ''}${className ? ` ${className}` : ''}`} data-h={H} data-mp-keep="">{/* the layout centres it; mp-runtime must not slide it when something appears */}
+    <div className={`gk-stage${paper === 'dots' || fig.grid ? ' gk-stage--dots' : ''}${scene ? ' gk-stage--scene' : ''}${className ? ` ${className}` : ''}`} data-h={H} data-mp-keep="">{/* the layout centres it; mp-runtime must not slide it when something appears */}
       <svg
         key={pulse} className={`gk-fig${pulse ? ' gk-pulse' : ''}`} viewBox={`0 0 ${STAGE_W} ${H}`} width={STAGE_W} height={H}
         role="img" aria-label={label} direction="ltr"
@@ -70,6 +71,8 @@ export default function GeoFig({ fig, h = 240, states = {}, label, paper, pulse,
             <rect width="8" height="8" className="gk-hatch-bg" /><line x1="4" y1="0" x2="4" y2="8" className="gk-hatch" />
           </pattern>
         </defs>
+        {/* a painted scene (its things are obstacles through `under`) */}
+        {scene && <g className="gk-scene" aria-hidden="true">{scene(L)}</g>}
         {L.gridDots.map((p, i) => <circle key={`g${i}`} className="gk-grid" cx={r1(p[0])} cy={r1(p[1])} r="1.3" />)}
         {L.under.length > 0 && (
           <g className="gk-under" aria-hidden="true">

@@ -37,6 +37,13 @@ test('every pair of sides: right exactly when the drawing has that angle; the me
     assert.deepEqual(tapOk({ fig: c.fig, h: H, pad: PAD, targets: c.targets, rounds: c.rounds }), []);
   }
 });
+test('every part has its own colour for its two sides (board 242)', () => {
+  for (const c of cards.slice(0, 600)) {
+    assert.deepEqual(c.rounds.map((r) => [r.tone, r.bead]), [['a', '1'], ['b', '2']]);
+    assert.equal(Object.keys(c.marked.states).length, 3); assert.ok(Object.values(c.marked.states).every((s) => s === 'tone-c'));
+    const L = layout(c.marked.fig, { H: H3, pad: PAD }), ids = Object.keys(c.marked.states).filter((k) => k !== 'mark'); ids.forEach((id) => assert.ok(L.lines.some((g) => g.id === id), id));
+  }
+});
 test('step 3: the marked angle, measured', () => {
   for (const c of cards) {
     const [m] = c.marked.fig.angles; assert.ok(Math.abs(angle(c.marked.fig, m.v, m.a, m.b) - c.marked.size) < 1e-6);

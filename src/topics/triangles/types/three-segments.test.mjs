@@ -7,7 +7,7 @@ import { layout, honestyIssues, angleDeg } from '../../../components/geo/geo-cor
 import { distPointSeg } from '../../new/chapters/geometry/geo.js';
 import { tapCheck } from '../../../components/geo/geotap-core.js';
 import { tapsClear, tapOk, blind } from '../../../components/geo/geotap-testkit.mjs';
-import { makeDeck, findTriangles, FLAT, TURNED, LETTERS, NAMES, THE, TEXT, KINDS, PAD, figOf, marksOn, heightOf } from './three-segments.js';
+import { makeDeck, findTriangles, FLAT, TURNED, LETTERS, NAMES, THE, TEXT, TONES, KINDS, PAD, figOf, marksOn, heightOf } from './three-segments.js';
 
 const N = 6000, cards = []; { const d = makeDeck(seeded(7)); for (let i = 0; i < N; i++) cards.push(d()); }
 const d2 = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
@@ -34,6 +34,10 @@ test('the asked segment is the one measured in the drawing; the three names are 
     c.rounds.forEach((r, i) => { assert.equal(measured(c.one, r.right), c.order[i]); assert.ok(r.ask.includes(THE[c.order[i]])); });
     assert.equal(measured(c.two, c.third.right), c.order[2]); assert.ok(c.third.ask.includes(THE[c.order[2]]));
   }
+});
+test('one colour for each kind, in both drawings (board 234)', () => {
+  assert.equal(new Set(KINDS.map((k) => TONES[k])).size, 3);
+  for (const c of cards.slice(0, 600)) assert.deepEqual([...c.rounds, c.third].map((r) => [r.tone, r.bead]), c.order.map((k, i) => [TONES[k], `${i + 1}`]));
 });
 test('the numbers of step 3 are true in the drawing, and each kind has its own', () => {
   for (const c of cards) {
