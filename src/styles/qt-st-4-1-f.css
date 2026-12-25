@@ -42,6 +42,39 @@
   html[data-page="statistics"] #root .shn-range:focus-visible { outline: 3px solid var(--a-300, #fdba74); outline-offset: 2px; border-radius: 12px; }
   html[data-page="statistics"] #root .shn-fb { margin: 12px 0 0; font-weight: 600; line-height: 1.75; text-wrap: pretty; }
   html[data-page="statistics"] #root .shn-solved { margin-top: 12px; }
+  /* the tree that grows (fixes board #220): ./GrowTree.jsx */
+  html[data-page="statistics"] #root .shn-treebox { margin: 14px 0 0; }
+  html[data-page="statistics"] #root .sgt { margin: 0 auto 4px; max-width: 360px; padding: 8px 12px 12px; border-radius: 16px; background: var(--surface-2, #f7f6f3); }
+  html[data-page="statistics"] #root .sgt-box { position: relative; width: 100%; }
+  html[data-page="statistics"] #root .sgt-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  html[data-page="statistics"] #root .sgt-svg line { stroke: var(--ink-3, #8a877f); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  html[data-page="statistics"] #root .sgt-svg line.is-dash { stroke-dasharray: 2 8; }
+  html[data-page="statistics"] #root .sgt-svg line.is-off { stroke: var(--line-strong, #d6d3cc); }
+  html[data-page="statistics"] #root .sgt-svg line.is-path { stroke: var(--a-600, #ea580c); stroke-width: 5px; }
+  html[data-page="statistics"] #root .sgt-svg line.is-path.is-dash { stroke-dasharray: 1 10; }
+  html[data-page="statistics"] #root .sgt-svg line.is-good { stroke: var(--ok-600, #16a34a); stroke-width: 5px; }
+  html[data-page="statistics"] #root .sgt-dot { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); border-radius: 999px; background: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .sgt-node { position: absolute; display: grid; place-items: center; width: 28px; height: 28px; transform: translate(-50%, -50%); border-radius: 999px; font-size: .92rem; font-weight: 800; font-style: normal; line-height: 1; }
+  html[data-page="statistics"] #root .sgt-node.is-yes { background: var(--ok-600, #16a34a); color: #fff; }
+  html[data-page="statistics"] #root .sgt-node.is-no { background: var(--surface, #fff); color: var(--ink-2, #44423d); border: 2px solid var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .sgt-node.is-no.is-path { border-color: var(--a-600, #ea580c); color: var(--a-800, #9a3412); }
+  html[data-page="statistics"] #root .sgt-node.is-yes.is-off { background: var(--line-strong, #d6d3cc); color: var(--ink-2, #44423d); }
+  html[data-page="statistics"] #root .sgt-node.is-yes.is-good { box-shadow: 0 0 0 3px var(--ok-200, #bbf7d0); }
+  html[data-page="statistics"] #root .sgt-lab { position: absolute; transform: translate(-50%, -50%); font-weight: 800; color: var(--ink, #1c1b19); }
+  html[data-page="statistics"] #root .sgt-lab.is-no { transform: translate(12px, -50%); }
+  html[data-page="statistics"] #root .sgt-lab.is-path { color: var(--a-800, #9a3412); }
+  html[data-page="statistics"] #root .sgt-lab.is-good { color: var(--ok-800, #166534); }
+  html[data-page="statistics"] #root .sgt-lab.is-off { color: var(--ink-3, #8a877f); }
+  html[data-page="statistics"] #root .sgt-gap { display: grid; place-items: center; width: 28px; height: 34px; border-radius: 9px; border: 2px dashed var(--a-500, #f97316); background: var(--surface, #fff); color: var(--a-700, #c2410c); }
+  html[data-page="statistics"] #root .sgt-fr { display: inline-flex; flex-direction: column; align-items: center; font-size: .95rem; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+  html[data-page="statistics"] #root .sgt-fr > span:first-child { padding: 0 3px 1px; border-bottom: 2px solid currentColor; }
+  html[data-page="statistics"] #root .sgt-fr > span:last-child { padding-top: 1px; }
+  html[data-page="statistics"] #root .sgt-throw { position: absolute; right: 0; transform: translateY(-50%); font-size: .85rem; font-weight: 700; color: var(--ink-2, #44423d); white-space: nowrap; }
+  html[data-page="statistics"] #root .sgt-more { position: absolute; transform: translate(14px, -50%); font-size: .85rem; font-weight: 700; color: var(--ink-2, #44423d); white-space: nowrap; }
+  html[data-page="statistics"] #root .sgt-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin: 8px 0 0; font-size: .92rem; font-weight: 700; color: var(--ink-2, #44423d); }
+  html[data-page="statistics"] #root .sgt-key > span { display: inline-flex; align-items: center; gap: 7px; }
+  html[data-page="statistics"] #root .sgt-key .sgt-node { position: static; transform: none; width: 22px; height: 22px; font-size: .75rem; }
+  html[data-page="statistics"] #root .shn-treebox + .stn-step { margin-top: 12px; }
   @keyframes shn-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
   @media (prefers-reduced-motion: reduce) { html[data-page="statistics"] #root .shn-bar { animation: none; transition: none; } }
   @media (min-width: 640px) {

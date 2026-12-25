@@ -12,3 +12,9 @@ test('the same wrong answer is a note, another one a new try, the right one pass
   for (let i = 0; i < 2; i++) { assert.deepEqual(onceCheck(a, 's', ['4'], chk).ok, [true]); assert.ok(onceCheck(a, 's', [''], chk).empty); }
   for (const msgs of [undefined, []]) { const f = () => ({ ok: [false], msgs }), c = {}; onceCheck(c, 's', ['1'], f); assert.equal(onceCheck(c, 's', ['1'], f).note, SEEN); }
 });
+
+test('a fraction row is [n, d]: 5/20 and 5/2 are two different answers, 5/20 twice is one', () => {
+  const c = {}, chk = () => ({ ok: [false], msgs: ['no'] });
+  assert.ok(onceCheck(c, 's', [['5', '20']], chk).ok); assert.ok(onceCheck(c, 's', [['5', '2']], chk).ok);
+  assert.ok(onceCheck(c, 's', [['5', '20']], chk).note);
+});

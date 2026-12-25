@@ -375,6 +375,22 @@ export const NW_CSS = `/* ── math ── */
   #root .nw-choices{grid-template-columns:1fr}
   #root .nw-table :is(th,td){padding:7px 9px;font-size:.95rem}
 }
+/* a word that must not be missed: "מחזירים" / "לא מחזירים" (board #219), written **so** in the text */
+#root .nw-key{font-weight:800;color:var(--a-800);background:var(--a-100);padding:1px 6px 2px;border-radius:7px;white-space:nowrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* words with their meaning (board #217) */
+#root .nw-terms{display:grid;gap:8px;margin:0}
+#root .nw-term{padding:10px 14px 12px;border-radius:14px;background:color-mix(in srgb,var(--a-50) 75%,#fff);border-inline-start:4px solid var(--a-500)}
+#root .nw-term dt{font-size:1.08rem;font-weight:800;color:var(--a-800)}
+#root .nw-term dd{margin:0}
+#root .nw-term dd p{margin:0;font-size:1rem;line-height:1.65;color:var(--ink);text-wrap:pretty}
+#root .nw-term-tiles{display:flex;justify-content:center;gap:6px;margin-top:8px}
+#root .nw-term-tiles span{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--line-strong);color:var(--ink-3);font-weight:700;font-variant-numeric:lining-nums}
+#root .nw-term-tiles span.on{border:2.5px solid var(--a-700);background:var(--a-100);color:var(--a-900);font-weight:800}
+#root .nw-term-calc{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 20px;margin-top:8px}
+#root .nw-term-frac{display:inline-grid;text-align:center;font-weight:700;color:var(--ink);font-size:.96rem;line-height:1.5}
+#root .nw-term-frac>span:first-child{border-bottom:2px solid currentColor;padding:0 6px 2px}
+#root .nw-term-frac>span:last-child{padding:2px 6px 0}
+#root .nw-term-res{font-weight:700;color:var(--ink)}
 `;
 
 /* a chapter mounted inside another topic (Mount.jsx): the few base classes it relies on, scoped to

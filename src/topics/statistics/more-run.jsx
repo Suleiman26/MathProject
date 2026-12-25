@@ -2,9 +2,10 @@
 /* The exercise frame shared by the statistics "תרגול נוסף" types of chapters 1, 3 and 4 (qtypes st-1-1-g, st-3-1-g,
    st-3-1-b, st-3-1-c, st-4-1-c; list: ./more.jsx). One card: the type's title (+ "פתרתם …"), its own head (story,
    table, picture) and its STEPS, one after the other (a step shows once the one before it is over):
-     { kind: 'num', label, rows, check, solved, intro?, tool? } → NumStep (./more-ui.jsx): number / fraction boxes, one
+     { kind: 'num', label, rows, check, solved, intro?, tool?, showAfter?, showText? } → NumStep (./more-ui.jsx): number / fraction boxes, one
        "בדיקה"; `intro` (optional) is drawn just above its card (e.g. the table of sums that comes with step 2);
-       `tool` (optional) = a helper of the step's box, inside its card (e.g. "מוסיפים משוואה").
+       `tool` (optional) = a helper of the step's box, inside its card (e.g. "מוסיפים משוואה"); `showAfter` / `showText`
+       (optional) = after how many wrong checks the answer button comes (default 3) and what it says.
      { kind: 'choice', label, ask, opts: [{ key, text }], right, why, wrong, intro? } → ChoiceStep below: one tap answers it;
        `intro` (optional) is a node above the question, inside the card (e.g. the two equations it asks about).
      { kind: 'own', Comp, props } → the type's own step (qtypes st-2-3-f: a slider): it renders its own .step-card with
@@ -13,7 +14,8 @@
    ../equations-advanced/more-kit.js): the options are the lines of a solution, drawn as one notebook block, left to right.
    After the tap no line fades (step 2 is worked from them), the line with the mistake gets the tag LINE_TAG, and `why`
    shows after a wrong tap too (its own paragraph, never inside the "fb err"). Without `lines` nothing changes.
-   view(it, st) → { title, head, steps, lesson }; st[i] = the state of step i (undefined while open; 'done' | 'shown'
+   view(it, st) → { title, head, steps, lesson, follow? }; follow: true (cards of three steps or more) = the page follows a new
+   step down the card, under the one just finished, and the phone keypad waits for a tap in a step with an intro; st[i] = the state of step i (undefined while open; 'done' | 'shown'
    for a num step; { said, ok } for a choice step), so a head can change once a step is over (e.g. light the cells).
    Every step is a .step-card with a FIXED .step-label (it names every stats row: one row per check / tap).
    All steps right first time (num 'done', choice ok) → the last step turns "done" and the banner comes in the same
@@ -63,6 +65,14 @@ export function ChoiceStep({ step, res, onEnd, last, allGood, stepRef }) {
   );
 }
 
+/* a step that starts with its question and a picture: all of it in view, and when it is taller than the page, from its question on
+   (up as well as down: the picture of the step before it has just gone) */
+function headUp(el) {
+  const r = el.getBoundingClientRect(), up = r.top - 78;
+  const d = up < 0 ? up : Math.min(up, Math.max(0, r.bottom - (window.innerHeight - 12)));
+  if (Math.abs(d) >= 1) window.scrollBy({ top: d, behavior: fine() ? 'smooth' : 'instant' });
+}
+
 export default function StepRun({ makeDeck, view, cls = '' }) {
   const deck = useRef(null);
   if (!deck.current) deck.current = makeDeck();
@@ -82,6 +92,7 @@ export default function StepRun({ makeDeck, view, cls = '' }) {
   let shown = 1;
   while (shown < n && over1(st[shown - 1])) shown += 1;
   const over = over1(st[n - 1]);
+  const follow = !!v.follow;
   const allGood = v.steps.every((s, i) => good(st[i]));
   const perfect = over && allGood;
 
@@ -100,9 +111,13 @@ export default function StepRun({ makeDeck, view, cls = '' }) {
   // a step is over and the next one came: bring it up (keeping the card's top in view)
   useEffect(() => {
     if (shown < 2 || over) return undefined;
-    const t = setTimeout(() => bringUp(stepEls.current[shown - 1], top.current), 260);
+    const t = setTimeout(() => {
+      const el = stepEls.current[shown - 1];
+      if (follow && el && el.hasAttribute('data-kp-wait')) return headUp(el);
+      return bringUp(el, follow ? stepEls.current[shown - 2] : top.current);
+    }, 260);
     return () => clearTimeout(t);
-  }, [shown, over]);
+  }, [shown, over, follow]);
   useEffect(() => {
     if (!over) return undefined;
     endAt.current = now();
@@ -146,9 +161,9 @@ export default function StepRun({ makeDeck, view, cls = '' }) {
             <s.Comp {...s.props} onEnd={(x) => finish(i, x)} />
           </div>
         ) : s.kind === 'num' ? (
-          <div className="srn-numwrap" key={`${it.key}-${i}`} ref={(el) => { stepEls.current[i] = el; }}>
+          <div className="srn-numwrap" key={`${it.key}-${i}`} data-kp-wait={follow && s.intro ? '' : undefined} ref={(el) => { stepEls.current[i] = el; }}>
             {s.intro}
-            <NumStep label={s.label} rows={s.rows} check={s.check} solved={s.solved} tool={s.tool} texts={RUN_TEXT} onEnd={(x) => finish(i, x)} />
+            <NumStep label={s.label} rows={s.rows} check={s.check} solved={s.solved} tool={s.tool} texts={s.showText ? { ...RUN_TEXT, show: s.showText } : RUN_TEXT} showAfter={s.showAfter} onEnd={(x) => finish(i, x)} />
           </div>
         ) : (
           <ChoiceStep key={`${it.key}-${i}`} step={s} res={st[i]} last={i === n - 1} allGood={allGood}

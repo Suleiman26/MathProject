@@ -32,17 +32,18 @@ function Steps({ steps }) {
   );
 }
 
-/* the phone's data meter: used out of the package (after the win: used after x0 days) */
+/* the phone's data meter: used out of the package, or what is left of it when the story tells that (after the win: after x0 days) */
 function Meter({ ex, end }) {
-  const used = end ? ex.W : ex.U;
-  const pct = Math.min(100, (used / ex.P) * 100);
+  const now = ex.kind === 'now', word = now ? 'נשארו' : 'נוצלו';
+  const v = now ? (end ? ex.L : ex.S) : (end ? ex.W : ex.U);
+  const pct = Math.min(100, (v / ex.P) * 100);
   return (
     <div className={`dpl-meter${end ? ' is-end' : ''}`}>
       <div className="dpl-mtop">
         <span className="dpl-mt">{end ? <Rich text={`אחרי [[${ex.x0}]] ימים`} /> : 'עכשיו'}</span>
-        <span className="dpl-mv"><Rich text={`נוצלו [[${num(used)}]] מתוך [[${ex.P}]] ג׳יגה`} /></span>
+        <span className="dpl-mv"><Rich text={`${word} [[${num(v)}]] מתוך [[${ex.P}]] ג׳יגה`} /></span>
       </div>
-      <div className="dpl-bar" dir="ltr" role="img" aria-label={`נוצלו ${num(used)} מתוך ${ex.P} ג׳יגה`}>
+      <div className="dpl-bar" dir="ltr" role="img" aria-label={`${word} ${num(v)} מתוך ${ex.P} ג׳יגה`}>
         <span className="dpl-fill" style={{ width: `${pct}%` }} />
       </div>
     </div>

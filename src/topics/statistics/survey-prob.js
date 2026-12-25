@@ -1,6 +1,7 @@
 /* "הסתברות מטבלת סקר" (qtypes st-3-1-g), tab "תרגול נוסף" of chapter "3. הסתברות" (no sub-units).
-   A class survey as a frequency table (3 or 4 answers, N = 20–36 people). One person is chosen at random: type the
-   probability that they chose answer A, and that they chose B or C (two fraction boxes, any equal fraction is right).
+   A class survey as a frequency table (3 or 4 answers, N = 20–36 people). Three questions, one at a time (fixes board #216):
+   how many people took part (worked out from the table: the story does not say it), then one person is chosen at random:
+   the probability that they chose answer A, and then that they chose B or C (fraction boxes, any equal fraction is right).
    The point: a probability here IS the relative frequency, the link between the two chapters.
    Pure logic, no React. Tests: node --test src/topics/statistics/survey-prob.test.mjs
    Data: counts all different, each ≥ 2; A, B, C three different answers; no trap (1/K, 2/K, A over the others,
@@ -19,7 +20,7 @@ function shuffle(r, a) {
 const eqQ = (n1, d1, n2, d2) => n1 * d2 === n2 * d1;
 
 export const CTXS = SURVEYS.filter((c) => c.who !== 'משפחות');
-export const TEXT = { title: 'הסתברות מטבלת סקר', label: 'חשבו את שתי ההסתברויות' };
+export const TEXT = { title: 'הסתברות מטבלת סקר', labels: ['סעיף א: כמה השתתפו?', 'סעיף ב: תשובה אחת', 'סעיף ג: אחת משתי תשובות'] };
 
 export function make(r = Math.random, key = 's1') {
   for (;;) {
@@ -51,11 +52,25 @@ export function makeDeck(r = Math.random) {
   };
 }
 
-export const story = (it) => `${it.ctx.ask}. בסקר השתתפו [[${it.N}]] ${it.who}, ואלה התוצאות:`;
+export const story = (it) => `${it.ctx.ask}. אלה התוצאות:`;
 export const table = (it) => ({ type: 'table', head: [it.ctx.head, `מספר ה${it.who}`], rows: it.cats.map((c, i) => [c, `[[${it.counts[i]}]]`]) });
-export const question = (it) => `בוחרים באקראי אחד מה${it.who} שהשתתפו בסקר. מה ההסתברות שהוא בחר ב${it.A}? ומה ההסתברות שהוא בחר ב${it.B} או ב${it.C}?`;
-export const rows = (it) => [{ name: it.A, frac: true }, { name: `${it.B} או ${it.C}`, frac: true }];
-export const answers = (it) => [[it.cA, it.N], [it.cB + it.cC, it.N]];
+/* three questions, one at a time (fixes board #216): the total is worked out from the table first */
+export const asks = (it) => [
+  `כמה ${it.who} השתתפו בסקר? חשבו לפי הטבלה.`,
+  `בוחרים באקראי אחד מה${it.who} שהשתתפו בסקר. מה ההסתברות שהוא בחר ב${it.A}?`,
+  `ומה ההסתברות שהוא בחר ב${it.B} או ב${it.C}?`,
+];
+export const rowsOf = (it, step) => (step === 0 ? [{ name: `מספר ה${it.who}` }] : [{ name: 'ההסתברות', frac: true }]);
+export const answers = (it) => [it.N, [it.cA, it.N], [it.cB + it.cC, it.N]];
+
+/** step 1: the message for a wrong total v */
+export function msgTotal(it, v) {
+  const { who, K, counts, cats } = it;
+  const i = counts.indexOf(v);
+  if (i >= 0 && v !== K) return `[[${v}]] הוא רק מספר ה${who} שבחרו ב${cats[i]}. בסקר השתתפו גם כל האחרים.`;
+  if (i < 0 && v === K) return `[[${K}]] הוא מספר התשובות האפשריות בסקר. שואלים כמה ${who} ענו.`;
+  return `כל אחד מה${who} נספר בטבלה פעם אחת. חברו את כל המספרים בעמודה ״מספר ה${who}״.`;
+}
 
 /** the message for a wrong fraction f = { n, d } in box i (0 = A, 1 = B or C) */
 export function msgFor(it, i, f) {
@@ -76,14 +91,16 @@ export function msgFor(it, i, f) {
   if (f.n === s) return `המונה נכון. המכנה הוא ${all}.`;
   return `סופרים את ה${who} שבחרו ב${B} ואת אלה שבחרו ב${C}, ומחלקים ב${all}.`;
 }
-export function check(it, vals) {
-  return checkMixed(answers(it), vals, (i, f) => msgFor(it, i, f), [`ההסתברות ל${it.A}`, `ההסתברות ל${it.B} או ל${it.C}`]);
+export function check(it, step, vals) {
+  if (step === 0) return checkMixed([it.N], vals, (i, v) => msgTotal(it, v), [`מספר ה${it.who}`]);
+  return checkMixed([answers(it)[step]], vals, (i, f) => msgFor(it, step - 1, f), ['ההסתברות']);
 }
 export function solvedLines(it) {
-  const { N, A, B, C, cA, cB, cC } = it;
+  const { N, who, A, B, C, cA, cB, cC, counts } = it;
   return [
-    `${A}: [[${frEq(cA, N)}]]`,
-    `${B} או ${C}: [[${cB} + ${cC} = ${cB + cC}]], ולכן [[${frEq(cB + cC, N)}]]`,
+    [`[[${counts.join(' + ')} = ${N}]] ${who}. לכן במרחב המדגם יש [[${N}]] תוצאות אפשריות.`],
+    [`${A}: [[${frEq(cA, N)}]]`],
+    [`${B} או ${C}: [[${cB} + ${cC} = ${cB + cC}]], ולכן [[${frEq(cB + cC, N)}]]`],
   ];
 }
 export const lesson = () => 'ההסתברות לבחור באקראי מישהו שענה תשובה מסוימת היא השכיחות היחסית של התשובה בסקר.';

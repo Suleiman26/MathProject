@@ -1,7 +1,7 @@
 /* qtypes st-4-1-c "איזה סכום סביר יותר?": node --test src/topics/statistics/dice-sums.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { make, makeDeck, check, msgFor, ways, solvedLines, EQUAL_SHARE } from './dice-sums.js';
+import { make, makeDeck, check, msgFor, ways, solvedLines, reason, why1, wrong1, EQUAL_SHARE } from './dice-sums.js';
 
 const seeded = (seed) => { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
 
@@ -43,12 +43,31 @@ test('checking: equal fractions right; 1/11, 1/36, /12 traps named', () => {
     if (it.w2 !== 3) assert.match(msgFor(it.s2, { n: 1, d: 12 }), /36/);
     const ls = solvedLines(it);
     for (const [k, s, w] of [[0, it.s1, it.w1], [1, it.s2, it.w2]]) {
-      const nums = /סכום \[\[(\d+)\]\]: \[\[(\d+)\]\]/.exec(ls[k]).slice(1).map(Number);
-      assert.deepEqual(nums, [s, w]);
+      const m = /סכום \[\[(\d+)\]\]: (?:\[\[(\d+)\]\] משבצות|משבצת אחת)/.exec(ls[k]);
+      assert.deepEqual([Number(m[1]), Number(m[2] || 1)], [s, w]);
       const [a, b] = /\{(\d+)\|(\d+)\}/.exec(ls[k]).slice(1).map(Number); assert.deepEqual([a, b], [w, 36]);
     }
     if (it.right !== 'eq') { const win = Number(/סכום \[\[(\d+)\]\] סביר/.exec(ls[2])[1]); assert.equal(win, it.right === 'a' ? it.s1 : it.s2); }
   }
   const d = makeDeck(seeded(53)); let p = d();
   for (let t = 0; t < 100; t++) { const it = d(); assert.ok(!(new Set([it.s1, it.s2, p.s1, p.s2]).size === 2)); p = it; }
+});
+
+test('board #218: the reason points at the table and names each sum with its own number of cells, counted here cell by cell', () => {
+  const count = (s) => { let c = 0; for (let x = 0; x < 36; x++) if ((x % 6) + 1 + Math.floor(x / 6) + 1 === s) c++; return c; };
+  for (let a = 2; a <= 12; a++) for (let b = 2; b <= 12; b++) {
+    if (a === b) continue;
+    const it = { s1: a, s2: b, w1: count(a), w2: count(b) }, t = reason(it);
+    assert.match(t, /^רואים זאת בטבלה/);
+    assert.ok(why1(it).endsWith(t) && wrong1(it).endsWith(t));
+    assert.ok(!/\]\]\./.test(t), t);
+    if (it.w1 === it.w2) {
+      assert.match(t, /אותו סיכוי\.$/); assert.ok(t.includes(it.w1 === 1 ? 'במשבצת אחת' : `ב-[[${it.w1}]] משבצות`));
+    } else {
+      const [hi, wh, lo, wl] = it.w1 > it.w2 ? [a, it.w1, b, it.w2] : [b, it.w2, a, it.w1];
+      assert.ok(t.includes(`סכום [[${hi}]] מופיע ב-[[${wh}]] משבצות`), t);
+      assert.ok(t.includes(`סכום [[${lo}]] רק ${wl === 1 ? 'במשבצת אחת' : `ב-[[${wl}]] משבצות`}`), t);
+      assert.ok(t.endsWith(`ולכן סכום [[${hi}]] סביר יותר.`));
+    }
+  }
 });

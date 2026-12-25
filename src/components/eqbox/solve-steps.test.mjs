@@ -73,10 +73,10 @@ test('data plan: decimals stay decimals; own forms, solved = the answer (3000 st
   const R = makeR(seeded(12));
   for (let i = 0; i < 3000; i++) {
     const ex = makeData(R);
-    const { U, P, L, kind, target } = ex, r = s(ex.r), T = s(target);
+    const { U, P, L, kind, target } = ex, r = s(ex.r), T = s(kind === 'now' ? Math.round((P - L) * 10) / 10 : target);     // now: 39 - 1.5x = 15 (own form), the used amounts fit too
     const forms = [ex.eq, `${U}+${r}x=${T}`, `${r}x+${U}=${T}`, `${T}=${U}+${r}*x`, `${U}+x*${r}=${T}`, `${T}-${r}x=${U}`, `${T}-${U}-${r}x=0`, `${r}x=${T}-${U}`, `(${U}+${r}x)=${T}`, `${U}+${r}(x)=${T}`, `-${r}x=${U}-${T}`];
     if (r.startsWith('0.')) forms.push(`${U}+${r.slice(1)}x=${T}`);
-    if (kind === 'left') forms.push(`${P}-${U}-${r}x=${s(L)}`, `${P}-(${U}+${r}x)=${s(L)}`, `${P}-${s(L)}=${U}+${r}x`, `${P - U}-${r}x=${s(L)}`);
+    if (kind === 'left' || kind === 'now') forms.push(`${P}-${U}-${r}x=${s(L)}`, `${P}-(${U}+${r}x)=${s(L)}`, `${P}-${s(L)}=${U}+${r}x`, `${P - U}-${r}x=${s(L)}`);
     for (const f of forms) {
       const ok = dataEq(f, ex);
       assert.ok(ok.ok, `${ex.eq}: ${f} ${ok.msg}`);

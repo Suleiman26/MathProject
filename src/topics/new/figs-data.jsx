@@ -11,6 +11,7 @@
 import React from 'react';
 import { INK, col } from './figs-kit';
 import { CoinSim } from './figs-coin';  // { type:'coinSim' } an interactive coin-flip lab (board #96)
+import { Terms } from './figs-prob';    // { type:'terms' } words with their meaning and one example (board #217)
 import { Pics } from './figs-pics';    // { type:'pics' } a picture of a population (boards #105, #110)
 
 const NAMES = { red: ['אדום', 'א'], blue: ['כחול', 'כ'], green: ['ירוק', 'י'], yellow: ['צהוב', 'צ'], violet: ['סגול', 'ס'] };
@@ -147,5 +148,5 @@ function Tree({ fig }) {
   );
 }
 
-const FIGS = { balls: Balls, spinner: Spinner, tree: Tree, coinSim: CoinSim, pics: Pics };
+const FIGS = { balls: Balls, spinner: Spinner, tree: Tree, coinSim: CoinSim, pics: Pics, terms: Terms };
 export default FIGS;

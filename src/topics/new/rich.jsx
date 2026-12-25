@@ -74,8 +74,14 @@ export function M({ s, className = '' }) {
   return <span dir="ltr" className={'nw-m' + (className ? ' ' + className : '')}><Nodes nodes={parseMath(String(s), 0, '').nodes} /></span>;
 }
 
-/** Hebrew text with [[math]] inside. */
+/** "**מחזירים**" inside Hebrew text → the word stands out (bold, the topic's colour; .nw-key in ./engine-css.js). */
+export function keyWords(s) {
+  if (!s.includes('**')) return s;
+  return s.split(/(\*\*.+?\*\*)/).map((x, i) => (x.startsWith('**') ? <b className="nw-key" key={i}>{x.slice(2, -2)}</b> : x));
+}
+
+/** Hebrew text with [[math]] inside, and **key words**. */
 export function Rich({ text }) {
   return String(text).split(/(\[\[.*?\]\])/).map((seg, i) =>
-    (seg.startsWith('[[') ? <M key={i} s={seg.slice(2, -2)} /> : <React.Fragment key={i}>{seg}</React.Fragment>));
+    (seg.startsWith('[[') ? <M key={i} s={seg.slice(2, -2)} /> : <React.Fragment key={i}>{keyWords(seg)}</React.Fragment>));
 }

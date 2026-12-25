@@ -10,6 +10,7 @@ import React from 'react';
 import '@/styles/qt-st-4-1-b.css';
 import StepRun from './more-run';
 import { Glued } from './more-ui';
+import { onceCheck } from './once-check';
 import { makeDeck, TEXT, story, rows1, check1, solved1, ask2, rows2, check2, solved2, lesson, branch, LETTERS } from './tree-fill';
 
 /* the tree in a 100 × 110 box (x to the right, y down); labels are placed beside their line, outside the fork */
@@ -73,9 +74,9 @@ export default function TreeFill() {
           </>
         ),
         steps: [
-          { kind: 'num', label: TEXT.label1, rows: rows1(it), check: (v) => check1(it, v), solved: solved1(it).map((l, i) => <p className="srn-solved-ln" key={i}><Glued text={l} /></p>) },
+          { kind: 'num', label: TEXT.label1, rows: rows1(it), check: (v) => onceCheck(it, '1', v, (x) => check1(it, x)), solved: solved1(it).map((l, i) => <p className="srn-solved-ln" key={i}><Glued text={l} /></p>) },
           {
-            kind: 'num', label: TEXT.label2, rows: rows2(it), check: (v) => check2(it, v),
+            kind: 'num', label: TEXT.label2, rows: rows2(it), check: (v) => onceCheck(it, '2', v, (x) => check2(it, x)),
             intro: <p className="srn-q"><Glued text={ask2(it)} /></p>,
             solved: <p className="srn-solved-ln"><Glued text={solved2(it)} /></p>,
           },
