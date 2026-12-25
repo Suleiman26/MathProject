@@ -9,6 +9,9 @@ import ReactDOM from 'react-dom';
 import { Root, RootText } from '@/components/Root';
 // Tab "תרגול נוסף" of chapters 1, 2 and 3 (qtypes): ./more.jsx
 import { Ch1More, Ch2More, Ch3More, Ch4More, Ch5More } from './more';
+// Chapter 1, tabs א and ב (fixes board #195, #197) and chapter 3, tab ז: the student picks every step (#202).
+import { BaseExp, CalcPow } from './Ch1Own';
+import MixedSteps from './MixedSteps';
 // ===== BEGIN ORIGINAL =====
 
 const {useState,useEffect,useRef,useCallback,useMemo}=React;
@@ -45,21 +48,6 @@ function pickVars(){const v=pick(VARS);let w=pick(VARS);while(w===v)w=pick(VARS)
 /* ═══════════════════════════════════════
    CHAPTER 1 — Understanding Powers (Visual)
    ═══════════════════════════════════════ */
-function genCh1(){
-  const mode = randInt(0,1); // 0=forward, 1=reverse
-  if(mode===0){
-    const base = randInt(2,6);
-    const exp = randInt(2,5);
-    const ans = Math.pow(base,exp);
-    const visType = exp===2?'grid':exp===3?'cube':'chain';
-    return {mode,base,exp,ans,visType};
-  } else {
-    const pairs=[[2,4,16],[2,5,32],[3,2,9],[3,3,27],[3,4,81],[4,2,16],[4,3,64],[5,2,25],[5,3,125],[2,6,64],[2,7,128],[6,2,36],[7,2,49],[8,2,64],[9,2,81],[10,2,100]];
-    const [base,exp,ans]=pick(pairs);
-    return {mode,base,exp,ans,visType:'chain'};
-  }
-}
-
 function GridVis({n}){
   const s=20,g=2,total=s+g;
   return <svg viewBox={`0 0 ${n*total} ${n*total}`} style={{width:Math.min(160,n*total),height:Math.min(160,n*total)}}>
@@ -69,53 +57,6 @@ function GridVis({n}){
     })}
   </svg>;
 }
-
-function ChainVis({base,exp}){
-  const parts=[];
-  for(let i=0;i<exp;i++){
-    parts.push(<span key={'n'+i} style={{background:'#ede9fe',padding:'4px 8px',borderRadius:6,fontWeight:700,color:'#7c3aed'}}>{base}</span>);
-    if(i<exp-1) parts.push(<span key={'x'+i} style={{margin:'0 4px',color:'#a78bfa'}}>×</span>);
-  }
-  return <div style={{display:'flex',alignItems:'center',justifyContent:'center',flexWrap:'wrap',gap:2,direction:'ltr'}}>{parts}</div>;
-}
-
-function genBaseExp(){
-  const mode=randInt(0,1); // 0 = given a power: name base and exponent, 1 = given a repeated product: write it as a power
-  return mode===0?{mode,base:randInt(2,12),exp:randInt(2,9)}:{mode,base:randInt(2,9),exp:randInt(2,6)};
-}
-
-function BaseExp(){
-  const [ex,setEx]=useState(()=>genBaseExp());
-  const [b,setB]=useState('');const [e,setE]=useState('');
-  const [fb,setFb]=useState(null);const [done,setDone]=useState(false);
-  const check=()=>{if(parseInt(b)===ex.base&&parseInt(e)===ex.exp){setFb('ok');setDone(true);}else setFb('err');};
-  const reset=()=>{setEx(genBaseExp());setB('');setE('');setFb(null);setDone(false);};
-  return <>
-    <div className="card">
-      <div className="card-t">זיהוי בסיס ומעריך</div>
-      {ex.mode===0
-        ?<div className="eq-box">{ex.base}<sup>{ex.exp}</sup></div>
-        :<div className="eq-box"><ChainVis base={ex.base} exp={ex.exp}/></div>}
-      <div className={`step-card ${done?'done':''}`}>
-        <div className="step-label">{ex.mode===0?'מה הבסיס ומה המעריך?':'כתוב את הכפל כחזקה: מה הבסיס ומה המעריך?'}</div>
-        {!done?<>
-          <div className="ans-row">
-            <span className="be-template">
-              <input value={b} onChange={x=>{setB(x.target.value);setFb(null);}} placeholder="בסיס" style={{width:64}}/>
-              <sup><input value={e} onChange={x=>{setE(x.target.value);setFb(null);}} placeholder="מעריך" style={{width:64}} onKeyDown={x=>x.key==='Enter'&&check()}/></sup>
-            </span>
-            <button className="btn bg" onClick={check}>✓ בדוק</button>
-          </div>
-          <Fb fb={fb}/>
-        </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ בסיס {ex.base}, מעריך {ex.exp}: {ex.base}<sup>{ex.exp}</sup> = {ChainText(ex.base,ex.exp)}</div>}
-      </div>
-    </div>
-    {done?<div className="banner">✅ כל הכבוד!
-      <div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div>
-    </div>:<div className="center" style={{marginTop:8}}><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
-  </>;
-}
-function ChainText(base,exp){return Array.from({length:exp},()=>base).join('·');}
 
 function Ch1(){
   const [sub,setSub]=useState(0);
@@ -133,80 +74,7 @@ function Ch1(){
       {['זיהוי בסיס ומעריך','חישוב חזקה'].map((l,i)=><button key={i} className={`sub-btn ${sub===i?'active':''}`} onClick={()=>setSub(i)}>{String.fromCharCode(1488+i)}. {l}</button>)}
       <button className={`sub-btn ${sub===2?'active':''}`} onClick={()=>setSub(2)}>תרגול נוסף</button>
     </div>
-    {sub===0?<BaseExp key="be"/>:sub===1?<Ch1Calc key="calc"/>:<Ch1More key="more"/>}
-  </div>;
-}
-
-function Ch1Calc(){
-  const [ex,setEx]=useState(()=>genCh1());
-  const [step,setStep]=useState(1);
-  const [a1,setA1]=useState('');
-  const [a2,setA2]=useState('');
-  const [fb,setFb]=useState(null);
-
-  const check1=()=>{
-    if(ex.mode===0){
-      // forward: enter multiplication chain result
-      const v=parseInt(a1);
-      if(v===ex.ans){setFb('ok');setTimeout(()=>{setStep(2);setFb(null);},600);}
-      else setFb('err');
-    } else {
-      // reverse: enter exponent
-      const v=parseInt(a1);
-      if(v===ex.exp){setFb('ok');setStep(3);}
-      else setFb('err');
-    }
-  };
-  const check2=()=>{
-    const v=parseInt(a2);
-    if(v===ex.ans){setFb('ok');setStep(3);}
-    else setFb('err');
-  };
-  const reset=()=>{const e=genCh1();setEx(e);setStep(1);setA1('');setA2('');setFb(null);};
-
-  return <div>
-    <div className="card">
-      <div className="card-t">הבנת חזקות</div>
-      {ex.mode===0?<>
-        <div className="eq-box">{ex.base}<sup>{ex.exp}</sup> = ?</div>
-        <div className="vis-wrap">
-          {ex.visType==='grid'?<GridVis n={ex.base}/>:<ChainVis base={ex.base} exp={ex.exp}/>}
-        </div>
-        <div className={`step-card ${step>1?'done':''}`}>
-          <div className="step-label">שלב 1 — חשב את הכפל החוזר</div>
-          {step===1?<>
-            <div className="ans-row">
-              <ChainVis base={ex.base} exp={ex.exp}/>
-              <span style={{margin:'0 6px'}}>=</span>
-              <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} placeholder="?"
-                onKeyDown={e=>e.key==='Enter'&&check1()}/>
-              <button className="btn bg" onClick={check1}>✓ בדוק</button>
-            </div>
-            <Fb fb={fb}/>
-          </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.ans}</div>}
-        </div>
-      </>:<>
-        <div className="eq-box">{ex.ans} = {ex.base}<sup>?</sup></div>
-        <div className="vis-wrap"><ChainVis base={ex.base} exp={ex.exp}/></div>
-        <div className={`step-card ${step>2?'done':''}`}>
-          <div className="step-label">מצא את המעריך</div>
-          {step<3?<>
-            <div className="ans-row">
-              <span style={{fontSize:18}}>{ex.ans} = {ex.base}</span>
-              <sup style={{fontSize:14}}>
-                <input value={a1} onChange={e=>{setA1(e.target.value);setFb(null);}} placeholder="?" style={{width:45}}
-                  onKeyDown={e=>e.key==='Enter'&&check1()}/>
-              </sup>
-              <button className="btn bg" onClick={check1}>✓ בדוק</button>
-            </div>
-            <Fb fb={fb}/>
-          </>:<div className="ans-row" style={{color:'#16a34a',fontWeight:700}}>✓ {ex.base}<sup>{ex.exp}</sup> = {ex.ans}</div>}
-        </div>
-      </>}
-    </div>
-    {step>=3?<div className="banner">✅ כל הכבוד!
-      <div style={{marginTop:12}}><button className="btn" style={{background:'#fff',color:'#16a34a',fontSize:17}} onClick={reset}>תרגיל חדש ↺</button></div>
-    </div>:<div className="center" style={{marginTop:8}}><button className="btn bp" onClick={reset}>תרגיל חדש ↺</button></div>}
+    {sub===0?<BaseExp key="be"/>:sub===1?<CalcPow key="calc"/>:<Ch1More key="more"/>}
   </div>;
 }
 
@@ -468,14 +336,11 @@ function genParam(subIdx){
   return {v,w,sub:3,a,b,ans:a-b,q:`${v}^${a} ÷ ${pw(v,b)} = ${v}^?`};
 }
 
-// Sub-chapters ה–ז (board #131) are solved in steps, one law per step, like chapter 5.
+// Sub-chapters ה and ו (board #131) are solved in steps, one law per step, like chapter 5; ז is ./MixedSteps.jsx (board #202).
 // A step: {label, show (the part simplified now; '' = the whole question), type, ans, v (its letter)}.
-// type: 'exp' x^? · '2exp' x^?·y^? · 'coefexp' ?·x^? · 'coef2exp' ?·x^?·y^? · 'num' a number · 'recip' 1 over x^?
+// type: 'exp' x^? · 'num' a number · 'recip' 1 over x^?
 const ZERO='חזקה אפס (כל ביטוי בחזקת 0 שווה 1)';
 const NEGP='כתוב עם מעריך חיובי (חזקה שלילית)';
-const PP='פשט את הסוגריים (חזקה של חזקה)';
-// a whole number from lo to hi that is not 0
-function nz(lo,hi){let x;do{x=randInt(lo,hi);}while(x===0);return x;}
 function genParamSteps(kind){
   const [v,w]=pickVars();
   const k=randInt(2,20);
@@ -502,84 +367,27 @@ function genParamSteps(kind){
     ()=>{const a=randInt(1,49),b=randInt(1,50-a);return {q:`${pz(v,-a)} ÷ ${pw(v,b)} = ${v}^?`,steps:one('exp',[-a-b])};},
     ()=>{const a=randInt(1,49),b=randInt(1,50-a);return {q:`${pw(v,a)} ÷ ${pz(v,-b)} = ${v}^?`,steps:one('exp',[a+b])};},
   ];
-  const mixed=[
-    // power of a product with a coefficient (the old pattern, now with outer exponents 2–10)
-    ()=>{const c=randInt(2,10),K=coefFor(c),a=randInt(1,Math.floor(50/c)),b=randInt(1,Math.floor(50/c));
-      return {q:`(${K}${pw(v,a)}${pw(w,b)})^${c} = ?·${v}^?·${w}^?`,steps:one('coef2exp',[Math.pow(K,c),a*c,b*c])};},
-    // a quotient with coefficients (a stacked fraction); an exponent may come out negative
-    ()=>{const m=randInt(2,9),r=randInt(2,9);let a,b,c,d;do{a=randInt(1,30);b=randInt(1,30);c=randInt(1,30);d=randInt(1,30);}while(a===c||b===d);
-      return {q:`${m*r}${pw(v,a)}${pw(w,b)} ÷ ${m}${pw(v,c)}${pw(w,d)} = ?·${v}^?·${w}^?`,steps:one('coef2exp',[r,a-c,b-d])};},
-    // power of a power, times, divided
-    ()=>{const b=randInt(2,10),a=randInt(2,Math.max(2,Math.floor(40/b))),c=randInt(1,10);let d;do{d=randInt(1,50);}while(a*b+c-d===0||Math.abs(a*b+c-d)>50);
-      return {q:`(${v}^${a})^${b} · ${pw(v,c)} ÷ ${pw(v,d)} = ${v}^?`,steps:[
-      st(1,PP,`(${v}^${a})^${b}`,'exp',[a*b]),
-      st(2,'פשט את המונה (כפל חזקות)',`${v}^${a*b} · ${pw(v,c)}`,'exp',[a*b+c]),
-      st(3,DIV,`${v}^${a*b+c} ÷ ${pw(v,d)}`,'exp',[a*b+c-d])]};},
-    // power of a product, divided
-    ()=>{const c=randInt(2,10),a=randInt(1,Math.floor(50/c)),b=randInt(1,Math.floor(50/c));let d,e;
-      do{d=randInt(1,50);e=randInt(1,50);}while(a*c===d||b*c===e||Math.abs(a*c-d)>50||Math.abs(b*c-e)>50);
-      return {q:`(${pw(v,a)}${pw(w,b)})^${c} ÷ ${pw(v,d)}${pw(w,e)} = ${v}^?·${w}^?`,steps:[
-      st(1,'פשט את המונה (חזקה של מכפלה)',`(${pw(v,a)}${pw(w,b)})^${c}`,'2exp',[a*c,b*c]),
-      st(2,DIV,`${v}^${a*c}${w}^${b*c} ÷ ${pw(v,d)}${pw(w,e)}`,'2exp',[a*c-d,b*c-e])]};},
-    // a power of a power over a power of a power
-    ()=>{let a,b,c,d;do{b=randInt(2,10);d=randInt(2,10);a=randInt(2,Math.max(2,Math.floor(50/b)));c=randInt(2,Math.max(2,Math.floor(50/d)));}while(a*b===c*d);
-      return {q:`(${v}^${a})^${b} ÷ (${v}^${c})^${d} = ${v}^?`,steps:[
-      st(1,'פשט את המונה (חזקה של חזקה)',`(${v}^${a})^${b}`,'exp',[a*b]),
-      st(2,'פשט את המכנה (חזקה של חזקה)',`(${v}^${c})^${d}`,'exp',[c*d]),
-      st(3,DIV,`${v}^${a*b} ÷ ${v}^${c*d}`,'exp',[a*b-c*d])]};},
-    // a negative exponent times a power of a power
-    ()=>{const c=randInt(2,10),b=randInt(1,Math.floor(50/c));let a;do{a=randInt(1,50);}while(a===b*c);
-      return {q:`${pz(v,-a)} · (${pw(v,b)})^${c} = ${v}^?`,steps:[
-      st(1,PP,`(${pw(v,b)})^${c}`,'exp',[b*c]),
-      st(2,'כפל את החזקות (כפל חזקות)',`${pz(v,-a)} · ${pz(v,b*c)}`,'exp',[b*c-a])]};},
-    // a zero exponent inside a longer expression
-    ()=>{const m=randInt(2,9),a=randInt(1,50),b=randInt(1,50),c=randInt(1,49),d=randInt(1,50-c);
-      return {q:`(${m}${pw(w,a)}${pw(v,b)})^0 · ${pw(v,c)} · ${pw(v,d)} = ${v}^?`,steps:[
-      st(1,ZERO,`(${m}${pw(w,a)}${pw(v,b)})^0`,'num',[1]),
-      st(2,'כפל את החזקות (כפל חזקות)',`${pw(v,c)} · ${pw(v,d)}`,'exp',[c+d])]};},
-    // power of a product with a coefficient, then divided by a monomial
-    ()=>{const c=randInt(2,10),K=coefFor(c),KK=Math.pow(K,c);const divs=[];for(let m=2;m<KK;m++)if(KK%m===0)divs.push(m);const m=pick(divs);
-      const a=randInt(1,Math.floor(50/c));let d;do{d=randInt(1,50);}while(a*c===d||Math.abs(a*c-d)>50);
-      return {q:`(${K}${pw(v,a)})^${c} ÷ ${m}${pw(v,d)} = ?·${v}^?`,steps:[
-      st(1,'פשט את המונה (חזקה של מכפלה)',`(${K}${pw(v,a)})^${c}`,'coefexp',[KK,a*c]),
-      st(2,DIV,`${KK}${v}^${a*c} ÷ ${m}${pw(v,d)}`,'coefexp',[KK/m,a*c-d])]};},
-  ];
-  const list=kind==='zero'?zero:kind==='neg'?neg:mixed;
+  const list=kind==='zero'?zero:neg;
   const i=randInt(0,list.length-1);
   return {kind,pat:i,v,w,...list[i]()};
 }
 // the answer of a step, as text for MxQ (0 and negative exponents included)
 function stepRes2(s,ex){
-  const v=s.v||ex.v,w=ex.w,a=s.ans;
-  return s.type==='num'?`${a[0]}`:s.type==='recip'?`1 ÷ ${pz(v,a[0])}`:s.type==='exp'?pz(v,a[0]):s.type==='2exp'?`${pz(v,a[0])}·${pz(w,a[1])}`
-    :s.type==='coefexp'?`${a[0]}${pz(v,a[1])}`:`${a[0]}${pz(v,a[1])}${pz(w,a[2])}`;
+  const v=s.v||ex.v,a=s.ans;
+  return s.type==='num'?`${a[0]}`:s.type==='recip'?`1 ÷ ${pz(v,a[0])}`:pz(v,a[0]);
 }
 
-// The explanation and a worked example before the practice (Sulaiman's pattern).
-const paramInfo={
-  // body: text lines ({t}) and formulas on their own line ({m}); ex: the worked example [expression, why, result]
-  zero:{title:'חוק: חזקה אפס',formula:'x^0 = 1',
-    body:[{t:<>כל ביטוי (שאינו 0) בחזקת 0 שווה 1. למה? לפי חילוק חזקות:</>},{m:'x^5 ÷ x^5 = x^(5−5) = x^0'},
-      {t:<>ומצד שני, כל ביטוי חלקי עצמו שווה 1.</>},
-      {w:<>שימו לב: רק מה שבחזקת 0 שווה 1. ב-<Mx s="4x^0"/> רק x בחזקת 0, אבל ב-<Mx s="(4x)^0"/> כל הסוגריים בחזקת 0:</>},{m:'4x^0 = 4·1 = 4    (4x)^0 = 1'}],
-    ex:[['x^7 · y^0',<>כי <Mx s="y^0 = 1"/></>,'x^7 · 1 = x^7'],['(3x^2y^5)^0','כל הסוגריים בחזקת 0','1']]},
-  neg:{title:'חוק: חזקה שלילית',formula:'x^(−n) = 1 ÷ x^n',
-    body:[{t:<>מעריך שלילי לא הופך את הביטוי לשלילי: הוא מעביר את החזקה למכנה.</>},
-      {t:<>כל חוקי החזקות עובדים גם עם מעריכים שליליים. מחברים ומחסרים אותם כמו מספרים מכוונים:</>},{m:'x^(−3) · x^5 = x^(−3+5) = x^2'}],
-    ex:[['x^3 ÷ x^7',<>חילוק חזקות: <Mx s="3 − 7 = −4"/></>,'x^(−4)'],['x^(−4)','מעריך חיובי: החזקה עוברת למכנה','1 ÷ x^4']]},
-  mixed:{title:'איך פותרים ביטוי מעורב',formula:'',
-    body:[{t:<>בביטוי מעורב יש כמה חוקים. פותרים בשלבים, חוק אחד בכל שלב: קודם הסוגריים (חזקה של חזקה, חזקה של מכפלה, חזקה אפס), אחר כך הכפל, ובסוף החילוק.</>}],
-    ex:[['(x^3)^4 · x^2 ÷ x^5','',''],['(x^3)^4',<>חזקה של חזקה: <Mx s="3·4 = 12"/></>,'x^12'],['x^12 · x^2',<>כפל חזקות: <Mx s="12 + 2 = 14"/></>,'x^14'],['x^14 ÷ x^5',<>חילוק חזקות: <Mx s="14 − 5 = 9"/></>,'x^9']]},
-};
-function ParamInfo({kind}){
-  const p=paramInfo[kind];
+// The explanation and a worked example before the mixed practice; ה and ו have none (boards #200, #201).
+const mixedInfo={title:'איך פותרים ביטוי מעורב',
+  body:<>בביטוי מעורב יש כמה חוקים. פותרים בשלבים, חוק אחד בכל שלב. אתם בוחרים באיזו פעולה להתחיל, ובכל סדר שמתאים לחוקים מגיעים לאותה תשובה.</>,
+  ex:[['(x^3)^4 · x^2 ÷ x^5','',''],['(x^3)^4',<>חזקה של חזקה: <Mx s="3·4 = 12"/></>,'x^12'],['x^12 · x^2',<>כפל חזקות: <Mx s="12 + 2 = 14"/></>,'x^14'],['x^14 ÷ x^5',<>חילוק חזקות: <Mx s="14 − 5 = 9"/></>,'x^9']]};
+function MixedInfo(){
+  const p=mixedInfo;
   return <div className="law-card pr-law">
     <div className="law-title">{p.title}</div>
-    {p.formula&&<div className="law-formula"><MxQ s={p.formula}/></div>}
-    {p.body.map((b,i)=>b.m?<div key={i} className="pr-m">{b.m.split('    ').map((m,k)=><MxQ key={k} s={m}/>)}</div>
-      :<p key={i} className={`pr-say ${b.w?'pr-warn':''}`}>{b.t||b.w}</p>)}
+    <p className="pr-say">{p.body}</p>
     <div className="pr-ex">
-      <div className="pr-ex-h">דוגמה פתורה</div>
+      <div className="pr-ex-h">דוגמה פתורה (דרך אחת)</div>
       {p.ex.map(([e,why,res],i)=>res===''?<div key={i} className="pr-ex-q"><MxQ s={e}/></div>
         :<div key={i} className="pr-ex-row"><span className="pr-ex-m"><MxQ s={`${e} = ${res}`}/></span><span className="pr-ex-why">{why}</span></div>)}
     </div>
@@ -603,7 +411,6 @@ function ParamSteps({kind}){
   const inp=(k,ph,wd,last)=><input value={ans[k]} onChange={e=>setA(k,e.target.value)} placeholder={ph} style={{width:wd}}
     onKeyDown={last?(e=>e.key==='Enter'&&check()):undefined}/>;
   return <>
-    <ParamInfo kind={kind}/>
     <div className="card">
       <div className="card-t">חוקי חזקות — פרמטרי</div>
       <div className="eq-box"><MxQ s={ex.q}/></div>
@@ -618,18 +425,7 @@ function ParamSteps({kind}){
             {s.show?<><MxQ s={s.show}/><span>=</span></>:null}
             {s.type==='num'?inp(0,'?',70,true)
             :s.type==='recip'?<Frac n="1" d={<span>{sv}<sup>{inp(0,'?',45,true)}</sup></span>}/>
-            :s.type==='exp'?<span>{sv}<sup>{inp(0,'?',50,true)}</sup></span>
-            :s.type==='2exp'?<>
-              <span>{ex.v}<sup>{inp(0,'?',45)}</sup></span>
-              <span>· {ex.w}<sup>{inp(1,'?',45,true)}</sup></span>
-            </>:s.type==='coefexp'?<>
-              {inp(0,'מקדם',56)}
-              <span>· {ex.v}<sup>{inp(1,'?',45,true)}</sup></span>
-            </>:<>
-              {inp(0,'מקדם',56)}
-              <span>· {ex.v}<sup>{inp(1,'?',45)}</sup></span>
-              <span>· {ex.w}<sup>{inp(2,'?',45,true)}</sup></span>
-            </>}
+            :<span>{sv}<sup>{inp(0,'?',50,true)}</sup></span>}
             <button className="btn bg" onClick={check}>✓ בדוק</button>
           </div><Fb fb={fb}/></>}
         </div>;
@@ -644,7 +440,7 @@ function ParamSteps({kind}){
 // ה and ו are new (board #131); the mixed expression moved to the end (ז) and keeps its stored name
 // "ה. ביטוי מעורב" (data-mp-key), so its earlier practice, stats and links still count.
 const paramNames=['כפל פשוט','חזקה של חזקה + כפל','חזקה עם מקדם','חילוק','חזקה אפס','חזקה שלילית','ביטוי מעורב'];
-const paramKinds=[null,null,null,null,'zero','neg','mixed'];
+const paramKinds=[null,null,null,null,'zero','neg'];
 
 function Ch3(){
   const [subIdx,setSubIdx]=useState(0);
@@ -675,7 +471,7 @@ function Ch3(){
       {paramNames.map((l,i)=><button key={i} className={`sub-btn ${subIdx===i?'active':''}`} data-mp-key={i===6?'ה. ביטוי מעורב':undefined} onClick={()=>switchSub(i)}>{String.fromCharCode(1488+i)}. {l}</button>)}
       <button className={`sub-btn ${subIdx===7?'active':''}`} onClick={()=>setSubIdx(7)}>תרגול נוסף</button>
     </div>
-    {subIdx===7?<Ch3More key="more"/>:subIdx>=4?<ParamSteps key={subIdx} kind={paramKinds[subIdx]}/>:<>
+    {subIdx===7?<Ch3More key="more"/>:subIdx===6?<><MixedInfo/><MixedSteps/></>:subIdx>=4?<ParamSteps key={subIdx} kind={paramKinds[subIdx]}/>:<>
     <div className="card">
       <div className="card-t">חוקי חזקות — פרמטרי</div>
       <div className="eq-box"><MxQ s={ex.q}/></div>
