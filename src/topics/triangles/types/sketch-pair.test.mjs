@@ -41,6 +41,11 @@ test('a finger on a side or in a corner marks that part, in both triangles, at t
     const long = draw(s, i % 2, [T[0], T[1]]); assert.deepEqual([long.marks, long.note, long.tri], [{}, 'long', s.tri]);
   }
 });
+test('the smallest triangle: a corner has a finger\'s size, also from outside, and the middle of a short side stays the side\'s', () => {
+  const T = [[100, 50], [75, 93], [125, 93]], c = mid(...T);   // every side is about 50
+  for (const el of ANGLES) { const v = T[+el[1]], n = far(c, v), u = [(v[0] - c[0]) / n, (v[1] - c[1]) / n]; for (const k of [-16, -8, 0, 8, 16, 21]) assert.equal(partAt(T, [v[0] + u[0] * k, v[1] + u[1] * k]), el); }
+  for (const el of SIDES) for (const t of [0.4, 0.5, 0.6]) { const a = T[+el[1]], b = T[+el[2]]; assert.equal(partAt(T, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]), el); }
+});
 test('the marks as drawn: ticks across the middle of the side, arcs between the two sides; different parts look different', () => {
   let m = {}; for (const el of SIDES) m = toggle(m, el); for (const el of ANGLES) m = toggle(m, el);
   assert.deepEqual(m, { s01: 1, s02: 2, s12: 3, a0: 1, a1: 2, a2: 3 }); assert.deepEqual(toggle(toggle(m, 's02'), 's02'), m); assert.equal(toggle(toggle(toggle(m, 's01'), 's02'), 's02').s02, 1);

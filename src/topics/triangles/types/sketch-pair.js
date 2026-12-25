@@ -21,9 +21,15 @@ const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), unit = (p, q) => { c
 export const START = { tri: [EMPTY, EMPTY], marks: {}, last: null, note: null, step: 0 };
 export const blank = (s) => s.tri.every(isEmpty) && !Object.keys(s.marks).length;
 
-/** what a finger means at q: the corner's angle near a corner, else the nearest side, or null */
+/** q lies beside the middle part of a side, close to it */
+const midOf = (T, q) => SIDES.some((el) => {
+  const a = T[+el[1]], b = T[+el[2]], L = far(a, b), u = unit(a, b), along = (q[0] - a[0]) * u[0] + (q[1] - a[1]) * u[1], off = Math.abs((q[0] - a[0]) * u[1] - (q[1] - a[1]) * u[0]);
+  return off <= 12 && along > 0.36 * L && along < 0.64 * L;
+});
+/** what a finger means at q: the corner's angle near a corner (22 at least, a finger's size, also outside the triangle), else the nearest side, or null.
+    On a short side the middle stays the side's: there a corner reaches only 0.36 of the side */
 export function partAt(T, q) {
-  const c = [0, 1, 2].map((i) => ({ i, d: far(q, T[i]), r: Math.min(30, 0.36 * Math.min(far(T[i], T[(i + 1) % 3]), far(T[i], T[(i + 2) % 3]))) })).filter((x) => x.d <= x.r).sort((a, b) => a.d - b.d)[0];
+  const c = [0, 1, 2].map((i) => ({ i, d: far(q, T[i]), r: Math.max(22, Math.min(30, 0.36 * Math.min(far(T[i], T[(i + 1) % 3]), far(T[i], T[(i + 2) % 3])))) })).filter((x) => x.d <= x.r && !midOf(T, q)).sort((a, b) => a.d - b.d)[0];
   if (c) return `a${c.i}`;
   const s = SIDES.map((el) => ({ el, d: onSide(q, T[+el[1]], T[+el[2]]).d })).sort((a, b) => a.d - b.d)[0];
   return s.d <= 24 ? s.el : null;

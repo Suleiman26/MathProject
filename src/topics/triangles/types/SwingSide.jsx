@@ -42,7 +42,7 @@ export default function SwingSide() {
   const [live, setLive] = useState({ key: null });
   const view = (it, st) => {
     const me = live.key === it.key ? live : { key: it.key, look: it.start, found: [] }, put = (x) => setLive((l) => ({ ...(l.key === it.key ? l : me), ...x }));
-    const three = it.kind !== 'none', over = !!st[three ? 1 : 0], first = me.found.slice(0, 1);
+    const turns2 = it.kind !== 'none', over = !!st[turns2 ? 1 : 0], first = me.found.slice(0, 1);
     const turn = (props) => ({ kind: 'own', Comp: TurnStep, props: { it, onLook: (look) => put({ look }), onFound: (v) => setLive((l) => ({ ...l, found: [...l.found, v] })), ...props } });
     const pic = { found: st[0] ? me.found : [], over };
     return {
@@ -55,7 +55,7 @@ export default function SwingSide() {
       ),
       steps: [
         turn({ label: TEXT.label1, none: TEXT.none1, found: [], start: it.start, answer: it.answer1, solved: it.solved1 }),
-        ...(three ? [turn({ label: TEXT.label2, ask: TEXT.ask2, none: TEXT.none2, found: first, start: first[0] ?? it.closed[0], answer: it.answer2(first[0]), solved: it.solved2 })] : []),
+        ...(turns2 ? [turn({ label: TEXT.label2, ask: TEXT.ask2, none: TEXT.none2, found: first, start: first[0] ?? it.closed[0], answer: it.answer2(first[0]), solved: it.solved2 })] : []),
         ...(it.last ? [{ kind: 'choice', ...it.last }] : []),
       ],
     };

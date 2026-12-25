@@ -93,7 +93,7 @@ test('the last step: only when no triangle closed; what closes the exercise is t
     } else {
       // board #246: no question about the congruence; the closing line says it, and it is true
       assert.equal(c.last, null); const n = sides(g).length, big = g.BC > g.AB;
-      assert.equal(c.lesson.includes('שני משולשים שונים') && c.lesson.endsWith('ולכן הנתונים לא מספיקים לחפיפה'), n === 2); assert.equal(c.lesson.includes('רק משולש אחד') && c.lesson.endsWith('ולכן הנתונים מספיקים לחפיפה לפי צ.צ.ז'), n === 1);
+      assert.equal(c.lesson.includes('שני משולשים שונים') && c.lesson.includes('ולכן הם לא מספיקים לחפיפה'), n === 2); assert.equal(c.lesson.includes('רק משולש אחד') && c.lesson.endsWith('ולכן הם מספיקים לחפיפה לפי צ.צ.ז'), n === 1);
       assert.ok(c.lesson.includes(`[[∢A]] נמצאת מול [[BC]], הצלע ${big ? 'הגדולה' : 'הקטנה'} מבין השתיים`));
     }
   }
