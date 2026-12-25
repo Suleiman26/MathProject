@@ -1,13 +1,17 @@
-/* Chapter "3. פרמטרי", tab "ז. ביטוי מעורב" (fixes board #202): the STUDENT picks the operation of every step
-   (power of a power / product / quotient), not the site. Pure logic, no React. Screen: ./MixedSteps.jsx.
+/* Chapter "3. פרמטרי", tab "ז. ביטוי מעורב" (fixes board #202, sent back 2026-12-25): the student taps the expression
+   ITSELF to say what to compute, no list of operations. Pure logic, no React. Screen: ./MixedSteps.jsx.
    Tests: node --test src/topics/powers-roots/mixed-steps.test.mjs
 
    An expression is a fraction of two factor lists: { num: [f], den: [f] } (den [] = no fraction line).
    A factor: { t: 'n', k } a number · { t: 'p', v, e } a power v^e · { t: 'g', f: [factors], n } brackets to the power n.
-   Operations: 'pp' open brackets (power of a power / of a product) · 'zero' brackets to the power 0 ·
-   'mul' powers with the same letter in one list (also inside brackets) · 'div' powers with the same letter above and below.
-   places(expr, op) = every spot where it is legal now ([] = not yet: why(expr, op) says why);
-   slots(expr, place) = the numbers to type; apply(expr, place) = the next expression.
+   Taps, each → { place } | { sel } (lit, waits for the second one) | { note } (not yet, and why; never counted) | {} (let go):
+     tapFactor(x, sel, at)   brackets open at one tap; a power or a number waits for its partner: same list = product,
+                             above and below the line = quotient
+     tapDot(x, side, i)      the dot after factor i = the product of its two neighbours
+     tapLine(x)              the fraction line = everything that can be divided now
+   A place: 'pp' brackets (power of a power / of a product) · 'zero' brackets to the power 0 · 'mul' two powers with the same
+   letter in one list · 'div' powers with the same letter above and below, numbers above and below.
+   places(expr) = every legal place now; slots(expr, place) = the numbers to type; apply(expr, place) = the next expression.
    The exercises are the 8 patterns Sulaiman had here (board #131), same number ranges; only (v^a)^b · v^c ÷ v^d also
    avoids c = d and ab = d, so no order passes through the exponent 0. */
 export const intOf = (t) => { const v = String(t ?? '').replace(/[−–]/g, '-').replace(/\s+/g, ''); return /^-?\d+$/.test(v) ? parseInt(v, 10) : NaN; };
@@ -32,34 +36,32 @@ const SIDES = ['num', 'den'];
 const plain = (list, v) => list.reduce((a, f, i) => (f.t === 'p' && f.v === v ? [...a, i] : a), []);
 const letters = (list) => [...new Set(list.filter((f) => f.t === 'p').map((f) => f.v))];
 const hasGroup = (list) => list.some((f) => f.t === 'g');
+const get = (x, [side, i]) => x[side][i];
+export const sameAt = (a, b) => !!a && !!b && a[0] === b[0] && a[1] === b[1];
 
-export function places(x, op) {
-  const out = [];
-  for (const side of SIDES) x[side].forEach((f, i) => {
-    if (f.t !== 'g') return;
-    if (op === 'pp' && f.n !== 0) out.push({ op, side, i });
-    if (op === 'zero' && f.n === 0) out.push({ op, side, i });
-    if (op === 'mul' && f.n !== 0) for (const v of letters(f.f)) { const at = plain(f.f, v); if (at.length > 1) out.push({ op, side, inG: i, at, v }); }
+/** the place two tapped factors make, or null */
+function pairPlace(x, a, b) {
+  const p = get(x, a), q = get(x, b);
+  if (p.t === 'g' || q.t === 'g' || p.t !== q.t) return null;
+  if (a[0] === b[0]) return p.t === 'p' && p.v === q.v ? { op: 'mul', side: a[0], at: [a[1], b[1]].sort((m, n) => m - n), v: p.v } : null;
+  const [up, down] = a[0] === 'num' ? [a, b] : [b, a];
+  if (p.t === 'n') return get(x, up).k % get(x, down).k === 0 ? { op: 'div', coef: { i: up[1], j: down[1] }, pairs: [] } : null;
+  return p.v === q.v ? { op: 'div', coef: null, pairs: [{ v: p.v, i: up[1], j: down[1] }] } : null;
+}
+const groupPlace = (x, [side, i]) => ({ op: x[side][i].n === 0 ? 'zero' : 'pp', side, i });
+const spots = (x) => SIDES.flatMap((side) => x[side].map((_, i) => [side, i]));
+export function places(x) {
+  const all = spots(x), out = [];
+  all.forEach((a, k) => {
+    if (get(x, a).t === 'g') { out.push(groupPlace(x, a)); return; }
+    for (const b of all.slice(k + 1)) { const p = pairPlace(x, a, b); if (p) out.push(p); }
   });
-  if (op === 'mul') for (const side of SIDES) for (const v of letters(x[side])) { const at = plain(x[side], v); if (at.length > 1) out.push({ op, side, at, v }); }
-  if (op === 'div' && x.den.length && !hasGroup(x.den)) {
-    const vs = letters(x.den);
-    const up = vs.map((v) => plain(x.num, v)), down = vs.map((v) => plain(x.den, v));
-    if (up.every((a) => a.length) && down.every((a) => a.length === 1)) {
-      const kn = x.num.findIndex((f) => f.t === 'n'), kd = x.den.findIndex((f) => f.t === 'n');
-      const coef = kn >= 0 && kd >= 0 && x.num[kn].k % x.den[kd].k === 0 ? { i: kn, j: kd } : null;
-      // one letter with two powers above: the student says which of them is divided; otherwise all letters together
-      const ways = vs.length === 1 ? up[0].map((i) => [i]) : up.every((a) => a.length === 1) ? [up.map((a) => a[0])] : [];
-      for (const w of ways) out.push({ op, coef, pairs: vs.map((v, k) => ({ v, i: w[k], j: down[k][0] })) });
-    }
-  }
   return out;
 }
 
-/** the factors an operation works on, for the highlight: [[side, index], …]; a tap on tapAt(place) picks this place */
-export const partsOf = (pl) => (pl.op === 'div' ? [...pl.pairs.flatMap((p) => [['num', p.i], ['den', p.j]]), ...(pl.coef ? [['num', pl.coef.i], ['den', pl.coef.j]] : [])]
-  : pl.op === 'mul' ? (pl.inG === undefined ? pl.at.map((i) => [pl.side, i]) : [[pl.side, pl.inG]]) : [[pl.side, pl.i]]);
-export const tapAt = (pl) => (pl.op === 'div' ? ['num', pl.pairs[0].i] : partsOf(pl)[0]);
+/** the factors an operation works on, for the highlight: [[side, index], …] */
+export const partsOf = (pl) => (pl.op === 'div' ? [...(pl.coef ? [['num', pl.coef.i], ['den', pl.coef.j]] : []), ...pl.pairs.flatMap((p) => [['num', p.i], ['den', p.j]])]
+  : pl.op === 'mul' ? pl.at.map((i) => [pl.side, i]) : [[pl.side, pl.i]]);
 
 /** what is typed: [{ kind, v?, ans, … }]; no v = a plain number */
 export function slots(x, pl) {
@@ -69,8 +71,7 @@ export function slots(x, pl) {
     return g.f.map((f) => (f.t === 'n' ? { kind: 'coefPow', a: f.k, n: g.n, ans: f.k ** g.n } : { kind: 'expMul', v: f.v, a: f.e, n: g.n, ans: f.e * g.n }));
   }
   if (pl.op === 'mul') {
-    const list = pl.inG === undefined ? x[pl.side] : x[pl.side][pl.inG].f;
-    const es = pl.at.map((i) => list[i].e);
+    const es = pl.at.map((i) => x[pl.side][i].e);
     return [{ kind: 'expAdd', v: pl.v, es, ans: es.reduce((a, b) => a + b, 0) }];
   }
   const out = pl.pairs.map(({ v, i, j }) => ({ kind: 'expSub', v, a: x.num[i].e, b: x.den[j].e, ans: x.num[i].e - x.den[j].e }));
@@ -80,7 +81,7 @@ export function slots(x, pl) {
 /** the part that is simplified in this step, as math */
 export function partStr(x, pl) {
   if (pl.op === 'pp' || pl.op === 'zero') return fStr(x[pl.side][pl.i]);
-  if (pl.op === 'mul') { const list = pl.inG === undefined ? x[pl.side] : x[pl.side][pl.inG].f; return listStr(pl.at.map((i) => list[i])); }
+  if (pl.op === 'mul') return listStr(pl.at.map((i) => x[pl.side][i]));
   const c = pl.coef;
   return `{${listStr([...(c ? [x.num[c.i]] : []), ...pl.pairs.map((p) => x.num[p.i])])}|${listStr([...(c ? [x.den[c.j]] : []), ...pl.pairs.map((p) => x.den[p.j])])}}`;
 }
@@ -91,11 +92,8 @@ export function apply(x, pl) {
   const y = { num: x.num.slice(), den: x.den.slice() }, res = result(slots(x, pl));
   if (pl.op === 'zero') y[pl.side].splice(pl.i, 1);                 // times 1: nothing is left of it
   else if (pl.op === 'pp') y[pl.side].splice(pl.i, 1, ...res);
-  else if (pl.op === 'mul') {
-    const join = (list) => list.flatMap((f, i) => (i === pl.at[0] ? res : pl.at.includes(i) ? [] : [f]));
-    if (pl.inG === undefined) y[pl.side] = join(y[pl.side]);
-    else y[pl.side][pl.inG] = { ...y[pl.side][pl.inG], f: join(y[pl.side][pl.inG].f) };
-  } else {
+  else if (pl.op === 'mul') y[pl.side] = y[pl.side].flatMap((f, i) => (i === pl.at[0] ? res : pl.at.includes(i) ? [] : [f]));
+  else {
     const c = pl.coef, by = Object.fromEntries(pl.pairs.map((p, k) => [p.i, res[k + (c ? 1 : 0)]]));
     if (c) by[c.i] = res[0];
     y.num = y.num.map((f, i) => by[i] || f);
@@ -104,52 +102,67 @@ export function apply(x, pl) {
   }
   return y;
 }
-export const OPS = ['pp', 'mul', 'div', 'zero'];
 export const isDone = (x) => !x.den.length && !hasGroup(x.num) && letters(x.num).every((v) => plain(x.num, v).length === 1);
 
 /* ── words ── */
-const wide = (x) => SIDES.some((s) => x[s].some((f) => f.t === 'g' && f.f.length > 1));
-/** the buttons of an exercise. "חזקה אפס" only where the exercise has a bracket to the power 0 */
-export function buttons(first) {
-  const zero = SIDES.some((s) => first[s].some((f) => f.t === 'g' && f.n === 0));
-  return [
-    wide(first) ? { op: 'pp', name: 'חזקה של מכפלה', form: '(a · b)^{n}' } : { op: 'pp', name: 'חזקה של חזקה', form: '(a^{m})^{n}' },
-    { op: 'mul', name: 'כפל חזקות', form: 'a^{m} · a^{n}' },
-    { op: 'div', name: 'חילוק חזקות', form: '{a^{m}|a^{n}}' },
-    ...(zero ? [{ op: 'zero', name: 'חזקה אפס', form: 'a^{0}' }] : []),
-  ];
-}
-export const PICK = {
-  pp: 'יש כאן שני זוגות סוגריים. הקישו בביטוי על הזוג שתרצו לפשט עכשיו',
-  mul: 'הקישו בביטוי על החזקות שתרצו לכפול',
-  div: 'יש שתי חזקות במונה. הקישו על זו שתרצו לחלק עכשיו',
-};
 const m = (s) => `[[${s}]]`;
-const groupsOf = (x) => SIDES.flatMap((s) => x[s].filter((f) => f.t === 'g'));
+/** the law of a finished step, written beside it in the solution */
+export function nameOf(x, pl) {
+  if (pl.op === 'zero') return 'חזקה אפס';
+  if (pl.op === 'mul') return 'כפל חזקות';
+  if (pl.op === 'div') return pl.pairs.length ? 'חילוק חזקות' : 'חילוק המקדמים';
+  return x[pl.side][pl.i].f.length > 1 ? 'חזקה של מכפלה' : 'חזקה של חזקה';
+}
+/** the one line under the expression */
+export const ASK = 'הקישו בביטוי על מה שתרצו לחשב';
+export const askNext = (f) => (f.t === 'n' ? 'ועכשיו הקישו על המספר השני' : 'ועכשיו הקישו על החזקה השנייה');
 
-/** why this operation is not possible now (kind words, never counted as a mistake) */
-export function why(x, op) {
-  const groups = groupsOf(x);
-  if (op === 'zero') return 'אין כאן ביטוי בחזקת 0. בחרו פעולה אחרת';
-  if (op === 'pp') {
-    if (groups.length) return `כאן המעריך שמחוץ לסוגריים הוא 0, ויש לזה חוק קצר יותר: חזקה אפס`;
-    return 'אין כאן סוגריים עם מעריך מבחוץ. בחרו פעולה אחרת';
+/* why not yet (always true for what was tapped; kind words, never counted) */
+const openFirst = (g) => `קודם הקישו על ${m(fStr(g))} ופשטו את הסוגריים`;
+const holds = (g, f) => g.n !== 0 && g.f.some((k) => (f.t === 'n' ? k.t === 'n' : k.t === 'p' && k.v === f.v));
+/** a factor that nothing in the expression can be computed with now */
+function aloneNote(x, f) {
+  const all = SIDES.flatMap((s) => x[s]), other = f.t === 'n' ? 'המספר השני' : `החזקה השנייה של ${m(f.v)}`;
+  const g = all.find((k) => k.t === 'g' && holds(k, f));
+  if (g) return `${other} עדיין בתוך סוגריים. ${openFirst(g)}`;
+  const left = all.find((k) => k.t === 'g');
+  if (left) return `${m(fStr(f))} כבר מחושב. עכשיו הקישו על ${m(fStr(left))}`;
+  return f.t === 'n' ? `אין כאן עוד מספר לחשב עם ${m(fStr(f))}. הקישו על חלק אחר` : `אין כאן עוד חזקה של ${m(f.v)} לחשב עם ${m(fStr(f))}. הקישו על חלק אחר`;
+}
+function pairNote(x, a, b) {
+  const p = get(x, a), q = get(x, b), g = [p, q].find((f) => f.t === 'g');
+  if (g) return `מחשבים יחד רק חזקות בלי סוגריים. ${openFirst(g)}`;
+  if (p.t !== q.t) { const [k, w] = p.t === 'n' ? [p, q] : [q, p]; return `${m(fStr(k))} הוא מספר ו-${m(fStr(w))} היא חזקה. מחשבים מספר עם מספר, וחזקה עם חזקה של אותו בסיס`; }
+  if (p.t === 'n') return 'את שני המספרים האלה לא מחשבים יחד כאן';   // no exercise has two such numbers
+  return `הבסיסים שונים: ${m(p.v)} ו-${m(q.v)}. מחשבים יחד רק חזקות עם אותו בסיס`;
+}
+
+/* ── the taps ── */
+export function tapFactor(x, sel, at) {
+  if (sameAt(sel, at)) return {};
+  const f = get(x, at);
+  if (sel) {
+    const pl = pairPlace(x, sel, at);
+    return pl ? { place: pl } : { note: pairNote(x, sel, at) };
   }
-  if (op === 'div') {
-    if (!x.den.length) return 'אין כאן קו שבר, ולכן אין מה לחלק. בחרו פעולה אחרת';
-    const g = groups[0];
-    return `מחסרים מעריכים רק בין שתי חזקות פשוטות, ואילו ${m(fStr(g))} עדיין עם סוגריים. כדי לחלק, פשטו קודם את הסוגריים`;
+  if (f.t === 'g') return { place: groupPlace(x, at) };
+  return spots(x).some((b) => !sameAt(at, b) && pairPlace(x, at, b)) ? { sel: at } : { note: aloneNote(x, f) };
+}
+export function tapDot(x, side, i) {
+  const a = [side, i], b = [side, i + 1], pl = pairPlace(x, a, b);
+  return pl ? { place: pl } : { note: pairNote(x, a, b) };
+}
+export function tapLine(x) {
+  const g = [...x.den, ...x.num].find((f) => f.t === 'g');
+  const div = places(x).filter((p) => p.op === 'div');
+  if (!div.length) {
+    if (g) return { note: `כדי לחלק, ${openFirst(g)}` };
+    return { note: 'אין כאן חזקות עם אותו בסיס במונה ובמכנה' };
   }
-  for (const s of SIDES) {
-    const g = x[s].find((f) => f.t === 'g' && f.n !== 0 && f.f.some((k) => k.t === 'p' && plain(x[s], k.v).length));
-    if (g) return `מחברים מעריכים רק בין שתי חזקות פשוטות, ואילו ${m(fStr(g))} עדיין עם סוגריים. כדי לחבר, פשטו קודם את הסוגריים`;
-  }
-  for (const list of [x.num, ...groups.map((g) => g.f)]) {
-    const vs = letters(list);
-    if (vs.length > 1) return `${m(vs[0])} ו-${m(vs[1])} הם בסיסים שונים. מחברים מעריכים רק כשהבסיס זהה`;
-  }
-  if (x.den.length) return 'בין המונה למכנה יש חילוק ולא כפל. מחברים מעריכים רק כשכופלים שתי חזקות עם אותו בסיס';
-  return 'אין כאן שתי חזקות עם אותו בסיס שכופלים זו בזו. בחרו פעולה אחרת';
+  // the same power below fits two powers above: it lights up, and the student taps the one to divide
+  const twice = div.find((p) => p.pairs.length && div.some((q) => q !== p && q.pairs.length && q.pairs[0].j === p.pairs[0].j));
+  if (twice) return { sel: ['den', twice.pairs[0].j], ask: 'יש שתי חזקות במונה. הקישו על זו שתרצו לחלק' };
+  return { place: { op: 'div', coef: (div.find((p) => p.coef) || {}).coef || null, pairs: div.flatMap((p) => p.pairs) } };
 }
 
 const one = (s, e) => (e === 1 ? `${m(s.v)} הוא בעצם ${m(`${s.v}^{1}`)}. ` : '');
@@ -196,10 +209,10 @@ export function check(ss, vals) {
   const s = ss[k], pre = ss.length === 1 ? '' : s.v ? `המעריך של ${m(s.v)}: ` : 'המקדם: ';
   return { bad, msg: pre + hint(s, got[k]) };
 }
-/** the closing line: another operation the exercise could have started with */
+/** the closing line: another law the exercise could have started with */
 export function otherStart(first, op) {
-  const alt = buttons(first).filter((b) => b.op !== op && places(first, b.op).length);
-  return alt.length ? `אפשר היה להתחיל גם בפעולה ״${alt[0].name}״, והתשובה הייתה אותה תשובה.` : '';
+  const alt = places(first).find((p) => p.op !== op);
+  return alt ? `אפשר היה להתחיל גם בפעולה ״${nameOf(first, alt)}״, והתשובה הייתה אותה תשובה.` : '';
 }
 
 /* ── the exercises ── */

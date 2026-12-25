@@ -1279,6 +1279,30 @@
       "old": "          <button className=\"btn\" onClick={resetEq}>התחל מחדש ↺</button>\n",
       "new": "          {solved===null&&<button className=\"btn\" onClick={resetEq}>התחל מחדש ↺</button>}\n",
       "count": 1
+    },
+    {
+      "why": "Fixes board item #185: no 'start over', one step back as in 'find the mistake'; no dice on the new-equation button",
+      "old": "     run: a new EqBox (new equation or \"התחל מחדש\"); val: the solved value (banner + counter). */\n",
+      "new": "     run: a new EqBox (new equation); val: the solved value (banner + counter). */\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #185: no 'start over', one step back as in 'find the mistake'; no dice on the new-equation button",
+      "old": "  function resetEq(){setApp(s=>({...s,val:null,run:s.run+1}))}\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #185: no 'start over', one step back as in 'find the mistake'; no dice on the new-equation button",
+      "old": "          <EqBox key={app.run} equation={eqText} bare showDone={false}\n",
+      "new": "          <EqBox key={app.run} equation={eqText} bare showDone={false} restart={false}\n",
+      "count": 1
+    },
+    {
+      "why": "Fixes board item #185: no 'start over', one step back as in 'find the mistake'; no dice on the new-equation button",
+      "old": "          <button className=\"btn bp\" onClick={newEq}>משוואה חדשה 🎲</button>\n          {solved===null&&<button className=\"btn\" onClick={resetEq}>התחל מחדש ↺</button>}\n",
+      "new": "          <button className=\"btn bp\" onClick={newEq}>משוואה חדשה</button>\n",
+      "count": 1
     }
   ],
   "triangles": [

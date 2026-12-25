@@ -53,6 +53,7 @@
      numbers    'fraction' (default, stacked) | 'decimal' (2.5 instead of 5/2 when it ends)
      hint       the line above the tool (string), or false for none
      showGoal   the "המטרה: …" pill (default true)       showDone  the success row (default true)
+     restart    false: no "מההתחלה" beside "צעד אחורה" (going back step by step is enough; board #185). Default true
      bare       no card of its own (inside a page's step card)
      tone       'teal' (default, the circled tool's look) | 'topic' (the page's accent colour)
      onStep(step, steps)     every step: {eq, desc, kind: 'op'|'merge'|'expand'|'cross'|'swap'|'order'|'undo'|'reset'}
@@ -170,7 +171,7 @@ const Ic = {
 /* ── the tool ───────────────────────────────────────────────────────────── */
 export default function EqBox({
   equation, goal = 'value', chips, pi, cross, special = 'ask', numbers = 'fraction', hint, showGoal = true,
-  showDone = true, bare = false, tone = 'teal', whole = false, domain = 'flag', onStep, onSolved, className = '',
+  showDone = true, bare = false, tone = 'teal', whole = false, domain = 'flag', restart = true, onStep, onSolved, className = '',
 }) {
   const eqKey = typeof equation === 'string' ? equation : null;
   const loaded = useMemo(() => {
@@ -197,7 +198,7 @@ export default function EqBox({
   const [denPick, setDenPick] = useState(null);    // a "× the denominator" chip (its key) or null
   const doneRef = useRef(false);
   const timer = useRef(0);
-  const numRef = useRef(null), actRef = useRef(null), rootRef = useRef(null);
+  const numRef = useRef(null), actRef = useRef(null), toolsRef = useRef(null), rootRef = useRef(null);
   const selNext = useRef(false);                    // select the box's text on its next focus (after a refused move)
   const caret = useRef(null);
 
@@ -408,7 +409,9 @@ export default function EqBox({
     const tbr = tb && tb.getBoundingClientRect();
     const topLimit = (tbr && tbr.bottom > 0 && tbr.height ? tbr.bottom : 0) + 8;
     const top = (opRef.current || el).getBoundingClientRect().top;
-    const bottom = act.getBoundingClientRect().bottom;
+    // "צעד אחורה" too, when it fits between the top bar and the keypad together with the number box
+    const tl = toolsRef.current && toolsRef.current.getBoundingClientRect().bottom;
+    const bottom = tl && tl - top <= kpTop - 10 - topLimit ? tl : act.getBoundingClientRect().bottom;
     let delta = bottom - (kpTop - 10);
     if (delta > 0) delta = Math.min(delta, Math.max(0, top - topLimit));   // never push the number box under the top bar
     else if (top < topLimit) delta = top - topLimit;
@@ -605,10 +608,10 @@ export default function EqBox({
       )}
 
       {!solved && (hist.length > 0 || swapHint) && (
-        <div className="eqb-tools">
+        <div className="eqb-tools" data-two={restart ? undefined : ''} ref={toolsRef}>
           <button type="button" className="eqb-tool" onClick={undo} disabled={!hist.length || !!pending}><span className="eqb-ic">{Ic.undo}</span>צעד אחורה</button>
           <button type="button" className={`eqb-tool${swapHint ? ' is-hint' : ''}`} onClick={swap} disabled={!!pending || isSpecial}><span className="eqb-ic">{Ic.swap}</span>החלפת אגפים</button>
-          <button type="button" className="eqb-tool" onClick={reset} disabled={!hist.length || !!pending}><span className="eqb-ic">{Ic.reset}</span>מההתחלה</button>
+          {restart && <button type="button" className="eqb-tool" onClick={reset} disabled={!hist.length || !!pending}><span className="eqb-ic">{Ic.reset}</span>מההתחלה</button>}
         </div>
       )}
 
