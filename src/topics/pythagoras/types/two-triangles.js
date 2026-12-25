@@ -124,6 +124,16 @@ function wrongBack(it, k, v, [a, c, d, e]) {
 }
 export const check = (it, k, vals) => onceCheck(it, `s${k}`, vals, (x) => checkBoxes([it.answers[k]], x, (i, v) => wrongMsg(it, k, v), [TEXT.row]));
 /** what the drawing shows from step 1 on: st = the states of the three steps */
+/** the student's own equation in step k: 0 the shared side, 1 the asked side (components/eqbox/PythSteps.jsx, fixes board #209) */
+export const eqSpec = (it, k) => {
+  const [a, b, c, d, e] = it.chain, name = k ? it.asked : it.shared, own = k ? [a, b, c, d, e] : [];
+  const [kind, known] = it.kind === 'bck' ? ['leg', k ? [a, c] : [d, e]] : !k ? ['hyp', [a, b]] : it.kind === 'hyp' ? ['hyp', [c, d]] : ['leg', [c, e]];
+  return {
+    kind, known, name, what: `האורך של [[${name}]]`,
+    other: (v) => (!k && same(v, it.given) ? `[[${v}]] הוא האורך של [[${it.givenName}]], צלע במשולש השני`
+      : own.some((x) => same(x, v)) ? `[[${v}]] הוא צלע במשולש [[${it.one}]], ועכשיו פותרים את המשולש [[${it.two}]]` : null),
+  };
+};
 export const light = (it, st) => {
   const say = (x) => (x === 'shown' ? 'shown' : 'found');
   return { veil: { [it.sharedId]: st[1] ? say(st[1]) : 'ask', [it.askedId]: st[2] ? say(st[2]) : st[1] ? 'ask' : 'wait' }, states: st[2] ? (st[2] === 'done' ? { [it.askedId]: 'ok' } : {}) : { [st[1] ? 'two' : 'one']: 'focus' } };

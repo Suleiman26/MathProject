@@ -82,8 +82,10 @@ export function toPanel(el) {
 
 const BOX = { type: 'text', dir: 'ltr', autoComplete: 'off', autoCapitalize: 'off', autoCorrect: 'off', spellCheck: false };
 
-/** rows: [{ name, unit }]; check(vals) → { empty } | { missing, note } | { ok: [bool], msgs: [text] } */
-export function NumStep({ label, rows, check, solved, onEnd, texts }) {
+/** tool (optional; fixes board #209): (box) => a helper of the step's one box, drawn between the title and the box while the step is open;
+    box.fill(text) writes into it. The helper carries data-mp-aid (src/lib/mp-runtime.js), e.g. components/eqbox/PythSteps.jsx.
+    rows: [{ name, unit }]; check(vals) → { empty } | { missing, note } | { ok: [bool], msgs: [text] } */
+export function NumStep({ label, rows, check, solved, onEnd, texts, tool }) {
   const [vals, setVals] = useState(() => rows.map((r) => (r.frac ? ['', ''] : '')));
   const [oks, setOks] = useState(() => rows.map(() => false));
   const [bad, setBad] = useState(() => rows.map(() => false));
@@ -165,8 +167,9 @@ export function NumStep({ label, rows, check, solved, onEnd, texts }) {
 
   const open = status === 'open';
   return (
-    <div className={`step-card stn-step${status === 'done' ? ' done' : ''}${status === 'shown' ? ' stn-was-shown' : ''}`} ref={wrap}>
+    <div className={`step-card stn-step${status === 'done' ? ' done' : ''}${status === 'shown' ? ' stn-was-shown' : ''}${open && tool ? ' has-tool' : ''}`} ref={wrap}>
       <div className="step-label stn-label">{label}</div>
+      {open && tool && tool({ fill: (v) => { edit(0, v); setMsg(null); } })}
       {open && (
         <div className="stn-ask" data-kp-scope="" ref={ask}>
           <div className="stn-rows">

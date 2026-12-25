@@ -13,8 +13,8 @@
                 letter: 't' (default x), extras } → the student first writes it here, then solves it
      locked     the exercise is over: an unfinished tool goes away, a finished one stays to be read
      onSolved   (text) => void: "6", "-3", "1.25"
-   A refused move inside the EqBox is counted by the site as one wrong step (EqBox's own rule); the equation written
-   here is help, never counted as an answer (as ../../topics/new/WordWork.jsx).
+   Everything in here is help (data-mp-aid, src/lib/mp-runtime.js): a refused move or a wrong equation gets its message
+   but is never counted; the exercise's own check is what counts (the same rule as ./PythSteps.jsx).
    In the page's own scrolling use answerBox / stepHead (./solve-steps.js): the tool has boxes of its own.
    Logic: ./solve-steps.js. Styles: src/styles/solve-in-steps.css (prefix sis-). */
 import React, { useId, useMemo, useRef, useState } from 'react';
@@ -99,7 +99,7 @@ export default function SolveInSteps({ equation, standard, write, locked = false
   }
 
   return (
-    <div className={`sis${open ? ' is-open' : ''}`} ref={root}>
+    <div className={`sis${open ? ' is-open' : ''}`} ref={root} data-mp-aid="">
       {!locked && (
         <button type="button" className="sis-btn" aria-expanded={open} aria-controls={id} onClick={toggle}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5h-9M20 12h-6M20 19h-3" /><path d="m4 9 3.5 3.5L11 9" transform={open ? 'rotate(180 7.5 10.8)' : undefined} /></svg>

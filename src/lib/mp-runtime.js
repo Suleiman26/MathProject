@@ -246,6 +246,7 @@ export function initRuntime() {
     return function (kind, el) {
       if (kind === "win") winEvent();
       if (isAdminFrame()) return;
+      if (aidOf(el)) return;   // a helper inside an exercise: the exercise itself is what counts
       queue.push({ device: dev, page: pageKey(), chapter: chapterOf(), step: kind === "view" ? null : stepOf(el), kind: kind, mobile: mobile });
       if (queue.length >= 20) flush(false);
       else if (!timer) timer = setTimeout(function () { flush(false); }, 2500);
@@ -323,7 +324,11 @@ export function initRuntime() {
   function cssAnimated(el) { return matches(el, ".choice-btn, .eq-choice, input"); }
   var BOX = 'input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"])';
   // .eqb: the shared equation tool (EqBox) is its own step: a wrong move there marks only its number box
-  var SCOPE = ".eqb, .step-card, .card, .eq-card, .section, .tri-box, .history";
+  // [data-mp-aid]: a helper inside an exercise (components/eqbox/PythSteps.jsx and SolveInSteps.jsx, fixes board #209, #190). It has its own check
+  // buttons, boxes and messages, with the usual sound and colours, but nothing in it is counted and the
+  // exercise's own check never marks its boxes (nor the other way round).
+  function aidOf(el) { return (el && el.closest && el.closest("[data-mp-aid]")) || null; }
+  var SCOPE = "[data-mp-aid], .eqb, .step-card, .card, .eq-card, .section, .tri-box, .history";
   function shown(el) { return el.offsetParent !== null || (el.getClientRects && el.getClientRects().length > 0); }
   var lastCheck = null; // {scope, t}: the step whose check button was pressed last
   function scopeOf(el) {
@@ -351,6 +356,7 @@ export function initRuntime() {
       if (!shown(b) || !String(b.value || "").trim()) continue;
       if (kind === "bad" && (b.disabled || b.readOnly)) continue;
       if (b.closest(".op-box, .eqs-box, .slv-opbox, .kp")) continue;
+      if (aidOf(b) && !aidOf(b).contains(scope)) continue;
       // the page marks this box right / wrong itself (e.g. .math-input.correct): keep its verdict
       if (b.matches(".correct, .wrong, .ok, .err, .bad, .rp-bad, .rp-ok")) continue;
       b.classList.remove("mp-right", "mp-wrong");
@@ -450,17 +456,18 @@ export function initRuntime() {
     }
     if (isCheck) {
       // all answer boxes of this step still empty? Then it is not a wrong answer.
-      var stepBox = t.closest(".step-card, .card, .eq-card, .section, .tri-box, .history") || doc.getElementById("root");
-      var boxes = stepBox ? [].filter.call(stepBox.querySelectorAll('input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), textarea'), function (x) { return x.offsetParent !== null && !x.disabled; }) : [];
+      var aid = aidOf(t);
+      var stepBox = aid || t.closest(".step-card, .card, .eq-card, .section, .tri-box, .history") || doc.getElementById("root");
+      var boxes = stepBox ? [].filter.call(stepBox.querySelectorAll('input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), textarea'), function (x) { return x.offsetParent !== null && !x.disabled && aidOf(x) === aid; }) : [];
       emptyPress = boxes.length && boxes.every(function (x) { return !String(x.value || "").trim(); })
         ? { box: stepBox, input: boxes[0], until: performance.now() + 1600 } : null;
       var mine = pendingCheck = { btn: t };
       setTimeout(function () {
         if (pendingCheck !== mine) return;
         pendingCheck = null;
-        var box = t.closest(".step-card, .card, .eq-card, .section, .tri-box, .history") || doc.getElementById("root");
-        // the equation tool (EqBox) and the answer box beside it: an old message of one is not the other's answer
-        var bad = box && [].filter.call(box.querySelectorAll(SEL.bad), function (x) { return x.closest(".eqb") === t.closest(".eqb"); })[0];
+        var box = aid || t.closest(".step-card, .card, .eq-card, .section, .tri-box, .history") || doc.getElementById("root");
+        // a helper ([data-mp-aid]) or the equation tool (EqBox) beside the answer box: an old message of one is not the other's answer
+        var bad = box && [].find.call(box.querySelectorAll(SEL.bad), function (x) { return aidOf(x) === aid && x.closest(".eqb") === t.closest(".eqb"); });
         if (bad && bad.offsetParent !== null && visibleText(bad)) {
           if (pendingTap) { clearTimeout(pendingTap); pendingTap = null; }
           if (nudgeEmpty(bad)) return;

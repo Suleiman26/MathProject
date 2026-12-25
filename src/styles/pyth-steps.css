@@ -1,0 +1,60 @@
+/* "מוסיפים משוואה" (src/components/eqbox/PythSteps.jsx): the student's own equation beside an answer box, solved line by line.
+   Private prefix pys-. Unlayered like eqbox.css: the site's rules for plain buttons and boxes never reach inside it.
+   The button looks like its sister "פותרים בשלבים" (solve-in-steps.css). It stands on the line of the step's title. */
+#root .step-card.has-tool { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+#root .step-card.has-tool > :not(.step-label) { grid-column: 1 / -1; }
+#root .step-card.has-tool > .step-label { justify-self: start; }
+.pys { display: contents; }
+.pys-open {
+  grid-column: 2; grid-row: 1; justify-self: end; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 0 0 8px; padding: 0 12px;
+  border: 1.5px solid var(--a-200); border-radius: 13px; background: #fff; color: var(--a-700); box-shadow: none;
+  font: 600 .95rem/1 var(--font); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background-color .16s ease, border-color .16s ease, transform .12s ease;
+}
+.pys-open svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.pys-open:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .pys-open:hover { background: var(--a-50); border-color: var(--a-300); } }
+.pys-open:focus-visible { outline: 3px solid var(--a-300); outline-offset: 2px; }
+.pys.is-open .pys-open { border-color: transparent; background: transparent; padding-inline: 6px; color: var(--ink-3); font-weight: 500; }
+.pys-short { display: none; }
+
+.pys-panel { grid-column: 1 / -1; min-width: 0; margin: 0 0 14px; padding: 12px 10px; border: 1.5px solid var(--a-100); border-radius: 18px; background: #fff; }
+.pys-ask { margin: 0 0 10px; font-size: .95rem; font-weight: 600; line-height: 1.6; color: var(--ink); text-align: center; text-wrap: balance; }
+.pys-ask.is-end { margin: 8px 0 0; color: var(--ok-800); }
+.pys-lines { list-style: none; margin: 0 0 12px; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
+.pys-lines li { margin: 0; padding: 2px 0; text-align: center; animation: pys-in .26s ease both; }
+.pys-lines li.is-end .pys-eq { color: var(--ok-800); }
+.pys-did { display: block; margin: 4px 0 0; font-size: .82rem; line-height: 1.5; color: var(--ink-3); text-wrap: balance; }
+.pys-eq { display: inline-block; direction: ltr; font-size: 1.12rem; font-weight: 700; line-height: 1.7; white-space: nowrap; color: var(--ink); }
+.pys-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; max-width: 420px; margin: 0 auto; }
+.pys-row.is-sq { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+#root input:is(.pys-in, .pys-box) {
+  box-sizing: border-box; min-width: 0; height: 48px; margin: 0; padding: 0 8px; direction: ltr; text-align: center; border: 1.5px solid var(--line-strong); border-radius: 12px;
+  background: #fff; color: var(--ink); font: 700 1.12rem/1 var(--font); font-variant-numeric: lining-nums tabular-nums; -webkit-appearance: none; appearance: none;
+}
+#root input.pys-in { width: 100%; }
+#root input.pys-box { width: 92px; }
+#root input:is(.pys-in, .pys-box):focus { outline: none; border-color: var(--a-500); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-500) 22%, transparent); }
+#root input.pys-box.ok { border-color: var(--ok-500); background: var(--ok-50); color: var(--ok-800); }
+#root input.pys-box.bad { border-color: var(--bad-500); background: var(--bad-50); }
+.pys-cells { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 7px; direction: ltr; max-width: 100%; }
+.pys-op { font-weight: 700; font-size: 1.12rem; color: var(--ink-2); }
+#root .btn.pys-ok { min-height: 48px; min-width: 76px; margin: 0; padding-inline: 14px; }
+#root .pys-row.is-sq .btn.pys-ok { min-width: 132px; }
+#root :is(.pys-fb, .pys-warn) { margin: 10px 0 0; line-height: 1.65; font-weight: 600; text-wrap: pretty; }
+:is(.pys-fb, .pys-warn, .pys-ask) :is(.nw-m, .nw-v), .pys-eq :is(.nw-m, .nw-v) { color: inherit !important; }
+
+/* the lines are in the list above: the tool keeps no second one. Two numbers to join: its operation box has nothing to do */
+.pys-box-tool .eqb-nb { display: none; }
+.pys-box-tool.is-join :is(.eqb-op, .eqb-links, .eqb-main) { display: none; }
+
+@media (min-width: 640px) { .pys-panel { padding: 16px 20px; } }
+@media (max-width: 359.98px) {
+  .pys-long { display: none; } .pys-short { display: inline; }
+  .pys-panel { padding: 10px 6px; }
+  #root input.pys-box { width: 74px; font-size: 1rem; padding: 0 3px; }
+  .pys-cells { gap: 5px; }
+  .pys-eq { font-size: 1.04rem; }
+}
+@keyframes pys-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .pys-lines li { animation: none; } .pys-open { transition: none; } }

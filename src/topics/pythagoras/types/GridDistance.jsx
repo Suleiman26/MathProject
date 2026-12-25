@@ -5,8 +5,9 @@ import '@/styles/qt-py-story.css';
 import '@/styles/qt-py-y1.css';
 import StepRun from '../../statistics/more-run';
 import { Glued } from '../../statistics/more-ui';
+import PythSteps from '@/components/eqbox/PythSteps';
 import GeoFig from '@/components/geo/GeoFig';
-import { TEXT, H, PAD, makeDeck, check1, check2, light } from './grid-distance';
+import { TEXT, H, PAD, makeDeck, check1, check2, light, eqSpec } from './grid-distance';
 import { CM } from './y1-kit';
 
 const view = (it, st) => {
@@ -30,7 +31,7 @@ const view = (it, st) => {
     ),
     steps: [
       { kind: 'num', label: TEXT.labels[0], rows: it.rows1.map((name) => ({ name })), check: (v) => check1(it, v), solved: <p><Glued text={it.solved1} /></p> },
-      { kind: 'num', label: TEXT.labels[1], rows: [{ name: TEXT.row2, unit: CM }], check: (v) => check2(it, v), solved: it.solved2.map((s) => <p className="pst-eq" dir="ltr" key={s}><Glued text={`[[${s}]]`} /></p>) },
+      { kind: 'num', label: TEXT.labels[1], rows: [{ name: TEXT.row2, unit: CM }], check: (v) => check2(it, v), tool: (box) => <PythSteps spec={eqSpec(it)} {...box} />, solved: it.solved2.map((s) => <p className="pst-eq" dir="ltr" key={s}><Glued text={`[[${s}]]`} /></p>) },
     ],
   };
 };
