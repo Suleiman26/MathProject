@@ -6,7 +6,7 @@
    GROUPED by the chapter's own sub-chapters (`group` = the name on its track: הקדמה, שכיח, ממוצע, חציון, טווח).
    A new type = one more entry in MORE_CENTRAL, groups in the chapter's own order
    (batch stats-c added st-2-2-b, st-2-3-a, st-2-3-c, st-2-4-c, st-2-5-a on the frame ./more-run.jsx; batch stats-d
-   added st-2-2-f, st-2-2-g, st-2-3-f, st-2-4-a; batch stats-e added st-2-5-c, st-2-5-e, st-3-1-f, st-4-1-b; batch stats-f added st-4-1-e, st-4-1-f; batch stats-L1 added st-2-3-d, st-2-5-f; dg-2 added st-2-3-e, st-2-5-d on src/components/data).
+   added st-2-2-f, st-2-2-g, st-2-3-f, st-2-4-a; batch stats-e added st-2-5-e, st-3-1-f, st-4-1-b; batch stats-f added st-4-1-e, st-4-1-f; batch stats-L1 added st-2-3-d, st-2-5-f; dg-2 added st-2-3-e, st-2-5-d on src/components/data).
    Chapters 1, 3, 4 (qtypes batch stats-b): MORE_FREQ / MORE_PROB / MORE_PROB2, no `group` (those chapters have no
    sub-chapters); their types share the frame ./more-run.jsx. */
 import React, { useState } from 'react';
@@ -28,7 +28,6 @@ import LetterMode from './LetterMode';
 import DotMode from './DotMode';
 import OnePull from './OnePull';
 import FreqMedian from './FreqMedian';
-import BuildList from './BuildList';
 import MulAll from './MulAll';
 import ProbScale from './ProbScale';
 import TreeFill from './TreeFill';
@@ -54,7 +53,6 @@ const MORE_CENTRAL = [
   { id: 'st-2-4-f', label: 'מוסיפים שניים', Comp: lazyType(() => import('./AddTwo')), group: 'חציון' },
   { id: 'st-2-5-a', label: 'שתי כיתות, אותו ממוצע', Comp: SameMean, group: 'טווח' },
   { id: 'st-2-5-b', label: 'כולם קיבלו 5 נקודות', Comp: PlusAll, group: 'טווח' },
-  { id: 'st-2-5-c', label: 'בנו רשימה לפי מדדים', Comp: BuildList, group: 'טווח' },
   { id: 'st-2-5-e', label: 'מכפילים את כולם', Comp: MulAll, group: 'טווח' },
   { id: 'st-2-5-f', label: 'איזה מדד עונה?', Comp: WhichMeasure, group: 'טווח' },
   { id: 'st-2-5-d', label: 'מותחים נתונים', Comp: lazyType(() => import('./StretchDots')), group: 'טווח' },

@@ -49,7 +49,7 @@ test('guessers: random and a keyword reader stay far from a sure win', () => {
   const kw = (text) => {
     if (/הכי הרבה/.test(text)) return 'mode';
     if (/אמצע|חצי/.test(text)) return 'median';
-    if (/שווה בשווה/.test(text)) return 'mean';
+    if (/שווה|מחלקים/.test(text)) return 'mean';
     if (/הפרש/.test(text)) return 'range';
     return KEYS[Math.floor(g() * 4)];
   };
