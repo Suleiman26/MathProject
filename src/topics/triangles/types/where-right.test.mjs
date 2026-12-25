@@ -2,7 +2,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
-import { makeDeck, TEXT } from './where-right.js';
+import { snugH } from '../../../components/geo/geo-core.js';
+import { ANG, makeDeck, TEXT } from './where-right.js';
 import { sample, deckRules, lint, figOk, len, places, rightAt, maths, share, about } from './tri-testkit.mjs';
 
 const cards = sample(makeDeck, seeded(11), 5400);
@@ -17,18 +18,26 @@ test('step 1: the truth from the three lengths on the screen', () => {
     assert.ok(c.one.why.includes(`[[${long.name}]]`)); [c.one.why, c.two.why, c.two.ask].forEach((t) => lint(t));
   }
 });
-test('step 2: the hypotenuse is the side without the letter of the right angle; other letters than step 1', () => {
+test('step 2 stays in the triangle of step 1 (#225): the side without the letter, the letter without the side', () => {
+  let same = 0;
   for (const c of cards) {
-    const [name, R] = maths(c.two.ask), want = c.two.opts.map((o) => o.key).filter((k) => !k.includes(R));
-    assert.deepEqual(want, [c.two.right]); assert.equal(rightAt(c.fig2), R); assert.equal(new Set(c.two.opts.map((o) => o.key)).size, 3);
-    assert.ok(!c.sticks.some((s) => s.name.split('').some((l) => name.includes(l))));
-    for (const o of c.two.opts) if (o.key !== c.two.right) { assert.ok(o.key.includes(R)); lint(c.two.wrong(o.key)); }
+    const [x] = maths(c.two.ask), side = !x.startsWith('∢'), names = c.sticks.map((s) => s.name), letters = [...new Set(names.join(''))].sort();
+    assert.equal(maths(c.text)[0], letters.join('')); assert.ok(/מול/.test(c.two.ask)); const L = x.replace('∢', '');
+    // the asked part and all answers are parts of the triangle on the screen, and exactly one stands in front
+    if (side) { assert.ok(names.includes(x)); assert.deepEqual(c.two.opts.map((o) => o.key), letters); } else { assert.ok(letters.includes(L)); assert.deepEqual(c.two.opts.map((o) => o.key).sort(), [...names].sort()); }
+    const want = c.two.opts.map((o) => o.key).filter((k) => ![...k].some((q) => L.includes(q))); assert.deepEqual(want, [c.two.right]);
+    assert.notEqual(L, c.one.right); assert.notEqual([...L].sort().join(''), names.find((n) => !n.includes(c.one.right)));      // not step 1 once more
+    for (const o of c.two.opts) if (o.key !== c.two.right) lint(c.two.wrong(o.key)); lint(c.text);
+    // the lit angle and side of the drawing are the ones of the question
+    const g = c.fig.angles.find((a) => a.id === ANG), lit = c.legId.slice(2); assert.deepEqual(new Set([g.v, lit]), new Set([L, c.two.right])); same += side;
   }
+  about(same / cards.length, 0.5);
 });
 test('drawings, texts, deck; no place of the answer wins', () => {
-  [TEXT.text, TEXT.ask1, TEXT.lesson].forEach((t) => lint(t));
-  for (const c of cards.slice(0, 1500)) { figOk(c.fig, { shown: c.sticks.map((s) => s.name), at: c.sig }); figOk(c.fig2, { at: c.sig }); }
+  [TEXT.ask1, TEXT.lesson].forEach((t) => lint(t));
+  for (const c of cards.slice(0, 1500)) for (const f of [c.base, c.fig]) figOk(f, { shown: c.sticks.map((s) => s.name), at: c.sig });
+  for (const c of cards.slice(0, 1500)) assert.equal(snugH(c.base), snugH(c.fig));      // nothing moves when the arc comes
   places(cards, (c) => c.one.opts.findIndex((o) => o.key === c.one.right), 3); places(cards, (c) => c.two.opts.findIndex((o) => o.key === c.two.right), 3);
   about(share(cards, (c) => c.sticks[2].len === Math.max(...c.sticks.map((s) => s.len))), 1 / 3);
-  const n = deckRules(cards, 250, (c) => c.kind); console.log('different cards', n);
+  const n = deckRules(cards, 400, (c) => c.kind); console.log('different cards', n);
 });

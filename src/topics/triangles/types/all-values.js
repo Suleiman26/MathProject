@@ -9,7 +9,8 @@ import { r2, triFig } from './a2-kit.js';
 export const TEXT = {
   title: 'כל האפשרויות', label: 'רושמים את כל הערכים',
   hint: 'רשמו כל ערך בנפרד, ובסוף לחצו על "בדיקה"',
-  missing: 'יש עוד אפשרות. בדקו פעם כשהזווית הנתונה היא זווית הראש, ופעם כשהיא זווית בסיס',
+  missing: 'נכון, ויש עוד אפשרות. בדקו פעם כשהזווית הנתונה היא זווית הראש, ופעם כשהיא זווית בסיס',
+  missing2: 'נכון, ויש עוד אפשרויות. בדקו פעם כשהזווית הנתונה היא זווית הראש, ופעם כשהיא זווית בסיס',
   dup: 'אותו ערך רשום פעמיים. מספיק לרשום אותו פעם אחת',
   lesson: 'כשלא כתוב איזו זווית נתונה, בודקים שני מקרים: היא זווית הראש, או שהיא זווית בסיס',
 };
@@ -30,14 +31,24 @@ export function valueMsg(g, v) {
   if (t <= 0) return `[[${deg(g)}]] ו-[[${deg(r2(v))}]] הן יחד [[${deg(r2(g + v))}]], ולא נשאר לזווית השלישית`;
   return `עם [[${deg(g)}]] ו-[[${deg(r2(v))}]] הזווית השלישית היא [[${deg(t)}]], ואין שתי זוויות שוות`;
 }
+const num = (x) => { const q = readValue(x); return q ? q.n / q.d : null; };
+/** which of the chips are right values that were already checked: they are green and stay */
+export const greenOf = ({ chips, good = [] }) => chips.map((c, i) => good.includes(num(c)) && chips.findIndex((d) => num(d) === num(c)) === i);
+/** after a check: what is right is kept (good), and a right value that was still in the box becomes a chip of its own */
+function kept(value, right) {
+  const list = listOf(value), inBox = list.length > value.chips.length ? num(list[list.length - 1]) : null, move = inBox !== null && right.includes(inBox) && !value.chips.some((c) => num(c) === inBox);
+  const chips = move ? list : value.chips;
+  return { chips, box: move ? '' : value.box, good: [...new Set(chips.map(num).filter((x) => right.includes(x)))] };
+}
 export function checkAll(g, value) {
   const list = listOf(value), right = valuesOf(g);
   if (!list.length) return { empty: true, note: String(value.box || '').trim() ? 'כתבו מספר' : 'רשמו לפחות ערך אחד' };
   const c = checkSet(list, right);
   if (c.ok) return { ok: true };
-  if (c.extra.length) { const q = readValue(list[c.extra[0]]); return { ok: false, msg: valueMsg(g, q.n / q.d), bad: c.extra }; }
+  const now = kept(value, right);
+  if (c.extra.length) { const q = readValue(list[c.extra[0]]); return { ok: false, msg: valueMsg(g, q.n / q.d), bad: c.extra, value: now }; }
   if (c.dup.length && !c.missed) return { empty: true, note: TEXT.dup };          // nothing wrong, only written twice: not a try
-  return { ok: false, msg: TEXT.missing, bad: [] };
+  return { empty: true, part: true, note: c.missed > 1 ? TEXT.missing2 : TEXT.missing, value: now };          // all of it is right, only not everything (#240): never red, never a mistake
 }
 /** the same values in another order are the same try */
 export const keyOf = (value) => listOf(value).map((x) => { const q = readValue(x); return q ? q.n / q.d : x; }).sort((x, y) => x - y).join('|');

@@ -20,6 +20,9 @@
        check     (place) → true | false | { ok, msg } | { empty: true, note } (a yellow line, not counted). Exact whole numbers decide, and
                  EVERY right place passes · msg: text or (place) → text, what is true at that place
        answer    the place "הצגת התשובה" shows (marked, never green)
+       pull      (place) → place | null, optional (2026-12-25, #223): the student is close enough. The point glides to that place (it may lie between
+                 the steps of `move`) and stays there, neutral: "בדיקה" still says that it is right. s.held = true in `draw`;
+                 heldHint = the quiet line then
        none      { text: 'אי אפשר', right, msg } → a button for "there is no such place"; right = it is the answer, msg = when it is not
        still     the yellow line for "בדיקה" with nothing moved · hint: the quiet line before a message · body: a node under the ask
        bring     true for a step that is not the first: it scrolls itself into view · solved: text or (place, none) → text
@@ -52,7 +55,7 @@ function Point({ L, name, at, c, grip, s, others, accept, magnets, label, valueT
   const [grab, setGrab] = useState(null);                       // { off: [dx, dy], touch }
   const g = grip || [0, 0], off = grab ? grab.off : [0, 0], P = toScreen(L, at);
   const down = (e) => {
-    if (s.locked) return;
+    if (s.locked || s.held) return;
     const q = svgPoint(e.currentTarget, e.clientX, e.clientY); if (!q) return;
     setGrab({ off: [r1(q[0] - P[0] - g[0]), r1(q[1] - P[1] - g[1])], touch: e.pointerType !== 'mouse' });
   };
@@ -67,8 +70,8 @@ function Point({ L, name, at, c, grip, s, others, accept, magnets, label, valueT
       <g transform={`translate(${-off[0]} ${-off[1]})`} onPointerDownCapture={down} onPointerUpCapture={free} onPointerCancelCapture={free}>
         <Handle
           L={shiftL(L, [g[0] + off[0], g[1] + off[1]])} at={at} c={c} magnets={magnets} accept={accept ? (p) => accept({ ...others, [name]: p }) : undefined}
-          onMove={(p) => onMove(name, p)} onCheck={onCheck} label={label || `הנקודה ${name}`} valueText={valueText}
-          locked={s.locked} look={s.ok ? 'ok' : undefined} result={s.bad ? 'bad' : undefined} hint={arrows} hintDir={dir} badgeAt={grip ? [17, 7] : undefined}
+          onMove={(p, info) => onMove(name, p, info)} onCheck={onCheck} label={label || `הנקודה ${name}`} valueText={valueText}
+          locked={s.locked || s.held} look={s.ok ? 'ok' : s.held && !s.locked ? 'snapped' : undefined} result={s.bad ? 'bad' : undefined} hint={arrows} hintDir={dir} badgeAt={grip ? [17, 7] : undefined}
         />
       </g>
       {grip && <text className={`gk-gd-name${s.locked && !s.ok ? ' is-locked' : ''}`} x={r1(P[0] + g[0])} y={r1(P[1] + g[1])} textAnchor="middle" dominantBaseline="central" aria-hidden="true">{name}</text>}
@@ -81,7 +84,7 @@ const SAY = { left: 'שמאלה', right: 'ימינה', up: 'למעלה', down: '
 const Chev = ({ to }) => <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d={CHEV[to]} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 export function GeoDragStep({
-  label, ask, fig, start, move, accept, h = 240, pad = 30, paper, figLabel, over, draw, grip = {}, read, steps, magnets, names = {}, valueText, check, msg, answer, none, still = STILL,
+  label, ask, fig, start, move, accept, h = 240, pad = 30, paper, figLabel, over, draw, grip = {}, read, steps, magnets, names = {}, valueText, check, msg, answer, pull, heldHint, none, still = STILL,
   hint = HINT, body, solved, live = true, bring, ends = [], focus, onValue, onEnd,
 }) {
   const [done, setDone] = useState(null);
@@ -96,21 +99,29 @@ export function GeoDragStep({
   // Enter on a handle presses the real button, so a repeat is dropped before the page counts it
   const press = () => { const card = box.current.parentElement.nextElementSibling, b = card && card.querySelector('.gk-check'); byKey.current = true; if (b) b.click(); byKey.current = false; };
   const only = Object.keys(start).length === 1 ? Object.keys(start)[0] : null;
+  const [glide, go] = useGlide();
   const stage = (s) => {
-    const at = s.value.at, st = { locked: s.locked, ok: s.ok && !s.value.none, shown: s.shown, bad: s.bad && !s.value.none, ends };
-    const put = (n, p) => s.set({ at: { ...at, [n]: p } });
+    const at = s.value.at, held = !!s.value.held, st = { locked: s.locked, ok: s.ok && !s.value.none, shown: s.shown, bad: s.bad && !s.value.none, held, ends }, seen = glide || at;
+    const put = (n, p, info) => {
+      if (held) return;
+      const to = { ...at, [n]: p }, home = pull && pull(to);
+      if (!home) { s.set({ at: to }); return; }
+      s.set({ at: home, held: true }); go(to, home);
+      // a point that stays takes no more keys: the focus goes on to "בדיקה"
+      if (!info || info.keyboard) setTimeout(() => { const card = box.current && box.current.parentElement.nextElementSibling, b = card && card.querySelector('.gk-check'); if (b) b.focus({ preventScroll: true }); }, 0);
+    };
     const rows = read && read(at), nudge = (dir) => { const p = stepTo(at[only], moveOf(move, only), dir, accept && ((q) => accept({ [only]: q }))); return p && (() => put(only, p)); };
-    const btn = (dir) => { const go = nudge(dir), to = upright(moveOf(move, only)) ? (dir < 0 ? 'down' : 'up') : dir < 0 ? 'left' : 'right'; return <button type="button" className="gk-gd-step" disabled={s.locked || !go} aria-label={`הזזת ${only} ${SAY[to]}`} onClick={go || undefined}><Chev to={to} /></button>; };
+    const btn = (dir) => { const go2 = nudge(dir), to = upright(moveOf(move, only)) ? (dir < 0 ? 'down' : 'up') : dir < 0 ? 'left' : 'right'; return <button type="button" className="gk-gd-step" disabled={s.locked || held || !go2} aria-label={`הזזת ${only} ${SAY[to]}`} onClick={go2 || undefined}><Chev to={to} /></button>; };
     return (
       <div className="gk-gd" ref={box}>
         {over && <p className="gk-gd-over"><Glued text={over} /></p>}
-        <Fig fig={fig} at={at} st={st} h={h} pad={pad} paper={paper} label={figLabel}>
+        <Fig fig={fig} at={seen} st={st} h={h} pad={pad} paper={paper} label={figLabel}>
           {(L) => (
             <>
-              {draw && draw(L, at, st)}
+              {draw && draw(L, seen, st)}
               {Object.keys(start).map((n) => (
                 <Point
-                  key={n} L={L} name={n} at={at[n]} c={moveOf(move, n)} grip={grip[n]} s={st} others={at} accept={accept} magnets={magnets} label={names[n]} valueText={valueText && valueText(at, n)}
+                  key={n} L={L} name={n} at={seen[n]} c={moveOf(move, n)} grip={grip[n]} s={st} others={at} accept={accept} magnets={magnets} label={names[n]} valueText={valueText && valueText(at, n)}
                   arrows={!ends.length && /^(line|path)$/.test(moveOf(move, n).kind)} onMove={put} onCheck={press}
                 />
               ))}
@@ -136,7 +147,7 @@ export function GeoDragStep({
       {body}
       {none && (
         <button
-          type="button" disabled={s.locked} aria-pressed={!!s.value.none} onClick={() => s.set(s.value.none ? { at: s.value.at } : { at: s.value.at, none: true })}
+          type="button" disabled={s.locked} aria-pressed={!!s.value.none} onClick={() => s.set({ at: s.value.at, ...(s.value.held ? { held: true } : {}), ...(s.value.none ? {} : { none: true }) })}
           className={`gk-gt-none${s.value.none ? (s.ok ? ' is-ok' : s.bad ? ' is-bad' : ' is-on') : ''}`}
         ><Glued text={none.text} /></button>
       )}
@@ -147,12 +158,31 @@ export function GeoDragStep({
       label={label} ask={ask} init={{ at: start }} stage={live ? stage : null} render={render} keyOf={keyOfDrag} once sameNote={AGAIN} clearNote="all"
       check={(v) => dragCheck(v, { start, check, msg, still, noneRight: !!(none && none.right), noneMsg: none && none.msg })}
       answer={none && none.right ? { at: start, none: true } : { at: answer }}
-      slot={(s) => (s.value.none ? `בחרתם: ${none.text}` : hint)}
+      slot={(s) => (s.value.none ? `בחרתם: ${none.text}` : s.value.held && heldHint ? heldHint : hint)}
       solved={done && call(solved, done.at, !!done.none)}
       onValue={(v, shown) => { setDone(v); if (onValue) onValue(v.at, shown, !!v.none, byKey.current); }}
       onEnd={onEnd}
     />
   );
+}
+/** the short way from where the finger was to the place the point is pulled to → [the place to draw now | null, go(from, to)] */
+function useGlide() {
+  const [now, setNow] = useState(null), id = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(id.current), []);
+  const go = (from, to) => {
+    cancelAnimationFrame(id.current);
+    let calm = true; try { calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* old engines */ }
+    if (calm) { setNow(null); return; }
+    let t0 = 0; setNow(from);
+    const tick = (t) => {
+      if (!t0) t0 = t;
+      const k = Math.min(1, (t - t0) / 260), e = 1 - (1 - k) ** 3;
+      setNow(k < 1 ? Object.fromEntries(Object.keys(to).map((n) => [n, to[n].map((v, i) => from[n][i] + (v - from[n][i]) * e)])) : null);
+      if (k < 1) id.current = requestAnimationFrame(tick);
+    };
+    id.current = requestAnimationFrame(tick);
+  };
+  return [now, go];
 }
 /** the figure of now: laid out again only when a point really moved */
 function Fig({ fig, at, st, children, ...p }) {

@@ -10,32 +10,33 @@ import GeoFig from '@/components/geo/GeoFig';
 import { FigStep, STEP_TEXT } from '@/components/geo/steps';
 import { readValue } from '@/components/geo/steps-core';
 import { Parts } from './a2-kit.jsx';
-import { TEXT, makeDeck, keyOf, listOf } from './all-values';
+import { TEXT, greenOf, makeDeck, keyOf, listOf } from './all-values';
 
 function Values({ s, it }) {
   const inp = useRef(null), { chips, box } = s.value;
-  const bad = s.bad ? it.check(s.value).bad || [] : [];
+  const bad = s.bad ? it.check(s.value).bad || [] : [], green = greenOf(s.value), put = (v) => s.set({ ...s.value, ...v });
   const add = () => {
     if (s.locked) return;
     if (!String(box).trim()) { if (chips.length) s.check(); return; }
     if (!readValue(box) || chips.length >= 6) return;
-    s.set({ chips: listOf(s.value), box: '' });
+    put({ chips: listOf(s.value), box: '' });
     if (fine() && inp.current) inp.current.focus({ preventScroll: true });
   };
   const list = s.locked ? listOf(s.value) : chips;
   return (
     <div className="gk-set tt-set" dir="ltr">
       {list.map((c, i) => (
-        <span key={`${c}-${i}`} className={`gk-chip${bad.includes(i) ? ' is-bad' : ''}${s.ok ? ' is-ok' : ''}`}>
+        <span key={`${c}-${i}`} className={`gk-chip${bad.includes(i) ? ' is-bad' : ''}${s.ok || green[i] ? ' is-ok' : ''}`}>
           <span className="gk-chip-v">{c}°</span>
-          {!s.locked && <button type="button" className="gk-chip-x" aria-label={`הסרת ${c}`} onClick={() => s.set({ chips: chips.filter((_, k) => k !== i), box })}>×</button>}
+          {!s.locked && green[i] && <span className="tt-tick" role="img" aria-label="נכון">✓</span>}
+          {!s.locked && !green[i] && <button type="button" className="gk-chip-x" aria-label={`הסרת ${c}`} onClick={() => put({ chips: chips.filter((_, k) => k !== i) })}>×</button>}
         </span>
       ))}
       {!s.locked && (
         <span className="gk-set-in" data-kp-scope="">
           <input
             ref={inp} type="text" dir="ltr" inputMode="decimal" autoComplete="off" className={`gk-in${bad.includes(chips.length) ? ' bad' : ''}`} value={box} maxLength={7}
-            aria-label="ערך" data-kp-mode="num" onChange={(e) => s.set({ chips, box: e.target.value })}
+            aria-label="ערך" data-kp-mode="num" onChange={(e) => put({ box: e.target.value })}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) add(); } }}
           />
           <span className="gk-unit">°</span>

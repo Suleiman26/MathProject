@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { seeded } from '../../equations-advanced/more-kit.js';
 import { layout, textErrors, snugH } from '../../../components/geo/geo-core.js';
-import { makeDeck, TEXT, valuesOf, keyOf, checkAll } from './all-values.js';
+import { greenOf, makeDeck, TEXT, valuesOf, keyOf, checkAll } from './all-values.js';
 import { sample, deckRules, lint, nums, share, about, angle } from './tri-testkit.mjs';
 
 const cards = sample(makeDeck, seeded(33), 3000), V = (...x) => ({ chips: x.map(String), box: '' });
@@ -25,7 +25,18 @@ test('every wrong value: a true message; missing, twice, in the box, another ord
       else assert.ok(v <= 0 || v >= 180);
       assert.ok(!c.right.some((x) => x !== g && n.includes(x) && x !== t), `${g}: ${r.msg}`);
     }
-    if (c.right.length > 1) { for (const v of c.right) assert.equal(c.check(V(v)).msg, TEXT.missing); assert.equal(c.check(V(c.right[0], c.right[0], c.right[1])).msg, TEXT.missing); }
+    // some of the right values (#240): a yellow line, never a mistake, all of them green; next to a wrong one the right ones are green too
+    if (c.right.length > 1) for (let m = 1; m < 2 ** c.right.length - 1; m++) {
+      const some = c.right.filter((_, i) => (m >> i) & 1), note = some.length === c.right.length - 1 ? TEXT.missing : TEXT.missing2;
+      for (const v of [V(...some), { chips: some.slice(1).map(String), box: String(some[0]) }]) {
+        const q = c.check(v); assert.ok(q.empty && q.part && !q.msg && !q.bad); assert.equal(q.note, note);
+        assert.equal(q.value.box, ''); assert.deepEqual(q.value.chips.map(Number).sort((x, y) => x - y), some); assert.ok(greenOf(q.value).every(Boolean));
+        assert.ok(c.check({ ...q.value, chips: [...q.value.chips, ...c.right.filter((x) => !some.includes(x)).map(String)] }).ok);
+      }
+      const w = c.check({ chips: [...some.map(String), '1'], box: '' }); assert.ok(!w.ok && !w.empty); assert.deepEqual(w.bad, [some.length]); assert.deepEqual(greenOf(w.value), [...some.map(() => true), false]);
+      const b = c.check({ chips: ['1'], box: String(some[0]) }); assert.deepEqual(b.value, { chips: ['1', String(some[0])], box: '', good: [some[0]] }); assert.deepEqual(greenOf(b.value), [false, true]); assert.deepEqual(b.bad, [0]);
+      assert.equal(c.check(V(some[0], ...some)).note, note); assert.deepEqual(greenOf(c.check(V(some[0], ...some)).value).filter(Boolean).length, some.length);
+    }
     const twice = c.check(V(...c.right, c.right[0])); assert.equal(twice.empty, true); assert.equal(twice.note, TEXT.dup);
     assert.equal(c.check({ chips: c.right.slice(1).map(String), box: `${c.right[0]}°` }).ok, true);
     assert.equal(keyOf(V(10, 20)), keyOf({ chips: ['20'], box: '10' })); assert.equal(c.check(V()).empty, true);

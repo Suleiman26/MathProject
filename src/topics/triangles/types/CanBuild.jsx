@@ -13,7 +13,7 @@ const drawer = (l) => function Live(L, at, s) {
   return (
     <g aria-hidden="true">
       <polygon className={`gk-fill is-body${s.ok ? ' is-ok' : ''}`} points={pts} />
-      <polygon className="gk-ln gk-ln--main tb5-tri" points={pts} />
+      <polygon className={`gk-ln gk-ln--main tb5-tri${s.held && !s.locked ? ' is-held' : ''}`} points={pts} />
       {p.marks.map((m, i) => <path key={i} className="gk-mark gk-arc" d={m.d} />)}
       {p.texts.map((t) => <text key={t.t} className="gk-t gk-t--letter" x={t.x} y={t.y} textAnchor="middle" dominantBaseline="central">{t.t}</text>)}
     </g>

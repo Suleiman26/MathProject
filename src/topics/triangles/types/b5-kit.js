@@ -1,4 +1,4 @@
-/* Batch B5 (qtypes tri-3-2-e, 2-1-e, 1-1-d, 3-10-e): pictures that move with a slider or a finger. Pure, no React; screen: ./b5-kit.jsx.
+/* Batch B5 (qtypes tri-3-2-e, 2-1-e, 1-1-d): pictures that move with a slider or a finger. Pure, no React; screen: ./b5-kit.jsx.
    A scene is in screen pixels of a 288 × h view (y down): { h, fills [{ pts, ok }], lines [{ a, b, k, ok }], marks [{ d, segs }], texts [{ x, y, t, k }] }.
    k of a line: 'main' | 'rail' (where a point runs) | 'was' (the shape that was checked). Every text has ONE rule for its place, so it glides
    with its point and never jumps over a line (the geometry kit's own placer looks for a new place at every step of the slider). */

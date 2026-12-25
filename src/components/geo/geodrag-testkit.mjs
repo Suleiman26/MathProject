@@ -13,7 +13,8 @@ import { constrain } from './interact-core.js';
 import { dragCheck, keyOfPlace, moveOf, placesOf, samePlace } from './geodrag-core.js';
 
 const names = (p) => Object.keys(p.start);
-const walk = (p, from) => names(p).flatMap((n) => placesOf(moveOf(p.move, n)).map((q) => ({ ...from, [n]: q }))).filter((at) => !p.accept || p.accept(at));
+/** with pull: a place near enough is left at once for the place it is pulled to */
+const walk = (p, from) => names(p).flatMap((n) => placesOf(moveOf(p.move, n)).map((q) => ({ ...from, [n]: q }))).filter((at) => !p.accept || p.accept(at)).map((at) => (p.pull && p.pull(at)) || at);
 const ask = (p, at) => dragCheck({ at }, { ...p, start: { _: [NaN, NaN] }, still: '-' });
 export function places(p) { const all = walk(p, p.start); return { all, right: all.filter((at) => ask(p, at).ok) }; }
 
@@ -29,7 +30,7 @@ export function dragOk({ rounds, ...props }) {
   if (!(none && none.right)) {
     if (!answer) out.add('no answer to show'); else {
       if (!ask(p, answer).ok) out.add('the shown answer is not right');
-      for (const n of names(p)) { const q = constrain(answer[n], moveOf(p.move, n)).p; if (!samePlace({ [n]: q }, { [n]: answer[n] })) out.add(`${n} cannot reach the answer`); }
+      if (p.pull) { if (![...seen, ...more].some((at) => samePlace(at, answer))) out.add('the answer cannot be reached'); } else for (const n of names(p)) { const q = constrain(answer[n], moveOf(p.move, n)).p; if (!samePlace({ [n]: q }, { [n]: answer[n] })) out.add(`${n} cannot reach the answer`); }
       if (p.accept && !p.accept(answer)) out.add('the answer is refused');
     }
     if (none && !none.msg) out.add('"none" has no message');

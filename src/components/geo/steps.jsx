@@ -38,6 +38,9 @@
                 double tap): only the ✕ comes back, with sameNote(value) or, without it, SEEN + the same message as a yellow note
                 slot(state) → text = the message has a place of its own ABOVE "בדיקה" (72px, kept while the step is open; this quiet
                 text until there is a message): nothing moves when a message comes
+                check(value) may also give `value` (2026-12-25, #240): the value as it looks after this check (e.g. what is already right is marked
+                and stays); with `empty`, `part: true` = "right so far, not all": a yellow line, no mistake and no stats row, but it counts
+                towards "הצגת התשובה", so nobody is stuck
                 The figure is drawn ABOVE the step card, never inside it: a 288 stage cannot fit inside a card AND a
                 step card on a 320px phone (it would cover the step card's border); at card level it bleeds into the
                 card's padding and stays 1:1.
@@ -80,7 +83,7 @@ function useCheck(snapshot, repeat) {
     return () => window.removeEventListener('click', guard, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const same = () => { const g = again.current; return !!g && now() - g.at < AGAIN_MS && g.v === live.current; };
-  const wrongAt = (tries) => { again.current = { at: now(), v: live.current }; if (tries + 1 === 3) showAt.current = now(); };
+  const wrongAt = (tries, v = live.current) => { again.current = { at: now(), v }; if (tries + 1 === 3) showAt.current = now(); };
   const showBlocked = () => now() - showAt.current < AGAIN_MS;
   return { wrap, same, wrongAt, showBlocked };
 }
@@ -410,9 +413,13 @@ export function FigStep({ label, ask, init = null, stage, render, check, answer,
       return;
     }
     const r = check(value);
-    if (r.empty) { setMsg(r.note ? { seq: ++seq.current, text: r.note, warn: true } : null); return; }
+    if (r.value) setValue(r.value);
+    if (r.empty) {
+      if (r.part) { wrongAt(tries, r.value && JSON.stringify(r.value)); setTries((n) => n + 1); setBad(false); }
+      setMsg(r.note ? { seq: ++seq.current, text: r.note, warn: true } : null); return;
+    }
     if (r.ok) { setMsg(null); setBad(false); setTested(null); setStatus('done'); end('done', value); return; }
-    wrongAt(tries); setTries((n) => n + 1); setBad(true); setTested(value); wrongs.current.push({ key, value });
+    wrongAt(tries, r.value && JSON.stringify(r.value)); setTries((n) => n + 1); setBad(true); setTested(value); wrongs.current.push({ key, value });
     setMsg({ seq: ++seq.current, text: r.msg || 'לא נכון, נסו שוב' });
   }
   function show() { if (!open || showBlocked()) return; setMsg(null); setValue(answer); setBad(false); setTested(null); setStatus('shown'); end('shown', answer); }

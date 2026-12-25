@@ -3,7 +3,6 @@
 @layer page {
   html[data-page="triangles"] #root .tr-story { margin-bottom: 8px; }
   html[data-page="triangles"] #root .tr .srn-card .gk-stage { margin-bottom: 12px; }
-  html[data-page="triangles"] #root .tr .srn-card .tr-after { margin-block: 12px 2px; }
   html[data-page="triangles"] #root .tr-note { margin: 0 0 4px; color: var(--ink-3); font-size: .92rem; line-height: 1.5; }
   /* fractions {a|b} (rich.jsx): their engine CSS is not on this page */
   html[data-page="triangles"] #root .tr .nw-fr { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .88em; line-height: 1.2; margin: 0 .14em; }

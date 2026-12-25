@@ -110,18 +110,32 @@ test('tri-3-7-h: the name gives a number', () => {
   } }
   console.log('3-7-h different', n, 'answers', Object.fromEntries(Object.entries(used).map(([k, s]) => [k, s.size]))); assert.ok(Object.values(used).every((s) => s.size >= 8));
 });
-test('tri-3-9-c: a bisector that is not an altitude', () => {
-  const cards = sample(BA.makeDeck, seeded(4), 3000); const n = deckRules(cards, BA.SCALENE.length + BA.ISO.length, (c) => c.kind), drawn = new Set();
+test('tri-3-9-c: a bisector that is not an altitude, on every card (#236)', () => {
+  // every triangle that can be dealt: all rows of the table with all their turns
+  for (const [B, C, turns] of BA.SCALENE) { const D = 180 - B - (180 - B - C) / 2; assert.ok(B !== C && Math.abs(D - 90) >= 12 && Number.isInteger(D), `${B}-${C}`); assert.ok(180 - B - C !== 90 && turns.length); }
+  const cards = sample(BA.makeDeck, seeded(4), 3000); const n = deckRules(cards, BA.SCALENE.length, (c) => c.kind), drawn = new Set();
+  assert.equal(n, BA.SCALENE.length);
   for (const c of cards) {
-    const seenFig = drawn.has(c.sig); drawn.add(c.sig); trueFig(c.fig);
-    if (!seenFig) { const t = figIn(c.fig, { shown: c.kind === 'iso' ? [c.l[0] + c.l[1], c.l[0] + c.l[2]] : [] }).texts.filter((x) => Object.values(c.id).includes(x.for) || ['gb', 'gc'].includes(x.for)); t.forEach((p, i) => t.forEach((q, j) => assert.ok(j <= i || Math.hypot(p.x - q.x, p.y - q.y) >= (Object.values(c.id).includes(p.for) && Object.values(c.id).includes(q.for) ? 29.9 : 26.9), `${c.sig}: two texts in one place`))); } lintAll([c.text, c.two.ask, c.two.why, c.two.wrong]); const [B, C] = nums(c.text), A = 180 - B - C, D = 180 - B - A / 2;
-    assert.deepEqual(c.parts.map((p) => p.answer), [A, A / 2, D]); const is = measured(c.fig, c.l); assert.equal(c.two.right, is.includes('alt') ? 'yes' : 'no'); assert.ok(is.includes('bis')); assert.ok(!c.fig.angles.some((a) => a.arcs === 2)); assert.equal(c.fig.angles.filter((a) => a.right).length, D === 90 ? 1 : 0);
-    if (c.kind === 'sc') { assert.ok(Math.abs(D - 90) >= 7); if (!seenFig) clearFoot(c.fig, c.l, 'bis', PX.bis); }
+    const [v, b, C1, f] = c.l, look = `${c.sig} ${c.fig.points[b]}`, seenFig = drawn.has(look); drawn.add(look); trueFig(c.fig);
+    if (!seenFig) {
+      const t = figIn(c.fig).texts.filter((x) => Object.values(c.id).includes(x.for) || ['gb', 'gc'].includes(x.for)); t.forEach((p, i) => t.forEach((q, j) => assert.ok(j <= i || Math.hypot(p.x - q.x, p.y - q.y) >= (Object.values(c.id).includes(p.for) && Object.values(c.id).includes(q.for) ? 29.9 : 26.9), `${c.sig}: two texts in one place`)));
+      clearFoot(c.fig, c.l, 'bis', PX.bis);
+      // the drawing after step 2: the same triangle, a real altitude, well away from the bisector
+      const L2 = figOk(c.fig2), F2 = c.fig2; for (const k of c.l) assert.deepEqual(F2.points[k], c.fig.points[k]); near(angle(F2, '_h', v, b), 90, 1e-6); trueFig(F2);
+      assert.ok(Math.hypot(L2.pts._h[0] - L2.pts[f][0], L2.pts._h[1] - L2.pts[f][1]) >= 20, `${c.sig}: the altitude looks like the bisector`);
+      assert.ok(F2.segs.some((s) => BA.ALT(c.l) === `s:${[s.a, s.b].sort().join('')}`));
+    }
+    lintAll([c.text, c.two.ask, c.two.why, ...c.two.opts.map((o) => o.text)]); const [B, C] = nums(c.text), A = 180 - B - C, D = 180 - B - A / 2;
+    assert.deepEqual(c.parts.map((p) => p.answer), [A, A / 2, D]); assert.deepEqual(measured(c.fig, c.l), ['bis']); assert.ok(!c.fig.angles.some((a) => a.arcs === 2 || a.right));
+    // where the altitude really is: measured along the side
+    const at = len(c.fig2, `${b}_h`), foot = len(c.fig, b + f); assert.equal(c.two.right, at < foot ? 'b' : 'c'); assert.ok(at > 0 && at < len(c.fig, b + C1));
+    for (const o of c.two.opts) if (o.key !== c.two.right) { const m = c.two.wrong(o.key); lint(m); const [x] = nums(m).filter((q) => q !== 90); if (o.key !== 'at') assert.ok(x > 90, m); else assert.equal(x, D); }
+    assert.ok(nums(c.two.why)[0] < 90);
     if (cards.indexOf(c) >= 120) continue;                            // every message, with every set of parts already found
     const ids = c.parts.map((p) => p.id);
     c.parts.forEach((p, i) => { for (let k = 0; k < 8; k++) { const found = ids.filter((_, j) => j !== i && (k >> j) & 1); for (const x of [...wrongs, A, B, C, B + C, 180 - B, 180 - C, D, 180 - D, 180 - B - A, 90]) if (x !== p.answer) { const m = p.msg(x, found); lint(m); assert.ok(!nums(m).includes(p.answer) || p.answer === x || nums(c.text).includes(p.answer), `${m} | ${p.answer}`); } } });
   }
-  console.log('3-9-c different', n, 'yes', share(cards, (c) => c.two.right === 'yes')); about(share(cards, (c) => c.two.right === 'yes'), 0.5);
+  console.log('3-9-c different', n, 'towards B', share(cards, (c) => c.two.right === 'b')); about(share(cards, (c) => c.two.right === 'b'), 0.5);
 });
 test('tri-3-10-g: perimeter from half the base', () => {
   const cards = sample(HB.makeDeck, seeded(5), 3000); const n = deckRules(cards, 90, (c) => c.kind);

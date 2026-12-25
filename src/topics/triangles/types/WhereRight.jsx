@@ -1,5 +1,5 @@
 'use client';
-/* qtype tri-3-1-a "איפה הזווית הישרה?" (chapter 3, right triangle): the three sides apart → the vertex; the way back with other letters.
+/* qtype tri-3-1-a "איפה הזווית הישרה?" (chapter 3, right triangle): the three sides apart → the vertex; then who stands opposite whom in the same triangle.
    Logic: ./where-right.js */
 import React from 'react';
 import '@/styles/qt-tri-a1.css';
@@ -8,7 +8,7 @@ import { Glued } from '../../statistics/more-ui';
 import GeoFig from '@/components/geo/GeoFig';
 import { snugH } from '@/components/geo/geo-core';
 import { LastChoice } from './a1-kit';
-import { TEXT, makeDeck } from './where-right';
+import { ANG, TEXT, makeDeck } from './where-right';
 
 /* the three sides before they are put together: straight sticks at true length, one under the other, on the figure's own stage (288 × 200) */
 function Sticks({ sticks, h }) {
@@ -30,18 +30,19 @@ function Sticks({ sticks, h }) {
     </div>
   );
 }
+/** once the triangle is put together: the asked part is lit, and after the answer also the part in front of it */
+const lit = (it, over) => ({ ...(it.bySide || over ? { [ANG]: 'focus' } : {}), ...(!it.bySide || over ? { [it.legId]: 'focus' } : {}) });
 const view = (it, st) => ({
   title: TEXT.title, lesson: TEXT.lesson,
   head: (
     <>
-      <p className="srn-story tr-story"><Glued text={TEXT.text} /></p>
-      {st[0] ? <GeoFig fig={it.fig} h="snug" states={{ [it.hypId]: 'focus' }} label={it.figLabel} /> : <Sticks sticks={it.sticks} h={snugH(it.fig)} />}
+      <p className="srn-story tr-story"><Glued text={it.text} /></p>
+      {st[0] ? <GeoFig fig={it.bySide || st[1] ? it.fig : it.base} h="snug" states={lit(it, !!st[1])} label={it.figLabel} /> : <Sticks sticks={it.sticks} h={snugH(it.fig)} />}
     </>
   ),
   steps: [
     { kind: 'choice', label: TEXT.label1, ask: TEXT.ask1, ...it.one },
-    { kind: 'own', Comp: LastChoice, props: { step: { label: TEXT.label2, ...it.two }, before: !!(st[0] && st[0].ok),
-      after: <GeoFig fig={it.fig2} h="snug" states={{ [it.hyp2Id]: 'focus' }} label={it.fig2Label} className="tr-after" /> } },
+    { kind: 'own', Comp: LastChoice, props: { step: { label: TEXT.label2, ...it.two }, before: !!(st[0] && st[0].ok) } },
   ],
 });
 export default function WhereRight() { return <StepRun makeDeck={makeDeck} view={view} cls="tr tr-three" />; }

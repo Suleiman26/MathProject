@@ -1,4 +1,5 @@
-/* qtype tri-1-1-d "אפשר או אי אפשר?": BC stands, A is dragged until the triangle has the angles of the goal, or "אי אפשר" is pressed. Two goals on
+/* qtype tri-1-1-d "אפשר או אי אפשר?": BC stands, A is dragged until the triangle has the angles of the goal, or "אי אפשר" is pressed. Once every angle is
+   within TOL of the goal the triangle takes the exact angles by itself and stays (board #223), so what is built is always exact. Two goals on
    one drawing; for every goal that cannot be built: why. Pure, no React; the drag step: src/components/geo/GeoDrag.jsx. */
 import { bag, deckOf, pick, shuffle } from '../../equations-advanced/more-kit.js';
 import { liveAngles } from '../../../components/geo/interact-core.js';
@@ -10,12 +11,13 @@ import { arc, square } from './b5-kit.js';
 export const NONE = 'אי אפשר', TOL = 2;
 export const TEXT = {
   title: 'אפשר או אי אפשר?', labels: ['1. המטרה הראשונה', '2. המטרה השנייה'], why: 'למה אי אפשר?',
+  close: 'גררו את הנקודה. כשתהיו קרובים מאוד לזוויות האלה, המשולש יסתדר בדיוק', held: 'המשולש הסתדר בדיוק. עכשיו לחצו על "בדיקה"',
   lesson: 'סכום הזוויות במשולש הוא [[180°]] בדיוק, ולכן לא כל שלוש זוויות אפשר לבנות, ובמשולש אין יותר מזווית קהה אחת',
 };
 /** the drawing: 1 unit = 8 px; BC = 160 px; A moves on a net of 4 px, so every goal has places in each order of its angles (can-build.test.mjs) */
 export const PAD = 24, STAGE = 240, B = [5, 0], C = [25, 0], BOX = [[-1, 2], [31, 20]], NET = 0.5, GRIP = [0, -28];
 export const FRAME = [[0, -0.75], [30, 23.25]];
-export const anglesAt = (A) => liveAngles([A, B, C]).deg;
+export const anglesAt = (A) => liveAngles([A, B, C], { whole: false }).deg;
 
 /* ── goals ── */
 const fives = (sum) => { const out = []; for (let a = 180; a >= 30; a -= 5) for (let b = a; b >= 30; b -= 5) { const c = sum - a - b; if (c <= b && c >= 30) out.push([a, b, c]); } return out; };
@@ -29,6 +31,20 @@ export const WORDS = {
   two: { text: 'שתי זוויות קהות', no: true, pair: 'שתי זוויות קהות' },
   mix: { text: 'זווית ישרה וזווית קהה', no: true, pair: 'זווית ישרה וזווית קהה' },
 };
+/** the place of A at which B and C have exactly these angles */
+const placeOf = (b, c) => { const R = Math.PI / 180, d = ((C[0] - B[0]) * Math.sin(c * R)) / Math.sin((b + c) * R); return [B[0] + d * Math.cos(b * R), d * Math.sin(b * R)]; };
+/** the exact place for a goal of three numbers, when A is near it */
+function homeOf(A, want) {
+  const a = anglesAt(A); if (!near(a, want)) return null;
+  const w = [...want].sort((x, y) => y - x), to = []; [0, 1, 2].sort((i, j) => a[j] - a[i]).forEach((i, k) => { to[i] = w[k]; });
+  return placeOf(to[1], to[2]);
+}
+/** the nearest place with an exact right angle, when one of the angles is near 90° */
+function homeRight(A) {
+  const i = anglesAt(A).findIndex((v) => Math.abs(v - 90) <= TOL); if (i < 0) return null;
+  if (i) return [i === 1 ? B[0] : C[0], A[1]];
+  const m = [(B[0] + C[0]) / 2, 0], r = (C[0] - B[0]) / 2, d = Math.hypot(A[0] - m[0], A[1]); return [m[0] + ((A[0] - m[0]) * r) / d, (A[1] * r) / d];
+}
 const near = (got, want) => { const g = [...got].sort((x, y) => y - x), w = [...want].sort((x, y) => y - x); return g.every((x, i) => Math.abs(x - w[i]) <= TOL); };
 /** the built angles are exactly the asked ones, in any order */
 export const exact = (g, a) => [...a].sort((x, y) => x - y).join() === [...g.list].sort((x, y) => x - y).join();
@@ -37,10 +53,11 @@ const triple = (t) => `[[${t.map(deg).join(', ')}]]`;
 export function goalOf(r, kind) {
   if (kind === 'can' || kind === 'off') {
     const t = kind === 'can' ? pick(r, CAN) : (() => { const s = r() < 0.5 ? 170 : 190; return pick(r, OFF.filter((x) => x[0] + x[1] + x[2] === s)); })(), list = shuffle(r, t), sum = t[0] + t[1] + t[2];
-    return { kind, id: t.join(), list, sum, can: kind === 'can', fits: (a) => near(a, t), ask: `בנו משולש שהזוויות שלו הן ${triple(list)}, או לחצו על "${NONE}"`, none: 'אפשר לבנות: הסכום הוא [[180°]] בדיוק', name: triple(list) };
+    return { kind, id: t.join(), list, sum, can: kind === 'can', fits: (a) => near(a, t), done: (a) => exact({ list: t }, a), ...(kind === 'can' ? { home: (A) => homeOf(A, t) } : {}), ask: `בנו משולש שהזוויות שלו הן ${triple(list)}, או לחצו על "${NONE}"`, none: 'אפשר לבנות: הסכום הוא [[180°]] בדיוק', name: triple(list) };
   }
   const id = pick(r, kind === 'word' ? ['one', 'three', 'right'] : ['two', 'mix']), w = WORDS[id];
-  return { kind, id, can: !w.no, fits: w.no ? () => false : w.fits, ask: `בנו משולש עם ${w.text}, או לחצו על "${NONE}"`, none: w.ok, name: w.text, pair: w.pair };
+  const fits = w.no ? () => false : w.fits;
+  return { kind, id, can: !w.no, fits, done: fits, ...(id === 'right' ? { home: homeRight } : {}), ask: `בנו משולש עם ${w.text}, או לחצו על "${NONE}"`, none: w.ok, name: w.text, pair: w.pair };
 }
 /** the choice "why" of a goal that cannot be built: the reason, its mirror image, and something true or false that is no reason */
 export function whyOf(r, g, label) {
@@ -62,25 +79,25 @@ export function whyOf(r, g, label) {
 
 /** every place of A, and what stands there */
 export const PLACES = []; for (let x = BOX[0][0]; x <= BOX[1][0]; x += NET) for (let y = BOX[0][1]; y <= BOX[1][1]; y += NET) PLACES.push({ at: [x, y], a: anglesAt([x, y]) });
-/** a place that says "looked at, not there yet": far from both goals, no right or equal angles */
-const starts = (goals) => PLACES.filter(({ at: [x, y], a }) => Number.isInteger(x) && Number.isInteger(y) && x > 3 && x < 27 && y > 5 && y < 16 && a.every((v) => v !== 90) && new Set(a).size === 3 && goals.every((g) => !g.fits(a) && !(g.list && g.list.every((v) => a.some((w) => Math.abs(v - w) <= 9)))));
+/** a place that says "looked at, not there yet": far from both goals, nearly right in no angle, no equal angles */
+const starts = (goals) => PLACES.filter(({ at: [x, y], a }) => Number.isInteger(x) && Number.isInteger(y) && x > 3 && x < 27 && y > 5 && y < 16 && a.every((v) => Math.abs(v - 90) > 4) && new Set(a).size === 3 && goals.every((g) => !g.fits(a) && !(g.list && g.list.every((v) => a.some((w) => Math.abs(v - w) <= 9)))));
 
 export function makeCard(r, kinds, key) {
   const [k1, k2] = kinds.split('-'), l = shuffle(r, pick(r, SETS).split('')), [a, b, c] = l; let goals, from, shown;
   for (;;) {
     goals = [goalOf(r, k1), goalOf(r, k2)]; if (goals[0].id === goals[1].id) continue;
+    if (goals[0].can && goals[0].list && goals[1].fits(goals[0].list)) continue;          // whoever built the first one would stand on the second one already
     from = starts(goals); if (!from.length) continue;
-    // the place shown for a goal: exactly the asked angles where the net has such a place; the first one is not right for the second goal
-    shown = goals.map((g, i) => { const ok = g.can ? PLACES.filter((p) => g.fits(p.a) && (i || !goals[1].fits(p.a)) && p.at[1] >= 4) : []; const ex = ok.filter((p) => g.list && exact(g, p.a)); return ok.length ? pick(r, ex.length ? ex : ok).at : null; });
+    // the place shown for a goal: exact, and the first one is not right for the second goal
+    shown = goals.map((g, i) => { const ok = g.can ? PLACES.filter((p) => g.fits(p.a) && (i || !goals[1].fits(p.a)) && p.at[1] >= 4) : []; if (!ok.length) return null; const { at } = pick(r, ok); return (g.home && g.home(at)) || at; });
     if (goals.every((g, i) => !g.can || shown[i])) break;
   }
   const start = pick(r, from).at, say = (A) => anglesAt(A), names = [a, b, c].map((n) => `∢${n}`), two = [side(b, c)];
   const rounds = goals.map((g, i) => ({
-    label: TEXT.labels[i], ask: g.ask, check: (at) => g.fits(say(at[a])), msg: (at) => `אצלכם הזוויות הן ${triple(say(at[a]))}`,
+    label: TEXT.labels[i], ask: g.ask, check: (at) => g.done(say(at[a])), ...(g.home ? { pull: (at) => { const p = g.home(at[a]); return p && { [a]: p }; }, heldHint: TEXT.held } : {}), msg: (at) => `אצלכם הזוויות הן ${triple(say(at[a]))}`,
     ...(g.can ? { answer: { [a]: shown[i] } } : { answer: { [a]: i && shown[0] ? shown[0] : start } }), none: { text: NONE, right: !g.can, msg: g.none },
-    // honest: a place near the asked angles is right too, and then the line says so
-    solved: (at, none) => { if (none) return 'אין משולש כזה'; const v = say(at[a]); return !g.list || exact(g, v) ? `הזוויות: ${triple(v)}` : `הזוויות כאן הן ${triple(v)}, כל אחת במרחק של עד [[2°]] מהמטרה`; },
-    hint: g.list ? 'גררו ולחצו על "בדיקה". מותרת סטייה של [[2°]] בכל זווית' : 'גררו את הנקודה, ואחר כך לחצו על "בדיקה"',
+    solved: (at, none) => (none ? 'אין משולש כזה' : `הזוויות: ${triple(say(at[a]))}`),
+    hint: g.list ? TEXT.close : 'גררו את הנקודה, ואחר כך לחצו על "בדיקה"',
   }));
   const no = goals.filter((g) => !g.can);
   return {

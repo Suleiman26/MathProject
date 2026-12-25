@@ -28,6 +28,11 @@
   html[data-page="triangles"] #root .tc-two .srn-opts.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
   html[data-page="triangles"] #root .tc-two .srn-opts .srn-opt { min-height: 48px; padding: 6px 2px; text-align: center; font-size: clamp(.92rem, 3.9vw, 1.04rem); letter-spacing: -.01em; font-weight: 700; }
   html[data-page="triangles"] #root .tc-yes .srn-opts .srn-opt { min-height: 48px; text-align: center; font-weight: 700; }
+  /* tri-3-9-c: the three places of step 2 in one row and a short step 1, so the drawing stays in sight */
+  html[data-page="triangles"] #root .tc-yes .srn-opts.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 440px; }
+  html[data-page="triangles"] #root .tc-yes .srn-opts .srn-opt { padding-inline: 2px; }
+  html[data-page="triangles"] #root .tc-yes .gk-fillstep:is(.done, .gk-was-shown) { padding-block: 9px; }
+  html[data-page="triangles"] #root .tc-yes .gk-fillstep:is(.done, .gk-was-shown) .step-label { display: none; }
   /* a number reads 32°: the sign stands on the right of the box; ס"מ on its left, as the row runs */
   html[data-page="triangles"] #root .tc-deg .stn-row { grid-template-columns: auto .7em 112px; column-gap: 4px; }
   html[data-page="triangles"] #root .tc-deg .stn-row .stn-unit { order: 1; text-align: end; }

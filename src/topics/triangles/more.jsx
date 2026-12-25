@@ -48,7 +48,6 @@ export const TRI_MORE = {
     { id: 'tri-3-2-e', group: 'שטח המשולש', label: 'שלושה באותו שטח', Comp: lazyType(() => import('./types/ThreeAreas.jsx')) },
     { id: 'tri-3-3-g', group: 'משפט פיתגורס', label: 'המשפט באותיות אחרות', Comp: lazyType(() => import('./types/OtherLetters.jsx')) },
     { id: 'tri-3-3-i', group: 'משפט פיתגורס', label: 'צלע, היקף ושטח', Comp: lazyType(() => import('./types/SidePerArea.jsx')) },
-    { id: 'tri-3-3-e', group: 'משפט פיתגורס', label: 'שלשות בזוגות', Comp: lazyType(() => import('./types/TriplePairs.jsx')) },
     { id: 'tri-3-3-d', group: 'משפט פיתגורס', label: 'מנחשים על הציר', Comp: lazyType(() => import('./types/GuessLength.jsx')) },
   ],
   'הגדרות ותכונות': [
@@ -82,13 +81,12 @@ export const TRI_MORE = {
     { id: 'tri-3-10-g', group: 'אורך הבסיס', label: 'היקף מחצי בסיס', Comp: lazyType(() => import('./types/HalfBase.jsx')) },
     { id: 'tri-3-10-h', group: 'אורך הבסיס', label: 'שטח משני חצאים', Comp: lazyType(() => import('./types/TwoHalves.jsx')) },
     { id: 'tri-3-10-i', group: 'אורך הבסיס', label: 'שני חצאים עם נעלם', Comp: lazyType(() => import('./types/HalvesX.jsx')) },
-    { id: 'tri-3-10-e', group: 'אורך הבסיס', label: 'הבסיס על סרגל', Comp: lazyType(() => import('./types/BaseRuler.jsx')) },
   ],
   'שווה צלעות': [
     { id: 'tri-3-11-h', label: 'היקף נתון', Comp: lazyType(() => import('./types/SidePerimeter.jsx')) },
     { id: 'tri-3-11-g', label: 'שתי צלעות שוות וזווית אחת', Comp: lazyType(() => import('./types/Sixty.jsx')) },
     { id: 'tri-3-11-e', label: 'זוויות בתוך ריצוף', Comp: lazyType(() => import('./types/TilingAngles.jsx')) },
     { id: 'tri-3-11-c', label: 'משולשים צמודים', Comp: lazyType(() => import('./types/Joined.jsx')) },
-    { id: 'tri-3-11-d', label: 'שישה סביב נקודה', Comp: lazyType(() => import('./types/SixAround.jsx')) },
+    { id: 'tri-3-11-d', label: 'משולשים סביב נקודה', Comp: lazyType(() => import('./types/SixAround.jsx')) },
   ],
 };

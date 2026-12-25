@@ -1,4 +1,4 @@
-/* Triangles, batch B5 (qtypes tri-3-2-e, 3-3-d, 1-1-d, 2-1-e, 3-10-e; src/topics/triangles/types/). Prefix tb5-. The steps: qt-slide.css,
+/* Triangles, batch B5 (qtypes tri-3-2-e, 3-3-d, 1-1-d, 2-1-e; src/topics/triangles/types/). Prefix tb5-. The steps: qt-slide.css,
    qt-line.css, qt-geo-drag.css, qt-geo-kit.css; the frame: qt-st-run.css */
 @layer page {
   html[data-page="triangles"] #root .tb5-story { margin-bottom: 8px; }
@@ -39,12 +39,5 @@
 
   /* tri-1-1-d */
   html[data-page="triangles"] #root .tb5-tri { fill: none; transition: none; }
-
-  /* tri-3-10-e: the triangle over the axis */
-  html[data-page="triangles"] #root .tb5-drop { stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 3 3; }
-  html[data-page="triangles"] #root .tb5-dot { fill: var(--ink); }
-  html[data-page="triangles"] #root .tb5-dot.is-mine { fill: var(--ok-600); }
-  /* the number of the point is the bold one on the axis; over the point stands the altitude */
-  html[data-page="triangles"] #root .tb5-ruler :is(.qln-tag, .is-locked .qln-ring) { display: none; }
-  html[data-page="triangles"] #root .tb5-letter { font-size: 15px; font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+  html[data-page="triangles"] #root .tb5-tri.is-held { stroke: var(--a-700); stroke-width: 3; }
 }
